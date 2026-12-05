@@ -172,12 +172,12 @@ class TestCase:
         (mcc, mnc, tac) = cell()
         self.do_plmn_select(mcc, mnc)
 
-        log.info('PLMN has been found and selected \o/')
+        log.info('PLMN has been found and selected \\o/')
 
     def establish(self, pdu):
         log.info('Establishing MO connection to the network...')
         self.do_conn_establish(pdu)
-        log.info('Connection has been established \o/')
+        log.info('Connection has been established \\o/')
 
     def test(self):
         ''' The actual test case body '''

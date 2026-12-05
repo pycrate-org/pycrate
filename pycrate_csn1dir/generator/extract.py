@@ -81,12 +81,12 @@ PATH     = os.path.dirname(os.path.abspath( __file__ )) + os.sep
 SPECS    = ['24008', '44018', '44060']
 
 # regexp
-RE_SECT = re.compile('(9|10|11|12)\.([0-9]{1,}[a-zA-Z]{0,})(\.[0-9]{1,}[a-zA-Z]{0,}){0,2}\t[a-zA-Z0-9]{1,}')
+RE_SECT = re.compile('(9|10|11|12)\\.([0-9]{1,}[a-zA-Z]{0,})(\\.[0-9]{1,}[a-zA-Z]{0,}){0,2}\t[a-zA-Z0-9]{1,}')
 RE_ASSI = re.compile('::=')
 RE_CMT  = re.compile('--')
 RE_END  = re.compile(';')
 RE_NAME = SYNT_RE_NAME
-RE_ITEM = re.compile('<\s{0,}[a-zA-Z0-9]{1,}')
+RE_ITEM = re.compile(r'<\s{0,}[a-zA-Z0-9]{1,}')
 
 
 def create_csn_file(csndef, specpath, spec, title, warn=False):
@@ -127,7 +127,7 @@ def create_csn_file(csndef, specpath, spec, title, warn=False):
 
 def harmonize_line(line):
     # some .doc to .txt and other MS Word oddities inconsistencies
-    line = re.sub('\:\s{0,}\:\s{0,}=', '::=', line)
+    line = re.sub(r'\:\s{0,}\:\s{0,}=', '::=', line)
     line = line.replace('\xa0', ' ')
     line = line.replace('\uf07b', '{')
     return line
@@ -169,7 +169,7 @@ def process(fn, spec, warn=False):
                     names.add(mn)
                 csndef.clear()
             #
-            title = re.sub('\s', ' ', line[:-1])
+            title = re.sub(r'\s', ' ', line[:-1])
             if dbg:
                 print('> %s' % title)
         #
