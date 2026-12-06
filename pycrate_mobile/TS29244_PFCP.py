@@ -98,7 +98,7 @@ def strip_name(s):
     # change 3GPP starting str with TGPP
     s = re.sub('^3G', 'TG', s)
     # remove unneeded chars
-    s = re.sub('[\s\(\)\'-/]', '', s).strip()
+    s = re.sub(r'[\s\(\)\'-/]', '', s).strip()
     #
     #s = s.replace('Request', 'Req').replace('Response', 'Resp')
     return s
