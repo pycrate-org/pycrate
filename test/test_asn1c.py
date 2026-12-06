@@ -370,6 +370,16 @@ T ::= SEQUENCE { COMPONENTS OF Part, c [0] INTEGER }
 END''').M
         self.assertEqual(list(m.T._cont.keys()), ['a', 'c'])
 
+    def test_seq_tags_distinct_in_optional_run(self):
+        # issue 183: X.680 25.6.1, tags of a run of OPTIONAL components and
+        # of the following one must all be distinct, not only adjacent ones
+        self.assertTrue(_compile_fails('''M DEFINITIONS ::= BEGIN
+T ::= SEQUENCE { a [0] INTEGER OPTIONAL, b [1] INTEGER OPTIONAL, c [0] INTEGER }
+END'''))
+        _compile('''M DEFINITIONS ::= BEGIN
+T ::= SEQUENCE { a [0] INTEGER OPTIONAL, b [1] INTEGER, c [0] INTEGER OPTIONAL, d [2] INTEGER }
+END''')
+
     def test_curlybrack_within_cstring(self):
         # issue 208: brackets and comas within cstrings are not delimiters
         m = _gen('''M DEFINITIONS ::= BEGIN
@@ -1055,3 +1065,25 @@ C ::= INTEGER (0..7) c C ::= 3 P{X} ::= SEQUENCE {x X} D ::= P{BOOLEAN}
 END''')
         self.assertEqual(sorted(GLOBAL.MOD['M']['_obj_']), ['A', 'B', 'C', 'D', 'P', 'c'])
         self.assertEqual(GLOBAL.MOD['M']['c']._val, 3)
+
+    def test_seq_tags_untagged_open_type(self):
+        # issue 183: X.680 25.6.1 / X.681 14.2 b), an untagged open type has an
+        # indeterminate tag within a run of optional components
+        hdr = '''M DEFINITIONS ::= BEGIN
+C ::= CLASS { &id INTEGER UNIQUE, &Type }
+Rows C ::= { { &id 1, &Type INTEGER } }
+'''
+        for body in ('id C.&id, arg C.&Type({Rows}{@id}) OPTIONAL, z [9] INTEGER OPTIONAL',
+                     'id C.&id, arg C.&Type({Rows}{@id}) OPTIONAL, z [9] INTEGER',
+                     'id C.&id, z [9] INTEGER OPTIONAL, arg C.&Type({Rows}{@id})'):
+            self.assertTrue(_compile_fails(hdr + 'T ::= SEQUENCE { %s }\nEND' % body))
+        # a dummy reference is not an open type, and the legacy ANY is tolerated
+        _compile(hdr + '''P{Tp} ::= SEQUENCE { a [0] INTEGER OPTIONAL, b Tp }
+Q{Tp} ::= SEQUENCE { b Tp OPTIONAL, a [0] INTEGER }
+U ::= P{BOOLEAN}
+V ::= Q{BOOLEAN}
+L ::= SEQUENCE { x [0] INTEGER OPTIONAL, y ANY }
+END''')
+        self.assertTrue(_compile_fails(hdr + 'P{Tp} ::= SEQUENCE '
+            '{ a [0] INTEGER OPTIONAL, b Tp OPTIONAL, c [0] INTEGER }\nEND'))
+        _compile(hdr + 'T ::= SEQUENCE { id C.&id, arg C.&Type({Rows}{@id}) OPTIONAL }\nEND')
