@@ -2932,6 +2932,25 @@ END''')
             assert( Nest._val == val )
 
 
+def test_per_open_frag_align():
+    # APER: the offset after a fragmented open type must account for all its
+    # octets, for the alignment of the following fields (X.691 11.9.3.8)
+    Mod = _compile_mod('''Test-Per-OpenFrag DEFINITIONS AUTOMATIC TAGS ::= BEGIN
+Inner ::= SEQUENCE { data OCTET STRING }
+Outer ::= SEQUENCE { a BOOLEAN, ..., inner Inner OPTIONAL, wide INTEGER (0..65535) OPTIONAL, after BOOLEAN OPTIONAL }
+END''')
+    Outer = Mod.Outer
+    for size in (16380, 20000):
+        val = {'a': True, 'inner': {'data': bytes(range(256))*(size//256)}, 'wide': 0xa55a, 'after': False}
+        Outer.set_val(val)
+        buf = Outer.to_aper()
+        assert( Outer.to_aper_ws() == buf )
+        Outer.from_aper(buf)
+        assert( Outer._val == val )
+        Outer.from_aper_ws(buf)
+        assert( Outer._val == val )
+
+
 pkts_rrc3g = tuple(map(unhexlify, (
     # PagingType1 (PCCH)
     '4455c803999055c601b95855aa06b09e',
