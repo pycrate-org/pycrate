@@ -237,3 +237,13 @@ Box {T} ::= SEQUENCE { value T }
 SmallBox ::= Box {Small}
 END''').M
         self.assertEqual(m.SmallBox.to_uper({'value': 7}), b'\x07')
+
+    def test_param_two_value_sets(self):
+        # issue 185: two value set actual parameters in a single constraint
+        m = _gen('''M DEFINITIONS ::= BEGIN
+Pair{INTEGER:A,INTEGER:B} ::= INTEGER (A | B)
+T ::= Pair{{1..5},{8}}
+END''').M
+        self.assertTrue(m.T._const_val.in_root(8))
+        self.assertTrue(m.T._const_val.in_root(3))
+        self.assertFalse(m.T._const_val.in_root(7))

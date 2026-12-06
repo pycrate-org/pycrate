@@ -2433,6 +2433,20 @@ class ASN1Obj(object):
         if hasattr(self, '_ced_path'):
             del self._ced_path
     
+    def __parameterize_set_getref(self, vals, ind):
+        # returns the ASN1RefSet to the formal parameter currently processed
+        # within vals, or None if it was already replaced
+        # WNG: previous parameters may have shifted values within vals
+        isref = lambda v: isinstance(v, ASN1RefSet) and \
+                          isinstance(v.called, ASN1RefParam) and \
+                          v.called.name == self._Gov._name
+        if ind < len(vals) and isref(vals[ind]):
+            return vals[ind]
+        for v in vals:
+            if isref(v):
+                return v
+        return None
+    
     def __parameterize_set_comp_empty(self, ext=False):
         for path in self._pathes:
             #
@@ -2454,10 +2468,9 @@ class ASN1Obj(object):
             # 3) keep track of the ASN1RefSet when __parameterize_set_comp()
             # is called for the 1st time from __parameterize_set()
             # and remove it from self
-            ref = val[path[-2]][path[-1]]
-            if isinstance(ref, ASN1RefSet):
-                assert( isinstance(ref.called, ASN1RefParam) )
-                del val[path[-2]][path[-1]]
+            ref = self.__parameterize_set_getref(val[path[-2]], path[-1])
+            if ref is not None:
+                del val[path[-2]][val[path[-2]].index(ref)]
             #
             if ext and val['ext'] is None:
                 val['ext'] = []
@@ -2505,16 +2518,15 @@ class ASN1Obj(object):
             # 2.3) keep track of the ASN1RefSet when __parameterize_set_comp()
             # is called for the 1st time from __parameterize_set()
             # and remove it from self
-            ref = val[path[-2]][path[-1]]
-            if isinstance(ref, ASN1RefSet):
-                assert( isinstance(ref.called, ASN1RefParam) )
+            ref = self.__parameterize_set_getref(val[path[-2]], path[-1])
+            if ref is not None:
                 if ref.ced_path:
                     # it will be required to select internal field inside the 
                     # actual parameter, which is a set of values of CLASS
                     self._ced_path = ref.ced_path[:]
                 else:
                     self._ced_path = []
-                del val[path[-2]][path[-1]]
+                del val[path[-2]][val[path[-2]].index(ref)]
             #
             # 2.4) create a proxy object that will parse the textual set component 
             # of values
@@ -2589,7 +2601,7 @@ class ASN1Obj(object):
                         if isinstance(v, ASN1RefSet) and isinstance(v.called, ASN1RefParam):
                             # this is easy to handle
                             val['ext'].append( ASN1RefSet(ASN1RefParam(v.called.name),
-                                                          c.ced_path + self._ced_path) )
+                                                          v.ced_path + self._ced_path) )
                         else:
                             # try to select subfield into the value
                             o = ObjProxy
