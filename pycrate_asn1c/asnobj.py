@@ -2308,7 +2308,10 @@ class ASN1Obj(object):
                     self._params_form = list(params_form.values())
                     #
                     # 1.2) bind the content of typeref into self
-                    if self._tag is None:
+                    if self._tag is None and tr._tag is not None and \
+                    not isinstance(tr._tag[0], integer_types):
+                        # the tag is parameterized, otherwise it is kept from
+                        # the typeref, to not be applied twice
                         self._tag   = tr._tag
                     self._cont  = tr._cont
                     self._root  = tr._root
@@ -2363,7 +2366,10 @@ class ASN1Obj(object):
                                 self._params_form[-1]['ref'].append(path[parpath_len:])
                     #
                     # 2.2) bind the content of typeref into self
-                    if self._tag is None:
+                    if self._tag is None and tr._tag is not None and \
+                    not isinstance(tr._tag[0], integer_types):
+                        # the tag is parameterized, otherwise it is kept from
+                        # the typeref, to not be applied twice
                         self._tag   = tr._tag
                     self._cont  = tr._cont
                     self._root  = tr._root
