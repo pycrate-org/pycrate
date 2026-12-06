@@ -3308,6 +3308,8 @@ SE ::= SEQUENCE { }
 Old ::= SEQUENCE { a INTEGER, ... }
 New ::= SEQUENCE { a INTEGER, ..., b INTEGER OPTIONAL }
 SD ::= SEQUENCE { a INTEGER DEFAULT 5 }
+N2 ::= NumericString (SIZE(2))
+B2 ::= BMPString (SIZE(2))
 END''', 'Test-Asn1rt-Oer')
     return GLOBAL.MOD['Test-Asn1rt-Oer']
 
@@ -3369,6 +3371,13 @@ def test_oer_default():
         val = {'next': {'next': {'d': 7}, 'd': 5}}
         assert( getattr(DList, meth)(val) == unhexlify('80804007') )
         assert( val == {'next': {'next': {'d': 7}, 'd': 5}} )
+
+
+def test_oer_fixed_str():
+    # OER fixed-size known-multiplier character strings (#199)
+    Mod = _load_oer_mod()
+    _oer_rt(Mod['N2'], '13', b'13')
+    _oer_rt(Mod['B2'], 'ab', b'\x00a\x00b')
 
 
 def test_perf_asn1rt():
