@@ -537,3 +537,14 @@ END''').Scalar
         self.assertEqual(m.Use.get_val(), {'id': 7, 'number': 11})
         self.assertRaises(ASN1RtErr, m.Use.from_ber,
                           bytes.fromhex('300602010702010c'))
+
+    def test_table_constraint_link_field(self):
+        # issue 210: X.681 13.2 b) and 14.1, field selected through a link field
+        m = _gen('''Example DEFINITIONS ::= BEGIN
+I ::= CLASS { &Type }
+C ::= CLASS { &obj I, &id INTEGER UNIQUE }
+E C ::= { { &obj { &Type INTEGER }, &id 7 } }
+Use ::= SEQUENCE { id C.&id ({E}), value C.&obj.&Type ({E}{@.id}) }
+END''').Example
+        m.Use.from_ber(bytes.fromhex('300602010702010b'))
+        self.assertEqual(m.Use.get_val(), {'id': 7, 'value': ('INTEGER', 11)})
