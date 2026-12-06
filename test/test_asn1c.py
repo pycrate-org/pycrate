@@ -721,3 +721,47 @@ END''').M
         self.assertEqual(tab._val.ext, [])
         m.Use.from_ber(bytes.fromhex('3006020107020105'))
         self.assertEqual(m.Use.get_val(), {'id': 7, 'value': ('INTEGER', 5)})
+
+    def test_param_tagged_dummy_as_component(self):
+        # issue 195: X.683 8.10 / 9.7, a template whose body is a tagged dummy
+        # used as a component; a body consisting solely of the dummy is invalid
+        m = _gen('''M DEFINITIONS ::= BEGIN
+P{Payload} ::= [1] EXPLICIT Payload
+H ::= SEQUENCE { a P{BOOLEAN}, b P{INTEGER} OPTIONAL }
+W ::= P{BOOLEAN}
+END''').M
+        m.H.set_val({'a': True})
+        self.assertEqual(m.H.to_ber(), bytes.fromhex('3005a1030101ff'))
+        m.W.set_val(True)
+        self.assertEqual(m.W.to_ber(), bytes.fromhex('a1030101ff'))
+        # X.680 31.2.7: an implicit tag, textual or automatic, replaces the tag
+        # of the parameterized type and keeps its explicit mode, as it does
+        # with the named type Pb ::= [1] EXPLICIT BOOLEAN
+        hdr = 'P{Pl} ::= [1] Pl\nPb ::= [1] EXPLICIT BOOLEAN\nFoo ::= [3] EXPLICIT INTEGER\n'
+        m = _gen('M DEFINITIONS IMPLICIT TAGS ::= BEGIN\n' + hdr + '''
+H ::= SEQUENCE { a [5] P{BOOLEAN}, b [6] P{Foo}, c P{Foo} }
+Hc ::= SEQUENCE { a [5] Pb }
+END''').M
+        self.assertEqual(m.H.to_ber({'a': True, 'b': 1, 'c': 1}),
+            bytes.fromhex('3013a5030101ffa605a303020101a105a303020101'))
+        self.assertEqual(m.Hc.to_ber({'a': True}), bytes.fromhex('3005a5030101ff'))
+        # X.680 25.2, 25.3: a reference is not a textually tagged type and
+        # does not disable the automatic tagging
+        m = _gen('M DEFINITIONS AUTOMATIC TAGS ::= BEGIN\n' + hdr + '''
+H ::= SEQUENCE { a P{BOOLEAN}, b INTEGER }
+Hc ::= SEQUENCE { a Pb, b INTEGER }
+Q{T} ::= SEQUENCE { a P{T}, b INTEGER }
+U ::= Q{BOOLEAN}
+END''').M
+        for T in (m.H, m.Hc, m.U):
+            self.assertEqual(T.to_ber({'a': True, 'b': 5}),
+                             bytes.fromhex('3008a0030101ff810105'))
+        # an explicit tag or a tagged actual parameter would require 2 tags
+        # within a single object (expected: 3007a505a1030101ff for H)
+        for body in ('H ::= SEQUENCE { a [5] P{BOOLEAN} }', 'W ::= [7] P{BOOLEAN}',
+                     'W ::= P{[7] BOOLEAN}'):
+            self.assertRaises(ASN1Err, _compile,
+                'M DEFINITIONS ::= BEGIN\nP{Pl} ::= [1] Pl\n%s\nEND' % body)
+        self.assertTrue(_compile_fails('''M DEFINITIONS ::= BEGIN
+P{Payload} ::= Payload
+END'''))

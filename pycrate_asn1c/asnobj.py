@@ -187,6 +187,9 @@ def _path_ext(ext):
 
 def _path_trunc(depth):
     assert( depth >= 0 )
+    if depth == 0:
+        # del l[-0:] would clear the whole path
+        return
     # truncate for the given depth the root and current path if different
     assert( len(GLOBAL.COMP['NS']['path'][0]) >= depth )
     del GLOBAL.COMP['NS']['path'][0][-depth:]
@@ -1024,6 +1027,17 @@ class ASN1Obj(object):
         returns a new instance of self using the fully defined Python class
         (including TYPE and TAG attributes)
         """
+        if hasattr(self, '_new'):
+            # the whole object is a parameterized dummy type, e.g. a component
+            # P{BOOLEAN} with P{Payload} ::= [1] Payload
+            New = self._new
+            del self._new
+            if New._flag is None:
+                New._flag = self._flag
+            if New._group is None:
+                New._group = self._group
+            New._parent = self._parent
+            return New
         assert( self._type or self._typeref )
         if self._type is None:
             # if subtype of a user-defined type, get the refchain and the ASN.1
@@ -3049,8 +3063,29 @@ class ASN1Obj(object):
                     self.select_set(path[:-1], Obj.resolve())
                 else:
                     # this is a special case, were the new object will be assigned
-                    # during the proc.asnobj_compile() function
+                    # during the proc.asnobj_compile() function or ASN1Obj.resolve()
+                    # the tag of the parameterized type is kept, e.g. [1] Payload
+                    tr = self.get_typeref()
+                    tag_tr = False
+                    if tr is not None and tr._tag is not None \
+                    and isinstance(tr._tag[0], integer_types):
+                        if Obj._tag is None:
+                            Obj._tag = tr._tag[:]
+                            tag_tr = True
+                        elif self._tag is not None and self._tag[2] == TAG_IMPLICIT:
+                            # X.680 31.2.7: the implicit tag of self replaces
+                            # the tag of the parameterized type, and keeps its mode
+                            Obj._tag = [self._tag[0], self._tag[1], tr._tag[2]]
+                        else:
+                            # 2 tags would be required within a single object
+                            raise(ASN1NotSuppErr('{0}: explicit tag or tagged actual '\
+                                  'parameter for the tagged dummy reference of {1}'\
+                                  .format(self.fullname(), tr._name)))
                     self._new = Obj.resolve()
+                    if tag_tr:
+                        # the tag comes from the type referenced, self is not
+                        # textually tagged (X.680 25.2)
+                        self._new._tag_tr = True
                 Obj._parent = ObjOpen._parent
             #
             # 9) transfer references from Obj to self
@@ -3454,7 +3489,7 @@ class ASN1Obj(object):
             not_auto = False
             if self._type in (TYPE_SEQ, TYPE_SET, TYPE_CHOICE):
                 for Comp in self._cont.values():
-                    if Comp._tag is not None:
+                    if Comp._tag is not None and not hasattr(Comp, '_tag_tr'):
                         not_auto = True
                         break
             #
@@ -3467,7 +3502,13 @@ class ASN1Obj(object):
                 ext = self._ext or ()
                 for Comp in [C for n, C in self._cont.items() if n not in ext] + \
                             [C for n, C in self._cont.items() if n in ext]:
-                    if Comp._tag is not None:
+                    if hasattr(Comp, '_tag_tr'):
+                        # the automatic tag, implicit, replaces the tag of the
+                        # parameterized type and keeps its mode (X.680 31.2.7)
+                        Comp._tag = [t, TAG_CONTEXT_SPEC, Comp._tag[2]]
+                        del Comp._tag_tr
+                        t += 1
+                    elif Comp._tag is not None:
                         # manually tagged
                         t_used.append(Comp._tag[0])
                         while t in t_used:

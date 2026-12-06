@@ -894,6 +894,10 @@ def asnobj_compile(Obj):
     if Obj._param:
         GLOBAL.COMP['NS']['par'] = Obj._param
         GLOBAL.COMP['NS']['setpar'] = []
+        # X.683 8.10: the right side cannot consist solely of a dummy reference
+        if Obj._mode == MODE_TYPE and Obj._text_def.strip() in Obj._param:
+            raise(ASN1ProcTextErr('{0}: definition consisting solely of a dummy reference'\
+                  .format(Obj.fullname())))
     #
     # 2) parse the rest of the definition of the object
     _path_stack([])
