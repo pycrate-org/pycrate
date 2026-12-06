@@ -654,6 +654,24 @@ def test_csn1dir_si4_rest_octets_trunc():
     assert( o.get_val() == [[['H', [0, 0, 0, 0]]]] )
 
 
+def test_csn1dir_dtm_ho_ps_rr2_trunc():
+    # issue #236: TS 44.060 12.48, the Extension Information may be truncated
+    from pycrate_core.charpy import Charpy
+    from pycrate_csn1dir.dtm_handover_ps_radio_resources_2_ie import dtm_handover_ps_radio_resources_2_ie
+    char = Charpy()
+    char.set_bytes(unhexlify('0000000000000000210000000002046700'), bitlen=131)
+    ie = dtm_handover_ps_radio_resources_2_ie.clone()
+    ie.from_bytes(char)
+    assert( char.len_bit() == 0 )
+    # the IE ends with 1 (extension present), Extension Length 000110 for 7 bits
+    # of Extension Information: 0 1 (EMST_NW_Capability), 1 1
+    # (MTTI_DOWNLINK_ASSIGNMENT_C1), 0 0 0 (no other MTTI assignment), which
+    # stops before the Rel-11 and Rel-12 extensions
+    assert( ie.bin()[-14:] == '1' + '000110' + '01' + '11' + '000' )
+    assert( ie.get_val()[-1] == ['1', 6, [[['0', 1], ['1', 1], ['0'], ['0'], ['0']]]] )
+    assert( ie.bin() == format(0x0000000000000000210000000002046700 >> 5, '0131b') )
+
+
 def test_perf_csn1():
     
     print('[+] CSN.1 MS network capability decoding and re-encoding')
