@@ -133,7 +133,7 @@ Invoke{InvokeId:InvokeIdSet, OPERATION:Operations} ::= SEQUENCE {
                                 (CONSTRAINED BY {-- must be unambiguous --} 
                                    ! RejectProblem:invokeduplicateInvocation)
                                 (CONSTRAINED BY {-- correlation ID must identify an outstanding operation --} 
-                                   ! RejectProblem:invokeunrecognisedCorrelationId) OPTIONAL,
+                                   ! RejectProblem:invokeunrecognisedCorrelationID) OPTIONAL,
    -- operationCode
    opcode                    OPERATION.&operationCode ({Operations} ! RejectProblem:invokeunrecognisedOperation),
                               --    OPERATION.&ParameterType
@@ -146,7 +146,7 @@ Invoke{InvokeId:InvokeIdSet, OPERATION:Operations} ::= SEQUENCE {
 ReturnResult{OPERATION:Operations} ::= SEQUENCE {
    componentID               [PRIVATE 15] IMPLICIT OCTET STRING(SIZE (1))
                                 (CONSTRAINED BY {-- must be that of an outstanding operation --}
-                                   ! RejectProblem:returnResultunrecognisedCorrelationId)
+                                   ! RejectProblem:returnResultunrecognisedCorrelationID)
                                 (CONSTRAINED BY {-- which returns a result --}
                                    ! RejectProblem:returnResultunexpectedReturnResult),
    parameter                 OPERATION.&ResultType
@@ -159,7 +159,7 @@ ReturnResult{OPERATION:Operations} ::= SEQUENCE {
 ReturnError{ERROR:Errors} ::= SEQUENCE {
    componentID               [PRIVATE 15] IMPLICIT OCTET STRING(SIZE (1))
                                 (CONSTRAINED BY {-- must be that of an outstanding operation --}
-                                   ! RejectProblem:returnErrorunrecognisedCorrelationId)
+                                   ! RejectProblem:returnErrorunrecognisedCorrelationID)
                                 (CONSTRAINED BY {-- which returns an error --}
                                    ! RejectProblem:returnErrorunexpectedReturnError),
    errorCode                 ERROR.&errorCode({Errors} ! RejectProblem:returnErrorunrecognisedError)
