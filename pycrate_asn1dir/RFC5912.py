@@ -5180,7 +5180,6 @@ class OCSP_2009:
         'CertStatus',
         'RevokedInfo',
         'UnknownInfo',
-        'CRLReason',
         'ArchiveCutoff',
         'AcceptableResponses',
         'ServiceLocator',
@@ -5219,7 +5218,6 @@ class OCSP_2009:
         'CertStatus',
         'RevokedInfo',
         'UnknownInfo',
-        'CRLReason',
         'ArchiveCutoff',
         'AcceptableResponses',
         'ServiceLocator',
@@ -5610,7 +5608,7 @@ class OCSP_2009:
     #-----< RevokedInfo >-----#
     RevokedInfo = SEQ(name='RevokedInfo', mode=MODE_TYPE)
     _RevokedInfo_revocationTime = TIME_GEN(name='revocationTime', mode=MODE_TYPE)
-    _RevokedInfo_revocationReason = INT(name='revocationReason', mode=MODE_TYPE, tag=(0, TAG_CONTEXT_SPEC, TAG_EXPLICIT), typeref=ASN1RefType(('OCSP-2009', 'CRLReason')), opt=True)
+    _RevokedInfo_revocationReason = ENUM(name='revocationReason', mode=MODE_TYPE, tag=(0, TAG_CONTEXT_SPEC, TAG_EXPLICIT), typeref=ASN1RefType(('PKIX1Implicit-2009', 'CRLReason')), opt=True)
     RevokedInfo._cont = ASN1Dict([
         ('revocationTime', _RevokedInfo_revocationTime),
         ('revocationReason', _RevokedInfo_revocationReason),
@@ -5619,9 +5617,6 @@ class OCSP_2009:
     
     #-----< UnknownInfo >-----#
     UnknownInfo = NULL(name='UnknownInfo', mode=MODE_TYPE)
-    
-    #-----< CRLReason >-----#
-    CRLReason = INT(name='CRLReason', mode=MODE_TYPE)
     
     #-----< ArchiveCutoff >-----#
     ArchiveCutoff = TIME_GEN(name='ArchiveCutoff', mode=MODE_TYPE)
@@ -5845,7 +5840,6 @@ class OCSP_2009:
         _RevokedInfo_revocationReason,
         RevokedInfo,
         UnknownInfo,
-        CRLReason,
         ArchiveCutoff,
         __AcceptableResponses__item__tab,
         ___AcceptableResponses__item__tab_val_Type_0,

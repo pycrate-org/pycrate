@@ -137,7 +137,7 @@ OCSP-2009.KeyHash
 OCSP-2009.CertStatus
 OCSP-2009.RevokedInfo
 OCSP-2009.UnknownInfo
-OCSP-2009.CRLReason
+PKIX1Implicit-2009.CRLReason
 OCSP-2009.ArchiveCutoff
 OCSP-2009.ServiceLocator
 OCSP-2009.CrlID
@@ -243,7 +243,6 @@ PKIX1Implicit-2009.id-ce-issuingDistributionPoint
 PKIX1Implicit-2009.IssuingDistributionPoint
 PKIX1Implicit-2009.id-ce-deltaCRLIndicator
 PKIX1Implicit-2009.id-ce-cRLReasons
-PKIX1Implicit-2009.CRLReason
 PKIX1Implicit-2009.id-ce-certificateIssuer
 PKIX1Implicit-2009.id-ce-holdInstructionCode
 PKIX1Implicit-2009.holdInstruction
