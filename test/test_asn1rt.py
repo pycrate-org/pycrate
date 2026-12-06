@@ -2947,6 +2947,7 @@ I5 ::= IA5String
 Sub ::= CHOICE { imsi [0] OCTET STRING (SIZE (3..8)), msisdn [1] OCTET STRING }
 SO ::= SET OF INTEGER
 SX ::= SET { a [20] BOOLEAN, ..., z [10] INTEGER OPTIONAL }
+NB ::= BIT STRING { a(0), b(2) }
 END''', 'Test-Asn1rt-Ber')
     return GLOBAL.MOD['Test-Asn1rt-Ber']
 
@@ -3160,6 +3161,18 @@ END''', 'Test-Asn1rt-Der-SetCho')
     assert( Mod.A.to_cer() == Mod.A.to_cer_ws() == unhexlify('3180850103a18082010200008301010000') )
     # in DER, b [1], a [3], then e with the tag [5] of g
     assert( Mod.A.to_der() == Mod.A.to_der_ws() == unhexlify('310ba103820102830101850103') )
+
+
+def test_der_named_bits():
+    # CER / DER BIT STRING with named bits without trailing 0 bits (#79)
+    Mod = _load_ber_mod()
+    NB = Mod['NB']
+    for val, der in (((0xa0, 8), '030205a0'), ((0, 8), '030100'), ((1, 1), '03020780')):
+        NB.set_val(val)
+        assert( NB.to_der() == NB.to_der_ws() == unhexlify(der) )
+        assert( NB.to_cer() == NB.to_cer_ws() == unhexlify(der) )
+    NB.set_val((0xa0, 8))
+    assert( NB.to_ber() == unhexlify('030200a0') )
 
 
 def test_perf_asn1rt():
