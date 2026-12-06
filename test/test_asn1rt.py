@@ -3082,6 +3082,18 @@ def test_ber_codec_restore():
         assert( ASN1CodecBER.ENC_TIME_CANON is False )
 
 
+def test_ber_encode_tlv():
+    # generic TLV encoder with an indefinite length (#151)
+    ASN1CodecBER.ENC_LUNDEF = True
+    try:
+        assert( pack_val(*ASN1CodecBER.encode_tlv(0, 16, b'\x02\x01\x05', pc=1))[0] == \
+                unhexlify('30800201050000') )
+        assert( ASN1CodecBER.encode_tlv_ws(0, 16, b'\x02\x01\x05', pc=1).to_bytes() == \
+                unhexlify('30800201050000') )
+    finally:
+        ASN1CodecBER.ENC_LUNDEF = False
+
+
 def test_perf_asn1rt():
     
     _load_rt_base()
