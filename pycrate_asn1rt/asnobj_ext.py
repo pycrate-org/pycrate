@@ -179,7 +179,13 @@ Single value: Python 2-tuple
             if self._TAB_LUT and self._const_tab and self._const_tab_at:
                 # collect all types from the table constraint
                 assert( hasattr(self, '_const_tab_id') )
-                for O in self._const_tab(self._const_tab_id)[::-1]:
+                if isinstance(self._const_tab_id, tuple):
+                    tab_objs = [self._get_tab_field(v) for v in \
+                                self._const_tab._val.root + (self._const_tab._val.ext or []) \
+                                if self._has_tab_field(v)]
+                else:
+                    tab_objs = self._const_tab(self._const_tab_id)
+                for O in tab_objs[::-1]:
                     if O._typeref is not None:
                         # put both complete module ref, and obj-only ref
                         const_tr[O._typeref.called] = O

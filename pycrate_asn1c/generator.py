@@ -924,7 +924,12 @@ class PycrateGenerator(_Generator):
                 self.wrl('{0}._const_tab_at = {1!r}'.format(Obj._pyname, tuple(Const['at'])))
             # define the table object identifier
             try:
-                self.wrl('{0}._const_tab_id = {1}'.format(Obj._pyname, repr(Obj._typeref.ced_path[-1])))
+                if len(Obj._typeref.ced_path) > 1:
+                    # field selected through link fields, e.g. C.&obj.&Type
+                    tab_id = tuple(Obj._typeref.ced_path)
+                else:
+                    tab_id = Obj._typeref.ced_path[-1]
+                self.wrl('{0}._const_tab_id = {1}'.format(Obj._pyname, repr(tab_id)))
             except:
                 logger.warning('{0}.{1}: unavailable table constraint ident, not compiling it'.format(self._mod_name, Obj._name))
                 self.wrl('{0}._const_tab_id = None')

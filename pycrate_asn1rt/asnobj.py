@@ -423,6 +423,27 @@ class ASN1Obj(Element):
                     raise(ASN1ObjErr('{0}: value out of table constraint, {1!r}'\
                           .format(self.fullname(), val)))
     
+    def _get_tab_field(self, claval):
+        # _const_tab_id can be a tuple, when the field is selected through
+        # link fields (X.681 13.2 b) and 14.1), e.g. C.&obj.&Type
+        if isinstance(self._const_tab_id, tuple):
+            for name in self._const_tab_id:
+                try:
+                    claval = claval[name]
+                except (TypeError, IndexError):
+                    raise(KeyError(name))
+            return claval
+        else:
+            return claval[self._const_tab_id]
+    
+    def _has_tab_field(self, claval):
+        try:
+            self._get_tab_field(claval)
+        except KeyError:
+            return False
+        else:
+            return True
+    
     def _get_tab_obj(self):
         ret = (CLASET_NONE, None)
         try:
@@ -431,11 +452,11 @@ class ASN1Obj(Element):
         except Exception:
             return ret
         cla_val_type, cla_val = self._const_tab.get(IndIdent, IndVal)
-        if cla_val_type == CLASET_UNIQ and self._const_tab_id in cla_val:
-            return (CLASET_UNIQ, cla_val[self._const_tab_id])
+        if cla_val_type == CLASET_UNIQ and self._has_tab_field(cla_val):
+            return (CLASET_UNIQ, self._get_tab_field(cla_val))
         elif cla_val_type == CLASET_MULT:
             # filter cla_val for the given tab_id
-            cla_val = [val[self._const_tab_id] for val in cla_val if self._const_tab_id in val]
+            cla_val = [self._get_tab_field(val) for val in cla_val if self._has_tab_field(val)]
             if len(cla_val) > 1:
                 return (CLASET_MULT, cla_val)
             elif cla_val:
@@ -455,7 +476,7 @@ class ASN1Obj(Element):
                   .format(self.fullname(), IndVal, IndIdent)))
         else:
             try:
-                return claval[self._const_tab_id]
+                return self._get_tab_field(claval)
             except KeyError:
                 raise(ASN1ObjErr('{0}: non-existent ident {1} within table constraint value'\
                       .format(self.fullname(), self._const_tab_id)))
@@ -474,7 +495,7 @@ class ASN1Obj(Element):
             ret = []
             for claval in clavals:
                 try:
-                    ret.append( claval[self._const_tab_id] )
+                    ret.append( self._get_tab_field(claval) )
                 except KeyError:
                     pass
             return ret
