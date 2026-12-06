@@ -162,3 +162,16 @@ class TestPFCPFieldLayouts(unittest.TestCase):
                 ie.from_bytes(self.ie(typ, valid))
                 self.assertIsInstance(ie[3], cls)
                 self.assertEqual(ie.to_bytes(), self.ie(typ, valid))
+
+
+class TestPFCPRegressions(unittest.TestCase):
+
+    def test_vlan_tag_pcp_value(self):
+        # issue #238: TS 29.244 8.2.94 / 8.2.95, the PCP value is 3 bits
+        for cls in (P.CTAG, P.STAG):
+            ie = cls()
+            ie.from_bytes(b'\x07\xad\xbc')
+            self.assertEqual((ie['CVID_MSB'].get_val() << 8) | ie['CVID_LSB'].get_val(), 0xabc)
+            self.assertEqual(ie['DEIFlag'].get_val(), 1)
+            self.assertEqual(ie['PCPValue'].get_val(), 5)
+            self.assertEqual(ie.to_bytes(), b'\x07\xad\xbc')
