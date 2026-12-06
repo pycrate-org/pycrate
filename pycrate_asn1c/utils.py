@@ -506,6 +506,61 @@ def scan_for_comments_cstyle(text=''):
     return ret
 
 
+_RE_COMMENT_BANNER = re.compile(r'-{3,}(?:[^-]|-(?!-))*[^-\s](?:[^-]|-(?!-))*-{2,}\s*$')
+
+def scan_for_comments_all(text=''):
+    """
+    returns a list of 2-tuple (start offset, end offset) for each ASN.1 comment
+    found in text, either "--" (X.680 12.6.3) or C-style (X.680 12.6.4, nested)
+    and not within a cstring
+    """
+    ret = []
+    cur, ln = 0, len(text)
+    while cur < ln:
+        c = text[cur]
+        if c == '"':
+            # skip the cstring
+            end = text.find('"', cur+1)
+            while end >= 0 and text[end+1:end+2] == '"':
+                end = text.find('"', end+2)
+            cur = ln if end < 0 else end + 1
+        elif text[cur:cur+2] == '--':
+            start = cur
+            eol = text.find('\n', cur)
+            if eol < 0:
+                eol = ln
+            if not text[cur:eol].strip().strip('-'):
+                # line full of ----------------
+                cur = eol
+            elif _RE_COMMENT_BANNER.match(text[cur:eol]):
+                # banner line, e.g. ---- section ----
+                # WNG: as per X.680 12.6.3, this is an empty comment, followed
+                # by lexical items and another empty comment ; such lines are
+                # however common in hand-written modules, and are handled as
+                # a single comment when hyphens are closing the line
+                cur = eol
+            else:
+                end = text.find('--', cur+2, eol)
+                cur = eol if end < 0 else end + 2
+            ret.append((start, cur))
+        elif text[cur:cur+2] == '/*':
+            start, depth = cur, 1
+            cur += 2
+            while depth and cur < ln:
+                if text[cur:cur+2] == '/*':
+                    depth += 1
+                    cur += 2
+                elif text[cur:cur+2] == '*/':
+                    depth -= 1
+                    cur += 2
+                else:
+                    cur += 1
+            ret.append((start, cur))
+        else:
+            cur += 1
+    return ret
+
+
 def clean_text(text=''):
     """
     processes text to: 
@@ -516,20 +571,8 @@ def clean_text(text=''):
     # WARNING: this routine for text cleanup, as it is applied early in the text
     # processing, may mess up ASN.1 string values
     #
-    # remove comments
-    comments = scan_for_comments(text)
-    if comments:
-        # get the complementary text to comments, to get the text containing
-        # the actual definitions
-        start, defins = 0, []
-        for (so, eo) in comments:
-            defins.append( text[start:so] )
-            start = eo
-        defins.append( text[start:len(text)] )
-        text = ''.join(defins)
-    #
-    # remove C-style comments
-    comments = scan_for_comments_cstyle(text)
+    # remove comments (both -- and C-style, in a single pass)
+    comments = scan_for_comments_all(text)
     if comments:
         start, defins = 0, []
         for (so, eo) in comments:
