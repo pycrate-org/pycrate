@@ -2777,7 +2777,8 @@ Virtual parent for any ASN.1 *String object
             if ((self._const_sz.rdyn == 0) and (self._const_sz._ev is None) \
             and (self._clen is not None)):
                 # Fixed size
-                b_len = round_p2(self._clen) * self._const_sz.lb
+                # each character on an integral number of octets (X.696 27.1)
+                b_len = 8 * ((self._clen + 7) // 8) * self._const_sz.lb
                 self._val = self._decode_oer_cont(char.get_bytes(b_len))
                 return
         except AttributeError:
@@ -2792,7 +2793,8 @@ Virtual parent for any ASN.1 *String object
             if ((self._const_sz.rdyn == 0) and (self._const_sz._ev is None) \
             and (self._clen is not None)):
                 # Fixed size
-                b_len = round_p2(self._clen) * self._const_sz.lb
+                # each character on an integral number of octets (X.696 27.1)
+                b_len = 8 * ((self._clen + 7) // 8) * self._const_sz.lb
                 buf = Buf('V', bl=b_len)
                 buf._from_char(char)
                 self._struct = Envelope(self._name, GEN=(buf,))
