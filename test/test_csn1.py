@@ -628,6 +628,20 @@ def test_csn1dir_generator_psi3_quater():
     assert( '_3g_neighbour_cells_description_struct' in objs )
 
 
+def test_csn1dir_ipa_rest_octets():
+    # issue #100: TS 44.018 10.5.2.78, the TN and frequency fields belong to the assignment structs
+    from pycrate_csn1dir import ipa_rest_octets as m
+    s = m.ipa_uplink_assignment_struct.clone()
+    s.from_bytes(unhexlify('50'))
+    assert( s.get_val() == [[], '0', 5, ['0']] )
+    s = m.ipa_downlink_assignment_struct.clone()
+    s.from_bytes(unhexlify('34'))
+    assert( s.get_val() == [[], '0', ['0'], 1, 5, ['0']] )
+    o = m.ipa_rest_octets.clone()
+    o.from_bytes(unhexlify('a8' + '2b' * 18))
+    assert( o.get_val()[:4] == [['1', [[], '0', 5, ['0']]], ['0'], ['0'], ['L']] )
+
+
 def test_perf_csn1():
     
     print('[+] CSN.1 MS network capability decoding and re-encoding')

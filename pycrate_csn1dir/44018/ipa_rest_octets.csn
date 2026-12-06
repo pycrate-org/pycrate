@@ -22,14 +22,24 @@
 		< USF: bit (3) > 
 		< EGPRS_CHANNEL_CODING_COMMAND : bit (4) >
 		< Radio Access Capabilities Request: bit (1) >
-	} ** 0;				--Repeated as many times as necessary, once for each addressed device
+	} ** 0				--Repeated as many times as necessary, once for each addressed device
+	< TN : bit (3) >
+	{ 0					--'0' indicates that BCCH frequency shall be used
+	| 1	< Frequency Parameters : < Frequency Parameters IE > >
+	};
 
 < IPA Downlink Assignment struct> ::=
 	{ 1	< TLLI : bit (32) >
 		< TFI_ASSIGNMENT : bit (5) >
 		< GAMMA : bit (5) >
 		{ 0 |1 < TIMING_ADVANCE_VALUE : bit (6) > }
-	} ** 0;				--Repeated as many times as necessary, limited by the space in the message
+	} ** 0				--Repeated as many times as necessary, limited by the space in the message
+	{ 0 | 1	< LINK_QUALITY_MEASUREMENT_MODE: bit (2) > }
+	< RLC_MODE : bit >
+	< TN : bit (3) >
+	{ 0					--'0' indicates that BCCH frequency shall be used
+	| 1	< Frequency Parameters : < Frequency Parameters IE > >
+	};
 
 <IPA Single Block Uplink Assignment struct> ::=
 	{ 1 < Random Reference : bit (11) >
@@ -37,5 +47,9 @@
 		< GAMMA : bit (5) >
 		< TIMING_ADVANCE_VALUE : bit (6) >
 		< STARTING_TIME_OFFSET: bit (6) > 
-	} ** 0;				--Repeated as many times as necessary, limited by the space in the message
+	} ** 0				--Repeated as many times as necessary, limited by the space in the message
+	< TN : bit (3) >
+	{ 0					--'0' indicates that BCCH frequency shall be used
+	| 1	< Frequency Parameters : < Frequency Parameters IE > >
+	};
 
