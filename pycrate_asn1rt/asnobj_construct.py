@@ -43,6 +43,25 @@ from .codecs  import _with_json
 # CHOICE
 #------------------------------------------------------------------------------#
 
+def _is_val_def(Comp, val):
+    """returns True if val is the DEFAULT value of Comp, SET OF values being
+    unordered (X.680 3.8.73)
+    """
+    if val == Comp._def:
+        return True
+    elif Comp.TYPE == TYPE_SET_OF and isinstance(val, list) \
+    and isinstance(Comp._def, list) and len(val) == len(Comp._def):
+        rest = list(Comp._def)
+        for v in val:
+            if v in rest:
+                rest.remove(v)
+            else:
+                return False
+        return True
+    else:
+        return False
+
+
 class CHOICE(ASN1Obj):
     __doc__ = """
 ASN.1 constructed type CHOICE object
@@ -2174,7 +2193,7 @@ Specific attributes:
         for (ident, Comp) in self._cont.items():
             #
             if ident in self._val:
-                if ASN1CodecBER.ENC_DEF_CANON and self._val[ident] == self._cont[ident]._def:
+                if ASN1CodecBER.ENC_DEF_CANON and _is_val_def(self._cont[ident], self._val[ident]):
                     # the value provided equals the default one
                     # hence will not be encoded
                     logger.info('SEQ._encode_ber_cont_ws: %s.%s, removing value equal to the default one' % (
@@ -2214,7 +2233,7 @@ Specific attributes:
         for (ident, Comp) in self._cont.items():
             #
             if ident in self._val:
-                if ASN1CodecBER.ENC_DEF_CANON and self._val[ident] == self._cont[ident]._def:
+                if ASN1CodecBER.ENC_DEF_CANON and _is_val_def(self._cont[ident], self._val[ident]):
                     # the value provided equals the default one
                     # hence will not be encoded
                     logger.info('SEQ._encode_ber_cont: %s.%s, removing value equal to the default one' % (
@@ -2526,7 +2545,7 @@ Specific attributes:
         # encode root component 1 by 1 in canonical order
         for ident in self._root_canon:
             if ident in self._val:
-                if ASN1CodecBER.ENC_DEF_CANON and self._val[ident] == self._cont[ident]._def:
+                if ASN1CodecBER.ENC_DEF_CANON and _is_val_def(self._cont[ident], self._val[ident]):
                     # the value provided equals the default one
                     # hence will not be encoded
                     logger.info('SET._encode_ber_cont_ws: %s.%s, removing value equal to the default one' % (
@@ -2548,7 +2567,7 @@ Specific attributes:
         if self._ext:
             for ident in self._ext:
                 if ident in self._val:
-                    if ASN1CodecBER.ENC_DEF_CANON and self._val[ident] == self._cont[ident]._def:
+                    if ASN1CodecBER.ENC_DEF_CANON and _is_val_def(self._cont[ident], self._val[ident]):
                         # the value provided equals the default one
                         # hence will not be encoded
                         logger.info('SET._encode_ber_cont_ws: %s.%s, removing value equal to the default one' % (
@@ -2588,7 +2607,7 @@ Specific attributes:
         # encode root component 1 by 1 in canonical order
         for ident in self._root_canon:
             if ident in self._val:
-                if ASN1CodecBER.ENC_DEF_CANON and self._val[ident] == self._cont[ident]._def:
+                if ASN1CodecBER.ENC_DEF_CANON and _is_val_def(self._cont[ident], self._val[ident]):
                     # the value provided equals the default one
                     # hence will not be encoded
                     logger.info('SET._encode_ber_cont: %s.%s, removing value equal to the default one' % (
@@ -2610,7 +2629,7 @@ Specific attributes:
         if self._ext:
             for ident in self._ext:
                 if ident in self._val:
-                    if ASN1CodecBER.ENC_DEF_CANON and self._val[ident] == self._cont[ident]._def:
+                    if ASN1CodecBER.ENC_DEF_CANON and _is_val_def(self._cont[ident], self._val[ident]):
                         # the value provided equals the default one
                         # hence will not be encoded
                         logger.info('SET._encode_ber_cont: %s.%s, removing value equal to the default one' % (

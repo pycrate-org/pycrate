@@ -3106,6 +3106,18 @@ def test_der_set_of():
     assert( SO.to_ber() == unhexlify('310d02010302010102020100020102') )
 
 
+def test_der_set_of_default():
+    # SET OF DEFAULT value with its components in another order (#136)
+    Mod = _compile_inline('''Test-Asn1rt-Der-Def DEFINITIONS AUTOMATIC TAGS ::= BEGIN
+Items ::= SEQUENCE { values SET OF OCTET STRING DEFAULT {'02'H, '01'H} }
+ItemSet ::= SET { values SET OF OCTET STRING DEFAULT {'02'H, '01'H} }
+END''', 'Test-Asn1rt-Der-Def')
+    for Obj, buf in ((Mod.Items, b'\x30\x00'), (Mod.ItemSet, b'\x31\x00')):
+        for val in ([b'\x01', b'\x02'], [b'\x02', b'\x01']):
+            assert( Obj.to_der({'values': val}) == Obj.to_der_ws({'values': val}) == buf )
+        assert( Obj.to_der({'values': [b'\x01', b'\x01']}) != buf )
+
+
 def test_perf_asn1rt():
     
     _load_rt_base()
