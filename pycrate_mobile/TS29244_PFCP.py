@@ -3744,7 +3744,7 @@ class _VLANTAG(Envelope):
         Uint('PCP', bl=1),
         Uint('CVID_MSB', bl=4),
         Uint('DEIFlag', bl=1),
-        Uint('PCPValue', bl=1),
+        Uint('PCPValue', bl=3),
         Uint8('CVID_LSB'),
         Buf('ext', val=b'', rep=REPR_HEX)
         )
