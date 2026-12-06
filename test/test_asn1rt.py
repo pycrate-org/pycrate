@@ -2203,6 +2203,64 @@ def test_rt_base():
     _test_rt_base()
 
 
+def test_real():
+    # REAL encodings from X.690 8.5 which pycrate does not produce itself,
+    # but must decode correctly
+    _load_rt_base()
+    Rea01 = GLOBAL.MOD['Test-Asn1rt']['Rea01']
+    for cont, val in (
+        # binary encoding with a scale factor F: N * 2**F * 2**E
+        (b'\xc4\x00\x01', (-2, 2, 0)),
+        (b'\x8c\x00\x01', (8, 2, 0)),
+        # binary encoding in base 8 and 16
+        (b'\x90\x01\x01', (1, 2, 3)),
+        (b'\xa0\x01\x01', (1, 2, 4)),
+        (b'\xa4\xff\x03', (6, 2, -4)),
+        # special values
+        (b'\x40', (1, None, None)),
+        (b'\x41', (-1, None, None)),
+        (b'\x42', (0, None, None)),
+        (b'\x43', (0, None, -1)),
+        ):
+        Rea01.from_aper(bytes((len(cont), )) + cont)
+        assert( Rea01._val == val )
+        Rea01.from_ber(b'\x09' + bytes((len(cont), )) + cont)
+        assert( Rea01._val == val )
+    #
+    # special values are accepted as values and encoded as in X.690 8.5.9
+    for val, cont, jer in (
+        ((1, None, None),  b'\x40', '"INF"'),
+        ((-1, None, None), b'\x41', '"-INF"'),
+        ((0, None, None),  b'\x42', '"NaN"'),
+        ((0, None, -1),    b'\x43', '"-0"'),
+        ):
+        Rea01.set_val(val)
+        assert( Rea01.to_aper() == b'\x01' + cont )
+        assert( Rea01.to_ber() == b'\x09\x01' + cont )
+        if _with_json:
+            assert( Rea01.to_jer() == jer )
+            Rea01.from_jer(jer)
+            assert( Rea01._val == val )
+    #
+    # NR3 encoding of a zero exponent (X.690 11.3.2.6)
+    Rea01.set_val((1, 10, 0))
+    assert( Rea01.to_aper() == b'\x06\x031.E+0' )
+    Rea01.from_aper(b'\x06\x031.E+0')
+    assert( Rea01._val == (1, 10, 0) )
+    #
+    if _with_json:
+        # JER value of a binary REAL with a positive exponent
+        Rea01.set_val((3, 2, 2))
+        assert( Rea01.to_jer() == '12' )
+        # JER float with a fractional part
+        Rea01.from_jer('0.375')
+        assert( Rea01._val == (3, 2, -3) )
+        # JER value of the smallest subnormal double, with a mantissa that
+        # does not fit a double
+        Rea01.set_val(((1<<52) + 1, 2, -1126))
+        assert( Rea01._to_jval() == {'base10Value': '4.9406564584124654e-324'} )
+
+
 def test_rt_recursive():
     # recursive types: encoding an inner value must not overwrite the value
     # of the enclosing one, which is held by the same object
