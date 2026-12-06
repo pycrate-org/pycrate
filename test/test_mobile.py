@@ -635,6 +635,31 @@ def test_nas_ie_from_json_optional():
         assert()
 
 
+def test_nas_cag_info():
+    # issue #45: TS 24.501 9.11.3.18A and 9.11.3.86, CAG information list entries
+    from pycrate_mobile.TS24501_IE import CAGInfoList, ExtCAGInfoList
+    o = CAGInfoList()
+    o.from_bytes(unhexlify('0800f110010000000a'))
+    assert( o.decode() == [{'PLMN': '00101', 'CAGOnly': 1, 'CAGIDList': [10]}] )
+    assert( o.to_bytes() == unhexlify('0800f110010000000a') )
+    for buf, val, addinfo in (
+            ('000800f110010000000a', [{'PLMN': '00101', 'CAGOnly': 1, 'CAGIDList': [10]}], b''),
+            ('000e00f1100d0004000000010002abcd', [{'PLMN': '00101', 'CAGOnly': 1, 'CAGIDList': [1]}], b'\x00\x02\xab\xcd')):
+        o = ExtCAGInfoList()
+        o.from_bytes(unhexlify(buf))
+        assert( o.decode() == val )
+        assert( o[0]['CAGIDAddInfoList'].get_val() == addinfo )
+        assert( o.to_bytes() == unhexlify(buf) )
+    # TS 24.501, table 9.11.3.86.1: superfluous octets at the end of the entry
+    # contents are ignored, the next entry starts after them
+    buf = '000c00f110050004000000aaffff' + '000400f12000'
+    o = ExtCAGInfoList()
+    o.from_bytes(unhexlify(buf))
+    assert( o.decode() == [{'PLMN': '00101', 'CAGOnly': 1, 'CAGIDList': [0xaa]},
+                           {'PLMN': '00102', 'CAGOnly': 0, 'CAGIDList': []}] )
+    assert( o.to_bytes() == unhexlify(buf) )
+
+
 def test_perf_mobile():
     
     print('[+] NAS MO decoding and re-encoding')

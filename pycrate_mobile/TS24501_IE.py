@@ -1607,17 +1607,22 @@ class CAGInfo(Envelope):
     _GEN = (
         Uint8('Len'),
         PLMN(),
+        Uint('spare', bl=7, rep=REPR_HEX),
+        Uint('CAGOnly', val=0, bl=1, dic={
+            0 : 'UE allowed to access 5GS via non-CAG cells',
+            1 : 'UE not allowed to access 5GS via non-CAG cells'}),
         Array('CAGIDList', GEN=Uint32('CAGID', rep=REPR_HEX))
         )
     
     def __init__(self, *args, **kwargs):
         Envelope.__init__(self, *args, **kwargs)
-        self[0].set_valauto(lambda: 3 + self[2].get_len())
-        self[2].set_blauto(lambda: (self[0].get_val()-3)<<3)
+        self[0].set_valauto(lambda: 4 + self[4].get_len())
+        self[4].set_blauto(lambda: (self[0].get_val()-4)<<3)
     
     def decode(self):
         return {
             'PLMN'      : self['PLMN'].decode(),
+            'CAGOnly'   : self['CAGOnly'].get_val(),
             'CAGIDList' : self['CAGIDList'].get_val()
             }
 
@@ -2755,19 +2760,47 @@ class RegistrationWaitRange(Envelope):
 
 class ExtCAGInfo(Envelope):
     _GEN = (
-        Uint8('Len'),
+        Uint16('Len'),
         PLMN(),
-        Uint('spare', bl=7, rep=REPR_HEX),
+        Uint('spare', bl=4, rep=REPR_HEX),
+        Uint('CAILI', bl=1, dic={
+            0 : 'CAG-ID with additional information list absent',
+            1 : 'CAG-ID with additional information list present'}),
+        Uint('LCI', bl=1, dic={
+            0 : 'Length of CAG-ID without additional information list absent',
+            1 : 'Length of CAG-ID without additional information list present'}),
+        Uint('spare', bl=1),
         Uint('CAGOnly', val=0, bl=1, dic={
             0 : 'UE allowed to access 5GS via non-CAG cells',
             1 : 'UE not allowed to access 5GS via non-CAG cells'}),
-        Array('CAGIDList', GEN=Uint32('CAGID', rep=REPR_HEX))
+        Uint16('CAGIDListLen'),
+        Array('CAGIDList', GEN=Uint32('CAGID', rep=REPR_HEX)),
+        # CAG-ID with additional information list, including its length
+        Buf('CAGIDAddInfoList', val=b'', rep=REPR_HEX),
+        # superfluous octets at the end of the entry contents, to be ignored
+        # (kept within CAGIDAddInfoList when this one is present)
+        Buf('ext', val=b'', rep=REPR_HEX)
         )
     
     def __init__(self, *args, **kwargs):
         Envelope.__init__(self, *args, **kwargs)
-        self[0].set_valauto(lambda: 4 + self[4].get_len())
-        self[4].set_blauto(lambda: (self[0].get_val()-4)<<3)
+        self[0].set_valauto(lambda: 4 + self[7].get_len() + self[8].get_len() + self[9].get_len() + self[10].get_len())
+        self[7].set_transauto(lambda: False if self[4].get_val() else True)
+        self[7].set_valauto(lambda: self[8].get_len())
+        self[8].set_blauto(self._get_cagidlist_bl)
+        self[9].set_transauto(lambda: False if self[3].get_val() else True)
+        self[9].set_blauto(lambda: (self[0].get_val() - 4 - self[7].get_len() - self[8].get_len())<<3)
+        self[10].set_transauto(lambda: True if self[3].get_val() else False)
+        self[10].set_blauto(lambda: (self[0].get_val() - 4 - self[7].get_len() - self[8].get_len())<<3)
+    
+    def _get_cagidlist_bl(self):
+        if self[4].get_val():
+            return self[7].get_val()<<3
+        elif self[3].get_val():
+            # CAG-IDs without additional information are then not provided
+            return 0
+        else:
+            return (self[0].get_val()-4)<<3
     
     def decode(self):
         return {
