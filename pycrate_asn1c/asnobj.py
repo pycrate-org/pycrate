@@ -4037,7 +4037,7 @@ class ASN1Obj(object):
             self._parse_const_containing(const)
         elif m.group(9):
             # ENCODED BY
-            self._parse_const_encodedby(const)
+            self._parse_const_encodeby(const)
         elif m.group(10):
             # CONSTRAINED BY
             self._parse_const_userconst(const)
@@ -4664,11 +4664,26 @@ class ASN1Obj(object):
     def _parse_const_encodeby(self, const):
         const_index = len(self._const)
         self._const.append(const)
-        const['type'] = CONST_ENCODEBY
+        const['type'] = CONST_ENCODE_BY
         const['keys'] = ['enc']
         const['enc'] = None
-        # TODO
-        logger.info('{0}.{1}, unprocessed ENCODE BY constraint'.format(GLOBAL.COMP['NS']['mod'], self.fullname()))
+        # X.682 11.1: standalone ENCODED BY Value, the value being an OID
+        if self._type not in (TYPE_OCT_STR, TYPE_BIT_STR):
+            raise(ASN1ProcTextErr('{0}: ENCODED BY constraint on {1}'\
+                  .format(self.fullname(), self._type)))
+        text_enc = const['text'][10:].strip()
+        ObjProxy = ASN1Obj(name='_enc_{0}'.format(self._name),
+                           mode=MODE_VALUE,
+                           type=TYPE_OID)
+        _path_ext(['const', const_index, 'enc'])
+        _path_stack(['val'])
+        ObjProxy.parse_value(text_enc)
+        assert( ObjProxy._val is not None )
+        _path_pop()
+        _path_trunc(3)
+        const['enc'] = ObjProxy._val
+        if ObjProxy._ref:
+            self._ref.update( ObjProxy._ref )
     
     def _parse_const_userconst(self, const):
         const_index = len(self._const)

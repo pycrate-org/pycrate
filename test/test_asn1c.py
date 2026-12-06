@@ -114,3 +114,14 @@ END'''))
 R ::= REAL (0<..<10)
 END''').M
         self.assertFalse(m.R._const_val._rr[0].ub_incl)
+
+    def test_standalone_encoded_by(self):
+        # issue 72: X.682 11.1, standalone ENCODED BY contents constraint
+        _gen('''M DEFINITIONS ::= BEGIN
+enc OBJECT IDENTIFIER ::= { 1 2 3 }
+T ::= OCTET STRING (ENCODED BY enc)
+U ::= OCTET STRING (ENCODED BY {1 2 4})
+END''')
+        T = GLOBAL.MOD['M']['T']
+        self.assertEqual(T._const[0]['enc'], [1, 2, 3])
+        self.assertEqual(GLOBAL.MOD['M']['U']._const[0]['enc'], [1, 2, 4])
