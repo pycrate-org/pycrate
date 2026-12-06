@@ -6164,16 +6164,16 @@ class ASN1Obj(object):
                 ub_incl = True
             self.select_set(_path_cur(), ra)
             # set value to boundaries
-            if self._type != TYPE_INT or text_lb != 'MIN':
-                # keeps None for lb for TYPE_INT
+            if self._type not in (TYPE_INT, TYPE_REAL) or text_lb != 'MIN':
+                # keeps None for lb for TYPE_INT, MINUS-INFINITY for TYPE_REAL
                 _path_ext(['lb'])
                 rest = self.parse_value(text_lb)
                 _path_trunc(1)
                 if rest:
                     raise(ASN1ProcTextErr('{0}: invalid range lower bound, {1}'\
                           .format(self.fullname(), text_lb)))
-            if self._type != TYPE_INT or text_ub != 'MAX':
-                # keeps None for ub for TYPE_INT
+            if self._type not in (TYPE_INT, TYPE_REAL) or text_ub != 'MAX':
+                # keeps None for ub for TYPE_INT, PLUS-INFINITY for TYPE_REAL
                 _path_ext(['ub'])
                 text = self.parse_value(text_ub)
                 _path_trunc(1)
