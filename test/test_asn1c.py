@@ -765,3 +765,35 @@ END''').M
         self.assertTrue(_compile_fails('''M DEFINITIONS ::= BEGIN
 P{Payload} ::= Payload
 END'''))
+
+    def test_param_objset_formal_in_objset(self):
+        # issue 196: X.683 8.3 c), object set formal parameters within a
+        # parameterized object set, X.681 12.5 for the extension marker
+        hdr = '''M DEFINITIONS ::= BEGIN
+C ::= CLASS { &id INTEGER UNIQUE, &Type }
+Closed C ::= { { &id 1, &Type INTEGER } }
+E C ::= { { &id 7, &Type INTEGER }, ... }
+'''
+        m = _gen(hdr + '''One{C:A} C ::= { A }
+Use ::= SEQUENCE { id C.&id ({One{{E}}}), value C.&Type ({One{{E}}}{@.id}) }
+END''').M
+        tab = m.Use._cont['value']._const_tab
+        self.assertEqual([o['id'] for o in tab._val.root], [7])
+        self.assertEqual(tab._val.ext, [])
+        # X.680 51.3.3: unlike an object set, a set of values does not pass
+        # its extension marker on (3 in UPER: 3 bits, no extension bit)
+        m = _gen('''M DEFINITIONS ::= BEGIN
+V INTEGER ::= { 1..5, ... }
+P{INTEGER:Set} ::= INTEGER (Set)
+T ::= P{{V}}
+T2 ::= P{{1..5, ...}}
+T3 ::= P{{1..5, ..., 7}}
+END''').M
+        for T in (m.T, m.T2, m.T3):
+            self.assertEqual(T.to_uper(3), b'\x40')
+        m = _gen(hdr + '''Join{C:A,C:B} C ::= { A | B }
+Use ::= SEQUENCE { id C.&id ({Join{{Closed},{E}}}), value C.&Type ({Join{{Closed},{E}}}{@.id}) }
+END''').M
+        tab = m.Use._cont['value']._const_tab
+        self.assertEqual(sorted(o['id'] for o in tab._val.root), [1, 7])
+        self.assertEqual(tab._val.ext, [])

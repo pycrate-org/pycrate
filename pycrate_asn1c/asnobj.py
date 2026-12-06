@@ -2681,7 +2681,10 @@ class ASN1Obj(object):
                     if v not in val[dom]:
                         val[dom].append(v)
             #
-            if objval['ext']:
+            if objval['ext'] is not None and \
+            ObjProxy._type in (TYPE_CLASS, TYPE_TYPEIDENT, TYPE_ABSSYNT):
+                # only an object set passes its extension marker and extensions
+                # on (X.681 12.5), a set of values does not (X.680 51.3.3, 52.4)
                 if val['ext'] is None:
                     val['ext'] = []
                 for v in objval['ext']:
