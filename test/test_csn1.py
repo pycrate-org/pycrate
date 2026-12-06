@@ -745,6 +745,15 @@ def test_csn1dir_rcvnpdunumlist_padding():
     assert( o.get_val() == [[5, 16, ['', [6, 17, ['', [7, 18, []]]]]], ['0000']] )
 
 
+def test_csn1dir_psi6_terminator():
+    # issue #223: TS 44.060 11.2.23a, the list terminator is 3 spare bits and 00000
+    from pycrate_csn1dir.psi6_message_content import psi6_message_content
+    term = psi6_message_content._list[4]._list[1].clone()
+    term.from_bytes(unhexlify('e0'))
+    assert( term.get_val() == [[1, 1, 1], '00000'] )
+    assert( term.to_bytes() == unhexlify('e0') )
+
+
 def test_perf_csn1():
     
     print('[+] CSN.1 MS network capability decoding and re-encoding')
