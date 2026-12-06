@@ -210,3 +210,19 @@ class TestPFCPRegressions(unittest.TestCase):
         self.assertEqual([msg[0]['Type'].get_val() for msg, _ in ret], [52, 54])
         self.assertEqual([msg[0]['SEID'].get_val() for msg, _ in ret], [1, 1])
         self.assertEqual(b''.join([msg.to_bytes() for msg, _ in ret]), smr + sdr)
+
+    def test_remote_gtpu_peer_recovery_timestamp(self):
+        # issue #245: TS 29.244 8.2.70, RTS flag and Recovery Timestamp
+        val = bytes([0x12, 192, 0, 2, 1, 0xEC, 0x8D, 0x7A, 0x00])
+        ie = P.RemoteGTPUPeer()
+        ie.from_bytes(val)
+        self.assertEqual(ie['RTS'].get_val(), 1)
+        self.assertEqual(ie['RecoveryTimestamp'].get_val(), 0xec8d7a00)
+        self.assertEqual(ie['ext'].get_val(), b'')
+        self.assertEqual(ie.to_bytes(), val)
+        with self.assertRaises(PycrateErr):
+            P.RemoteGTPUPeer().from_bytes(val[:5])
+        ie = P.RemoteGTPUPeer()
+        ie.from_bytes(b'\x02' + val[1:5])
+        self.assertTrue(ie['RecoveryTimestamp'].get_trans())
+        self.assertEqual(ie.to_bytes(), b'\x02' + val[1:5])
