@@ -672,6 +672,20 @@ def test_csn1dir_dtm_ho_ps_rr2_trunc():
     assert( ie.bin() == format(0x0000000000000000210000000002046700 >> 5, '0131b') )
 
 
+def test_csn1dir_si18_container_count():
+    # issue #144: TS 44.018 10.5.2.37h, NR_OF_CONTAINER_OCTETS 31 takes the remaining
+    # octets and 0 ends the list of Non-GSM messages
+    from pycrate_csn1dir.si_18_rest_octets import si_18_rest_octets
+    o = si_18_rest_octets.clone()
+    o.from_bytes(unhexlify('003f' + '2b' * 18))
+    assert( o.get_val()[4] == [[1, 31, [0x2b] * 18]] )
+    assert( o.to_bytes() == unhexlify('003f' + '2b' * 18) )
+    o = si_18_rest_octets.clone()
+    o.from_bytes(unhexlify('0022aabb00' + '2b' * 15))
+    assert( o.get_val()[4] == [[1, 2, [0xaa, 0xbb]]] )
+    assert( o.to_bytes() == unhexlify('0022aabb00' + '2b' * 15) )
+
+
 def test_perf_csn1():
     
     print('[+] CSN.1 MS network capability decoding and re-encoding')
