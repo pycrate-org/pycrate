@@ -1,0 +1,14 @@
+-- extension additions whose alignment depends on the extension bitmap,
+-- for testing PER encoding in pycrate_asn1rt
+
+Test-Asn1rt-Ext DEFINITIONS AUTOMATIC TAGS ::=
+BEGIN
+
+  Ext01 ::= SEQUENCE {
+    bst BIT STRING (SIZE (22..32)),
+    ...,
+    int1 INTEGER (0..255) OPTIONAL,
+    int2 INTEGER (0..255) OPTIONAL
+    }
+
+END
