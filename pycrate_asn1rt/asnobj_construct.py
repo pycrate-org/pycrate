@@ -2536,76 +2536,35 @@ Specific attributes:
         except Exception as err:
             raise(ASN1BERDecodeErr(err))
 
-    def _encode_ber_cont_ws(self):
-        TLV, val_ids = [], list(self._val.keys())
-        if ASN1CodecBER.ENC_LUNDEF:
-            lval = -1
+    def _get_ber_canon_tag(self, ident):
+        # tag used for ordering the component in CER / DER (X.680 8.6)
+        Comp, val = self._cont[ident], self._val[ident]
+        if ASN1CodecBER.ENC_LUNDEF and not Comp._tagc and Comp.TYPE == TYPE_CHOICE:
+            # CER (the canonical encoding with indefinite lengths): for an
+            # untagged CHOICE, the smallest tag in that CHOICE or any untagged
+            # CHOICE nested within (X.690 9.3)
+            return min(Comp._cont_tags.keys())
+        # DER: for an untagged CHOICE, the tag of the alternative being
+        # encoded (X.690 10.3)
+        while not Comp._tagc and Comp.TYPE == TYPE_CHOICE and \
+        isinstance(val, tuple) and val[0] in Comp._cont:
+            Comp, val = Comp._cont[val[0]], val[1]
+        if Comp._tagc:
+            return Comp._tagc[0]
+        elif Comp.TYPE == TYPE_CHOICE:
+            return min(Comp._cont_tags.keys())
         else:
-            lval = 0
-        # encode root component 1 by 1 in canonical order
-        for ident in self._root_canon:
-            if ident in self._val:
-                if ASN1CodecBER.ENC_DEF_CANON and _is_val_def(self._cont[ident], self._val[ident]):
-                    # the value provided equals the default one
-                    # hence will not be encoded
-                    logger.info('SET._encode_ber_cont_ws: %s.%s, removing value equal to the default one' % (
-                                self.fullname(), ident))
-                    del self._val[ident]
-                else:
-                    # component to be encoded
-                    Comp = self._cont[ident]
-                    _par = Comp._parent
-                    Comp._parent = self
-                    Comp._val = self._val[ident]
-                    comp_tlv = Comp._to_ber_ws()
-                    TLV.append( comp_tlv )
-                    Comp._parent = _par
-                    if lval >= 0:
-                        lval += comp_tlv.get_bl() >> 3
-                val_ids.remove(ident)
-        # encode extended component 1 by 1 in their definition order
-        if self._ext:
-            for ident in self._ext:
-                if ident in self._val:
-                    if ASN1CodecBER.ENC_DEF_CANON and _is_val_def(self._cont[ident], self._val[ident]):
-                        # the value provided equals the default one
-                        # hence will not be encoded
-                        logger.info('SET._encode_ber_cont_ws: %s.%s, removing value equal to the default one' % (
-                                    self.fullname(), ident))
-                        del self._val[ident]
-                    else:
-                        # component to be encoded
-                        Comp = self._cont[ident]
-                        _par = Comp._parent
-                        Comp._parent = self
-                        Comp._val = self._val[ident]
-                        comp_tlv = Comp._to_ber_ws()
-                        TLV.append( comp_tlv )
-                        Comp._parent = _par
-                        if lval >= 0:
-                            lval += comp_tlv.get_bl() >> 3
-                    val_ids.remove(ident)
-        #
-        if val_ids:
-            # encode unknown extended components
-            for ident in val_ids:
-                assert( ident[0:5] == '_ext_' )
-                cl, pc, tval = int(ident[5:6]), int(ident[6:7]), int(ident[7:])
-                comp_tlv = ASN1CodecBER.encode_tlv_ws(cl, tval, self._val[ident], pc=pc)
-                TLV.append( comp_tlv )
-                if lval >= 0:
-                    lval += comp_tlv.get_bl() >> 3
-        #
-        return 1, lval, Envelope('V', GEN=tuple(TLV))
+            return (4, 0)
     
-    def _encode_ber_cont(self):
+    def _encode_ber_cont_comps(self, ws):
+        # returns the list of encoded components
         TLV, val_ids = [], list(self._val.keys())
-        if ASN1CodecBER.ENC_LUNDEF:
-            lval = -1
-        else:
-            lval = 0
-        # encode root component 1 by 1 in canonical order
-        for ident in self._root_canon:
+        # encode root component 1 by 1 in canonical order,
+        # then extended component 1 by 1 in their definition order
+        idents = list(self._root_canon)
+        if self._ext:
+            idents.extend(self._ext)
+        for ident in idents:
             if ident in self._val:
                 if ASN1CodecBER.ENC_DEF_CANON and _is_val_def(self._cont[ident], self._val[ident]):
                     # the value provided equals the default one
@@ -2619,45 +2578,45 @@ Specific attributes:
                     _par = Comp._parent
                     Comp._parent = self
                     Comp._val = self._val[ident]
-                    comp_tlv = Comp._to_ber()
-                    TLV.extend( comp_tlv )
-                    Comp._parent = _par
-                    if lval >= 0:
-                        lval += sum([f[2] for f in comp_tlv]) >> 3
-                val_ids.remove(ident)
-        # encode extended component 1 by 1 in their definition order
-        if self._ext:
-            for ident in self._ext:
-                if ident in self._val:
-                    if ASN1CodecBER.ENC_DEF_CANON and _is_val_def(self._cont[ident], self._val[ident]):
-                        # the value provided equals the default one
-                        # hence will not be encoded
-                        logger.info('SET._encode_ber_cont: %s.%s, removing value equal to the default one' % (
-                                    self.fullname(), ident))
-                        del self._val[ident]
+                    if ws:
+                        comp_tlv = Comp._to_ber_ws()
                     else:
-                        # component to be encoded
-                        Comp = self._cont[ident]
-                        _par = Comp._parent
-                        Comp._parent = self
-                        Comp._val = self._val[ident]
                         comp_tlv = Comp._to_ber()
-                        TLV.extend( comp_tlv )
-                        Comp._parent = _par
-                        if lval >= 0:
-                            lval += sum([f[2] for f in comp_tlv]) >> 3
-                    val_ids.remove(ident)
+                    TLV.append( (self._get_ber_canon_tag(ident), comp_tlv) )
+                    Comp._parent = _par
+                val_ids.remove(ident)
         #
         if val_ids:
             # encode unknown extended components
             for ident in val_ids:
                 assert( ident[0:5] == '_ext_' )
                 cl, pc, tval = int(ident[5:6]), int(ident[6:7]), int(ident[7:])
-                comp_tlv = ASN1CodecBER.encode_tlv(cl, tval, self._val[ident], pc=pc)
-                TLV.extend( comp_tlv )
-                if lval >= 0:
-                    lval += sum([f[2] for f in comp_tlv]) >> 3
+                if ws:
+                    comp_tlv = ASN1CodecBER.encode_tlv_ws(cl, tval, self._val[ident], pc=pc)
+                else:
+                    comp_tlv = ASN1CodecBER.encode_tlv(cl, tval, self._val[ident], pc=pc)
+                TLV.append( ((cl, tval), comp_tlv) )
         #
+        if ASN1CodecBER.ENC_CANON:
+            # CER / DER: all components in the order of their tag (X.690 10.3)
+            TLV.sort(key=lambda t: t[0])
+        return [t[1] for t in TLV]
+    
+    def _encode_ber_cont_ws(self):
+        TLV = self._encode_ber_cont_comps(True)
+        if ASN1CodecBER.ENC_LUNDEF:
+            lval = -1
+        else:
+            lval = sum([comp_tlv.get_bl() for comp_tlv in TLV]) >> 3
+        return 1, lval, Envelope('V', GEN=tuple(TLV))
+    
+    def _encode_ber_cont(self):
+        TLV = self._encode_ber_cont_comps(False)
+        TLV = [f for comp_tlv in TLV for f in comp_tlv]
+        if ASN1CodecBER.ENC_LUNDEF:
+            lval = -1
+        else:
+            lval = sum([f[2] for f in TLV]) >> 3
         return 1, lval, TLV
 
 

@@ -2946,6 +2946,7 @@ N ::= NumericString
 I5 ::= IA5String
 Sub ::= CHOICE { imsi [0] OCTET STRING (SIZE (3..8)), msisdn [1] OCTET STRING }
 SO ::= SET OF INTEGER
+SX ::= SET { a [20] BOOLEAN, ..., z [10] INTEGER OPTIONAL }
 END''', 'Test-Asn1rt-Ber')
     return GLOBAL.MOD['Test-Asn1rt-Ber']
 
@@ -3116,6 +3117,49 @@ END''', 'Test-Asn1rt-Der-Def')
         for val in ([b'\x01', b'\x02'], [b'\x02', b'\x01']):
             assert( Obj.to_der({'values': val}) == Obj.to_der_ws({'values': val}) == buf )
         assert( Obj.to_der({'values': [b'\x01', b'\x01']}) != buf )
+
+
+def test_der_set_ext():
+    # CER / DER SET extension additions sorted with the root components (#94)
+    Mod = _load_ber_mod()
+    SX = Mod['SX']
+    SX.set_val({'a': True, 'z': 1})
+    assert( SX.to_der() == SX.to_der_ws() == unhexlify('31068a01019401ff') )
+    assert( SX.to_cer() == SX.to_cer_ws() == unhexlify('31808a01019401ff0000') )
+    SX.set_val({'a': True, 'z': 1, '_ext_205': b'\x00'})
+    assert( SX.to_der() == SX.to_der_ws() == unhexlify('3109850100 8a01019401ff'.replace(' ', '')) )
+    assert( SX.to_ber() == SX.to_ber_ws() == unhexlify('31099401ff8a0101850100') )
+
+
+def test_der_set_untagged_choice():
+    # DER SET with an untagged CHOICE component, ordered with the tag of the
+    # alternative being encoded (X.690 10.3), found by the Erlang/OTP
+    # cross-check
+    # CER SET with an untagged CHOICE component, ordered with the smallest tag
+    # of the CHOICE (X.690 9.3): here u always comes first, for its tag [1]
+    Mod = _compile_inline('''Test-Asn1rt-Der-SetCho DEFINITIONS IMPLICIT TAGS ::= BEGIN
+S ::= SET { a [2] BOOLEAN, u CHOICE { x [7] BOOLEAN, w CHOICE { y [1] NULL, z [3] BOOLEAN } } }
+A ::= SET { a [3] INTEGER, b [1] CHOICE { c [2] INTEGER, d [4] INTEGER },
+    e CHOICE { f CHOICE { g [5] INTEGER, h [6] INTEGER }, i CHOICE { j [0] INTEGER } } }
+END''', 'Test-Asn1rt-Der-SetCho')
+    for val, der, cer in (
+        ({'a': True, 'u': ('x', True)}, '31068201ff8701ff', '31808701ff8201ff0000'),
+        ({'a': True, 'u': ('w', ('z', True))}, '31068201ff8301ff', '31808301ff8201ff0000'),
+        ({'a': True, 'u': ('w', ('y', 0))}, '310581008201ff', '318081008201ff0000')):
+        Mod.S.set_val(val)
+        assert( Mod.S.to_der() == Mod.S.to_der_ws() == unhexlify(der) )
+        assert( Mod.S.to_cer() == Mod.S.to_cer_ws() == unhexlify(cer) )
+        Mod.S.from_der(unhexlify(der))
+        assert( Mod.S._val == val )
+        Mod.S.from_cer(unhexlify(cer))
+        assert( Mod.S._val == val )
+    # example of X.690 9.3: "the order in which the components of the set are
+    # encoded will always be e, b, a"
+    val = {'a': 1, 'b': ('c', 2), 'e': ('f', ('g', 3))}
+    Mod.A.set_val(val)
+    assert( Mod.A.to_cer() == Mod.A.to_cer_ws() == unhexlify('3180850103a18082010200008301010000') )
+    # in DER, b [1], a [3], then e with the tag [5] of g
+    assert( Mod.A.to_der() == Mod.A.to_der_ws() == unhexlify('310ba103820102830101850103') )
 
 
 def test_perf_asn1rt():
