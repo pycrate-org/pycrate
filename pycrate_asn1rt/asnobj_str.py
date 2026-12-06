@@ -501,7 +501,16 @@ Specific constraints attributes:
                     if ASN1CodecPER.ALIGNED:
                         self._const_cont.from_aper_ws(char)
                     else:
-                        self._const_cont.from_uper_ws(char)
+                        # the contained encoding is not padded (X.691 11.1.3.2):
+                        # it is decoded without the completion of an outermost
+                        # encoding, within the bits of the BIT STRING only
+                        off = char._cur
+                        self._const_cont._from_per_ws(char)
+                        if char._cur == off:
+                            # an empty encoding is a single 0 bit
+                            char.get_uint(1)
+                        if self._const_cont._SAFE_BND:
+                            self._const_cont._safechk_bnd(self._const_cont._val)
                 except Exception:
                     logger.warning('BIT_STR.__from_per_ws_buf: %s, CONTAINING object decoding failed' % self._name)
                     self.__val_from_buf_struct(Buf)
@@ -594,7 +603,16 @@ Specific constraints attributes:
                     if ASN1CodecPER.ALIGNED:
                         self._const_cont.from_aper(char)
                     else:
-                        self._const_cont.from_uper(char)
+                        # the contained encoding is not padded (X.691 11.1.3.2):
+                        # it is decoded without the completion of an outermost
+                        # encoding, within the bits of the BIT STRING only
+                        off = char._cur
+                        self._const_cont._from_per(char)
+                        if char._cur == off:
+                            # an empty encoding is a single 0 bit
+                            char.get_uint(1)
+                        if self._const_cont._SAFE_BND:
+                            self._const_cont._safechk_bnd(self._const_cont._val)
                 except Exception:
                     logger.warning('BIT_STR.__from_per_buf: %s, CONTAINING object decoding failed' % self._name)
                     self.__val_from_buf(buf, bl)
@@ -675,9 +693,17 @@ Specific constraints attributes:
             Cont._val = self._val[1]
             if ASN1CodecPER.ALIGNED:
                 buf = Cont.to_aper_ws()
-            else:
+            elif ASN1CodecPER.ENC_CONT_BSTR_PAD:
                 buf = Cont.to_uper_ws()
-            #Cont._val = None
+            else:
+                # no padding for an encoding contained in a BIT STRING, and an
+                # empty encoding is replaced with a single 0 bit (X.691 11.1.3.2)
+                ASN1CodecPER.ALIGNED = False
+                _struct = Cont._to_per_ws()
+                buf, bl = _struct.to_bytes(), _struct.get_bl()
+                if bl == 0:
+                    return b'\0', 1
+                return buf, bl
             return buf, 8*len(buf)
         else:
             # 2) value is the standard (uint, bit length)
@@ -778,9 +804,16 @@ Specific constraints attributes:
             Cont._val = self._val[1]
             if ASN1CodecPER.ALIGNED:
                 buf = Cont.to_aper()
-            else:
+            elif ASN1CodecPER.ENC_CONT_BSTR_PAD:
                 buf = Cont.to_uper()
-            #Cont._val = None
+            else:
+                # no padding for an encoding contained in a BIT STRING, and an
+                # empty encoding is replaced with a single 0 bit (X.691 11.1.3.2)
+                ASN1CodecPER.ALIGNED = False
+                buf, bl = pack_val(*Cont._to_per())
+                if bl == 0:
+                    return b'\0', 1
+                return buf, bl
             return buf, 8*len(buf)
         else:
             # 2) value is the standard (uint, bit length)

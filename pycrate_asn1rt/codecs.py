@@ -86,6 +86,13 @@ class ASN1CodecPER(ASN1Codec):
     # reproduce encodings from some equipments
     ENC_DEF_SIMPLE = False
     
+    # with UPER, the encoding of a value contained in a BIT STRING is not
+    # padded to an octet boundary, and an empty one is a single 0 bit
+    # (X.691 11.1.3.2);
+    # this enables padding it to an octet boundary anyway, as a top-level
+    # encoding (X.691 11.1.3.1), e.g. to reproduce encodings from some equipments
+    ENC_CONT_BSTR_PAD = False
+    
     # this is used to return default values, even when absent from the transfer syntax
     GET_DEFVAL = True
     
