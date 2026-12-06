@@ -3652,6 +3652,18 @@ class ASN1Obj(object):
         return rest
     
     def __parse_cont_comps(self, comps, parent_type, extgroup=False):
+        if not extgroup:
+            self._at_defer = []
+            self.__parse_cont_comps_all(comps, parent_type)
+            # check table constraint references to components following them
+            at_defer = self._at_defer
+            del self._at_defer
+            for Comp, path, at_name in at_defer:
+                Comp._check_at_path(self, path, at_name)
+        else:
+            self.__parse_cont_comps_all(comps, parent_type, extgroup)
+    
+    def __parse_cont_comps_all(self, comps, parent_type, extgroup=False):
         if not hasattr(self, '_compof_id'):
             self._compof_id = 0
         groupid = 0
@@ -4431,13 +4443,7 @@ class ASN1Obj(object):
                     obj = obj._parent
                 const['at'] = ['..'] * lvl + at_name
                 parent = obj
-            for atn in at_name:
-                if parent is None or parent._cont is None or atn not in parent._cont:
-                    raise(ASN1ProcTextErr(
-                          '{0}: undefined field reference for table constraint, {1}'\
-                          .format(self.fullname(), at_name)))
-                else:
-                    parent = parent._cont[atn]
+            self._check_at_path(parent, at_name, at_name)
         #
         # 5) get exception case "!" optionally
         if text[0:1] == '!':
@@ -4446,6 +4452,20 @@ class ASN1Obj(object):
             logger.info('{0}.{1}, unprocessed table constraint exception'.format(GLOBAL.COMP['NS']['mod'], self.fullname()))
         elif text:
             raise(ASN1ProcTextErr('{0}: remaining text for table constraint, {1}'.format(self.fullname(), text)))
+    
+    def _check_at_path(self, parent, path, at_name):
+        for i, atn in enumerate(path):
+            if parent is not None and parent._cont is not None and atn in parent._cont:
+                parent = parent._cont[atn]
+            elif parent is not None and getattr(parent, '_at_defer', None) is not None:
+                # X.682 10.10: the component referenced can follow the one
+                # being parsed, the check is made once the parent is parsed
+                parent._at_defer.append( (self, path[i:], at_name) )
+                return
+            else:
+                raise(ASN1ProcTextErr(
+                      '{0}: undefined field reference for table constraint, {1}'\
+                      .format(self.fullname(), at_name)))
     
     def _parse_const_size(self, const):
         const_index = len(self._const)

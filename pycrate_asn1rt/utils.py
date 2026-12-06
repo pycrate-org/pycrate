@@ -463,7 +463,7 @@ def match_tag(Obj, tag):
         # Obj is an untagged OPEN / ANY object: this is a bit more tricky again
         if Obj._TAB_LUT and Obj._const_tab and Obj._const_tab_at:
             # a usable table constraint is defined
-            const_obj_type, const_obj = Obj._get_tab_obj()
+            const_obj_type, const_obj = Obj._get_tab_obj_dec()
             if const_obj_type == CLASET_NONE:
                 return 3
             elif const_obj_type == CLASET_UNIQ:

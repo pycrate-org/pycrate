@@ -797,3 +797,46 @@ END''').M
         tab = m.Use._cont['value']._const_tab
         self.assertEqual(sorted(o['id'] for o in tab._val.root), [1, 7])
         self.assertEqual(tab._val.ext, [])
+
+    def test_table_at_later_component(self):
+        # issue 215: X.682 10.10, the AtNotation can reference a component
+        # following the constrained one
+        m = _gen('''LateDirect DEFINITIONS AUTOMATIC TAGS ::= BEGIN
+C ::= CLASS { &id INTEGER UNIQUE, &Type }
+E C ::= { { &id 7, &Type INTEGER } }
+Late ::= SEQUENCE { value C.&Type ({E}{@.id}), id C.&id ({E}) }
+Nested ::= SEQUENCE { s SEQUENCE { v C.&Type ({E}{@..id}) }, id C.&id ({E}) }
+END''').LateDirect
+        m.Late.set_val({'value': ('INTEGER', 5), 'id': 7})
+        m.Late.from_ber(m.Late.to_ber())
+        self.assertEqual(m.Late.get_val(), {'value': ('INTEGER', 5), 'id': 7})
+        # the open type is decoded with the key of the PDU being decoded, not
+        # with the one of the previous PDU ; encodings as per X.691 11.2 and
+        # 13.2 (open type and INTEGER (0..255) on 1 octet), X.690 8.14, X.696
+        m = _gen('''M DEFINITIONS AUTOMATIC TAGS ::= BEGIN
+C ::= CLASS { &id INTEGER UNIQUE, &Type }
+E C ::= { { &id 7, &Type INTEGER (0..255) } | { &id 8, &Type OCTET STRING (SIZE(1)) } }
+Late ::= SEQUENCE { value C.&Type ({E}{@.id}), id C.&id ({E}) }
+END''').M
+        v7 = {'value': ('INTEGER', 65), 'id': 7}
+        v8 = {'value': ('OCTET STRING', b'A'), 'id': 8}
+        for codec, e7, e8 in (
+            ('uper', '01410107', '01410108'),
+            ('aper', '01410107', '01410108'),
+            ('oer',  '01410107', '01410108'),
+            ('ber',  '3008a003020141810107', '3008a003040141810108')):
+            e7, e8 = bytes.fromhex(e7), bytes.fromhex(e8)
+            for ws in ('', '_ws'):
+                dec = getattr(m.Late, 'from_' + codec + ws)
+                for v, e in ((v8, e8), (v7, e7), (v7, e7), (v8, e8)):
+                    dec(e)
+                    self.assertEqual(m.Late.get_val(), v, codec + ws)
+                    self.assertEqual(getattr(m.Late, 'to_' + codec)(), e)
+        for v, e in ((v8, '{"id": 8, "value": "41"}'), (v7, '{"id": 7, "value": 65}')):
+            m.Late.from_jer(e)
+            self.assertEqual(m.Late.get_val(), v)
+        self.assertTrue(_compile_fails('''M DEFINITIONS AUTOMATIC TAGS ::= BEGIN
+C ::= CLASS { &id INTEGER UNIQUE, &Type }
+E C ::= { { &id 7, &Type INTEGER } }
+Late ::= SEQUENCE { value C.&Type ({E}{@.idx}), id C.&id ({E}) }
+END'''))
