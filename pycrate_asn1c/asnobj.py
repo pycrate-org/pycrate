@@ -1253,6 +1253,41 @@ class ASN1Obj(object):
             self._cache['tag'] = tag
             return tag
     
+    def _get_type_untagged(self, local=True):
+        """
+        returns the type of self if it has no specific tag, neither local (when
+        `local' is set) nor inherited, None otherwise
+        
+        an object referenced may not be compiled yet, as ASN.1 has no
+        define-before-use rule: its textual definition is used in this case,
+        and an ASN1ProcLinkErr is raised if it does not enable to conclude
+        """
+        obj, seen = self, set()
+        while True:
+            if obj is not self and not hasattr(obj, 'TYPE'):
+                # object not compiled yet
+                text_def = getattr(obj, '_text_def', '')
+                if text_def[0:1] == '[':
+                    return None
+                m = SYNT_RE_TYPE.match(text_def)
+                if m:
+                    return m.group(1)
+                raise(ASN1ProcLinkErr('{0}: typeref {1} need to be compiled'\
+                      .format(self.fullname(), obj._name)))
+            elif obj._tag is not None and (local or obj is not self):
+                return None
+            seen.add(id(obj))
+            tr = obj._typeref
+            if type(tr) is not ASN1RefType or not isinstance(tr.called, tuple):
+                # native type or reference to a formal parameter
+                return obj._type
+            try:
+                obj = get_asnobj(tr.called[0], tr.called[1])
+            except ASN1Err:
+                return obj._type
+            if id(obj) in seen:
+                return obj._type
+    
     def get_tag_univ(self):
         """
         returns the UNIVERSAL tag of self
@@ -1699,8 +1734,17 @@ class ASN1Obj(object):
         
         returns the rest of the text
         """
+        text_tag = text
         text = self._parse_tag(text)
+        tag_dflt = self._tag is not None and \
+                   re.search(r'(IMPLICIT|EXPLICIT)\s*$',
+                             text_tag[:len(text_tag)-len(text)]) is None and \
+                   GLOBAL.COMP['NS']['tag'] in (TAG_IMPLICIT, TAG_AUTO)
         text = self._parse_type(text)
+        if tag_dflt and isinstance(self._typeref, ASN1RefType) \
+        and isinstance(self._typeref.called, ASN1RefParam):
+            # X.680 31.2.7 c): a tag on an untagged DummyReference is explicit
+            self._tag[2] = TAG_EXPLICIT
         if text:
             text = self._parse_cont(text)
         #
@@ -3262,7 +3306,11 @@ class ASN1Obj(object):
                         while t in t_used:
                             t += 1
                     else:
-                        if Comp._type in (TYPE_CHOICE, TYPE_OPEN):
+                        if Comp._get_type_untagged() in (TYPE_CHOICE, TYPE_OPEN) \
+                        or (isinstance(Comp._typeref, ASN1RefType) and \
+                            isinstance(Comp._typeref.called, ASN1RefParam)):
+                            # X.680 25.10 NOTE 1 and 31.2.7: explicit only for
+                            # untagged CHOICE / OPEN / DummyReference
                             Comp._tag = [t, TAG_CONTEXT_SPEC, TAG_EXPLICIT]
                         else:
                             Comp._tag = [t, TAG_CONTEXT_SPEC, TAG_IMPLICIT]
