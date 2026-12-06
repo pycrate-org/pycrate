@@ -4240,6 +4240,7 @@ class ASN1Obj(object):
         text, text_const = extract_parenth(text)
         if text_const is None:
             return text
+        text_const = norm_set_ops(text_const)
         const = {'text': text_const}
         m = SYNT_RE_CONST_DISPATCH.match(text_const)
         if m is None and text_const[:1] == '(':
@@ -4522,6 +4523,19 @@ class ASN1Obj(object):
         _path_stack(['val'])
         ObjProxy.parse_set(text)
         assert( isinstance(ObjProxy._val, dict) )
+        # X.680 50.1: union of SIZE constraints, e.g. SIZE (1..2) | SIZE (4)
+        while rest[:1] == '|' and rest[1:].strip()[:4] == 'SIZE':
+            rest, text = extract_parenth(rest[1:].strip()[4:].strip())
+            if not text:
+                raise(ASN1ProcTextErr('{0}: invalid SIZE constraint, no size defined, {1}'\
+                      .format(self.fullname(), const['text'])))
+            ObjUnion = ASN1Obj(name=ObjProxy._name, mode=MODE_SET, type=TYPE_INT)
+            ObjUnion.parse_set(text)
+            if ObjUnion._ref or ObjProxy._val['ext'] is not None \
+            or ObjUnion._val['ext'] is not None:
+                raise(ASN1NotSuppErr('{0}: union of SIZE constraints, {1}'\
+                      .format(self.fullname(), const['text'])))
+            ObjProxy._val['root'].extend(ObjUnion._val['root'])
         _path_pop()
         _path_trunc(2)
         #
@@ -6283,7 +6297,7 @@ class ASN1Obj(object):
         # 
         # 1) split the textual values
         try:
-            text_val = extract_set(text)
+            text_val = extract_set(norm_set_ops(text))
             # X.680 50.1 NOTE 3: parenthesized unions of elements
             text_val['root'] = _flatten_parenth_union(text_val['root'])
             if text_val['ext'] is not None:
@@ -6308,34 +6322,7 @@ class ASN1Obj(object):
         if dom == 'ext':
             val['ext'] = []
         for rv in text_val['root']:
-            # configure the current path
-            path_ext = self.__parse_set_comp_path_config(val, dom)
-            # parse each root component
-            if self._type == TYPE_OPEN:
-                rest = self.__parse_set_comp_open(rv, val, dom)
-            else:
-                len_val = len(val[dom])
-                rest = self._parse_set_comp(rv, val, dom)
-                # in case the set component just parsed is a single value,
-                # we need to check for potential deduplication here,
-                # because parse_value() is used and cannot implement such control
-                if len(val[dom]) >= 2 and len(val[dom]) == len_val + 1 \
-                and val[dom][-1] in val[dom][:-1]:
-                    if _DEBUG_SET_VAL:
-                        logger.debug('{0}.{1}, duplicated value in {2} set: {3}'.format(
-                                     GLOBAL.COMP['NS']['mod'], self.fullname(), dom,
-                                     repr(val[dom][-1]).replace('\n', '')))
-                    del val[dom][-1]
-            # 
-            self.__parse_set_comp_path_unconfig(path_ext)
-            val = self.__parse_set_track_val(val)
-            #
-            if rest[:6] == 'EXCEPT':
-                logger.warning('{0}.{1}, ignoring set exclusion, {2}'.format(
-                               GLOBAL.COMP['NS']['mod'], self.fullname(), rest))
-                rest = ''
-            elif rest:
-                raise(ASN1ProcTextErr('{0}: remaining textual set definition, {1}'.format(self.fullname(), rest)))
+            val = self.__parse_set_elem(rv, val, dom, len(text_val['root']) == 1)
         #
         # 4) collect values in the extension domain
         if text_val['ext'] is None:
@@ -6344,34 +6331,85 @@ class ASN1Obj(object):
         if val['ext'] is None:
             val['ext'] = []
         for ev in text_val['ext']:
-            # configure the current path
-            path_ext = self.__parse_set_comp_path_config(val, dom)
-            # parse each extended component
-            if self._type == TYPE_OPEN:
-                rest = self.__parse_set_comp_open(ev, val, dom)
+            val = self.__parse_set_elem(ev, val, dom, False)
+    
+    def __parse_set_elem(self, text, val, dom, single, dedup=True):
+        # parses a single element of a set (i.e. between "|"), followed by
+        # potential intersections ("^") and exclusion ("EXCEPT", X.680 50.1)
+        # single: True when the element is the only one of the root set
+        #
+        len_val = len(val[dom])
+        val, rest = self.__parse_set_comp_cfg(text, val, dom, dedup)
+        excl = []
+        while rest:
+            if rest[:1] == '^':
+                # intersection, the resulting values are dispatched in val
+                vals_a = val[dom][len_val:]
+                val, rest = self.__parse_set_comp_cfg(rest[1:].strip(), val, dom, False)
+                vals_b = val[dom][len_val+len(vals_a):]
+                del val[dom][len_val:]
+                if self.__parse_set_isref(vals_a + vals_b):
+                    raise(ASN1NotSuppErr('{0}: intersection of references in a set, {1}'\
+                          .format(self.fullname(), text)))
+                S = ASN1Set({'root': vals_a, 'ext': None}).intersect(
+                    ASN1Set({'root': vals_b, 'ext': None}))
+                val[dom].extend(S.root)
+            elif rest[:6] == 'EXCEPT':
+                # exclusion, not PER-visible (X.691 10.3.21), the excluded
+                # values are kept apart
+                len_excl = len(val[dom])
+                val, rest = self.__parse_set_comp_cfg(rest[6:].strip(), val, dom, False)
+                vals_b = val[dom][len_excl:]
+                del val[dom][len_excl:]
+                if not single or dom != 'root' or self.__parse_set_isref(vals_b):
+                    logger.warning('{0}.{1}, ignoring set exclusion, EXCEPT {2}'.format(
+                                   GLOBAL.COMP['NS']['mod'], self.fullname(), vals_b))
+                else:
+                    excl.extend(vals_b)
             else:
-                len_val = len(val[dom])
-                rest = self._parse_set_comp(ev, val, dom)
-                # in case the set component just parsed is a single value,
-                # we need to check for potential deduplication here,
-                # because parse_value() is used and cannot implement such control
-                if len(val[dom]) >= 2 and len(val[dom]) == len_val + 1 \
-                and val[dom][-1] in val[dom][:-1]:
-                    if _DEBUG_SET_VAL:
-                        logger.debug('{0}.{1}, duplicated value in {2} set: {3}'.format(
-                                     GLOBAL.COMP['NS']['mod'], self.fullname(), dom,
-                                     repr(val[dom][-1]).replace('\n', '')))
-                    del val[dom][-1]
-            #
-            self.__parse_set_comp_path_unconfig(path_ext)
-            val = self.__parse_set_track_val(val)
-            #
-            if rest[:6] == 'EXCEPT':
-                logger.warning('{0}.{1}, ignoring set exclusion, {2}'.format(
-                               GLOBAL.COMP['NS']['mod'], self.fullname(), rest))
-                rest = ''
-            elif rest:
-                raise(ASN1ProcTextErr('{0}: remaining textual set definition, {1}'.format(self.fullname(), rest)))
+                raise(ASN1ProcTextErr('{0}: remaining textual set definition, {1}'\
+                      .format(self.fullname(), rest)))
+        if excl:
+            val['except'] = excl
+        return val
+    
+    def __parse_set_isref(self, vals):
+        return any([isinstance(v, (ASN1Ref, ASN1Obj)) for v in vals])
+    
+    def __parse_set_comp_cfg(self, text, val, dom, dedup=True):
+        if text[:1] == '(' and self._type != TYPE_OPEN:
+            # X.680 50.5: parenthesized set of elements, its values are all
+            # dispatched in val
+            rest, inner = extract_parenth(text)
+            if inner:
+                inner_val = extract_set(inner)
+                if inner_val['ext'] is not None:
+                    raise(ASN1NotSuppErr('{0}: extension marker within a '\
+                          'parenthesized set, {1}'.format(self.fullname(), text)))
+                for elt in inner_val['root']:
+                    val = self.__parse_set_elem(elt, val, dom, False, dedup)
+                return val, rest.strip()
+        # configure the current path
+        path_ext = self.__parse_set_comp_path_config(val, dom)
+        # parse the component
+        if self._type == TYPE_OPEN:
+            rest = self.__parse_set_comp_open(text, val, dom)
+        else:
+            len_val = len(val[dom])
+            rest = self._parse_set_comp(text, val, dom)
+            # in case the set component just parsed is a single value,
+            # we need to check for potential deduplication here,
+            # because parse_value() is used and cannot implement such control
+            if dedup and len(val[dom]) >= 2 and len(val[dom]) == len_val + 1 \
+            and val[dom][-1] in val[dom][:-1]:
+                if _DEBUG_SET_VAL:
+                    logger.debug('{0}.{1}, duplicated value in {2} set: {3}'.format(
+                                 GLOBAL.COMP['NS']['mod'], self.fullname(), dom,
+                                 repr(val[dom][-1]).replace('\n', '')))
+                del val[dom][-1]
+        #
+        self.__parse_set_comp_path_unconfig(path_ext)
+        return self.__parse_set_track_val(val), rest.strip()
     
     def __parse_set_comp_path_config(self, val, dom):
         _path = [dom, len(val[dom])]
@@ -6612,6 +6650,9 @@ class ASN1Obj(object):
                         path[-1-depth] = len(val)-1
     
     def _parse_value_or_range(self, text):
+        # the value or range ends before a set operator (X.680 50.1)
+        off = find_set_op(text)
+        text, text_op = text[:off].rstrip(), text[off:]
         # check for the range marker ".."
         m = re.search(r'[^.]\.\.[^.]', text)
         if m:
@@ -6680,7 +6721,7 @@ class ASN1Obj(object):
         else:
             text = self.parse_value(text)
         #
-        return text
+        return (text + ' ' + text_op).strip()
     
     def __parse_set_from_const(self, alpha=False):
         # extraction of set of values from constraints of MODE_TYPE object

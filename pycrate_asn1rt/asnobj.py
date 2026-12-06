@@ -215,6 +215,7 @@ class ASN1Obj(Element):
     _val     = None
     
     _const_val    = None
+    _const_val_excl = None
     # _const_sz is only defined for types which can have a SIZE constraint
     #_const_sz     = None
     # _const_alpha is only defined for _String subtypes
@@ -396,6 +397,10 @@ class ASN1Obj(Element):
         self._const_val.ext is None and \
         val not in self._const_val:
             raise(ASN1ObjErr('{0}: {1} value out of constraint, {2!r}'\
+                  .format(self.fullname(), self.TYPE, val)))
+        if self._const_val_excl is not None and val in self._const_val_excl:
+            # X.680 50.1, excluded value
+            raise(ASN1ObjErr('{0}: {1} value excluded by constraint, {2!r}'\
                   .format(self.fullname(), self.TYPE, val)))
         if self._SAFE_BNDTAB and self._const_tab and self._const_tab_at:
             # check val against a constraint defined within the table constraint

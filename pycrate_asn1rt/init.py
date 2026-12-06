@@ -515,6 +515,7 @@ def bind_all_attrs(Obj):
     # _cont, _root, _ext, _root_mand, _root_opt, _ext_ident, _ext_group, cont_tags
     # _const_val, _const_sz, _const_tab, _const_tab_id, _const_tab_at, _const_cont, _const_alpha
     bind_attrs(Obj, '_const_val')
+    bind_attrs(Obj, '_const_val_excl')
     bind_attrs(Obj, '_const_tab', '_const_tab_id', '_const_tab_at')
     if Obj.TYPE == TYPE_INT:
         bind_attrs(Obj, '_cont', '_cont_rev')
