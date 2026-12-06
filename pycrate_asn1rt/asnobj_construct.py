@@ -746,9 +746,8 @@ Specific attributes:
                 ident = "_ext_{0}{1}{2}".format(tag_class, 0, tag)
                 val_bytes, val_struct = ASN1CodecOER.decode_open_type_ws(char)
                 _gen.append(val_struct)
-                val = val_struct.get_val()
                 self._struct = Envelope(self._name, GEN=tuple(_gen))
-                self._val = (ident, val)
+                self._val = (ident, val_bytes)
             else:
                 raise(ASN1OERDecodeErr('CHOICE._from_oer_ws: %s, unknown extension tag %r' \
                       % (self.fullname(), (tag_class, tag))))

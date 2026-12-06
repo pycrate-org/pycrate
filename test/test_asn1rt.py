@@ -4459,3 +4459,17 @@ END''', 'Test-Asn1rt-Def')
             val = {'a': 5, 'b': True}
             getattr(Mod[name], meth)(val)
             assert( val == {'a': 5, 'b': True} ), (name, meth)
+
+
+def test_oer_choice_unk_ext_ws():
+    # OER decoding with structure of an unknown CHOICE extension keeps the
+    # bytes of the open type
+    _compile_inline('''Test-Asn1rt-Oer-Cho DEFINITIONS AUTOMATIC TAGS ::= BEGIN
+CO ::= CHOICE { a INTEGER, ... }
+END''', 'Test-Asn1rt-Oer-Cho')
+    CO = GLOBAL.MOD['Test-Asn1rt-Oer-Cho']['CO']
+    buf = unhexlify('82020103')
+    for meth in ('from_oer', 'from_oer_ws'):
+        getattr(CO, meth)(buf)
+        assert( CO._val == ('_ext_202', b'\x01\x03') )
+        assert( CO.to_oer() == CO.to_oer_ws() == buf )
