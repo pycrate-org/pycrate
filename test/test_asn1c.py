@@ -144,3 +144,41 @@ END''').M
             self.assertTrue(_compile_fails(
                 'M DEFINITIONS ::= BEGIN\nT ::= %s\nEND' % t), t)
         _compile('M DEFINITIONS ::= BEGIN\nT ::= ENUMERATED { a, b(0), ..., c }\nEND')
+
+    def test_alphabet_ranges(self):
+        # issue 88: X.680 51.7, value range in FROM on NumericString
+        # issue 173: open endpoints in FROM ranges
+        # issue 174: MIN / MAX in FROM ranges
+        m = _gen('''M DEFINITIONS ::= BEGIN
+Digits ::= NumericString (FROM ("0".."9"))
+Low ::= NumericString (FROM (MIN.."5"))
+N3 ::= NumericString (FROM (" ".."9"))
+P ::= PrintableString (FROM ("A".."z"))
+P2 ::= PrintableString (FROM ("/"<..<"A"))
+P3 ::= PrintableString (FROM (MIN..MAX))
+Xm ::= IA5String (FROM ("x"..MAX))
+Ex ::= IA5String (FROM ("a"<.."d"))
+Ex2 ::= IA5String (FROM ("a"..<"d"))
+END''').M
+        alpha = lambda T: ''.join(sorted(T._const_alpha.root))
+        self.assertEqual(alpha(m.Digits), '0123456789')
+        # X.680 43.5, 43.6: ranges go over the canonical order of the
+        # characters of the type, 11 for NumericString, 74 for PrintableString
+        self.assertEqual(alpha(m.Low), ' 012345')
+        self.assertEqual(alpha(m.N3), ' 0123456789')
+        self.assertEqual(alpha(m.P), 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz')
+        self.assertEqual(alpha(m.P2), '0123456789:=?')
+        self.assertEqual(len(alpha(m.P3)), 74)
+        # X.691 30.5: "0 5" is 1, 0, 6 on 4 bits with the 11 characters, and
+        # 1, 0, 6 on 3 bits (4 bits in the aligned variant) with the 7 ones of
+        # Low ; "Az" is 0, 51 on 6 bits with the 52 characters of P
+        self.assertEqual(m.N3.to_uper('0 5'), bytes.fromhex('031060'))
+        self.assertEqual(m.N3.to_aper('0 5'), bytes.fromhex('031060'))
+        self.assertEqual(m.Low.to_uper('0 5'), bytes.fromhex('032300'))
+        self.assertEqual(m.Low.to_aper('0 5'), bytes.fromhex('031060'))
+        self.assertEqual(m.P.to_uper('Az'), bytes.fromhex('020330'))
+        self.assertEqual(alpha(m.Xm), 'xyz{|}~\x7f')
+        self.assertEqual(alpha(m.Ex), 'bcd')
+        self.assertEqual(alpha(m.Ex2), 'abc')
+        m.Digits.from_uper(m.Digits.to_uper('0129'))
+        self.assertEqual(m.Digits.get_val(), '0129')
