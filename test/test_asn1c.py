@@ -1022,3 +1022,36 @@ END''').M
                 self.assertEqual([(r.lb, r.ub) for r in red], [(None, 9), (20, None)])
             finally:
                 mod.ASN1RangeInt.unite = unite
+
+    def test_several_assignments_on_a_line(self):
+        # issue 103: X.680 12.1.4, assignments need not start on a new line
+        # the definition before a following assignment can end with a type
+        # reference, a value or a set, and the left part of the assignment
+        # can have a governor, made of several words or constrained
+        _compile('''M DEFINITIONS ::= BEGIN
+T ::= Foo Baz ::= NULL Foo ::= BOOLEAN
+Aa ::= INTEGER Bb ::= Aa Cc ::= Bb Dd ::= NULL
+A ::= INTEGER o OBJECT IDENTIFIER ::= {1 2} b BIT STRING ::= '01'B
+s SEQUENCE OF INTEGER ::= {1, 2} x INTEGER ::= 1 y INTEGER (0..5) ::= 2
+I ::= INTEGER Vs I ::= { 1 | 2 } K ::= CLASS { &id INTEGER UNIQUE }
+k K ::= { &id 1 } Ks K ::= { k } E ::= ENUMERATED { red, blue } e E ::= red F ::= E
+END''')
+        M = GLOBAL.MOD['M']
+        self.assertEqual(sorted(M['_obj_']), sorted(['T', 'Baz', 'Foo', 'Aa', 'Bb',
+            'Cc', 'Dd', 'A', 'o', 'b', 's', 'x', 'y', 'I', 'Vs', 'K', 'k', 'Ks',
+            'E', 'e', 'F']))
+        self.assertEqual(M['T']._typeref.called, ('M', 'Foo'))
+        self.assertEqual(M['Cc']._typeref.called, ('M', 'Bb'))
+        self.assertEqual((M['Baz']._type, M['Dd']._type), ('NULL', 'NULL'))
+        self.assertEqual((M['o']._val, M['x']._val, M['y']._val, M['e']._val),
+                         ([1, 2], 1, 2, 'red'))
+        self.assertEqual(M['Vs']._val['root'], [1, 2])
+        self.assertEqual([dict(v) for v in M['Ks']._val['root']], [{'id': 1}])
+        # a line which cannot be split is an error
+        self.assertTrue(_compile_fails('M DEFINITIONS ::= BEGIN\nT ::= ::= NULL\nEND'))
+        _compile('''M DEFINITIONS ::= BEGIN
+A ::= INTEGER B ::= BOOLEAN
+C ::= INTEGER (0..7) c C ::= 3 P{X} ::= SEQUENCE {x X} D ::= P{BOOLEAN}
+END''')
+        self.assertEqual(sorted(GLOBAL.MOD['M']['_obj_']), ['A', 'B', 'C', 'D', 'P', 'c'])
+        self.assertEqual(GLOBAL.MOD['M']['c']._val, 3)
