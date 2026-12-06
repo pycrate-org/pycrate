@@ -52,6 +52,22 @@ from pycrate_asn1rt.asnobj_ext       import *
 from pycrate_asn1rt.codecs           import _with_json
 
 
+def _no_hang(func, *args):
+    # call func(*args), failing instead of looping forever
+    import signal
+    if not hasattr(signal, 'SIGALRM'):
+        return func(*args)
+    def _timeout(signum, frame):
+        raise AssertionError('%r does not return' % func)
+    prev = signal.signal(signal.SIGALRM, _timeout)
+    signal.alarm(30)
+    try:
+        return func(*args)
+    finally:
+        signal.alarm(0)
+        signal.signal(signal.SIGALRM, prev)
+
+
 # handle default values in PER the canonical way
 ASN1CodecPER.GET_DEFVAL = True
 ASN1CodecPER.CANONICAL  = True
@@ -2185,6 +2201,50 @@ def test_setobj_intersect():
 def test_rt_base():
     _load_rt_base()
     _test_rt_base()
+
+
+def test_rt_recursive():
+    # recursive types: encoding an inner value must not overwrite the value
+    # of the enclosing one, which is held by the same object
+    sys.path.insert(0, '')
+    from test import test_asn1rt_rec_mod
+    Mod = GLOBAL.MOD['Test-Asn1rt-Rec']
+    #
+    # the component of a recursive type is its own parent from the 3rd level
+    # on: building its full name (log and error messages) must terminate
+    DList = Mod['DList']
+    assert( DList._cont['next']._cont['next'] is DList._cont['next'] )
+    # X.691 19.2 to 19.5: preamble (next, d) of each level, d equal to its
+    # DEFAULT value being absent: 10 10 00
+    DList.set_val({'next': {'next': {'d': 5}}})
+    assert( _no_hang(DList.to_uper) == b'\xa0' )
+    if _with_json:
+        try:
+            _no_hang(DList.from_jer, '{"next":{"next":{"next":{"d":999}}}}')
+        except ASN1Err:
+            pass
+        else:
+            assert()
+    #
+    for Obj, val in (
+        (Mod['Tree'], ('node', [('node', [('leaf', 1)]), ('leaf', 2), ('leaf', 3)])),
+        (Mod['Tree'], ('node', [('node', [('node', [('leaf', 1)]), ('leaf', 2)]), ('leaf', 3)])),
+        (Mod['List'], {'val': 1, 'next': {'val': 2, 'next': {'val': 3}}}),
+        ):
+        codecs = [('aper', 'aper'), ('aper_ws', 'aper'), ('uper', 'uper'), ('uper_ws', 'uper'),
+                  ('ber', 'ber'), ('ber_ws', 'ber'), ('der', 'der'), ('oer', 'oer'),
+                  ('oer_ws', 'oer')]
+        if _with_json:
+            codecs.append(('jer', 'jer'))
+        for enc, dec in codecs:
+            Obj.set_val(val)
+            buf = getattr(Obj, 'to_' + enc)()
+            assert( Obj._val == val )
+            getattr(Obj, 'from_' + dec)(buf)
+            assert( Obj._val == val )
+        Obj.set_val(val)
+        Obj.to_asn1()
+        assert( Obj._val == val )
 
 
 pkts_rrc3g = tuple(map(unhexlify, (

@@ -3294,3 +3294,36 @@ Specific constraints attributes:qq
     TYPE  = TYPE_SET_OF
     TAG   = 17
 
+
+
+#------------------------------------------------------------------------------#
+# re-entrant encoding of recursive types
+#------------------------------------------------------------------------------#
+# A single object per ASN.1 type holds the value being encoded. With a
+# recursive type (e.g. Tree ::= CHOICE {leaf INTEGER, node SEQUENCE OF Tree}),
+# encoding an inner value overwrites the value of the outer level held by the
+# same object, so the outer level then continues with the inner value.
+# The encoders of constructed types hence keep a stack of the values being
+# encoded and, when returning, give the object back the value of the enclosing
+# level.
+
+def _reentrant_encoder(meth):
+    def wrapper(self, *args, **kwargs):
+        stack = self.__dict__.setdefault('_val_stack', [])
+        stack.append(self._val)
+        try:
+            return meth(self, *args, **kwargs)
+        finally:
+            stack.pop()
+            if stack:
+                self._val = stack[-1]
+    wrapper.__name__ = meth.__name__
+    wrapper.__doc__  = meth.__doc__
+    return wrapper
+
+for _cls in (CHOICE, _CONSTRUCT, SEQ, SET, _CONSTRUCT_OF, SEQ_OF, SET_OF):
+    for _meth in ('_to_asn1', '_to_per', '_to_per_ws', '_encode_ber_cont',
+                  '_encode_ber_cont_ws', '_to_oer', '_to_oer_ws', '_to_jval'):
+        if _meth in _cls.__dict__:
+            setattr(_cls, _meth, _reentrant_encoder(_cls.__dict__[_meth]))
+del _cls, _meth

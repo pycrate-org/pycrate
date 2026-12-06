@@ -1,0 +1,24 @@
+-- recursive types, for testing re-entrant encoding in pycrate_asn1rt
+
+Test-Asn1rt-Rec DEFINITIONS AUTOMATIC TAGS ::=
+BEGIN
+
+  -- recursion through a SEQUENCE OF within a CHOICE
+  Tree ::= CHOICE {
+    leaf INTEGER (0..255),
+    node SEQUENCE (SIZE (1..8)) OF Tree
+    }
+
+  -- recursion through an optional SEQUENCE component
+  List ::= SEQUENCE {
+    val  INTEGER (0..255),
+    next List OPTIONAL
+    }
+
+  -- recursion with a DEFAULT component
+  DList ::= SEQUENCE {
+    next DList OPTIONAL,
+    d    INTEGER (0..255) DEFAULT 5
+    }
+
+END
