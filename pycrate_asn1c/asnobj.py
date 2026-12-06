@@ -4270,6 +4270,31 @@ class ASN1Obj(object):
                         self._const.append(c)
             del self._set_ref_last
         _path_trunc(2)
+        #
+        # X.680 51.3.2: a contained subtype which is not a set of values
+        # applies the constraints of the contained type
+        if hasattr(self, '_const_inc'):
+            Incs = self._const_inc
+            del self._const_inc
+            if not const['excl'] and not const['root'] and not const['ext'] \
+            and len(Incs) == 1:
+                # X.680 52.4: the extension marker and extension additions of
+                # the contained type are not inherited, the newly defined type
+                # is extensible only with an outer extension marker
+                consts_inc = []
+                for c in Incs[0].get_const():
+                    c = dict(c)
+                    if 'ext' in c:
+                        if const['ext'] is not None:
+                            c['ext'] = []
+                        else:
+                            c['ext'] = None
+                    consts_inc.append(c)
+                self._const[const_index:const_index+1] = consts_inc
+            else:
+                logger.warning('{0}.{1}, unprocessed set of values from contained '\
+                               'subtype, {2}'.format(GLOBAL.COMP['NS']['mod'],
+                               self.fullname(), const['text']))
     
     def _parse_const_table(self, const):
         const_index = len(self._const)
@@ -6165,7 +6190,7 @@ class ASN1Obj(object):
             val['ext'] = []
         for rv in text_val['root']:
             # configure the current path
-            self.__parse_set_comp_path_config(val, dom)
+            path_ext = self.__parse_set_comp_path_config(val, dom)
             # parse each root component
             if self._type == TYPE_OPEN:
                 rest = self.__parse_set_comp_open(rv, val, dom)
@@ -6183,7 +6208,7 @@ class ASN1Obj(object):
                                      repr(val[dom][-1]).replace('\n', '')))
                     del val[dom][-1]
             # 
-            self.__parse_set_comp_path_unconfig()
+            self.__parse_set_comp_path_unconfig(path_ext)
             val = self.__parse_set_track_val(val)
             #
             if rest[:6] == 'EXCEPT':
@@ -6201,7 +6226,7 @@ class ASN1Obj(object):
             val['ext'] = []
         for ev in text_val['ext']:
             # configure the current path
-            self.__parse_set_comp_path_config(val, dom)
+            path_ext = self.__parse_set_comp_path_config(val, dom)
             # parse each extended component
             if self._type == TYPE_OPEN:
                 rest = self.__parse_set_comp_open(ev, val, dom)
@@ -6219,7 +6244,7 @@ class ASN1Obj(object):
                                      repr(val[dom][-1]).replace('\n', '')))
                     del val[dom][-1]
             #
-            self.__parse_set_comp_path_unconfig()
+            self.__parse_set_comp_path_unconfig(path_ext)
             val = self.__parse_set_track_val(val)
             #
             if rest[:6] == 'EXCEPT':
@@ -6231,17 +6256,22 @@ class ASN1Obj(object):
     
     def __parse_set_comp_path_config(self, val, dom):
         _path = [dom, len(val[dom])]
-        if GLOBAL.COMP['NS']['setdisp']:
+        cur = _path_cur()
+        if GLOBAL.COMP['NS']['setdisp'] and len(cur) >= 2 and cur[-2] in ('root', 'ext'):
             # if setdisp is set, this means we need to dispatch a set of values
             # inside the current path which is already configured with the right depth,
             # only the domain (root / ext) and indexing needs to be updated
+            # (unless a nested set is parsed on a new path, e.g. a SIZE constraint
+            # within a contained subtype)
             _path_trunc(2)
             _path_ext(_path)
+            return False
         else:
             _path_ext(_path)
+            return True
     
-    def __parse_set_comp_path_unconfig(self):
-        if not GLOBAL.COMP['NS']['setdisp']:
+    def __parse_set_comp_path_unconfig(self, ext):
+        if ext:
             _path_trunc(2)
     
     def __parse_set_track_val(self, val):
@@ -6384,7 +6414,16 @@ class ASN1Obj(object):
                         # a value constraint, not from straight values
                         # WNG: this is currently only supported for non-parameterized 
                         # TYPE_INT object
-                        objval = ObjProxy.__parse_set_from_const()
+                        objval = ObjProxy.__parse_set_from_const(
+                                     alpha=self._name[:7] == '_alpha_')
+                        if objval is None:
+                            # the contained subtype is not a set of values
+                            # (e.g. a SIZE constraint): keep its constraints
+                            # for _parse_const_val()
+                            if not hasattr(self, '_const_inc'):
+                                self._const_inc = []
+                            self._const_inc.append(ObjProxy)
+                            objval = {'root': [], 'ext': None}
                     else:
                         objval = ObjProxy_val
                     #
@@ -6525,8 +6564,9 @@ class ASN1Obj(object):
         #
         return text
     
-    def __parse_set_from_const(self):
+    def __parse_set_from_const(self, alpha=False):
         # extraction of set of values from constraints of MODE_TYPE object
+        # alpha: True when the set is the permitted alphabet of a FROM constraint
         # 
         # 1) set extraction from INTEGER constraints
         if self._type == TYPE_INT:
@@ -6553,11 +6593,32 @@ class ASN1Obj(object):
                     set_int = set_int.intersect(set_loc)
             return {'root': set_int.root, 'ext': set_int.ext}
         #
-        # 2) otherwise unsupported, but stays nice, do not raise...
-        else:
-            logger.warning('{0}.{1}, unprocessed set of values from constraint, {1}'\
+        # 1bis) contained subtype within a permitted alphabet constraint
+        # (X.680 51.7.3): characters permitted by the contained subtype
+        elif alpha and self._type in TYPE_STRINGS:
+            consts = self.get_const()
+            consts_alpha = [c for c in consts if c['type'] == CONST_ALPHABET]
+            if consts_alpha:
+                set_alpha = ASN1Set(d={'root': consts_alpha[0]['root'],
+                                       'ext': consts_alpha[0]['ext']})
+                for const in consts_alpha[1:]:
+                    set_alpha = set_alpha.intersect(
+                                ASN1Set(d={'root': const['root'], 'ext': const['ext']}))
+                return {'root': set_alpha.root, 'ext': set_alpha.ext}
+            chars = set()
+            for const in consts:
+                if const['type'] == CONST_VAL and not const['excl'] and \
+                all([isinstance(v, str_types) for v in const['root']]):
+                    chars.update(''.join(const['root']))
+            if chars:
+                return {'root': sorted(chars), 'ext': None}
+            logger.warning('{0}.{1}, unprocessed permitted alphabet from constraint, {2}'\
                            .format(GLOBAL.COMP['NS']['mod'], self.fullname(), self._text_def))
             return {'root': [], 'ext': None}
+        #
+        # 2) otherwise, the constraints of the contained subtype are kept as is
+        else:
+            return None
     
     def __parse_set_comp_open(self, text, val, dom):
         # specific case for OPEN TYPE: an ASN.1 set defined between { and }

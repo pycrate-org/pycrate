@@ -472,6 +472,21 @@ END''')
         self.assertEqual(repr(GLOBAL.MOD['M']['Use2']._const[0]['root'][0]['a']\
                               ['const'][0]['root']), '[ASN1RangeInt(0..255)]')
 
+    def test_alphabet_contained_subtype(self):
+        # issue 176: X.680 51.7.3, contained subtype within FROM
+        m = _gen('''M DEFINITIONS IMPLICIT TAGS ::= BEGIN
+Lower ::= IA5String (FROM ("a".."z"))
+T ::= IA5String (FROM (Lower))
+Abc ::= IA5String (FROM ("abc"))
+U ::= IA5String (FROM (Abc | "x"))
+Vals ::= IA5String ("ab" | "cd")
+V ::= IA5String (FROM (Vals))
+END''').M
+        alpha = lambda T: ''.join(sorted(T._const_alpha.root))
+        self.assertEqual(alpha(m.T), 'abcdefghijklmnopqrstuvwxyz')
+        self.assertEqual(alpha(m.U), 'abcx')
+        self.assertEqual(alpha(m.V), 'abcd')
+
     def test_serial_size_on_seqof(self):
         # issue 59: serial extensible SIZE constraints on SEQUENCE OF
         m = _gen('''M DEFINITIONS AUTOMATIC TAGS ::= BEGIN
@@ -569,3 +584,45 @@ Use ::= SEQUENCE { id C.&id ({E}), value C.&obj.&Type ({E}{@.id}) }
 END''').Example
         m.Use.from_ber(bytes.fromhex('300602010702010b'))
         self.assertEqual(m.Use.get_val(), {'id': 7, 'value': ('INTEGER', 11)})
+
+    def test_contained_subtype_size_in_withcomps(self):
+        # issue 8: a contained subtype with its own SIZE constraint, within
+        # WITH COMPONENTS (IEEE 1609.2.1 SignerSingleCert)
+        m = _gen('''M DEFINITIONS AUTOMATIC TAGS ::= BEGIN
+SO ::= SEQUENCE OF INTEGER
+S ::= CHOICE { c SO, d NULL }
+T ::= S (WITH COMPONENTS { c (SO (SIZE (1))) })
+U ::= SO (SO (SIZE (1)))
+END''').M
+        m.U.set_val([1])
+        self.assertRaises(ASN1RtErr, m.U.set_val, [1, 2])
+
+    def test_contained_subtype_size(self):
+        # issue 176: X.680 51.3.2, a contained subtype keeps the SIZE
+        # constraint of the contained type
+        m = _gen('''M DEFINITIONS ::= BEGIN
+S1 ::= OCTET STRING (SIZE(1..5))
+T ::= OCTET STRING (S1)
+Vals ::= IA5String ("ab" | "cd")
+V ::= IA5String (Vals)
+Se ::= IA5String (SIZE(1..4, ...))
+S2 ::= IA5String (Se)
+S3 ::= IA5String (Se, ...)
+Fe ::= IA5String (FROM ("a".."d"), ...)
+F2 ::= IA5String (Fe)
+END''').M
+        # X.680 52.4: the extension marker of the contained type is not
+        # inherited, an outer one makes the new type extensible
+        # X.691 30.5.7, 11.9: "ab" within SIZE(1..4) is 01 1100001 1100010,
+        # preceded by a 0 bit when extensible ; aligned variant: X.691 30.5.7
+        for T, uper, aper in ((m.S2, '70e2', '406162'), (m.S3, '387100', '206162')):
+            self.assertEqual(T.to_uper('ab'), bytes.fromhex(uper))
+            self.assertEqual(T.to_aper('ab'), bytes.fromhex(aper))
+        # the alphabet a..d not being extensible, 2 bits per character
+        self.assertEqual(m.F2.to_uper('ab'), bytes.fromhex('0210'))
+        for l in (1, 5):
+            m.T.set_val(l * b'a')
+        for l in (0, 6):
+            self.assertRaises(ASN1RtErr, m.T.set_val, l * b'a')
+        m.V.set_val('cd')
+        self.assertRaises(ASN1RtErr, m.V.set_val, 'ef')
