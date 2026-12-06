@@ -152,7 +152,9 @@ def init_modules(*args, **kwargs):
                         ext = Obj._ext
                     for name, Comp in Obj._cont.items():
                         if name in ext:
-                            break
+                            # root components may also follow an extension end
+                            # marker (X.680 25.1)
+                            continue
                         if Comp._opt or Comp._def is not None:
                             Obj._root_opt.append(name)
                         else:

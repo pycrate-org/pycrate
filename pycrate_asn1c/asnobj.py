@@ -3129,9 +3129,7 @@ class ASN1Obj(object):
         else:
             ext = self._ext
         for ident in self._cont.keys():
-            if ident in ext:
-                break
-            else:
+            if ident not in ext:
                 self._root.append(ident)
         # for SEQUENCE, SET and CLASS (and also REAL, EXTERNAL and EMBEDDED PDV
         # which have hidden content), build the list of optional content in 
@@ -3296,10 +3294,14 @@ class ASN1Obj(object):
                         break
             #
             if not not_auto:
-                # automatic tagging from 0
+                # automatic tagging from 0, root components first, including
+                # those after a 2nd extension marker, then extension additions
+                # (X.680 25.10)
                 t = 0
                 t_used = []
-                for Comp in self._cont.values():
+                ext = self._ext or ()
+                for Comp in [C for n, C in self._cont.items() if n not in ext] + \
+                            [C for n, C in self._cont.items() if n in ext]:
                     if Comp._tag is not None:
                         # manually tagged
                         t_used.append(Comp._tag[0])
@@ -3444,6 +3446,8 @@ class ASN1Obj(object):
         if not hasattr(self, '_compof_id'):
             self._compof_id = 0
         groupid = 0
+        # components after a 2nd extension marker belong to the root (X.680 25.1)
+        ext_end = False
         for comp in comps:
             # 1) get standard ASN.1 component name
             m = SYNT_RE_IDENT.match(comp)
@@ -3465,7 +3469,7 @@ class ASN1Obj(object):
                 _path_trunc(2)
                 #
                 self._cont[name] = Comp.resolve()
-                if self._ext is not None:
+                if self._ext is not None and not ext_end:
                     # extended component
                     self._ext.append(name)
             #
@@ -3474,7 +3478,7 @@ class ASN1Obj(object):
                 # lookup typeref and copy its components into C
                 cont_len = len(self._cont)
                 comp_t = self.__parse_cont_expand_compof(comp[13:].strip())
-                if self._ext is not None:
+                if self._ext is not None and not ext_end:
                     self._ext.extend(\
                         [name for name in list(self._cont.keys())[cont_len:]])
             #
@@ -3483,16 +3487,16 @@ class ASN1Obj(object):
                 name = '...'
                 if self._ext is None:
                     self._ext = []
+                elif not ext_end:
+                    # extension end marker, following components are part of the root
+                    ext_end = True
                 else:
-                    # this multiple extension markers actually exist in some
-                    # ASN.1 spec (e.g. in ITU-T X series specs)
-                    logger.debug('{0}.{1}, multiple extension markers'\
-                                 .format(GLOBAL.COMP['NS']['mod'], self.fullname()))
-                    pass
+                    raise(ASN1ProcTextErr('{0}: more than 2 extension markers'\
+                          .format(self.fullname())))
                 comp_t = comp[3:].strip()
             #
             # 4) get group of options
-            elif not extgroup and self._ext is not None and \
+            elif not extgroup and self._ext is not None and not ext_end and \
             comp[:2] == '[[' and comp[-2:] == ']]':
                 og_text = comp[2:-2]
                 # some specs have a dummy integer to identify the spec version
