@@ -1089,10 +1089,15 @@ Specific constraints attributes:
     
     if _with_json:
         
+        def _jer_fixed_sz(self):
+            # an extensible size constraint is not JER-visible (X.697 7.2.2 g))
+            return bool(self._const_sz) and self._const_sz.ext is None \
+                   and self._const_sz.ra == 1 and len(self._const_sz._rv) == 1
+        
         def _from_jval(self, val):
             if isinstance(val, str_types):
                 # ensure the sz constraint is fixed
-                if not self._const_sz or self._const_sz.ra != 1 or len(self._const_sz._rv) != 1:
+                if not self._jer_fixed_sz():
                     raise(ASN1JERDecodeErr('{0}: invalid json value, {1!r}'\
                           .format(self.fullname(), val)))
                 else:
@@ -1158,7 +1163,7 @@ Specific constraints attributes:
             else:
                 val, bl = self._val
                 bl_rnd = -bl%8
-                if self._const_sz and self._const_sz.ra == 1 and len(self._const_sz._rv) == 1:
+                if self._jer_fixed_sz():
                     if bl_rnd:
                         return uint_to_hex(val<<bl_rnd, bl+bl_rnd)
                     else:

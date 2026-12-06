@@ -4305,6 +4305,27 @@ END''', 'Test-Asn1rt-Per-Alpha')
         assert( Mod.Two._val == 20000*'A' )
 
 
+def test_jer_bit_string_ext_size():
+    import json
+    # JER BIT STRING with an extensible fixed size is encoded with its length,
+    # as an extensible constraint is not JER-visible (X.697 7.2.2 g))
+    Mod = _compile_inline('''Test-Asn1rt-Jer-Bits DEFINITIONS ::= BEGIN
+Fixed ::= BIT STRING (SIZE (10))
+Ext ::= BIT STRING (SIZE (10, ...))
+END''', 'Test-Asn1rt-Jer-Bits')
+    for Obj, txt in ((Mod.Fixed, '"5540"'),
+                     (Mod.Ext, '{"value": "5540", "length": 10}')):
+        assert( json.loads(Obj.to_jer((0x155, 10))) == json.loads(txt) )
+        Obj.from_jer(txt)
+        assert( Obj._val == (0x155, 10) )
+    try:
+        Mod.Ext.from_jer('"5540"')
+    except ASN1JERDecodeErr:
+        pass
+    else:
+        assert()
+
+
 def test_perf_asn1rt():
     
     _load_rt_base()
