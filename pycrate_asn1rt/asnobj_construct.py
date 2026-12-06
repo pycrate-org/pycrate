@@ -878,19 +878,21 @@ class _CONSTRUCT(ASN1Obj):
             big._from_char(char)
             GEN.append(big)
             if big():
-                # not so small value (>= 64)
+                # not so small value (> 64), encoded as a length determinant
+                # (X.691 11.9.3.4)
                 if ASN1CodecPER.ALIGNED:
                     ASN1CodecPER._off[-1] += 1
-                ldet, _gen = ASN1CodecPER.decode_intunconst_ws(char, 0, name='C')
+                    if ASN1CodecPER._off[-1] % 8:
+                        GEN.extend( ASN1CodecPER.decode_pad_ws(char) )
+                ldet, _gen = ASN1CodecPER.decode_count_ws(char)
                 GEN.extend(_gen)
             else:
                 nsv = Uint('C', bl=6)
                 nsv._from_char(char)
-                ldet = nsv()
+                ldet = 1 + nsv()
                 GEN.append(nsv)
                 if ASN1CodecPER.ALIGNED:
                     ASN1CodecPER._off[-1] += 7
-            ldet += 1
             # bitmap preambule
             B = Uint('B', bl=ldet, rep=REPR_BIN)
             B._from_char(char)
@@ -981,10 +983,13 @@ class _CONSTRUCT(ASN1Obj):
             # bitmap length is encoded with a normally small value
             big = char.get_uint(1)
             if big:
-                # not so small value (>= 64)
+                # not so small value (> 64), encoded as a length determinant
+                # (X.691 11.9.3.4)
                 if ASN1CodecPER.ALIGNED:
                     ASN1CodecPER._off[-1] += 1
-                ldet = 1 + ASN1CodecPER.decode_intunconst(char, 0)
+                    if ASN1CodecPER._off[-1] % 8:
+                        ASN1CodecPER.decode_pad(char)
+                ldet = ASN1CodecPER.decode_count(char)
             else:
                 ldet = 1 + char.get_uint(6)
                 if ASN1CodecPER.ALIGNED:
@@ -1127,11 +1132,14 @@ class _CONSTRUCT(ASN1Obj):
             if len(self._ext_nest) > ldet:
                 ldet = len(self._ext_nest)
             if ldet > 64:
-                # not so small value
+                # not so small value, encoded as a length determinant
+                # (X.691 11.9.3.4)
                 GEN.append( Uint('big', val=1, bl=1) )
                 if ASN1CodecPER.ALIGNED:
                     ASN1CodecPER._off[-1] += 1
-                GEN.extend( ASN1CodecPER.encode_intunconst_ws(ldet-1, 0, name='C') )
+                    if ASN1CodecPER._off[-1] % 8:
+                        GEN.extend( ASN1CodecPER.encode_pad_ws() )
+                GEN.extend( ASN1CodecPER.encode_count_ws(ldet) )
             else:
                 GEN.extend( (Uint('big', val=0, bl=1), Uint('C', val=ldet-1, bl=6)) )
                 if ASN1CodecPER.ALIGNED:
@@ -1262,11 +1270,14 @@ class _CONSTRUCT(ASN1Obj):
             if len(self._ext_nest) > ldet:
                 ldet = len(self._ext_nest)
             if ldet > 64:
-                # not so small value
+                # not so small value, encoded as a length determinant
+                # (X.691 11.9.3.4)
                 GEN.append( (T_UINT, 1, 1) )
                 if ASN1CodecPER.ALIGNED:
                     ASN1CodecPER._off[-1] += 1
-                GEN.extend( ASN1CodecPER.encode_intunconst(ldet-1, 0) )
+                    if ASN1CodecPER._off[-1] % 8:
+                        GEN.extend( ASN1CodecPER.encode_pad() )
+                GEN.extend( ASN1CodecPER.encode_count(ldet) )
             else:
                 GEN.append( (T_UINT, ldet-1, 7) )
                 if ASN1CodecPER.ALIGNED:

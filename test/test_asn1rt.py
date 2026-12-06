@@ -2451,6 +2451,32 @@ def test_per_aper_off_restore():
         assert( len(ASN1CodecPER._off) == lvl )
 
 
+def test_per_ext_bitmap_long():
+    # extension bitmap of more than 64 bits, its length being a normally small
+    # length encoded as a length determinant (X.691 11.9.3.4)
+    Mod = _compile_mod('''Test-Per-ExtBitmapLong DEFINITIONS AUTOMATIC TAGS ::= BEGIN
+T1 ::= SEQUENCE { item1 INTEGER (1..127), ... }
+T2 ::= SEQUENCE { item1 INTEGER (1..127), ..., %s }
+END''' % ', '.join(['e%i BOOLEAN OPTIONAL' % i for i in range(66)]))
+    # 65 extensions bits, the 3rd one being set
+    buf = bytes.fromhex('80a09000000000000000004000')
+    Mod.T1.from_uper(buf)
+    assert( Mod.T1._val == {'item1': 1, '_ext_2': b'\x00'} )
+    Mod.T1.from_uper_ws(buf)
+    assert( Mod.T1._val == {'item1': 1, '_ext_2': b'\x00'} )
+    T2 = Mod.T2
+    val = {'item1': 1, 'e0': True, 'e65': False}
+    for enc, buf in (
+        ('uper', bytes.fromhex('80a140000000000000002030002000')),
+        ('aper', bytes.fromhex('80804280000000000000004001800100'))):
+        T2.set_val(val)
+        assert( getattr(T2, 'to_' + enc)() == getattr(T2, 'to_' + enc + '_ws')() == buf )
+        getattr(T2, 'from_' + enc)(buf)
+        assert( T2._val == val )
+        getattr(T2, 'from_' + enc + '_ws')(buf)
+        assert( T2._val == val )
+
+
 pkts_rrc3g = tuple(map(unhexlify, (
     # PagingType1 (PCCH)
     '4455c803999055c601b95855aa06b09e',
