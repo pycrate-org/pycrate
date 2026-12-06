@@ -3661,7 +3661,11 @@ class ASN1Obj(object):
                   .format(self.fullname(), CompOf._text_def)))
         #
         # 4) insert copies of components of CompOf into the content
+        # X.680 25.5: extension additions are not included
+        compof_ext = CompOf.get_ext() or []
         for (compof_name, CompOfObj) in CompOf.get_cont().items():
+            if compof_name in compof_ext:
+                continue
             if compof_name in self._cont:
                 raise(ASN1ProcTextErr('{0}: duplicated component name, {1}'\
                       .format(self.fullname(), compof_name)))

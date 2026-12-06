@@ -360,3 +360,11 @@ END"""
             self.assertTrue(_compile_fails(src % clause), clause)
         for clause in ('', 'IMPORTS Payload, val FROM Other;'):
             _compile(src % clause)
+
+    def test_components_of_root_only(self):
+        # issue 191: X.680 25.5, COMPONENTS OF excludes extension additions
+        m = _gen('''M DEFINITIONS ::= BEGIN
+Part ::= SEQUENCE { a NULL, ..., e [0] INTEGER OPTIONAL, f [1] INTEGER OPTIONAL }
+T ::= SEQUENCE { COMPONENTS OF Part, c [0] INTEGER }
+END''').M
+        self.assertEqual(list(m.T._cont.keys()), ['a', 'c'])
