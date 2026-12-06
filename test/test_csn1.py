@@ -935,9 +935,12 @@ def test_gmr1_csn1_cell_information_field():
     from pycrate_gmr1_csn1 import segment_4a
     from pycrate_gmr1_csn1 import packet_cell_change_order_message_content as pcco
     for obj, pre, nr, bl in (
+            (segment_4a.repeated_utran_fdd_neighbour_cells_struct, '', 0, 0),
             (segment_4a.repeated_utran_fdd_neighbour_cells_struct, '', 1, 10),
             (segment_4a.repeated_utran_fdd_neighbour_cells_struct, '', 2, 19),
+            (pcco.repeated_utran_fdd_neighbour_cells_struct, '0', 0, 0),
             (pcco.repeated_utran_fdd_neighbour_cells_struct, '0', 1, 10),
+            (pcco.repeated_utran_tdd_neighbour_cells_struct, '0', 0, 0),
             (pcco.repeated_utran_tdd_neighbour_cells_struct, '0', 1, 9)):
         bits = pre + '00000000000001' + '0' + uint_to_bitstr(nr, 5) + bl * '1'
         char = Charpy()
@@ -980,6 +983,23 @@ def test_csn1dir_nas_type4_lv_min_length():
     finally:
         CSN1Bit._SAFE_EXCL = True
     assert( char.len_bit() == 0 and o.bin() == bits )
+
+
+def test_csn1_zero_width_json():
+    # issue #234: a field of 0 bit decodes to an empty value and supports JSON
+    from pycrate_core.charpy import Charpy
+    from pycrate_csn1dir.packet_measurement_order_message_content import \
+        repeated_utran_fdd_neighbour_cells_struct
+    bits = '0' + '0' * 14 + '0' + '00000'
+    char = Charpy()
+    char.set_uint(int(bits, 2), len(bits))
+    o = repeated_utran_fdd_neighbour_cells_struct.clone()
+    o.from_bytes(char)
+    assert( o.bin() == bits )
+    if _with_json:
+        o2 = repeated_utran_fdd_neighbour_cells_struct.clone()
+        o2.from_json(o.to_json())
+        assert( o2.bin() == bits )
 
 
 def test_perf_csn1():

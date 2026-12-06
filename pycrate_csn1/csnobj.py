@@ -628,7 +628,8 @@ class CSN1Bit(CSN1Obj):
             # static number of bits
             bit = self._bit
         try:
-            self._val = char.get_uint(bit)
+            # a field of 0 bit is the null string
+            self._val = char.get_uint(bit) if bit else 0
         except CharpyErr:
             raise(CSN1NoCharErr())
         else:
@@ -687,7 +688,7 @@ class CSN1Bit(CSN1Obj):
                 raise(CSN1Err('{0}: invalid json value, {1!r}'.format(self._name, val)))
             if self._type == CSN1T_UINT:
                 try:
-                    self._val = bitstr_to_uint(val)
+                    self._val = bitstr_to_uint(val) if bit else 0
                 except Exception:
                     raise(CSN1Err('{0}: invalid json value, {1!r}'.format(self._name, val)))
             else:
