@@ -1002,6 +1002,18 @@ def test_csn1_zero_width_json():
         assert( o2.bin() == bits )
 
 
+def test_csn1dir_emr_bitmap_end():
+    # issue #71: TS 44.018 9.1.55, the reporting bitmap ends at the end of the
+    # available bits, the following L | H selector keeps its padding offset
+    from pycrate_csn1dir.enhanced_measurement_report import enhanced_measurement_report
+    o = enhanced_measurement_report.clone()
+    o.from_bytes(unhexlify('1002000000000000000000000001'))
+    v = o.get_val()
+    assert( v[10] == ['1', [['0']] * 96] )
+    assert( v[11] == ['L', 0] )
+    assert( o.to_bytes() == unhexlify('1002000000000000000000000001') )
+
+
 def test_perf_csn1():
     
     print('[+] CSN.1 MS network capability decoding and re-encoding')
