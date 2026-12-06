@@ -40,7 +40,7 @@ from test.test_ether  import *
 from test.test_csn1   import *
 from test.test_asn1rt import *
 from test.test_mobile import *
-from test.test_pfcp   import TestPFCPFieldLayouts
+from test.test_pfcp   import TestPFCPFieldLayouts, TestPFCPRegressions
 from test.test_gsmrr  import *
 from test.test_sms    import *
 from test.test_crypto import *
@@ -316,6 +316,36 @@ class TestPycrate(unittest.TestCase):
         test_diameter()
         test_pfcp()
         test_bssap()
+    
+    # regression tests for CSN.1, csn1dir, PFCP, NAS and bundled ASN.1 specs
+    def test_regressions_csn1_proto(self):
+        print('[<>] testing regressions in csn1, csn1dir, mobile and asn1dir')
+        test_asn1dir_ocsp_crlreason()
+        test_asn1dir_efc_ac_import()
+        test_asn1dir_ansi_tcap_rejectproblem()
+        test_no_invalid_escape()
+        test_csn1_zero_repetition()
+        test_csn1_trunc_restore_cursor()
+        test_csn1dir_generator_psi3_quater()
+        test_csn1dir_ipa_rest_octets()
+        test_csn1dir_si4_rest_octets_trunc()
+        test_csn1dir_dtm_ho_ps_rr2_trunc()
+        test_csn1dir_si18_container_count()
+        test_csn1dir_epdan_ext_length()
+        test_csn1dir_pulse_format_non_hopping()
+        test_csn1dir_rcvnpdunumlist_padding()
+        test_csn1dir_psi6_terminator()
+        test_csn1dir_container_repetition_pd()
+        test_csn1dir_mua2_n_pairs()
+        test_csn1_unprocessed_ref()
+        test_csn1dir_tbf_timeslot_allocation()
+        test_gmr1_csn1_cell_information_field()
+        test_csn1dir_nas_type4_lv_min_length()
+        test_csn1_zero_width_json()
+        test_csn1dir_emr_bitmap_end()
+        test_csn1dir_psi16_drx_coeff()
+        test_nas_ie_from_json_optional()
+        test_nas_cag_info()
     
     # mobile / GSM RR
     def test_gsmrr(self):
