@@ -370,6 +370,7 @@ def _compile_text_pass(text, with_order, **kwargs):
         imports, cur = module_get_import(asnblock)
         module['_imp_'] = collections.defaultdict(list)
         module['_imports_'] = imports or []
+        module['_imports_clause_'] = cur > 0
         if cur:
             asnblock = asnblock[cur:]
             for imp in imports:

@@ -1808,6 +1808,23 @@ class ASN1Obj(object):
         else:
             return self._type in (TYPE_CHOICE, TYPE_OPEN, TYPE_ANY)
     
+    def _chk_ext_ref(self, refmod, ident):
+        # X.680 13.16 c) and d): when the referencing module has an IMPORTS
+        # clause, an External<X>Reference can only reference a symbol listed
+        # in the SymbolsFromModule of that module
+        curmod = GLOBAL.COMP['NS']['mod']
+        if refmod == curmod or curmod not in GLOBAL.MOD:
+            return
+        Mod = GLOBAL.MOD[curmod]
+        if '_imports_clause_' not in Mod or not Mod['_imports_clause_']:
+            return
+        for imp in Mod['_imports_']:
+            if imp['name'] == refmod and \
+            ident in [o.replace('{}', '').strip() for o in imp['obj']]:
+                return
+        raise(ASN1ProcTextErr('{0}: external reference {1}.{2} not imported'\
+              .format(self.fullname(), refmod, ident)))
+    
     def _parse_tag(self, text):
         """
         parses the text corresponding to a tag within "[" and "]" 
@@ -1986,6 +2003,7 @@ class ASN1Obj(object):
                           .format(self.fullname(), refmod)))
                 typeref = m.group(1)
                 text = text[len(typeref):].strip()
+                self._chk_ext_ref(refmod, typeref)
                 self._typeref = ASN1RefType((refmod, typeref))
                 tr = self.get_typeref()
                 self._type = tr._type
@@ -4832,6 +4850,7 @@ class ASN1Obj(object):
                 # get the ref to the external module and identifier
                 valmod = m.group(2)
                 ident  = m.group(3)
+                self._chk_ext_ref(valmod, ident)
         else:
             valmod = None
             ident  = m.group(1)
