@@ -2842,6 +2842,39 @@ def test_X509():
     _test_X509()
 
 
+def _compile_inline(text, name):
+    # compile an ASN.1 module given as text, and load its generated runtime
+    # module, returning the module class
+    import os, tempfile, importlib.util
+    from pycrate_asn1c.asnproc import GLOBAL as GLOBAL_C, compile_text, \
+        generate_modules, PycrateGenerator
+    GLOBAL_C.clear()
+    compile_text(text)
+    fd, path = tempfile.mkstemp(suffix='.py')
+    os.close(fd)
+    try:
+        generate_modules(PycrateGenerator, path)
+        spec = importlib.util.spec_from_file_location('_asn1rt_inline_' + name, path)
+        mod  = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(mod)
+    finally:
+        os.remove(path)
+        GLOBAL_C.clear()
+    return getattr(mod, name.replace('-', '_'))
+
+
+def test_tag_auto():
+    # AUTOMATIC TAGS does not apply as soon as one component is tagged,
+    # whatever its position (X.680 25.3, 29.2)
+    Mod = _compile_inline('''Test-Tag-Auto DEFINITIONS AUTOMATIC TAGS ::= BEGIN
+S4 ::= SEQUENCE { a INTEGER, b INTEGER, c INTEGER, d [5] INTEGER }
+C4 ::= CHOICE { a INTEGER, b BOOLEAN, c NULL, d [5] INTEGER }
+END''', 'Test-Tag-Auto')
+    assert( Mod.S4.to_ber({'a': 1, 'b': 2, 'c': 3, 'd': 4}) == \
+            unhexlify('300c020101020102020103850104') )
+    assert( Mod.C4.to_ber(('a', 1)) == unhexlify('020101') )
+
+
 def test_perf_asn1rt():
     
     _load_rt_base()
