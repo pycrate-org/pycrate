@@ -191,3 +191,18 @@ END''').M
             self.assertEqual(m.v._val, 'Ā')
         self.assertTrue(_compile_fails(
             'M DEFINITIONS ::= BEGIN\nv BMPString ::= {0,1,0,0}\nEND'))
+
+    def test_cstring_lexing(self):
+        # issues 90, 123, 147: X.680 12.14.1, doubled quotes, spacing kept
+        # within a line and removed around ends of line
+        m = _gen('''M DEFINITIONS ::= BEGIN
+q IA5String ::= "a""b"
+s IA5String ::= "a  b"
+t IA5String ::= "two  
+   lines"
+T ::= IA5String (FROM ("a""b"))
+END''').M
+        self.assertEqual(m.q._val, 'a"b')
+        self.assertEqual(m.s._val, 'a  b')
+        self.assertEqual(m.t._val, 'twolines')
+        self.assertEqual(sorted(m.T._const_alpha.root), ['"', 'a', 'b'])

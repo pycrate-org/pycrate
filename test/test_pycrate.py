@@ -228,8 +228,8 @@ class TestPycrate(unittest.TestCase):
             'gtim00': '2016062512+0200',
             'gtim01': '20160625124539.5290',
             'gtim02': '20160625124539.5290Z',  # fractional always '.'
-            # TODO: should _String._to_val() be doubling quotes or returning as-is?
-            'str00': '"abcd """"ABCD"""" efgh """"EFGH"""" \'test\' OK; go-there !"',
+            # X.680 12.14.1: doubled quotes, no spacing around the end of line
+            'str00': '"abcd ""ABCD"" efgh ""EFGH"" \'test\' OK;go-there !"',
         }.items():
             print(f'[<>]  check {var}={expect}')
             self.assertEqual(hc[var]._to_asn1(hc[var]._val), expect)

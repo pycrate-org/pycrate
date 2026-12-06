@@ -706,6 +706,23 @@ def module_get_import(text=''):
         return None, 0
 
 
+_RE_CSTRING = re.compile(r'("(?:[^"]|"")*")')
+
+def _norm_text_def(lines):
+    """
+    joins the lines of an assignment definition and collapses spacing,
+    except within cstrings, where only the spacing around ends of line is
+    removed (X.680 12.14.1)
+    """
+    parts = _RE_CSTRING.split('\n'.join(lines))
+    for i in range(len(parts)):
+        if i % 2:
+            parts[i] = re.sub(r'[^\S\n]*\n\s*', '', parts[i])
+        else:
+            parts[i] = re.sub(r'\s{1,}', ' ', parts[i])
+    return ''.join(parts).strip()
+
+
 def module_extract_assign(lines):
     """
     Consumes the lines to find a 1st assignment "::=".
@@ -739,7 +756,7 @@ def module_extract_assign(lines):
                 Obj._text_decl = declared
             else:
                 # we are on a 2nd new assignments, just returning the 1st object
-                Obj._text_def = re.sub(r'\s{1,}', ' ', ' '.join(content).strip())
+                Obj._text_def = _norm_text_def(content)
                 del lines[:line_num]
                 asnobj_getname(Obj)
                 asnobj_getparnum(Obj)
@@ -752,7 +769,7 @@ def module_extract_assign(lines):
     #
     # end of lines
     if Obj is not None:
-        Obj._text_def = re.sub(r'\s{1,}', ' ', ' '.join(content).strip())
+        Obj._text_def = _norm_text_def(content)
     #
     del lines[:]
     asnobj_getname(Obj)
