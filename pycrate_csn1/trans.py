@@ -563,7 +563,7 @@ class CSN1Obj(object):
                 return expr_arithm, text
             else:
                 # must be an unsigned integer
-                m = re.match(r'[0-9\s]{1,}', text)
+                m = re.match(r'[0-9]+', text)
                 if not m:
                     raise(CSN1Err('CSN1Obj._parse_repet: invalid definition, %s'\
                           % text))
