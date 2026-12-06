@@ -1205,7 +1205,7 @@ class _CONSTRUCT(ASN1Obj):
                         # hence will not be encoded
                         logger.info('_CONSTRUCT._to_per_ws: %s.%s, removing value equal to the default one' % (
                                     self.fullname(), ident))
-                        del self._val[ident]
+                        self._omit_val_comp(ident)
                     else:
                         # component present in the encoding
                         Bv += 1<<(opt_len-1-i)
@@ -1353,7 +1353,7 @@ class _CONSTRUCT(ASN1Obj):
                         # hence will not be encoded
                         logger.info('_CONSTRUCT._to_per: %s.%s, removing value equal to the default one' % (
                                     self.fullname(), ident))
-                        del self._val[ident]
+                        self._omit_val_comp(ident)
                     else:
                         # component present in the encoding
                         Bv += 1<<(opt_len-1-i)
@@ -2399,7 +2399,7 @@ Specific attributes:
                     # hence will not be encoded
                     logger.info('SEQ._encode_ber_cont_ws: %s.%s, removing value equal to the default one' % (
                                 self.fullname(), ident))
-                    del self._val[ident]
+                    self._omit_val_comp(ident)
                 else:
                     # component to be encoded
                     _par = Comp._parent
@@ -2439,7 +2439,7 @@ Specific attributes:
                     # hence will not be encoded
                     logger.info('SEQ._encode_ber_cont: %s.%s, removing value equal to the default one' % (
                                 self.fullname(), ident))
-                    del self._val[ident]
+                    self._omit_val_comp(ident)
                 else:
                     # component to be encoded
                     _par = Comp._parent
@@ -2772,7 +2772,7 @@ Specific attributes:
                     # hence will not be encoded
                     logger.info('SET._encode_ber_cont: %s.%s, removing value equal to the default one' % (
                                 self.fullname(), ident))
-                    del self._val[ident]
+                    self._omit_val_comp(ident)
                 else:
                     # component to be encoded
                     Comp = self._cont[ident]

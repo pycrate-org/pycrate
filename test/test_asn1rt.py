@@ -4426,3 +4426,36 @@ def test_perf_asn1rt():
 if __name__ == '__main__':
     test_perf_asn1rt()
 
+
+
+def test_default_val_not_modified():
+    # BER, CER, DER and PER encodings do not modify the value provided
+    # (counterpart of #189)
+    _compile_inline('''Test-Asn1rt-Def DEFINITIONS AUTOMATIC TAGS ::= BEGIN
+SQ ::= SEQUENCE { a INTEGER DEFAULT 5, b BOOLEAN }
+ST ::= SET { a INTEGER DEFAULT 5, b BOOLEAN }
+END''', 'Test-Asn1rt-Def')
+    Mod = GLOBAL.MOD['Test-Asn1rt-Def']
+    # recursive type: a component equal to its DEFAULT value is absent at
+    # every level
+    sys.path.insert(0, '')
+    from test import test_asn1rt_rec_mod
+    DList = GLOBAL.MOD['Test-Asn1rt-Rec']['DList']
+    for meth, buf in (
+        # X.691 19.2 to 19.4: preambles 10 10 01, then d on 8 bits
+        ('to_uper', 'a41c'), ('to_uper_ws', 'a41c'),
+        # d is octet-aligned in the ALIGNED variant (X.691 11.5.7.2)
+        ('to_aper', 'a407'), ('to_aper_ws', 'a407'),
+        # X.690 11.5
+        ('to_der', '3007a005a003810107'), ('to_der_ws', '3007a005a003810107'),
+        ):
+        val = {'next': {'next': {'d': 7}, 'd': 5}}
+        assert( getattr(DList, meth)(val) == unhexlify(buf) ), meth
+        assert( val == {'next': {'next': {'d': 7}, 'd': 5}} ), meth
+    #
+    for name in ('SQ', 'ST'):
+        for meth in ('to_ber', 'to_ber_ws', 'to_cer', 'to_cer_ws', 'to_der', 'to_der_ws',
+                     'to_aper', 'to_aper_ws', 'to_uper', 'to_uper_ws'):
+            val = {'a': 5, 'b': True}
+            getattr(Mod[name], meth)(val)
+            assert( val == {'a': 5, 'b': True} ), (name, meth)
