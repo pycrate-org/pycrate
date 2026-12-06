@@ -917,6 +917,33 @@ Specific constraints attributes:
                             self._val = (Obj.TYPE, Obj._val)
         else:
             self.__val_from_buf(buf, bl)
+            if self._cont and self._const_sz:
+                self._adj_named_bits_sz()
+    
+    def _adj_named_bits_sz(self):
+        # with named bits, trailing 0 bits can be added or removed to satisfy
+        # the size constraint (X.680 22.7, X.690 8.6.2.4 and 11.2.2 NOTE)
+        uint, bl = self._val
+        if bl in self._const_sz:
+            return
+        # minimum length without trailing 0 bits
+        m, u = bl, uint
+        while m and not u & 1:
+            u >>= 1
+            m -= 1
+        cands = set([m])
+        for v in self._const_sz.root:
+            if isinstance(v, integer_types):
+                cands.add(v)
+            elif v.lb is not None:
+                cands.add(v.lb)
+        for n in sorted(cands):
+            if n >= m and n in self._const_sz:
+                if n < bl:
+                    self._val = (uint >> (bl-n), n)
+                else:
+                    self._val = (uint << (n-bl), n)
+                return
     
     def _encode_ber_cont_ws(self):
         if isinstance(self._val, set):

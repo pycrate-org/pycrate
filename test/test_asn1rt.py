@@ -2948,6 +2948,7 @@ Sub ::= CHOICE { imsi [0] OCTET STRING (SIZE (3..8)), msisdn [1] OCTET STRING }
 SO ::= SET OF INTEGER
 SX ::= SET { a [20] BOOLEAN, ..., z [10] INTEGER OPTIONAL }
 NB ::= BIT STRING { a(0), b(2) }
+NBS ::= BIT STRING { first(0), seventh(6) } (SIZE (7..16))
 END''', 'Test-Asn1rt-Ber')
     return GLOBAL.MOD['Test-Asn1rt-Ber']
 
@@ -3173,6 +3174,17 @@ def test_der_named_bits():
         assert( NB.to_cer() == NB.to_cer_ws() == unhexlify(der) )
     NB.set_val((0xa0, 8))
     assert( NB.to_ber() == unhexlify('030200a0') )
+
+
+def test_ber_named_bits_size():
+    # BER BIT STRING with named bits and trailing 0 bits removed below the
+    # size constraint (#159)
+    Mod = _load_ber_mod()
+    NBS = Mod['NBS']
+    assert( _ber_dec(NBS, '030100') == (0, 7) )
+    assert( _ber_dec(NBS, '03020780') == (64, 7) )
+    assert( _ber_dec(NBS, '030300ff00') == (0xff00, 16) )
+    assert( _ber_dec(NBS, '030400ff8000') == (0x1ff, 9) )
 
 
 def test_perf_asn1rt():
