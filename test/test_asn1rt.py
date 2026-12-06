@@ -2692,6 +2692,42 @@ END''')
                 ASN1CodecPER.NUMSTR_FROM_LEGACY = False
 
 
+def test_real_default_abstract():
+    # a REAL equal to its DEFAULT value with another mantissa and exponent is
+    # the same abstract value (X.680 21.3), and is not encoded
+    Mod = _compile_mod('''Test-RealDefault DEFINITIONS AUTOMATIC TAGS ::= BEGIN
+T ::= SEQUENCE { key BOOLEAN, d REAL DEFAULT 1.5 }
+Z ::= SEQUENCE { r REAL DEFAULT 0, u UTF8String OPTIONAL }
+END''')
+    T = Mod.T
+    for d in ((15, 10, -1), (150, 10, -2)):
+        T.set_val({'key': True, 'd': d})
+        assert( T.to_uper() == T.to_uper_ws() == b'\x40' )
+        T.set_val({'key': True, 'd': d})
+        assert( T.to_der() == T.to_der_ws() == b'\x30\x03\x80\x01\xff' )
+        T.set_val({'key': True, 'd': d})
+        assert( T.to_coer() == T.to_coer_ws() == b'\x00\xff' )
+    # base 2 value: distinct abstract value
+    T.set_val({'key': True, 'd': (3, 2, -1)})
+    assert( T.to_uper() != b'\x40' )
+    # plus zero is a single abstract value, whatever its base and exponent
+    # (X.680 21.3): DEFAULT 0 is (0, 10, 0), decoders return (0, 2, 0)
+    Z = Mod.Z
+    for r in ((0, 10, 0), (0, 2, 0), (0, 10, 3), (0, 2, -4)):
+        Z.set_val({'r': r})
+        assert( Z.to_uper() == Z.to_uper_ws() == b'\x00' )
+        Z.set_val({'r': r})
+        assert( Z.to_der() == Z.to_der_ws() == b'\x30\x00' )
+        Z.set_val({'r': r})
+        assert( Z.to_coer() == Z.to_coer_ws() == b'\x00' )
+    # an explicit zero in BER is not re-encoded in DER (X.690 11.5)
+    Z.from_ber(b'\x30\x02\x80\x00')
+    assert( Z.to_der() == b'\x30\x00' )
+    # minus zero is another value
+    Z.set_val({'r': (0, None, -1)})
+    assert( Z.to_der() == b'\x30\x03\x80\x01\x43' )
+
+
 pkts_rrc3g = tuple(map(unhexlify, (
     # PagingType1 (PCCH)
     '4455c803999055c601b95855aa06b09e',

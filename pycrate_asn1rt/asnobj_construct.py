@@ -757,9 +757,53 @@ Specific attributes:
 # SEQUENCE and SET
 #------------------------------------------------------------------------------#
 
+# composite types, for which PER leaves the encoding of a value equal to the
+# DEFAULT one as a sender's option (X.691 3.7.5 and 19.5)
+_PER_COMPOSITE_TYPES = (TYPE_SEQ, TYPE_SEQ_OF, TYPE_SET, TYPE_SET_OF, TYPE_CHOICE,
+                        TYPE_EXT, TYPE_EMB_PDV, TYPE_CHAR_STR)
+
+
+def _norm_abstract_val(Obj, val):
+    """returns a normalized version of val, so that two values of Obj that are
+    the same abstract value compare equal
+    """
+    if Obj.TYPE == TYPE_REAL and isinstance(val, tuple) and len(val) == 3 \
+    and val[1] in (2, 10):
+        # REAL values of the same base and numerical value are the same
+        # abstract value (X.680 21.3)
+        m, b, e = val
+        if m == 0:
+            # plus zero is a single abstract value, whatever its base and
+            # exponent
+            return (0, 0, 0, 0)
+        if b == 10:
+            e2, e5 = e, e
+        else:
+            e2, e5 = e, 0
+        while m % 2 == 0:
+            m //= 2
+            e2 += 1
+        if b == 10:
+            while m % 5 == 0:
+                m //= 5
+                e5 += 1
+        return (m, b, e2, e5)
+    return val
+
+
 class _CONSTRUCT(ASN1Obj):
     
     # this class implements the methods that are common to SEQ and SET
+    
+    def _is_def_val(self, ident):
+        # check if the value of the component ident is its DEFAULT value
+        Comp = self._cont[ident]
+        if Comp._def is None:
+            return False
+        val, defval = self._val[ident], Comp._def
+        if _is_val_def(Comp, val):
+            return True
+        return _norm_abstract_val(Comp, val) == _norm_abstract_val(Comp, defval)
     
     def _safechk_val(self, val, rec=True):
         if not isinstance(val, dict):
@@ -1060,7 +1104,7 @@ class _CONSTRUCT(ASN1Obj):
             for i in range(opt_len):
                 ident = self._root_opt[i]
                 if ident in self._val:
-                    if ASN1CodecPER.CANONICAL and self._val[ident] == self._cont[ident]._def:
+                    if ASN1CodecPER.CANONICAL and self._is_def_val(ident):
                         # the value provided equals the default one
                         # hence will not be encoded
                         logger.info('_CONSTRUCT._to_per_ws: %s.%s, removing value equal to the default one' % (
@@ -1200,7 +1244,7 @@ class _CONSTRUCT(ASN1Obj):
             for i in range(opt_len):
                 ident = self._root_opt[i]
                 if ident in self._val:
-                    if ASN1CodecPER.CANONICAL and self._val[ident] == self._cont[ident]._def:
+                    if ASN1CodecPER.CANONICAL and self._is_def_val(ident):
                         # the value provided equals the default one
                         # hence will not be encoded
                         logger.info('_CONSTRUCT._to_per: %s.%s, removing value equal to the default one' % (
@@ -1400,7 +1444,7 @@ class _CONSTRUCT(ASN1Obj):
             for i in range(opt_len):
                 ident = self._root_opt[i]
                 if ident in self._val:
-                    if self._val[ident] == self._cont[ident]._def:
+                    if self._is_def_val(ident):
                         # the value provided equals the default one
                         # hence will not be encoded
                         logger.info('_CONSTRUCT._to_oer: %s.%s, removing value equal to the default one' % (
@@ -1527,7 +1571,7 @@ class _CONSTRUCT(ASN1Obj):
             for i in range(opt_len):
                 ident = self._root_opt[i]
                 if ident in self._val:
-                    if self._val[ident] == self._cont[ident]._def:
+                    if self._is_def_val(ident):
                         # the value provided equals the default one
                         # hence will not be encoded
                         logger.info('_CONSTRUCT._to_oer: %s.%s, removing value equal to the default one' % (
@@ -2238,7 +2282,7 @@ Specific attributes:
         for (ident, Comp) in self._cont.items():
             #
             if ident in self._val:
-                if ASN1CodecBER.ENC_DEF_CANON and _is_val_def(self._cont[ident], self._val[ident]):
+                if ASN1CodecBER.ENC_DEF_CANON and self._is_def_val(ident):
                     # the value provided equals the default one
                     # hence will not be encoded
                     logger.info('SEQ._encode_ber_cont_ws: %s.%s, removing value equal to the default one' % (
@@ -2278,7 +2322,7 @@ Specific attributes:
         for (ident, Comp) in self._cont.items():
             #
             if ident in self._val:
-                if ASN1CodecBER.ENC_DEF_CANON and _is_val_def(self._cont[ident], self._val[ident]):
+                if ASN1CodecBER.ENC_DEF_CANON and self._is_def_val(ident):
                     # the value provided equals the default one
                     # hence will not be encoded
                     logger.info('SEQ._encode_ber_cont: %s.%s, removing value equal to the default one' % (
@@ -2611,7 +2655,7 @@ Specific attributes:
             idents.extend(self._ext)
         for ident in idents:
             if ident in self._val:
-                if ASN1CodecBER.ENC_DEF_CANON and _is_val_def(self._cont[ident], self._val[ident]):
+                if ASN1CodecBER.ENC_DEF_CANON and self._is_def_val(ident):
                     # the value provided equals the default one
                     # hence will not be encoded
                     logger.info('SET._encode_ber_cont: %s.%s, removing value equal to the default one' % (
