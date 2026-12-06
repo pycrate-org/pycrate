@@ -368,3 +368,14 @@ Part ::= SEQUENCE { a NULL, ..., e [0] INTEGER OPTIONAL, f [1] INTEGER OPTIONAL 
 T ::= SEQUENCE { COMPONENTS OF Part, c [0] INTEGER }
 END''').M
         self.assertEqual(list(m.T._cont.keys()), ['a', 'c'])
+
+    def test_curlybrack_within_cstring(self):
+        # issue 208: brackets and comas within cstrings are not delimiters
+        m = _gen('''M DEFINITIONS ::= BEGIN
+C ::= CLASS { &text IA5String, &n INTEGER }
+o C ::= { &text "}, {", &n 1 }
+S ::= SEQUENCE { a IA5String, b INTEGER }
+s S ::= { a "(}", b 2 }
+END''').M
+        self.assertEqual(m.o._val, {'text': '}, {', 'n': 1})
+        self.assertEqual(m.s._val, {'a': '(}', 'b': 2})

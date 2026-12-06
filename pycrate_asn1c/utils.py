@@ -559,7 +559,13 @@ def search_top_lvl_sep(text='', sep=','):
     count = {'(': 0, ')': 0, '{': 0, '}': 0, '[': 0, ']': 0}
     _is_top_level = lambda c: c['('] == c[')'] and c['{'] == c['}'] and c['['] == c[']']
     #
+    in_str = False
     for cur in range(len(text)):
+        if text[cur] == '"':
+            # skip the content of cstrings
+            in_str = not in_str
+        elif in_str:
+            continue
         if text[cur] in count:
             count[text[cur]] += 1
         if text[cur] == sep and _is_top_level(count):
@@ -579,8 +585,14 @@ def search_top_lvl_off(text=''):
     _is_top_level = lambda c: c['('] == c[')'] and c['{'] == c['}'] and c['['] == c[']']
     #
     top_level = True
+    in_str = False
     for cur in range(len(text)):
         char = text[cur]
+        if char == '"':
+            # skip the content of cstrings
+            in_str = not in_str
+        elif in_str:
+            continue
         if char in count:
             count[char] += 1
         if top_level and not _is_top_level(count):
@@ -608,9 +620,6 @@ def search_between(text='', ins='{', outs='}'):
     returns a list of 2-tuple for each top level part of the text in-between 
     `ins' and `outs' expression
     """
-    # TODO: look for character string, defined between double-quotes ",
-    # and do not evaluate matching character inside them
-    #
     if len(ins) != len(outs):
         raise(ASN1Err('requires identical length for ins and outs'))
     lens = len(ins)
@@ -619,8 +628,15 @@ def search_between(text='', ins='{', outs='}'):
     #
     count = {ins: 0, outs: 0}
     entered = False
+    in_str = False
     #
     for cur in range(len(text)):
+        if text[cur] == '"' and '"' not in (ins, outs):
+            # do not evaluate matching chars within cstrings
+            in_str = not in_str
+            continue
+        elif in_str:
+            continue
         if not entered and text[cur:cur + lens] == ins:
             # passing initial ins char
             entered = True
