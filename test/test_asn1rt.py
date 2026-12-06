@@ -2848,6 +2848,38 @@ END''')
         ASN1CodecPER.ENC_CONT_BSTR_PAD = pad
 
 
+def test_aper_align_zero_len():
+    # with APER, the padding after a length determinant encoding a zero length
+    # is added by default, as asn1c, Erlang/OTP and the former versions do
+    # (reference encodings from Erlang erlc -bper); there is none, as X.691
+    # 11.9.3.3 reads, when ALIGN_ZERO_LEN is disabled
+    from pycrate_asn1rt.codecs import ASN1CodecPER
+    Mod = _compile_mod('''Test-Aper-AlignZeroLen DEFINITIONS AUTOMATIC TAGS ::= BEGIN
+Str ::= SEQUENCE { a PrintableString (SIZE(0..8),...), b PrintableString (SIZE(0..8),...) }
+Oct ::= SEQUENCE { f BOOLEAN, a OCTET STRING (SIZE(0..8)), b BOOLEAN }
+Bit ::= SEQUENCE { f BOOLEAN, a BIT STRING (SIZE(0..8)), b BOOLEAN }
+END''')
+    align = ASN1CodecPER.ALIGN_ZERO_LEN
+    assert( align is True )
+    try:
+        for Obj, val, spec, padded in (
+            (Mod.Str, {'a': '', 'b': 'ab'}, b'\x00\x80\x61\x62', b'\x00\x10\x61\x62'),
+            (Mod.Oct, {'f': True, 'a': b'', 'b': True}, b'\x84', b'\x80\x80'),
+            (Mod.Bit, {'f': True, 'a': (0, 0), 'b': True}, b'\x84', b'\x80\x80')):
+            for opt, enc in ((False, spec), (True, padded)):
+                ASN1CodecPER.ALIGN_ZERO_LEN = opt
+                Obj.set_val(val)
+                assert( Obj.to_aper() == enc )
+                Obj.set_val(val)
+                assert( Obj.to_aper_ws() == enc )
+                Obj.from_aper(enc)
+                assert( Obj._val == val )
+                Obj.from_aper_ws(enc)
+                assert( Obj._val == val )
+    finally:
+        ASN1CodecPER.ALIGN_ZERO_LEN = align
+
+
 def test_per_valueset_size():
     # a value set reference used as a contained subtype brings its governor's
     # SIZE constraint, made extensible by an outer extension marker (X.680 16.8)
