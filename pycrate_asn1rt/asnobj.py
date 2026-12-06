@@ -251,6 +251,9 @@ class ASN1Obj(Element):
                   .format(self.fullname(), val)))
     
     def _safechk_val_real(self, val):
+        if val in ((1, None, None), (-1, None, None), (0, None, None), (0, None, -1)):
+            # special values: PLUS-INFINITY, MINUS-INFINITY, NOT-A-NUMBER, minus zero
+            return
         if not isinstance(val, tuple) or len(val) != 3 or \
         not isinstance(val[0], integer_types) or \
         val[1] not in (2, 10) or \
