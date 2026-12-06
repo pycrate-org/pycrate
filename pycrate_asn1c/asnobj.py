@@ -1764,6 +1764,14 @@ class ASN1Obj(object):
             self._tag[2] = TAG_EXPLICIT
         if text:
             text = self._parse_cont(text)
+        elif self._typeref and self._type != TYPE_INSTOF \
+        and isinstance(self._typeref, ASN1RefType) \
+        and self.get_typeref().get_param():
+            # X.683 8.1: a parameterized type must be given its actual parameters
+            # WNG: some bundled specs (e.g. 3GPP CDR, ISO 17575) rely on this
+            # error, hence it is only reported as a warning
+            logger.warning('{0}.{1}: missing actual parameters for {2}'.format(
+                           GLOBAL.COMP['NS']['mod'], self.fullname(), self._typeref.called[1]))
         #
         if self._type == TYPE_CLASS:
             if text:

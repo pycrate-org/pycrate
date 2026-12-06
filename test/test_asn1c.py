@@ -247,3 +247,12 @@ END''').M
         self.assertTrue(m.T._const_val.in_root(8))
         self.assertTrue(m.T._const_val.in_root(3))
         self.assertFalse(m.T._const_val.in_root(7))
+
+    def test_param_type_without_actuals(self):
+        # issue 184: X.683 8.1, a parameterized type reference requires actuals
+        with self.assertLogs('pycrate.asn1c', level='WARNING') as cm:
+            _compile('''M DEFINITIONS ::= BEGIN
+P {INTEGER:n} ::= SEQUENCE { value INTEGER (0..n) }
+Broken ::= SEQUENCE { nested P }
+END''')
+        self.assertTrue(any('missing actual parameters' in l for l in cm.output))
