@@ -3422,6 +3422,17 @@ def test_ieee754():
         assert( decode_ieee754_64(Charpy(unhexlify(buf))) == val )
 
 
+def test_real_order():
+    # exact ordering of REAL values (#166)
+    import pycrate_asn1c.setobj as setobj_c
+    import pycrate_asn1rt.setobj as setobj_rt
+    for mod in (setobj_c, setobj_rt):
+        assert( mod.real_lowest((9007199254740993, 2, 0), (9007199254740992, 2, 0)) == \
+                (9007199254740992, 2, 0) )
+        assert( mod.real_highest((1, 2, -2000), (1, 10, -700)) == (1, 2, -2000) )
+        assert( mod.real_highest((1, 10, 400), (1, 2, 1000)) == (1, 10, 400) )
+
+
 def test_perf_asn1rt():
     
     _load_rt_base()

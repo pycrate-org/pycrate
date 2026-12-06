@@ -28,6 +28,7 @@
 #*/
 
 from functools import reduce
+from fractions import Fraction
 
 from .utils  import *
 from .err    import *
@@ -331,14 +332,12 @@ PLUS_INF  = ( 1, None, None)
 NAN       = ( 0, None, None)
 
 def real_to_float(realtuple):
-    # TODO: Python float default precision is quite bad
-    # it would be nice to use the Decimal module to set the floating point 
-    # precision as required
-    # or even better, to use a module dedicated to arbitrary precision floating
-    # point operation
-    # TODO: moreover, for very large exponent, it will raises an OverflowError
-    # as the integral exponentiation will fail
-    return float(realtuple[0]*(realtuple[1]**realtuple[2]))
+    # returns an exact rational number for a finite REAL value, to be used for
+    # comparisons (X.680 51.4.2), as Python float lacks precision and range
+    if realtuple[1] is None:
+        # minus zero
+        return Fraction(0)
+    return Fraction(realtuple[0]) * Fraction(realtuple[1])**realtuple[2]
 
 def real_lowest(rt1, rt2):
     if rt1 == MINUS_INF or rt2 == MINUS_INF:
