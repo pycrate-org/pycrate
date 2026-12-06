@@ -827,6 +827,52 @@ def extract_multi(text=''):
                                for i in range(len(coma_offsets) - 1)]))
 
 
+_RE_SET_OPS = re.compile(r'([a-zA-Z0-9\-]*)(UNION|INTERSECTION|EXCEPT)(?![a-zA-Z0-9\-])')
+
+def norm_set_ops(text=''):
+    """
+    replaces the UNION and INTERSECTION keywords with their "|" and "^"
+    symbols (X.680 50.1), and separates the EXCEPT keyword from a preceding
+    number, outside of character strings
+    """
+    def repl(m):
+        if m.group(1) and not m.group(1).isdigit():
+            # part of a longer word
+            return m.group()
+        if m.group(2) == 'UNION':
+            return m.group(1) + '|'
+        elif m.group(2) == 'INTERSECTION':
+            return m.group(1) + '^'
+        elif m.group(1):
+            return m.group(1) + ' EXCEPT'
+        else:
+            return m.group()
+    if 'UNION' not in text and 'INTERSECTION' not in text and 'EXCEPT' not in text:
+        return text
+    # process the text outside of character strings only
+    parts = text.split('"')
+    for i in range(0, len(parts), 2):
+        parts[i] = _RE_SET_OPS.sub(repl, parts[i])
+    return '"'.join(parts)
+
+
+_RE_SET_OP_NEXT = re.compile(r'\^|(?<![a-zA-Z0-9\-])EXCEPT(?![a-zA-Z0-9\-])')
+
+def find_set_op(text=''):
+    """
+    returns the offset of the 1st intersection mark or EXCEPT keyword in text,
+    outside of character strings, or the length of text if there is none
+    """
+    off = 0
+    for i, part in enumerate(text.split('"')):
+        if i % 2 == 0:
+            m = _RE_SET_OP_NEXT.search(part)
+            if m:
+                return off + m.start()
+        off += len(part) + 1
+    return len(text)
+
+
 def extract_set(text=''):
     """
     extracts the list of root and extended textual components,

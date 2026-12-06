@@ -892,10 +892,16 @@ class PycrateGenerator(_Generator):
                            and ('excl' in C and C['excl'] == True)]
         if Consts_val:
             Sval = reduce_setdicts(Consts_val)
-            if Consts_val_excl:
-                # TODO: support removing excluded values
-                pass
             self.wrl('{0}._const_val = {1}'.format(Obj._pyname, set_to_defin(Sval, Obj, self)))
+        # excluded values (ALL EXCEPT, or EXCEPT within an element), not PER-visible
+        excl = []
+        for C in Consts_val_excl:
+            excl.extend(C['root'])
+        for C in Consts_val:
+            excl.extend(C.get('except', []))
+        if excl:
+            Sexcl = ASN1Set({'root': excl, 'ext': None})
+            self.wrl('{0}._const_val_excl = {1}'.format(Obj._pyname, set_to_defin(Sexcl, Obj, self)))
     
     def gen_const_table(self, Obj):
         # table constraint: processing only a local and single constraint

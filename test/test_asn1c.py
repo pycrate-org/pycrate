@@ -921,3 +921,66 @@ END''').M
         self.assertEqual(m.o._val['value'], 5)
         self.assertEqual(m.o._val['Set'].root, [1, 2])
         self.assertEqual(m.p._val['Set'].root, [1, 2])
+
+    def test_set_algebra(self):
+        # issues 73, 93: X.680 50.1, UNION / INTERSECTION keywords, intersections
+        # within a set and within SIZE, union of SIZE constraints
+        # issues 74, 28: EXCEPT and ALL EXCEPT exclusions, not PER-visible
+        m = _gen('''M DEFINITIONS AUTOMATIC TAGS ::= BEGIN
+T ::= OCTET STRING (SIZE (1..10 ^ 2..5))
+T2 ::= OCTET STRING (SIZE (1..10 INTERSECTION 2..5))
+I1 ::= INTEGER (1..4 UNION 6..8)
+I2 ::= INTEGER (1..4 ^ 2..6)
+S1 ::= IA5String (SIZE (1..4, ...) INTERSECTION FROM ("a".."z"))
+S2 ::= IA5String (SIZE (1..2) UNION SIZE (4))
+U ::= IA5String ("UNION" | "x")
+P ::= INTEGER (1..5 EXCEPT 2..4)
+Q ::= INTEGER (1..10 EXCEPT 4 ^ 3..12)
+Q2 ::= INTEGER (5 ^ 4..6)
+Q3 ::= INTEGER (0..7 ^ 2..5 | 10)
+R1 ::= INTEGER ((1..10) ^ (5..20))
+R2 ::= OCTET STRING (SIZE ((1..10) ^ (2..5)))
+R3 ::= INTEGER (1..10 ^ (2..3 | 5..20))
+R4 ::= INTEGER ((1..3 | 5..7) ^ 2..6)
+R5 ::= INTEGER (1..5 EXCEPT (2 | 4))
+E ::= ENUMERATED { r, g, b }
+R6 ::= E ((r | g) ^ (g | b))
+C ::= INTEGER (1..5EXCEPT 3)
+A ::= INTEGER (ALL EXCEPT 3)
+END''').M
+        rr = lambda S: repr(S.root)
+        self.assertEqual(rr(m.T._const_sz), '[ASN1RangeInt(2..5)]')
+        self.assertEqual(rr(m.T2._const_sz), '[ASN1RangeInt(2..5)]')
+        self.assertEqual(rr(m.I1._const_val), '[ASN1RangeInt(1..4), ASN1RangeInt(6..8)]')
+        self.assertEqual(rr(m.I2._const_val), '[ASN1RangeInt(2..4)]')
+        self.assertEqual(rr(m.S1._const_sz), '[ASN1RangeInt(1..4)]')
+        self.assertEqual(rr(m.S2._const_sz), '[ASN1RangeInt(1..2), 4]')
+        self.assertEqual(m.U._const_val.root, ['UNION', 'x'])
+        # X.680 50.1: EXCEPT binds to the preceding elements, then "^", then "|"
+        # X.691 10.3.21: the EXCEPT part is ignored in PER, 5 in 3..10 is 010
+        self.assertEqual(rr(m.Q._const_val), '[ASN1RangeInt(3..10)]')
+        self.assertEqual(m.Q.to_uper(5), b'\x40')
+        self.assertRaises(ASN1RtErr, m.Q.set_val, 4)
+        self.assertRaises(ASN1RtErr, m.Q.set_val, 2)
+        self.assertEqual(rr(m.Q2._const_val), '[5]')
+        self.assertEqual(rr(m.Q3._const_val), '[ASN1RangeInt(2..5), 10]')
+        # X.680 50.5: parenthesized sets of elements as operands
+        self.assertEqual(rr(m.R1._const_val), '[ASN1RangeInt(5..10)]')
+        self.assertEqual(rr(m.R2._const_sz), '[ASN1RangeInt(2..5)]')
+        self.assertEqual(rr(m.R3._const_val), '[ASN1RangeInt(2..3), ASN1RangeInt(5..10)]')
+        self.assertEqual(rr(m.R4._const_val), '[ASN1RangeInt(2..3), ASN1RangeInt(5..6)]')
+        self.assertEqual(rr(m.R5._const_val), '[ASN1RangeInt(1..5)]')
+        self.assertEqual(rr(m.R5._const_val_excl), '[2, 4]')
+        self.assertEqual(m.R6._const_val.root, ['g'])
+        # 5 within 2..6 is 3 on 3 bits
+        self.assertEqual(m.R4.to_uper(5), b'\x60')
+        for v in (1, 5):
+            m.P.set_val(v)
+        # PER encoding stays based on 1..5
+        self.assertEqual(m.P.to_uper(), b'\x80')
+        for v in (2, 3, 4):
+            self.assertRaises(ASN1RtErr, m.P.set_val, v)
+        m.C.set_val(4)
+        self.assertRaises(ASN1RtErr, m.C.set_val, 3)
+        m.A.set_val(1000)
+        self.assertRaises(ASN1RtErr, m.A.set_val, 3)
