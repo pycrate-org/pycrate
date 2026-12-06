@@ -720,6 +720,20 @@ def test_csn1dir_epdan_ext_length():
         assert()
 
 
+def test_csn1dir_pulse_format_non_hopping():
+    # issue #221: TS 44.060 12.8.3, the non hopping carrier pulse format is 1, 01 or 00
+    from pycrate_core.charpy import Charpy
+    from pycrate_csn1dir.pulse_format_ie import pulse_format_ie
+    for bits in ('111', '1101', '1100'):
+        char = Charpy()
+        char.set_uint(int(bits, 2), len(bits))
+        o = pulse_format_ie.clone()
+        o.from_bytes(char)
+        assert( char.len_bit() == 0 )
+        assert( o.get_val() == ['1', ['1', [bits[2:]]]] )
+        assert( o.bin() == bits )
+
+
 def test_perf_csn1():
     
     print('[+] CSN.1 MS network capability decoding and re-encoding')

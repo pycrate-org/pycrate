@@ -501,6 +501,9 @@ class CSN1Obj(object):
                 Obj = CSN1Obj(name)
                 text = Obj.parse_def(text[1:].lstrip(), EOT='>')
                 text = text[1:].lstrip()
+                # in case this is an alternative, transfer the last list to alt
+                if Obj._alt is not None:
+                    Obj.__insert_alt()
                 Obj = Obj.reduce()
                 if text[0:7] == 'exclude':
                     excl, text = CSN1Obj._parse_excl(text[7:].lstrip())
