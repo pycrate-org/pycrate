@@ -3201,6 +3201,25 @@ def test_ber_explicit_single():
     _ber_dec_err(CE, 'a506020105020106')
 
 
+def test_ber_choice_parent():
+    # decoding nested untagged CHOICE restores the parents (#152)
+    Mod = _compile_inline('''Test-Asn1rt-Par DEFINITIONS ::= BEGIN
+Inner ::= CHOICE { i INTEGER, b BOOLEAN }
+Middle ::= CHOICE { inner Inner, octets OCTET STRING }
+Outer ::= CHOICE { middle Middle, empty NULL }
+OuterSet ::= SET { middle Middle, n NULL }
+END''', 'Test-Asn1rt-Par')
+    for Obj, buf, val in (
+        (Mod.Outer, '020105', ('middle', ('inner', ('i', 5)))),
+        (Mod.OuterSet, '3105020105 0500', {'middle': ('inner', ('i', 5)), 'n': 0}),
+        ):
+        Middle = Obj._cont['middle']
+        Inner = Middle._cont['inner']
+        par = (Middle._parent, Inner._parent, Inner._cont['i']._parent)
+        assert( _ber_dec(Obj, buf.replace(' ', '')) == val )
+        assert( par == (Middle._parent, Inner._parent, Inner._cont['i']._parent) )
+
+
 def test_perf_asn1rt():
     
     _load_rt_base()

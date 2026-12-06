@@ -258,6 +258,7 @@ class TestPycrate(unittest.TestCase):
         test_der_named_bits()
         test_ber_named_bits_size()
         test_ber_explicit_single()
+        test_ber_choice_parent()
         test_rrc3g()
         test_lteran()
         test_nrran()
