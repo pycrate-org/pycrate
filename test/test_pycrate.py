@@ -75,6 +75,11 @@ TEST_ASN1C_ALL_COMP = False
 # enabling the loading of all ASN.1 modules from pycrate_asn1dir
 TEST_ASN1C_ALL_LOAD = False
 
+_RES = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'res')
+# generated modules are imported as the test_asn_todelete package, so the output
+# directory sits in the repository root, which is on sys.path for the test imports
+_ASN_OUT = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'test_asn_todelete')
+
 
 class TestPycrate(unittest.TestCase):
     
@@ -99,13 +104,13 @@ class TestPycrate(unittest.TestCase):
     # fmt_media objects
     def test_media(self):
         print('[<>] testing pycrate_media')
-        test_bmp('./test/res/bmp_test.bmp')
-        test_png('./test/res/xkcd_wireless_signal.png')
-        test_jpeg('./test/res/ESP8266.jpg')
-        test_tiff('./test/res/xkcd_phone_2.tiff')
-        test_gif('./test/res/nyancat.gif')
-        test_mp4('./test/res/Simulation_of_Kepler_Supernova_Explosion.mp4')
-        test_mp3('./test/res/snare.mp3')
+        test_bmp()
+        test_png()
+        test_jpeg()
+        test_tiff()
+        test_gif()
+        test_mp4()
+        test_mp3()
     
     # fmt_ip objects
     def test_ether(self):
@@ -116,16 +121,15 @@ class TestPycrate(unittest.TestCase):
     def test_asn1c(self, test_all_comp=TEST_ASN1C_ALL_COMP, test_all_load=TEST_ASN1C_ALL_LOAD):
         print('[<>] testing pycrate_asn1c')
         # create an "asn" dir for storing compiled specifications
-        if 'test_asn_todelete' not in os.listdir('.'):
-            os.mkdir('test_asn_todelete')
+        os.makedirs(_ASN_OUT, exist_ok=True)
         # compile and generate the Hardcore ASN.1 module
-        with open('./test/res/Hardcore.asn', 'r') as fd:
+        with open(os.path.join(_RES, 'Hardcore.asn'), 'r') as fd:
             asntext = fd.read()
-        with open('./test_asn_todelete/__init__.py', 'w') as fd_init:
+        with open(os.path.join(_ASN_OUT, '__init__.py'), 'w') as fd_init:
             fd_init.write('__all__ = [')
             compile_text(asntext)
-            generate_modules(PycrateGenerator, './test_asn_todelete/Hardcore.py')
-            generate_modules(JSONDepGraphGenerator, './test_asn_todelete/Hardcore.json')
+            generate_modules(PycrateGenerator, os.path.join(_ASN_OUT, 'Hardcore.py'))
+            generate_modules(JSONDepGraphGenerator, os.path.join(_ASN_OUT, 'Hardcore.json'))
             GLOBAL.clear()
             fd_init.write('\'Hardcore\', ')
             if test_all_comp:
@@ -133,11 +137,11 @@ class TestPycrate(unittest.TestCase):
                 # compile and generate all specifications from the asndir
                 for sn in ASN_SPECS:
                     compile_spec(shortname=sn)
-                    generate_modules(PycrateGenerator, './test_asn_todelete/%s.py' % sn)
+                    generate_modules(PycrateGenerator, os.path.join(_ASN_OUT, '%s.py' % sn))
                     GLOBAL.clear()
                     fd_init.write('\'%s\',' % sn)
             fd_init.write(']\n')
-        print('[<>] all ASN.1 modules generated to ./test_asn_todelete/')
+        print('[<>] all ASN.1 modules generated to %s' % _ASN_OUT)
         # load all specification
         print('[<>] loading all compiled module')
         importlib.import_module('test_asn_todelete.Hardcore')
@@ -156,8 +160,8 @@ class TestPycrate(unittest.TestCase):
                     print('  - loaded %s' % sn)
         # validate JSON
         print('[<>] checking JSON dependency graph')
-        with open('./test/res/Hardcore.json') as inj, \
-            open('./test_asn_todelete/Hardcore.json') as outj:
+        with open(os.path.join(_RES, 'Hardcore.json')) as inj, \
+            open(os.path.join(_ASN_OUT, 'Hardcore.json')) as outj:
             self.assertListEqual(list(inj), list(outj))
         print('[<>] all ASN.1 modules loaded successfully')
         GLOBAL.clear()
@@ -166,10 +170,9 @@ class TestPycrate(unittest.TestCase):
     def test_asn1c_imports(self):
         print('[<>] testing pycrate_asn1c complex IMPORTS')
         # create an "asn" dir for storing compiled specifications
-        if 'test_asn_todelete' not in os.listdir('.'):
-            os.mkdir('test_asn_todelete')
+        os.makedirs(_ASN_OUT, exist_ok=True)
         # compile and generate the Imports ASN.1 module
-        with open('./test/res/Imports.asn', 'r') as fd:
+        with open(os.path.join(_RES, 'Imports.asn'), 'r') as fd:
             asntext = fd.read()
         compile_text(asntext)
         # check various module variables
@@ -186,12 +189,12 @@ class TestPycrate(unittest.TestCase):
              'with': None})
         self.assertListEqual(GLOBAL.MOD['ImportModule2']['_imports_'], [])
         # generate JSON dependency graph
-        generate_modules(JSONDepGraphGenerator, './test_asn_todelete/Imports.json')
+        generate_modules(JSONDepGraphGenerator, os.path.join(_ASN_OUT, 'Imports.json'))
         GLOBAL.clear()
         # validate JSON dependency graph
         print('[<>] checking JSON dependency graph')
-        with open('./test/res/Imports.json') as inj, \
-            open('./test_asn_todelete/Imports.json') as outj:
+        with open(os.path.join(_RES, 'Imports.json')) as inj, \
+            open(os.path.join(_ASN_OUT, 'Imports.json')) as outj:
             self.assertListEqual(list(inj), list(outj))
         GLOBAL.clear()
 
@@ -199,7 +202,7 @@ class TestPycrate(unittest.TestCase):
     def test_asn1c_to_asn1(self):
         print('[<>] testing pycrate_asn1c _to_asn1() methods')
         # compile and generate the Hardcore ASN.1 module
-        with open('./test/res/Hardcore.asn', 'r') as fd:
+        with open(os.path.join(_RES, 'Hardcore.asn'), 'r') as fd:
             asntext = fd.read()
         compile_text(asntext)
 
@@ -399,14 +402,7 @@ class TestPycrate(unittest.TestCase):
 def test_perf_all():
     T0 = time.time()
     test_perf_core()
-    test_perf_media('./test/res/bmp_test.bmp',
-                    './test/res/xkcd_wireless_signal.png',
-                    './test/res/ESP8266.jpg',
-                    './test/res/xkcd_phone_2.tiff',
-                    './test/res/nyancat.gif',
-                    './test/res/Simulation_of_Kepler_Supernova_Explosion.mp4',
-                    './test/res/snare.mp3'
-                    )
+    test_perf_media()
     test_perf_ether()
     test_perf_asn1rt()
     test_perf_csn1()

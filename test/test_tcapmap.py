@@ -47,6 +47,7 @@ import time
 import random
 import traceback
 import binascii
+import os
 from pycrate_asn1dir import TCAP_MAP
 
 # Global options to control the script behavior
@@ -56,7 +57,7 @@ option_reencode = True             # re-encode into hex and compare with the hex
 #
 
 
-with open('res/tcapmap_pcapr.json') as f:
+with open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'res', 'tcapmap_pcapr.json')) as f:
     lines = f.readlines()
     for s in lines:
 
