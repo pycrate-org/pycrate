@@ -926,6 +926,16 @@ def asnobj_compile(Obj):
     elif Obj._mode == MODE_SET:
         # extract values from curlybrackets
         rest, text_set = extract_curlybrack(Obj._text_def)
+        if text_set is None:
+            # X.680 16.7 and X.681 12.3: a set is defined within curly brackets
+            # WNG: a set defined as a single (e.g. parameterized) set reference
+            # without curly brackets is however accepted
+            rest, text_set = '', Obj._text_def
+            if not SYNT_RE_SETREF.match(text_set):
+                raise(ASN1ProcTextErr('{0}: invalid set definition, {1}'\
+                      .format(Obj.fullname(), text_set)))
+            logger.warning('{0}.{1}: set definition without curly brackets'\
+                           .format(GLOBAL.COMP['NS']['mod'], Obj.fullname()))
         Obj.parse_set(text_set)
         assert( Obj._val is not None )
     else:

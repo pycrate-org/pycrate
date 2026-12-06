@@ -684,3 +684,25 @@ END''').M
 END''' % at), at)
         self.assertEqual(m.X._cont['p']._cont['specific']._const_tab_at, ('..', '..', 'id'))
         self.assertEqual(m.Y._cont['s']._cont['v']._const_tab_at, ('..', '..', 'id'))
+
+    def test_param_objset_instance(self):
+        # issue 121: an object set assigned from a parameterized object set
+        m = _gen('''M DEFINITIONS ::= BEGIN
+C ::= CLASS { &id INTEGER UNIQUE }
+one C ::= { &id 1 }
+two C ::= { &id 2 }
+Items C ::= { one }
+MoreObjects{C : Other} C ::= { Other | two }
+Concrete C ::= MoreObjects{Items}
+Braced C ::= { MoreObjects{{Items}} }
+END''').M
+        ids = lambda S: sorted(o['id'] for o in S._val.root)
+        # X.680 16.7, X.681 12.3: only a set reference is tolerated without
+        # curly brackets
+        for body in ('V INTEGER ::= 5',
+                     'C ::= CLASS { &id INTEGER UNIQUE }\none C ::= { &id 1 }\n'
+                     'Items C ::= one'):
+            self.assertTrue(_compile_fails(
+                'M DEFINITIONS ::= BEGIN\n%s\nEND' % body), body)
+        self.assertEqual(ids(m.Concrete), [1, 2])
+        self.assertEqual(ids(m.Braced), [1, 2])
