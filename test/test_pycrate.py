@@ -267,6 +267,7 @@ class TestPycrate(unittest.TestCase):
         test_oer_null()
         test_oer_empty()
         test_oer_empty_seq()
+        test_oer_unk_ext()
         test_rrc3g()
         test_lteran()
         test_nrran()
