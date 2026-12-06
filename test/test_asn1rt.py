@@ -3452,6 +3452,25 @@ def test_real_range():
     Obj.set_val((5, 10, 0))
 
 
+def test_real_range_minmax():
+    # REAL value range with MIN and MAX bounds (#187)
+    Mod = _compile_inline('''Test-Asn1rt-Real-Minmax DEFINITIONS ::= BEGIN
+R1 ::= REAL (MIN..MAX)
+R2 ::= REAL (0..MAX)
+R3 ::= REAL (MIN..0)
+END''', 'Test-Asn1rt-Real-Minmax')
+    Mod.R1.set_val((-1, None, None))
+    Mod.R2.set_val((5, 10, 3))
+    Mod.R3.set_val((-1, 2, 0))
+    for Obj, val in ((Mod.R2, (-1, 2, 0)), (Mod.R3, (1, 2, 0))):
+        try:
+            Obj.set_val(val)
+        except ASN1ObjErr:
+            pass
+        else:
+            assert()
+
+
 def test_perf_asn1rt():
     
     _load_rt_base()
