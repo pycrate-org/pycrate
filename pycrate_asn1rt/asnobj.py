@@ -1450,8 +1450,8 @@ class ASN1Obj(Element):
         if off1 == off0:
             # char was not consumed at all (all decoded values were implicit)
             # hence a null byte must be consumed for outer decoding
-            null = char.get_bytes(8)
-            assert( null == b'\0' )
+            # (completion bits are not checked, as when realigning)
+            char.get_bytes(8)
         elif (off1 - off0) % 8:
             # realignement required for outer decoding
             char.forward(8 - ((off1 - off0)%8))
@@ -1487,8 +1487,8 @@ class ASN1Obj(Element):
         if ASN1CodecPER._off[-1] == 0:
             # char was not consumed at all (all decoded values were implicit)
             # hence a null byte must be consumed
-            null = char.get_bytes(8)
-            assert( null == b'\0' )
+            # (completion bits are not checked, as when realigning)
+            char.get_bytes(8)
         elif ASN1CodecPER._off[-1] % 8:
             # realignement required for outer decoding
             char.forward(8 - (ASN1CodecPER._off[-1]%8))
@@ -1536,16 +1536,15 @@ class ASN1Obj(Element):
         if off1 == off0:
             # char was not consumed at all (all decoded values were implicit)
             # hence a null byte must be consumed
+            # (completion bits are not checked, as when realigning)
             pad = Uint('P', val=0, bl=8, rep=REPR_BIN)
             pad._from_char(char)
             self._struct.append(pad)
-            assert( pad() == 0 )
         elif (off1 - off0) % 8:
             # realignment required for outer decoding
             pad = Uint('P', val=0, bl=(8-((off1 - off0)%8)), rep=REPR_BIN)
             pad._from_char(char)
             self._struct.append(pad)
-            assert( pad() == 0 )
         if self._SAFE_BND:
             self._safechk_bnd(self._val)
     
@@ -1580,16 +1579,15 @@ class ASN1Obj(Element):
         if ASN1CodecPER._off[-1] == 0:
             # char was not consumed at all (all decoded values were implicit)
             # hence a null byte must be consumed
+            # (completion bits are not checked, as when realigning)
             pad = Uint('P', val=0, bl=8, rep=REPR_BIN)
             pad._from_char(char)
             self._struct.append(pad)
-            assert( pad() == 0 )
         elif ASN1CodecPER._off[-1] % 8:
             # realignement required for outer decoding
             pad = Uint('P', val=0, bl=(8 - (ASN1CodecPER._off[-1]%8)), rep=REPR_BIN)
             pad._from_char(char)
             self._struct.append(pad)
-            assert( pad() == 0 )
         del ASN1CodecPER._off[-1]
         if self._SAFE_BND:
             self._safechk_bnd(self._val)

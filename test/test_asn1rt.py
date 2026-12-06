@@ -3556,6 +3556,17 @@ END''', 'Test-Asn1rt-Setval')
         assert( Mod.I._val == 5 )
 
 
+def test_per_completion_bits():
+    # nonzero PER completion bits handled the same way with and without
+    # structure (#217)
+    Mod = _compile_inline('''Test-Asn1rt-Per-Pad DEFINITIONS ::= BEGIN
+Tail ::= SEQUENCE { key BOOLEAN }
+END''', 'Test-Asn1rt-Per-Pad')
+    for meth in ('from_uper', 'from_uper_ws', 'from_aper', 'from_aper_ws'):
+        getattr(Mod.Tail, meth)(b'\x81')
+        assert( Mod.Tail._val == {'key': True} )
+
+
 def test_perf_asn1rt():
     
     _load_rt_base()
