@@ -379,3 +379,23 @@ s S ::= { a "(}", b 2 }
 END''').M
         self.assertEqual(m.o._val, {'text': '}, {', 'n': 1})
         self.assertEqual(m.s._val, {'a': '(}', 'b': 2})
+
+    def test_class_field_settings_order(self):
+        # issue 201: X.681 11.5, field settings in any order
+        # issue 204: variable-type value field set before its type field
+        m = _gen('''M DEFINITIONS ::= BEGIN
+C ::= CLASS { &id INTEGER UNIQUE, &Type }
+one C ::= { &Type INTEGER, &id 1 }
+D ::= CLASS { &value &Type, &Type }
+o D ::= { &value 5, &Type INTEGER }
+END''').M
+        self.assertEqual(m.one._val['id'], 1)
+        self.assertEqual(m.one._val['Type'].TYPE, 'INTEGER')
+        self.assertEqual(list(m.o._val.keys()), ['value', 'Type'])
+        self.assertEqual(m.o._val['value'], 5)
+        for body in ('one C ::= { &id 1, &id 2, &Type INTEGER }',
+                     'one C ::= { &id 1, &Typo INTEGER }'):
+            self.assertTrue(_compile_fails('''M DEFINITIONS ::= BEGIN
+C ::= CLASS { &id INTEGER UNIQUE, &Type }
+%s
+END''' % body), body)

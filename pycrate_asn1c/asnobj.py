@@ -5861,33 +5861,47 @@ class ASN1Obj(object):
                                   for i in range(len(coma_offsets)-1)]))
         cont = self.get_cont()
         #
-        # 2) iterate over each field and parse the associated 'value'
+        # 2) map each setting to its field: X.681 11.5, field settings can
+        # appear in any order
+        settings = {}
+        for text in values:
+            if not text:
+                continue
+            m = re.match(r'&([a-zA-Z0-9\-]{1,})', text)
+            if not m or m.group(1) not in cont:
+                raise(ASN1ProcTextErr('{0}: invalid field setting, {1}'\
+                      .format(self.fullname(), text)))
+            if m.group(1) in settings:
+                raise(ASN1ProcTextErr('{0}: duplicated field setting, {1}'\
+                      .format(self.fullname(), m.group(1))))
+            settings[m.group(1)] = text[m.end():].strip()
+        #
+        # 3) iterate over each field and parse the associated 'value'
         # can be a value, a set of values, or an object definition
-        ind = 0
-        for field_name in cont:
+        # fields whose type is given by another field are processed last
+        fields_dep = [f for f in cont if isinstance(cont[f]._typeref, ASN1RefClassIntern)]
+        for field_name in [f for f in cont if f not in fields_dep] + fields_dep:
             Field = cont[field_name]
-            text = values[ind]
-            m = re.match('&%s' % field_name, text)
-            #
-            if not m:
-                # 2.1) value not there
+            if field_name not in settings:
+                # 3.1) value not there
                 if not Field.is_opt():
                     # field is not optional
                     raise(ASN1ProcTextErr('{0}: missing mandatory value for {1}'\
                           .format(self.fullname(), field_name)))
-            #
             else:
-                # 2.2) value there
-                text = text[m.end():].strip()
-                text = self.__parse_value_class_field(Field, text, vals)
+                # 3.2) value there
+                text = self.__parse_value_class_field(Field, settings[field_name], vals)
                 if text:
                     raise(ASN1ProcTextErr(
                           '{0}, field {1}: remaining textual definition, {2}'\
                           .format(self.fullname(), field_name, text)))
-            #  
-            ind += 1 
-            if ind > len(values):
-                break
+        #
+        # 4) keep values in the order of the class fields
+        if fields_dep:
+            items = [(f, vals[f]) for f in cont if f in vals]
+            vals.clear()
+            for (f, v) in items:
+                vals[f] = v
     
     def __parse_value_class_field(self, Field, text, vals):
         if Field._mode != MODE_TYPE:
