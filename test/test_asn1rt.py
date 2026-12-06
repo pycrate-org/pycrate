@@ -4326,6 +4326,37 @@ END''', 'Test-Asn1rt-Jer-Bits')
         assert()
 
 
+def test_jer_empty_bit_str():
+    # JER decoding of an empty BIT STRING, whose hex digits are an empty string
+    # (X.697 22), found by the Erlang/OTP cross-check
+    Mod = _compile_inline('''Test-Asn1rt-Jer-EmptyBits DEFINITIONS AUTOMATIC TAGS ::= BEGIN
+S ::= SEQUENCE { b0 BIT STRING, b1 BIT STRING (SIZE (0)) OPTIONAL }
+F ::= SEQUENCE { b8 BIT STRING (SIZE (8)), b5 BIT STRING (SIZE (5)) }
+END''', 'Test-Asn1rt-Jer-EmptyBits')
+    for txt, val in (('{"b0": {"value": "", "length": 0}}', {'b0': (0, 0)}),
+                     ('{"b0": {"value": "", "length": 0}, "b1": ""}', {'b0': (0, 0), 'b1': (0, 0)})):
+        Mod.S.from_jer(txt)
+        assert( Mod.S._val == val )
+        Mod.S.from_jer(Mod.S.to_jer())
+        assert( Mod.S._val == val )
+    # X.697 24.2.1: each pair of digits encodes a group of 8 bits, an empty
+    # string is hence only an empty bit string
+    Mod.F.from_jer('{"b8": "a5", "b5": "a8"}')
+    assert( Mod.F._val == {'b8': (0xa5, 8), 'b5': (0x15, 5)} )
+    for Obj, txt in ((Mod.F, '{"b8": "", "b5": "a8"}'),
+                     (Mod.F, '{"b8": "a5a5", "b5": "a8"}'),
+                     (Mod.F, '{"b8": "a5", "b5": ""}'),
+                     (Mod.S, '{"b0": {"value": "", "length": 3}}'),
+                     (Mod.S, '{"b0": {"value": "a5"}}'),
+                     (Mod.S, '{"b0": {"value": "a5", "length": "8"}}')):
+        try:
+            Obj.from_jer(txt)
+        except ASN1JERDecodeErr:
+            pass
+        else:
+            assert()
+
+
 def test_perf_asn1rt():
     
     _load_rt_base()

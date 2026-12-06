@@ -285,6 +285,7 @@ class TestPycrate(unittest.TestCase):
         test_per_completion_bits()
         test_per_single_char_alpha()
         test_jer_bit_string_ext_size()
+        test_jer_empty_bit_str()
         test_rrc3g()
         test_lteran()
         test_nrran()
