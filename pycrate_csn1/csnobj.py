@@ -569,12 +569,19 @@ class CSN1Bit(CSN1Obj):
         - bit : number of bits in the bit field (default 1)
         - type: CSN1T_UINT (default) or CSN1T_BSTR, how the value is handled
         - dic : dictionnary for value representation
+        - excl: None or list of excluded values, as bit strings
         - val : uint (type CSN1T_UINT) or bit string (type CSN1T_BSTR)
     """
     
     _bit  = 1
     _type = CSN1T_UINT
     _dic  = None
+    _excl = None
+    
+    # a value excluded in the CSN.1 definition (exclude ...) is refused when 
+    # decoding, e.g. the 0 length of an empty type 4 IE value in <NAS Type4 LV>
+    # setting CSN1Bit._SAFE_EXCL to False disables this verification
+    _SAFE_EXCL = True
     
     def __init__(self, **kw):
         CSN1Obj.__init__(self, **kw)
@@ -584,6 +591,8 @@ class CSN1Bit(CSN1Obj):
             self._type = kw['type']
         if 'dic' in kw and kw['dic'] is not None:
             self._dic  = kw['dic']
+        if 'excl' in kw and kw['excl']:
+            self._excl = kw['excl']
     
     def _repr_val(self):
         if self._REPR == 'B' and self._type == CSN1T_UINT:
@@ -623,6 +632,9 @@ class CSN1Bit(CSN1Obj):
         except CharpyErr:
             raise(CSN1NoCharErr())
         else:
+            if self._excl and self._SAFE_EXCL and uint_to_bitstr(self._val, bit) in self._excl:
+                char._cur -= bit
+                raise(CSN1InvalidValueErr())
             self._off = (self._off + bit) % 8
             if self._type == CSN1T_BSTR:
                 self._val = uint_to_bitstr(self._val, bit)
@@ -655,6 +667,8 @@ class CSN1Bit(CSN1Obj):
             kw['type'] = self._type
         if self._dic != self.__class__._dic:
             kw['dic'] = self._dic
+        if self._excl != self.__class__._excl:
+            kw['excl'] = self._excl
         return self.__class__(**kw)
     
     if _with_json:

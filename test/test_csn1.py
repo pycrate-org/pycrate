@@ -949,6 +949,39 @@ def test_gmr1_csn1_cell_information_field():
         assert( o.bin() == bits )
 
 
+def test_csn1dir_nas_type4_lv_min_length():
+    # issue #230: the type 4 IE carried as length and value has at least 1 value octet
+    from pycrate_core.charpy import Charpy
+    from pycrate_csn1.utils import CSN1InvalidValueErr
+    from pycrate_csn1dir.notification_facch import notification_facch
+    from pycrate_csn1dir.vbs_vgcs_reconfigure import vbs_vgcs_reconfigure
+    for obj, bits, ok in (
+            (notification_facch, '00000100' + '1' + '00000000' + '00' + '0', False),
+            (notification_facch, '00000100' + '1' + '00000001' + '00010001' + '00' + '0', True),
+            (vbs_vgcs_reconfigure, '00011000' + '0' * 24 + '10' + '00000000' + '0' * 16 + '0', False)):
+        char = Charpy()
+        char.set_uint(int(bits, 2), len(bits))
+        o = obj.clone()
+        try:
+            o.from_bytes(char)
+        except CSN1InvalidValueErr:
+            assert( not ok )
+        else:
+            assert( ok and o.bin() == bits )
+    # the verification of excluded values can be disabled
+    from pycrate_csn1.csnobj import CSN1Bit
+    bits = '00000100' + '1' + '00000000' + '00' + '0'
+    char = Charpy()
+    char.set_uint(int(bits, 2), len(bits))
+    o = notification_facch.clone()
+    CSN1Bit._SAFE_EXCL = False
+    try:
+        o.from_bytes(char)
+    finally:
+        CSN1Bit._SAFE_EXCL = True
+    assert( char.len_bit() == 0 and o.bin() == bits )
+
+
 def test_perf_csn1():
     
     print('[+] CSN.1 MS network capability decoding and re-encoding')
