@@ -3433,6 +3433,25 @@ def test_real_order():
         assert( mod.real_highest((1, 10, 400), (1, 2, 1000)) == (1, 10, 400) )
 
 
+def test_real_range():
+    # REAL value range membership (#165)
+    import pycrate_asn1c.setobj as setobj_c
+    for RangeReal in (ASN1RangeReal, setobj_c.ASN1RangeReal):
+        ra = RangeReal((0, 10, 0), (10, 10, 0))
+        for val in ((5, 10, 0), (0, 2, 0), (10, 10, 0), (1, 2, -1), (0, None, -1)):
+            assert( val in ra )
+        for val in ((11, 10, 0), (-1, 2, -1), (1, None, None), (-1, None, None), (0, None, None)):
+            assert( val not in ra )
+        ra = RangeReal((0, 10, 0), (10, 10, 0), lb_incl=False, ub_incl=False)
+        assert( (10, 10, 0) not in ra and (0, 2, 0) not in ra and (9, 10, 0) in ra )
+        ra = RangeReal(ub=(9007199254740992, 10, 0))
+        assert( (9007199254740992, 10, 0) in ra and (-1, None, None) in ra )
+        assert( (1, None, None) not in ra )
+    Obj = REAL(name='R')
+    Obj._const_val = ASN1Set(rr=[ASN1RangeReal((0, 10, 0), (10, 10, 0))])
+    Obj.set_val((5, 10, 0))
+
+
 def test_perf_asn1rt():
     
     _load_rt_base()

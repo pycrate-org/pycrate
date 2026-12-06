@@ -414,22 +414,31 @@ class ASN1RangeReal(ASN1Range):
         return 'ASN1RangeReal({0}..{1})'.format(lb, ub)
     
     def __contains__(self, item):
+        if isinstance(item, list):
+            # the compiler holds REAL values as [mantissa, base, exponent] lists
+            item = tuple(item)
         if not isinstance(item, tuple) or len(item) != 3:
             return False
-        elif not all([isinstance(i, integer_types) for i in item]) or \
-        item not in (MINUS_INF, PLUS_INF):
+        elif item in (MINUS_INF, PLUS_INF):
+            if item == MINUS_INF:
+                return self.lb == MINUS_INF and self.lb_incl
+            else:
+                return self.ub == PLUS_INF and self.ub_incl
+        elif item != (0, None, -1) and \
+        not all([isinstance(i, integer_types) for i in item]):
+            # NOT-A-NUMBER or invalid value
             return False
         #
-        if item == MINUS_INF and self.lb == MINUS_INF:
-            return self.lb_incl
-        elif item == PLUS_INF and self.ub == PLUS_INF:
-            return self.ub_incl
-        elif real_lowest(self.lb, item) == item:
-            return False
-        elif real_highest(self.ub, item) == item:
-            return False
-        else:
-            return True
+        val = real_to_float(item)
+        if self.lb != MINUS_INF:
+            lb = real_to_float(self.lb)
+            if val < lb or (val == lb and not self.lb_incl):
+                return False
+        if self.ub != PLUS_INF:
+            ub = real_to_float(self.ub)
+            if val > ub or (val == ub and not self.ub_incl):
+                return False
+        return True
     
     def intersect(self, ra):
         """
