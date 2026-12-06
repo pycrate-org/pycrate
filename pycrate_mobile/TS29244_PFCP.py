@@ -2633,14 +2633,30 @@ class DLBufferingDuration(_Timer):
 # this is an Uint, of the length indicated in the length prefix... life is such dangerous !
 class DLBufferingSuggestedPacketCount(Uint):
     
+    def __init__(self, *args, **kwargs):
+        Uint.__init__(self, *args, **kwargs)
+        if self._val is not None:
+            self.set_val(self._val)
+    
     # to get it properly working with pycrate_core, we need to set the bit length
     # when a value is set
     def set_val(self, val):
-        self._bl = val.bit_length()
+        self._bl = max(8, val.bit_length())
         if self._bl % 8:
             # need to increase the bl to the next multiple of 8 bits
             self._bl += 8 - (self._bl % 8)
         Uint.set_val(self, val)
+    
+    # when decoding, the value is encoded with the number of octets given by
+    # the IE length, or takes the whole buffer when decoded out of an IE
+    def _from_char(self, char):
+        if self.get_trans():
+            return
+        if self._blauto is not None:
+            self._bl = self._blauto()
+        else:
+            self._bl = char.len_bit()
+        Uint._from_char(self, char)
 
 
 #------------------------------------------------------------------------------#
