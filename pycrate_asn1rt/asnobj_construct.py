@@ -1299,6 +1299,11 @@ class _CONSTRUCT(ASN1Obj):
     # conversion between internal value and ASN.1 OER/COER encoding
     ###
     
+    def _omit_val_comp(self, ident):
+        # removes a component from the value being encoded, without modifying
+        # the value provided
+        self._val = {k: v for k, v in self._val.items() if k != ident}
+    
     def _to_oer(self):
         GEN = []
         if not self._cont and self._ext is None:
@@ -1330,7 +1335,7 @@ class _CONSTRUCT(ASN1Obj):
                         # hence will not be encoded
                         logger.info('_CONSTRUCT._to_oer: %s.%s, removing value equal to the default one' % (
                                     self.fullname(), ident))
-                        del self._val[ident]
+                        self._omit_val_comp(ident)
                     else:
                         # component present in the encoding
                         Bv += 1<<(opt_len-1-i)
@@ -1450,7 +1455,7 @@ class _CONSTRUCT(ASN1Obj):
                         # hence will not be encoded
                         logger.info('_CONSTRUCT._to_oer: %s.%s, removing value equal to the default one' % (
                                     self.fullname(), ident))
-                        del self._val[ident]
+                        self._omit_val_comp(ident)
                     else:
                         # component present in the encoding
                         Bv += 1<<(opt_len-1-i)
