@@ -1112,6 +1112,13 @@ class ASN1CodecBER(ASN1Codec):
     # force the encoder to produce canonical time representation
     ENC_TIME_CANON = False
     
+    # make the decoder reject a constructed restricted character string with
+    # segments that are not OCTET STRING ones (X.690 8.23.3 to 8.23.5)
+    # DEC_STR_FRAG_STRICT = False makes the decoder also accept segments with
+    # the tag of the character string type, as emitted by pycrate up to 0.8.1
+    # for strings fragmented with ENC_OSTR_FRAG or in CER
+    DEC_STR_FRAG_STRICT = True
+    
     # force the encoder not to encode DEFAULT values within SEQUENCE / SET
     ENC_DEF_CANON = False
     
