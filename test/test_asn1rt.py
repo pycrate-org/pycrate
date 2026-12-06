@@ -1047,8 +1047,8 @@ def _test_rt_base():
     assert( Rea01.to_ber() == Rea01.to_ber_ws() == b'\t\x04\x80\xd1\x07\x89' )
     assert( Rea01.to_cer() == Rea01.to_cer_ws() == b'\t\x04\x80\xd1\x07\x89' )
     assert( Rea01.to_der() == Rea01.to_der_ws() == b'\t\x04\x80\xd1\x07\x89' )
-    assert( Rea01.to_oer() == Rea01.to_oer_ws() == b'\x06\t\x04\x80\xd1\x07\x89' )
-    assert( Rea01.to_coer() == Rea01.to_coer_ws() == b'\x06\t\x04\x80\xd1\x07\x89' )
+    assert( Rea01.to_oer() == Rea01.to_oer_ws() == b'\x04\x80\xd1\x07\x89' )
+    assert( Rea01.to_coer() == Rea01.to_coer_ws() == b'\x04\x80\xd1\x07\x89' )
     # decoding
     Rea01.from_aper(b'\x04\x80\xd1\x07\x89')
     assert( Rea01._val == (1929, 2, -47) )
@@ -1077,13 +1077,13 @@ def _test_rt_base():
         Rea01.from_jer( '{"base10Value": "1.3706369372812333e-11"}' )
         assert( Rea01._val == (13706369372812333, 10, -27) )
     # OER/COER
-    Rea01.from_oer(b'\x06\t\x04\x80\xd1\x07\x89')
+    Rea01.from_oer(b'\x04\x80\xd1\x07\x89')
     assert( Rea01._val == (1929, 2, -47) )
-    Rea01.from_oer_ws(b'\x06\t\x04\x80\xd1\x07\x89')
+    Rea01.from_oer_ws(b'\x04\x80\xd1\x07\x89')
     assert( Rea01._val == (1929, 2, -47) )
-    Rea01.from_coer(b'\x06\t\x04\x80\xd1\x07\x89')
+    Rea01.from_coer(b'\x04\x80\xd1\x07\x89')
     assert( Rea01._val == (1929, 2, -47) )
-    Rea01.from_coer_ws(b'\x06\t\x04\x80\xd1\x07\x89')
+    Rea01.from_coer_ws(b'\x04\x80\xd1\x07\x89')
     assert( Rea01._val == (1929, 2, -47) )
     
     # Enu01 ::= ENUMERATED {cheese, cake, coffee, tea}
@@ -3387,6 +3387,27 @@ def test_oer_oid_struct():
     Obj.from_oer_ws(unhexlify('012a'))
     assert( Obj._val == (1, 2) )
     assert( Obj._struct.to_bytes() == unhexlify('012a') )
+
+
+def test_oer_real():
+    # OER REAL: length determinant and DER contents octets (#157), also with
+    # a value range constraint (#167)
+    Obj = REAL(name='R')
+    Obj._tagc = [(0, 9)]
+    for val, buf in (((1, 2, -1), '0380ff01'), ((1, None, None), '0140'),
+                     ((0, 2, 0), '00'), ((5, 10, 0), '0603352e452b30')):
+        Obj.set_val(val)
+        assert( Obj.to_oer() == Obj.to_oer_ws() == unhexlify(buf) )
+        Obj.from_oer(unhexlify(buf))
+        assert( Obj._val == val )
+        Obj.from_oer_ws(unhexlify(buf))
+        assert( Obj._val == val )
+    Obj._const_val = ASN1Set(rr=[ASN1RangeReal((1, 2, 0), (10, 2, 0))])
+    Obj._SAFE_BND = False
+    Obj.set_val((5, 2, 0))
+    assert( Obj.to_oer() == Obj.to_oer_ws() == unhexlify('03800005') )
+    Obj.from_oer(unhexlify('03800005'))
+    assert( Obj._val == (5, 2, 0) )
 
 
 def test_perf_asn1rt():
