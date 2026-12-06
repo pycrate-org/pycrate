@@ -2494,6 +2494,40 @@ END''')
     assert( Holder._val['_ext_4'] == b'\xde\xad' )
 
 
+def test_per_ext_end_marker():
+    # components following an extension end marker are root components (X.680 25.1)
+    Mod = _compile_mod('''Test-Per-ExtEndMarker DEFINITIONS AUTOMATIC TAGS ::= BEGIN
+E2 ::= SEQUENCE { a INTEGER OPTIONAL, ..., b INTEGER OPTIONAL, ..., c INTEGER OPTIONAL }
+E3 ::= SEQUENCE { a INTEGER OPTIONAL, ..., b INTEGER OPTIONAL, ..., c INTEGER }
+T1 ::= SET { a INTEGER OPTIONAL, ..., b INTEGER OPTIONAL, ..., c INTEGER, d BOOLEAN DEFAULT TRUE }
+G ::= SEQUENCE { a INTEGER OPTIONAL, ..., [[ b INTEGER, b2 INTEGER ]], e INTEGER OPTIONAL, ..., c INTEGER OPTIONAL }
+END''')
+    E2, E3 = Mod.E2, Mod.E3
+    assert( E2._root == ['a', 'c'] and E2._ext == ['b'] )
+    assert( E3._root_mand == ['c'] )
+    # automatic tags number the root components, then the extension additions
+    # (X.680 25.10 c) and d)): c is [1] and b is [2], same encodings as Erlang/OTP
+    assert( [C._tag[0] for C in Mod.T1._cont.values()] == [0, 3, 1, 2] )
+    assert( Mod.G.to_ber({'a': 1, 'b': 2, 'b2': 3, 'e': 4, 'c': 5}) == \
+            bytes.fromhex('300f800101820102830103840104810105') )
+    for val, uper, ber in (
+        ({'c': 2}, b'\x20\x20\x40', b'\x30\x03\x81\x01\x02'),
+        ({'b': 1, 'c': 2}, bytes.fromhex('a0204020402020'), bytes.fromhex('3006820101810102'))):
+        E2.set_val(val)
+        assert( E2.to_uper() == E2.to_uper_ws() == uper )
+        assert( E2.to_ber() == ber )
+        E2.from_uper(uper)
+        assert( E2._val == val )
+        E2.from_ber(ber)
+        assert( E2._val == val )
+    try:
+        E3.from_ber(b'\x30\x03\x80\x01\x01')
+    except ASN1BERDecodeErr:
+        pass
+    else:
+        assert()
+
+
 pkts_rrc3g = tuple(map(unhexlify, (
     # PagingType1 (PCCH)
     '4455c803999055c601b95855aa06b09e',
