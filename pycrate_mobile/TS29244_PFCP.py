@@ -58,6 +58,7 @@ __all__ = [
     'ERR_PFCP_BUF_INVALID',
     'ERR_PFCP_TYPE_NONEXIST',
     'parse_PFCP',
+    'parse_PFCP_bundle',
     ]
 
 
@@ -6098,6 +6099,33 @@ def parse_PFCP(buf):
         else:
             return Msg, ERR_PFCP_MAND_IE_MISS
     else:
-        # TODO: support piggy-backed PFCP message (FO flag)
+        # bundled PFCP messages (FO flag) are returned by parse_PFCP_bundle()
         return Msg, 0
+
+
+def parse_PFCP_bundle(buf):
+    """parses the buffer `buf' for PFCP messages bundled one after the other
+    according to the FO (Follow On) flag of their header (TS 29.244, 6.5 and 7.2.2)
+    and returns a list of 2-tuples, one per message:
+    - PFCP message structure, or None if parsing failed
+    - parsing error code, 0 if parsing succeeded, > 0 otherwise
+    
+    parsing stops after the 1st message that cannot be parsed, or after the 1st
+    message with the FO flag unset
+    """
+    ret = []
+    while True:
+        if len(buf) < 8:
+            ret.append( (None, ERR_PFCP_BUF_TOO_SHORT) )
+            break
+        msg_len = 4 + int.from_bytes(buf[2:4], 'big')
+        if msg_len > len(buf):
+            ret.append( (None, ERR_PFCP_BUF_TOO_SHORT) )
+            break
+        Msg, err = parse_PFCP(buf[:msg_len])
+        ret.append( (Msg, err) )
+        if Msg is None or not buf[0] & 0x04:
+            break
+        buf = buf[msg_len:]
+    return ret
 

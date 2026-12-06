@@ -184,3 +184,29 @@ class TestPFCPRegressions(unittest.TestCase):
         # issue #242: TS 29.244 7.2.2.4.1, 0 is the highest priority
         mp = [x for x in P.PFCPHdr._GEN if x._name == 'MPSel'][0]._GEN[1]['MsgPriority']
         self.assertEqual(mp._dic, {0: 'highest priority', 15: 'lowest priority'})
+
+    def test_parse_bundle(self):
+        # issue #243: TS 29.244 6.5, messages bundled with the FO flag
+        hb = lambda fo, seq: bytes([0x20 | (fo << 2), 0x01, 0x00, 0x0c]) + seq.to_bytes(3, 'big') \
+                             + b'\x00' + bytes.fromhex('006000040000003c')
+        bundle = hb(1, 1) + hb(0, 2)
+        ret = P.parse_PFCP_bundle(bundle)
+        self.assertEqual([err for _, err in ret], [0, 0])
+        self.assertEqual(b''.join([msg.to_bytes() for msg, _ in ret]), bundle)
+        self.assertEqual(P.parse_PFCP_bundle(hb(0, 1) + hb(0, 2))[0][0].to_bytes(), hb(0, 1))
+        self.assertEqual(len(P.parse_PFCP_bundle(hb(0, 1) + hb(0, 2))), 1)
+        self.assertEqual(P.parse_PFCP_bundle(hb(1, 1))[1], (None, P.ERR_PFCP_BUF_TOO_SHORT))
+        # a message longer than the buffer
+        self.assertEqual(P.parse_PFCP_bundle(hb(0, 1)[:-4]), [(None, P.ERR_PFCP_BUF_TOO_SHORT)])
+        self.assertEqual(P.parse_PFCP_bundle(hb(1, 1) + hb(0, 2)[:-4])[1], (None, P.ERR_PFCP_BUF_TOO_SHORT))
+        # TS 29.244 6.5: only session related messages (S flag set) are bundled:
+        # Session Modification Request (52) with an Update BAR and Session
+        # Deletion Request (54), with the SEID in the header
+        smr = bytes([0x25, 52, 0x00, 0x15]) + 7*b'\x00' + b'\x01' + b'\x00\x00\x01\x00' \
+              + b'\x00\x56\x00\x05' + b'\x00\x58\x00\x01\x01'
+        sdr = bytes([0x21, 54, 0x00, 0x0c]) + 7*b'\x00' + b'\x01' + b'\x00\x00\x02\x00'
+        ret = P.parse_PFCP_bundle(smr + sdr)
+        self.assertEqual([err for _, err in ret], [0, 0])
+        self.assertEqual([msg[0]['Type'].get_val() for msg, _ in ret], [52, 54])
+        self.assertEqual([msg[0]['SEID'].get_val() for msg, _ in ret], [1, 1])
+        self.assertEqual(b''.join([msg.to_bytes() for msg, _ in ret]), smr + sdr)
