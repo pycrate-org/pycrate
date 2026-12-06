@@ -59,7 +59,7 @@ si10ter_rest_octets = CSN1List(name='si10ter_rest_octets', list=[
   CSN1Ref(obj=spare_padding)])
 
 nas_type4_lv = CSN1List(name='nas_type4_lv', list=[
-  CSN1Bit(name='length', bit=8),
+  CSN1Bit(name='length', bit=8, excl=['00000000']),
   CSN1Bit(name='value', bit=([0], lambda x: 8 * x))])
 
 si10bis_neighbour_cell_info = CSN1List(name='si10bis_neighbour_cell_info', list=[
