@@ -134,3 +134,13 @@ S{IA5String:c} ::= IA5String (FROM ("xy" | letter{c}))
 T ::= S{"q"}
 END''').M
         self.assertEqual(sorted(m.T._const_alpha.root), ['q', 'x', 'y'])
+
+    def test_duplicate_named_numbers(self):
+        # issues 177, 135: X.680 19.5, 20.3 and 22.3, distinct numbers
+        for t in ('INTEGER { a(0), b(0) }',
+                  'ENUMERATED { a(0), b(0) }',
+                  'ENUMERATED { a, ..., b(2), c(2) }',
+                  'BIT STRING { first(0), again(0), other(1) }'):
+            self.assertTrue(_compile_fails(
+                'M DEFINITIONS ::= BEGIN\nT ::= %s\nEND' % t), t)
+        _compile('M DEFINITIONS ::= BEGIN\nT ::= ENUMERATED { a, b(0), ..., c }\nEND')
