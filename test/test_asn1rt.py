@@ -2877,6 +2877,27 @@ END''')
             assert( Obj._val == val )
 
 
+def test_per_inter_outer_ext():
+    # an extension marker at the outer level of an intersection makes the whole
+    # constraint extensible (X.680 50.4, X.691 B.3 A12 and A16)
+    Mod = _compile_mod('''Test-Per-InterExt DEFINITIONS AUTOMATIC TAGS ::= BEGIN
+Outer ::= IA5String (SIZE (1..4) ^ FROM ("a".."z"), ...)
+Inner ::= IA5String (SIZE (1..4) ^ FROM ("a".."z", ...))
+Swap  ::= IA5String (FROM ("a".."z") ^ SIZE (1..4), ...)
+Plain ::= IA5String (SIZE (1..4) ^ FROM ("a".."z"))
+END''')
+    for Obj, uper, aper in (
+        (Mod.Outer, '387100', '206162'),
+        (Mod.Inner, '70e2', '406162'),
+        (Mod.Swap, '387100', '206162'),
+        (Mod.Plain, '4010', '406162')):
+        for enc, buf in (('uper', unhexlify(uper)), ('aper', unhexlify(aper))):
+            Obj.set_val('ab')
+            assert( getattr(Obj, 'to_' + enc)() == buf )
+            getattr(Obj, 'from_' + enc)(buf)
+            assert( Obj._val == 'ab' )
+
+
 pkts_rrc3g = tuple(map(unhexlify, (
     # PagingType1 (PCCH)
     '4455c803999055c601b95855aa06b09e',
