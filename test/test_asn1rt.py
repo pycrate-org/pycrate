@@ -2245,6 +2245,29 @@ def test_real():
         assert( Rea01._to_jval() == {'base10Value': '4.9406564584124654e-324'} )
 
 
+def test_rt_ext_align():
+    # PER: extension additions are open types following the extension bitmap,
+    # their alignment hence depends on the bitmap length (X.691 19.7 - 19.9)
+    sys.path.insert(0, '')
+    from test import test_asn1rt_ext_mod
+    Ext01 = GLOBAL.MOD['Test-Asn1rt-Ext']['Ext01']
+    for val, aper in (
+        # bitmap ending on an octet boundary: no padding before the open type
+        ({'bst': (1, 31), 'int1': 5}, b'\xc8\x00\x00\x00\x02\x06\x01\x05'),
+        ({'bst': (1, 30), 'int1': 5}, b'\xc0\x00\x00\x00\x04\x0c\x01\x05'),
+        ({'bst': (1, 31), 'int1': 5, 'int2': 6},
+         b'\xc8\x00\x00\x00\x02\x07\x01\x05\x01\x06'),
+        # bitmap requiring padding
+        ({'bst': (1, 32), 'int1': 5}, b'\xd0\x00\x00\x00\x01\x03\x00\x01\x05'),
+        ):
+        Ext01.set_val(val)
+        assert( Ext01.to_aper() == Ext01.to_aper_ws() == aper )
+        Ext01.from_aper(aper)
+        assert( Ext01._val == val )
+        Ext01.from_aper_ws(aper)
+        assert( Ext01._val == val )
+
+
 def test_rt_recursive():
     # recursive types: encoding an inner value must not overwrite the value
     # of the enclosing one, which is held by the same object
