@@ -465,3 +465,13 @@ END''').M
                          bytes.fromhex('04000c0014000c0014000c0010'))
         m.PS.from_uper(m.PS.to_uper(v))
         self.assertEqual(m.PS.get_val(), v)
+
+    def test_instance_of_type_identifier(self):
+        # issue 170: X.681 annex C, INSTANCE OF the built-in TYPE-IDENTIFIER
+        m = _gen('''M DEFINITIONS ::= BEGIN
+I ::= INSTANCE OF TYPE-IDENTIFIER
+END''').M
+        buf = bytes.fromhex('280906022a03a003020105')
+        m.I.from_ber(buf)
+        self.assertEqual(m.I.get_val()['type-id'], (1, 2, 3))
+        self.assertEqual(m.I.to_ber(), buf)

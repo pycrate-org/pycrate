@@ -2204,17 +2204,22 @@ class ASN1Obj(object):
                 # in case of INSTANCE OF declaration, another type follows 
                 # (TYPE-IDENTIFIER or subtype of it)
                 # get the ObjectClass reference following
-                m = match_typeref(text)
-                try:
-                    classref = m.group(1)
-                except AttributeError:
-                    raise(ASN1ProcTextErr('{0}: no ObjectClass found, {1}'\
-                          .format(self.fullname(), text)))
-                try:
-                    classmod = GLOBAL.COMP['NS']['obj'][classref]
-                except KeyError:
-                    raise(ASN1ProcTextErr('{0}: ASN1RefInstOf to {1}, undefined'\
-                          .format(self.fullname(), classref)))
+                m = re.match(r'(%s|%s)(?:$|[^0-9a-zA-Z\-])' % (TYPE_TYPEIDENT, TYPE_ABSSYNT), text)
+                if m:
+                    # built-in TYPE-IDENTIFIER / ABSTRACT-SYNTAX class
+                    classref, classmod = m.group(1), '_IMPL_'
+                else:
+                    m = match_typeref(text)
+                    try:
+                        classref = m.group(1)
+                    except AttributeError:
+                        raise(ASN1ProcTextErr('{0}: no ObjectClass found, {1}'\
+                              .format(self.fullname(), text)))
+                    try:
+                        classmod = GLOBAL.COMP['NS']['obj'][classref]
+                    except KeyError:
+                        raise(ASN1ProcTextErr('{0}: ASN1RefInstOf to {1}, undefined'\
+                              .format(self.fullname(), classref)))
                 self._typeref = ASN1RefInstOf((classmod, classref))
                 text = text[len(classref):].strip()
             #
