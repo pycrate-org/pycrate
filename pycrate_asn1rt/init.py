@@ -259,6 +259,10 @@ def init_modules(*args, **kwargs):
             Obj._cont_tags = get_cont_tags_dict(Obj)
             # add the canonical list of root components according to their tag
             Obj._root_canon = get_cont_tags_canon(Obj)
+            # PER and OER encode a SET as a SEQUENCE with its root components
+            # in canonical order, hence also the presence bitmap (X.691 21.1)
+            if Obj._root_opt:
+                Obj._root_opt = [i for i in Obj._root_canon if i in Obj._root_opt]
         #
         # additionally, we make safe checks on all generated objects
         if Obj._SAFE_INIT:

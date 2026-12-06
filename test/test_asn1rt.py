@@ -2528,6 +2528,25 @@ END''')
         assert()
 
 
+def test_per_set_bitmap_canon():
+    # the presence bitmap of a SET follows the canonical order of its components (X.691 21.1)
+    Mod = _compile_mod('''Test-Per-SetBitmap DEFINITIONS ::= BEGIN
+St ::= SET { i INTEGER OPTIONAL, b BOOLEAN OPTIONAL }
+END''')
+    St = Mod.St
+    for val, uper, aper in (
+        ({'i': 9}, b'\x40\x42\x40', b'\x40\x01\x09'),
+        ({'b': True}, b'\xa0', b'\xa0'),
+        ({'i': 9, 'b': False}, b'\xc0\x21\x20', b'\xc0\x01\x09')):
+        St.set_val(val)
+        assert( St.to_uper() == St.to_uper_ws() == uper )
+        assert( St.to_aper() == St.to_aper_ws() == aper )
+        St.from_uper(uper)
+        assert( St._val == val )
+        St.from_aper(aper)
+        assert( St._val == val )
+
+
 pkts_rrc3g = tuple(map(unhexlify, (
     # PagingType1 (PCCH)
     '4455c803999055c601b95855aa06b09e',
