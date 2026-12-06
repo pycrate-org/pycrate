@@ -35,6 +35,7 @@ import unittest
 from pycrate_asn1c.asnproc import GLOBAL, compile_text, generate_modules, \
      PycrateGenerator
 from pycrate_asn1c.err     import ASN1Err
+from pycrate_asn1rt.err    import ASN1Err as ASN1RtErr
 
 
 def _compile(text):
@@ -511,3 +512,28 @@ END''').M
         self.assertEqual(m.Holder.to_ber(v), m.PlainHolder.to_ber(v))
         self.assertEqual(m.Holder.to_ber(v), bytes.fromhex('300763053003020107'))
         self.assertEqual(m.H2.to_ber({'q': {'id': True}}), bytes.fromhex('3005a4030101ff'))
+
+    def test_table_constraint_value_field(self):
+        # issue 213: X.682 10.6 b), fixed-type value field selected by the
+        # table constraint
+        # with an extensible object set, a value differing from the row is
+        # not an error (X.680 clause 6): it decodes and re-encodes
+        m = _gen('''ScalarExt DEFINITIONS ::= BEGIN
+C ::= CLASS { &id INTEGER UNIQUE, &number INTEGER }
+E C ::= { { &id 7, &number 11 }, ... }
+Use ::= SEQUENCE { id C.&id ({E}), number C.&number ({E}{@.id}) }
+END''').ScalarExt
+        m.Use.from_ber(bytes.fromhex('300602010702010c'))
+        self.assertEqual(m.Use.get_val(), {'id': 7, 'number': 12})
+        m.Use.set_val({'id': 7, 'number': 12})
+        self.assertEqual(m.Use.to_ber(), bytes.fromhex('300602010702010c'))
+        # with an object set which is not extensible, it is an error
+        m = _gen('''Scalar DEFINITIONS ::= BEGIN
+C ::= CLASS { &id INTEGER UNIQUE, &number INTEGER }
+E C ::= { { &id 7, &number 11 } }
+Use ::= SEQUENCE { id C.&id ({E}), number C.&number ({E}{@.id}) }
+END''').Scalar
+        m.Use.from_ber(bytes.fromhex('300602010702010b'))
+        self.assertEqual(m.Use.get_val(), {'id': 7, 'number': 11})
+        self.assertRaises(ASN1RtErr, m.Use.from_ber,
+                          bytes.fromhex('300602010702010c'))
