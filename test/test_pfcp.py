@@ -175,3 +175,7 @@ class TestPFCPRegressions(unittest.TestCase):
             self.assertEqual(ie['DEIFlag'].get_val(), 1)
             self.assertEqual(ie['PCPValue'].get_val(), 5)
             self.assertEqual(ie.to_bytes(), b'\x07\xad\xbc')
+
+    def test_usage_report_session_report_req_mand(self):
+        # issue #241: TS 29.244 table 7.5.8.3-1, mandatory IEs of the Usage Report
+        self.assertEqual(sorted(P.UsageReportSessionReportReq().MAND), [63, 81, 104])

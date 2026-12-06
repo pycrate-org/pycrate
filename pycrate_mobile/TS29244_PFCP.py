@@ -1901,9 +1901,9 @@ class DownlinkDataReport(PFCPIEs):
 # IE Type: 80
 class UsageReportSessionReportReq(PFCPIEs):
     MAND = (
-        PFCPIEType.DownlinkDataServiceInformation.value,
-        PFCPIEType.DLDataPacketsSize.value,
-        PFCPIEType.DataStatus.value
+        PFCPIEType.URRID.value,
+        PFCPIEType.URSEQN.value,
+        PFCPIEType.UsageReportTrigger.value
         )
     OPT  = (
         PFCPIEType.StartTime.value,
