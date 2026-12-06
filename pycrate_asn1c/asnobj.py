@@ -6149,9 +6149,15 @@ class ASN1Obj(object):
                         objval = ObjProxy_val
                     #
                     # 3.4.4) dispatch the root / ext values from objval into self within val
+                    if objval['ext'] is not None and \
+                    self._type not in (TYPE_CLASS, TYPE_TYPEIDENT, TYPE_ABSSYNT):
+                        # an object set inherits the extension marker and the
+                        # extensions of a referenced object set (X.681 12.5),
+                        # whereas a set of values does not (X.680 51.3.3, 52.4)
+                        objval = {'root': objval['root'], 'ext': None}
                     if objval['root']:
                         self.__parse_set_insert(val[dom], objval['root'], dom)
-                    if objval['ext']:
+                    if objval['ext'] is not None:
                         if val['ext'] is None:
                             val['ext'] = []
                         self.__parse_set_insert(val['ext'], objval['ext'], 'ext')

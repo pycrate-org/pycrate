@@ -1,0 +1,93 @@
+# -*- coding: UTF-8 -*-
+#/**
+# * Software Name : pycrate
+# * Version : 0.4
+# *
+# * This library is free software; you can redistribute it and/or
+# * modify it under the terms of the GNU Lesser General Public
+# * License as published by the Free Software Foundation; either
+# * version 2.1 of the License, or (at your option) any later version.
+# *
+# * This library is distributed in the hope that it will be useful,
+# * but WITHOUT ANY WARRANTY; without even the implied warranty of
+# * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the GNU
+# * Lesser General Public License for more details.
+# *
+# * You should have received a copy of the GNU Lesser General Public
+# * License along with this library; if not, write to the Free Software
+# * Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, 
+# * MA 02110-1301  USA
+# *
+# *--------------------------------------------------------
+# * File Name : test/test_asn1c.py
+# * Created : 2026-12-06
+# *--------------------------------------------------------
+#*/
+
+# regression tests for the ASN.1 compiler, compiling ASN.1 text inline
+
+import importlib.util
+import os
+import tempfile
+import unittest
+
+from pycrate_asn1c.asnproc import GLOBAL, compile_text, generate_modules, \
+     PycrateGenerator
+from pycrate_asn1c.err     import ASN1Err
+
+
+def _compile(text):
+    GLOBAL.clear()
+    compile_text(text)
+
+
+def _compile_fails(text):
+    GLOBAL.clear()
+    try:
+        compile_text(text)
+    except ASN1Err:
+        return True
+    return False
+
+
+def _gen(text):
+    """compile `text', generate the Python module and import it
+    """
+    _compile(text)
+    d = tempfile.mkdtemp()
+    p = os.path.join(d, 'gen_mod.py')
+    generate_modules(PycrateGenerator, p)
+    spec = importlib.util.spec_from_file_location('gen_mod', p)
+    mod  = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    return mod
+
+
+class TestASN1C(unittest.TestCase):
+
+    def tearDown(self):
+        GLOBAL.clear()
+
+    def test_objset_ref_keeps_ext(self):
+        # issue 192: X.681 12.5, an object set referencing an extensible one
+        # inherits its extension marker
+        m = _gen('''ExtRef DEFINITIONS ::= BEGIN
+C ::= CLASS { &id OBJECT IDENTIFIER UNIQUE, &Type }
+E C ::= { { &id {1 2}, &Type INTEGER }, ... }
+Referenced ::= SEQUENCE { id C.&id ({E}), value C.&Type ({E}{@.id}) }
+V INTEGER ::= { 1..5, ... }
+V7 INTEGER ::= { 1..5, ..., 7 }
+W INTEGER ::= { V }
+T ::= INTEGER (V)
+T7 ::= INTEGER (V7)
+Tu ::= INTEGER (V | 9)
+Te ::= INTEGER (V, ...)
+END''').ExtRef
+        self.assertEqual(m.E._val.ext, [])
+        # X.680 51.3.3 and 52.4: a set of values used as a contained subtype
+        # does not pass its extension marker nor its extension additions on,
+        # 3 is hence encoded in UPER without extension bit (X.691 13.2)
+        self.assertIsNone(m.W._val.ext)
+        for T, enc in ((m.T, '40'), (m.T7, '40'), (m.Tu, '20'), (m.Te, '20')):
+            self.assertEqual(T.to_uper(3), bytes.fromhex(enc))
+        self.assertEqual(m.Referenced._cont['value']._const_tab._val.ext, [])
