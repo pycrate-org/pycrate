@@ -547,7 +547,7 @@ class ASN1CodecPER(ASN1Codec):
         else:
             B.append( char.get_bytes(8*ldet) )
             if cla.ALIGNED:
-                cla._off[-1] += ldet
+                cla._off[-1] += 8*ldet
         L += ldet
         return b''.join(B), L
     
