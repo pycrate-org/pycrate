@@ -2477,6 +2477,23 @@ END''' % ', '.join(['e%i BOOLEAN OPTIONAL' % i for i in range(66)]))
         assert( T2._val == val )
 
 
+def test_per_ext_unknown_reenc():
+    # unknown extensions must be re-encoded at their original position
+    Mod = _compile_mod('''Test-Per-ExtUnknown DEFINITIONS AUTOMATIC TAGS ::= BEGIN
+Status ::= ENUMERATED {a, b, c}
+Holder ::= SEQUENCE {root INTEGER (0..7), ..., early BOOLEAN OPTIONAL,
+ [[x INTEGER (0..255) OPTIONAL, y INTEGER (0..65535) OPTIONAL]],
+ after BOOLEAN OPTIONAL, status Status OPTIONAL}
+END''')
+    Holder = Mod.Holder
+    buf = bytes.fromhex('d09d018004c08000c0010002dead')
+    Holder.from_uper(buf)
+    assert( Holder._val['_ext_4'] == b'\xde\xad' )
+    assert( Holder.to_uper() == Holder.to_uper_ws() == buf )
+    Holder.from_aper(Holder.to_aper())
+    assert( Holder._val['_ext_4'] == b'\xde\xad' )
+
+
 pkts_rrc3g = tuple(map(unhexlify, (
     # PagingType1 (PCCH)
     '4455c803999055c601b95855aa06b09e',

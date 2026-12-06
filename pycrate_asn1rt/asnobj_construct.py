@@ -1115,7 +1115,8 @@ class _CONSTRUCT(ASN1Obj):
                 # sort by index set to the ident
                 unk_idents.sort(key=lambda x:int(x[5:]))
                 for ident in unk_idents:
-                    ind = int(ident[5:])
+                    # unknown extensions are indexed from 0, Bm from 1
+                    ind = 1 + int(ident[5:])
                     if ind >= cnt and ind not in Bm:
                         _gen_ext.append( (None, self._val[ident]) )
                         Bm.append(ind)
@@ -1254,7 +1255,8 @@ class _CONSTRUCT(ASN1Obj):
                 # sort by index set to the ident
                 unk_idents.sort(key=lambda x:int(x[5:]))
                 for ident in unk_idents:
-                    ind = int(ident[5:])
+                    # unknown extensions are indexed from 0, Bm from 1
+                    ind = 1 + int(ident[5:])
                     if ind >= cnt and ind not in Bm:
                         _gen_ext.append( (None, self._val[ident]) )
                         Bm.append(ind)
