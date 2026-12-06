@@ -2875,6 +2875,27 @@ END''', 'Test-Tag-Auto')
     assert( Mod.C4.to_ber(('a', 1)) == unhexlify('020101') )
 
 
+def test_tag_explicit():
+    # X.680 31.2.7: in an IMPLICIT / AUTOMATIC TAGS module, a tag is explicit
+    # only when the tagged type is an untagged CHOICE, OPEN or DummyReference
+    Mod = _compile_inline('''Test-Tag-Expl DEFINITIONS AUTOMATIC TAGS ::= BEGIN
+R ::= [65] CHOICE { ok SEQUENCE { dummy INTEGER }, err INTEGER }
+Q ::= SEQUENCE { t OCTET STRING, r R }
+Box { Dummy } ::= SEQUENCE { value [3] Dummy }
+T ::= Box { INTEGER }
+END''', 'Test-Tag-Expl')
+    buf = unhexlify('300a8003010203a103810101')
+    assert( Mod.Q.to_ber({'t': b'\x01\x02\x03', 'r': ('err', 1)}) == buf )
+    Mod.Q.from_ber(buf)
+    assert( Mod.Q._val == {'t': b'\x01\x02\x03', 'r': ('err', 1)} )
+    assert( Mod.T.to_ber({'value': 1}) == unhexlify('3005a303020101') )
+    Mod = _compile_inline('''Test-Tag-Expl2 DEFINITIONS IMPLICIT TAGS ::= BEGIN
+Box { Dummy } ::= SEQUENCE { value [3] Dummy }
+T ::= Box { INTEGER }
+END''', 'Test-Tag-Expl2')
+    assert( Mod.T.to_ber({'value': 1}) == unhexlify('3005a303020101') )
+
+
 def test_perf_asn1rt():
     
     _load_rt_base()
