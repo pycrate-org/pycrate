@@ -1130,6 +1130,18 @@ class CSN1Alt(CSN1Obj):
         self._val.append(k)
         #
         # 2) decode alternative
+        if k == '' and None in self._alt:
+            # the undetermined alternative is tried first, the null alternative
+            # is selected when it cannot be decoded (e.g. trailing padding bits)
+            char_cur, off = char._cur, self._off
+            try:
+                self._from_char_alt(char, obj_list)
+            except (CSN1NoCharErr, CSN1InvalidValueErr):
+                char._cur, self._off, self._val = char_cur, off, []
+        else:
+            self._from_char_alt(char, obj_list)
+    
+    def _from_char_alt(self, char, obj_list):
         for Obj in obj_list:
             # transfer offset to Obj
             obj_off, obj_val = Obj._off, Obj._val
@@ -1283,10 +1295,12 @@ class CSN1SelfRef(CSN1Obj):
         # and transfer offset to it
         obj_off, obj_val = _root_obj._off, _root_obj._val
         _root_obj._off = self._off
-        _root_obj._from_char_csn(char)
-        self._off, self._val = _root_obj._off, _root_obj._val
-        # restore initial value and offset
-        _root_obj._off, _root_obj._val = obj_off, obj_val
+        try:
+            _root_obj._from_char_csn(char)
+        finally:
+            self._off, self._val = _root_obj._off, _root_obj._val
+            # restore initial value and offset
+            _root_obj._off, _root_obj._val = obj_off, obj_val
     
     def _to_pack_obj(self):
         global _root_obj

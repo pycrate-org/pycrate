@@ -734,6 +734,17 @@ def test_csn1dir_pulse_format_non_hopping():
         assert( o.bin() == bits )
 
 
+def test_csn1dir_rcvnpdunumlist_padding():
+    # issue #222: TS 24.008 10.5.5.11, the list of entries is followed by 0 or 4 padding bits
+    for h in ('5100', '510611', '5106117120', '510611712813'):
+        o = receive_npdu_number_list_value.clone()
+        o.from_bytes(unhexlify(h))
+        assert( hexlify(o.to_bytes()).decode() == h )
+    o = receive_npdu_number_list_value.clone()
+    o.from_bytes(unhexlify('5106117120'))
+    assert( o.get_val() == [[5, 16, ['', [6, 17, ['', [7, 18, []]]]]], ['0000']] )
+
+
 def test_perf_csn1():
     
     print('[+] CSN.1 MS network capability decoding and re-encoding')
