@@ -907,3 +907,17 @@ END''')
                              [[[1, 2], [1, 3]], [[1, 2], [1, 4]]])
         m.T.from_ber(bytes.fromhex('280806012aa003020105'))
         self.assertEqual(m.T.get_val(), {'type-id': (1, 2), 'value': ('INTEGER', 5)})
+
+    def test_class_field_type_through_object_field(self):
+        # issue 207: X.681 9.8 / 9.10, the type of a variable-type value or
+        # value set field selected through an object field
+        m = _gen('''M DEFINITIONS ::= BEGIN
+Inner ::= CLASS { &Type }
+C ::= CLASS { &value &obj.&Type, &obj Inner, &Set &obj.&Type }
+o C ::= { &value 5, &obj { &Type INTEGER }, &Set {1 | 2} }
+D ::= CLASS { &Type, &Set &Type }
+p D ::= { &Type INTEGER, &Set {1 | 2} }
+END''').M
+        self.assertEqual(m.o._val['value'], 5)
+        self.assertEqual(m.o._val['Set'].root, [1, 2])
+        self.assertEqual(m.p._val['Set'].root, [1, 2])

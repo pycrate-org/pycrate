@@ -319,7 +319,7 @@ SYNT_RE_CLASSFIELDIDENT = re.compile(
 SYNT_RE_CLASSFIELDREF = re.compile(
     r'(?:^|\s{1})((%s)\s{0,1}\.\&([a-zA-Z0-9\-]{1,}))' % _RE_CLASSREF)
 SYNT_RE_CLASSFIELDREFINT = re.compile(
-    r'(?:^|\s{1})\&(%s)' % _RE_TYPEREF)
+    r'(?:^|\s{1})\&(%s|%s(?=\s{0,1}\.\&))' % (_RE_TYPEREF, _RE_IDENT))
 SYNT_RE_CLASSVALREF = re.compile(
     r'(?:^|\s{1})((%s)\s{0,1}\.\&([a-zA-Z0-9\-]{1,}))' % _RE_IDENT)
 SYNT_RE_CLASSINSTFIELDREF = re.compile(

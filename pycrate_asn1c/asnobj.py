@@ -6132,8 +6132,13 @@ class ASN1Obj(object):
             # the textual value(s)
             if isinstance(Field._typeref, ASN1RefClassIntern):
                 # Field type is a local reference to a MODE_TYPE object
+                # X.681 9.8: the type field can be selected through a chain
+                # of object fields
                 try:
-                    ObjProxy = vals[Field._typeref.ced_path[-1]].copy()
+                    ObjProxy = vals
+                    for p in Field._typeref.ced_path:
+                        ObjProxy = ObjProxy[p]
+                    ObjProxy = ObjProxy.copy()
                 except KeyError:
                     raise(ASN1ProcTextErr(
                           '{0}, field {1}: requires OPEN type field {2}, not yet defined'\
