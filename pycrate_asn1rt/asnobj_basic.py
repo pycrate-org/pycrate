@@ -843,7 +843,10 @@ Specific attribute:
                     raise(ASN1BERDecodeErr('{0}: invalid REAL base 10 encoding, {1}'\
                           .format(self.fullname(), B0&0x3F)))
             elif b2 == 1:
-                # special values
+                # special values, on a single octet (X.690 8.5.9)
+                if len(bytes) != 1 and ASN1CodecBER.DEC_REAL_STRICT:
+                    raise(ASN1BERDecodeErr('{0}: invalid REAL special value length, {1!r}'\
+                          .format(self.fullname(), len(bytes))))
                 if B0 == 64:
                     # PLUS-INFINITY
                     self._val = (1, None, None)
@@ -868,17 +871,28 @@ Specific attribute:
                           .format(self.fullname())))
                 # decode the exponent
                 if LE < 3:
+                    if len(bytes)-1 < 1+LE:
+                        raise(ASN1BERDecodeErr('{0}: invalid REAL base 2 exponent length, {1!r}'\
+                              .format(self.fullname(), 1+LE)))
                     E = bytes_to_int(bytes[1:2+LE], 8*(1+LE))
                     bytes = bytes[2+LE:]
                 else:
                     # LE == 3
-                    LE = ord(bytes[1:2])
-                    if len(bytes)-2 < LE:
+                    LE = ord(bytes[1:2]) if len(bytes) > 1 else 0
+                    if LE == 0 or len(bytes)-2 < LE:
                         raise(ASN1BERDecodeErr('{0}: invalid REAL base 2 exponent length, {1!r}'\
                               .format(self.fullname(), LE)))
                     E = bytes_to_int(bytes[2:2+LE], 8*LE)
+                    if LE != int_bytelen(E) and ASN1CodecBER.DEC_REAL_STRICT:
+                        # first 9 bits all 0 or all 1 (X.690 8.5.7.4 d)
+                        raise(ASN1BERDecodeErr('{0}: invalid REAL base 2 exponent encoding, {1!r}'\
+                              .format(self.fullname(), E)))
                     bytes = bytes[2+LE:]
                 N = bytes_to_uint(bytes, 8*len(bytes))
+                if N == 0 and ASN1CodecBER.DEC_REAL_STRICT:
+                    # the value 0 has no contents octets (X.690 8.5.2)
+                    raise(ASN1BERDecodeErr('{0}: invalid REAL base 2 zero mantissa'\
+                          .format(self.fullname())))
                 # REAL value = (-1)**S * N * 2**F * B**E, with B = 2**_BASE_LOG2[B]
                 # expressed in base 2: mantissa N * 2**F, exponent E * log2(B)
                 self._val = ((N<<F) * (-1)**S, 2, E * self._BASE_LOG2[B])
