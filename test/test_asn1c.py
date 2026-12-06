@@ -859,3 +859,15 @@ END''')
             self.fail('tagged actual type for a tagged dummy not reported')
         except ASN1NotSuppErr:
             pass
+
+    def test_param_object_forwarded_through_value(self):
+        # issue 171: X.683 9.7, an object parameter forwarded through a
+        # parameterized INTEGER value assignment
+        _compile('''M DEFINITIONS ::= BEGIN
+C ::= CLASS { &n INTEGER }
+num{C:o} INTEGER ::= o.&n
+t{C:o} INTEGER ::= num{o}
+o C ::= { &n 7 }
+v INTEGER ::= t{o}
+END''')
+        self.assertEqual(GLOBAL.MOD['M']['v']._val, 7)
