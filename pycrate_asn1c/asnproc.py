@@ -247,6 +247,9 @@ def compile_text(text=u'', **kwargs):
             kwargs['filename'] = None
         mod_names.extend( _compile_text_pass(text, with_order, **kwargs) )
     #
+    # 1bis) verify that imported symbols are exported by their source module
+    verify_imports(mod_names)
+    #
     # 2) All objects being initialized as ASN1Obj instances, we compile them
     # resolving their types and values
     #
@@ -922,6 +925,28 @@ def asnobj_compile(Obj):
         ObjNew = Obj.resolve()
     ObjNew._mod = Obj._mod
     return ObjNew
+
+
+def verify_imports(mod_names):
+    # X.680 13.13 and 13.16: a symbol can only be imported from a module that
+    # exports it (no EXPORTS clause meaning all symbols are exported)
+    for mod_name in mod_names:
+        for imp in GLOBAL.MOD[mod_name]['_imports_']:
+            if imp['name'] not in GLOBAL.MOD:
+                continue
+            exp = GLOBAL.MOD[imp['name']]['_exp_']
+            if exp is None:
+                continue
+            exp = [e.replace('{}', '').strip() for e in exp]
+            if 'ALL' in exp:
+                continue
+            for obj_name in imp['obj']:
+                if obj_name.replace('{}', '').strip() not in exp:
+                    # WNG: some bundled specs (e.g. 3GPP CAP) import symbols
+                    # which are not exported, hence this is only a warning
+                    logger.warning('[proc] module {0}: {1} imported from '\
+                                   'module {2}, which does not export it'.format(
+                                   mod_name, obj_name, imp['name']))
 
 
 def init_ns_mod(mod_name):

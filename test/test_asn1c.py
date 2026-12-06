@@ -27,6 +27,7 @@
 # regression tests for the ASN.1 compiler, compiling ASN.1 text inline
 
 import importlib.util
+import logging
 import os
 import tempfile
 import unittest
@@ -319,3 +320,26 @@ S4 ::= SEQUENCE { b BIT STRING {app(0), enrol(1)} (SIZE(8)) DEFAULT {app} }
 C ::= CLASS { &value INTEGER (1..5) DEFAULT 4 }
 o C ::= { &value 2 }
 END''')
+
+    def test_import_not_exported(self):
+        # issue 219: X.680 13.13, only exported symbols can be imported
+        src = '''Source { 1 2 3 } DEFINITIONS ::= BEGIN
+%s
+T ::= INTEGER
+Other ::= BOOLEAN
+END
+Uses { 1 2 4 } DEFINITIONS ::= BEGIN
+IMPORTS T FROM Source { 1 2 3 };
+U ::= T
+END'''
+        for exports in ('EXPORTS;', 'EXPORTS Other;'):
+            with self.assertLogs('pycrate.asn1c', level='WARNING') as cm:
+                _compile(src % exports)
+            self.assertTrue(any('does not export' in l for l in cm.output), exports)
+        for exports in ('', 'EXPORTS ALL;', 'EXPORTS T, Other;'):
+            # assertNoLogs() needs Python 3.10: log a marker and check it is
+            # the only warning
+            with self.assertLogs('pycrate.asn1c', level='WARNING') as cm:
+                _compile(src % exports)
+                logging.getLogger('pycrate.asn1c').warning('marker')
+            self.assertEqual(cm.output, ['WARNING:pycrate.asn1c:marker'], exports)
