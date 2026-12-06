@@ -918,12 +918,15 @@ class CSN1List(CSN1Obj):
             # transfer offset to Obj
             obj_off, obj_val = Obj._off, Obj._val
             Obj._off = self._off
+            char_cur = char._cur
             try:
                 Obj._from_char_csn(char)
             except (CSN1NoCharErr, CSN1InvalidValueErr) as err:
                 # restore offset and val
                 Obj._off, Obj._val = obj_off, obj_val
                 if self._trunc:
+                    # restore the buffer cursor, the partially decoded Obj is discarded
+                    char._cur = char_cur
                     break
                 else:
                     raise(err)
@@ -1116,12 +1119,15 @@ class CSN1Alt(CSN1Obj):
             # transfer offset to Obj
             obj_off, obj_val = Obj._off, Obj._val
             Obj._off = self._off
+            char_cur = char._cur
             try:
                 Obj._from_char_csn(char)
             except (CSN1NoCharErr, CSN1InvalidValueErr) as err:
                 # restore offset and val
                 Obj._off, Obj._val = obj_off, obj_val
                 if self._trunc:
+                    # restore the buffer cursor, the partially decoded Obj is discarded
+                    char._cur = char_cur
                     break
                 else:
                     raise(err)
