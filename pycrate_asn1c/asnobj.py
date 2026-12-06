@@ -4260,6 +4260,27 @@ class ASN1Obj(object):
                 if 'ext' in const and const['ext'] is None:
                     const['ext'] = []
     
+    def __parse_const_alphabet_split(self, vals, const_index, dom):
+        # decompose strings into single chars, keeping ranges and references
+        # to formal parameters as is
+        ret, ind_map = [], {}
+        for i, v in enumerate(vals):
+            if isinstance(v, ASN1Ref):
+                ind_map[i] = len(ret)
+                ret.append(v)
+            elif isinstance(v, ASN1Range) or len(v) == 1:
+                ret.append(v)
+            else:
+                ret.extend(v)
+        # referrers to formal parameters need to be re-indexed
+        if ind_map and GLOBAL.COMP['NS']['par']:
+            path_pref = _path_root() + ['const', const_index, dom]
+            for par in GLOBAL.COMP['NS']['par'].values():
+                for path in par['ref']:
+                    if path[:-1] == path_pref and path[-1] in ind_map:
+                        path[-1] = ind_map[path[-1]]
+        return ret
+    
     def _parse_const_alphabet(self, const):
         const_index = len(self._const)
         self._const.append(const)
@@ -4290,22 +4311,12 @@ class ASN1Obj(object):
         # WNG: some specs use FROM ("abcd"), some other FROM ("a"|"b"|"c"|"d")...
         # 3) transfer the parsed set of values from ObjProxy to self
         if ObjProxy._val['root']:
-            rv = []
-            for v in ObjProxy._val['root']:
-                if isinstance(v, ASN1Range) or len(v) == 1:
-                    rv.append(v)
-                else:
-                    # decompose the string into single char if needed
-                    [rv.append(c) for c in v]
+            rv = self.__parse_const_alphabet_split(ObjProxy._val['root'],
+                                                   const_index, 'root')
             self.select_set(['const', const_index, 'root'], rv)
         if ObjProxy._val['ext'] is not None:
-            ev = []
-            for v in ObjProxy._val['ext']:
-                if isinstance(v, ASN1Range) or len(v) == 1:
-                    ev.append(v)
-                else:
-                    # decompose the string into single char if needed
-                    [ev.append(c) for c in v]
+            ev = self.__parse_const_alphabet_split(ObjProxy._val['ext'],
+                                                   const_index, 'ext')
             self.select_set(['const', const_index, 'ext'], ev)
         #
         # 4) transfer references from ObjProxy to self

@@ -125,3 +125,12 @@ END''')
         T = GLOBAL.MOD['M']['T']
         self.assertEqual(T._const[0]['enc'], [1, 2, 3])
         self.assertEqual(GLOBAL.MOD['M']['U']._const[0]['enc'], [1, 2, 4])
+
+    def test_alphabet_param_value_ref(self):
+        # issue 180: formal parameter value inside a FROM constraint
+        m = _gen('''M DEFINITIONS ::= BEGIN
+letter{IA5String:ch} IA5String ::= ch
+S{IA5String:c} ::= IA5String (FROM ("xy" | letter{c}))
+T ::= S{"q"}
+END''').M
+        self.assertEqual(sorted(m.T._const_alpha.root), ['q', 'x', 'y'])
