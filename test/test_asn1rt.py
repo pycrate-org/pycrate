@@ -3380,6 +3380,15 @@ def test_oer_fixed_str():
     _oer_rt(Mod['B2'], 'ab', b'\x00a\x00b')
 
 
+def test_oer_oid_struct():
+    # OER decoding of OID with structure (#203)
+    Obj = OID(name='id')
+    Obj.to_oer_ws((1, 3))
+    Obj.from_oer_ws(unhexlify('012a'))
+    assert( Obj._val == (1, 2) )
+    assert( Obj._struct.to_bytes() == unhexlify('012a') )
+
+
 def test_perf_asn1rt():
     
     _load_rt_base()
