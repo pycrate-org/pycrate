@@ -3300,6 +3300,30 @@ def test_ia5_del():
     assert( I5._val == 'A\x7f' )
 
 
+def _load_oer_mod():
+    if 'Test-Asn1rt-Oer' not in GLOBAL.MOD:
+        _compile_inline('''Test-Asn1rt-Oer DEFINITIONS AUTOMATIC TAGS ::= BEGIN
+SN ::= SEQUENCE { n NULL, b BOOLEAN }
+END''', 'Test-Asn1rt-Oer')
+    return GLOBAL.MOD['Test-Asn1rt-Oer']
+
+
+def _oer_rt(Obj, val, buf):
+    # check OER encoding and decoding, with and without structure
+    Obj.set_val(val)
+    assert( Obj.to_oer() == Obj.to_oer_ws() == buf )
+    Obj.from_oer(buf)
+    assert( Obj._val == val )
+    Obj.from_oer_ws(buf)
+    assert( Obj._val == val )
+
+
+def test_oer_null():
+    # NULL in OER with structure (#160)
+    Mod = _load_oer_mod()
+    _oer_rt(Mod['SN'], {'n': 0, 'b': True}, b'\xff')
+
+
 def test_perf_asn1rt():
     
     _load_rt_base()
