@@ -217,3 +217,14 @@ END''')
         for t in ('T ::= T', 'T ::= U\nU ::= T'):
             self.assertTrue(_compile_fails(
                 'M DEFINITIONS ::= BEGIN\n%s\nEND' % t))
+
+    def test_extension_exception_spec(self):
+        # issue 116: X.680 25.1 / 29.1, "..." ExceptionSpec
+        for body in ('SEQUENCE { a INTEGER, ... ! 1, b BOOLEAN OPTIONAL }',
+                     'SET { a INTEGER, ... ! 1, b BOOLEAN OPTIONAL }',
+                     'CHOICE { a INTEGER, ... ! INTEGER:5, b BOOLEAN }',
+                     'ENUMERATED { a, b, ... ! 1, c }'):
+            m = _gen('M DEFINITIONS AUTOMATIC TAGS ::= BEGIN\nT ::= %s\nEND\n'
+                     % body).M
+            self.assertEqual(len(m.T._cont), 3 if body[0] == 'E' else 2, body)
+            self.assertEqual(len(m.T._ext), 1, body)
