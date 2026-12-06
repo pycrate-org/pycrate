@@ -332,6 +332,7 @@ class TestPycrate(unittest.TestCase):
         test_asn1dir_ocsp_crlreason()
         test_asn1dir_efc_ac_import()
         test_asn1dir_ansi_tcap_rejectproblem()
+        test_asn1dir_its_ieee1609_21()
         test_no_invalid_escape()
         test_csn1_zero_repetition()
         test_csn1_trunc_restore_cursor()
