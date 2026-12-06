@@ -400,7 +400,13 @@ Specific attributes:
         if not isinstance(tlv, list):
             raise(ASN1BERDecodeErr('{0}: invalid CHOICE primitive structure'\
                   .format(self.fullname())))
-        # select the inner encoding
+        # select the inner encoding, a single TLV with a potential EOC marker
+        n = len(tlv)
+        if n > 1 and tlv[-1][1:4] == [0, 0, 0] and tlv[-1][5] == 0:
+            n -= 1
+        if n != 1:
+            raise(ASN1BERDecodeErr('{0}: invalid number of TLV within CHOICE, {1}'\
+                  .format(self.fullname(), n)))
         tlv = tlv[0]
         Tag, cl, pc, tval, Len, lval = tlv[0:6]
         if (cl, tval) not in self._cont_tags:
@@ -468,7 +474,13 @@ Specific attributes:
         if not isinstance(tlv, list):
             raise(ASN1BERDecodeErr('{0}: invalid CHOICE primitive structure'\
                   .format(self.fullname())))
-        # select the inner encoding
+        # select the inner encoding, a single TLV with a potential EOC marker
+        n = len(tlv)
+        if n > 1 and tlv[-1][0:4] == [0, 0, 0, 0]:
+            n -= 1
+        if n != 1:
+            raise(ASN1BERDecodeErr('{0}: invalid number of TLV within CHOICE, {1}'\
+                  .format(self.fullname(), n)))
         tlv = tlv[0]
         cl, pc, tval, lval = tlv[0:4]
         if (cl, tval) not in self._cont_tags:

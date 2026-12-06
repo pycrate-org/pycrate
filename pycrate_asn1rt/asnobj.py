@@ -1613,6 +1613,14 @@ class ASN1Obj(Element):
                 raise(ASN1BERDecodeErr('{0}: invalid tag class / pc / value, {1!r}'\
                       .format(self.fullname(), (cl, pc, tval))))
             tlv = tlv[4]
+            if t != self._tagc[-1]:
+                # explicit tag: a single inner TLV, with a potential EOC marker
+                n = len(tlv)
+                if lval == -1 and n and tlv[-1][0:4] == [0, 0, 0, 0]:
+                    n -= 1
+                if n != 1:
+                    raise(ASN1BERDecodeErr('{0}: invalid number of TLV within explicit tag, {1}'\
+                          .format(self.fullname(), n)))
         if pc == 0:
             # 2a) decode primitive content value
             # here, tlv is actually a 2-tuple with the value boundaries
@@ -1720,6 +1728,14 @@ class ASN1Obj(Element):
                       .format(self.fullname(), (cl, pc, tval))))
             # select the value as a new inner tlv
             tlv = tlv[6]
+            if t != self._tagc[-1]:
+                # explicit tag: a single inner TLV, with a potential EOC marker
+                n = len(tlv)
+                if lval == -1 and n and tlv[-1][1:4] == [0, 0, 0] and tlv[-1][5] == 0:
+                    n -= 1
+                if n != 1:
+                    raise(ASN1BERDecodeErr('{0}: invalid number of TLV within explicit tag, {1}'\
+                          .format(self.fullname(), n)))
             if lval == -1:
                 # keep track of the End-Of-Content marker
                 TL.append( (Tag, Len, tlv[-1][0], tlv[-1][4]) )

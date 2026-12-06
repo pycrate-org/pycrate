@@ -2949,6 +2949,8 @@ SO ::= SET OF INTEGER
 SX ::= SET { a [20] BOOLEAN, ..., z [10] INTEGER OPTIONAL }
 NB ::= BIT STRING { a(0), b(2) }
 NBS ::= BIT STRING { first(0), seventh(6) } (SIZE (7..16))
+SE ::= SEQUENCE { a [20] BOOLEAN, d [3] EXPLICIT INTEGER OPTIONAL }
+CE ::= [5] CHOICE { i INTEGER, b BOOLEAN }
 END''', 'Test-Asn1rt-Ber')
     return GLOBAL.MOD['Test-Asn1rt-Ber']
 
@@ -3185,6 +3187,18 @@ def test_ber_named_bits_size():
     assert( _ber_dec(NBS, '03020780') == (64, 7) )
     assert( _ber_dec(NBS, '030300ff00') == (0xff00, 16) )
     assert( _ber_dec(NBS, '030400ff8000') == (0x1ff, 9) )
+
+
+def test_ber_explicit_single():
+    # explicit tag and tagged CHOICE encapsulate a single TLV (#95)
+    Mod = _load_ber_mod()
+    SE, CE = Mod['SE'], Mod['CE']
+    assert( _ber_dec(SE, '30089401ffa303020105') == {'a': True, 'd': 5} )
+    assert( _ber_dec(SE, '300a9401ffa3800201050000') == {'a': True, 'd': 5} )
+    _ber_dec_err(SE, '300a9401ffa3050201050500')
+    assert( _ber_dec(CE, 'a503020105') == ('i', 5) )
+    assert( _ber_dec(CE, 'a5800201050000') == ('i', 5) )
+    _ber_dec_err(CE, 'a506020105020106')
 
 
 def test_perf_asn1rt():
