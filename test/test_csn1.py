@@ -686,6 +686,40 @@ def test_csn1dir_si18_container_count():
     assert( o.to_bytes() == unhexlify('0022aabb00' + '2b' * 15) )
 
 
+def test_csn1dir_epdan_ext_length():
+    # issue #148: TS 44.060 11.2.6a, the EPD A/N extension is index + 1 bits long,
+    # and the bits of the extension that are not decoded are skipped
+    from pycrate_core.charpy import Charpy
+    from pycrate_csn1dir.egprs_packet_downlink_ack_nack_message_content import \
+        egprs_packet_downlink_ack_nack_message_content
+    for ext, ext_val, buf in (
+            ('000', [[['0'], ['0'], ['0']]], '904211444f55'),
+            ('011', [], '904211444f55')):
+        bits = '1001000001000010' + ext + '10001010001000100111101010101'
+        char = Charpy()
+        char.set_uint(int(bits, 2), len(bits))
+        o = egprs_packet_downlink_ack_nack_message_content.clone()
+        o.from_bytes(char)
+        assert( char.len_bit() == 0 )
+        val = o.get_val()
+        assert( val[5] == ['1', 2, ext_val] )
+        assert( val[6] == ['1', 20, [0, 1, 0, 317, ['0'], 21]] )
+        assert( o.to_bytes() == unhexlify(buf) )
+    # an extension length exceeding the buffer is a decoding error: length
+    # index 7, i.e. 8 bits, with 5 bits left
+    from pycrate_csn1.utils import CSN1NoCharErr
+    bits = '1001000001000010' + '1000111' + '00000'
+    char = Charpy()
+    char.set_uint(int(bits, 2), len(bits))
+    o = egprs_packet_downlink_ack_nack_message_content.clone()
+    try:
+        o.from_bytes(char)
+    except CSN1NoCharErr:
+        pass
+    else:
+        assert()
+
+
 def test_perf_csn1():
     
     print('[+] CSN.1 MS network capability decoding and re-encoding')

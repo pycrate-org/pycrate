@@ -292,8 +292,10 @@ class CSN1Obj(Element):
                 # dynamic shortage of the char buffer
                 lref = self._resolve_ref(self._lref)
             char_lb = char._len_bit
+            if char._cur + lref > char_lb:
+                # the length-limited part is longer than the buffer
+                raise(CSN1NoCharErr())
             char._len_bit = char._cur + lref
-            assert( char._len_bit <= char_lb )
         #
         if isinstance(self._num, tuple):
             # dynamic number of repetitions
@@ -332,6 +334,9 @@ class CSN1Obj(Element):
             assert()
         #
         if self._lref is not None:
+            # skip the remaining bits of the length-limited buffer, which are
+            # not described by the object (e.g. extensions from a later release)
+            char._cur = char._len_bit
             # restore the original char buffer length
             char._len_bit = char_lb
         #
@@ -375,6 +380,16 @@ class CSN1Obj(Element):
             self._val = sval
         else:
             assert()
+        #
+        if self._lref is not None:
+            # pad the length-limited part with zero bits
+            if isinstance(self._lref, integer_types):
+                lref = self._lref
+            else:
+                lref = self._resolve_ref(self._lref)
+            bl = sum([p[2] for p in ret])
+            if bl < lref:
+                ret.append( (CSN1T_UINT, 0, lref - bl) )
         #
         if self._par is None:
             _root_obj = root_obj
