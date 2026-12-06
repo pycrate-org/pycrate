@@ -1033,14 +1033,12 @@ class _CONSTRUCT(ASN1Obj):
                                 gid = self._ext_ident[ident_inner]
                     if grp_val:
                         # group present in the encoding
-                        Comp = self._ext_group_obj[gid]
-                        _gen_ext.extend( self._encode_comp(Comp, grp_val, ASN1CodecPER.encode_unconst_open_ws, Comp) )
+                        _gen_ext.append( (self._ext_group_obj[gid], grp_val) )
                         Bm.append(cnt)
                 else:
                     if ident in self._val:
                         # single extension present in the encoding
-                        Comp = self._cont[ident]
-                        _gen_ext.extend( self._encode_comp(Comp, self._val[ident], ASN1CodecPER.encode_unconst_open_ws, Comp) )
+                        _gen_ext.append( (self._cont[ident], self._val[ident]) )
                         Bm.append(cnt)
                 cnt += 1
             #
@@ -1052,7 +1050,7 @@ class _CONSTRUCT(ASN1Obj):
                 for ident in unk_idents:
                     ind = int(ident[5:])
                     if ind >= cnt and ind not in Bm:
-                        _gen_ext.extend( ASN1CodecPER.encode_unconst_buf_ws(self._val[ident]) )
+                        _gen_ext.append( (None, self._val[ident]) )
                         Bm.append(ind)
                     else:
                         logger.warning('_CONSTRUCT._to_per_ws: %s.%s, invalid unknown extension index' % (
@@ -1083,8 +1081,13 @@ class _CONSTRUCT(ASN1Obj):
                 if ASN1CodecPER._off[-1] % 8:
                     # realignment
                     GEN.extend( ASN1CodecPER.encode_pad_ws() )
-            # finally concat with all encoded extensions
-            GEN.extend(_gen_ext)
+            # finally encode all extensions, as open types following the bitmap
+            # (they must be encoded now, as their alignment depends on it)
+            for Comp, val in _gen_ext:
+                if Comp is None:
+                    GEN.extend( ASN1CodecPER.encode_unconst_buf_ws(val) )
+                else:
+                    GEN.extend( self._encode_comp(Comp, val, ASN1CodecPER.encode_unconst_open_ws, Comp) )
         #
         self._struct = Envelope(self._name, GEN=tuple(GEN))
         return self._struct
@@ -1158,14 +1161,12 @@ class _CONSTRUCT(ASN1Obj):
                                 gid = self._ext_ident[ident_inner]
                     if grp_val:
                         # group present in the encoding
-                        Comp = self._ext_group_obj[gid]
-                        _gen_ext.extend( self._encode_comp(Comp, grp_val, ASN1CodecPER.encode_unconst_open, Comp) )
+                        _gen_ext.append( (self._ext_group_obj[gid], grp_val) )
                         Bm.append(cnt)
                 else:
                     if ident in self._val:
                         # single extension
-                        Comp = self._cont[ident]
-                        _gen_ext.extend( self._encode_comp(Comp, self._val[ident], ASN1CodecPER.encode_unconst_open, Comp) )
+                        _gen_ext.append( (self._cont[ident], self._val[ident]) )
                         Bm.append(cnt)
                 cnt += 1
             #
@@ -1177,7 +1178,7 @@ class _CONSTRUCT(ASN1Obj):
                 for ident in unk_idents:
                     ind = int(ident[5:])
                     if ind >= cnt and ind not in Bm:
-                        _gen_ext.extend( ASN1CodecPER.encode_unconst_buf(self._val[ident]) )
+                        _gen_ext.append( (None, self._val[ident]) )
                         Bm.append(ind)
                     else:
                         logger.warning('_CONSTRUCT._to_per: %s.%s, invalid unknown extension index' % (
@@ -1207,8 +1208,13 @@ class _CONSTRUCT(ASN1Obj):
                 if ASN1CodecPER._off[-1] % 8:
                     # realignment
                     GEN.extend( ASN1CodecPER.encode_pad() )
-            # finally concat with all encoded extensions
-            GEN.extend(_gen_ext)
+            # finally encode all extensions, as open types following the bitmap
+            # (they must be encoded now, as their alignment depends on it)
+            for Comp, val in _gen_ext:
+                if Comp is None:
+                    GEN.extend( ASN1CodecPER.encode_unconst_buf(val) )
+                else:
+                    GEN.extend( self._encode_comp(Comp, val, ASN1CodecPER.encode_unconst_open, Comp) )
         #
         return GEN
     
