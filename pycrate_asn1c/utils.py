@@ -310,6 +310,8 @@ SYNT_RE_TYPE = re.compile(
     r'(?:^|\s{1})(%s)(?:$|[^0-9^a-z^A-Z^\-]{1,})' % _RE_NATIVE_TYPES)
 SYNT_RE_TYPEREF = re.compile(
     r'(?:^|\s{1})(%s)' % _RE_TYPEREF)
+SYNT_RE_SETREF = re.compile(
+    r'(?:%s\s*\.\s*)?%s\s*(?:\{.*\})?$' % (_RE_TYPEREF, _RE_TYPEREF), re.DOTALL)
 SYNT_RE_CLASSREF = re.compile(
     r'(?:^|\s{1})(%s)' % _RE_CLASSREF)
 SYNT_RE_CLASSFIELDIDENT = re.compile(
