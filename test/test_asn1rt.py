@@ -77,6 +77,13 @@ BIT_STR._ASN_WASC = False
 OCT_STR._ASN_WASC = False
 
 
+def _dir_obj(pymod, modname, objname):
+    # GLOBAL.MOD is shared by all loaded pycrate_asn1dir specs, and a spec loaded later
+    # replaces the entries of an ASN.1 module with the same name (e.g. TCAPMessages
+    # exists in both TCAP_MAP and TCAP_CAP), so look objects up in their own spec
+    return getattr(getattr(pymod, name_to_defin(modname)), name_to_defin(objname))
+
+
 def _load_rt_base():
     #try:
     #    GLOBAL.clear()
@@ -3141,7 +3148,8 @@ def _load_rrc3g():
     from pycrate_asn1dir import RRC3G
 
 def _test_rrc3g():
-    PCCH = GLOBAL.MOD['Class-definitions']['PCCH-Message']
+    from pycrate_asn1dir import RRC3G
+    PCCH = _dir_obj(RRC3G, 'Class-definitions', 'PCCH-Message')
     for p in pkts_rrc3g[:3]:
         PCCH.from_uper(p)
         val = PCCH()
@@ -3163,7 +3171,7 @@ def _test_rrc3g():
             PCCH.from_jer(txt)
             assert( PCCH() == val )
     #
-    DLDCCH = GLOBAL.MOD['Class-definitions']['DL-DCCH-Message']
+    DLDCCH = _dir_obj(RRC3G, 'Class-definitions', 'DL-DCCH-Message')
     for p in pkts_rrc3g[3:14]:
         DLDCCH.from_uper(p)
         val = DLDCCH()
@@ -3185,7 +3193,7 @@ def _test_rrc3g():
             DLDCCH.from_jer(txt)
             assert( DLDCCH() == val )
     #
-    ULDCCH = GLOBAL.MOD['Class-definitions']['UL-DCCH-Message']
+    ULDCCH = _dir_obj(RRC3G, 'Class-definitions', 'UL-DCCH-Message')
     pad = ASN1CodecPER.ENC_CONT_BSTR_PAD
     for p in pkts_rrc3g[14:]:
         ULDCCH.from_uper(p)
@@ -3295,7 +3303,10 @@ def _load_lteran():
     from pycrate_asn1dir import RRCLTE
 
 def _test_lteran():
-    S1PDU = GLOBAL.MOD['S1AP-PDU-Descriptions']['S1AP-PDU']
+    from pycrate_asn1dir import S1AP
+    from pycrate_asn1dir import X2AP
+    from pycrate_asn1dir import RRCLTE
+    S1PDU = _dir_obj(S1AP, 'S1AP-PDU-Descriptions', 'S1AP-PDU')
     for p in pkts_s1ap:
         S1PDU.from_aper(p)
         val = S1PDU()
@@ -3319,7 +3330,7 @@ def _test_lteran():
             S1PDU.from_jer(txt)
             assert( S1PDU() == val )
     #
-    X2PDU = GLOBAL.MOD['X2AP-PDU-Descriptions']['X2AP-PDU']
+    X2PDU = _dir_obj(X2AP, 'X2AP-PDU-Descriptions', 'X2AP-PDU')
     for p in pkts_x2ap:
         X2PDU.from_aper(p)
         val = X2PDU()
@@ -3343,7 +3354,7 @@ def _test_lteran():
             X2PDU.from_jer(txt)
             assert( X2PDU() == val )
     #
-    NBIoT_SIB1 = GLOBAL.MOD['NBIOT-RRC-Definitions']['BCCH-DL-SCH-Message-NB']
+    NBIoT_SIB1 = _dir_obj(RRCLTE, 'NBIOT-RRC-Definitions', 'BCCH-DL-SCH-Message-NB')
     for p in pkts_nbiot:
         NBIoT_SIB1.from_uper(p)
         val = NBIoT_SIB1()
@@ -3386,7 +3397,8 @@ def _load_nrran():
     from pycrate_asn1dir import XnAP
 
 def _test_nrran():
-    CGCfgInf = GLOBAL.MOD['NR-InterNodeDefinitions']['CG-ConfigInfo']
+    from pycrate_asn1dir import RRCNR
+    CGCfgInf = _dir_obj(RRCNR, 'NR-InterNodeDefinitions', 'CG-ConfigInfo')
     for p in pkts_rrc_nr:
         CGCfgInf.from_uper(p)
         val = CGCfgInf()
@@ -3443,7 +3455,8 @@ def _load_tcap_map():
     from pycrate_asn1dir import TCAP_MAP
 
 def _test_tcap_map():
-    M = GLOBAL.MOD['TCAP-MAP-Messages']['TCAP-MAP-Message']
+    from pycrate_asn1dir import TCAP_MAP
+    M = _dir_obj(TCAP_MAP, 'TCAP-MAP-Messages', 'TCAP-MAP-Message')
     for p in pkts_tcap_map:
         M.from_ber(p)
         val = M()
@@ -3486,12 +3499,12 @@ def _test_tcap_map_rt():
     
     from pycrate_asn1dir import TCAP_MAP
     #
-    M = GLOBAL.MOD['TCAP-MAP-Messages']['TCAP-MAP-Message']
+    M = _dir_obj(TCAP_MAP, 'TCAP-MAP-Messages', 'TCAP-MAP-Message')
     p = pkts_tcap_map[1]
     M.from_ber(p)
     #
     assert( M.get_internals()['root'] == ['unidirectional', 'begin', 'end', 'continue', 'abort'] )
-    assert( M.get_typeref() == M._tr == GLOBAL.MOD['TCAPMessages']['TCMessage'] )
+    assert( M.get_typeref() == M._tr == _dir_obj(TCAP_MAP, 'TCAPMessages', 'TCMessage') )
     #
     prot = M.get_proto(w_opt=True, w_enum=True)
     assert( len(prot[1]) == 5 and len(prot[1]['begin'][1]) == 3 )
@@ -3509,7 +3522,7 @@ def _test_tcap_map_rt():
     #
     imei = M.get_at(mvp[11][0])
     assert( imei._mod == 'MAP-MS-DataTypes' )
-    assert( imei.get_typeref_list()[0] == GLOBAL.MOD['MAP-CommonDataTypes']['IMEI'] )
+    assert( imei.get_typeref_list()[0] == _dir_obj(TCAP_MAP, 'MAP-CommonDataTypes', 'IMEI') )
     assert( imei.get_type_list() == ['IMEI', 'TBCD-STRING', 'OCTET STRING'] )
     assert( M.get_val_at(mvp[11][0]) == mvp[11][1] )
     M.set_val_at(mvp[11][0], mvp[11][1])
@@ -3554,7 +3567,8 @@ def _load_tcap_cap():
     from pycrate_asn1dir import TCAP_CAP
 
 def _test_tcap_cap():
-    M = GLOBAL.MOD['CAP-gsmSSF-gsmSCF-pkgs-contracts-acs']['GenericSSF-gsmSCF-PDUs']
+    from pycrate_asn1dir import TCAP_CAP
+    M = _dir_obj(TCAP_CAP, 'CAP-gsmSSF-gsmSCF-pkgs-contracts-acs', 'GenericSSF-gsmSCF-PDUs')
     for p in pkts_tcap_cap:
         M.from_ber(p)
         val = M()
@@ -3628,7 +3642,8 @@ def _load_X509():
     from pycrate_asn1dir import RFC5912
 
 def _test_X509():
-    Cert = GLOBAL.MOD['PKIX1Explicit-2009']['Certificate']
+    from pycrate_asn1dir import RFC5912
+    Cert = _dir_obj(RFC5912, 'PKIX1Explicit-2009', 'Certificate')
     for i, p in enumerate(pkts_X509):
         Cert.from_der(p)
         val = Cert()
