@@ -411,3 +411,17 @@ S ::= SEQUENCE { a INTEGER, b OID }
 END''').OIDProbe
         self.assertEqual(m.x._val['T'].TYPE, 'OBJECT IDENTIFIER')
         self.assertEqual(m.S.to_ber({'a': 1, 'b': (1, 2)}), bytes.fromhex('300602010106012a'))
+
+    def test_formal_params_across_lines(self):
+        # issue 131: the formal parameter list can span several lines
+        m = _gen('''Probe DEFINITIONS AUTOMATIC TAGS ::= BEGIN
+Use ::= Box{INTEGER}
+Box{
+    Payload
+} ::= SEQUENCE { value Payload }
+Pair {
+  A, B } ::= SEQUENCE { a A, b B }
+Use2 ::= Pair{INTEGER, BOOLEAN}
+END''').Probe
+        self.assertEqual(m.Use.to_uper({'value': 1}), b'\x01\x01')
+        self.assertEqual(list(m.Use2._cont.keys()), ['a', 'b'])

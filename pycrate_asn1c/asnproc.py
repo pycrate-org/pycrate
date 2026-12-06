@@ -727,6 +727,10 @@ def _norm_text_def(lines):
     return ''.join(parts).strip()
 
 
+def _unbalanced_decl(declared):
+    return declared.count('{') < declared.count('}')
+
+
 def module_extract_assign(lines):
     """
     Consumes the lines to find a 1st assignment "::=".
@@ -746,6 +750,7 @@ def module_extract_assign(lines):
     #
     content, entered, Obj = [], False, None
     line_num = 0
+    pre = []
     #
     for l in lines:
         if l.find('::=') >= 0:
@@ -753,6 +758,10 @@ def module_extract_assign(lines):
                 # we found a 1st assignment, to parse
                 entered = True
                 declared, definition = map(strip, l.split('::='))
+                # the left part (e.g. a list of formal parameters) can span
+                # over previous lines
+                while _unbalanced_decl(declared) and pre:
+                    declared = pre.pop().strip() + ' ' + declared
                 if definition:
                     content.append(definition)
                 # parse left part of the assignment
@@ -760,8 +769,16 @@ def module_extract_assign(lines):
                 Obj._text_decl = declared
             else:
                 # we are on a 2nd new assignments, just returning the 1st object
+                # the left part of the new assignment can span over previous
+                # lines, which must not be part of the current definition
+                declared, back = l.split('::=')[0], 0
+                while _unbalanced_decl(declared) and back < len(content) - 1:
+                    back += 1
+                    declared = content[-back] + ' ' + declared
+                if back:
+                    del content[-back:]
                 Obj._text_def = _norm_text_def(content)
-                del lines[:line_num]
+                del lines[:line_num-back]
                 asnobj_getname(Obj)
                 asnobj_getparnum(Obj)
                 asnobj_gettype(Obj)
@@ -769,6 +786,8 @@ def module_extract_assign(lines):
         #
         elif entered:
             content.append(l)
+        else:
+            pre.append(l)
         line_num += 1
     #
     # end of lines
