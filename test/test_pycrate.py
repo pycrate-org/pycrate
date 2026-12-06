@@ -243,6 +243,7 @@ class TestPycrate(unittest.TestCase):
         test_real()
         test_rt_recursive()
         test_rt_ext_align()
+        test_tag_auto()
         test_rrc3g()
         test_lteran()
         test_nrran()

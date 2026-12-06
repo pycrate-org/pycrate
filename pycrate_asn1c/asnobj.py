@@ -3242,11 +3242,11 @@ class ASN1Obj(object):
         # (try to) apply automatic tagging first
         if GLOBAL.COMP['NS']['tag'] == TAG_AUTO:
             # if self is a SEQUENCE / SET / CHOICE
-            # and at least 1 of the 3 first components is manually tagged,
-            # then automatic tag does not apply...
+            # and at least 1 component is manually tagged,
+            # then automatic tag does not apply (X.680 25.3 and 29.2)
             not_auto = False
             if self._type in (TYPE_SEQ, TYPE_SET, TYPE_CHOICE):
-                for Comp in list(self._cont.values())[:3]:
+                for Comp in self._cont.values():
                     if Comp._tag is not None:
                         not_auto = True
                         break
