@@ -999,3 +999,26 @@ END''').M
             self.assertEqual(sorted(o['id'] for o in S.root), [1, 7])
             self.assertEqual(S.ext, [])
         self.assertEqual(m.I._const_val.ext, [9])
+
+    def test_reduce_rangelist_linear(self):
+        # issue 212: reducing a list of ranges is not quadratic
+        from pycrate_asn1c import setobj as cset
+        from pycrate_asn1rt import setobj as rset
+        for mod in (cset, rset):
+            calls = [0]
+            unite = mod.ASN1RangeInt.unite
+            def counted(self, ra):
+                calls[0] += 1
+                return unite(self, ra)
+            mod.ASN1RangeInt.unite = counted
+            try:
+                n = 2000
+                red = mod.reduce_rangelist([mod.ASN1RangeInt(3*i, 3*i+1) for i in range(n)])
+                self.assertEqual(len(red), n)
+                self.assertLess(calls[0], 2*n)
+                red = mod.reduce_rangelist([mod.ASN1RangeInt(5, 9), mod.ASN1RangeInt(None, 1),
+                                            mod.ASN1RangeInt(0, 6), mod.ASN1RangeInt(20, None),
+                                            mod.ASN1RangeInt(30, 40)])
+                self.assertEqual([(r.lb, r.ub) for r in red], [(None, 9), (20, None)])
+            finally:
+                mod.ASN1RangeInt.unite = unite

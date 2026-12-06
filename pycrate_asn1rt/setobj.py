@@ -644,6 +644,19 @@ def reduce_rangelist(rl=[]):
     """
     reduces a list of ranges by reuniting intersecting ones
     """
+    rl = [r for r in rl if r is not None]
+    if rl and all([isinstance(r, (ASN1RangeInt, ASN1RangeStr)) for r in rl]):
+        # sort ranges by lower bound and merge them in a single pass
+        rl = sorted(rl, key=lambda r: (0, 0) if r.lb is None else (1, r.lb))
+        red = [rl[0]]
+        for r in rl[1:]:
+            u = red[-1].unite(r)
+            if u is not None:
+                red[-1] = u
+            else:
+                red.append(r)
+        return red
+    #
     # reduced list, to be returned
     red = []
     #
