@@ -2628,6 +2628,70 @@ END''')
         assert( Obj._val == val )
 
 
+def test_per_str_alpha_values():
+    # characters of a restricted alphabet are encoded with their value when it
+    # fits in b bits, and with their index otherwise (X.691 30.5.4)
+    Mod = _compile_mod('''Test-Per-StrAlpha DEFINITIONS ::= BEGIN
+B ::= BMPString (FROM("ABCDEFGHIJKLMNOPQRSTUVWXYZ")) (SIZE(2))
+U ::= UniversalString (FROM("ABCDEFGHIJKLMNOPQRSTUVWXYZ")) (SIZE(2))
+I ::= IA5String (FROM("ABCDEFGHIJKLMNOPQRSTUVWXYZ")) (SIZE(2))
+N10 ::= NumericString (FROM("0123456789")) (SIZE(3))
+N ::= NumericString (SIZE(3))
+N9s ::= NumericString (FROM(" 12345678")) (SIZE(3))
+N5 ::= NumericString (FROM("13579")) (SIZE(3))
+NE ::= NumericString (SIZE(3)) (FROM("0123456789", ...))
+END''')
+    for Obj in (Mod.B, Mod.U, Mod.I):
+        Obj.set_val('QZ')
+        for enc, buf in (('aper', b'\x51\x5a'), ('uper', b'\x86\x40')):
+            assert( getattr(Obj, 'to_' + enc)() == getattr(Obj, 'to_' + enc + '_ws')() == buf )
+            getattr(Obj, 'from_' + enc)(buf)
+            assert( Obj._val == 'QZ' )
+            getattr(Obj, 'from_' + enc + '_ws')(buf)
+            assert( Obj._val == 'QZ' )
+    # a NumericString never fits its character values in 4 bits: with a
+    # permitted alphabet, even of 9 to 16 characters, the index within it is
+    # encoded (X.691 30.5.4 b) and NOTE), "0" being here the first character
+    # (same bytes as Erlang/OTP)
+    for Obj, val, buf in ((Mod.N10, '019', b'\x01\x90'),
+                          # no permitted alphabet: " " is the first character
+                          (Mod.N, '019', b'\x12\xa0')):
+        Obj.set_val(val)
+        for enc in ('aper', 'uper'):
+            assert( getattr(Obj, 'to_' + enc)() == getattr(Obj, 'to_' + enc + '_ws')() == buf )
+            getattr(Obj, 'from_' + enc)(buf)
+            assert( Obj._val == val )
+            getattr(Obj, 'from_' + enc + '_ws')(buf)
+            assert( Obj._val == val )
+    # ASN1CodecPER.NUMSTR_FROM_LEGACY: the characters of a NumericString with
+    # a permitted alphabet, when they are encoded in 4 bits, take their values
+    # in the unconstrained type (space: 0, "0" to "9": 1 to 10), as in the
+    # former versions of pycrate and in asn1c;
+    # 5 to 8 characters are encoded in 3 bits in UPER, and in 4 bits in APER
+    # val, default APER and UPER, legacy APER and UPER
+    from pycrate_asn1rt.codecs import ASN1CodecPER
+    assert( ASN1CodecPER.NUMSTR_FROM_LEGACY is False )
+    for Obj, val, std_aper, std_uper, leg_aper, leg_uper in (
+        (Mod.N10, '019', b'\x01\x90', b'\x01\x90', b'\x12\xa0', b'\x12\xa0'),
+        (Mod.N9s, ' 84', b'\x08\x40', b'\x08\x40', b'\x09\x50', b'\x09\x50'),
+        (Mod.N5,  '195', b'\x04\x20', b'\x11\x00', b'\x2a\x60', b'\x11\x00'),
+        # no PER-visible permitted alphabet
+        (Mod.NE,  '019', b'\x12\xa0', b'\x12\xa0', b'\x12\xa0', b'\x12\xa0'),
+        (Mod.N,   '019', b'\x12\xa0', b'\x12\xa0', b'\x12\xa0', b'\x12\xa0')):
+        Obj.set_val(val)
+        for legacy, bufs in ((False, (std_aper, std_uper)), (True, (leg_aper, leg_uper))):
+            ASN1CodecPER.NUMSTR_FROM_LEGACY = legacy
+            try:
+                for enc, buf in zip(('aper', 'uper'), bufs):
+                    assert( getattr(Obj, 'to_' + enc)() == getattr(Obj, 'to_' + enc + '_ws')() == buf )
+                    getattr(Obj, 'from_' + enc)(buf)
+                    assert( Obj._val == val )
+                    getattr(Obj, 'from_' + enc + '_ws')(buf)
+                    assert( Obj._val == val )
+            finally:
+                ASN1CodecPER.NUMSTR_FROM_LEGACY = False
+
+
 pkts_rrc3g = tuple(map(unhexlify, (
     # PagingType1 (PCCH)
     '4455c803999055c601b95855aa06b09e',

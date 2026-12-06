@@ -2027,6 +2027,20 @@ Virtual parent for any ASN.1 *String object
             # for N possible characters in the permitted alphabet
             return cdyn
     
+    def _per_remap(self, cdyn):
+        # characters are encoded with their index in the permitted alphabet
+        # only when their values do not fit in cdyn bits (X.691 30.5.4)
+        # This includes a NumericString with a permitted alphabet of 9 to 16
+        # characters, still encoded in 4 bits (X.691 30.5.4 NOTE).
+        if not self._const_alpha or self._const_alpha._ev is not None:
+            # no PER-visible permitted alphabet
+            return False
+        if ASN1CodecPER.NUMSTR_FROM_LEGACY and self._clen == 4 and cdyn == 4:
+            # NumericString characters encoded in 4 bits with the values of
+            # the unconstrained type
+            return False
+        return max(map(ord, self._const_alpha.root)) >= (1 << cdyn)
+    
     def _per_aligned(self, fixed):
         # in APER, a known-multiplier character string with a size constraint
         # is octet-aligned depending on its maximum length in bits
@@ -2148,7 +2162,7 @@ Virtual parent for any ASN.1 *String object
                 except Exception as err:
                     raise(ASN1PERDecodeErr('{0}: invalid character, Python codec error, {1}'\
                           .format(self.fullname(), err)))
-            elif cdyn < self._clen:
+            elif self._per_remap(cdyn):
                 # ldet is the number of characters, val is a list of uint
                 val, _gen = ASN1CodecPER.decode_fragcharstr_ws(char, ldet, cdyn, arr=True)
                 # character remapping required
@@ -2157,7 +2171,7 @@ Virtual parent for any ASN.1 *String object
                 except Exception:
                     raise(ASN1PERDecodeErr('{0}: character out of alphabet constraint'\
                           .format(self.fullname())))
-            elif cdyn == 4:
+            elif cdyn == 4 and self._clen == 4:
                 # ldet is the number of characters, val is a list of uint
                 val, _gen = ASN1CodecPER.decode_fragcharstr_ws(char, ldet, cdyn, arr=True)
                 # numeric string
@@ -2166,7 +2180,7 @@ Virtual parent for any ASN.1 *String object
                 except Exception:
                     raise(ASN1PERDecodeErr('{0}: character out of alphabet'\
                           .format(self.fullname())))
-            elif cdyn == 7:
+            elif cdyn == 7 or cdyn < self._clen:
                 # ldet is the number of characters, val is a list of uint
                 val, _gen = ASN1CodecPER.decode_fragcharstr_ws(char, ldet, cdyn, arr=True)
                 # ascii encoding
@@ -2208,7 +2222,7 @@ Virtual parent for any ASN.1 *String object
             except Exception as err:
                 raise(ASN1PERDecodeErr('{0}: invalid character, Python codec error, {1}'\
                       .format(self.fullname(), err)))
-        elif cdyn < self._clen:
+        elif self._per_remap(cdyn):
             # ldet is the number of characters
             V = Array('V', num=ldet, GEN=Uint('char', bl=cdyn))
             V._from_char(char)
@@ -2220,7 +2234,7 @@ Virtual parent for any ASN.1 *String object
             except Exception:
                 raise(ASN1PERDecodeErr('{0}: character out of alphabet constraint, {1!r}'\
                       .format(self.fullname(), V())))
-        elif cdyn == 4:
+        elif cdyn == 4 and self._clen == 4:
             # ldet is the number of characters
             V = Array('V', num=ldet, GEN=Uint('char', bl=cdyn))
             V._from_char(char)
@@ -2232,7 +2246,7 @@ Virtual parent for any ASN.1 *String object
             except Exception:
                 raise(ASN1PERDecodeErr('{0}: character out of alphabet, {1!r}'\
                       .format(self.fullname(), V())))
-        elif cdyn == 7:
+        elif cdyn == 7 or cdyn < self._clen:
             # ldet is the number of characters
             V = Array('V', num=ldet, GEN=Uint('char', bl=cdyn))
             V._from_char(char)
@@ -2323,7 +2337,7 @@ Virtual parent for any ASN.1 *String object
                 except Exception as err:
                     raise(ASN1PERDecodeErr('{0}: invalid character, Python codec error, {1}'\
                           .format(self.fullname(), err)))
-            elif cdyn < self._clen:
+            elif self._per_remap(cdyn):
                 # ldet is the number of characters, val is a list of uint
                 val = ASN1CodecPER.decode_fragcharstr(char, ldet, cdyn, arr=True)
                 # character remapping required
@@ -2332,7 +2346,7 @@ Virtual parent for any ASN.1 *String object
                 except Exception:
                     raise(ASN1PERDecodeErr('{0}: character out of alphabet constraint'\
                           .format(self.fullname())))
-            elif cdyn == 4:
+            elif cdyn == 4 and self._clen == 4:
                 # ldet is the number of characters, val is a list of uint
                 val = ASN1CodecPER.decode_fragcharstr(char, ldet, cdyn, arr=True)
                 # numeric string
@@ -2341,7 +2355,7 @@ Virtual parent for any ASN.1 *String object
                 except Exception:
                     raise(ASN1PERDecodeErr('{0}: character out of alphabet'\
                           .format(self.fullname())))
-            elif cdyn == 7:
+            elif cdyn == 7 or cdyn < self._clen:
                 # ldet is the number of characters, val is a list of uint
                 val = ASN1CodecPER.decode_fragcharstr(char, ldet, cdyn, arr=True)
                 # ascii encoding
@@ -2380,7 +2394,7 @@ Virtual parent for any ASN.1 *String object
             except Exception as err:
                 raise(ASN1PERDecodeErr('{0}: invalid character, Python codec error, {1}'\
                       .format(self.fullname(), err)))
-        elif cdyn < self._clen:
+        elif self._per_remap(cdyn):
             # ldet is the number of characters
             if cdyn:
                 val = [char.get_uint(cdyn) for i in range(ldet)]
@@ -2395,7 +2409,7 @@ Virtual parent for any ASN.1 *String object
             except Exception:
                 raise(ASN1PERDecodeErr('{0}: character out of alphabet constraint, {1!r}'\
                       .format(self.fullname(), val)))
-        elif cdyn == 4:
+        elif cdyn == 4 and self._clen == 4:
             # ldet is the number of characters
             val = [char.get_uint(cdyn) for i in range(ldet)]
             if ASN1CodecPER.ALIGNED:
@@ -2406,7 +2420,7 @@ Virtual parent for any ASN.1 *String object
             except Exception:
                 raise(ASN1PERDecodeErr('{0}: character out of alphabet, {1!r}'\
                       .format(self.fullname(), val)))
-        elif cdyn == 7:
+        elif cdyn == 7 or cdyn < self._clen:
             # ldet is the number of characters
             val = [char.get_uint(cdyn) for i in range(ldet)]
             if ASN1CodecPER.ALIGNED:
@@ -2495,22 +2509,22 @@ Virtual parent for any ASN.1 *String object
         else:
             # ldet is the length in number of chars, each encoded in $cdyn bits
             ldet = len(self._val)
-            if cdyn < self._clen:
+            if self._per_remap(cdyn):
                 # alphabet constraint: character remapping required
                 try:
                     val = [self._const_alpha.root.index(c) for c in self._val]
                 except Exception:
                     raise(ASN1PEREncodeErr('{0}: character out of alphabet constraint, {1!r}'\
                           .format(self.fullname(), self._val)))
-            elif cdyn == 4:
+            elif cdyn == 4 and self._clen == 4:
                 # numeric string
                 try:
                     val = [self._ALPHA_RE.find(c) for c in self._val]
                 except Exception:
                     raise(ASN1PEREncodeErr('{0}: character out of alphabet, {1!r}'\
                           .format(self.fullname(), self._val)))
-            elif cdyn == 7:
-                # ascii encoding in UPER
+            elif cdyn == 7 or cdyn < self._clen:
+                # ascii encoding in UPER, or character values fitting in cdyn bits
                 try:
                     val = list(map(ord, self._val))
                 except Exception:
