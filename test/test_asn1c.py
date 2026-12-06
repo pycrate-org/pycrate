@@ -706,3 +706,18 @@ END''').M
                 'M DEFINITIONS ::= BEGIN\n%s\nEND' % body), body)
         self.assertEqual(ids(m.Concrete), [1, 2])
         self.assertEqual(ids(m.Braced), [1, 2])
+
+    def test_param_objset_alias_passthrough(self):
+        # issue 194: X.683 9.7, a formal parameter passed through a
+        # parameterized alias of a parameterized object set
+        m = _gen('''M DEFINITIONS ::= BEGIN
+C ::= CLASS { &id INTEGER UNIQUE, &Type }
+E{INTEGER:n} C ::= { { &id n, &Type INTEGER }, ... }
+Alias{INTEGER:n} C ::= { E{n} }
+Use ::= SEQUENCE { id C.&id ({Alias{7}}), value C.&Type ({Alias{7}}{@.id}) }
+END''').M
+        tab = m.Use._cont['value']._const_tab
+        self.assertEqual([o['id'] for o in tab._val.root], [7])
+        self.assertEqual(tab._val.ext, [])
+        m.Use.from_ber(bytes.fromhex('3006020107020105'))
+        self.assertEqual(m.Use.get_val(), {'id': 7, 'value': ('INTEGER', 5)})
