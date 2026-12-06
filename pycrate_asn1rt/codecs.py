@@ -1275,8 +1275,9 @@ class ASN1CodecBER(ASN1Codec):
                 l = -1
                 GEN.append( cla.encode_len_ws(l) )
                 GEN.append( Buf('V', val=val, rep=REPR_HEX) )
+                # EOC marker
                 GEN.append( cla.encode_tag_ws(0, 0, 0) )
-                GEN.append( cla.encode_len_ws(l) )
+                GEN.append( cla.encode_len_ws(0) )
             else:
                 l = len(val)
                 GEN.append( cla.encode_len_ws(l) )

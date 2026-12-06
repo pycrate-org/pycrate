@@ -250,6 +250,7 @@ class TestPycrate(unittest.TestCase):
         test_ber_set_ext()
         test_ber_str_frag()
         test_ber_codec_restore()
+        test_ber_encode_tlv()
         test_rrc3g()
         test_lteran()
         test_nrran()
