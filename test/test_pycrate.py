@@ -353,6 +353,7 @@ class TestPycrate(unittest.TestCase):
         test_csn1dir_psi16_drx_coeff()
         test_nas_ie_from_json_optional()
         test_nas_cag_info()
+        test_5gsid_suci_sba()
     
     # mobile / GSM RR
     def test_gsmrr(self):
