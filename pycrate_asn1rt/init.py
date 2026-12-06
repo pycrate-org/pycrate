@@ -196,6 +196,10 @@ def init_modules(*args, **kwargs):
                         GSeq._root_mand = [i for i in idents if Obj._cont[i]._opt is False and \
                                                                 Obj._cont[i]._def is None]
                         GSeq._root_opt  = [i for i in idents if i not in GSeq._root_mand]
+                        if Obj.TYPE == TYPE_SET:
+                            # an extension addition group is encoded as a SEQUENCE
+                            # (X.691 19.9), keeping its components in textual order
+                            GSeq._root_canon = idents
                         # add a specific attribute
                         GSeq._gext = True
                         Obj._ext_group_obj[gid] = GSeq
