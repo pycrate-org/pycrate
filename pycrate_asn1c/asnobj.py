@@ -3047,6 +3047,13 @@ class ASN1Obj(object):
                 raise(ASN1ProcTextErr('{0}: remaining textual definition, {1}'\
                       .format(self.fullname(), rest)))
             #
+            if Obj._type == TYPE_CLASS and Obj._mode == MODE_TYPE and \
+            self._type == TYPE_CLASS and len(path) == 3 and path[0] == 'cont' and \
+            ObjOpen._name[0].islower():
+                # a lower-case field of a class governed by a class is an
+                # object field (X.681, 9.2)
+                Obj._mode = MODE_VALUE
+            #
             ClassRef = None
             # 5) select internal part of Obj if required
             if isinstance(Obj._typeref, ASN1RefType) and Obj._type == TYPE_CLASS and \

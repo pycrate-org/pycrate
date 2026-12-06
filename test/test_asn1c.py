@@ -1087,3 +1087,17 @@ END''')
         self.assertTrue(_compile_fails(hdr + 'P{Tp} ::= SEQUENCE '
             '{ a [0] INTEGER OPTIONAL, b Tp OPTIONAL, c [0] INTEGER }\nEND'))
         _compile(hdr + 'T ::= SEQUENCE { id C.&id, arg C.&Type({Rows}{@id}) OPTIONAL }\nEND')
+
+    def test_param_class_with_class_formal(self):
+        # issue 132: X.683 8.3 a), a dummy reference standing for a class
+        # yields an object field
+        for frm in ('C', 'CLASSPARAM'):
+            _compile('''M DEFINITIONS ::= BEGIN
+K ::= CLASS { &id INTEGER UNIQUE }
+HOLDER{%s} ::= CLASS { &item %s }
+CONCRETE ::= HOLDER{K}
+k1 K ::= { &id 5 }
+c1 CONCRETE ::= { &item k1 }
+END''' % (frm, frm))
+            self.assertEqual(GLOBAL.MOD['M']['CONCRETE']._cont['item']._mode, 'VALUE')
+            self.assertEqual(dict(GLOBAL.MOD['M']['c1']._val['item']), {'id': 5})
