@@ -612,6 +612,14 @@ def test_csn1_zero_repetition():
         assert( ccn.get_val() == [0, []] )
 
 
+def test_csn1_trunc_restore_cursor():
+    # issue #109: a truncated list must not consume the bits of the failed component
+    for h in ('1082', '1207001308a0'):
+        m = ms_ra_capability_value_part.clone()
+        m.from_bytes(unhexlify(h))
+        assert( hexlify(m.to_bytes()).decode() == h )
+
+
 def test_perf_csn1():
     
     print('[+] CSN.1 MS network capability decoding and re-encoding')
