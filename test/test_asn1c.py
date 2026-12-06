@@ -451,6 +451,27 @@ END''').Probe
             's IA5String ::= "a--b"\nEND\n'), ['U', 's'])
         self.assertEqual(GLOBAL.MOD['M']['s']._val, 'a--b')
 
+    def test_contained_subtype_param(self):
+        # issue 130: X.680 51.3 / X.683 9.7, a dummy type used as a contained
+        # subtype is replaced by the actual type, also through WITH COMPONENTS
+        # and through a parameter pass-through
+        m = _gen('''M DEFINITIONS AUTOMATIC TAGS ::= BEGIN
+Small ::= INTEGER (0..255)
+Box{Payload} ::= SEQUENCE { value INTEGER (Payload) }
+Use ::= Box{Small}
+END''').M
+        m.Use.set_val({'value': 255})
+        self.assertRaises(ASN1RtErr, m.Use.set_val, {'value': 256})
+        _compile('''M DEFINITIONS AUTOMATIC TAGS ::= BEGIN
+Small ::= INTEGER (0..255)
+S ::= SEQUENCE { a INTEGER, b BOOLEAN }
+Sub{Payload} ::= S (WITH COMPONENTS {..., a (Payload)})
+Sub2{Pay} ::= Sub{Pay}
+Use2 ::= Sub2{Small}
+END''')
+        self.assertEqual(repr(GLOBAL.MOD['M']['Use2']._const[0]['root'][0]['a']\
+                              ['const'][0]['root']), '[ASN1RangeInt(0..255)]')
+
     def test_serial_size_on_seqof(self):
         # issue 59: serial extensible SIZE constraints on SEQUENCE OF
         m = _gen('''M DEFINITIONS AUTOMATIC TAGS ::= BEGIN
