@@ -475,3 +475,24 @@ END''').M
         m.I.from_ber(buf)
         self.assertEqual(m.I.get_val()['type-id'], (1, 2, 3))
         self.assertEqual(m.I.to_ber(), buf)
+
+    def test_parenthesized_element_sets(self):
+        # issue 172: X.680 50.1 NOTE 3, parenthesized element sets
+        # issue 41: parenthesized union of WITH COMPONENTS constraints
+        m = _gen('''M DEFINITIONS AUTOMATIC TAGS ::= BEGIN
+T ::= INTEGER ((1..3) | (5..7))
+N3 ::= INTEGER ((1..4 | 9))
+O ::= OCTET STRING (SIZE ((1..10) | (12..15)))
+A ::= IA5String (FROM (("a") | ("b")))
+S ::= SEQUENCE { a INTEGER OPTIONAL, b INTEGER OPTIONAL } ((WITH COMPONENTS {..., a PRESENT}) | (WITH COMPONENTS {..., b PRESENT}))
+END''').M
+        self.assertTrue(m.T._const_val.in_root(6))
+        self.assertFalse(m.T._const_val.in_root(4))
+        # the example of X.680 50.1 NOTE 3 ; 9 within 1..9 is 8 on 4 bits
+        self.assertEqual(repr(m.N3._const_val.root), '[ASN1RangeInt(1..4), 9]')
+        self.assertEqual(m.N3.to_uper(9), b'\x80')
+        self.assertTrue(m.O._const_sz.in_root(12))
+        self.assertFalse(m.O._const_sz.in_root(11))
+        self.assertEqual(sorted(m.A._const_alpha.root), ['a', 'b'])
+        S = GLOBAL.MOD['M']['S']
+        self.assertEqual([c['_pre'] for c in S._const[0]['root']], [['a'], ['b']])
