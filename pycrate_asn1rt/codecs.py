@@ -1620,6 +1620,7 @@ class ASN1CodecBER(ASN1Codec):
         lval, char._cur = tlv[5], tlv[-1]
         if lval >= 0:
             # lval >= 0, just get the char cursor and extract the given buffer
+            char._len_bit = char._cur + 8*lval
             return char.get_bytes(8*lval)
         else:
             # lval == -1, need to scan up to an EOC marker
@@ -1635,6 +1636,7 @@ class ASN1CodecBER(ASN1Codec):
                 raise(ASN1BERDecodeErr('missing EOC marker'))
             # get the buffer up to the end of this EOC - 16
             ecur = V[-1][-1] - 16
+            char._len_bit = ecur
             return char.get_bytes(ecur - char._cur)
             
     @classmethod
@@ -1644,11 +1646,12 @@ class ASN1CodecBER(ASN1Codec):
         lval, char._cur = tlv[3], tlv[-1]
         if lval >= 0:
             # lval >= 0, just get the char cursor and extract the given buffer
+            char._len_bit = char._cur + 8*lval
             return char.get_bytes(8*lval)
         else:
             # lval == -1, need to scan up to an EOC marker
             # requires pc == 1
-            if tlv[2] != 1:
+            if tlv[1] != 1:
                 raise(ASN1BERDecodeErr('invalid primitive tag'))
             # tlv[6] is a list of tlv
             V = tlv[4]
@@ -1659,6 +1662,7 @@ class ASN1CodecBER(ASN1Codec):
                 raise(ASN1BERDecodeErr('missing EOC marker'))
             # get the buffer up to the end of this EOC - 16
             ecur = V[-1][-1] - 16
+            char._len_bit = ecur
             return char.get_bytes(ecur - char._cur)
 
 

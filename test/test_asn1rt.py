@@ -2896,6 +2896,15 @@ END''', 'Test-Tag-Expl2')
     assert( Mod.T.to_ber({'value': 1}) == unhexlify('3005a303020101') )
 
 
+def test_ber_scan_tlv():
+    # scanning an indefinite length constructed TLV (#141)
+    Obj = OPEN(name='s')
+    Obj._tagc = []
+    for buf in ('3003020105', '30800201050000'):
+        Obj.from_ber(unhexlify(buf))
+        assert( Obj._val == ('_unk_0116', b'\x02\x01\x05') )
+
+
 def test_perf_asn1rt():
     
     _load_rt_base()

@@ -245,6 +245,7 @@ class TestPycrate(unittest.TestCase):
         test_rt_ext_align()
         test_tag_auto()
         test_tag_explicit()
+        test_ber_scan_tlv()
         test_rrc3g()
         test_lteran()
         test_nrran()
