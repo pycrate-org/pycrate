@@ -182,3 +182,12 @@ END''').M
         self.assertEqual(alpha(m.Ex2), 'abc')
         m.Digits.from_uper(m.Digits.to_uper('0129'))
         self.assertEqual(m.Digits.get_val(), '0129')
+
+    def test_quadruple_value(self):
+        # issue 175: X.680 41.8, Quadruple for UniversalString, UTF8String
+        # and BMPString
+        for t in ('BMPString', 'UTF8String', 'UniversalString'):
+            m = _gen('M DEFINITIONS ::= BEGIN\nv %s ::= {0,0,1,0}\nEND' % t).M
+            self.assertEqual(m.v._val, 'Ā')
+        self.assertTrue(_compile_fails(
+            'M DEFINITIONS ::= BEGIN\nv BMPString ::= {0,1,0,0}\nEND'))
