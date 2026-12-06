@@ -1890,9 +1890,10 @@ class ASN1Obj(Element):
         ASN1CodecBER.ENC_OSTR_FRAG  = 1000
         ASN1CodecBER.ENC_TIME_CANON = True
         ASN1CodecBER.ENC_DEF_CANON  = True
-        ret = self.from_ber(buf)
-        _restore_ber_params()
-        return ret
+        try:
+            return self.from_ber(buf)
+        finally:
+            _restore_ber_params()
     
     def to_cer(self, val=None):
         if self._param:
@@ -1906,9 +1907,10 @@ class ASN1Obj(Element):
         ASN1CodecBER.ENC_OSTR_FRAG  = 1000
         ASN1CodecBER.ENC_TIME_CANON = True
         ASN1CodecBER.ENC_DEF_CANON  = True
-        ret = self.to_ber(val)
-        _restore_ber_params()
-        return ret
+        try:
+            return self.to_ber(val)
+        finally:
+            _restore_ber_params()
     
     # methods generating complete transfer structure in _struct attributes
     
@@ -1924,9 +1926,10 @@ class ASN1Obj(Element):
         ASN1CodecBER.ENC_OSTR_FRAG  = 1000
         ASN1CodecBER.ENC_TIME_CANON = True
         ASN1CodecBER.ENC_DEF_CANON  = True
-        ret = self.from_ber_ws(buf)
-        _restore_ber_params()
-        return ret
+        try:
+            return self.from_ber_ws(buf)
+        finally:
+            _restore_ber_params()
     
     def to_cer_ws(self, val=None):
         if self._param:
@@ -1940,9 +1943,10 @@ class ASN1Obj(Element):
         ASN1CodecBER.ENC_OSTR_FRAG  = 1000
         ASN1CodecBER.ENC_TIME_CANON = True
         ASN1CodecBER.ENC_DEF_CANON  = True
-        ret = self.to_ber_ws(val)
-        _restore_ber_params()
-        return ret
+        try:
+            return self.to_ber_ws(val)
+        finally:
+            _restore_ber_params()
     
     ###
     # conversion between internal value and ASN.1 DER encoding
@@ -1961,9 +1965,10 @@ class ASN1Obj(Element):
         ASN1CodecBER.ENC_OSTR_FRAG  = 0
         ASN1CodecBER.ENC_TIME_CANON = True
         ASN1CodecBER.ENC_DEF_CANON  = True
-        ret = self.from_ber(buf)
-        _restore_ber_params()
-        return ret
+        try:
+            return self.from_ber(buf)
+        finally:
+            _restore_ber_params()
     
     def to_der(self, val=None):
         if self._param:
@@ -1977,9 +1982,10 @@ class ASN1Obj(Element):
         ASN1CodecBER.ENC_OSTR_FRAG  = 0
         ASN1CodecBER.ENC_TIME_CANON = True
         ASN1CodecBER.ENC_DEF_CANON  = True
-        ret = self.to_ber(val)
-        _restore_ber_params()
-        return ret
+        try:
+            return self.to_ber(val)
+        finally:
+            _restore_ber_params()
     
     # methods generating complete transfer structure in _struct attributes
     
@@ -1995,9 +2001,10 @@ class ASN1Obj(Element):
         ASN1CodecBER.ENC_OSTR_FRAG  = 0
         ASN1CodecBER.ENC_TIME_CANON = True
         ASN1CodecBER.ENC_DEF_CANON  = True
-        ret = self.from_ber_ws(buf)
-        _restore_ber_params()
-        return ret
+        try:
+            return self.from_ber_ws(buf)
+        finally:
+            _restore_ber_params()
     
     def to_der_ws(self, val=None):
         if self._param:
@@ -2011,9 +2018,10 @@ class ASN1Obj(Element):
         ASN1CodecBER.ENC_OSTR_FRAG  = 0
         ASN1CodecBER.ENC_TIME_CANON = True
         ASN1CodecBER.ENC_DEF_CANON  = True
-        ret = self.to_ber_ws(val)
-        _restore_ber_params()
-        return ret
+        try:
+            return self.to_ber_ws(val)
+        finally:
+            _restore_ber_params()
     
     ###
     # convert internal value to ASN.1 GSER encoding
