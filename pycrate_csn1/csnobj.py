@@ -331,14 +331,14 @@ class CSN1Obj(Element):
             # infinite number of repetitions
             val = []
             while char.len_bit():
-                char_cur = char._cur
+                char_cur, off = char._cur, self._off
                 #logger.debug('%s: char_cur, %i' % (self._name, char_cur))
                 try:
                     self._from_char_obj(char)
                 except (CSN1NoCharErr, CSN1InvalidValueErr) as err:
                     # we went to far, have to exit the loop
                     #logger.debug('%s: err, %s' % (self._name, err))
-                    char._cur = char_cur
+                    char._cur, self._off = char_cur, off
                     break
                 else:
                     val.append( self._val )
