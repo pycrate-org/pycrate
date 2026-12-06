@@ -496,3 +496,18 @@ END''').M
         self.assertEqual(sorted(m.A._const_alpha.root), ['a', 'b'])
         S = GLOBAL.MOD['M']['S']
         self.assertEqual([c['_pre'] for c in S._const[0]['root']], [['a'], ['b']])
+
+    def test_param_type_tag_once(self):
+        # issue 134: the tag of a parameterized type applies once to instances
+        m = _gen('''M DEFINITIONS IMPLICIT TAGS ::= BEGIN
+P {Payload} ::= [APPLICATION 3] EXPLICIT SEQUENCE { id Payload }
+Holder ::= SEQUENCE { p P {INTEGER} }
+Plain ::= [APPLICATION 3] EXPLICIT SEQUENCE { id INTEGER }
+PlainHolder ::= SEQUENCE { p Plain }
+Q {Payload} ::= [4] SEQUENCE { id Payload }
+H2 ::= SEQUENCE { q Q {BOOLEAN} }
+END''').M
+        v = {'p': {'id': 7}}
+        self.assertEqual(m.Holder.to_ber(v), m.PlainHolder.to_ber(v))
+        self.assertEqual(m.Holder.to_ber(v), bytes.fromhex('300763053003020107'))
+        self.assertEqual(m.H2.to_ber({'q': {'id': True}}), bytes.fromhex('3005a4030101ff'))
