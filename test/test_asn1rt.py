@@ -4473,3 +4473,15 @@ END''', 'Test-Asn1rt-Oer-Cho')
         getattr(CO, meth)(buf)
         assert( CO._val == ('_ext_202', b'\x01\x03') )
         assert( CO.to_oer() == CO.to_oer_ws() == buf )
+
+
+def test_per_frag_utf8():
+    # PER fragmented decoding of a non-known-multiplier character string
+    U = STR_UTF8(name='U')
+    val = 'aé' * 12000
+    for enc, dec in (('to_aper', 'from_aper'), ('to_aper_ws', 'from_aper_ws'),
+                     ('to_uper', 'from_uper'), ('to_uper_ws', 'from_uper_ws')):
+        U.set_val(val)
+        buf = getattr(U, enc)()
+        getattr(U, dec)(buf)
+        assert( U._val == val ), (enc, dec)

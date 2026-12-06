@@ -2225,7 +2225,7 @@ Virtual parent for any ASN.1 *String object
             # requires defragmentation
             if cdyn is None:
                 # ldet is the number of bytes, val is bytes
-                val, _gen = ASN1CodecPER.decode_fragbytes_ws(char, ldet)
+                (val, _), _gen = ASN1CodecPER.decode_fragbytes_ws(char, ldet)
                 # e.g. utf-8 encoding
                 if self._codec is None:
                     raise(ASN1NotSuppErr('{0}: ISO 2022 codec not supported'\
@@ -2401,7 +2401,7 @@ Virtual parent for any ASN.1 *String object
             # requires defragmentation
             if cdyn is None:
                 # ldet is the number of bytes, val is bytes (e.g. utf-8 encoding)
-                val = ASN1CodecPER.decode_fragbytes(char, ldet)
+                val, _ = ASN1CodecPER.decode_fragbytes(char, ldet)
                 if self._codec is None:
                     raise(ASN1NotSuppErr('{0}: ISO 2022 codec not supported'\
                           .format(self.fullname())))
