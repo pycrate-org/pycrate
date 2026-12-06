@@ -2597,6 +2597,37 @@ END''')
         ASN1CodecPER.CHOICE_IDX_TEXTUAL = False
 
 
+def test_per_str_align():
+    # APER alignment of size-constrained strings: known-multiplier character
+    # strings depend on aub * b (X.691 30.5.6, 30.5.7); the padding after a
+    # zero length is kept by default, as in the former versions, asn1c and
+    # Erlang/OTP (see ASN1CodecPER.ALIGN_ZERO_LEN)
+    Mod = _compile_mod('''Test-Per-StrAlign DEFINITIONS AUTOMATIC TAGS ::= BEGIN
+Var01   ::= SEQUENCE { b BOOLEAN, s PrintableString (SIZE (0..1)) }
+NumFix4 ::= SEQUENCE { b BOOLEAN, s NumericString (SIZE (4)) }
+Bmp2    ::= SEQUENCE { b BOOLEAN, s BMPString (SIZE (2)) }
+Str0    ::= SEQUENCE { s IA5String (SIZE (0..4)), b BOOLEAN }
+Oct0    ::= SEQUENCE { s OCTET STRING (SIZE (0..2)), b BOOLEAN }
+Bit0    ::= SEQUENCE { s BIT STRING (SIZE (0..8)), b BOOLEAN }
+END''')
+    for Obj, val, aper in (
+        (Mod.Var01, {'b': True, 's': 'a'}, b'\xd8\x40'),
+        (Mod.NumFix4, {'b': True, 's': '1234'}, b'\x91\xa2\x80'),
+        (Mod.Bmp2, {'b': True, 's': '\xe9\u4e2d'}, b'\x80\x00\xe9\x4e\x2d'),
+        (Mod.Str0, {'s': '', 'b': True}, b'\x00\x80'),
+        (Mod.Str0, {'s': 'AB', 'b': True}, b'\x40\x41\x42\x80'),
+        (Mod.Oct0, {'s': b'', 'b': True}, b'\x00\x80'),
+        (Mod.Oct0, {'s': b'\x01', 'b': True}, b'\x40\x01\x80'),
+        (Mod.Bit0, {'s': (0, 0), 'b': True}, b'\x00\x80'),
+        (Mod.Bit0, {'s': (1, 1), 'b': True}, b'\x10\xc0')):
+        Obj.set_val(val)
+        assert( Obj.to_aper() == Obj.to_aper_ws() == aper )
+        Obj.from_aper(aper)
+        assert( Obj._val == val )
+        Obj.from_aper_ws(aper)
+        assert( Obj._val == val )
+
+
 pkts_rrc3g = tuple(map(unhexlify, (
     # PagingType1 (PCCH)
     '4455c803999055c601b95855aa06b09e',

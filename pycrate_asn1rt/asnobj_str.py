@@ -430,8 +430,8 @@ Specific constraints attributes:
                     ldet, _gen = ASN1CodecPER.decode_intconst_ws(char, self._const_sz, name='C')
                     GEN.extend(_gen)
                     if ASN1CodecPER.ALIGNED:
-                        # realignment
-                        if ASN1CodecPER._off[-1] % 8:
+                        # realignment, but not after a zero length (X.691 11.9.3.3)
+                        if (ldet or ASN1CodecPER.ALIGN_ZERO_LEN) and ASN1CodecPER._off[-1] % 8:
                             GEN.extend( ASN1CodecPER.decode_pad_ws(char) )
                         ASN1CodecPER._off[-1] += ldet
                     V = Buf('V', bl=ldet, rep=REPR_BIN)
@@ -535,8 +535,8 @@ Specific constraints attributes:
                 else:
                     ldet = ASN1CodecPER.decode_intconst(char, self._const_sz)
                     if ASN1CodecPER.ALIGNED:
-                        # realignment
-                        if ASN1CodecPER._off[-1] % 8:
+                        # realignment, but not after a zero length (X.691 11.9.3.3)
+                        if (ldet or ASN1CodecPER.ALIGN_ZERO_LEN) and ASN1CodecPER._off[-1] % 8:
                             ASN1CodecPER.decode_pad(char)
                         ASN1CodecPER._off[-1] += ldet
                     buf = char.get_bytes(ldet)
@@ -637,8 +637,8 @@ Specific constraints attributes:
                 else:
                     GEN.extend( ASN1CodecPER.encode_intconst_ws(ldet, self._const_sz, name='C') )
                     if ASN1CodecPER.ALIGNED:
-                        # realignment
-                        if ASN1CodecPER._off[-1] % 8:
+                        # realignment, but not after a zero length (X.691 11.9.3.3)
+                        if (ldet or ASN1CodecPER.ALIGN_ZERO_LEN) and ASN1CodecPER._off[-1] % 8:
                             GEN.extend( ASN1CodecPER.encode_pad_ws() )
                         ASN1CodecPER._off[-1] += ldet
                     GEN.append( Buf('V', val=buf, bl=ldet, rep=REPR_BIN) )
@@ -731,8 +731,8 @@ Specific constraints attributes:
                 else:
                     GEN.extend( ASN1CodecPER.encode_intconst(ldet, self._const_sz) )
                     if ASN1CodecPER.ALIGNED:
-                        if ASN1CodecPER._off[-1] % 8:
-                            # realignment
+                        if (ldet or ASN1CodecPER.ALIGN_ZERO_LEN) and ASN1CodecPER._off[-1] % 8:
+                            # realignment, but not after a zero length (X.691 11.9.3.3)
                             GEN.extend( ASN1CodecPER.encode_pad() )
                         ASN1CodecPER._off[-1] += ldet
                     GEN.append( (T_BYTES, buf, ldet) )
@@ -2027,6 +2027,16 @@ Virtual parent for any ASN.1 *String object
             # for N possible characters in the permitted alphabet
             return cdyn
     
+    def _per_aligned(self, fixed):
+        # in APER, a known-multiplier character string with a size constraint
+        # is octet-aligned depending on its maximum length in bits
+        # (X.691 30.5.6 and 30.5.7)
+        bits = self._const_sz.ub * self._get_char_dyn()
+        if fixed:
+            return bits > 16
+        else:
+            return bits >= 16
+    
     def _safechk_val(self, val):
         if not isinstance(val, str_types):
             raise(ASN1ObjErr('{0}: invalid value, {1!r}'.format(self.fullname(), val)))
@@ -2094,7 +2104,8 @@ Virtual parent for any ASN.1 *String object
                 else:
                     ldet, _gen = ASN1CodecPER.decode_intconst_ws(char, self._const_sz)
                     GEN.extend(_gen)
-                    if ASN1CodecPER.ALIGNED and ASN1CodecPER._off[-1] % 8:
+                    if ASN1CodecPER.ALIGNED and (ldet or ASN1CodecPER.ALIGN_ZERO_LEN) and self._per_aligned(False) \
+                    and ASN1CodecPER._off[-1] % 8:
                         # realignment
                         GEN.extend( ASN1CodecPER.decode_pad_ws(char) )
                     self.__from_per_ws_charstr(char, ldet, GEN)
@@ -2106,7 +2117,7 @@ Virtual parent for any ASN.1 *String object
                 else:
                     # 3) size has a single possible size
                     ldet = self._const_sz.lb
-                    if ASN1CodecPER.ALIGNED and ldet > 2 and ASN1CodecPER._off[-1] % 8:
+                    if ASN1CodecPER.ALIGNED and self._per_aligned(True) and ASN1CodecPER._off[-1] % 8:
                         # realignment
                         GEN.extend( ASN1CodecPER.decode_pad_ws(char) )
                     self.__from_per_ws_charstr(char, ldet, GEN)
@@ -2270,7 +2281,8 @@ Virtual parent for any ASN.1 *String object
                     return
                 else:
                     ldet = ASN1CodecPER.decode_intconst(char, self._const_sz)
-                    if ASN1CodecPER.ALIGNED and ASN1CodecPER._off[-1] % 8:
+                    if ASN1CodecPER.ALIGNED and (ldet or ASN1CodecPER.ALIGN_ZERO_LEN) and self._per_aligned(False) \
+                    and ASN1CodecPER._off[-1] % 8:
                         # realignment
                         ASN1CodecPER.decode_pad(char)
                     self.__from_per_charstr(char, ldet)
@@ -2282,7 +2294,7 @@ Virtual parent for any ASN.1 *String object
                 else:
                     # 3) size has a single possible size
                     ldet = self._const_sz.lb
-                    if ASN1CodecPER.ALIGNED and ldet > 2 and ASN1CodecPER._off[-1] % 8:
+                    if ASN1CodecPER.ALIGNED and self._per_aligned(True) and ASN1CodecPER._off[-1] % 8:
                         # realignment
                         ASN1CodecPER.decode_pad(char)
                     self.__from_per_charstr(char, ldet)
@@ -2445,7 +2457,8 @@ Virtual parent for any ASN.1 *String object
                     return self._struct
                 else:
                     GEN.extend( ASN1CodecPER.encode_intconst_ws(ldet, self._const_sz, name='C') )
-                    if ASN1CodecPER.ALIGNED and ASN1CodecPER._off[-1] % 8:
+                    if ASN1CodecPER.ALIGNED and (ldet or ASN1CodecPER.ALIGN_ZERO_LEN) and self._per_aligned(False) \
+                    and ASN1CodecPER._off[-1] % 8:
                         # realignment
                         GEN.extend( ASN1CodecPER.encode_pad_ws() )
                     self.__to_per_ws_charstr(val, cdyn, ldet, GEN)
@@ -2456,7 +2469,7 @@ Virtual parent for any ASN.1 *String object
                     self.__to_per_ws_szunconst(val, cdyn, ldet, GEN)
                     return self._struct
                 else:
-                    if ASN1CodecPER.ALIGNED and ldet > 2 and ASN1CodecPER._off[-1] % 8:
+                    if ASN1CodecPER.ALIGNED and self._per_aligned(True) and ASN1CodecPER._off[-1] % 8:
                         # realignment
                         GEN.extend( ASN1CodecPER.encode_pad_ws() )
                     self.__to_per_ws_charstr(val, cdyn, ldet, GEN)
@@ -2577,7 +2590,8 @@ Virtual parent for any ASN.1 *String object
                     return GEN
                 else:
                     GEN.extend( ASN1CodecPER.encode_intconst(ldet, self._const_sz) )
-                    if ASN1CodecPER.ALIGNED and ASN1CodecPER._off[-1] % 8:
+                    if ASN1CodecPER.ALIGNED and (ldet or ASN1CodecPER.ALIGN_ZERO_LEN) and self._per_aligned(False) \
+                    and ASN1CodecPER._off[-1] % 8:
                         # realignment
                         GEN.extend( ASN1CodecPER.encode_pad() )
                     self.__to_per_charstr(val, cdyn, ldet, GEN)
@@ -2588,7 +2602,7 @@ Virtual parent for any ASN.1 *String object
                     self.__to_per_szunconst(val, cdyn, ldet, GEN)
                     return GEN
                 else:
-                    if ASN1CodecPER.ALIGNED and ldet > 2 and ASN1CodecPER._off[-1] % 8:
+                    if ASN1CodecPER.ALIGNED and self._per_aligned(True) and ASN1CodecPER._off[-1] % 8:
                         # realignment
                         GEN.extend( ASN1CodecPER.encode_pad() )
                     self.__to_per_charstr(val, cdyn, ldet, GEN)

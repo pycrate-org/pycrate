@@ -48,6 +48,15 @@ class ASN1CodecPER(ASN1Codec):
     
     ALIGNED = False # True: aligned PER (APER), False: unaligned PER (UPER)
     
+    # with APER, when a length determinant encodes a zero length, the padding
+    # to an octet boundary is still added when encoding, and expected when
+    # decoding, as if the (empty) content was octet-aligned: this is what
+    # asn1c, Erlang/OTP asn1 and the former versions of pycrate do;
+    # read literally, X.691 11.9.3.3 has no such padding (if "n" is zero there
+    # shall be no further addition to the field-list): disabling this follows
+    # it, and is not interoperable with the implementations above
+    ALIGN_ZERO_LEN = True
+    
     # the index of a CHOICE root alternative follows the canonical order of
     # the alternatives' tags (X.691 23.2: "taking the alternatives in the
     # canonical order specified in Rec. ITU-T X.680 | ISO/IEC 8824-1, 8.6");
@@ -824,7 +833,8 @@ class ASN1CodecPER(ASN1Codec):
         if const_sz.rdyn != 0:
             # decode the constrained length determinant
             ldet, GEN = cla.decode_intconst_ws(char, const_sz)
-            if cla.ALIGNED and cla._off[-1] % 8:
+            # no padding after a zero length (X.691 11.9.3.3)
+            if cla.ALIGNED and (ldet or cla.ALIGN_ZERO_LEN) and cla._off[-1] % 8:
                 GEN.extend( cla.decode_pad_ws(char) )
         else:
             # implicit length determinant
@@ -907,7 +917,8 @@ class ASN1CodecPER(ASN1Codec):
         if const_sz.rdyn != 0:
             # decode the constrained length determinant
             ldet = cla.decode_intconst(char, const_sz)
-            if cla.ALIGNED and cla._off[-1] % 8:
+            # no padding after a zero length (X.691 11.9.3.3)
+            if cla.ALIGNED and (ldet or cla.ALIGN_ZERO_LEN) and cla._off[-1] % 8:
                 cla.decode_pad(char)
         else:
             # implicit length determinant
@@ -1011,7 +1022,8 @@ class ASN1CodecPER(ASN1Codec):
             # encode the constrained length determinant
             GEN = cla.encode_intconst_ws(ldet, const_sz, name='C')
             if cla.ALIGNED:
-                if cla._off[-1] % 8:
+                # no padding after a zero length (X.691 11.9.3.3)
+                if (ldet or cla.ALIGN_ZERO_LEN) and cla._off[-1] % 8:
                     GEN.extend( cla.encode_pad_ws() )
                 cla._off[-1] += 8*ldet
         else:
@@ -1050,7 +1062,8 @@ class ASN1CodecPER(ASN1Codec):
             # encode the constrained length determinant
             GEN = cla.encode_intconst(ldet, const_sz)
             if cla.ALIGNED:
-                if cla._off[-1] % 8:
+                # no padding after a zero length (X.691 11.9.3.3)
+                if (ldet or cla.ALIGN_ZERO_LEN) and cla._off[-1] % 8:
                     GEN.extend( cla.encode_pad() )
                 cla._off[-1] += 8*ldet
         else:
