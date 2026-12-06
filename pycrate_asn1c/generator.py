@@ -376,6 +376,9 @@ class PycrateGenerator(_Generator):
             #
             self._all_ = []
             self._allobj_ = {}
+            # Python names of the module's assignments, which may shadow
+            # runtime constructors within the class body
+            self._mod_pynames = set([name_to_defin(n) for n in Mod['_obj_']])
             self.gen_mod(GLOBAL.MOD[mod_name])
             self.wrl('_all_ = [')
             for pyobjname in self._all_:
@@ -491,8 +494,12 @@ class PycrateGenerator(_Generator):
             Obj._param = None
         #
         # 4) initialize the object Python instance
+        ctor = Obj.__class__.__name__
+        if ctor in getattr(self, '_mod_pynames', ()):
+            # the constructor is shadowed by an assignment of the module
+            ctor = 'globals()[{0!r}]'.format(ctor)
         self.wrl('{0} = {1}({2})'.format(Obj._pyname,
-                                         Obj.__class__.__name__,
+                                         ctor,
                                          self._gen_type_init_attr(Obj, compts)))
         #
         # 5) check if the _IMPL_ module is required
