@@ -3063,6 +3063,9 @@ class _CONSTRUCT_OF(ASN1Obj):
                 bl += tlv.get_bl()
                 TLV.append( tlv )
         #
+        if ASN1CodecBER.ENC_CANON and self.TYPE == TYPE_SET_OF:
+            # CER / DER: components sorted by their encoding (X.690 11.6)
+            TLV.sort(key=lambda tlv: tlv.to_bytes())
         if ASN1CodecBER.ENC_LUNDEF:
             return 1, -1, Envelope('V', GEN=tuple(TLV))
         else:
@@ -3075,7 +3078,7 @@ class _CONSTRUCT_OF(ASN1Obj):
             # do not track the length of the content
             for val in self._val:
                 tlv = self._encode_comp(Comp, val, Comp._to_ber)
-                TLV.extend( tlv )
+                TLV.append( tlv )
         elif self._ENC_MAXLEN:
             # track the length of the content and verify it at each iteration
             bl = 0
@@ -3084,15 +3087,19 @@ class _CONSTRUCT_OF(ASN1Obj):
                 bl += sum([f[2] for f in tlv])
                 if bl > self._ENC_MAXLEN:
                     raise(ASN1NotSuppErr('{0}: encoding too long, {1} bytes'.format(self.fullname(), bl>>3)))
-                TLV.extend( tlv )
+                TLV.append( tlv )
         else:
             # track the length of the content
             bl = 0
             for val in self._val:
                 tlv = self._encode_comp(Comp, val, Comp._to_ber)
                 bl += sum([f[2] for f in tlv])
-                TLV.extend( tlv )
+                TLV.append( tlv )
         #
+        if ASN1CodecBER.ENC_CANON and self.TYPE == TYPE_SET_OF:
+            # CER / DER: components sorted by their encoding (X.690 11.6)
+            TLV.sort(key=lambda tlv: pack_val(*tlv)[0])
+        TLV = [f for tlv in TLV for f in tlv]
         if ASN1CodecBER.ENC_LUNDEF:
             return 1, -1, TLV
         else:

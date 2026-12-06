@@ -1890,6 +1890,7 @@ class ASN1Obj(Element):
         ASN1CodecBER.ENC_OSTR_FRAG  = 1000
         ASN1CodecBER.ENC_TIME_CANON = True
         ASN1CodecBER.ENC_DEF_CANON  = True
+        ASN1CodecBER.ENC_CANON      = True
         try:
             return self.from_ber(buf)
         finally:
@@ -1907,6 +1908,7 @@ class ASN1Obj(Element):
         ASN1CodecBER.ENC_OSTR_FRAG  = 1000
         ASN1CodecBER.ENC_TIME_CANON = True
         ASN1CodecBER.ENC_DEF_CANON  = True
+        ASN1CodecBER.ENC_CANON      = True
         try:
             return self.to_ber(val)
         finally:
@@ -1926,6 +1928,7 @@ class ASN1Obj(Element):
         ASN1CodecBER.ENC_OSTR_FRAG  = 1000
         ASN1CodecBER.ENC_TIME_CANON = True
         ASN1CodecBER.ENC_DEF_CANON  = True
+        ASN1CodecBER.ENC_CANON      = True
         try:
             return self.from_ber_ws(buf)
         finally:
@@ -1943,6 +1946,7 @@ class ASN1Obj(Element):
         ASN1CodecBER.ENC_OSTR_FRAG  = 1000
         ASN1CodecBER.ENC_TIME_CANON = True
         ASN1CodecBER.ENC_DEF_CANON  = True
+        ASN1CodecBER.ENC_CANON      = True
         try:
             return self.to_ber_ws(val)
         finally:
@@ -1965,6 +1969,7 @@ class ASN1Obj(Element):
         ASN1CodecBER.ENC_OSTR_FRAG  = 0
         ASN1CodecBER.ENC_TIME_CANON = True
         ASN1CodecBER.ENC_DEF_CANON  = True
+        ASN1CodecBER.ENC_CANON      = True
         try:
             return self.from_ber(buf)
         finally:
@@ -1982,6 +1987,7 @@ class ASN1Obj(Element):
         ASN1CodecBER.ENC_OSTR_FRAG  = 0
         ASN1CodecBER.ENC_TIME_CANON = True
         ASN1CodecBER.ENC_DEF_CANON  = True
+        ASN1CodecBER.ENC_CANON      = True
         try:
             return self.to_ber(val)
         finally:
@@ -2001,6 +2007,7 @@ class ASN1Obj(Element):
         ASN1CodecBER.ENC_OSTR_FRAG  = 0
         ASN1CodecBER.ENC_TIME_CANON = True
         ASN1CodecBER.ENC_DEF_CANON  = True
+        ASN1CodecBER.ENC_CANON      = True
         try:
             return self.from_ber_ws(buf)
         finally:
@@ -2018,6 +2025,7 @@ class ASN1Obj(Element):
         ASN1CodecBER.ENC_OSTR_FRAG  = 0
         ASN1CodecBER.ENC_TIME_CANON = True
         ASN1CodecBER.ENC_DEF_CANON  = True
+        ASN1CodecBER.ENC_CANON      = True
         try:
             return self.to_ber_ws(val)
         finally:
@@ -2195,6 +2203,7 @@ def _save_ber_params():
     global __ber_enc_ostr_frag
     global __ber_enc_time_canon
     global __ber_enc_def_canon
+    global __ber_enc_canon
     __ber_enc_llong      = ASN1CodecBER.ENC_LLONG
     __ber_enc_lundef     = ASN1CodecBER.ENC_LUNDEF
     __ber_enc_booltrue   = ASN1CodecBER.ENC_BOOLTRUE
@@ -2203,6 +2212,7 @@ def _save_ber_params():
     __ber_enc_ostr_frag  = ASN1CodecBER.ENC_OSTR_FRAG
     __ber_enc_time_canon = ASN1CodecBER.ENC_TIME_CANON
     __ber_enc_def_canon  = ASN1CodecBER.ENC_DEF_CANON
+    __ber_enc_canon      = ASN1CodecBER.ENC_CANON
 
 def _restore_ber_params():
     global __ber_enc_llong
@@ -2213,6 +2223,7 @@ def _restore_ber_params():
     global __ber_enc_ostr_frag
     global __ber_enc_time_canon
     global __ber_enc_def_canon
+    global __ber_enc_canon
     ASN1CodecBER.ENC_LLONG      = __ber_enc_llong
     ASN1CodecBER.ENC_LUNDEF     = __ber_enc_lundef
     ASN1CodecBER.ENC_BOOLTRUE   = __ber_enc_booltrue
@@ -2221,4 +2232,5 @@ def _restore_ber_params():
     ASN1CodecBER.ENC_OSTR_FRAG  = __ber_enc_ostr_frag
     ASN1CodecBER.ENC_TIME_CANON = __ber_enc_time_canon
     ASN1CodecBER.ENC_DEF_CANON  = __ber_enc_def_canon
+    ASN1CodecBER.ENC_CANON      = __ber_enc_canon
 

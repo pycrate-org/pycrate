@@ -1122,6 +1122,10 @@ class ASN1CodecBER(ASN1Codec):
     # force the encoder not to encode DEFAULT values within SEQUENCE / SET
     ENC_DEF_CANON = False
     
+    # force the encoder to apply the CER / DER canonical rules (X.690 clause 11):
+    # ordering of SET and SET OF components, removal of BIT STRING trailing 0
+    ENC_CANON = False
+    
     # tag classes
     TagClassLUT = {0: TAG_UNIVERSAL,
                    1: TAG_APPLICATION,
