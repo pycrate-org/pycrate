@@ -399,3 +399,15 @@ END''').M
 C ::= CLASS { &id INTEGER UNIQUE, &Type }
 %s
 END''' % body), body)
+
+    def test_assignment_shadowing_constructor(self):
+        # issue 108: an assignment named like a runtime constructor (OID)
+        m = _gen('''OIDProbe DEFINITIONS ::= BEGIN
+OID ::= OBJECT IDENTIFIER
+C ::= CLASS { &T }
+x C ::= { &T OID }
+INT ::= INTEGER
+S ::= SEQUENCE { a INTEGER, b OID }
+END''').OIDProbe
+        self.assertEqual(m.x._val['T'].TYPE, 'OBJECT IDENTIFIER')
+        self.assertEqual(m.S.to_ber({'a': 1, 'b': (1, 2)}), bytes.fromhex('300602010106012a'))
