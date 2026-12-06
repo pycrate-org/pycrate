@@ -403,8 +403,19 @@ class ASN1Obj(Element):
             if const_val_type == CLASET_NONE:
                 logger.info('%s._safechk_bnd: %s, unable to retrieve a defined object' % (
                             self.__class__.__name__, self._name))
-            elif self._mode == MODE_VALUE and const_val_type == CLASET_UNIQ:
-                if val != const_val:
+            elif self._mode != MODE_SET and const_val_type == CLASET_UNIQ:
+                # X.682 10.6 b): the selected row gives a single value, or a
+                # set of values for a value set field
+                if self._const_tab._val.ext is not None:
+                    # the table constraint is extensible: another version
+                    # of the object set can hold another row, an unexpected
+                    # value is hence not an error (X.680 clause 6 and 7.3)
+                    pass
+                elif isinstance(const_val, ASN1Set):
+                    if val not in const_val:
+                        raise(ASN1ObjErr('{0}: value out of table constraint, {1!r}'\
+                              .format(self.fullname(), val)))
+                elif val != const_val:
                     raise(ASN1ObjErr('{0}: value out of table constraint, {1!r}'\
                           .format(self.fullname(), val)))
             elif self._mode == MODE_SET or const_val_type == CLASET_MULT:

@@ -863,16 +863,21 @@ class _CONSTRUCT(ASN1Obj):
                                 ext.remove(ident)
     
     def _safechk_bnd(self, val):
-        for (name, Obj) in self._cont.items():
-            if name in val:
-                # with a recursive type, Obj can be the object holding the value
-                # of an enclosing level, which must hence be restored
-                _val = Obj._val
+        # with a recursive type, Obj can be the object holding the value
+        # of an enclosing level, which must hence be restored
+        # all component values are set before checking them, as a table
+        # constraint may refer to a sibling component
+        comps = [(name, Obj) for (name, Obj) in self._cont.items() if name in val]
+        _vals = [Obj._val for (name, Obj) in comps]
+        for (name, Obj) in comps:
+            Obj._val = val[name]
+        try:
+            for (name, Obj) in comps:
                 Obj._val = val[name]
-                try:
-                    Obj._safechk_bnd(Obj._val)
-                finally:
-                    Obj._val = _val
+                Obj._safechk_bnd(Obj._val)
+        finally:
+            for (name, Obj), _val in zip(comps, _vals):
+                Obj._val = _val
     
     ###
     # conversion between internal value and ASN.1 syntax
