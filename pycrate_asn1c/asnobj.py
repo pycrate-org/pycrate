@@ -406,8 +406,8 @@ class ASN1Obj(object):
         TYPE_STR_PRINT  : '_parse_value_str',
         TYPE_STR_NUM    : '_parse_value_str',
         TYPE_STR_VIS    : '_parse_value_str',
-        TYPE_STR_BMP    : '_parse_value_str',
-        TYPE_STR_UTF8   : '_parse_value_str',
+        TYPE_STR_BMP    : '_parse_value_str_univ',
+        TYPE_STR_UTF8   : '_parse_value_str_univ',
         TYPE_STR_ISO646 : '_parse_value_str',
         TYPE_STR_TELE   : '_parse_value_str',
         TYPE_STR_VID    : '_parse_value_str',
@@ -5356,28 +5356,32 @@ class ASN1Obj(object):
     
     def _parse_value_str_univ(self, text):
         """
-        parses the UniversalString object value
+        parses the UniversalString, UTF8String and BMPString object value
         
         value is a string (Python str) or code-point (4 uint8 tuples)
         """
         try:
             text = self._parse_value_str(text)
         except ASN1ProcTextErr:
-            # try with the code-point notation {W, X, Y, Z}
+            # try with the code-point notation {W, X, Y, Z} (X.680 41.8)
             m = SYNT_RE_UNIVSTR.match(text)
             if m:
+                quad = list(map(int, m.groups()))
+                if self._type == TYPE_STR_BMP and (quad[0] or quad[1]):
+                    raise(ASN1ProcTextErr('{0}: invalid {1} value, {2}'\
+                          .format(self.fullname(), self._type, text)))
                 # convert to a std Python str
                 try:
-                    val = pack('>BBBB', *map(int, m.groups())).decode('utf-32-be')
+                    val = pack('>BBBB', *quad).decode('utf-32-be')
                 except Exception:
-                    raise(ASN1ProcTextErr('{0}: invalid UniversalString value, {2}'\
-                          .format(self.fullname(), text)))
+                    raise(ASN1ProcTextErr('{0}: invalid {1} value, {2}'\
+                          .format(self.fullname(), self._type, text)))
                 else:
                     self.select_set(_path_cur(), val)
                     return text[m.end():].strip()
             else:
-                raise(ASN1ProcTextErr('{0}: invalid UniversalString value, {2}'\
-                      .format(self.fullname(), text)))
+                raise(ASN1ProcTextErr('{0}: invalid {1} value, {2}'\
+                      .format(self.fullname(), self._type, text)))
         else:
             return text
     
