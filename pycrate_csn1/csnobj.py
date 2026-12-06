@@ -92,6 +92,8 @@ class CSN1Obj(Element):
     _num  = 1
     _lref = None
     _par  = None
+    # CSN1Ref object currently processing self
+    _ref  = None
     
     @classmethod
     def set_pad_null(cls):
@@ -241,15 +243,28 @@ class CSN1Obj(Element):
         """
         if ref[0][0] == '#':
             # reference not converted correclty, unable to process it
-            logger.warning('%s: unable to resolve reference, %s' % (self._name, ref[0]))
-            return 0
-        #
-        par = self._par
-        assert( par is not None )
-        for r in ref[0]:
+            raise(CSN1Err('{0}: unable to resolve reference, {1}'.format(self._name, ref[0])))
+        elif isinstance(ref[0], tuple):
+            # several references, passed altogether to the callback
+            return ref[1](*[self._resolve_path(path) for path in ref[0]])
+        else:
+            return ref[1](self._resolve_path(ref[0]))
+    
+    def _get_par(self):
+        # returns the parent of self, which is the parent of the CSN1Ref object
+        # currently processing self when self is the root of its definition
+        if self._par is not None:
+            return self._par
+        elif self._ref is not None:
+            return self._ref._get_par()
+        else:
+            raise(CSN1Err('{0}: unable to resolve reference, no parent object'.format(self._name)))
+    
+    def _resolve_path(self, path):
+        par = self._get_par()
+        for r in path:
             if r == -1:
-                par = par._par
-                assert( par is not None )
+                par = par._get_par()
             else:
                 # r is uint
                 assert( isinstance(par, (CSN1List, CSN1Alt)) )
@@ -257,10 +272,10 @@ class CSN1Obj(Element):
                 val = par._val[r]
                 if isinstance(val, str_types):
                     # CSN1T_BSTR
-                    return ref[1](int(val, 2))
+                    return int(val, 2)
                 else:
                     # CSN1T_UINT or custom callback
-                    return ref[1](val)
+                    return val
     
     #--------------------------------------------------------------------------#
     # object common API with pycrate_core.elt.Element 
@@ -815,24 +830,31 @@ class CSN1Ref(CSN1Obj):
         if 'obj' in kw and kw['obj']:
             self._obj = kw['obj']
     
+    # self._obj._ref is set to self while self._obj is processed, in order to
+    # resolve the references of self._obj to objects defined around self
+    
     def _repr_val(self):
-        obj_val        = self._obj._val
-        self._obj._val = self._val
-        obj_repr       = self._obj.repr()
-        self._obj._val = obj_val
+        obj_val, obj_ref = self._obj._val, self._obj._ref
+        self._obj._val, self._obj._ref = self._val, self
+        try:
+            obj_repr   = self._obj.repr()
+        finally:
+            self._obj._val, self._obj._ref = obj_val, obj_ref
         return obj_repr
     
     def _show_val(self):
-        obj_val        = self._obj._val
-        self._obj._val = self._val
-        obj_repr       = self._obj.show()
-        self._obj._val = obj_val
+        obj_val, obj_ref = self._obj._val, self._obj._ref
+        self._obj._val, self._obj._ref = self._val, self
+        try:
+            obj_repr   = self._obj.show()
+        finally:
+            self._obj._val, self._obj._ref = obj_val, obj_ref
         return obj_repr
     
     def _from_char_obj(self, char):
         # transfer offset to self._obj
-        obj_off, obj_val = self._obj._off, self._obj._val
-        self._obj._off = self._off
+        obj_off, obj_val, obj_ref = self._obj._off, self._obj._val, self._obj._ref
+        self._obj._off, self._obj._ref = self._off, self
         try:
             self._obj._from_char_csn(char)
         except (CSN1NoCharErr, CSN1InvalidValueErr) as err:
@@ -844,12 +866,17 @@ class CSN1Ref(CSN1Obj):
             # restore offset and val
             self._off, self._val = self._obj._off, self._obj._val
             self._obj._off, self._obj._val = obj_off, obj_val
+        finally:
+            self._obj._ref = obj_ref
     
     def _to_pack_obj(self):
         # transfer offset and value to self._obj
-        obj_off, obj_val = self._obj._off, self._obj._val
-        self._obj._off, self._obj._val = self._off, self._val
-        ret = self._obj._to_pack_csn()
+        obj_off, obj_val, obj_ref = self._obj._off, self._obj._val, self._obj._ref
+        self._obj._off, self._obj._val, self._obj._ref = self._off, self._val, self
+        try:
+            ret = self._obj._to_pack_csn()
+        finally:
+            self._obj._ref = obj_ref
         # restore offset and value
         self._off = self._obj._off
         self._obj._off, self._obj._val = obj_off, obj_val
@@ -863,15 +890,22 @@ class CSN1Ref(CSN1Obj):
     if _with_json:
         
         def _from_jval(self, val):
-            obj_val = self._obj._val
-            self._obj._from_jval_csn(val)
+            obj_val, obj_ref = self._obj._val, self._obj._ref
+            self._obj._ref = self
+            try:
+                self._obj._from_jval_csn(val)
+            finally:
+                self._obj._ref = obj_ref
             self._val = self._obj._val
             self._obj._val = obj_val
         
         def _to_jval(self):
-            obj_val = self._obj._val
-            self._obj._val = self._val
-            ret = self._obj._to_jval_csn()
+            obj_val, obj_ref = self._obj._val, self._obj._ref
+            self._obj._val, self._obj._ref = self._val, self
+            try:
+                ret = self._obj._to_jval_csn()
+            finally:
+                self._obj._ref = obj_ref
             self._obj._val = obj_val
             return ret
 
