@@ -256,3 +256,38 @@ P {INTEGER:n} ::= SEQUENCE { value INTEGER (0..n) }
 Broken ::= SEQUENCE { nested P }
 END''')
         self.assertTrue(any('missing actual parameters' in l for l in cm.output))
+
+    def test_implicit_untagged_choice(self):
+        # issue 190: X.680 31.2.9, IMPLICIT forbidden on untagged CHOICE,
+        # open type and DummyReference
+        for body in ('T ::= [0] IMPLICIT CHOICE { a INTEGER, b BOOLEAN }',
+                     'C ::= CHOICE { a INTEGER, b BOOLEAN }\nT ::= [0] IMPLICIT C',
+                     'P{Type} ::= [0] IMPLICIT Type',
+                     'P{Type} ::= SEQUENCE { v [0] IMPLICIT Type }\nT ::= P{INTEGER}'):
+            self.assertTrue(_compile_fails(
+                'M DEFINITIONS ::= BEGIN\n%s\nEND' % body), body)
+        # the CHOICE can be defined after its use, or in another module
+        for body in ('T ::= [0] IMPLICIT Cc\nCc ::= CHOICE { a INTEGER, b BOOLEAN }',
+                     'T ::= SEQUENCE { a [0] IMPLICIT C1 }\nC1 ::= C2\n'
+                     'C2 ::= CHOICE { a INTEGER, b BOOLEAN }'):
+            self.assertTrue(_compile_fails(
+                'M DEFINITIONS ::= BEGIN\n%s\nEND' % body), body)
+        m = _gen('''M DEFINITIONS ::= BEGIN
+IMPORTS Ci FROM N;
+T ::= [0] IMPLICIT Cc
+S ::= SEQUENCE { a [0] IMPLICIT C1, b [1] IMPLICIT Ci }
+C1 ::= Cc
+Cc ::= [1] CHOICE { a INTEGER, b BOOLEAN }
+END
+N DEFINITIONS ::= BEGIN
+Ci ::= [2] CHOICE { a INTEGER, b BOOLEAN }
+END''').M
+        # [0] replaces [1], which is explicit (X.680 31.2.7, X.690 8.14)
+        self.assertEqual(m.T.to_ber(('a', 1)), bytes.fromhex('a003020101'))
+        self.assertEqual(m.S.to_ber({'a': ('a', 1), 'b': ('b', True)}),
+                         bytes.fromhex('300aa003020101a1030101ff'))
+        _compile('''M DEFINITIONS ::= BEGIN
+C ::= [1] CHOICE { a INTEGER, b BOOLEAN }
+T ::= [0] IMPLICIT C
+U ::= [0] IMPLICIT INTEGER
+END''')
