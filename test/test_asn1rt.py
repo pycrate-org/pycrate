@@ -3305,6 +3305,8 @@ def _load_oer_mod():
         _compile_inline('''Test-Asn1rt-Oer DEFINITIONS AUTOMATIC TAGS ::= BEGIN
 SN ::= SEQUENCE { n NULL, b BOOLEAN }
 SE ::= SEQUENCE { }
+Old ::= SEQUENCE { a INTEGER, ... }
+New ::= SEQUENCE { a INTEGER, ..., b INTEGER OPTIONAL }
 END''', 'Test-Asn1rt-Oer')
     return GLOBAL.MOD['Test-Asn1rt-Oer']
 
@@ -3338,6 +3340,15 @@ def test_oer_empty_seq():
     # empty SEQUENCE in OER with structure (#161)
     Mod = _load_oer_mod()
     _oer_rt(Mod['SE'], {}, b'')
+
+
+def test_oer_unk_ext():
+    # OER re-encoding of an unknown extension (#188)
+    Mod = _load_oer_mod()
+    buf = unhexlify('800101020780020102')
+    Mod['New'].set_val({'a': 1, 'b': 2})
+    assert( Mod['New'].to_oer() == buf )
+    _oer_rt(Mod['Old'], {'a': 1, '_ext_0': b'\x01\x02'}, buf)
 
 
 def test_perf_asn1rt():

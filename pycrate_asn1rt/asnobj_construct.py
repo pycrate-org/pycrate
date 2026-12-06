@@ -1441,7 +1441,8 @@ class _CONSTRUCT(ASN1Obj):
                 # sort by index set to the ident
                 unk_idents.sort(key=lambda x:int(x[5:]))
                 for ident in unk_idents:
-                    ind = int(ident[5:])
+                    # the index of an unknown extension starts at 0 when decoded
+                    ind = int(ident[5:]) + 1
                     if ind >= cnt and ind not in Bm:
                         _gen_ext.extend( ASN1CodecOER.encode_open_type(
                             self._val[ident]) )
@@ -1568,7 +1569,8 @@ class _CONSTRUCT(ASN1Obj):
                 # sort by index set to the ident
                 unk_idents.sort(key=lambda x:int(x[5:]))
                 for ident in unk_idents:
-                    ind = int(ident[5:])
+                    # the index of an unknown extension starts at 0 when decoded
+                    ind = int(ident[5:]) + 1
                     if ind >= cnt and ind not in Bm:
                         _gen_ext.append( ASN1CodecOER.encode_open_type_ws(
                             self._val[ident]) )
