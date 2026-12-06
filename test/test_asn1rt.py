@@ -2187,6 +2187,33 @@ def test_rt_base():
     _test_rt_base()
 
 
+def test_rt_recursive():
+    # recursive types: encoding an inner value must not overwrite the value
+    # of the enclosing one, which is held by the same object
+    sys.path.insert(0, '')
+    from test import test_asn1rt_rec_mod
+    Mod = GLOBAL.MOD['Test-Asn1rt-Rec']
+    for Obj, val in (
+        (Mod['Tree'], ('node', [('node', [('leaf', 1)]), ('leaf', 2), ('leaf', 3)])),
+        (Mod['Tree'], ('node', [('node', [('node', [('leaf', 1)]), ('leaf', 2)]), ('leaf', 3)])),
+        (Mod['List'], {'val': 1, 'next': {'val': 2, 'next': {'val': 3}}}),
+        ):
+        codecs = [('aper', 'aper'), ('aper_ws', 'aper'), ('uper', 'uper'), ('uper_ws', 'uper'),
+                  ('ber', 'ber'), ('ber_ws', 'ber'), ('der', 'der'), ('oer', 'oer'),
+                  ('oer_ws', 'oer')]
+        if _with_json:
+            codecs.append(('jer', 'jer'))
+        for enc, dec in codecs:
+            Obj.set_val(val)
+            buf = getattr(Obj, 'to_' + enc)()
+            assert( Obj._val == val )
+            getattr(Obj, 'from_' + dec)(buf)
+            assert( Obj._val == val )
+        Obj.set_val(val)
+        Obj.to_asn1()
+        assert( Obj._val == val )
+
+
 pkts_rrc3g = tuple(map(unhexlify, (
     # PagingType1 (PCCH)
     '4455c803999055c601b95855aa06b09e',
