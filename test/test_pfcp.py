@@ -226,3 +226,30 @@ class TestPFCPRegressions(unittest.TestCase):
         ie.from_bytes(b'\x02' + val[1:5])
         self.assertTrue(ie['RecoveryTimestamp'].get_trans())
         self.assertEqual(ie.to_bytes(), b'\x02' + val[1:5])
+
+    def test_dl_buffering_suggested_packet_count(self):
+        # issue #247: TS 29.244 8.2.30, the value takes the octets of the IE length
+        for value, count in ((b'\x01', 1), (b'\x00\xff', 255), (b'\x01\x00', 256), (b'\xff\xff', 65535)):
+            wire = bytes([0x00, 0x30, 0x00, len(value)]) + value
+            ie = P.PFCPIE()
+            ie.from_bytes(wire)
+            self.assertEqual(ie[3].get_val(), count)
+            self.assertEqual(ie.to_bytes(), wire)
+        for count, value in ((0, b'\x00'), (1, b'\x01'), (255, b'\xff'), (256, b'\x01\x00')):
+            ie = P.DLBufferingSuggestedPacketCount()
+            ie.set_val(count)
+            self.assertEqual(ie.to_bytes(), value)
+        self.assertEqual(P.DLBufferingSuggestedPacketCount(val=300).to_bytes(), b'\x01\x2c')
+        # the IE length applies, whatever follows the IE in the buffer:
+        # Session Modification Request with an Update BAR (86) containing
+        # Suggested Buffering Packets Count (48) of 2 octets, then BAR ID (88)
+        bar = b'\x00\x30\x00\x02\x00\x05' + b'\x00\x58\x00\x01\x01'
+        wire = b'\x21\x34\x00\x1b' + 8*b'\x00' + b'\x00\x00\x01\x00' + b'\x00\x56\x00\x0b' + bar
+        msg, err = P.parse_PFCP(wire)
+        self.assertEqual(err, 0)
+        self.assertEqual(msg.to_bytes(), wire)
+        ies = P.PFCPIEs()
+        ies.from_bytes(bar)
+        self.assertEqual(ies[0][3].get_val(), 5)
+        self.assertEqual(ies[0][3].get_bl(), 16)
+        self.assertEqual(ies.to_bytes(), bar)
