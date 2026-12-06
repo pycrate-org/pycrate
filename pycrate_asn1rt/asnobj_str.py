@@ -1094,6 +1094,20 @@ Specific constraints attributes:
             return bool(self._const_sz) and self._const_sz.ext is None \
                    and self._const_sz.ra == 1 and len(self._const_sz._rv) == 1
         
+        def _jer_hex_to_uint(self, hexstr, bl, val):
+            # X.697 24.2.1: each pair of hexadecimal digits encodes a group
+            # of 8 bits, the last one being padded with 0 bits, and an empty
+            # bit string is encoded as an empty string;
+            # the string hence has the number of digits required by the length
+            # in bits bl (24.3 b), a number without fractional part)
+            if isinstance(bl, integer_types) and not isinstance(bl, bool) \
+            and bl >= 0 and isinstance(hexstr, str_types) \
+            and len(hexstr) == 2 * ((bl + 7) >> 3) \
+            and not hexstr.strip('0123456789abcdefABCDEF'):
+                return int(hexstr, 16) if hexstr else 0
+            raise(ASN1JERDecodeErr('{0}: invalid json value, {1!r}'\
+                  .format(self.fullname(), val)))
+        
         def _from_jval(self, val):
             if isinstance(val, str_types):
                 # ensure the sz constraint is fixed
@@ -1101,16 +1115,12 @@ Specific constraints attributes:
                     raise(ASN1JERDecodeErr('{0}: invalid json value, {1!r}'\
                           .format(self.fullname(), val)))
                 else:
-                    try:
-                        val = int(val, 16)
-                    except ValueError:
-                        raise(ASN1JERDecodeErr('{0}: invalid json value, {1!r}'\
-                              .format(self.fullname(), val)))
-                    bl = self._const_sz._rv[0]
+                    bl  = self._const_sz._rv[0]
+                    val = self._jer_hex_to_uint(val, bl, val)
             elif isinstance(val, dict):
                 if 'value' in val and 'length' in val:
                     bl  = val['length']
-                    val = int(val['value'], 16)
+                    val = self._jer_hex_to_uint(val['value'], bl, val)
                 elif self._const_cont is not None:
                     if self._const_cont_enc is not None:
                         # TODO: different codec to be used
@@ -1126,12 +1136,15 @@ Specific constraints attributes:
                     try:
                         Cont._from_jval(val[ident])
                     except KeyError:
-                        Cont._parent = par
+                        Cont._parent = _par
                         raise(ASN1JERDecodeErr('{0}: invalid json value, {1!r}'\
                               .format(self.fullname(), val)))
                     Cont._parent = _par
                     self._val = (ident, Cont._val)
                     return
+                else:
+                    raise(ASN1JERDecodeErr('{0}: invalid json value, {1!r}'\
+                          .format(self.fullname(), val)))
             else:
                 raise(ASN1JERDecodeErr('{0}: invalid json value, {1!r}'\
                       .format(self.fullname(), val)))
