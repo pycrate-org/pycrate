@@ -2632,6 +2632,13 @@ Virtual parent for any ASN.1 *String object
     # conversion between internal value and ASN.1 BER encoding
     ###
     
+    def _chk_ber_alpha(self):
+        # decoded characters must be in the character set of the type
+        if ASN1CodecBER.DEC_STR_STRICT and self._ALPHA_RE \
+        and not all([c in self._ALPHA_RE for c in self._val]):
+            raise(ASN1BERDecodeErr('{0}: invalid character, {1!r}'\
+                  .format(self.fullname(), self._val)))
+    
     def _decode_ber_cont_ws(self, char, vs):
         if isinstance(vs, list):
             # constructed / fragmented form
@@ -2648,7 +2655,7 @@ Virtual parent for any ASN.1 *String object
             try:
                 self._val = b''.join(sfrag).decode(self._codec)
             except Exception as err:
-                raise(ASN1PEREncodeErr('{0}: invalid character, Python codec error, {1}'\
+                raise(ASN1BERDecodeErr('{0}: invalid character, Python codec error, {1}'\
                       .format(self.fullname(), err)))
         else:
             # primitive form
@@ -2663,8 +2670,9 @@ Virtual parent for any ASN.1 *String object
             try:
                 self._val = V.to_bytes().decode(self._codec)
             except Exception as err:
-                raise(ASN1PEREncodeErr('{0}: invalid character, Python codec error, {1}'\
+                raise(ASN1BERDecodeErr('{0}: invalid character, Python codec error, {1}'\
                       .format(self.fullname(), err)))
+        self._chk_ber_alpha()
         return V
     
     def _decode_ber_cont(self, char, vs):
@@ -2680,7 +2688,7 @@ Virtual parent for any ASN.1 *String object
             try:
                 self._val = b''.join(sfrag).decode(self._codec)
             except Exception as err:
-                raise(ASN1PEREncodeErr('{0}: invalid character, Python codec error, {1}'\
+                raise(ASN1BERDecodeErr('{0}: invalid character, Python codec error, {1}'\
                       .format(self.fullname(), err)))
         else:
             # primitive form
@@ -2692,8 +2700,9 @@ Virtual parent for any ASN.1 *String object
             try:
                 self._val = buf.decode(self._codec)
             except Exception as err:
-                raise(ASN1PEREncodeErr('{0}: invalid character, Python codec error, {1}'\
+                raise(ASN1BERDecodeErr('{0}: invalid character, Python codec error, {1}'\
                       .format(self.fullname(), err)))
+        self._chk_ber_alpha()
     
     def _encode_ber_cont_ws(self):
         if self._codec is None:

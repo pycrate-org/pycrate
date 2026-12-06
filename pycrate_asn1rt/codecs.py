@@ -1116,6 +1116,13 @@ class ASN1CodecBER(ASN1Codec):
     ENC_BSTR_FRAG = 0
     ENC_OSTR_FRAG = 0
     
+    # make the decoder reject a NumericString, PrintableString, VisibleString,
+    # IA5String, UTCTime or GeneralizedTime value with a character out of the
+    # character set of its type (X.680 clause 41)
+    # DEC_STR_STRICT = False makes the decoder accept it, e.g. for
+    # PrintableString values with * @ _ or & found in X.509 certificates
+    DEC_STR_STRICT = True
+    
     # force the encoder to produce canonical time representation
     ENC_TIME_CANON = False
     
