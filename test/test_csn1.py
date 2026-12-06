@@ -642,6 +642,18 @@ def test_csn1dir_ipa_rest_octets():
     assert( o.get_val()[:4] == [['1', [[], '0', 5, ['0']]], ['0'], ['0'], ['L']] )
 
 
+def test_csn1dir_si4_rest_octets_trunc():
+    # issue #101: TS 44.018 10.5.2.35, SI4 Rest Octets are truncated concatenations
+    from pycrate_csn1dir import si4_rest_octets as m
+    o = m.si4_rest_octets_o.clone()
+    o.from_bytes(unhexlify('8000'))
+    assert( o.get_val() == [['H', [0, 0, 0, 0]]] )
+    assert( o.to_bytes() == unhexlify('8000') )
+    o = m.si4_rest_octets.clone()
+    o.from_bytes(unhexlify('8000'))
+    assert( o.get_val() == [[['H', [0, 0, 0, 0]]]] )
+
+
 def test_perf_csn1():
     
     print('[+] CSN.1 MS network capability decoding and re-encoding')

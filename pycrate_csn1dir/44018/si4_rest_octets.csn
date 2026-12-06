@@ -7,13 +7,13 @@
 		{	L	<Break indicator> 
 		  | H	<SI4 Rest Octets_S> }
 		<spare padding>
-	} ;					-- truncation according to sub-clause 8.9 is allowed, bits 'L' assumed
+	} // ;					-- truncation according to sub-clause 8.9 is allowed, bits 'L' assumed
 
 <SI4 Rest Octets_O> ::=
 	{	<Optional selection parameters>
 		<Optional Power offset>
 		{ L | H < GPRS Indicator > }
-	} ;					-- truncation according to sub-clause 8.9 is allowed, bits 'L' assumed
+	} // ;					-- truncation according to sub-clause 8.9 is allowed, bits 'L' assumed
 
 <SI4 Rest Octets_S> ::=
 	{ L | H <LSA Parameters> }
