@@ -604,6 +604,37 @@ def test_bssap(bssap_pdu=bssap_pdu):
                 assert( BM.get_val() == v )
 
 
+def test_nas_ie_from_json_optional():
+    # issue #35: from_json sets the transparency of optional NAS IE fields
+    # according to the presence of their value
+    from pycrate_core.elt import _with_json
+    if not _with_json:
+        return
+    import json
+    from pycrate_mobile.TS24501_IE import SNSSAI, FGMMCap
+    o = SNSSAI()
+    o.from_json(json.dumps({'SNSSAI': [{'SST': 1}, {'SD': 7}]}))
+    assert( o.to_bytes() == b'\x01\x00\x00\x07' )
+    o = FGMMCap()
+    o.from_bytes(b'\x03\x40')
+    o2 = FGMMCap()
+    o2.from_json(o.to_json())
+    assert( o2.to_bytes() == b'\x03\x40' )
+    o3 = FGMMCap()
+    o3.from_bytes(b'\x03\x40\x01')
+    o2.from_json(o3.to_json())
+    assert( o2.to_bytes() == b'\x03\x40\x01' )
+    # values stopping within an octet are still refused
+    from pycrate_core.elt import EltErr
+    o = FGMMCap()
+    try:
+        o.from_json(json.dumps({'5GMMCap': [{'SGC': 1}, {'5G-HC-CP-CIoT': 0}, {'N3Data': 1}]}))
+    except EltErr:
+        pass
+    else:
+        assert()
+
+
 def test_perf_mobile():
     
     print('[+] NAS MO decoding and re-encoding')
