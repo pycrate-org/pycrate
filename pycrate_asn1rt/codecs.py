@@ -641,9 +641,14 @@ class ASN1CodecPER(ASN1Codec):
         # arr = True is for array of uint, otherwise a bytes value is expected
         frags, rem = factor_perfrag(ldet)
         V, L = [], 0
+        if cdyn:
+            get_uints = lambda num: [char.get_uint(cdyn) for i in range(num)]
+        else:
+            # single character alphabet, encoded with 0 bit (X.691 30.5.2)
+            get_uints = lambda num: num * [0]
         while ldet in (65536, 49152, 32768, 16384):
             if arr:
-                V.extend( [char.get_uint(cdyn) for i in range(ldet)] )
+                V.extend( get_uints(ldet) )
             else:
                 V.append( char.get_bytes(cdyn*ldet) )
             if cla.ALIGNED:
@@ -653,7 +658,7 @@ class ASN1CodecPER(ASN1Codec):
             if L > cla.DEC_MAXL:
                 raise(ASN1PERDecodeErr('too much fragments, {0!r}'.format(L)))
         if arr:
-            V.extend( [char.get_uint(cdyn) for i in range(ldet)] )
+            V.extend( get_uints(ldet) )
         else:
             V.append( char.get_bytes(cdyn*ldet) )
         if cla.ALIGNED:
