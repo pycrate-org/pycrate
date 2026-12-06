@@ -3634,6 +3634,21 @@ def test_asn1dir_ansi_tcap_rejectproblem():
     assert( len(refs) == 3 and all([r in names for r in refs]) )
 
 
+def test_asn1dir_its_ieee1609_21():
+    # issue #8: the IEEE 1609.2.1 module compiles and is shipped
+    from pycrate_asn1dir import ITS_IEEE1609_21
+    Pdu = ITS_IEEE1609_21.Ieee1609Dot2Dot1CamRaInterface.CamRaInterfacePdu
+    val = ('raCamBatchRequest', {'version': 2, 'eeId': b'\x01\x02\x03\x04\x05',
+                                 'periodList': [1, 2]})
+    buf = unhexlify('80000201020304050102' '00010002')
+    Pdu.set_val(val)
+    assert( Pdu.to_oer() == Pdu.to_oer_ws() == buf )
+    Pdu.from_oer(buf)
+    assert( Pdu._val == val )
+    Pdu.from_oer_ws(buf)
+    assert( Pdu._val == val )
+
+
 def _load_X509():
     #try:
     #    GLOBAL.clear()
