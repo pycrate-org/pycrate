@@ -2802,6 +2802,57 @@ END''')
         assert( Obj._val == val )
 
 
+def test_per_open_tab_same_type():
+    # an open type value is resolved through the table constraint, not only by
+    # its type name, when several objects provide the same built-in type
+    Mod = _compile_mod('''Test-Per-OpenTab DEFINITIONS AUTOMATIC TAGS ::= BEGIN
+C ::= CLASS { &Data, &key INTEGER (0..1) UNIQUE } WITH SYNTAX { KEY &key DATA &Data }
+a C ::= { KEY 0 DATA INTEGER (0..255) }
+b C ::= { KEY 1 DATA INTEGER (0..255,...) }
+Rows C ::= { a | b }
+Wrapper ::= SEQUENCE { key C.&key ({Rows}), data C.&Data ({Rows}{@key}) }
+END''')
+    Wrapper = Mod.Wrapper
+    for val, aper, uper in (
+        ({'key': 1, 'data': ('INTEGER', 5)}, '80020005', '81014000'),
+        ({'key': 1, 'data': ('INTEGER', 256)}, '800480020100', '824080400000'),
+        ({'key': 0, 'data': ('INTEGER', 5)}, '000105', '008280')):
+        for enc, buf in (('aper', unhexlify(aper)), ('uper', unhexlify(uper))):
+            Wrapper.set_val(val)
+            assert( getattr(Wrapper, 'to_' + enc)() == getattr(Wrapper, 'to_' + enc + '_ws')() == buf )
+            getattr(Wrapper, 'from_' + enc)(buf)
+            assert( Wrapper._val == val )
+            getattr(Wrapper, 'from_' + enc + '_ws')(buf)
+            assert( Wrapper._val == val )
+    # the object is selected by the key of the value being set, not by the
+    # one the object held before
+    Mod = _compile_mod('''Test-Per-OpenTabSeq DEFINITIONS AUTOMATIC TAGS ::= BEGIN
+C ::= CLASS { &Data, &key INTEGER (0..3) UNIQUE } WITH SYNTAX { KEY &key DATA &Data }
+c C ::= { KEY 2 DATA SEQUENCE { x INTEGER (0..255) } }
+d C ::= { KEY 3 DATA SEQUENCE { y BOOLEAN } }
+Rows C ::= { c | d }
+Wrapper ::= SEQUENCE { key C.&key ({Rows}), data C.&Data ({Rows}{@key}) }
+END''')
+    Wrapper = Mod.Wrapper
+    val2, val3 = {'key': 2, 'data': ('SEQUENCE', {'x': 3})}, {'key': 3, 'data': ('SEQUENCE', {'y': True})}
+    # X.691 11.5 (key on 2 bits), 11.2 (open type): 10 pad 01 03, 11 pad 01 80
+    for val, buf in ((val3, 'c00180'), (val2, '800103'), (val2, '800103'), (val3, 'c00180')):
+        Wrapper.set_val(val)
+        assert( Wrapper.to_aper() == unhexlify(buf) )
+    Wrapper.from_aper(unhexlify('c00180'))
+    assert( Wrapper._val == val3 )
+    Wrapper.set_val(val2)
+    assert( Wrapper.to_aper() == unhexlify('800103') )
+    for key in (2, 3):
+        Wrapper.set_val({2: val2, 3: val3}[key])
+        try:
+            Wrapper.set_val({'key': 5 - key, 'data': {2: val2, 3: val3}[key]['data']})
+        except ASN1ObjErr:
+            pass
+        else:
+            assert()
+
+
 pkts_rrc3g = tuple(map(unhexlify, (
     # PagingType1 (PCCH)
     '4455c803999055c601b95855aa06b09e',

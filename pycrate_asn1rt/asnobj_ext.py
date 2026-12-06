@@ -104,6 +104,12 @@ Single value: Python 2-tuple
     _ASN_RE = re.compile(r'(?:\'([\s01]{0,})\'B)|(?:\'([\s0-9A-F]{0,})\'H)')
     
     def _get_val_obj(self, ref):
+        if self._TAB_LUT and self._const_tab and self._const_tab_at:
+            # the table constraint selects the actual object: types of different
+            # objects may share the same name, with distinct constraints
+            Obj = self._get_tab_val_obj(ref)
+            if Obj is not None:
+                return Obj
         const_tr = self._get_const_tr()
         if isinstance(ref, str_types):
             if ref in const_tr:
@@ -127,6 +133,27 @@ Single value: Python 2-tuple
         else:
             raise(ASN1ObjErr('{0}: invalid object reference, {1!r}'\
                   .format(self.fullname(), ref)))
+    
+    def _get_tab_val_obj(self, ref):
+        # returns the object selected by the table constraint and corresponding
+        # to ref, or None
+        try:
+            cla_val_type, cla_val = self._get_tab_obj()
+        except Exception:
+            return None
+        if cla_val_type == CLASET_UNIQ:
+            cla_val = [cla_val]
+        elif cla_val_type != CLASET_MULT:
+            return None
+        for O in cla_val:
+            if not isinstance(O, ASN1Obj):
+                continue
+            if O._typeref is not None:
+                if ref == O._typeref.called or ref == O._typeref.called[1]:
+                    return O
+            elif ref == O.TYPE:
+                return O
+        return None
     
     def _get_const_tr(self):
         if hasattr(self, '__const_tr__'):

@@ -820,12 +820,25 @@ class _CONSTRUCT(ASN1Obj):
     def _safechk_val(self, val, rec=True):
         if not isinstance(val, dict):
             raise(ASN1ObjErr('{0}: invalid value, {1!r}'.format(self.fullname(), val)))
-        for k in val:
-            if k in self._cont:
-                if rec:
-                    self._cont[k]._safechk_val(val[k])
-            elif not re.match('_ext_[0-9]{1,}', k) or not isinstance(val[k], bytes_types):
-                raise(ASN1ObjErr('{0}: invalid value, {1!r}'.format(self.fullname(), val)))
+        # all component values are set before checking them, as the object
+        # of an open type is selected through the value of a sibling component
+        # with a recursive type, a component can be the object holding the
+        # value of an enclosing level, which must hence be restored
+        comps = [(k, self._cont[k]) for k in val if k in self._cont] if rec else []
+        _vals = [Comp._val for (k, Comp) in comps]
+        for (k, Comp) in comps:
+            Comp._val = val[k]
+        try:
+            for k in val:
+                if k in self._cont:
+                    if rec:
+                        self._cont[k]._val = val[k]
+                        self._cont[k]._safechk_val(val[k])
+                elif not re.match('_ext_[0-9]{1,}', k) or not isinstance(val[k], bytes_types):
+                    raise(ASN1ObjErr('{0}: invalid value, {1!r}'.format(self.fullname(), val)))
+        finally:
+            for (k, Comp), _val in zip(comps, _vals):
+                Comp._val = _val
         self._safechk_valcompl(val)
     
     def _safechk_valcompl(self, val):
