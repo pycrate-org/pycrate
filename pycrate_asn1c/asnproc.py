@@ -1121,7 +1121,7 @@ def verify_modules(**kwargs):
                 # 1) verify constraints' type against object's type
                 for const in O._const:
                     if const['type'] == CONST_TABLE:
-                        if not isinstance(O._typeref, ASN1RefClassField) and \
+                        if not isinstance(O._typeref, (ASN1RefClassField, ASN1RefInstOf)) and \
                         O.get_typeref().get_classref() is None:
                             # verify O is actually a ref to a Class field
                             raise(ASN1ObjErr('{0}.{1}: internal object {2}, '\

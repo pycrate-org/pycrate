@@ -980,6 +980,18 @@ class ASN1Obj(object):
             seq._cont['value']._typeref = ASN1RefClassField(called=ref.called, ced_path=['Type'])
             seq._cont['value']._tag = [0, TAG_CONTEXT_SPEC, TAG_EXPLICIT]
             seq._cont['value'] = seq._cont['value'].resolve()
+            # simple table constraint (X.682 A.4), each one being applied to
+            # both components (X.682 A.3)
+            for name, at in (('type-id', None), ('value', ['..', 'type-id'])):
+                consts_comp = []
+                for const in self._const:
+                    if const['type'] == CONST_TABLE:
+                        const_comp = dict(const)
+                        const_comp['at'] = at
+                        consts_comp.append(const_comp)
+                if consts_comp:
+                    seq._cont[name]._const = consts_comp
+                    seq._cont[name]._parent = seq
             tr = seq.resolve()
         #
         # 
@@ -4244,6 +4256,9 @@ class ASN1Obj(object):
             const['text'][0:1] == '{':
                 # table constraint for CLASS.&field
                 self._parse_const_table(const)
+            elif self._type == TYPE_INSTOF and const['text'][0:1] == '{':
+                # simple table constraint for INSTANCE OF (X.682 A.2)
+                self._parse_const_instof(const)
             else:
                 # (set of) value(s)
                 self._parse_const_val(const)
@@ -4359,6 +4374,17 @@ class ASN1Obj(object):
                 logger.warning('{0}.{1}, unprocessed set of values from contained '\
                                'subtype, {2}'.format(GLOBAL.COMP['NS']['mod'],
                                self.fullname(), const['text']))
+    
+    def _parse_const_instof(self, const):
+        # X.682 A.4: INSTANCE OF CLASS ({ObjSet}) corresponds to the SEQUENCE
+        # {type-id CLASS.&id ({ObjSet}), value [0] CLASS.&Type ({ObjSet}{@.type-id})}
+        # the table is parsed here, and applied to the components of the
+        # SEQUENCE in get_typeref()
+        Proxy = ASN1Obj(name='type-id', mode=MODE_TYPE)
+        Proxy._typeref = ASN1RefClassField(called=self._typeref.called, ced_path=['id'])
+        Proxy._parse_const_table(const)
+        self._const.append(const)
+        self._ref.update(Proxy._ref)
     
     def _parse_const_table(self, const):
         const_index = len(self._const)
