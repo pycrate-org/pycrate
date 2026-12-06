@@ -1145,6 +1145,30 @@ def verify_modules(**kwargs):
                                 warn('{0}.{1}: internal object {2}, value outside of the constraint'\
                                 .format(mod, name, Objs.index(O)), raising)
                 #
+                # 3bis) DEFAULT values and values of fixed-type value fields of
+                # CLASS values must satisfy the constraints of their type
+                # (X.680 25.20, X.681 10.5)
+                if O._mode in (MODE_TYPE, MODE_VALUE) and O._flag and FLAG_DEF in O._flag \
+                and O._flag[FLAG_DEF] is not None:
+                    _verify_value(O._flag[FLAG_DEF], O, consts_glob, mod, name,
+                                  Objs.index(O), raising, 'DEFAULT value')
+                if O.TYPE == TYPE_CLASS and O._mode in (MODE_VALUE, MODE_SET) \
+                and O._val is not None:
+                    if O._mode == MODE_VALUE:
+                        clavals = [O._val]
+                    else:
+                        clavals = O._val['root'] + (O._val['ext'] or [])
+                    clacont = O.get_cont()
+                    for claval in clavals:
+                        if not isinstance(claval, (dict, ASN1Dict)):
+                            continue
+                        for (fname, fval) in claval.items():
+                            if fname in clacont and clacont[fname]._mode == MODE_VALUE:
+                                _verify_value(fval, clacont[fname],
+                                              clacont[fname].get_const(), mod,
+                                              name, Objs.index(O), raising,
+                                              'field %s value' % fname)
+                #
                 # 4) for SEQ / SET, in case it contains an OPEN object with a table constraint
                 # check the unicity of values associated to the key to the table
                 elif O._mode == MODE_TYPE and O.TYPE in (TYPE_SET, TYPE_SEQ) and O._cont:
@@ -1153,6 +1177,33 @@ def verify_modules(**kwargs):
                             for const in comp._const:
                                 if const['type'] == CONST_TABLE:
                                     ret = _verify_seq_const_tab(O, comp._name, const, mod, name, Objs.index(O))
+
+
+def _verify_value(val, O, consts, mod, name, ind, raising, desc):
+    if isinstance(val, ASN1Ref):
+        return
+    if O.TYPE == TYPE_BIT_STR and isinstance(val, (tuple, list)):
+        if O.get_cont():
+            # X.680 22.7, trailing 0 bits can be added or removed
+            sz_val = None
+        else:
+            # (uint, bit length) value
+            sz_val = (0,) * val[1]
+    else:
+        sz_val = val
+    try:
+        ok_sz  = O.TYPE not in TYPE_CONST_SIZE or sz_val is None or \
+                 _verify_const_size(sz_val, consts)
+        ok_val = _verify_const_val(val, consts, mod, name, ind)
+    except Exception:
+        # value type not handled by the set verification
+        return
+    if not ok_sz:
+        warn('{0}.{1}: internal object {2}, {3} outside of the SIZE constraint'\
+             .format(mod, name, ind, desc), raising)
+    if not ok_val:
+        warn('{0}.{1}: internal object {2}, {3} outside of the constraint'\
+             .format(mod, name, ind, desc), raising)
 
 
 def _verify_const_size(val, consts):

@@ -291,3 +291,31 @@ C ::= [1] CHOICE { a INTEGER, b BOOLEAN }
 T ::= [0] IMPLICIT C
 U ::= [0] IMPLICIT INTEGER
 END''')
+
+    def test_default_and_field_values_constraints(self):
+        # issues 211 and 209: X.680 25.20 and X.681 10.5, DEFAULT values and
+        # class fixed-type value fields must satisfy their constraints
+        for body in ('S ::= SEQUENCE { v INTEGER (1..5) DEFAULT 9 }',
+                     'C ::= CLASS { &value INTEGER (1..5) DEFAULT 9 }',
+                     'C ::= CLASS { &value INTEGER (1..5) }\no C ::= { &value 9 }',
+                     'S ::= SEQUENCE { v REAL (0..10) DEFAULT 11 }',
+                     'S ::= SEQUENCE { v REAL (0<..10) DEFAULT 0 }',
+                     'R ::= REAL (0..10)\nr R ::= 10.5',
+                     'C ::= CLASS { &value INTEGER (1..5) }\nS C ::= { {&value 1} | {&value 9} }',
+                     "S ::= SEQUENCE { v OCTET STRING (SIZE(2)) DEFAULT '00'H }",
+                     "S ::= SEQUENCE { v BIT STRING (SIZE(2)) DEFAULT '000'B }"):
+            self.assertTrue(_compile_fails(
+                'M DEFINITIONS ::= BEGIN\n%s\nEND' % body), body)
+        _compile('''M DEFINITIONS ::= BEGIN
+S ::= SEQUENCE { v INTEGER (1..5) DEFAULT 3 }
+S2 ::= SEQUENCE { w INTEGER (1..5, ...) DEFAULT 9 }
+S3 ::= SEQUENCE { b BIT STRING (SIZE(4)) DEFAULT '0000'B }
+S5 ::= SEQUENCE { v REAL (0..10) DEFAULT 5 }
+S6 ::= SEQUENCE { v REAL (-1.0..1.0) DEFAULT 0.5E0 }
+S7 ::= SEQUENCE { v REAL (0..10) DEFAULT {mantissa 5, base 10, exponent 0} }
+R ::= REAL (0..10)
+r R ::= 5
+S4 ::= SEQUENCE { b BIT STRING {app(0), enrol(1)} (SIZE(8)) DEFAULT {app} }
+C ::= CLASS { &value INTEGER (1..5) DEFAULT 4 }
+o C ::= { &value 2 }
+END''')
