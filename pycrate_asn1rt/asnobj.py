@@ -37,6 +37,64 @@ from .codecs  import *
 from .codecs  import _with_json
 
 
+class JerNum(object):
+    """JSON number returned by _to_jval() and to be emitted by to_jer() with 
+    the exact text in the attribute txt, for numbers that a Python int or float
+    cannot represent exactly
+    """
+    __slots__ = ('txt', )
+    
+    def __init__(self, txt):
+        self.txt = txt
+    
+    def __repr__(self):
+        return self.txt
+
+if _with_json:
+    
+    from json import JSONEncoder
+    from os   import urandom
+    
+    class _JerEnc(JSONEncoder):
+        # JSON encoder emitting JerNum as raw JSON numbers
+        # json provides no way to emit a raw token: each one is first encoded
+        # as a string starting with a token which is drawn at random for each
+        # encoding, so that no value being encoded can contain it
+        
+        _NUM_RE = r'"%s([-+0-9.eE]+)"'
+        
+        def __init__(self):
+            JSONEncoder.__init__(self, sort_keys=True, indent=1)
+            self._tok = None
+        
+        def default(self, obj):
+            if isinstance(obj, JerNum):
+                if self._tok is None:
+                    self._tok = '#%s#' % hexlify(urandom(16)).decode('ascii')
+                return self._tok + obj.txt
+            return JSONEncoder.default(self, obj)
+        
+        def encode(self, obj):
+            txt = JSONEncoder.encode(self, obj)
+            if self._tok is not None:
+                txt = re.sub(self._NUM_RE % self._tok, r'\1', txt)
+            return txt
+    
+    class JerFloat(float):
+        """float decoded from a JSON number, keeping its textual representation
+        in the attribute txt, for exact REAL values
+        """
+        pass
+    
+    def _jer_float(txt):
+        f = JerFloat(txt)
+        f.txt = txt
+        return f
+    
+    from json import JSONDecoder
+    _JerDec = JSONDecoder(parse_float=_jer_float)
+
+
 ASN1Obj_docstring = """
 Common object attributes:
     
@@ -2038,8 +2096,9 @@ class ASN1Obj(Element):
             if self._param:
                 raise(ASN1ObjErr('Parameterized object cannot be used for decoding'))
             try:
-                val = JsonDec.decode(txt)
-            except JSONDecodeError as err:
+                val = _JerDec.decode(txt)
+            except ValueError as err:
+                # JSONDecodeError, or a number with too many digits
                 raise(ASN1JERDecodeErr('{0}: invalid json, {1}'\
                       .format(self.fullname(), err)))
             self._from_jval(val)
@@ -2056,7 +2115,7 @@ class ASN1Obj(Element):
                 self.set_val(val)
             if self._val is not None:
                 val = self._to_jval()
-                return JsonEnc.encode(val)
+                return _JerEnc().encode(val)
             else:
                 return None
         

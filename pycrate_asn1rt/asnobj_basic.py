@@ -1003,9 +1003,44 @@ Specific attribute:
     
     if _with_json:
         
+        def _jer_num_parse(self, txt):
+            # returns the 2-tuple (m, e) of integers for the number m * 10**e
+            # denoted by txt, or None
+            m = self._JER_RE.match(txt if 'e' in txt.lower() else txt + 'e0')
+            if not m:
+                return None
+            i, d, e = m.groups()
+            # remove the trailing zeros of the decimal part
+            d = (d or '').rstrip('0')
+            try:
+                # the digits can be all within the leading zeros
+                return int(i + d if (i + d)[-1:].isdigit() else i + d + '0'), \
+                       int(e) - len(d)
+            except ValueError:
+                # too many digits to be converted
+                return None
+        
         def _from_jval(self, val):
-            if isinstance(val, integer_types):
+            if isinstance(val, bool):
+                raise(ASN1JERDecodeErr('{0}: invalid json value, {1!r}'\
+                      .format(self.fullname(), val)))
+            elif isinstance(val, integer_types):
                 self._val = (val, 2, 0)
+            elif isinstance(val, JerFloat) and self._jer_num_parse(val.txt):
+                # exact value from the JSON number text
+                m, e = self._jer_num_parse(val.txt)
+                if m == 0:
+                    self._val = (0, 2, 0)
+                elif e >= 0:
+                    self._val = (m * 10**e, 2, 0)
+                else:
+                    # m * 10**e == (m * 5**e) * 2**e, exact in base 2 when 
+                    # 5**-e divides m, otherwise kept in base 10
+                    q, r = divmod(m, 5**(-e))
+                    if r == 0:
+                        self._val = (q, 2, e)
+                    else:
+                        self._val = (m, 10, e)
             elif isinstance(val, float):
                 if val == float('inf'):
                     self._val = (1, None, None)
@@ -1036,40 +1071,53 @@ Specific attribute:
                 except KeyError:
                     raise(ASN1JERDecodeErr('{0}: invalid json value, {1!r}'\
                           .format(self.fullname(), val)))
-                m = self._JER_RE.match(sci)
-                if not m:
+                if isinstance(sci, bool):
+                    num = None
+                elif isinstance(sci, integer_types):
+                    num = (sci, 0)
+                elif isinstance(sci, float):
+                    num = self._jer_num_parse(getattr(sci, 'txt', repr(sci)))
+                elif isinstance(sci, str_types):
+                    # JSON string, as emitted by former versions
+                    num = self._jer_num_parse(sci)
+                else:
+                    num = None
+                if num is None:
                     raise(ASN1JERDecodeErr('{0}: invalid json value, {1!r}'\
                           .format(self.fullname(), val)))
-                i, d, e = m.groups()
-                # remove trailing zero of the decimal part and adjust 
-                # the exponent
-                if d:
-                    d = d.rstrip('0')
-                    if not e:
-                        e = -len(d)
-                    else:
-                        e = int(e) - len(d)
-                    self._val = (int(i+d), 10, e)
+                m, e = num
+                if m == 0:
+                    self._val = (0, 2, 0)
                 else:
-                    self._val = (int(i), 10, int(e))
+                    self._val = (m, 10, e)
             else:
                 raise(ASN1JERDecodeErr('{0}: invalid json value, {1!r}'\
                       .format(self.fullname(), val)))
         
         def _to_jval(self):
+            # values are JSON numbers (X.697 23.3, 23.4)
             if self._val in self._SPECIAL:
                 return self._SPECIAL[self._val][1]
-            elif self._val[1] == 2:
-                if self._val[2] >= 0:
-                    return self._val[0] << self._val[2]
+            elif self._val[0] == 0:
+                # X.697 23.1.2: the value 0 is a JSON number, whatever its base
+                return 0
+            try:
+                if self._val[1] == 2:
+                    m, e = self._val[0], self._val[2]
+                    if e >= 0:
+                        return m << e
+                    # exact decimal expansion: m * 2**e == m * 5**-e * 10**e
+                    return JerNum('%ie%i' % (m * 5**(-e), e))
                 else:
-                    # exact division, 2**exponent alone may underflow
-                    return {'base10Value': '%.16e' % (self._val[0] / (1 << -self._val[2]))}
-            else:
-                #self._val[1] == 10
-                # TODO: some constraints on the mantissa / base / exponent should
-                # lead to an integer encoding instead of this scientific notation
-                return {'base10Value': '%ie%i' % (self._val[0], self._val[2])}
+                    #self._val[1] == 10
+                    # TODO: some constraints on the mantissa / base / exponent should
+                    # lead to an integer encoding instead of this scientific notation
+                    return {'base10Value': JerNum('%ie%i' % (self._val[0], self._val[2]))}
+            except ValueError:
+                # Python limits the number of digits of an integer converted
+                # to text, see sys.set_int_max_str_digits()
+                raise(ASN1JEREncodeErr('{0}: too many digits in the JSON number, {1!r}'\
+                      .format(self.fullname(), self._val)))
 
     ###
     # conversion between internal value and ASN.1 OER/COER encoding
