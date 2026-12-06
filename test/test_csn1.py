@@ -754,6 +754,19 @@ def test_csn1dir_psi6_terminator():
     assert( term.to_bytes() == unhexlify('e0') )
 
 
+def test_csn1dir_container_repetition_pd():
+    # issue #232: TS 44.060 11.2.9e / 11.2.17a, each container record has its own PD
+    from pycrate_csn1dir.packet_neighbour_cell_data_message_content import \
+        container_repetition_struct as pncd
+    from pycrate_csn1dir.packet_serving_cell_data_message_content import \
+        container_repetition_struct as pscd
+    for model in (pncd, pscd):
+        o = model.clone()
+        o.from_bytes(unhexlify('01a5225a5b00'))
+        assert( o.get_val() == [[[0, ['00001', 165]], [1, ['00010', [90, 91]]]], [0, '00000']] )
+        assert( o.to_bytes() == unhexlify('01a5225a5b00') )
+
+
 def test_perf_csn1():
     
     print('[+] CSN.1 MS network capability decoding and re-encoding')

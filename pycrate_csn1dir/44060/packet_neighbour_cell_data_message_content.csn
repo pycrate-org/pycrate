@@ -34,11 +34,12 @@
 
 < Container repetition struct > ::=
 	{
-	    < PD : bit (3) >
-		{	< CD_LENGTH : { bit (5) exclude { 00000 | 11111 } } >
-			< CONTAINER_DATA : octet (val(CD_LENGTH)) >
-		|	< CD_LENGTH : { bit (5) == 11111 } >
-			< CONTAINER_DATA : octet ** > } **
-		{	< CD_LENGTH : { bit (5) == 00000 } > }
+		{	< PD : bit (3) >
+			{	< CD_LENGTH : { bit (5) exclude { 00000 | 11111 } } >
+				< CONTAINER_DATA : octet (val(CD_LENGTH)) >
+			|	< CD_LENGTH : { bit (5) == 11111 } >
+				< CONTAINER_DATA : octet ** > } } **
+		{	< spare : bit (3) >
+			< CD_LENGTH : { bit (5) == 00000 } > }
 	} // ;
 
