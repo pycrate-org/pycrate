@@ -2458,7 +2458,14 @@ class ASN1Obj(object):
             #
             # 2.5) extract MODE_TYPE / OPEN_TYPE parameter
             else:
-                self.__parameterize_type(param_act)
+                pathes = self._pathes
+                self._pathes = [p for p in pathes if p[-1] == 'typeref']
+                if self._pathes:
+                    self.__parameterize_type(param_act)
+                # dummy type used as a contained subtype within a constraint
+                self.__parameterize_type_set(param_act,
+                    [p for p in pathes if p[-1] != 'typeref'])
+                self._pathes = pathes
             #
             if _DEBUG_PARAM:
                 logger.debug('_parameterize({0}): {1}.{2}'.format(
@@ -3059,6 +3066,49 @@ class ASN1Obj(object):
                          GLOBAL.COMP['NS']['setpar']))
             logger.debug('    referrers: {0!r}'.format(self._pathes))
             logger.debug('    objects  : {0!r}'.format(objects))
+    
+    def __parameterize_type_set(self, typedef, pathes):
+        # the dummy type is a contained subtype (X.680 51.3) in a set of values:
+        # it is replaced by the set of values of the actual type, parsed with
+        # the type of the object owning the constraint
+        Gov = self._Gov
+        passthrough = self._params_loc and typedef in self._params_loc
+        for path in pathes:
+            if path[0] == 'param' or len(path) < 3:
+                raise(ASN1NotSuppErr('{0}: formal parameter type parameterization, {1}'\
+                      .format(self.fullname(), path)))
+            assert( path[-2] in ('root', 'ext') )
+            if not passthrough:
+                Proxy = ASN1Obj(name=Gov._name, mode=MODE_SET,
+                                type=self.__parameterize_type_set_owner(path))
+                Proxy._text_def = typedef
+                self._Gov = Proxy.resolve()
+            self._pathes = [path]
+            self.__parameterize_set_comp(typedef)
+        self._Gov = Gov
+    
+    def __parameterize_type_set_owner(self, path):
+        # returns the type of the values in the set at path, walking through
+        # the components selected within WITH COMPONENTS constraints
+        Obj, cur, const = self, self, None
+        for tok in path[:-2]:
+            if isinstance(cur, ASN1Obj):
+                Obj = cur
+                cur = cur[tok]
+            elif isinstance(cur, dict) and '_abs' in cur:
+                Obj = Obj.get_cont()[tok]
+                cur = cur[tok]
+            else:
+                cur = cur[tok]
+            if isinstance(cur, dict) and 'keys' in cur and 'type' in cur:
+                const = cur
+        if isinstance(cur, ASN1Obj):
+            Obj = cur
+        if const is not None and const['type'] == CONST_SIZE:
+            return TYPE_INT
+        if Obj._type is None:
+            return Obj.get_refchain()[-1]._type
+        return Obj._type
     
     def __parameterize_transfer_obj(self, OldObj, NewObj, clone=False, ClassRef=None):
         # transfer existing flags, constraints and tag from OldObj to NewObj
@@ -6286,8 +6336,12 @@ class ASN1Obj(object):
                                   .format(self.fullname(), '.&'.join(idents[:-1]), idents[-1])))
                     assert( idents[-1] == ident_last )
                     #
-                    # 3.3.2) ensure the parameter gov has the same type as self
-                    self.__parse_set_ref_typechk(Gov, '.&'.join(idents))
+                    # 3.3.2) ensure the parameter gov has the same type as self,
+                    # unless it is a dummy type in a contained subtype (X.680 51.3),
+                    # which gets the set of values of the actual type
+                    if len(idents) > 1 or Gov._mode != MODE_TYPE \
+                    or Gov._type != TYPE_OPEN:
+                        self.__parse_set_ref_typechk(Gov, '.&'.join(idents))
                     # 
                     # 3.3.3) build the path selected in the called reference in case of 
                     # MyClass.&MySet.&MySubSet
@@ -6374,7 +6428,7 @@ class ASN1Obj(object):
         (isinstance(mode_exp, (tuple, list)) and obj._mode not in mode_exp):
             raise(ASN1ProcTextErr(
                   '{0}: set identifier {1}, mode mismatch, {2} instead of {3!r}'\
-                  .format(self.fullname(), ident, mode_exp)))
+                  .format(self.fullname(), ident, obj._mode, mode_exp)))
         elif (isinstance(type_exp, str_types) and obj._type != type_exp) or \
         (isinstance(type_exp, (tuple, list)) and obj._type not in type_exp):
             raise(ASN1ProcTextErr(
