@@ -94,7 +94,7 @@ egprs_packet_downlink_ack_nack_message_content = CSN1List(name='egprs_packet_dow
     '0': ('', []),
     '1': ('', [
     CSN1Bit(name='epd_a_n_extension_length_index', bit=6),
-    CSN1Ref(obj=epd_a_n_extension_info, lref=([1], lambda x: x))])}),
+    CSN1Ref(obj=epd_a_n_extension_info, lref=([1], lambda x: x + 1))])}),
   CSN1Ref(name='egprs_ack_nack_description', obj=egprs_ack_nack_description_ie),
   CSN1Ref(obj=padding_bits)])
 
