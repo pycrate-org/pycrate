@@ -1753,11 +1753,15 @@ class ASN1Obj(object):
         """
         text_tag = text
         text = self._parse_tag(text)
+        text_tag = text_tag[:len(text_tag)-len(text)].rstrip()
         tag_dflt = self._tag is not None and \
-                   re.search(r'(IMPLICIT|EXPLICIT)\s*$',
-                             text_tag[:len(text_tag)-len(text)]) is None and \
+                   re.search(r'(IMPLICIT|EXPLICIT)$', text_tag) is None and \
                    GLOBAL.COMP['NS']['tag'] in (TAG_IMPLICIT, TAG_AUTO)
         text = self._parse_type(text)
+        if text_tag[-8:] == 'IMPLICIT' and self.__is_untagged_choice_open():
+            # X.680 31.2.9
+            raise(ASN1ProcTextErr('{0}: IMPLICIT tag on an untagged CHOICE, '\
+                  'open type or dummy reference'.format(self.fullname())))
         if tag_dflt and isinstance(self._typeref, ASN1RefType) \
         and isinstance(self._typeref.called, ASN1RefParam):
             # X.680 31.2.7 c): a tag on an untagged DummyReference is explicit
@@ -1792,6 +1796,17 @@ class ASN1Obj(object):
     #--------------------------------------------------------------------------#
     # ASN.1 syntactic parser for tag
     #--------------------------------------------------------------------------#
+    
+    def __is_untagged_choice_open(self):
+        if isinstance(self._typeref, ASN1RefType) and \
+        isinstance(self._typeref.called, ASN1RefParam):
+            # DummyReference
+            return True
+        elif isinstance(self._typeref, ASN1RefType):
+            return self._get_type_untagged(local=False) in \
+                   (TYPE_CHOICE, TYPE_OPEN, TYPE_ANY)
+        else:
+            return self._type in (TYPE_CHOICE, TYPE_OPEN, TYPE_ANY)
     
     def _parse_tag(self, text):
         """
