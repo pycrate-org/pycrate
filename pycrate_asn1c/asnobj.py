@@ -4073,7 +4073,24 @@ class ASN1Obj(object):
             else:
                 self.parse_set(text)
         else:
+            self._set_ref_last = None
             self.parse_set(const['text'])
+            m = re.match(r'^[A-Z][a-zA-Z0-9\-]*\s*(,\s*\.\.\.)?$', const['text'])
+            if m and getattr(self, '_set_ref_last', None) is not None:
+                # a contained subtype which is a value set reference brings the
+                # SIZE constraint of its governor, which is PER-visible, without
+                # its extension marker and extension additions (X.680 16.8,
+                # 52.4), and which is made extensible by an outer extension
+                # marker only (X.691 10.3.9)
+                for c in self._set_ref_last.get_const():
+                    if c['type'] == CONST_SIZE:
+                        c = dict(c)
+                        if const['ext'] is not None:
+                            c['ext'] = []
+                        else:
+                            c['ext'] = None
+                        self._const.append(c)
+            del self._set_ref_last
         _path_trunc(2)
     
     def _parse_const_table(self, const):
@@ -6073,6 +6090,10 @@ class ASN1Obj(object):
                     #
                     # 3.4.3) extract its set of values
                     ObjProxy_val = ObjProxy.get_val()
+                    if GLOBAL.COMP['NS']['setdisp'] == 1:
+                        # keep track of the referenced set, for its SIZE constraint
+                        # to be applied to self (X.680 16.8)
+                        self._set_ref_last = ObjProxy
                     if ObjProxy_val is None:
                         # in this case, the set of values is actually defined from 
                         # a value constraint, not from straight values

@@ -2755,6 +2755,29 @@ END''')
         ASN1CodecPER.CANONICAL = canon
 
 
+def test_per_valueset_size():
+    # a value set reference used as a contained subtype brings its governor's
+    # SIZE constraint, made extensible by an outer extension marker (X.680 16.8)
+    Mod = _compile_mod('''Test-Per-ValueSetSize DEFINITIONS ::= BEGIN
+VS OCTET STRING (SIZE(1)) ::= {'00'H | '01'H}
+T ::= OCTET STRING (VS, ...)
+T2 ::= OCTET STRING (VS)
+END''')
+    T, T2 = Mod.T, Mod.T2
+    for val, uper, aper in (
+        (b'\x00', b'\x00\x00', b'\x00\x00'),
+        (b'\x01\x02', b'\x81\x00\x81\x00', b'\x80\x02\x01\x02')):
+        T.set_val(val)
+        assert( T.to_uper() == T.to_uper_ws() == uper )
+        assert( T.to_aper() == T.to_aper_ws() == aper )
+        T.from_uper(uper)
+        assert( T._val == val )
+        T.from_aper(aper)
+        assert( T._val == val )
+    T2.set_val(b'\x01')
+    assert( T2.to_uper() == b'\x01' )
+
+
 pkts_rrc3g = tuple(map(unhexlify, (
     # PagingType1 (PCCH)
     '4455c803999055c601b95855aa06b09e',
