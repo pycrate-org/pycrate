@@ -270,6 +270,7 @@ class TestPycrate(unittest.TestCase):
         test_oer_unk_ext()
         test_oer_default()
         test_oer_fixed_str()
+        test_oer_oid_struct()
         test_rrc3g()
         test_lteran()
         test_nrran()

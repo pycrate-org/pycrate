@@ -1739,9 +1739,9 @@ class _OID(ASN1Obj):
         l_val, det = ASN1CodecOER.decode_length_determinant_ws(char)
         buf = Buf('V', bl=l_val*8)
         buf._from_char(char)
-        det.append(buf)
         self._decode_cont(buf.to_bytes())
-        return Envelope(self._name, GEN=tuple(det))
+        self._struct = Envelope(self._name, GEN=(det, buf))
+        return self._struct
 
 
 class OID(_OID):
