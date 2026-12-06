@@ -2951,6 +2951,10 @@ NB ::= BIT STRING { a(0), b(2) }
 NBS ::= BIT STRING { first(0), seventh(6) } (SIZE (7..16))
 SE ::= SEQUENCE { a [20] BOOLEAN, d [3] EXPLICIT INTEGER OPTIONAL }
 CE ::= [5] CHOICE { i INTEGER, b BOOLEAN }
+BO ::= BOOLEAN
+IN ::= INTEGER
+EN ::= ENUMERATED { zero(0), one(1) }
+RE ::= REAL
 END''', 'Test-Asn1rt-Ber')
     return GLOBAL.MOD['Test-Asn1rt-Ber']
 
@@ -3218,6 +3222,13 @@ END''', 'Test-Asn1rt-Par')
         par = (Middle._parent, Inner._parent, Inner._cont['i']._parent)
         assert( _ber_dec(Obj, buf.replace(' ', '')) == val )
         assert( par == (Middle._parent, Inner._parent, Inner._cont['i']._parent) )
+
+
+def test_ber_bool_len():
+    # BOOLEAN with an invalid length (#120)
+    Mod = _load_ber_mod()
+    for buf in ('0100', '01020000'):
+        _ber_dec_err(Mod['BO'], buf)
 
 
 def test_perf_asn1rt():
