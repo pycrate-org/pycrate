@@ -3410,6 +3410,18 @@ def test_oer_real():
     assert( Obj._val == (5, 2, 0) )
 
 
+def test_ieee754():
+    # IEEE 754 decoding of zero and subnormal values (#169)
+    from pycrate_asn1rt.utils import decode_ieee754_32, decode_ieee754_64
+    for buf, val in (('00000000', (0, 2, 0)), ('00000001', (1, 2, -149)),
+                     ('3fc00000', (3, 2, -1)), ('80000000', (0, None, -1)),
+                     ('7f800000', (1, None, None))):
+        assert( decode_ieee754_32(Charpy(unhexlify(buf))) == val )
+    for buf, val in (('0000000000000000', (0, 2, 0)), ('0000000000000001', (1, 2, -1074)),
+                     ('3ff8000000000000', (3, 2, -1))):
+        assert( decode_ieee754_64(Charpy(unhexlify(buf))) == val )
+
+
 def test_perf_asn1rt():
     
     _load_rt_base()
