@@ -6260,7 +6260,7 @@ class ASN1Obj(object):
                 if not lb_incl:
                     ra.lb_incl = False
                 if not ub_incl:
-                    ra.ub_uncl = False
+                    ra.ub_incl = False
             else:
                 if not lb_incl:
                     # increment lower bound

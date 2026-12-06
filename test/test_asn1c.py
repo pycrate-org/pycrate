@@ -107,3 +107,10 @@ END''').M
 Base ::= SEQUENCE { x INTEGER }
 T ::= SET { COMPONENTS OF Base }
 END'''))
+
+    def test_real_range_exclusive_ub(self):
+        # issue 164: X.680 51.4.1, "<" excludes the upper end value
+        m = _gen('''M DEFINITIONS ::= BEGIN
+R ::= REAL (0<..<10)
+END''').M
+        self.assertFalse(m.R._const_val._rr[0].ub_incl)
