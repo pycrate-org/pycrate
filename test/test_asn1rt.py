@@ -2799,6 +2799,55 @@ END''')
         ASN1CodecPER.CANONICAL, ASN1CodecPER.ENC_DEF_SIMPLE = canon, defsimple
 
 
+def test_uper_bitstr_containing():
+    # with UPER, the encoding of a value contained in a BIT STRING is not padded
+    # to an octet boundary, and an empty one is a single 0 bit (X.691 11.1.3.2),
+    # unless ENC_CONT_BSTR_PAD is enabled; APER pads it (X.691 11.1.4)
+    from pycrate_asn1rt.codecs import ASN1CodecPER
+    Mod = _compile_mod('''Test-Uper-BitStrCont DEFINITIONS AUTOMATIC TAGS ::= BEGIN
+Inner ::= SEQUENCE { a BOOLEAN, b BOOLEAN }
+Outer ::= SEQUENCE { x BIT STRING (CONTAINING Inner) }
+Empty ::= SEQUENCE { y BIT STRING (CONTAINING NULL) }
+Fixed ::= SEQUENCE { b BIT STRING (CONTAINING INTEGER (5..5)) }
+Seq ::= SEQUENCE { x BIT STRING (CONTAINING SEQUENCE { a BOOLEAN, n INTEGER (0..1023) }) }
+END''')
+    pad = ASN1CodecPER.ENC_CONT_BSTR_PAD
+    try:
+        for Obj, val, uper, uper_pad, aper in (
+            (Mod.Outer, {'x': ('Inner', {'a': True, 'b': False})}, b'\x02\x80', b'\x08\x80', b'\x08\x80'),
+            (Mod.Empty, {'y': ('NULL', 0)}, b'\x01\x00', b'\x08\x00', b'\x08\x00'),
+            (Mod.Fixed, {'b': ('INTEGER', 5)}, b'\x01\x00', b'\x08\x00', b'\x08\x00')):
+            for opt, enc in ((False, uper), (True, uper_pad)):
+                ASN1CodecPER.ENC_CONT_BSTR_PAD = opt
+                Obj.set_val(val)
+                assert( Obj.to_uper() == enc )
+                Obj.set_val(val)
+                assert( Obj.to_uper_ws() == enc )
+                Obj.set_val(val)
+                assert( Obj.to_aper() == aper )
+                Obj.set_val(val)
+                assert( Obj.to_aper_ws() == aper )
+                # both forms are decoded
+                for buf in (uper, uper_pad):
+                    Obj.from_uper(buf)
+                    assert( Obj._val == val )
+                    Obj.from_uper_ws(buf)
+                    assert( Obj._val == val )
+        # a BIT STRING shorter than the encoding it contains is not decoded
+        # as a contained value: it is kept as is
+        for Obj, buf, val in (
+            (Mod.Outer, b'\x01\x80', {'x': (1, 1)}),
+            (Mod.Seq, b'\x0a\x80\x00', {'x': (512, 10)}),
+            (Mod.Seq, b'\x0b\x80\x20', {'x': ('SEQUENCE', {'a': True, 'n': 1})}),
+            (Mod.Empty, b'\x00', {'y': (0, 0)})):
+            Obj.from_uper(buf)
+            assert( Obj._val == val )
+            Obj.from_uper_ws(buf)
+            assert( Obj._val == val )
+    finally:
+        ASN1CodecPER.ENC_CONT_BSTR_PAD = pad
+
+
 def test_per_valueset_size():
     # a value set reference used as a contained subtype brings its governor's
     # SIZE constraint, made extensible by an outer extension marker (X.680 16.8)
@@ -3105,16 +3154,24 @@ def _test_rrc3g():
             assert( DLDCCH() == val )
     #
     ULDCCH = GLOBAL.MOD['Class-definitions']['UL-DCCH-Message']
+    pad = ASN1CodecPER.ENC_CONT_BSTR_PAD
     for p in pkts_rrc3g[14:]:
         ULDCCH.from_uper(p)
         val = ULDCCH()
-        ret = ULDCCH.to_uper()
-        assert( ret == p )
-        ULDCCH.from_uper_ws(p)
-        val_ws = ULDCCH()
-        struct = ULDCCH._struct()
-        ret = ULDCCH.to_uper_ws()
-        assert( ret == p )
+        # the UE pads the UPER encodings contained in BIT STRING of
+        # RRCConnectionSetupComplete to an octet boundary, which X.691 11.1.3.2
+        # does not allow
+        ASN1CodecPER.ENC_CONT_BSTR_PAD = (p == pkts_rrc3g[-1])
+        try:
+            ret = ULDCCH.to_uper()
+            assert( ret == p )
+            ULDCCH.from_uper_ws(p)
+            val_ws = ULDCCH()
+            struct = ULDCCH._struct()
+            ret = ULDCCH.to_uper_ws()
+            assert( ret == p )
+        finally:
+            ASN1CodecPER.ENC_CONT_BSTR_PAD = pad
         assert( val == val_ws )
         assert( ULDCCH._struct() == struct )
         txt = ULDCCH.to_asn1()
