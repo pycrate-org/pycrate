@@ -716,24 +716,37 @@ def get_referees(filepath, objname):
 # IEEE 754 float routines, used for REAL with OER codec
 #------------------------------------------------------------------------------#
 
+def _decode_ieee754(char, ebits, fbits):
+    """ Converts an IEEE 754 binary float to a pycrate REAL tuple
+    """
+    sign = char.get_uint(1)
+    exponent = char.get_uint(ebits)
+    fraction = char.get_uint(fbits)
+    bias = (1 << (ebits - 1)) - 1
+    if exponent == (1 << ebits) - 1:
+        # infinity or NaN
+        if fraction:
+            return (0, None, None)
+        else:
+            return (-1 if sign else 1, None, None)
+    elif exponent == 0:
+        # zero or subnormal: no implicit leading 1
+        if fraction == 0:
+            return (0, None, -1) if sign else (0, 2, 0)
+        mant, exp = fraction, 1 - bias - fbits
+    else:
+        mant, exp = fraction | (1 << fbits), exponent - bias - fbits
+    # remove trailing 0 bits of the integral mantissa
+    while not mant & 1:
+        mant >>= 1
+        exp += 1
+    return (-mant if sign else mant, 2, exp)
+
+
 def decode_ieee754_32(char):
     """ Converts IEE754 single precision float to a pycrate REAL tuple:
     """
-    sign = (-1) ** char.get_uint(1)
-    exponent = char.get_uint(8) - 127
-    fraction = char.get_uint(23)
-    lsb = 0
-    ifrac = 1
-    for i in range(23):
-        lb = fraction & 1
-        if lb and (lsb == 0):
-            lsb = 23 - i
-        ifrac += 2 ** (-(23 - i)) * lb
-        fraction = fraction >> 1
-
-    # Convert the normalized mantissa (1.xxx) to a integer mantissa by multiplying 2
-    ifrac = int((sign * ifrac) * (2 ** lsb))
-    return (ifrac, 2, exponent - lsb)
+    return _decode_ieee754(char, 8, 23)
 
 
 def encode_ieee754_32(val):
@@ -745,23 +758,9 @@ def encode_ieee754_32(val):
 
 
 def decode_ieee754_64(char):
-    """ Converts IEE754 single precision float to a pycrate REAL tuple:
+    """ Converts IEE754 double precision float to a pycrate REAL tuple:
     """
-    sign = (-1) ** char.get_uint(1)
-    exponent = char.get_uint(11) - 1023
-    fraction = char.get_uint(52)
-    lsb = 0
-    ifrac = 1
-    for i in range(52):
-        lb = fraction & 1
-        if lb and (lsb == 0):
-            lsb = 53 - i
-        ifrac += 2 ** (-(52 - i)) * lb
-        fraction = fraction >> 1
-
-    # Convert the normalized mantissa (1.xxx) to a integer mantissa by multiplying 2
-    ifrac = int((sign * ifrac) * (2 ** lsb))
-    return (ifrac, 2, exponent - lsb)
+    return _decode_ieee754(char, 11, 52)
 
 
 def encode_ieee754_64(val):
