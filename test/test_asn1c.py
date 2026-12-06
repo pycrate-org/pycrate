@@ -100,3 +100,10 @@ P{OBJECT IDENTIFIER:e, INTEGER:n} ::= SEQUENCE {
 T ::= P{{1 2 3}, 5}
 END''').M
         self.assertEqual(m.T._cont['g']._const_val.ub, 5)
+
+    def test_compof_type_mismatch_error(self):
+        # issue 200: an invalid COMPONENTS OF must raise a compiler error
+        self.assertTrue(_compile_fails('''M DEFINITIONS ::= BEGIN
+Base ::= SEQUENCE { x INTEGER }
+T ::= SET { COMPONENTS OF Base }
+END'''))

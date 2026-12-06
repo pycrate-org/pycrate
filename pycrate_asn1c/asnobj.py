@@ -3571,7 +3571,7 @@ class ASN1Obj(object):
         # 3) ensure the SEQUENCE / SET to be expanded has the correct type and mode
         if CompOf._type != self._type or CompOf._mode != MODE_TYPE:
             raise(ASN1ProcTextErr('{0}: invalid COMPONENT OF definition, {1}'\
-                  .format(self.fullname(), Comp._text_def)))
+                  .format(self.fullname(), CompOf._text_def)))
         #
         # 4) insert copies of components of CompOf into the content
         for (compof_name, CompOfObj) in CompOf.get_cont().items():
