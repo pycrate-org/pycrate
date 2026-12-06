@@ -274,6 +274,7 @@ class TestPycrate(unittest.TestCase):
         test_oer_real()
         test_ieee754()
         test_real_order()
+        test_real_range()
         test_rrc3g()
         test_lteran()
         test_nrran()
