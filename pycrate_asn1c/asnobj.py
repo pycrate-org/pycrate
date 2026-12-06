@@ -3162,7 +3162,12 @@ class ASN1Obj(object):
             NewObj._flag = OldObj._flag
         #
         if OldObj._tag:
-            assert(NewObj._tag is None)
+            if NewObj._tag is not None:
+                # X.680 31.2.7: the tag of the dummy is explicit, hence 2 tags
+                # would be required within a single object
+                raise(ASN1NotSuppErr('{0}: tagged actual parameter for a tagged '\
+                      'dummy reference, the actual type must be given a name'\
+                      .format(self.fullname())))
             if clone and not cloned:
                 NewObj = NewObj.copy()
                 cloned = True
