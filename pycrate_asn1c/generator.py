@@ -40,10 +40,14 @@ class _Generator(object):
     
     def __init__(self, dest='/tmp/dst.txt'):
         self.dest = dest
-        self.fd = open(self.dest, 'w')
+        # generated modules may contain non-ASCII values (e.g. BMPString
+        # or UTF8String), so they are always written in UTF-8
+        self.fd = open(self.dest, 'w', encoding='utf-8')
         self.indent = 0
-        self.gen()
-        self.fd.close()
+        try:
+            self.gen()
+        finally:
+            self.fd.close()
     
     def wrl(self, s):
         self.fd.write('{0}{1}\n'.format(self.indent * ' ', s))

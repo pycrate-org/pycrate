@@ -952,7 +952,8 @@ def test():
                 if fn[-4:] == '.asn':
                     fp = '%s%s/%s' % (p, S, fn)
                     print(fp)
-                    mods = tokenize_text(open(fp).read())
+                    with open(fp, encoding='utf-8') as fd:
+                        mods = tokenize_text(fd.read())
                     for modname, moddict in mods.items():
                         M[modname] = moddict
     return M

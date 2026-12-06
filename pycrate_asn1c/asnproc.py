@@ -100,7 +100,7 @@ def get_spec_dir(spec_name):
 def get_spec_files(spec_dir):
     load = []
     try:
-        fd = open('%sload_mod.txt' % spec_dir, 'r')
+        fd = open('%sload_mod.txt' % spec_dir, 'r', encoding='utf-8')
     except Exception as err:
         logger.info('[proc] unable to open load_mod.txt in {0}'.format(spec_dir))
     else:
@@ -138,7 +138,7 @@ def get_spec_files(spec_dir):
 
 def get_spec_objects(spec_dir):
     try:
-        fd = open('%sload_obj.txt' % spec_dir, 'r')
+        fd = open('%sload_obj.txt' % spec_dir, 'r', encoding='utf-8')
     except Exception as err:
         logger.info('[proc] unable to open load_obj.txt in {0}'.format(spec_dir))
         return None
@@ -1272,7 +1272,7 @@ def generate_all(dic=ASN_SPECS, destpath=None):
     #
     # create an __init__.py file for python2
     dest = destpath + '__init__.py'
-    fd = open(dest, 'w')
+    fd = open(dest, 'w', encoding='utf-8')
     fd.write('__all__ = [')
     for name in sorted(dic):
         fd.write('\'%s\', ' % name)
