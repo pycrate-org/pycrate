@@ -279,6 +279,7 @@ class TestPycrate(unittest.TestCase):
         test_ber_real_invalid()
         test_set_val_invalid()
         test_per_completion_bits()
+        test_per_single_char_alpha()
         test_rrc3g()
         test_lteran()
         test_nrran()

@@ -2370,7 +2370,11 @@ Virtual parent for any ASN.1 *String object
                       .format(self.fullname(), err)))
         elif cdyn < self._clen:
             # ldet is the number of characters
-            val = [char.get_uint(cdyn) for i in range(ldet)]
+            if cdyn:
+                val = [char.get_uint(cdyn) for i in range(ldet)]
+            else:
+                # single character alphabet, encoded with 0 bit (X.691 30.5.2)
+                val = ldet * [0]
             if ASN1CodecPER.ALIGNED:
                 ASN1CodecPER._off[-1] += cdyn*ldet
             # character remapping required
@@ -2378,7 +2382,7 @@ Virtual parent for any ASN.1 *String object
                 self._val = ''.join([self._const_alpha.root[i] for i in val])
             except Exception:
                 raise(ASN1PERDecodeErr('{0}: character out of alphabet constraint, {1!r}'\
-                      .format(self.fullname(), V())))
+                      .format(self.fullname(), val)))
         elif cdyn == 4:
             # ldet is the number of characters
             val = [char.get_uint(cdyn) for i in range(ldet)]
@@ -2389,7 +2393,7 @@ Virtual parent for any ASN.1 *String object
                 self._val = ''.join([self._ALPHA_RE[i] for i in val])
             except Exception:
                 raise(ASN1PERDecodeErr('{0}: character out of alphabet, {1!r}'\
-                      .format(self.fullname(), V())))
+                      .format(self.fullname(), val)))
         elif cdyn == 7:
             # ldet is the number of characters
             val = [char.get_uint(cdyn) for i in range(ldet)]
@@ -2400,7 +2404,7 @@ Virtual parent for any ASN.1 *String object
                 self._val = ''.join(map(chr, val))
             except Exception:
                 raise(ASN1PERDecodeErr('{0}: character out of alphabet, {1!r}'\
-                      .format(self.fullname(), V())))
+                      .format(self.fullname(), val)))
         else:
             # ldet is the number of characters, val is bytes
             assert( cdyn % 8 == 0 )

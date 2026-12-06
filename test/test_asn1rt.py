@@ -3567,6 +3567,28 @@ END''', 'Test-Asn1rt-Per-Pad')
         assert( Mod.Tail._val == {'key': True} )
 
 
+def test_per_single_char_alpha():
+    # UPER string with a single character permitted alphabet (#89)
+    Mod = _compile_inline('''Test-Asn1rt-Per-Alpha DEFINITIONS AUTOMATIC TAGS ::= BEGIN
+One ::= IA5String (FROM ("A")) (SIZE (2))
+H ::= SEQUENCE { s One, b BOOLEAN }
+Two ::= IA5String (FROM ("A"))
+END''', 'Test-Asn1rt-Per-Alpha')
+    for Obj, val, buf in ((Mod.H, {'s': 'AA', 'b': True}, b'\x80'), (Mod.Two, 'AAA', b'\x03')):
+        Obj.set_val(val)
+        assert( Obj.to_uper() == Obj.to_uper_ws() == buf )
+        for meth in ('from_uper', 'from_uper_ws'):
+            getattr(Obj, meth)(buf)
+            assert( Obj._val == val )
+    # fragmented: one fragment of 16K characters (c1) then 3616 ones (8e20),
+    # all of 0 bit (X.691 11.9.3.8)
+    Mod.Two.set_val(20000*'A')
+    assert( Mod.Two.to_uper() == Mod.Two.to_uper_ws() == b'\xc1\x8e\x20' )
+    for meth in ('from_uper', 'from_uper_ws'):
+        getattr(Mod.Two, meth)(b'\xc1\x8e\x20')
+        assert( Mod.Two._val == 20000*'A' )
+
+
 def test_perf_asn1rt():
     
     _load_rt_base()
