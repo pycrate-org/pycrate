@@ -230,7 +230,7 @@ Single value: Python bool
                   .format(self.fullname())))
         if vbnd[1] - vbnd[0] != 8:
             raise(ASN1BERDecodeErr('{0}: invalid BOOLEAN length, {1!r}'\
-                  .format(self.fullname(), lval)))
+                  .format(self.fullname(), (vbnd[1] - vbnd[0]) >> 3)))
         char._cur, char._len_bit = vbnd[0], vbnd[1]
         V = Uint('V', bl=8)
         V._from_char(char)
@@ -246,7 +246,7 @@ Single value: Python bool
                   .format(self.fullname())))
         if vbnd[1] - vbnd[0] != 8:
             raise(ASN1BERDecodeErr('{0}: invalid BOOLEAN length, {1!r}'\
-                  .format(self.fullname(), lval)))
+                  .format(self.fullname(), (vbnd[1] - vbnd[0]) >> 3)))
         char._cur, char._len_bit = vbnd[0], vbnd[1]
         val = char.get_uint(8)
         if val:
