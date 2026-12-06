@@ -118,11 +118,8 @@ Specific attributes:
     def _to_asn1(self):
         ident = self._val[0]
         if ident in self._cont:
-            self._cont[ident]._val = self._val[1]
-            _par = self._cont[ident]._parent
-            self._cont[ident]._parent = self
-            ret = '%s : %s' % (ident, self._cont[ident]._to_asn1())
-            self._cont[ident]._parent = _par
+            Comp = self._cont[ident]
+            ret = '%s : %s' % (ident, self._encode_comp(Comp, self._val[1], Comp._to_asn1))
         else:
             ret = '%s : \'%s\'H' % (ident, hexlify(self._val[1]))
         return ret
@@ -285,14 +282,10 @@ Specific attributes:
                     GEN.extend( ASN1CodecPER.encode_intunconst_ws(ind, 0, name='I') )
                 # encode the choice object
                 if Cho is not None:
-                    Cho._val = self._val[1]
-                    _par = Cho._parent
-                    Cho._parent = self
                     if ASN1CodecPER.ALIGNED:
-                        buf = Cho.to_aper_ws()
+                        buf = self._encode_comp(Cho, self._val[1], Cho.to_aper_ws)
                     else:
-                        buf = Cho.to_uper_ws()
-                    Cho._parent = _par
+                        buf = self._encode_comp(Cho, self._val[1], Cho.to_uper_ws)
                 else:
                     buf = self._val[1]
                 GEN.extend( ASN1CodecPER.encode_unconst_buf_ws(buf) )
@@ -306,11 +299,7 @@ Specific attributes:
             GEN.extend( ASN1CodecPER.encode_intconst_ws(ind, self._const_ind, name='I') )
         # encode the chosen object
         Cho = self._cont[self._val[0]]
-        Cho._val = self._val[1]
-        _par = Cho._parent
-        Cho._parent = self
-        GEN.append( Cho._to_per_ws() )
-        Cho._parent = self
+        GEN.append( self._encode_comp(Cho, self._val[1], Cho._to_per_ws) )
         self._struct = Envelope(self._name, GEN=tuple(GEN))
         return self._struct
     
@@ -347,11 +336,10 @@ Specific attributes:
                     GEN.extend( ASN1CodecPER.encode_intunconst(ind, 0) )
                 # encode the choice object
                 if Cho is not None:
-                    Cho._val = self._val[1]
                     if ASN1CodecPER.ALIGNED:
-                        buf = Cho.to_aper()
+                        buf = self._encode_comp(Cho, self._val[1], Cho.to_aper)
                     else:
-                        buf = Cho.to_uper()
+                        buf = self._encode_comp(Cho, self._val[1], Cho.to_uper)
                 else:
                     buf = self._val[1]
                 GEN.extend( ASN1CodecPER.encode_unconst_buf(buf) )
@@ -364,11 +352,7 @@ Specific attributes:
             GEN.extend( ASN1CodecPER.encode_intconst(ind, self._const_ind) )
         # encode the chosen object
         Cho = self._cont[self._val[0]]
-        Cho._val = self._val[1]
-        _par = Cho._parent
-        Cho._parent = self
-        GEN.extend( Cho._to_per() )
-        Cho._parent = _par
+        GEN.extend( self._encode_comp(Cho, self._val[1], Cho._to_per) )
         return GEN
     
     ###
@@ -508,11 +492,7 @@ Specific attributes:
             TLV = ASN1CodecBER.encode_tlv_ws(cl, tval, self._val[1], pc=pc)
         else:
             Cho = self._cont[self._val[0]]
-            Cho._val = self._val[1]
-            _par = Cho._parent
-            Cho._parent = self
-            TLV = Cho._to_ber_ws()
-            Cho._parent = _par
+            TLV = self._encode_comp(Cho, self._val[1], Cho._to_ber_ws)
         if ASN1CodecBER.ENC_LUNDEF:
             return 1, -1, TLV
         else:
@@ -526,11 +506,7 @@ Specific attributes:
             TLV = ASN1CodecBER.encode_tlv(cl, tval, self._val[1], pc=pc)
         else:
             Cho = self._cont[self._val[0]]
-            Cho._val = self._val[1]
-            _par = Cho._parent
-            Cho._parent = self
-            TLV = Cho._to_ber()
-            Cho._parent = _par
+            TLV = self._encode_comp(Cho, self._val[1], Cho._to_ber)
         if ASN1CodecBER.ENC_LUNDEF:
             return 1, -1, TLV
         else:
@@ -562,11 +538,8 @@ Specific attributes:
         def _to_jval(self):
             ident = self._val[0]
             if ident in self._cont:
-                self._cont[ident]._val = self._val[1]
-                _par = self._cont[ident]._parent
-                self._cont[ident]._parent = self
-                ret = {ident : self._cont[ident]._to_jval()}
-                self._cont[ident]._parent = _par
+                Comp = self._cont[ident]
+                ret = {ident : self._encode_comp(Comp, self._val[1], Comp._to_jval)}
             else:
                 # reencoding unknown value
                 assert( ident[:5] == '_ext_' )
@@ -605,15 +578,14 @@ Specific attributes:
             # Normal encoding
             # Value
             Cho = self._cont[self._val[0]]
-            Cho._val = self._val[1]
-            temp.extend(Cho._to_oer())
+            temp.extend(self._encode_comp(Cho, self._val[1], Cho._to_oer))
 
         elif self._ext is not None:
             # Extensible type
             if self._val[0] in self._ext:
                 Cho = self._cont[self._val[0]]
-                Cho._val = self._val[1]
-                temp.extend(ASN1CodecOER.encode_open_type(Cho.to_oer()))
+                buf = self._encode_comp(Cho, self._val[1], Cho.to_oer)
+                temp.extend(ASN1CodecOER.encode_open_type(buf))
             else:
                 temp.extend(ASN1CodecOER.encode_open_type(self._val[1]))
 
@@ -629,14 +601,13 @@ Specific attributes:
             # Normal encoding
             # Value
             Cho = self._cont[self._val[0]]
-            Cho._val = self._val[1]
-            temp.append(Cho._to_oer_ws())
+            temp.append(self._encode_comp(Cho, self._val[1], Cho._to_oer_ws))
         elif self._ext is not None:
             # Extensible type
             if self._val[0] in self._ext:
                 Cho = self._cont[self._val[0]]
-                Cho._val = self._val[1]
-                temp.append(ASN1CodecOER.encode_open_type_ws(Cho.to_oer()))
+                buf = self._encode_comp(Cho, self._val[1], Cho.to_oer)
+                temp.append(ASN1CodecOER.encode_open_type_ws(buf))
             else:
                 temp.append(ASN1CodecOER.encode_open_type_ws(self._val[1]))
 
@@ -775,11 +746,9 @@ class _CONSTRUCT(ASN1Obj):
             # WNG: we are not ordering SET root components in canonical order
             for ident in self._cont:
                 if ident in self._val:
-                    _par = self._cont[ident]._parent
-                    self._cont[ident]._parent = self
-                    self._cont[ident]._val = self._val[ident]
-                    val.append('  %s %s,\n' % (ident, self._cont[ident]._to_asn1().replace('\n', '\n  ')))
-                    self._cont[ident]._parent = _par
+                    Comp = self._cont[ident]
+                    txt = self._encode_comp(Comp, self._val[ident], Comp._to_asn1)
+                    val.append('  %s %s,\n' % (ident, txt.replace('\n', '\n  ')))
             if val:
                 val[-1] = val[-1][:-2]
             return '{\n' + ''.join(val) + '\n}'
@@ -1047,11 +1016,7 @@ class _CONSTRUCT(ASN1Obj):
             if ident in self._val:
                 # component present in the encoding
                 Comp = self._cont[ident]
-                _par = Comp._parent
-                Comp._parent = self
-                Comp._val = self._val[ident]
-                GEN.append( Comp._to_per_ws() )
-                Comp._parent = _par
+                GEN.append( self._encode_comp(Comp, self._val[ident], Comp._to_per_ws) )
         #
         # encode components in the extension part
         if extended:
@@ -1069,18 +1034,13 @@ class _CONSTRUCT(ASN1Obj):
                     if grp_val:
                         # group present in the encoding
                         Comp = self._ext_group_obj[gid]
-                        Comp._val = grp_val
-                        _gen_ext.extend( ASN1CodecPER.encode_unconst_open_ws(Comp) )
+                        _gen_ext.extend( self._encode_comp(Comp, grp_val, ASN1CodecPER.encode_unconst_open_ws, Comp) )
                         Bm.append(cnt)
                 else:
                     if ident in self._val:
                         # single extension present in the encoding
                         Comp = self._cont[ident]
-                        _par = Comp._parent
-                        Comp._parent = self
-                        Comp._val = self._val[ident]
-                        _gen_ext.extend( ASN1CodecPER.encode_unconst_open_ws(Comp) )
-                        Comp._parent = _par
+                        _gen_ext.extend( self._encode_comp(Comp, self._val[ident], ASN1CodecPER.encode_unconst_open_ws, Comp) )
                         Bm.append(cnt)
                 cnt += 1
             #
@@ -1181,11 +1141,7 @@ class _CONSTRUCT(ASN1Obj):
             if ident in self._val:
                 # component present in the encoding
                 Comp = self._cont[ident]
-                _par = Comp._parent
-                Comp._parent = self
-                Comp._val = self._val[ident]
-                GEN.extend( Comp._to_per() )
-                Comp._parent = _par
+                GEN.extend( self._encode_comp(Comp, self._val[ident], Comp._to_per) )
         #
         # encode components in the extension part
         if extended:
@@ -1203,18 +1159,13 @@ class _CONSTRUCT(ASN1Obj):
                     if grp_val:
                         # group present in the encoding
                         Comp = self._ext_group_obj[gid]
-                        Comp._val = grp_val
-                        _gen_ext.extend( ASN1CodecPER.encode_unconst_open(Comp) )
+                        _gen_ext.extend( self._encode_comp(Comp, grp_val, ASN1CodecPER.encode_unconst_open, Comp) )
                         Bm.append(cnt)
                 else:
                     if ident in self._val:
                         # single extension
                         Comp = self._cont[ident]
-                        _par = Comp._parent
-                        Comp._parent = self
-                        Comp._val = self._val[ident]
-                        _gen_ext.extend( ASN1CodecPER.encode_unconst_open(Comp) )
-                        Comp._parent = _par
+                        _gen_ext.extend( self._encode_comp(Comp, self._val[ident], ASN1CodecPER.encode_unconst_open, Comp) )
                         Bm.append(cnt)
                 cnt += 1
             #
@@ -1298,11 +1249,8 @@ class _CONSTRUCT(ASN1Obj):
                 ret, val = {}, dict(self._val)
                 for ident in self._cont:
                     if ident in val:
-                        _par = self._cont[ident]._parent
-                        self._cont[ident]._parent = self
-                        self._cont[ident]._val = val[ident]
-                        ret[ident] = self._cont[ident]._to_jval()
-                        self._cont[ident]._parent = _par
+                        Comp = self._cont[ident]
+                        ret[ident] = self._encode_comp(Comp, val[ident], Comp._to_jval)
                         del val[ident]
                 if val:
                     # unknown extended components are there too
@@ -1368,11 +1316,7 @@ class _CONSTRUCT(ASN1Obj):
             if ident in self._val:
                 # component present in the encoding
                 Comp = self._cont[ident]
-                _par = Comp._parent
-                Comp._parent = self
-                Comp._val = self._val[ident]
-                GEN.extend( Comp._to_oer() )
-                Comp._parent = _par
+                GEN.extend( self._encode_comp(Comp, self._val[ident], Comp._to_oer) )
         
         # encode components in the extension part
         if extended:
@@ -1390,18 +1334,15 @@ class _CONSTRUCT(ASN1Obj):
                     if grp_val:
                         # group present in the encoding
                         Comp = self._ext_group_obj[gid]
-                        Comp._val = grp_val
-                        _gen_ext.extend( ASN1CodecOER.encode_open_type(Comp.to_oer()) )
+                        buf = self._encode_comp(Comp, grp_val, Comp.to_oer)
+                        _gen_ext.extend( ASN1CodecOER.encode_open_type(buf) )
                         Bm.append(cnt)
                 else:
                     if ident in self._val:
                         # single extension
                         Comp = self._cont[ident]
-                        _par = Comp._parent
-                        Comp._parent = self
-                        Comp._val = self._val[ident]
-                        _gen_ext.extend( ASN1CodecOER.encode_open_type(Comp.to_oer()) )
-                        Comp._parent = _par
+                        buf = self._encode_comp(Comp, self._val[ident], Comp.to_oer)
+                        _gen_ext.extend( ASN1CodecOER.encode_open_type(buf) )
                         Bm.append(cnt)
                 cnt += 1
             
@@ -1494,11 +1435,7 @@ class _CONSTRUCT(ASN1Obj):
             if ident in self._val:
                 # component present in the encoding
                 Comp = self._cont[ident]
-                _par = Comp._parent
-                Comp._parent = self
-                Comp._val = self._val[ident]
-                GEN.append( Comp._to_oer_ws() )
-                Comp._parent = _par
+                GEN.append( self._encode_comp(Comp, self._val[ident], Comp._to_oer_ws) )
         
         # encode components in the extension part
         if extended:
@@ -1516,18 +1453,15 @@ class _CONSTRUCT(ASN1Obj):
                     if grp_val:
                         # group present in the encoding
                         Comp = self._ext_group_obj[gid]
-                        Comp._val = grp_val
-                        _gen_ext.append( ASN1CodecOER.encode_open_type_ws(Comp.to_oer() ))
+                        buf = self._encode_comp(Comp, grp_val, Comp.to_oer)
+                        _gen_ext.append( ASN1CodecOER.encode_open_type_ws(buf) )
                         Bm.append(cnt)
                 else:
                     if ident in self._val:
                         # single extension
                         Comp = self._cont[ident]
-                        _par = Comp._parent
-                        Comp._parent = self
-                        Comp._val = self._val[ident]
-                        _gen_ext.append( ASN1CodecOER.encode_open_type_ws(Comp.to_oer()))
-                        Comp._parent = _par
+                        buf = self._encode_comp(Comp, self._val[ident], Comp.to_oer)
+                        _gen_ext.append( ASN1CodecOER.encode_open_type_ws(buf) )
                         Bm.append(cnt)
                 cnt += 1
             
@@ -2148,12 +2082,8 @@ Specific attributes:
                     del self._val[ident]
                 else:
                     # component to be encoded
-                    _par = Comp._parent
-                    Comp._parent = self
-                    Comp._val = self._val[ident]
-                    comp_tlv = Comp._to_ber_ws()
+                    comp_tlv = self._encode_comp(Comp, self._val[ident], Comp._to_ber_ws)
                     TLV.append( comp_tlv )
-                    Comp._parent = _par
                     if lval >= 0:
                         lval += comp_tlv.get_bl() >> 3
                 val_ids.remove(ident)
@@ -2188,12 +2118,8 @@ Specific attributes:
                     del self._val[ident]
                 else:
                     # component to be encoded
-                    _par = Comp._parent
-                    Comp._parent = self
-                    Comp._val = self._val[ident]
-                    comp_tlv = Comp._to_ber()
+                    comp_tlv = self._encode_comp(Comp, self._val[ident], Comp._to_ber)
                     TLV.extend( comp_tlv )
-                    Comp._parent = _par
                     if lval >= 0:
                         lval += sum([f[2] for f in comp_tlv]) >> 3
                 val_ids.remove(ident)
@@ -2491,12 +2417,8 @@ Specific attributes:
                 else:
                     # component to be encoded
                     Comp = self._cont[ident]
-                    _par = Comp._parent
-                    Comp._parent = self
-                    Comp._val = self._val[ident]
-                    comp_tlv = Comp._to_ber_ws()
+                    comp_tlv = self._encode_comp(Comp, self._val[ident], Comp._to_ber_ws)
                     TLV.append( comp_tlv )
-                    Comp._parent = _par
                     if lval >= 0:
                         lval += comp_tlv.get_bl() >> 3
                 val_ids.remove(ident)
@@ -2513,12 +2435,8 @@ Specific attributes:
                     else:
                         # component to be encoded
                         Comp = self._cont[ident]
-                        _par = Comp._parent
-                        Comp._parent = self
-                        Comp._val = self._val[ident]
-                        comp_tlv = Comp._to_ber_ws()
+                        comp_tlv = self._encode_comp(Comp, self._val[ident], Comp._to_ber_ws)
                         TLV.append( comp_tlv )
-                        Comp._parent = _par
                         if lval >= 0:
                             lval += comp_tlv.get_bl() >> 3
                     val_ids.remove(ident)
@@ -2553,12 +2471,8 @@ Specific attributes:
                 else:
                     # component to be encoded
                     Comp = self._cont[ident]
-                    _par = Comp._parent
-                    Comp._parent = self
-                    Comp._val = self._val[ident]
-                    comp_tlv = Comp._to_ber()
+                    comp_tlv = self._encode_comp(Comp, self._val[ident], Comp._to_ber)
                     TLV.extend( comp_tlv )
-                    Comp._parent = _par
                     if lval >= 0:
                         lval += sum([f[2] for f in comp_tlv]) >> 3
                 val_ids.remove(ident)
@@ -2575,12 +2489,8 @@ Specific attributes:
                     else:
                         # component to be encoded
                         Comp = self._cont[ident]
-                        _par = Comp._parent
-                        Comp._parent = self
-                        Comp._val = self._val[ident]
-                        comp_tlv = Comp._to_ber()
+                        comp_tlv = self._encode_comp(Comp, self._val[ident], Comp._to_ber)
                         TLV.extend( comp_tlv )
-                        Comp._parent = _par
                         if lval >= 0:
                             lval += sum([f[2] for f in comp_tlv]) >> 3
                     val_ids.remove(ident)
@@ -2655,13 +2565,10 @@ class _CONSTRUCT_OF(ASN1Obj):
             # empty list
             return '{ }'
         else:
-            val = []
-            _par = self._cont._parent
-            self._cont._parent = self
+            val, Comp = [], self._cont
             for v in self._val:
-                self._cont._val = v
-                val.append('  %s,\n' % self._cont._to_asn1().replace('\n', '\n  '))
-            self._cont._parent = _par
+                txt = self._encode_comp(Comp, v, Comp._to_asn1)
+                val.append('  %s,\n' % txt.replace('\n', '\n  '))
             if val:
                 val[-1] = val[-1][:-2]
             return '{\n' + ''.join(val) + '\n}'
@@ -2897,6 +2804,7 @@ class _CONSTRUCT_OF(ASN1Obj):
         self._struct = Envelope(self._name, GEN=tuple(GEN))
     
     def __to_per_ws_cont(self, GEN, num, off=0, bl=None):
+        Comp = self._cont
         if self._ENC_MAXLEN:
             if bl is None:
                 bl_cur = 0
@@ -2905,8 +2813,7 @@ class _CONSTRUCT_OF(ASN1Obj):
                 bl_cur = bl[0]
                 bl_upd = True
             for i in range(num):
-                self._cont._val = self._val[off+i]
-                cont_per = self._cont._to_per_ws()
+                cont_per = self._encode_comp(Comp, self._val[off+i], Comp._to_per_ws)
                 bl_cur += cont_per.get_bl()
                 if bl_cur > self._ENC_MAXLEN:
                     raise(ASN1NotSuppErr('{0}: encoding too long, {1} bytes'.format(self.fullname(), bl_cur>>3)))
@@ -2915,8 +2822,7 @@ class _CONSTRUCT_OF(ASN1Obj):
                 bl[0] = bl_cur
         else:
             for i in range(num):
-                self._cont._val = self._val[off+i]
-                GEN.append( self._cont._to_per_ws() )
+                GEN.append( self._encode_comp(Comp, self._val[off+i], Comp._to_per_ws) )
     
     def _to_per(self):
         GEN, ldet = [], len(self._val)
@@ -2992,6 +2898,7 @@ class _CONSTRUCT_OF(ASN1Obj):
         self._cont._parent = _par
     
     def __to_per_cont(self, GEN, num, off=0, bl=None):
+        Comp = self._cont
         if self._ENC_MAXLEN:
             if bl is None:
                 bl_cur = 0
@@ -3000,8 +2907,7 @@ class _CONSTRUCT_OF(ASN1Obj):
                 bl_cur = bl[0]
                 bl_upd = True
             for i in range(num):
-                self._cont._val = self._val[off+i]
-                cont_per = self._cont._to_per()
+                cont_per = self._encode_comp(Comp, self._val[off+i], Comp._to_per)
                 bl_cur += sum([v[2] for v in cont_per])
                 if bl_cur > self._ENC_MAXLEN:
                     raise(ASN1NotSuppErr('{0}: encoding too long, {1} bytes'.format(self.fullname(), bl_cur>>3)))
@@ -3010,8 +2916,7 @@ class _CONSTRUCT_OF(ASN1Obj):
                 bl[0] = bl_cur
         else:
             for i in range(num):
-                self._cont._val = self._val[off+i]
-                GEN.extend( self._cont._to_per() )
+                GEN.extend( self._encode_comp(Comp, self._val[off+i], Comp._to_per) )
     
     ###
     # conversion between internal value and ASN.1 BER encoding
@@ -3076,21 +2981,17 @@ class _CONSTRUCT_OF(ASN1Obj):
     
     def _encode_ber_cont_ws(self):
         Comp, TLV = self._cont, []
-        _par = Comp._parent
-        Comp._parent = self
         #
         if ASN1CodecBER.ENC_LUNDEF and not self._ENC_MAXLEN:
             # do not track the length of the content
             for val in self._val:
-                Comp._val = val
-                tlv = Comp._to_ber_ws()
+                tlv = self._encode_comp(Comp, val, Comp._to_ber_ws)
                 TLV.append( tlv )
         elif self._ENC_MAXLEN:
             # track the length of the content and verify it at each iteration
             bl = 0
             for val in self._val:
-                Comp._val = val
-                tlv = Comp._to_ber_ws()
+                tlv = self._encode_comp(Comp, val, Comp._to_ber_ws)
                 bl += tlv.get_bl()
                 if bl > self._ENC_MAXLEN:
                     raise(ASN1NotSuppErr('{0}: encoding too long, {1} bytes'.format(self.fullname(), bl>>3)))
@@ -3099,12 +3000,10 @@ class _CONSTRUCT_OF(ASN1Obj):
             # track the length of the content
             bl = 0
             for val in self._val:
-                Comp._val = val
-                tlv = Comp._to_ber_ws()
+                tlv = self._encode_comp(Comp, val, Comp._to_ber_ws)
                 bl += tlv.get_bl()
                 TLV.append( tlv )
         #
-        Comp._parent = _par
         if ASN1CodecBER.ENC_LUNDEF:
             return 1, -1, Envelope('V', GEN=tuple(TLV))
         else:
@@ -3112,21 +3011,17 @@ class _CONSTRUCT_OF(ASN1Obj):
     
     def _encode_ber_cont(self):
         Comp, TLV = self._cont, []
-        _par = Comp._parent
-        Comp._parent = self
         #
         if ASN1CodecBER.ENC_LUNDEF and not self._ENC_MAXLEN:
             # do not track the length of the content
             for val in self._val:
-                Comp._val = val
-                tlv = Comp._to_ber()
+                tlv = self._encode_comp(Comp, val, Comp._to_ber)
                 TLV.extend( tlv )
         elif self._ENC_MAXLEN:
             # track the length of the content and verify it at each iteration
             bl = 0
             for val in self._val:
-                Comp._val = val
-                tlv = Comp._to_ber()
+                tlv = self._encode_comp(Comp, val, Comp._to_ber)
                 bl += sum([f[2] for f in tlv])
                 if bl > self._ENC_MAXLEN:
                     raise(ASN1NotSuppErr('{0}: encoding too long, {1} bytes'.format(self.fullname(), bl>>3)))
@@ -3135,12 +3030,10 @@ class _CONSTRUCT_OF(ASN1Obj):
             # track the length of the content
             bl = 0
             for val in self._val:
-                Comp._val = val
-                tlv = Comp._to_ber()
+                tlv = self._encode_comp(Comp, val, Comp._to_ber)
                 bl += sum([f[2] for f in tlv])
                 TLV.extend( tlv )
         #
-        Comp._parent = _par
         if ASN1CodecBER.ENC_LUNDEF:
             return 1, -1, TLV
         else:
@@ -3169,12 +3062,9 @@ class _CONSTRUCT_OF(ASN1Obj):
             if not self._val:
                 return []
             else:
-                _par, ret = self._cont._parent, []
-                self._cont._parent = self
+                Comp, ret = self._cont, []
                 for v in self._val:
-                    self._cont._val = v
-                    ret.append( self._cont._to_jval() )
-                self._cont._parent = _par
+                    ret.append( self._encode_comp(Comp, v, Comp._to_jval) )
                 return ret
     
     ###
@@ -3189,14 +3079,10 @@ class _CONSTRUCT_OF(ASN1Obj):
         
         # Iterate over items
         Comp = self._cont
-        _par = Comp._parent
-        Comp._parent = self
         
         for val in self._val:
-            Comp._val = val
-            GEN.extend(Comp._to_oer())
+            GEN.extend(self._encode_comp(Comp, val, Comp._to_oer))
         
-        Comp._parent = _par
         return GEN
     
     def _to_oer_ws(self):
@@ -3208,14 +3094,10 @@ class _CONSTRUCT_OF(ASN1Obj):
         
         # Iterate over items
         Comp = self._cont
-        _par = Comp._parent
-        Comp._parent = self
         
         for val in self._val:
-            Comp._val = val
-            GEN.append(Comp._to_oer_ws())
+            GEN.append(self._encode_comp(Comp, val, Comp._to_oer_ws))
         
-        Comp._parent = _par
         self._struct = Envelope(self._name, GEN=tuple(GEN))
         return self._struct
     

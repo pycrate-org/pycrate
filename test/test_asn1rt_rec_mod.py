@@ -20,11 +20,17 @@ class Test_Asn1rt_Rec:
     _oid_   = []
     
     _obj_ = [
+        'Tree',
+        'List',
+        'DList',
         'REC-ATTR',
         'RecAttrs',
         'TList',
         ]
     _type_ = [
+        'Tree',
+        'List',
+        'DList',
         'REC-ATTR',
         'TList',
         ]
@@ -39,6 +45,42 @@ class Test_Asn1rt_Rec:
         ]
     _param_ = [
         ]
+    
+    #-----< Tree >-----#
+    Tree = CHOICE(name='Tree', mode=MODE_TYPE)
+    _Tree_leaf = INT(name='leaf', mode=MODE_TYPE, tag=(0, TAG_CONTEXT_SPEC, TAG_IMPLICIT))
+    _Tree_leaf._const_val = ASN1Set(rv=[], rr=[ASN1RangeInt(lb=0, ub=255)], ev=None, er=[])
+    _Tree_node = SEQ_OF(name='node', mode=MODE_TYPE, tag=(1, TAG_CONTEXT_SPEC, TAG_IMPLICIT))
+    __Tree_node__item_ = CHOICE(name='_item_', mode=MODE_TYPE, typeref=ASN1RefType(('Test-Asn1rt-Rec', 'Tree')))
+    _Tree_node._cont = __Tree_node__item_
+    _Tree_node._const_sz = ASN1Set(rv=[], rr=[ASN1RangeInt(lb=1, ub=8)], ev=None, er=[])
+    Tree._cont = ASN1Dict([
+        ('leaf', _Tree_leaf),
+        ('node', _Tree_node),
+        ])
+    Tree._ext = None
+    
+    #-----< List >-----#
+    List = SEQ(name='List', mode=MODE_TYPE)
+    _List_val = INT(name='val', mode=MODE_TYPE, tag=(0, TAG_CONTEXT_SPEC, TAG_IMPLICIT))
+    _List_val._const_val = ASN1Set(rv=[], rr=[ASN1RangeInt(lb=0, ub=255)], ev=None, er=[])
+    _List_next = SEQ(name='next', mode=MODE_TYPE, tag=(1, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefType(('Test-Asn1rt-Rec', 'List')), opt=True)
+    List._cont = ASN1Dict([
+        ('val', _List_val),
+        ('next', _List_next),
+        ])
+    List._ext = None
+    
+    #-----< DList >-----#
+    DList = SEQ(name='DList', mode=MODE_TYPE)
+    _DList_next = SEQ(name='next', mode=MODE_TYPE, tag=(0, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefType(('Test-Asn1rt-Rec', 'DList')), opt=True)
+    _DList_d = INT(name='d', mode=MODE_TYPE, tag=(1, TAG_CONTEXT_SPEC, TAG_IMPLICIT), default=5)
+    _DList_d._const_val = ASN1Set(rv=[], rr=[ASN1RangeInt(lb=0, ub=255)], ev=None, er=[])
+    DList._cont = ASN1Dict([
+        ('next', _DList_next),
+        ('d', _DList_d),
+        ])
+    DList._ext = None
     
     #-----< REC-ATTR >-----#
     REC_ATTR = CLASS(name='REC-ATTR', mode=MODE_TYPE)
@@ -80,6 +122,16 @@ class Test_Asn1rt_Rec:
     TList._ext = None
     
     _all_ = [
+        _Tree_leaf,
+        __Tree_node__item_,
+        _Tree_node,
+        Tree,
+        _List_val,
+        _List_next,
+        List,
+        _DList_next,
+        _DList_d,
+        DList,
         _REC_ATTR_id,
         _REC_ATTR_Type,
         REC_ATTR,

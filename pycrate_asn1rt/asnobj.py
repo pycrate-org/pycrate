@@ -414,8 +414,12 @@ class ASN1Obj(Element):
     def fullname(self):
         name = [self._name]
         obj = self
-        while obj._parent is not None:
+        # the component of a recursive type can become its own parent while
+        # it is processed: stop at the first object met a second time
+        seen = {id(obj)}
+        while obj._parent is not None and id(obj._parent) not in seen:
             obj = obj._parent
+            seen.add(id(obj))
             name.append(obj._name)
         return '.'.join(reversed(name))
     
@@ -1338,6 +1342,22 @@ class ASN1Obj(Element):
     #--------------------------------------------------------------------------#
     # encoding / decoding methods
     #--------------------------------------------------------------------------#
+    
+    def _encode_comp(self, Comp, val, enc, *args):
+        """encodes val with the component Comp, calling enc(*args), from within
+        the encoder of self
+        
+        With a recursive type, Comp can be self, or contain self: encoding the
+        component sets the value of the inner levels to self, hence the value
+        of self is given back afterwards. Comp has self as parent meanwhile,
+        for table constraint lookups.
+        """
+        _val, _par = self._val, Comp._parent
+        Comp._val, Comp._parent = val, self
+        try:
+            return enc(*args)
+        finally:
+            self._val, Comp._parent = _val, _par
     
     ###
     # conversion between internal value and ASN.1 syntax
