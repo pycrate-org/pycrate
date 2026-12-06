@@ -871,3 +871,39 @@ o C ::= { &n 7 }
 v INTEGER ::= t{o}
 END''')
         self.assertEqual(GLOBAL.MOD['M']['v']._val, 7)
+
+    def test_instof_table_constraint(self):
+        # issue 181: X.682 A.2 / A.4, simple table constraint on INSTANCE OF
+        m = _gen('''M DEFINITIONS IMPLICIT TAGS ::= BEGIN
+MY ::= CLASS { &id OBJECT IDENTIFIER UNIQUE, &Type } WITH SYNTAX { &Type IDENTIFIED BY &id }
+T ::= INSTANCE OF MY ({ObjSet})
+ObjSet MY ::= { { INTEGER IDENTIFIED BY {1 2} } }
+END''').M
+        # a tag on an INSTANCE OF component replaces (IMPLICIT) or precedes
+        # the UNIVERSAL 8 one (X.681 C.4, X.680 31.2.7), and OPTIONAL applies
+        n = _gen('''M DEFINITIONS IMPLICIT TAGS ::= BEGIN
+MY ::= CLASS { &id OBJECT IDENTIFIER UNIQUE, &Type } WITH SYNTAX { &Type IDENTIFIED BY &id }
+ObjSet MY ::= { { INTEGER IDENTIFIED BY {1 2} } }
+S ::= SEQUENCE { a [1] INSTANCE OF MY ({ObjSet}), b INSTANCE OF MY OPTIONAL }
+S3 ::= SEQUENCE { a [1] EXPLICIT INSTANCE OF MY ({ObjSet}), c INTEGER }
+END''').M
+        inst = {'type-id': (1, 2), 'value': ('INTEGER', 5)}
+        for T, v, e in ((n.S, {'a': inst}, '300aa10806012aa003020105'),
+                        (n.S3, {'a': inst, 'c': 1}, '300fa10a280806012aa003020105020101')):
+            self.assertEqual(T.to_ber(v), bytes.fromhex(e))
+            T.from_ber(bytes.fromhex(e))
+            self.assertEqual(T.get_val(), v)
+        # X.682 A.3: several constraints are all applied to the components
+        # WNG: as for class fields, only the 1st table constraint is compiled
+        _compile('''M DEFINITIONS IMPLICIT TAGS ::= BEGIN
+MY ::= CLASS { &id OBJECT IDENTIFIER UNIQUE, &Type } WITH SYNTAX { &Type IDENTIFIED BY &id }
+A MY ::= { { INTEGER IDENTIFIED BY {1 2} } | { BOOLEAN IDENTIFIED BY {1 3} } }
+B MY ::= { { INTEGER IDENTIFIED BY {1 2} } | { NULL IDENTIFIED BY {1 4} } }
+T2 ::= INSTANCE OF MY ({A})({B})
+END''')
+        for Comp in GLOBAL.MOD['M']['T2'].get_cont().values():
+            self.assertEqual([[r['id'] for r in c['tab'].get_val()['root']]
+                              for c in Comp._const if c['type'] == 'TABLE'],
+                             [[[1, 2], [1, 3]], [[1, 2], [1, 4]]])
+        m.T.from_ber(bytes.fromhex('280806012aa003020105'))
+        self.assertEqual(m.T.get_val(), {'type-id': (1, 2), 'value': ('INTEGER', 5)})

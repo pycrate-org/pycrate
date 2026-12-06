@@ -478,9 +478,16 @@ class PycrateGenerator(_Generator):
             InstSeq = Obj.get_typeref()
             if hasattr(Obj, '_pyname'):
                 InstSeq._pyname = Obj._pyname
-            self.gen_type(InstSeq)
-            if Obj._const:
+            # the tag, which replaces or precedes the UNIVERSAL 8 one, and the
+            # flags of a component (e.g. OPTIONAL) are those of Obj
+            InstSeq._tag   = Obj._tag
+            InstSeq._flag  = Obj._flag
+            InstSeq._group = Obj._group
+            self.gen_type(InstSeq, compts)
+            if [c for c in Obj._const if c['type'] != CONST_TABLE]:
                 # TODO
+                # the simple table constraint is applied to the components
+                # of InstSeq
                 assert()
             self.wrl('{0}.TAG = 8'.format(InstSeq._pyname))
             self._all_.append(InstSeq._pyname)
