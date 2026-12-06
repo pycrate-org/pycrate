@@ -4585,6 +4585,14 @@ class ASN1Obj(object):
         const['keys'] = []
         # TODO
         logger.info('{0}.{1}, unprocessed PATTERN constraint'.format(GLOBAL.COMP['NS']['mod'], self.fullname()))
+        # the pattern is either a character string or a value reference
+        text = const['text'][7:].strip()
+        if text[0:1] == '"':
+            rest, val = extract_charstr(text)
+        else:
+            m = re.match(_RE_IDENT, text)
+            rest = text[m.end():].strip() if m else ''
+        self._parse_const_rest(const_index, rest)
     
     def _parse_const_property(self, const):
         const_index = len(self._const)
@@ -4671,6 +4679,18 @@ class ASN1Obj(object):
         const['exc'] = None
         # TODO
         logger.info('{0}.{1}, unprocessed CONSTRAINED BY constraint'.format(GLOBAL.COMP['NS']['mod'], self.fullname()))
+        rest, val = extract_curlybrack(const['text'][14:])
+        if val is not None:
+            self._parse_const_rest(const_index, rest)
+    
+    def _parse_const_rest(self, const_index, rest):
+        # parses the text remaining after an unprocessed constraint, which can
+        # be intersected with another constraint
+        if rest[0:1] == '^':
+            self._parse_const_inter(const_index, rest[1:].lstrip())
+        elif rest and not SYNT_RE_CONST_EXT.match(rest):
+            logger.warning('{0}.{1}, remaining text after constraint, {2}'\
+                           .format(GLOBAL.COMP['NS']['mod'], self.fullname(), rest))
     
     
     #--------------------------------------------------------------------------#
