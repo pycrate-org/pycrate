@@ -2817,7 +2817,10 @@ class ASN1Obj(object):
                     path_full = path_root[:1-len(path_cur)] + path[2:]
                 else:
                     path_full = path_root + path[2:]
-                GLOBAL.COMP['NS']['setpar'].append(path_full)
+                # keep track of the domain and index of the value within the
+                # dispatched set, and of the depth of the referrer inside it
+                GLOBAL.COMP['NS']['setpar'].append( (path_full, path[0], path[1],
+                                                     len(path)-2) )
             else:
                 if path_cur:
                     path_full = path_root[:1-len(path_cur)] + path
@@ -6451,11 +6454,12 @@ class ASN1Obj(object):
                         # whereas a set of values does not (X.680 51.3.3, 52.4)
                         objval = {'root': objval['root'], 'ext': None}
                     if objval['root']:
-                        self.__parse_set_insert(val[dom], objval['root'], dom)
+                        self.__parse_set_insert(val[dom], objval['root'], dom, 'root')
                     if objval['ext'] is not None:
                         if val['ext'] is None:
                             val['ext'] = []
-                        self.__parse_set_insert(val['ext'], objval['ext'], 'ext')
+                        self.__parse_set_insert(val['ext'], objval['ext'], 'ext', 'ext')
+                    GLOBAL.COMP['NS']['setpar'] = []
                     #
                     # 3.4.5) transfer references from ObjProxy to self
                     # WNG: in case the set is only a typeref, we don't want to
@@ -6490,24 +6494,22 @@ class ASN1Obj(object):
                   '{0}: set identifier {1}, type mismatch, {2} instead of {3!r}'\
                   .format(self.fullname(), ident, obj._type, type_exp)))
     
-    def __parse_set_insert(self, val, objval, dom):
-        # In case of parameter pass-through, referrers re-indexing may be required
-        # 1) get all values that are an ASN1RefSet referring to a formal parameter
-        ref = [v for v in objval if isinstance(v, ASN1RefSet) and \
-                                    isinstance(v.called, ASN1RefParam)]
-        assert( len(ref) == len(GLOBAL.COMP['NS']['setpar']) )
+    def __parse_set_insert(self, val, objval, dom, dom_src):
+        # In case of parameter pass-through, referrers re-indexing may be required:
+        # each referrer points to a value (or inside a value) of objval, which
+        # is in the domain dom_src of the dispatched set
+        setpar = [sp for sp in GLOBAL.COMP['NS']['setpar'] if sp[1] == dom_src]
         #
-        # 2) insert all values  1 by 1 from objval into val (self)
+        # insert all values 1 by 1 from objval into val (self)
         # and rewrite the root / ext domain and indexing into the val set
-        for v in objval:
+        for ind, v in enumerate(objval):
             # deduplicate values within v
             if v not in val:
                 val.append(v)
-                if v in ref:
-                    ind = ref.index(v)
-                    GLOBAL.COMP['NS']['setpar'][ind][-2] = dom
-                    GLOBAL.COMP['NS']['setpar'][ind][-1] = len(val)-1
-        GLOBAL.COMP['NS']['setpar'] = []
+                for path, _, ind_src, depth in setpar:
+                    if ind_src == ind:
+                        path[-2-depth] = dom
+                        path[-1-depth] = len(val)-1
     
     def _parse_value_or_range(self, text):
         # check for the range marker ".."
