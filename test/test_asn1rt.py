@@ -3471,6 +3471,29 @@ END''', 'Test-Asn1rt-Real-Minmax')
             assert()
 
 
+def test_ber_real_invalid():
+    # REAL contents forbidden by X.690 8.5 (#227)
+    Mod = _load_ber_mod()
+    RE = Mod['RE']
+    for buf in ('0903b00001', '09058302000001', '09058302ffff01', '0903800000',
+                '09024000', '090180', '09028300'):
+        _ber_dec_err(RE, buf)
+    assert( _ber_dec(RE, '0906830201000001') == (1, 2, 256) )
+    # complete contents are accepted when disabling DEC_REAL_STRICT, but
+    # neither a reserved base nor truncated ones
+    from pycrate_asn1rt.codecs import ASN1CodecBER
+    assert( ASN1CodecBER.DEC_REAL_STRICT is True )
+    ASN1CodecBER.DEC_REAL_STRICT = False
+    try:
+        for buf, val in (('09058302000001', (1, 2, 0)), ('09058302ffff01', (1, 2, -1)),
+                         ('0903800000', (0, 2, 0)), ('09024000', (1, None, None))):
+            assert( _ber_dec(RE, buf) == val )
+        for buf in ('0903b00001', '090180', '09028300'):
+            _ber_dec_err(RE, buf)
+    finally:
+        ASN1CodecBER.DEC_REAL_STRICT = True
+
+
 def test_perf_asn1rt():
     
     _load_rt_base()

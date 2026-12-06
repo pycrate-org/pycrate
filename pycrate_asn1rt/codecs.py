@@ -1087,6 +1087,15 @@ class ASN1CodecBER(ASN1Codec):
     #DEC_REALNULL = (0, 10, 1)
     DEC_REALNULL = (0, 2, 0)
     
+    # make the decoder reject REAL contents octets that are complete but
+    # forbidden: a special value followed by further octets (X.690 8.5.9),
+    # a binary encoding with a zero mantissa (X.690 8.5.2), or with an
+    # exponent in the long form starting with 9 bits all 0 or all 1
+    # (X.690 8.5.7.4 d)
+    # DEC_REAL_STRICT = False makes the decoder accept them
+    # This applies to PER and OER too, which hold the same contents octets.
+    DEC_REAL_STRICT = True
+    
     # force the encoder to a given Number Representation for REAL base 10 encoding
     # NR 1, 2 or 3 are possible
     # CER and DER require NR 3
