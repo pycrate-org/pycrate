@@ -2234,7 +2234,9 @@ class ASN1Obj(object):
                     self._cont  = tr._cont
                     self._root  = tr._root
                     self._ext   = tr._ext
-                    self._const = tr._const
+                    # copy the list of constraints, to not share it with the
+                    # parameterized type and its other instances
+                    self._const = list(tr._const) if tr._const is not None else None
                     #self._const = tr.get_const()
                     self._val   = tr._val
                     #
@@ -2287,7 +2289,9 @@ class ASN1Obj(object):
                     self._cont  = tr._cont
                     self._root  = tr._root
                     self._ext   = tr._ext
-                    self._const = tr._const
+                    # copy the list of constraints, to not share it with the
+                    # parameterized type and its other instances
+                    self._const = list(tr._const) if tr._const is not None else None
                     #self._const = tr.get_const()
                     self._val   = tr._val
                     #
@@ -2981,7 +2985,8 @@ class ASN1Obj(object):
                 if not cloned:
                     NewObj = NewObj.copy()
                     cloned = True
-                NewObj._const = NewObj._const[:]
+            # never extend a list of constraints shared with another object
+            NewObj._const = NewObj._const[:]
             for const in reversed(OldObj._const):
                 # in case of table constraint, need to regenerate ClassRef
                 if ClassRef is not None and const['type'] == CONST_TABLE:
