@@ -4532,3 +4532,16 @@ def test_per_frag_utf8():
         buf = getattr(U, enc)()
         getattr(U, dec)(buf)
         assert( U._val == val ), (enc, dec)
+
+
+def test_typeref_shared_module_name():
+    # TCAP_MAP and TCAP_CAP both define the TCAPMessages module: loading the latter
+    # replaces GLOBAL.MOD['TCAPMessages'], which must not change the typeref of
+    # objects from the former
+    from pycrate_asn1dir import TCAP_MAP
+    from pycrate_asn1dir import TCAP_CAP
+    M = _dir_obj(TCAP_MAP, 'TCAP-MAP-Messages', 'TCAP-MAP-Message')
+    TCMsg = _dir_obj(TCAP_MAP, 'TCAPMessages', 'TCMessage')
+    assert( GLOBAL.MOD['TCAPMessages']['TCMessage'] is not TCMsg )
+    assert( M.get_typeref() is M._tr is TCMsg )
+    assert( M.get_typeref_list()[0] is TCMsg )

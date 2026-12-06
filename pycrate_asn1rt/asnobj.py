@@ -659,6 +659,11 @@ class ASN1Obj(Element):
         """
         if self._typeref is None:
             return None
+        elif self._tr is not None:
+            # resolved at init time within the object's own specification, whereas
+            # the ASN1Ref lookup goes through GLOBAL, where a specification loaded
+            # later may have replaced a module with the same name
+            return self._tr
         else:
             return self._typeref.get()
     
@@ -670,7 +675,7 @@ class ASN1Obj(Element):
         """
         tl, obj = [], self
         while obj._typeref is not None:
-            par = obj._typeref.get()
+            par = obj.get_typeref()
             if par is None:
                 # something went wrong
                 break
@@ -685,7 +690,7 @@ class ASN1Obj(Element):
         """
         tl, obj = [], self
         while obj._typeref is not None:
-            par = obj._typeref.get()
+            par = obj.get_typeref()
             if par is None:
                 # something went wrong
                 break
