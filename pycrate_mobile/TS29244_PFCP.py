@@ -3421,7 +3421,8 @@ class NodeReportType(Envelope):
 # IE Type: 103
 class RemoteGTPUPeer(Envelope):
     _GEN = (
-        Uint('spare', bl=4),
+        Uint('spare', bl=3),
+        Uint('RTS', bl=1),
         Uint('NI', bl=1),
         Uint('DI', bl=1),
         Uint('V4', bl=1),
@@ -3430,6 +3431,7 @@ class RemoteGTPUPeer(Envelope):
         IPAddr('IPv6Addr', bl=128),
         _LU16V('DestinationInterface'),
         _LU16V('NetworkInstance'),
+        Uint32('RecoveryTimestamp'),
         Buf('ext', val=b'', rep=REPR_HEX)
         )
     
@@ -3439,6 +3441,7 @@ class RemoteGTPUPeer(Envelope):
         self['IPv6Addr'].set_transauto(lambda: False if self['V6'].get_val() else True)
         self['DestinationInterface'].set_transauto(lambda: False if self['DI'].get_val() else True)
         self['NetworkInstance'].set_transauto(lambda: False if self['NI'].get_val() else True)
+        self['RecoveryTimestamp'].set_transauto(lambda: False if self['RTS'].get_val() else True)
 
 
 #------------------------------------------------------------------------------#
