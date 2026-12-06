@@ -542,10 +542,12 @@ def clean_text(text=''):
     text = text.replace('\t', ' ')
     # remove duplicated CR
     text = re.sub('\n{2,}', '\n', text)
-    # remove duplicated spaces
-    text = re.sub(' {2,}', ' ', text)
+    # remove duplicated spaces, except within cstrings
+    parts = re.split(r'("(?:[^"]|"")*")', text)
+    for i in range(0, len(parts), 2):
+        parts[i] = re.sub(' {2,}', ' ', parts[i])
     #
-    return text
+    return ''.join(parts)
 
 
 def search_top_lvl_sep(text='', sep=','):
@@ -718,7 +720,7 @@ def extract_charstr(text=''):
                 # no end-of-charstr found
                 return text, None
             else:
-                return '', re.subn(r'\s{0,}\n\s{0,}', '', text[1:-1])[0]
+                return '', re.subn(r'\s{0,}\n\s{0,}', '', text[1:-1])[0].replace('""', '"')
         
         # 2) finding a double-quote
         if text[cur:1+cur] == '"':
@@ -735,7 +737,7 @@ def extract_charstr(text=''):
                     else:
                         # end of charstr
                         return text[1+cur:].strip(), \
-                               re.subn(r'\s{0,}\n\s{0,}', '', text[1:cur])[0]
+                               re.subn(r'\s{0,}\n\s{0,}', '', text[1:cur])[0].replace('""', '"')
             else:
                 # 2.2) escape cursor not set
                 if text[1+cur:2+cur] == '"':
@@ -744,7 +746,7 @@ def extract_charstr(text=''):
                 else:
                     # end of charstr
                     return text[1+cur:].strip(), \
-                           re.subn(r'\s{0,}\n\s{0,}', '', text[1:cur])[0]
+                           re.subn(r'\s{0,}\n\s{0,}', '', text[1:cur])[0].replace('""', '"')
 
 
 def extract_multi(text=''):
