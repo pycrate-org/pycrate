@@ -3231,6 +3231,31 @@ def test_ber_bool_len():
         _ber_dec_err(Mod['BO'], buf)
 
 
+def test_ber_int_minimal():
+    # non-minimal INTEGER and ENUMERATED encodings (#118)
+    Mod = _load_ber_mod()
+    IN, EN = Mod['IN'], Mod['EN']
+    for buf, val in (('020100', 0), ('020180', -128), ('02020080', 128), ('0202ff7f', -129)):
+        assert( _ber_dec(IN, buf) == val )
+    for buf in ('02020000', '0202ff80', '0203ffff80', '0202007f', '0200'):
+        _ber_dec_err(IN, buf)
+    assert( _ber_dec(EN, '0a0101') == 'one' )
+    for buf in ('0a020001', '0a00'):
+        _ber_dec_err(EN, buf)
+    # they are accepted when disabling DEC_INT_STRICT
+    from pycrate_asn1rt.codecs import ASN1CodecBER
+    assert( ASN1CodecBER.DEC_INT_STRICT is True )
+    ASN1CodecBER.DEC_INT_STRICT = False
+    try:
+        for buf, val in (('02020000', 0), ('0202ff80', -128), ('0203ffff80', -128), ('0202007f', 127)):
+            assert( _ber_dec(IN, buf) == val )
+        assert( _ber_dec(EN, '0a020001') == 'one' )
+        for Obj, buf in ((IN, '0200'), (EN, '0a00')):
+            _ber_dec_err(Obj, buf)
+    finally:
+        ASN1CodecBER.DEC_INT_STRICT = True
+
+
 def test_perf_asn1rt():
     
     _load_rt_base()
