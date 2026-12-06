@@ -984,7 +984,7 @@ class ASN1Obj(object):
         #
         # 1) initialize the iterative process
         refchain = [self.get_typeref()]
-        if self.fullname() == refchain[0].fullname():
+        if refchain[0] is self:
             raise(ASN1ProcTextErr('{0}: self type reference'\
                   .format(self.fullname())))
         #
