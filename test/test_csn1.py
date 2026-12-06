@@ -767,6 +767,20 @@ def test_csn1dir_container_repetition_pd():
         assert( o.to_bytes() == unhexlify('01a5225a5b00') )
 
 
+def test_csn1dir_mua2_n_pairs():
+    # issue #233: TS 44.060 12.48a.6, the RTTI Uplink TBF Assignment struct uses N_PAIRS
+    from pycrate_core.charpy import Charpy
+    from pycrate_csn1dir.multiple_uplink_assignment_2_ie import multiple_uplink_assignment_2_ie
+    bits = '01010001000101001010010000101011100100010'
+    char = Charpy()
+    char.set_uint(int(bits, 2), len(bits))
+    o = multiple_uplink_assignment_2_ie.clone()
+    o.from_bytes(char)
+    assert( char.len_bit() == 0 )
+    assert( o.get_val()[7][4] == [['1', 0, [['0'], 1, 9, ['0'], ['0'], ['0'], ['0'], 1, ['0'], ['1', 3, ['1', 1], ['0']]]]] )
+    assert( o.bin() == bits )
+
+
 def test_perf_csn1():
     
     print('[+] CSN.1 MS network capability decoding and re-encoding')
