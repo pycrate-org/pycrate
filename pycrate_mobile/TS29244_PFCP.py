@@ -5474,7 +5474,7 @@ class PFCPHdr(Envelope):
         Alt('MPSel', GEN={
             0 : Uint8('spare'),
             1 : Envelope('MP', GEN=(
-                    Uint('MsgPriority', bl=4, dic={0:'lowest priority', 15:'highest priority'}),
+                    Uint('MsgPriority', bl=4, dic={0:'highest priority', 15:'lowest priority'}),
                     Uint('spare', bl=4)
                     ))},
             sel=lambda self: self.get_env()['MP'].get_val()
