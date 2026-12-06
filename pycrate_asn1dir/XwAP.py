@@ -1314,19 +1314,19 @@ class XwAP_IEs:
     __AllocationAndRetentionPriority_iE_Extensions__item_ = SEQ(name='_item_', mode=MODE_TYPE, typeref=ASN1RefType(('XwAP-Containers', 'ProtocolExtensionField')))
     ___AllocationAndRetentionPriority_iE_Extensions__item__id = INT(name='id', mode=MODE_TYPE, tag=(0, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('XwAP-Containers', 'XWAP-PROTOCOL-EXTENSION'), ['id']))
     ____AllocationAndRetentionPriority_iE_Extensions__item__id_tab = CLASS(name='_tab_XWAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('XwAP-Containers', 'XWAP-PROTOCOL-EXTENSION')))
-    ____AllocationAndRetentionPriority_iE_Extensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____AllocationAndRetentionPriority_iE_Extensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___AllocationAndRetentionPriority_iE_Extensions__item__id._const_tab = ____AllocationAndRetentionPriority_iE_Extensions__item__id_tab
     ___AllocationAndRetentionPriority_iE_Extensions__item__id._const_tab_at = None
     ___AllocationAndRetentionPriority_iE_Extensions__item__id._const_tab_id = 'id'
     ___AllocationAndRetentionPriority_iE_Extensions__item__criticality = ENUM(name='criticality', mode=MODE_TYPE, tag=(1, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('XwAP-Containers', 'XWAP-PROTOCOL-EXTENSION'), ['criticality']))
     ____AllocationAndRetentionPriority_iE_Extensions__item__criticality_tab = CLASS(name='_tab_XWAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('XwAP-Containers', 'XWAP-PROTOCOL-EXTENSION')))
-    ____AllocationAndRetentionPriority_iE_Extensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____AllocationAndRetentionPriority_iE_Extensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___AllocationAndRetentionPriority_iE_Extensions__item__criticality._const_tab = ____AllocationAndRetentionPriority_iE_Extensions__item__criticality_tab
     ___AllocationAndRetentionPriority_iE_Extensions__item__criticality._const_tab_at = ('..', 'id')
     ___AllocationAndRetentionPriority_iE_Extensions__item__criticality._const_tab_id = 'criticality'
     ___AllocationAndRetentionPriority_iE_Extensions__item__extensionValue = OPEN(name='extensionValue', mode=MODE_TYPE, tag=(2, TAG_CONTEXT_SPEC, TAG_EXPLICIT), typeref=ASN1RefClassField(('XwAP-Containers', 'XWAP-PROTOCOL-EXTENSION'), ['Extension']))
     ____AllocationAndRetentionPriority_iE_Extensions__item__extensionValue_tab = CLASS(name='_tab_XWAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('XwAP-Containers', 'XWAP-PROTOCOL-EXTENSION')))
-    ____AllocationAndRetentionPriority_iE_Extensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____AllocationAndRetentionPriority_iE_Extensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___AllocationAndRetentionPriority_iE_Extensions__item__extensionValue._const_tab = ____AllocationAndRetentionPriority_iE_Extensions__item__extensionValue_tab
     ___AllocationAndRetentionPriority_iE_Extensions__item__extensionValue._const_tab_at = ('..', 'id')
     ___AllocationAndRetentionPriority_iE_Extensions__item__extensionValue._const_tab_id = 'Extension'
@@ -1357,19 +1357,19 @@ class XwAP_IEs:
     __AvailableChUtilization_iE_Extensions__item_ = SEQ(name='_item_', mode=MODE_TYPE, typeref=ASN1RefType(('XwAP-Containers', 'ProtocolExtensionField')))
     ___AvailableChUtilization_iE_Extensions__item__id = INT(name='id', mode=MODE_TYPE, tag=(0, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('XwAP-Containers', 'XWAP-PROTOCOL-EXTENSION'), ['id']))
     ____AvailableChUtilization_iE_Extensions__item__id_tab = CLASS(name='_tab_XWAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('XwAP-Containers', 'XWAP-PROTOCOL-EXTENSION')))
-    ____AvailableChUtilization_iE_Extensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____AvailableChUtilization_iE_Extensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___AvailableChUtilization_iE_Extensions__item__id._const_tab = ____AvailableChUtilization_iE_Extensions__item__id_tab
     ___AvailableChUtilization_iE_Extensions__item__id._const_tab_at = None
     ___AvailableChUtilization_iE_Extensions__item__id._const_tab_id = 'id'
     ___AvailableChUtilization_iE_Extensions__item__criticality = ENUM(name='criticality', mode=MODE_TYPE, tag=(1, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('XwAP-Containers', 'XWAP-PROTOCOL-EXTENSION'), ['criticality']))
     ____AvailableChUtilization_iE_Extensions__item__criticality_tab = CLASS(name='_tab_XWAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('XwAP-Containers', 'XWAP-PROTOCOL-EXTENSION')))
-    ____AvailableChUtilization_iE_Extensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____AvailableChUtilization_iE_Extensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___AvailableChUtilization_iE_Extensions__item__criticality._const_tab = ____AvailableChUtilization_iE_Extensions__item__criticality_tab
     ___AvailableChUtilization_iE_Extensions__item__criticality._const_tab_at = ('..', 'id')
     ___AvailableChUtilization_iE_Extensions__item__criticality._const_tab_id = 'criticality'
     ___AvailableChUtilization_iE_Extensions__item__extensionValue = OPEN(name='extensionValue', mode=MODE_TYPE, tag=(2, TAG_CONTEXT_SPEC, TAG_EXPLICIT), typeref=ASN1RefClassField(('XwAP-Containers', 'XWAP-PROTOCOL-EXTENSION'), ['Extension']))
     ____AvailableChUtilization_iE_Extensions__item__extensionValue_tab = CLASS(name='_tab_XWAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('XwAP-Containers', 'XWAP-PROTOCOL-EXTENSION')))
-    ____AvailableChUtilization_iE_Extensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____AvailableChUtilization_iE_Extensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___AvailableChUtilization_iE_Extensions__item__extensionValue._const_tab = ____AvailableChUtilization_iE_Extensions__item__extensionValue_tab
     ___AvailableChUtilization_iE_Extensions__item__extensionValue._const_tab_at = ('..', 'id')
     ___AvailableChUtilization_iE_Extensions__item__extensionValue._const_tab_id = 'Extension'
@@ -1407,19 +1407,19 @@ class XwAP_IEs:
     __BSSLoad_iE_Extensions__item_ = SEQ(name='_item_', mode=MODE_TYPE, typeref=ASN1RefType(('XwAP-Containers', 'ProtocolExtensionField')))
     ___BSSLoad_iE_Extensions__item__id = INT(name='id', mode=MODE_TYPE, tag=(0, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('XwAP-Containers', 'XWAP-PROTOCOL-EXTENSION'), ['id']))
     ____BSSLoad_iE_Extensions__item__id_tab = CLASS(name='_tab_XWAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('XwAP-Containers', 'XWAP-PROTOCOL-EXTENSION')))
-    ____BSSLoad_iE_Extensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____BSSLoad_iE_Extensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___BSSLoad_iE_Extensions__item__id._const_tab = ____BSSLoad_iE_Extensions__item__id_tab
     ___BSSLoad_iE_Extensions__item__id._const_tab_at = None
     ___BSSLoad_iE_Extensions__item__id._const_tab_id = 'id'
     ___BSSLoad_iE_Extensions__item__criticality = ENUM(name='criticality', mode=MODE_TYPE, tag=(1, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('XwAP-Containers', 'XWAP-PROTOCOL-EXTENSION'), ['criticality']))
     ____BSSLoad_iE_Extensions__item__criticality_tab = CLASS(name='_tab_XWAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('XwAP-Containers', 'XWAP-PROTOCOL-EXTENSION')))
-    ____BSSLoad_iE_Extensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____BSSLoad_iE_Extensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___BSSLoad_iE_Extensions__item__criticality._const_tab = ____BSSLoad_iE_Extensions__item__criticality_tab
     ___BSSLoad_iE_Extensions__item__criticality._const_tab_at = ('..', 'id')
     ___BSSLoad_iE_Extensions__item__criticality._const_tab_id = 'criticality'
     ___BSSLoad_iE_Extensions__item__extensionValue = OPEN(name='extensionValue', mode=MODE_TYPE, tag=(2, TAG_CONTEXT_SPEC, TAG_EXPLICIT), typeref=ASN1RefClassField(('XwAP-Containers', 'XWAP-PROTOCOL-EXTENSION'), ['Extension']))
     ____BSSLoad_iE_Extensions__item__extensionValue_tab = CLASS(name='_tab_XWAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('XwAP-Containers', 'XWAP-PROTOCOL-EXTENSION')))
-    ____BSSLoad_iE_Extensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____BSSLoad_iE_Extensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___BSSLoad_iE_Extensions__item__extensionValue._const_tab = ____BSSLoad_iE_Extensions__item__extensionValue_tab
     ___BSSLoad_iE_Extensions__item__extensionValue._const_tab_at = ('..', 'id')
     ___BSSLoad_iE_Extensions__item__extensionValue._const_tab_id = 'Extension'
@@ -1453,19 +1453,19 @@ class XwAP_IEs:
     __BSS_Item_iE_Extensions__item_ = SEQ(name='_item_', mode=MODE_TYPE, typeref=ASN1RefType(('XwAP-Containers', 'ProtocolExtensionField')))
     ___BSS_Item_iE_Extensions__item__id = INT(name='id', mode=MODE_TYPE, tag=(0, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('XwAP-Containers', 'XWAP-PROTOCOL-EXTENSION'), ['id']))
     ____BSS_Item_iE_Extensions__item__id_tab = CLASS(name='_tab_XWAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('XwAP-Containers', 'XWAP-PROTOCOL-EXTENSION')))
-    ____BSS_Item_iE_Extensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____BSS_Item_iE_Extensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___BSS_Item_iE_Extensions__item__id._const_tab = ____BSS_Item_iE_Extensions__item__id_tab
     ___BSS_Item_iE_Extensions__item__id._const_tab_at = None
     ___BSS_Item_iE_Extensions__item__id._const_tab_id = 'id'
     ___BSS_Item_iE_Extensions__item__criticality = ENUM(name='criticality', mode=MODE_TYPE, tag=(1, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('XwAP-Containers', 'XWAP-PROTOCOL-EXTENSION'), ['criticality']))
     ____BSS_Item_iE_Extensions__item__criticality_tab = CLASS(name='_tab_XWAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('XwAP-Containers', 'XWAP-PROTOCOL-EXTENSION')))
-    ____BSS_Item_iE_Extensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____BSS_Item_iE_Extensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___BSS_Item_iE_Extensions__item__criticality._const_tab = ____BSS_Item_iE_Extensions__item__criticality_tab
     ___BSS_Item_iE_Extensions__item__criticality._const_tab_at = ('..', 'id')
     ___BSS_Item_iE_Extensions__item__criticality._const_tab_id = 'criticality'
     ___BSS_Item_iE_Extensions__item__extensionValue = OPEN(name='extensionValue', mode=MODE_TYPE, tag=(2, TAG_CONTEXT_SPEC, TAG_EXPLICIT), typeref=ASN1RefClassField(('XwAP-Containers', 'XWAP-PROTOCOL-EXTENSION'), ['Extension']))
     ____BSS_Item_iE_Extensions__item__extensionValue_tab = CLASS(name='_tab_XWAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('XwAP-Containers', 'XWAP-PROTOCOL-EXTENSION')))
-    ____BSS_Item_iE_Extensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____BSS_Item_iE_Extensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___BSS_Item_iE_Extensions__item__extensionValue._const_tab = ____BSS_Item_iE_Extensions__item__extensionValue_tab
     ___BSS_Item_iE_Extensions__item__extensionValue._const_tab_at = ('..', 'id')
     ___BSS_Item_iE_Extensions__item__extensionValue._const_tab_id = 'Extension'
@@ -1497,7 +1497,7 @@ class XwAP_IEs:
     __BSSMeasurementResult_List__item__id = INT(name='id', mode=MODE_TYPE, tag=(0, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('XwAP-Containers', 'XWAP-PROTOCOL-IES'), ['id']))
     ___BSSMeasurementResult_List__item__id_tab = CLASS(name='_tab_XWAP-PROTOCOL-IES', mode=MODE_SET, typeref=ASN1RefType(('XwAP-Containers', 'XWAP-PROTOCOL-IES')))
     ____BSSMeasurementResult_List__item__id_tab_val_Value_0 = SEQ(name='Value', mode=MODE_TYPE, typeref=ASN1RefType(('XwAP-IEs', 'BSSMeasurementResult-Item')))
-    ___BSSMeasurementResult_List__item__id_tab._val = ASN1Set(rv=[dict([('id', 0), ('criticality', 'ignore'), ('Value', ____BSSMeasurementResult_List__item__id_tab_val_Value_0), ('presence', 'mandatory')])], rr=[], ev=None, er=[])
+    ___BSSMeasurementResult_List__item__id_tab._val = ASN1Set(rv=[dict([('id', 0), ('criticality', 'ignore'), ('Value', ____BSSMeasurementResult_List__item__id_tab_val_Value_0), ('presence', 'mandatory')])], rr=[], ev=[], er=[])
     __BSSMeasurementResult_List__item__id._const_tab = ___BSSMeasurementResult_List__item__id_tab
     __BSSMeasurementResult_List__item__id._const_tab_at = None
     __BSSMeasurementResult_List__item__id._const_tab_id = 'id'
@@ -1533,19 +1533,19 @@ class XwAP_IEs:
     __BSSMeasurementResult_Item_iE_Extensions__item_ = SEQ(name='_item_', mode=MODE_TYPE, typeref=ASN1RefType(('XwAP-Containers', 'ProtocolExtensionField')))
     ___BSSMeasurementResult_Item_iE_Extensions__item__id = INT(name='id', mode=MODE_TYPE, tag=(0, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('XwAP-Containers', 'XWAP-PROTOCOL-EXTENSION'), ['id']))
     ____BSSMeasurementResult_Item_iE_Extensions__item__id_tab = CLASS(name='_tab_XWAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('XwAP-Containers', 'XWAP-PROTOCOL-EXTENSION')))
-    ____BSSMeasurementResult_Item_iE_Extensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____BSSMeasurementResult_Item_iE_Extensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___BSSMeasurementResult_Item_iE_Extensions__item__id._const_tab = ____BSSMeasurementResult_Item_iE_Extensions__item__id_tab
     ___BSSMeasurementResult_Item_iE_Extensions__item__id._const_tab_at = None
     ___BSSMeasurementResult_Item_iE_Extensions__item__id._const_tab_id = 'id'
     ___BSSMeasurementResult_Item_iE_Extensions__item__criticality = ENUM(name='criticality', mode=MODE_TYPE, tag=(1, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('XwAP-Containers', 'XWAP-PROTOCOL-EXTENSION'), ['criticality']))
     ____BSSMeasurementResult_Item_iE_Extensions__item__criticality_tab = CLASS(name='_tab_XWAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('XwAP-Containers', 'XWAP-PROTOCOL-EXTENSION')))
-    ____BSSMeasurementResult_Item_iE_Extensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____BSSMeasurementResult_Item_iE_Extensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___BSSMeasurementResult_Item_iE_Extensions__item__criticality._const_tab = ____BSSMeasurementResult_Item_iE_Extensions__item__criticality_tab
     ___BSSMeasurementResult_Item_iE_Extensions__item__criticality._const_tab_at = ('..', 'id')
     ___BSSMeasurementResult_Item_iE_Extensions__item__criticality._const_tab_id = 'criticality'
     ___BSSMeasurementResult_Item_iE_Extensions__item__extensionValue = OPEN(name='extensionValue', mode=MODE_TYPE, tag=(2, TAG_CONTEXT_SPEC, TAG_EXPLICIT), typeref=ASN1RefClassField(('XwAP-Containers', 'XWAP-PROTOCOL-EXTENSION'), ['Extension']))
     ____BSSMeasurementResult_Item_iE_Extensions__item__extensionValue_tab = CLASS(name='_tab_XWAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('XwAP-Containers', 'XWAP-PROTOCOL-EXTENSION')))
-    ____BSSMeasurementResult_Item_iE_Extensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____BSSMeasurementResult_Item_iE_Extensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___BSSMeasurementResult_Item_iE_Extensions__item__extensionValue._const_tab = ____BSSMeasurementResult_Item_iE_Extensions__item__extensionValue_tab
     ___BSSMeasurementResult_Item_iE_Extensions__item__extensionValue._const_tab_at = ('..', 'id')
     ___BSSMeasurementResult_Item_iE_Extensions__item__extensionValue._const_tab_id = 'Extension'
@@ -1609,19 +1609,19 @@ class XwAP_IEs:
     __BSSToReport_Item_iE_Extensions__item_ = SEQ(name='_item_', mode=MODE_TYPE, typeref=ASN1RefType(('XwAP-Containers', 'ProtocolExtensionField')))
     ___BSSToReport_Item_iE_Extensions__item__id = INT(name='id', mode=MODE_TYPE, tag=(0, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('XwAP-Containers', 'XWAP-PROTOCOL-EXTENSION'), ['id']))
     ____BSSToReport_Item_iE_Extensions__item__id_tab = CLASS(name='_tab_XWAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('XwAP-Containers', 'XWAP-PROTOCOL-EXTENSION')))
-    ____BSSToReport_Item_iE_Extensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____BSSToReport_Item_iE_Extensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___BSSToReport_Item_iE_Extensions__item__id._const_tab = ____BSSToReport_Item_iE_Extensions__item__id_tab
     ___BSSToReport_Item_iE_Extensions__item__id._const_tab_at = None
     ___BSSToReport_Item_iE_Extensions__item__id._const_tab_id = 'id'
     ___BSSToReport_Item_iE_Extensions__item__criticality = ENUM(name='criticality', mode=MODE_TYPE, tag=(1, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('XwAP-Containers', 'XWAP-PROTOCOL-EXTENSION'), ['criticality']))
     ____BSSToReport_Item_iE_Extensions__item__criticality_tab = CLASS(name='_tab_XWAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('XwAP-Containers', 'XWAP-PROTOCOL-EXTENSION')))
-    ____BSSToReport_Item_iE_Extensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____BSSToReport_Item_iE_Extensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___BSSToReport_Item_iE_Extensions__item__criticality._const_tab = ____BSSToReport_Item_iE_Extensions__item__criticality_tab
     ___BSSToReport_Item_iE_Extensions__item__criticality._const_tab_at = ('..', 'id')
     ___BSSToReport_Item_iE_Extensions__item__criticality._const_tab_id = 'criticality'
     ___BSSToReport_Item_iE_Extensions__item__extensionValue = OPEN(name='extensionValue', mode=MODE_TYPE, tag=(2, TAG_CONTEXT_SPEC, TAG_EXPLICIT), typeref=ASN1RefClassField(('XwAP-Containers', 'XWAP-PROTOCOL-EXTENSION'), ['Extension']))
     ____BSSToReport_Item_iE_Extensions__item__extensionValue_tab = CLASS(name='_tab_XWAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('XwAP-Containers', 'XWAP-PROTOCOL-EXTENSION')))
-    ____BSSToReport_Item_iE_Extensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____BSSToReport_Item_iE_Extensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___BSSToReport_Item_iE_Extensions__item__extensionValue._const_tab = ____BSSToReport_Item_iE_Extensions__item__extensionValue_tab
     ___BSSToReport_Item_iE_Extensions__item__extensionValue._const_tab_at = ('..', 'id')
     ___BSSToReport_Item_iE_Extensions__item__extensionValue._const_tab_id = 'Extension'
@@ -1725,19 +1725,19 @@ class XwAP_IEs:
     __CompleteFailureCauseInformation_Item_iE_Extensions__item_ = SEQ(name='_item_', mode=MODE_TYPE, typeref=ASN1RefType(('XwAP-Containers', 'ProtocolExtensionField')))
     ___CompleteFailureCauseInformation_Item_iE_Extensions__item__id = INT(name='id', mode=MODE_TYPE, tag=(0, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('XwAP-Containers', 'XWAP-PROTOCOL-EXTENSION'), ['id']))
     ____CompleteFailureCauseInformation_Item_iE_Extensions__item__id_tab = CLASS(name='_tab_XWAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('XwAP-Containers', 'XWAP-PROTOCOL-EXTENSION')))
-    ____CompleteFailureCauseInformation_Item_iE_Extensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____CompleteFailureCauseInformation_Item_iE_Extensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___CompleteFailureCauseInformation_Item_iE_Extensions__item__id._const_tab = ____CompleteFailureCauseInformation_Item_iE_Extensions__item__id_tab
     ___CompleteFailureCauseInformation_Item_iE_Extensions__item__id._const_tab_at = None
     ___CompleteFailureCauseInformation_Item_iE_Extensions__item__id._const_tab_id = 'id'
     ___CompleteFailureCauseInformation_Item_iE_Extensions__item__criticality = ENUM(name='criticality', mode=MODE_TYPE, tag=(1, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('XwAP-Containers', 'XWAP-PROTOCOL-EXTENSION'), ['criticality']))
     ____CompleteFailureCauseInformation_Item_iE_Extensions__item__criticality_tab = CLASS(name='_tab_XWAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('XwAP-Containers', 'XWAP-PROTOCOL-EXTENSION')))
-    ____CompleteFailureCauseInformation_Item_iE_Extensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____CompleteFailureCauseInformation_Item_iE_Extensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___CompleteFailureCauseInformation_Item_iE_Extensions__item__criticality._const_tab = ____CompleteFailureCauseInformation_Item_iE_Extensions__item__criticality_tab
     ___CompleteFailureCauseInformation_Item_iE_Extensions__item__criticality._const_tab_at = ('..', 'id')
     ___CompleteFailureCauseInformation_Item_iE_Extensions__item__criticality._const_tab_id = 'criticality'
     ___CompleteFailureCauseInformation_Item_iE_Extensions__item__extensionValue = OPEN(name='extensionValue', mode=MODE_TYPE, tag=(2, TAG_CONTEXT_SPEC, TAG_EXPLICIT), typeref=ASN1RefClassField(('XwAP-Containers', 'XWAP-PROTOCOL-EXTENSION'), ['Extension']))
     ____CompleteFailureCauseInformation_Item_iE_Extensions__item__extensionValue_tab = CLASS(name='_tab_XWAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('XwAP-Containers', 'XWAP-PROTOCOL-EXTENSION')))
-    ____CompleteFailureCauseInformation_Item_iE_Extensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____CompleteFailureCauseInformation_Item_iE_Extensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___CompleteFailureCauseInformation_Item_iE_Extensions__item__extensionValue._const_tab = ____CompleteFailureCauseInformation_Item_iE_Extensions__item__extensionValue_tab
     ___CompleteFailureCauseInformation_Item_iE_Extensions__item__extensionValue._const_tab_at = ('..', 'id')
     ___CompleteFailureCauseInformation_Item_iE_Extensions__item__extensionValue._const_tab_id = 'Extension'
@@ -1770,19 +1770,19 @@ class XwAP_IEs:
     __CriticalityDiagnostics_iE_Extensions__item_ = SEQ(name='_item_', mode=MODE_TYPE, typeref=ASN1RefType(('XwAP-Containers', 'ProtocolExtensionField')))
     ___CriticalityDiagnostics_iE_Extensions__item__id = INT(name='id', mode=MODE_TYPE, tag=(0, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('XwAP-Containers', 'XWAP-PROTOCOL-EXTENSION'), ['id']))
     ____CriticalityDiagnostics_iE_Extensions__item__id_tab = CLASS(name='_tab_XWAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('XwAP-Containers', 'XWAP-PROTOCOL-EXTENSION')))
-    ____CriticalityDiagnostics_iE_Extensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____CriticalityDiagnostics_iE_Extensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___CriticalityDiagnostics_iE_Extensions__item__id._const_tab = ____CriticalityDiagnostics_iE_Extensions__item__id_tab
     ___CriticalityDiagnostics_iE_Extensions__item__id._const_tab_at = None
     ___CriticalityDiagnostics_iE_Extensions__item__id._const_tab_id = 'id'
     ___CriticalityDiagnostics_iE_Extensions__item__criticality = ENUM(name='criticality', mode=MODE_TYPE, tag=(1, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('XwAP-Containers', 'XWAP-PROTOCOL-EXTENSION'), ['criticality']))
     ____CriticalityDiagnostics_iE_Extensions__item__criticality_tab = CLASS(name='_tab_XWAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('XwAP-Containers', 'XWAP-PROTOCOL-EXTENSION')))
-    ____CriticalityDiagnostics_iE_Extensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____CriticalityDiagnostics_iE_Extensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___CriticalityDiagnostics_iE_Extensions__item__criticality._const_tab = ____CriticalityDiagnostics_iE_Extensions__item__criticality_tab
     ___CriticalityDiagnostics_iE_Extensions__item__criticality._const_tab_at = ('..', 'id')
     ___CriticalityDiagnostics_iE_Extensions__item__criticality._const_tab_id = 'criticality'
     ___CriticalityDiagnostics_iE_Extensions__item__extensionValue = OPEN(name='extensionValue', mode=MODE_TYPE, tag=(2, TAG_CONTEXT_SPEC, TAG_EXPLICIT), typeref=ASN1RefClassField(('XwAP-Containers', 'XWAP-PROTOCOL-EXTENSION'), ['Extension']))
     ____CriticalityDiagnostics_iE_Extensions__item__extensionValue_tab = CLASS(name='_tab_XWAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('XwAP-Containers', 'XWAP-PROTOCOL-EXTENSION')))
-    ____CriticalityDiagnostics_iE_Extensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____CriticalityDiagnostics_iE_Extensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___CriticalityDiagnostics_iE_Extensions__item__extensionValue._const_tab = ____CriticalityDiagnostics_iE_Extensions__item__extensionValue_tab
     ___CriticalityDiagnostics_iE_Extensions__item__extensionValue._const_tab_at = ('..', 'id')
     ___CriticalityDiagnostics_iE_Extensions__item__extensionValue._const_tab_id = 'Extension'
@@ -1822,19 +1822,19 @@ class XwAP_IEs:
     __CriticalityDiagnostics_IE_Item_iE_Extensions__item_ = SEQ(name='_item_', mode=MODE_TYPE, typeref=ASN1RefType(('XwAP-Containers', 'ProtocolExtensionField')))
     ___CriticalityDiagnostics_IE_Item_iE_Extensions__item__id = INT(name='id', mode=MODE_TYPE, tag=(0, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('XwAP-Containers', 'XWAP-PROTOCOL-EXTENSION'), ['id']))
     ____CriticalityDiagnostics_IE_Item_iE_Extensions__item__id_tab = CLASS(name='_tab_XWAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('XwAP-Containers', 'XWAP-PROTOCOL-EXTENSION')))
-    ____CriticalityDiagnostics_IE_Item_iE_Extensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____CriticalityDiagnostics_IE_Item_iE_Extensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___CriticalityDiagnostics_IE_Item_iE_Extensions__item__id._const_tab = ____CriticalityDiagnostics_IE_Item_iE_Extensions__item__id_tab
     ___CriticalityDiagnostics_IE_Item_iE_Extensions__item__id._const_tab_at = None
     ___CriticalityDiagnostics_IE_Item_iE_Extensions__item__id._const_tab_id = 'id'
     ___CriticalityDiagnostics_IE_Item_iE_Extensions__item__criticality = ENUM(name='criticality', mode=MODE_TYPE, tag=(1, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('XwAP-Containers', 'XWAP-PROTOCOL-EXTENSION'), ['criticality']))
     ____CriticalityDiagnostics_IE_Item_iE_Extensions__item__criticality_tab = CLASS(name='_tab_XWAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('XwAP-Containers', 'XWAP-PROTOCOL-EXTENSION')))
-    ____CriticalityDiagnostics_IE_Item_iE_Extensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____CriticalityDiagnostics_IE_Item_iE_Extensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___CriticalityDiagnostics_IE_Item_iE_Extensions__item__criticality._const_tab = ____CriticalityDiagnostics_IE_Item_iE_Extensions__item__criticality_tab
     ___CriticalityDiagnostics_IE_Item_iE_Extensions__item__criticality._const_tab_at = ('..', 'id')
     ___CriticalityDiagnostics_IE_Item_iE_Extensions__item__criticality._const_tab_id = 'criticality'
     ___CriticalityDiagnostics_IE_Item_iE_Extensions__item__extensionValue = OPEN(name='extensionValue', mode=MODE_TYPE, tag=(2, TAG_CONTEXT_SPEC, TAG_EXPLICIT), typeref=ASN1RefClassField(('XwAP-Containers', 'XWAP-PROTOCOL-EXTENSION'), ['Extension']))
     ____CriticalityDiagnostics_IE_Item_iE_Extensions__item__extensionValue_tab = CLASS(name='_tab_XWAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('XwAP-Containers', 'XWAP-PROTOCOL-EXTENSION')))
-    ____CriticalityDiagnostics_IE_Item_iE_Extensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____CriticalityDiagnostics_IE_Item_iE_Extensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___CriticalityDiagnostics_IE_Item_iE_Extensions__item__extensionValue._const_tab = ____CriticalityDiagnostics_IE_Item_iE_Extensions__item__extensionValue_tab
     ___CriticalityDiagnostics_IE_Item_iE_Extensions__item__extensionValue._const_tab_at = ('..', 'id')
     ___CriticalityDiagnostics_IE_Item_iE_Extensions__item__extensionValue._const_tab_id = 'Extension'
@@ -1869,19 +1869,19 @@ class XwAP_IEs:
     _ENB_ID_otherENB_ID = SEQ(name='otherENB-ID', mode=MODE_TYPE, tag=(1, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefType(('XwAP-Containers', 'ProtocolIE-SingleContainer')))
     __ENB_ID_otherENB_ID_id = INT(name='id', mode=MODE_TYPE, tag=(0, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('XwAP-Containers', 'XWAP-PROTOCOL-IES'), ['id']))
     ___ENB_ID_otherENB_ID_id_tab = CLASS(name='_tab_XWAP-PROTOCOL-IES', mode=MODE_SET, typeref=ASN1RefType(('XwAP-Containers', 'XWAP-PROTOCOL-IES')))
-    ___ENB_ID_otherENB_ID_id_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ___ENB_ID_otherENB_ID_id_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     __ENB_ID_otherENB_ID_id._const_tab = ___ENB_ID_otherENB_ID_id_tab
     __ENB_ID_otherENB_ID_id._const_tab_at = None
     __ENB_ID_otherENB_ID_id._const_tab_id = 'id'
     __ENB_ID_otherENB_ID_criticality = ENUM(name='criticality', mode=MODE_TYPE, tag=(1, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('XwAP-Containers', 'XWAP-PROTOCOL-IES'), ['criticality']))
     ___ENB_ID_otherENB_ID_criticality_tab = CLASS(name='_tab_XWAP-PROTOCOL-IES', mode=MODE_SET, typeref=ASN1RefType(('XwAP-Containers', 'XWAP-PROTOCOL-IES')))
-    ___ENB_ID_otherENB_ID_criticality_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ___ENB_ID_otherENB_ID_criticality_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     __ENB_ID_otherENB_ID_criticality._const_tab = ___ENB_ID_otherENB_ID_criticality_tab
     __ENB_ID_otherENB_ID_criticality._const_tab_at = ('..', 'id')
     __ENB_ID_otherENB_ID_criticality._const_tab_id = 'criticality'
     __ENB_ID_otherENB_ID_value = OPEN(name='value', mode=MODE_TYPE, tag=(2, TAG_CONTEXT_SPEC, TAG_EXPLICIT), typeref=ASN1RefClassField(('XwAP-Containers', 'XWAP-PROTOCOL-IES'), ['Value']))
     ___ENB_ID_otherENB_ID_value_tab = CLASS(name='_tab_XWAP-PROTOCOL-IES', mode=MODE_SET, typeref=ASN1RefType(('XwAP-Containers', 'XWAP-PROTOCOL-IES')))
-    ___ENB_ID_otherENB_ID_value_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ___ENB_ID_otherENB_ID_value_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     __ENB_ID_otherENB_ID_value._const_tab = ___ENB_ID_otherENB_ID_value_tab
     __ENB_ID_otherENB_ID_value._const_tab_at = ('..', 'id')
     __ENB_ID_otherENB_ID_value._const_tab_id = 'Value'
@@ -1909,7 +1909,7 @@ class XwAP_IEs:
     __ENBNeighbour_List__item__id = INT(name='id', mode=MODE_TYPE, tag=(0, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('XwAP-Containers', 'XWAP-PROTOCOL-IES'), ['id']))
     ___ENBNeighbour_List__item__id_tab = CLASS(name='_tab_XWAP-PROTOCOL-IES', mode=MODE_SET, typeref=ASN1RefType(('XwAP-Containers', 'XWAP-PROTOCOL-IES')))
     ____ENBNeighbour_List__item__id_tab_val_Value_0 = SEQ(name='Value', mode=MODE_TYPE, typeref=ASN1RefType(('XwAP-IEs', 'ENBNeighbour-Item')))
-    ___ENBNeighbour_List__item__id_tab._val = ASN1Set(rv=[dict([('id', 68), ('criticality', 'ignore'), ('Value', ____ENBNeighbour_List__item__id_tab_val_Value_0), ('presence', 'mandatory')])], rr=[], ev=None, er=[])
+    ___ENBNeighbour_List__item__id_tab._val = ASN1Set(rv=[dict([('id', 68), ('criticality', 'ignore'), ('Value', ____ENBNeighbour_List__item__id_tab_val_Value_0), ('presence', 'mandatory')])], rr=[], ev=[], er=[])
     __ENBNeighbour_List__item__id._const_tab = ___ENBNeighbour_List__item__id_tab
     __ENBNeighbour_List__item__id._const_tab_at = None
     __ENBNeighbour_List__item__id._const_tab_id = 'id'
@@ -1942,19 +1942,19 @@ class XwAP_IEs:
     __ENBNeighbour_Item_iE_Extensions__item_ = SEQ(name='_item_', mode=MODE_TYPE, typeref=ASN1RefType(('XwAP-Containers', 'ProtocolExtensionField')))
     ___ENBNeighbour_Item_iE_Extensions__item__id = INT(name='id', mode=MODE_TYPE, tag=(0, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('XwAP-Containers', 'XWAP-PROTOCOL-EXTENSION'), ['id']))
     ____ENBNeighbour_Item_iE_Extensions__item__id_tab = CLASS(name='_tab_XWAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('XwAP-Containers', 'XWAP-PROTOCOL-EXTENSION')))
-    ____ENBNeighbour_Item_iE_Extensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____ENBNeighbour_Item_iE_Extensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___ENBNeighbour_Item_iE_Extensions__item__id._const_tab = ____ENBNeighbour_Item_iE_Extensions__item__id_tab
     ___ENBNeighbour_Item_iE_Extensions__item__id._const_tab_at = None
     ___ENBNeighbour_Item_iE_Extensions__item__id._const_tab_id = 'id'
     ___ENBNeighbour_Item_iE_Extensions__item__criticality = ENUM(name='criticality', mode=MODE_TYPE, tag=(1, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('XwAP-Containers', 'XWAP-PROTOCOL-EXTENSION'), ['criticality']))
     ____ENBNeighbour_Item_iE_Extensions__item__criticality_tab = CLASS(name='_tab_XWAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('XwAP-Containers', 'XWAP-PROTOCOL-EXTENSION')))
-    ____ENBNeighbour_Item_iE_Extensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____ENBNeighbour_Item_iE_Extensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___ENBNeighbour_Item_iE_Extensions__item__criticality._const_tab = ____ENBNeighbour_Item_iE_Extensions__item__criticality_tab
     ___ENBNeighbour_Item_iE_Extensions__item__criticality._const_tab_at = ('..', 'id')
     ___ENBNeighbour_Item_iE_Extensions__item__criticality._const_tab_id = 'criticality'
     ___ENBNeighbour_Item_iE_Extensions__item__extensionValue = OPEN(name='extensionValue', mode=MODE_TYPE, tag=(2, TAG_CONTEXT_SPEC, TAG_EXPLICIT), typeref=ASN1RefClassField(('XwAP-Containers', 'XWAP-PROTOCOL-EXTENSION'), ['Extension']))
     ____ENBNeighbour_Item_iE_Extensions__item__extensionValue_tab = CLASS(name='_tab_XWAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('XwAP-Containers', 'XWAP-PROTOCOL-EXTENSION')))
-    ____ENBNeighbour_Item_iE_Extensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____ENBNeighbour_Item_iE_Extensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___ENBNeighbour_Item_iE_Extensions__item__extensionValue._const_tab = ____ENBNeighbour_Item_iE_Extensions__item__extensionValue_tab
     ___ENBNeighbour_Item_iE_Extensions__item__extensionValue._const_tab_at = ('..', 'id')
     ___ENBNeighbour_Item_iE_Extensions__item__extensionValue._const_tab_id = 'Extension'
@@ -1986,7 +1986,7 @@ class XwAP_IEs:
     __E_RAB_List__item__id = INT(name='id', mode=MODE_TYPE, tag=(0, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('XwAP-Containers', 'XWAP-PROTOCOL-IES'), ['id']))
     ___E_RAB_List__item__id_tab = CLASS(name='_tab_XWAP-PROTOCOL-IES', mode=MODE_SET, typeref=ASN1RefType(('XwAP-Containers', 'XWAP-PROTOCOL-IES')))
     ____E_RAB_List__item__id_tab_val_Value_0 = SEQ(name='Value', mode=MODE_TYPE, typeref=ASN1RefType(('XwAP-IEs', 'E-RAB-Item')))
-    ___E_RAB_List__item__id_tab._val = ASN1Set(rv=[dict([('id', 35), ('criticality', 'ignore'), ('Value', ____E_RAB_List__item__id_tab_val_Value_0), ('presence', 'mandatory')])], rr=[], ev=None, er=[])
+    ___E_RAB_List__item__id_tab._val = ASN1Set(rv=[dict([('id', 35), ('criticality', 'ignore'), ('Value', ____E_RAB_List__item__id_tab_val_Value_0), ('presence', 'mandatory')])], rr=[], ev=[], er=[])
     __E_RAB_List__item__id._const_tab = ___E_RAB_List__item__id_tab
     __E_RAB_List__item__id._const_tab_at = None
     __E_RAB_List__item__id._const_tab_id = 'id'
@@ -2020,19 +2020,19 @@ class XwAP_IEs:
     __E_RAB_Item_iE_Extensions__item_ = SEQ(name='_item_', mode=MODE_TYPE, typeref=ASN1RefType(('XwAP-Containers', 'ProtocolExtensionField')))
     ___E_RAB_Item_iE_Extensions__item__id = INT(name='id', mode=MODE_TYPE, tag=(0, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('XwAP-Containers', 'XWAP-PROTOCOL-EXTENSION'), ['id']))
     ____E_RAB_Item_iE_Extensions__item__id_tab = CLASS(name='_tab_XWAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('XwAP-Containers', 'XWAP-PROTOCOL-EXTENSION')))
-    ____E_RAB_Item_iE_Extensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____E_RAB_Item_iE_Extensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___E_RAB_Item_iE_Extensions__item__id._const_tab = ____E_RAB_Item_iE_Extensions__item__id_tab
     ___E_RAB_Item_iE_Extensions__item__id._const_tab_at = None
     ___E_RAB_Item_iE_Extensions__item__id._const_tab_id = 'id'
     ___E_RAB_Item_iE_Extensions__item__criticality = ENUM(name='criticality', mode=MODE_TYPE, tag=(1, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('XwAP-Containers', 'XWAP-PROTOCOL-EXTENSION'), ['criticality']))
     ____E_RAB_Item_iE_Extensions__item__criticality_tab = CLASS(name='_tab_XWAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('XwAP-Containers', 'XWAP-PROTOCOL-EXTENSION')))
-    ____E_RAB_Item_iE_Extensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____E_RAB_Item_iE_Extensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___E_RAB_Item_iE_Extensions__item__criticality._const_tab = ____E_RAB_Item_iE_Extensions__item__criticality_tab
     ___E_RAB_Item_iE_Extensions__item__criticality._const_tab_at = ('..', 'id')
     ___E_RAB_Item_iE_Extensions__item__criticality._const_tab_id = 'criticality'
     ___E_RAB_Item_iE_Extensions__item__extensionValue = OPEN(name='extensionValue', mode=MODE_TYPE, tag=(2, TAG_CONTEXT_SPEC, TAG_EXPLICIT), typeref=ASN1RefClassField(('XwAP-Containers', 'XWAP-PROTOCOL-EXTENSION'), ['Extension']))
     ____E_RAB_Item_iE_Extensions__item__extensionValue_tab = CLASS(name='_tab_XWAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('XwAP-Containers', 'XWAP-PROTOCOL-EXTENSION')))
-    ____E_RAB_Item_iE_Extensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____E_RAB_Item_iE_Extensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___E_RAB_Item_iE_Extensions__item__extensionValue._const_tab = ____E_RAB_Item_iE_Extensions__item__extensionValue_tab
     ___E_RAB_Item_iE_Extensions__item__extensionValue._const_tab_at = ('..', 'id')
     ___E_RAB_Item_iE_Extensions__item__extensionValue._const_tab_id = 'Extension'
@@ -2064,19 +2064,19 @@ class XwAP_IEs:
     __E_RAB_QoS_Parameters_iE_Extensions__item_ = SEQ(name='_item_', mode=MODE_TYPE, typeref=ASN1RefType(('XwAP-Containers', 'ProtocolExtensionField')))
     ___E_RAB_QoS_Parameters_iE_Extensions__item__id = INT(name='id', mode=MODE_TYPE, tag=(0, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('XwAP-Containers', 'XWAP-PROTOCOL-EXTENSION'), ['id']))
     ____E_RAB_QoS_Parameters_iE_Extensions__item__id_tab = CLASS(name='_tab_XWAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('XwAP-Containers', 'XWAP-PROTOCOL-EXTENSION')))
-    ____E_RAB_QoS_Parameters_iE_Extensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____E_RAB_QoS_Parameters_iE_Extensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___E_RAB_QoS_Parameters_iE_Extensions__item__id._const_tab = ____E_RAB_QoS_Parameters_iE_Extensions__item__id_tab
     ___E_RAB_QoS_Parameters_iE_Extensions__item__id._const_tab_at = None
     ___E_RAB_QoS_Parameters_iE_Extensions__item__id._const_tab_id = 'id'
     ___E_RAB_QoS_Parameters_iE_Extensions__item__criticality = ENUM(name='criticality', mode=MODE_TYPE, tag=(1, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('XwAP-Containers', 'XWAP-PROTOCOL-EXTENSION'), ['criticality']))
     ____E_RAB_QoS_Parameters_iE_Extensions__item__criticality_tab = CLASS(name='_tab_XWAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('XwAP-Containers', 'XWAP-PROTOCOL-EXTENSION')))
-    ____E_RAB_QoS_Parameters_iE_Extensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____E_RAB_QoS_Parameters_iE_Extensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___E_RAB_QoS_Parameters_iE_Extensions__item__criticality._const_tab = ____E_RAB_QoS_Parameters_iE_Extensions__item__criticality_tab
     ___E_RAB_QoS_Parameters_iE_Extensions__item__criticality._const_tab_at = ('..', 'id')
     ___E_RAB_QoS_Parameters_iE_Extensions__item__criticality._const_tab_id = 'criticality'
     ___E_RAB_QoS_Parameters_iE_Extensions__item__extensionValue = OPEN(name='extensionValue', mode=MODE_TYPE, tag=(2, TAG_CONTEXT_SPEC, TAG_EXPLICIT), typeref=ASN1RefClassField(('XwAP-Containers', 'XWAP-PROTOCOL-EXTENSION'), ['Extension']))
     ____E_RAB_QoS_Parameters_iE_Extensions__item__extensionValue_tab = CLASS(name='_tab_XWAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('XwAP-Containers', 'XWAP-PROTOCOL-EXTENSION')))
-    ____E_RAB_QoS_Parameters_iE_Extensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____E_RAB_QoS_Parameters_iE_Extensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___E_RAB_QoS_Parameters_iE_Extensions__item__extensionValue._const_tab = ____E_RAB_QoS_Parameters_iE_Extensions__item__extensionValue_tab
     ___E_RAB_QoS_Parameters_iE_Extensions__item__extensionValue._const_tab_at = ('..', 'id')
     ___E_RAB_QoS_Parameters_iE_Extensions__item__extensionValue._const_tab_id = 'Extension'
@@ -2108,19 +2108,19 @@ class XwAP_IEs:
     __GBR_QosInformation_iE_Extensions__item_ = SEQ(name='_item_', mode=MODE_TYPE, typeref=ASN1RefType(('XwAP-Containers', 'ProtocolExtensionField')))
     ___GBR_QosInformation_iE_Extensions__item__id = INT(name='id', mode=MODE_TYPE, tag=(0, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('XwAP-Containers', 'XWAP-PROTOCOL-EXTENSION'), ['id']))
     ____GBR_QosInformation_iE_Extensions__item__id_tab = CLASS(name='_tab_XWAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('XwAP-Containers', 'XWAP-PROTOCOL-EXTENSION')))
-    ____GBR_QosInformation_iE_Extensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____GBR_QosInformation_iE_Extensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___GBR_QosInformation_iE_Extensions__item__id._const_tab = ____GBR_QosInformation_iE_Extensions__item__id_tab
     ___GBR_QosInformation_iE_Extensions__item__id._const_tab_at = None
     ___GBR_QosInformation_iE_Extensions__item__id._const_tab_id = 'id'
     ___GBR_QosInformation_iE_Extensions__item__criticality = ENUM(name='criticality', mode=MODE_TYPE, tag=(1, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('XwAP-Containers', 'XWAP-PROTOCOL-EXTENSION'), ['criticality']))
     ____GBR_QosInformation_iE_Extensions__item__criticality_tab = CLASS(name='_tab_XWAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('XwAP-Containers', 'XWAP-PROTOCOL-EXTENSION')))
-    ____GBR_QosInformation_iE_Extensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____GBR_QosInformation_iE_Extensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___GBR_QosInformation_iE_Extensions__item__criticality._const_tab = ____GBR_QosInformation_iE_Extensions__item__criticality_tab
     ___GBR_QosInformation_iE_Extensions__item__criticality._const_tab_at = ('..', 'id')
     ___GBR_QosInformation_iE_Extensions__item__criticality._const_tab_id = 'criticality'
     ___GBR_QosInformation_iE_Extensions__item__extensionValue = OPEN(name='extensionValue', mode=MODE_TYPE, tag=(2, TAG_CONTEXT_SPEC, TAG_EXPLICIT), typeref=ASN1RefClassField(('XwAP-Containers', 'XWAP-PROTOCOL-EXTENSION'), ['Extension']))
     ____GBR_QosInformation_iE_Extensions__item__extensionValue_tab = CLASS(name='_tab_XWAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('XwAP-Containers', 'XWAP-PROTOCOL-EXTENSION')))
-    ____GBR_QosInformation_iE_Extensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____GBR_QosInformation_iE_Extensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___GBR_QosInformation_iE_Extensions__item__extensionValue._const_tab = ____GBR_QosInformation_iE_Extensions__item__extensionValue_tab
     ___GBR_QosInformation_iE_Extensions__item__extensionValue._const_tab_at = ('..', 'id')
     ___GBR_QosInformation_iE_Extensions__item__extensionValue._const_tab_id = 'Extension'
@@ -2151,19 +2151,19 @@ class XwAP_IEs:
     __Global_ENB_ID_iE_Extensions__item_ = SEQ(name='_item_', mode=MODE_TYPE, typeref=ASN1RefType(('XwAP-Containers', 'ProtocolExtensionField')))
     ___Global_ENB_ID_iE_Extensions__item__id = INT(name='id', mode=MODE_TYPE, tag=(0, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('XwAP-Containers', 'XWAP-PROTOCOL-EXTENSION'), ['id']))
     ____Global_ENB_ID_iE_Extensions__item__id_tab = CLASS(name='_tab_XWAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('XwAP-Containers', 'XWAP-PROTOCOL-EXTENSION')))
-    ____Global_ENB_ID_iE_Extensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____Global_ENB_ID_iE_Extensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___Global_ENB_ID_iE_Extensions__item__id._const_tab = ____Global_ENB_ID_iE_Extensions__item__id_tab
     ___Global_ENB_ID_iE_Extensions__item__id._const_tab_at = None
     ___Global_ENB_ID_iE_Extensions__item__id._const_tab_id = 'id'
     ___Global_ENB_ID_iE_Extensions__item__criticality = ENUM(name='criticality', mode=MODE_TYPE, tag=(1, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('XwAP-Containers', 'XWAP-PROTOCOL-EXTENSION'), ['criticality']))
     ____Global_ENB_ID_iE_Extensions__item__criticality_tab = CLASS(name='_tab_XWAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('XwAP-Containers', 'XWAP-PROTOCOL-EXTENSION')))
-    ____Global_ENB_ID_iE_Extensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____Global_ENB_ID_iE_Extensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___Global_ENB_ID_iE_Extensions__item__criticality._const_tab = ____Global_ENB_ID_iE_Extensions__item__criticality_tab
     ___Global_ENB_ID_iE_Extensions__item__criticality._const_tab_at = ('..', 'id')
     ___Global_ENB_ID_iE_Extensions__item__criticality._const_tab_id = 'criticality'
     ___Global_ENB_ID_iE_Extensions__item__extensionValue = OPEN(name='extensionValue', mode=MODE_TYPE, tag=(2, TAG_CONTEXT_SPEC, TAG_EXPLICIT), typeref=ASN1RefClassField(('XwAP-Containers', 'XWAP-PROTOCOL-EXTENSION'), ['Extension']))
     ____Global_ENB_ID_iE_Extensions__item__extensionValue_tab = CLASS(name='_tab_XWAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('XwAP-Containers', 'XWAP-PROTOCOL-EXTENSION')))
-    ____Global_ENB_ID_iE_Extensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____Global_ENB_ID_iE_Extensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___Global_ENB_ID_iE_Extensions__item__extensionValue._const_tab = ____Global_ENB_ID_iE_Extensions__item__extensionValue_tab
     ___Global_ENB_ID_iE_Extensions__item__extensionValue._const_tab_at = ('..', 'id')
     ___Global_ENB_ID_iE_Extensions__item__extensionValue._const_tab_id = 'Extension'
@@ -2194,19 +2194,19 @@ class XwAP_IEs:
     __GTPtunnelEndpoint_iE_Extensions__item_ = SEQ(name='_item_', mode=MODE_TYPE, typeref=ASN1RefType(('XwAP-Containers', 'ProtocolExtensionField')))
     ___GTPtunnelEndpoint_iE_Extensions__item__id = INT(name='id', mode=MODE_TYPE, tag=(0, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('XwAP-Containers', 'XWAP-PROTOCOL-EXTENSION'), ['id']))
     ____GTPtunnelEndpoint_iE_Extensions__item__id_tab = CLASS(name='_tab_XWAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('XwAP-Containers', 'XWAP-PROTOCOL-EXTENSION')))
-    ____GTPtunnelEndpoint_iE_Extensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____GTPtunnelEndpoint_iE_Extensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___GTPtunnelEndpoint_iE_Extensions__item__id._const_tab = ____GTPtunnelEndpoint_iE_Extensions__item__id_tab
     ___GTPtunnelEndpoint_iE_Extensions__item__id._const_tab_at = None
     ___GTPtunnelEndpoint_iE_Extensions__item__id._const_tab_id = 'id'
     ___GTPtunnelEndpoint_iE_Extensions__item__criticality = ENUM(name='criticality', mode=MODE_TYPE, tag=(1, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('XwAP-Containers', 'XWAP-PROTOCOL-EXTENSION'), ['criticality']))
     ____GTPtunnelEndpoint_iE_Extensions__item__criticality_tab = CLASS(name='_tab_XWAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('XwAP-Containers', 'XWAP-PROTOCOL-EXTENSION')))
-    ____GTPtunnelEndpoint_iE_Extensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____GTPtunnelEndpoint_iE_Extensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___GTPtunnelEndpoint_iE_Extensions__item__criticality._const_tab = ____GTPtunnelEndpoint_iE_Extensions__item__criticality_tab
     ___GTPtunnelEndpoint_iE_Extensions__item__criticality._const_tab_at = ('..', 'id')
     ___GTPtunnelEndpoint_iE_Extensions__item__criticality._const_tab_id = 'criticality'
     ___GTPtunnelEndpoint_iE_Extensions__item__extensionValue = OPEN(name='extensionValue', mode=MODE_TYPE, tag=(2, TAG_CONTEXT_SPEC, TAG_EXPLICIT), typeref=ASN1RefClassField(('XwAP-Containers', 'XWAP-PROTOCOL-EXTENSION'), ['Extension']))
     ____GTPtunnelEndpoint_iE_Extensions__item__extensionValue_tab = CLASS(name='_tab_XWAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('XwAP-Containers', 'XWAP-PROTOCOL-EXTENSION')))
-    ____GTPtunnelEndpoint_iE_Extensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____GTPtunnelEndpoint_iE_Extensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___GTPtunnelEndpoint_iE_Extensions__item__extensionValue._const_tab = ____GTPtunnelEndpoint_iE_Extensions__item__extensionValue_tab
     ___GTPtunnelEndpoint_iE_Extensions__item__extensionValue._const_tab_at = ('..', 'id')
     ___GTPtunnelEndpoint_iE_Extensions__item__extensionValue._const_tab_id = 'Extension'
@@ -2253,19 +2253,19 @@ class XwAP_IEs:
     __LWIP_SeGWSecurityInfo_iE_Extensions__item_ = SEQ(name='_item_', mode=MODE_TYPE, typeref=ASN1RefType(('XwAP-Containers', 'ProtocolExtensionField')))
     ___LWIP_SeGWSecurityInfo_iE_Extensions__item__id = INT(name='id', mode=MODE_TYPE, tag=(0, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('XwAP-Containers', 'XWAP-PROTOCOL-EXTENSION'), ['id']))
     ____LWIP_SeGWSecurityInfo_iE_Extensions__item__id_tab = CLASS(name='_tab_XWAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('XwAP-Containers', 'XWAP-PROTOCOL-EXTENSION')))
-    ____LWIP_SeGWSecurityInfo_iE_Extensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____LWIP_SeGWSecurityInfo_iE_Extensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___LWIP_SeGWSecurityInfo_iE_Extensions__item__id._const_tab = ____LWIP_SeGWSecurityInfo_iE_Extensions__item__id_tab
     ___LWIP_SeGWSecurityInfo_iE_Extensions__item__id._const_tab_at = None
     ___LWIP_SeGWSecurityInfo_iE_Extensions__item__id._const_tab_id = 'id'
     ___LWIP_SeGWSecurityInfo_iE_Extensions__item__criticality = ENUM(name='criticality', mode=MODE_TYPE, tag=(1, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('XwAP-Containers', 'XWAP-PROTOCOL-EXTENSION'), ['criticality']))
     ____LWIP_SeGWSecurityInfo_iE_Extensions__item__criticality_tab = CLASS(name='_tab_XWAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('XwAP-Containers', 'XWAP-PROTOCOL-EXTENSION')))
-    ____LWIP_SeGWSecurityInfo_iE_Extensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____LWIP_SeGWSecurityInfo_iE_Extensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___LWIP_SeGWSecurityInfo_iE_Extensions__item__criticality._const_tab = ____LWIP_SeGWSecurityInfo_iE_Extensions__item__criticality_tab
     ___LWIP_SeGWSecurityInfo_iE_Extensions__item__criticality._const_tab_at = ('..', 'id')
     ___LWIP_SeGWSecurityInfo_iE_Extensions__item__criticality._const_tab_id = 'criticality'
     ___LWIP_SeGWSecurityInfo_iE_Extensions__item__extensionValue = OPEN(name='extensionValue', mode=MODE_TYPE, tag=(2, TAG_CONTEXT_SPEC, TAG_EXPLICIT), typeref=ASN1RefClassField(('XwAP-Containers', 'XWAP-PROTOCOL-EXTENSION'), ['Extension']))
     ____LWIP_SeGWSecurityInfo_iE_Extensions__item__extensionValue_tab = CLASS(name='_tab_XWAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('XwAP-Containers', 'XWAP-PROTOCOL-EXTENSION')))
-    ____LWIP_SeGWSecurityInfo_iE_Extensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____LWIP_SeGWSecurityInfo_iE_Extensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___LWIP_SeGWSecurityInfo_iE_Extensions__item__extensionValue._const_tab = ____LWIP_SeGWSecurityInfo_iE_Extensions__item__extensionValue_tab
     ___LWIP_SeGWSecurityInfo_iE_Extensions__item__extensionValue._const_tab_at = ('..', 'id')
     ___LWIP_SeGWSecurityInfo_iE_Extensions__item__extensionValue._const_tab_id = 'Extension'
@@ -2336,19 +2336,19 @@ class XwAP_IEs:
     __MeasurementInitiationResult_Item_iE_Extensions__item_ = SEQ(name='_item_', mode=MODE_TYPE, typeref=ASN1RefType(('XwAP-Containers', 'ProtocolExtensionField')))
     ___MeasurementInitiationResult_Item_iE_Extensions__item__id = INT(name='id', mode=MODE_TYPE, tag=(0, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('XwAP-Containers', 'XWAP-PROTOCOL-EXTENSION'), ['id']))
     ____MeasurementInitiationResult_Item_iE_Extensions__item__id_tab = CLASS(name='_tab_XWAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('XwAP-Containers', 'XWAP-PROTOCOL-EXTENSION')))
-    ____MeasurementInitiationResult_Item_iE_Extensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____MeasurementInitiationResult_Item_iE_Extensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___MeasurementInitiationResult_Item_iE_Extensions__item__id._const_tab = ____MeasurementInitiationResult_Item_iE_Extensions__item__id_tab
     ___MeasurementInitiationResult_Item_iE_Extensions__item__id._const_tab_at = None
     ___MeasurementInitiationResult_Item_iE_Extensions__item__id._const_tab_id = 'id'
     ___MeasurementInitiationResult_Item_iE_Extensions__item__criticality = ENUM(name='criticality', mode=MODE_TYPE, tag=(1, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('XwAP-Containers', 'XWAP-PROTOCOL-EXTENSION'), ['criticality']))
     ____MeasurementInitiationResult_Item_iE_Extensions__item__criticality_tab = CLASS(name='_tab_XWAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('XwAP-Containers', 'XWAP-PROTOCOL-EXTENSION')))
-    ____MeasurementInitiationResult_Item_iE_Extensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____MeasurementInitiationResult_Item_iE_Extensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___MeasurementInitiationResult_Item_iE_Extensions__item__criticality._const_tab = ____MeasurementInitiationResult_Item_iE_Extensions__item__criticality_tab
     ___MeasurementInitiationResult_Item_iE_Extensions__item__criticality._const_tab_at = ('..', 'id')
     ___MeasurementInitiationResult_Item_iE_Extensions__item__criticality._const_tab_id = 'criticality'
     ___MeasurementInitiationResult_Item_iE_Extensions__item__extensionValue = OPEN(name='extensionValue', mode=MODE_TYPE, tag=(2, TAG_CONTEXT_SPEC, TAG_EXPLICIT), typeref=ASN1RefClassField(('XwAP-Containers', 'XWAP-PROTOCOL-EXTENSION'), ['Extension']))
     ____MeasurementInitiationResult_Item_iE_Extensions__item__extensionValue_tab = CLASS(name='_tab_XWAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('XwAP-Containers', 'XWAP-PROTOCOL-EXTENSION')))
-    ____MeasurementInitiationResult_Item_iE_Extensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____MeasurementInitiationResult_Item_iE_Extensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___MeasurementInitiationResult_Item_iE_Extensions__item__extensionValue._const_tab = ____MeasurementInitiationResult_Item_iE_Extensions__item__extensionValue_tab
     ___MeasurementInitiationResult_Item_iE_Extensions__item__extensionValue._const_tab_at = ('..', 'id')
     ___MeasurementInitiationResult_Item_iE_Extensions__item__extensionValue._const_tab_id = 'Extension'
@@ -2411,19 +2411,19 @@ class XwAP_IEs:
     __MeasurementFailureCause_Item_iE_Extensions__item_ = SEQ(name='_item_', mode=MODE_TYPE, typeref=ASN1RefType(('XwAP-Containers', 'ProtocolExtensionField')))
     ___MeasurementFailureCause_Item_iE_Extensions__item__id = INT(name='id', mode=MODE_TYPE, tag=(0, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('XwAP-Containers', 'XWAP-PROTOCOL-EXTENSION'), ['id']))
     ____MeasurementFailureCause_Item_iE_Extensions__item__id_tab = CLASS(name='_tab_XWAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('XwAP-Containers', 'XWAP-PROTOCOL-EXTENSION')))
-    ____MeasurementFailureCause_Item_iE_Extensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____MeasurementFailureCause_Item_iE_Extensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___MeasurementFailureCause_Item_iE_Extensions__item__id._const_tab = ____MeasurementFailureCause_Item_iE_Extensions__item__id_tab
     ___MeasurementFailureCause_Item_iE_Extensions__item__id._const_tab_at = None
     ___MeasurementFailureCause_Item_iE_Extensions__item__id._const_tab_id = 'id'
     ___MeasurementFailureCause_Item_iE_Extensions__item__criticality = ENUM(name='criticality', mode=MODE_TYPE, tag=(1, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('XwAP-Containers', 'XWAP-PROTOCOL-EXTENSION'), ['criticality']))
     ____MeasurementFailureCause_Item_iE_Extensions__item__criticality_tab = CLASS(name='_tab_XWAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('XwAP-Containers', 'XWAP-PROTOCOL-EXTENSION')))
-    ____MeasurementFailureCause_Item_iE_Extensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____MeasurementFailureCause_Item_iE_Extensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___MeasurementFailureCause_Item_iE_Extensions__item__criticality._const_tab = ____MeasurementFailureCause_Item_iE_Extensions__item__criticality_tab
     ___MeasurementFailureCause_Item_iE_Extensions__item__criticality._const_tab_at = ('..', 'id')
     ___MeasurementFailureCause_Item_iE_Extensions__item__criticality._const_tab_id = 'criticality'
     ___MeasurementFailureCause_Item_iE_Extensions__item__extensionValue = OPEN(name='extensionValue', mode=MODE_TYPE, tag=(2, TAG_CONTEXT_SPEC, TAG_EXPLICIT), typeref=ASN1RefClassField(('XwAP-Containers', 'XWAP-PROTOCOL-EXTENSION'), ['Extension']))
     ____MeasurementFailureCause_Item_iE_Extensions__item__extensionValue_tab = CLASS(name='_tab_XWAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('XwAP-Containers', 'XWAP-PROTOCOL-EXTENSION')))
-    ____MeasurementFailureCause_Item_iE_Extensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____MeasurementFailureCause_Item_iE_Extensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___MeasurementFailureCause_Item_iE_Extensions__item__extensionValue._const_tab = ____MeasurementFailureCause_Item_iE_Extensions__item__extensionValue_tab
     ___MeasurementFailureCause_Item_iE_Extensions__item__extensionValue._const_tab_at = ('..', 'id')
     ___MeasurementFailureCause_Item_iE_Extensions__item__extensionValue._const_tab_id = 'Extension'
@@ -2461,19 +2461,19 @@ class XwAP_IEs:
     __MobilitySetItem_iE_Extensions__item_ = SEQ(name='_item_', mode=MODE_TYPE, typeref=ASN1RefType(('XwAP-Containers', 'ProtocolExtensionField')))
     ___MobilitySetItem_iE_Extensions__item__id = INT(name='id', mode=MODE_TYPE, tag=(0, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('XwAP-Containers', 'XWAP-PROTOCOL-EXTENSION'), ['id']))
     ____MobilitySetItem_iE_Extensions__item__id_tab = CLASS(name='_tab_XWAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('XwAP-Containers', 'XWAP-PROTOCOL-EXTENSION')))
-    ____MobilitySetItem_iE_Extensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____MobilitySetItem_iE_Extensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___MobilitySetItem_iE_Extensions__item__id._const_tab = ____MobilitySetItem_iE_Extensions__item__id_tab
     ___MobilitySetItem_iE_Extensions__item__id._const_tab_at = None
     ___MobilitySetItem_iE_Extensions__item__id._const_tab_id = 'id'
     ___MobilitySetItem_iE_Extensions__item__criticality = ENUM(name='criticality', mode=MODE_TYPE, tag=(1, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('XwAP-Containers', 'XWAP-PROTOCOL-EXTENSION'), ['criticality']))
     ____MobilitySetItem_iE_Extensions__item__criticality_tab = CLASS(name='_tab_XWAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('XwAP-Containers', 'XWAP-PROTOCOL-EXTENSION')))
-    ____MobilitySetItem_iE_Extensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____MobilitySetItem_iE_Extensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___MobilitySetItem_iE_Extensions__item__criticality._const_tab = ____MobilitySetItem_iE_Extensions__item__criticality_tab
     ___MobilitySetItem_iE_Extensions__item__criticality._const_tab_at = ('..', 'id')
     ___MobilitySetItem_iE_Extensions__item__criticality._const_tab_id = 'criticality'
     ___MobilitySetItem_iE_Extensions__item__extensionValue = OPEN(name='extensionValue', mode=MODE_TYPE, tag=(2, TAG_CONTEXT_SPEC, TAG_EXPLICIT), typeref=ASN1RefClassField(('XwAP-Containers', 'XWAP-PROTOCOL-EXTENSION'), ['Extension']))
     ____MobilitySetItem_iE_Extensions__item__extensionValue_tab = CLASS(name='_tab_XWAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('XwAP-Containers', 'XWAP-PROTOCOL-EXTENSION')))
-    ____MobilitySetItem_iE_Extensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____MobilitySetItem_iE_Extensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___MobilitySetItem_iE_Extensions__item__extensionValue._const_tab = ____MobilitySetItem_iE_Extensions__item__extensionValue_tab
     ___MobilitySetItem_iE_Extensions__item__extensionValue._const_tab_at = ('..', 'id')
     ___MobilitySetItem_iE_Extensions__item__extensionValue._const_tab_id = 'Extension'
@@ -2588,19 +2588,19 @@ class XwAP_IEs:
     __WANMetrics_iE_Extensions__item_ = SEQ(name='_item_', mode=MODE_TYPE, typeref=ASN1RefType(('XwAP-Containers', 'ProtocolExtensionField')))
     ___WANMetrics_iE_Extensions__item__id = INT(name='id', mode=MODE_TYPE, tag=(0, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('XwAP-Containers', 'XWAP-PROTOCOL-EXTENSION'), ['id']))
     ____WANMetrics_iE_Extensions__item__id_tab = CLASS(name='_tab_XWAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('XwAP-Containers', 'XWAP-PROTOCOL-EXTENSION')))
-    ____WANMetrics_iE_Extensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____WANMetrics_iE_Extensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___WANMetrics_iE_Extensions__item__id._const_tab = ____WANMetrics_iE_Extensions__item__id_tab
     ___WANMetrics_iE_Extensions__item__id._const_tab_at = None
     ___WANMetrics_iE_Extensions__item__id._const_tab_id = 'id'
     ___WANMetrics_iE_Extensions__item__criticality = ENUM(name='criticality', mode=MODE_TYPE, tag=(1, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('XwAP-Containers', 'XWAP-PROTOCOL-EXTENSION'), ['criticality']))
     ____WANMetrics_iE_Extensions__item__criticality_tab = CLASS(name='_tab_XWAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('XwAP-Containers', 'XWAP-PROTOCOL-EXTENSION')))
-    ____WANMetrics_iE_Extensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____WANMetrics_iE_Extensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___WANMetrics_iE_Extensions__item__criticality._const_tab = ____WANMetrics_iE_Extensions__item__criticality_tab
     ___WANMetrics_iE_Extensions__item__criticality._const_tab_at = ('..', 'id')
     ___WANMetrics_iE_Extensions__item__criticality._const_tab_id = 'criticality'
     ___WANMetrics_iE_Extensions__item__extensionValue = OPEN(name='extensionValue', mode=MODE_TYPE, tag=(2, TAG_CONTEXT_SPEC, TAG_EXPLICIT), typeref=ASN1RefClassField(('XwAP-Containers', 'XWAP-PROTOCOL-EXTENSION'), ['Extension']))
     ____WANMetrics_iE_Extensions__item__extensionValue_tab = CLASS(name='_tab_XWAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('XwAP-Containers', 'XWAP-PROTOCOL-EXTENSION')))
-    ____WANMetrics_iE_Extensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____WANMetrics_iE_Extensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___WANMetrics_iE_Extensions__item__extensionValue._const_tab = ____WANMetrics_iE_Extensions__item__extensionValue_tab
     ___WANMetrics_iE_Extensions__item__extensionValue._const_tab_at = ('..', 'id')
     ___WANMetrics_iE_Extensions__item__extensionValue._const_tab_id = 'Extension'
@@ -2641,7 +2641,7 @@ class XwAP_IEs:
     __WLANBandInformationList__item__id = INT(name='id', mode=MODE_TYPE, tag=(0, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('XwAP-Containers', 'XWAP-PROTOCOL-IES'), ['id']))
     ___WLANBandInformationList__item__id_tab = CLASS(name='_tab_XWAP-PROTOCOL-IES', mode=MODE_SET, typeref=ASN1RefType(('XwAP-Containers', 'XWAP-PROTOCOL-IES')))
     ____WLANBandInformationList__item__id_tab_val_Value_0 = CHOICE(name='Value', mode=MODE_TYPE, typeref=ASN1RefType(('XwAP-IEs', 'WLANBandInformation')))
-    ___WLANBandInformationList__item__id_tab._val = ASN1Set(rv=[dict([('id', 60), ('criticality', 'ignore'), ('Value', ____WLANBandInformationList__item__id_tab_val_Value_0), ('presence', 'mandatory')])], rr=[], ev=None, er=[])
+    ___WLANBandInformationList__item__id_tab._val = ASN1Set(rv=[dict([('id', 60), ('criticality', 'ignore'), ('Value', ____WLANBandInformationList__item__id_tab_val_Value_0), ('presence', 'mandatory')])], rr=[], ev=[], er=[])
     __WLANBandInformationList__item__id._const_tab = ___WLANBandInformationList__item__id_tab
     __WLANBandInformationList__item__id._const_tab_at = None
     __WLANBandInformationList__item__id._const_tab_id = 'id'
@@ -2696,7 +2696,7 @@ class XwAP_IEs:
     __WLANIdentifier_List__item__id = INT(name='id', mode=MODE_TYPE, tag=(0, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('XwAP-Containers', 'XWAP-PROTOCOL-IES'), ['id']))
     ___WLANIdentifier_List__item__id_tab = CLASS(name='_tab_XWAP-PROTOCOL-IES', mode=MODE_SET, typeref=ASN1RefType(('XwAP-Containers', 'XWAP-PROTOCOL-IES')))
     ____WLANIdentifier_List__item__id_tab_val_Value_0 = SEQ(name='Value', mode=MODE_TYPE, typeref=ASN1RefType(('XwAP-IEs', 'WLANIdentifier-Item')))
-    ___WLANIdentifier_List__item__id_tab._val = ASN1Set(rv=[dict([('id', 17), ('criticality', 'ignore'), ('Value', ____WLANIdentifier_List__item__id_tab_val_Value_0), ('presence', 'mandatory')])], rr=[], ev=None, er=[])
+    ___WLANIdentifier_List__item__id_tab._val = ASN1Set(rv=[dict([('id', 17), ('criticality', 'ignore'), ('Value', ____WLANIdentifier_List__item__id_tab_val_Value_0), ('presence', 'mandatory')])], rr=[], ev=[], er=[])
     __WLANIdentifier_List__item__id._const_tab = ___WLANIdentifier_List__item__id_tab
     __WLANIdentifier_List__item__id._const_tab_at = None
     __WLANIdentifier_List__item__id._const_tab_id = 'id'
@@ -2729,19 +2729,19 @@ class XwAP_IEs:
     __WLANIdentifier_Item_iE_Extensions__item_ = SEQ(name='_item_', mode=MODE_TYPE, typeref=ASN1RefType(('XwAP-Containers', 'ProtocolExtensionField')))
     ___WLANIdentifier_Item_iE_Extensions__item__id = INT(name='id', mode=MODE_TYPE, tag=(0, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('XwAP-Containers', 'XWAP-PROTOCOL-EXTENSION'), ['id']))
     ____WLANIdentifier_Item_iE_Extensions__item__id_tab = CLASS(name='_tab_XWAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('XwAP-Containers', 'XWAP-PROTOCOL-EXTENSION')))
-    ____WLANIdentifier_Item_iE_Extensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____WLANIdentifier_Item_iE_Extensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___WLANIdentifier_Item_iE_Extensions__item__id._const_tab = ____WLANIdentifier_Item_iE_Extensions__item__id_tab
     ___WLANIdentifier_Item_iE_Extensions__item__id._const_tab_at = None
     ___WLANIdentifier_Item_iE_Extensions__item__id._const_tab_id = 'id'
     ___WLANIdentifier_Item_iE_Extensions__item__criticality = ENUM(name='criticality', mode=MODE_TYPE, tag=(1, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('XwAP-Containers', 'XWAP-PROTOCOL-EXTENSION'), ['criticality']))
     ____WLANIdentifier_Item_iE_Extensions__item__criticality_tab = CLASS(name='_tab_XWAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('XwAP-Containers', 'XWAP-PROTOCOL-EXTENSION')))
-    ____WLANIdentifier_Item_iE_Extensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____WLANIdentifier_Item_iE_Extensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___WLANIdentifier_Item_iE_Extensions__item__criticality._const_tab = ____WLANIdentifier_Item_iE_Extensions__item__criticality_tab
     ___WLANIdentifier_Item_iE_Extensions__item__criticality._const_tab_at = ('..', 'id')
     ___WLANIdentifier_Item_iE_Extensions__item__criticality._const_tab_id = 'criticality'
     ___WLANIdentifier_Item_iE_Extensions__item__extensionValue = OPEN(name='extensionValue', mode=MODE_TYPE, tag=(2, TAG_CONTEXT_SPEC, TAG_EXPLICIT), typeref=ASN1RefClassField(('XwAP-Containers', 'XWAP-PROTOCOL-EXTENSION'), ['Extension']))
     ____WLANIdentifier_Item_iE_Extensions__item__extensionValue_tab = CLASS(name='_tab_XWAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('XwAP-Containers', 'XWAP-PROTOCOL-EXTENSION')))
-    ____WLANIdentifier_Item_iE_Extensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____WLANIdentifier_Item_iE_Extensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___WLANIdentifier_Item_iE_Extensions__item__extensionValue._const_tab = ____WLANIdentifier_Item_iE_Extensions__item__extensionValue_tab
     ___WLANIdentifier_Item_iE_Extensions__item__extensionValue._const_tab_at = ('..', 'id')
     ___WLANIdentifier_Item_iE_Extensions__item__extensionValue._const_tab_id = 'Extension'
@@ -2802,19 +2802,19 @@ class XwAP_IEs:
     __WLANIdentifiersToDelete_Item_iE_Extensions__item_ = SEQ(name='_item_', mode=MODE_TYPE, typeref=ASN1RefType(('XwAP-Containers', 'ProtocolExtensionField')))
     ___WLANIdentifiersToDelete_Item_iE_Extensions__item__id = INT(name='id', mode=MODE_TYPE, tag=(0, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('XwAP-Containers', 'XWAP-PROTOCOL-EXTENSION'), ['id']))
     ____WLANIdentifiersToDelete_Item_iE_Extensions__item__id_tab = CLASS(name='_tab_XWAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('XwAP-Containers', 'XWAP-PROTOCOL-EXTENSION')))
-    ____WLANIdentifiersToDelete_Item_iE_Extensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____WLANIdentifiersToDelete_Item_iE_Extensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___WLANIdentifiersToDelete_Item_iE_Extensions__item__id._const_tab = ____WLANIdentifiersToDelete_Item_iE_Extensions__item__id_tab
     ___WLANIdentifiersToDelete_Item_iE_Extensions__item__id._const_tab_at = None
     ___WLANIdentifiersToDelete_Item_iE_Extensions__item__id._const_tab_id = 'id'
     ___WLANIdentifiersToDelete_Item_iE_Extensions__item__criticality = ENUM(name='criticality', mode=MODE_TYPE, tag=(1, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('XwAP-Containers', 'XWAP-PROTOCOL-EXTENSION'), ['criticality']))
     ____WLANIdentifiersToDelete_Item_iE_Extensions__item__criticality_tab = CLASS(name='_tab_XWAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('XwAP-Containers', 'XWAP-PROTOCOL-EXTENSION')))
-    ____WLANIdentifiersToDelete_Item_iE_Extensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____WLANIdentifiersToDelete_Item_iE_Extensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___WLANIdentifiersToDelete_Item_iE_Extensions__item__criticality._const_tab = ____WLANIdentifiersToDelete_Item_iE_Extensions__item__criticality_tab
     ___WLANIdentifiersToDelete_Item_iE_Extensions__item__criticality._const_tab_at = ('..', 'id')
     ___WLANIdentifiersToDelete_Item_iE_Extensions__item__criticality._const_tab_id = 'criticality'
     ___WLANIdentifiersToDelete_Item_iE_Extensions__item__extensionValue = OPEN(name='extensionValue', mode=MODE_TYPE, tag=(2, TAG_CONTEXT_SPEC, TAG_EXPLICIT), typeref=ASN1RefClassField(('XwAP-Containers', 'XWAP-PROTOCOL-EXTENSION'), ['Extension']))
     ____WLANIdentifiersToDelete_Item_iE_Extensions__item__extensionValue_tab = CLASS(name='_tab_XWAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('XwAP-Containers', 'XWAP-PROTOCOL-EXTENSION')))
-    ____WLANIdentifiersToDelete_Item_iE_Extensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____WLANIdentifiersToDelete_Item_iE_Extensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___WLANIdentifiersToDelete_Item_iE_Extensions__item__extensionValue._const_tab = ____WLANIdentifiersToDelete_Item_iE_Extensions__item__extensionValue_tab
     ___WLANIdentifiersToDelete_Item_iE_Extensions__item__extensionValue._const_tab_at = ('..', 'id')
     ___WLANIdentifiersToDelete_Item_iE_Extensions__item__extensionValue._const_tab_id = 'Extension'
@@ -2876,19 +2876,19 @@ class XwAP_IEs:
     __WLANIdentifiersToDeleteExtension_Item_iE_Extensions__item_ = SEQ(name='_item_', mode=MODE_TYPE, typeref=ASN1RefType(('XwAP-Containers', 'ProtocolExtensionField')))
     ___WLANIdentifiersToDeleteExtension_Item_iE_Extensions__item__id = INT(name='id', mode=MODE_TYPE, tag=(0, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('XwAP-Containers', 'XWAP-PROTOCOL-EXTENSION'), ['id']))
     ____WLANIdentifiersToDeleteExtension_Item_iE_Extensions__item__id_tab = CLASS(name='_tab_XWAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('XwAP-Containers', 'XWAP-PROTOCOL-EXTENSION')))
-    ____WLANIdentifiersToDeleteExtension_Item_iE_Extensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____WLANIdentifiersToDeleteExtension_Item_iE_Extensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___WLANIdentifiersToDeleteExtension_Item_iE_Extensions__item__id._const_tab = ____WLANIdentifiersToDeleteExtension_Item_iE_Extensions__item__id_tab
     ___WLANIdentifiersToDeleteExtension_Item_iE_Extensions__item__id._const_tab_at = None
     ___WLANIdentifiersToDeleteExtension_Item_iE_Extensions__item__id._const_tab_id = 'id'
     ___WLANIdentifiersToDeleteExtension_Item_iE_Extensions__item__criticality = ENUM(name='criticality', mode=MODE_TYPE, tag=(1, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('XwAP-Containers', 'XWAP-PROTOCOL-EXTENSION'), ['criticality']))
     ____WLANIdentifiersToDeleteExtension_Item_iE_Extensions__item__criticality_tab = CLASS(name='_tab_XWAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('XwAP-Containers', 'XWAP-PROTOCOL-EXTENSION')))
-    ____WLANIdentifiersToDeleteExtension_Item_iE_Extensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____WLANIdentifiersToDeleteExtension_Item_iE_Extensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___WLANIdentifiersToDeleteExtension_Item_iE_Extensions__item__criticality._const_tab = ____WLANIdentifiersToDeleteExtension_Item_iE_Extensions__item__criticality_tab
     ___WLANIdentifiersToDeleteExtension_Item_iE_Extensions__item__criticality._const_tab_at = ('..', 'id')
     ___WLANIdentifiersToDeleteExtension_Item_iE_Extensions__item__criticality._const_tab_id = 'criticality'
     ___WLANIdentifiersToDeleteExtension_Item_iE_Extensions__item__extensionValue = OPEN(name='extensionValue', mode=MODE_TYPE, tag=(2, TAG_CONTEXT_SPEC, TAG_EXPLICIT), typeref=ASN1RefClassField(('XwAP-Containers', 'XWAP-PROTOCOL-EXTENSION'), ['Extension']))
     ____WLANIdentifiersToDeleteExtension_Item_iE_Extensions__item__extensionValue_tab = CLASS(name='_tab_XWAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('XwAP-Containers', 'XWAP-PROTOCOL-EXTENSION')))
-    ____WLANIdentifiersToDeleteExtension_Item_iE_Extensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____WLANIdentifiersToDeleteExtension_Item_iE_Extensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___WLANIdentifiersToDeleteExtension_Item_iE_Extensions__item__extensionValue._const_tab = ____WLANIdentifiersToDeleteExtension_Item_iE_Extensions__item__extensionValue_tab
     ___WLANIdentifiersToDeleteExtension_Item_iE_Extensions__item__extensionValue._const_tab_at = ('..', 'id')
     ___WLANIdentifiersToDeleteExtension_Item_iE_Extensions__item__extensionValue._const_tab_id = 'Extension'
@@ -2921,7 +2921,7 @@ class XwAP_IEs:
     ___WLANInformation_iE_Extensions__item__id = INT(name='id', mode=MODE_TYPE, tag=(0, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('XwAP-Containers', 'XWAP-PROTOCOL-EXTENSION'), ['id']))
     ____WLANInformation_iE_Extensions__item__id_tab = CLASS(name='_tab_XWAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('XwAP-Containers', 'XWAP-PROTOCOL-EXTENSION')))
     _____WLANInformation_iE_Extensions__item__id_tab_val_Extension_0 = ENUM(name='Extension', mode=MODE_TYPE, typeref=ASN1RefType(('XwAP-IEs', 'WLANUsage')))
-    ____WLANInformation_iE_Extensions__item__id_tab._val = ASN1Set(rv=[dict([('id', 72), ('criticality', 'reject'), ('Extension', _____WLANInformation_iE_Extensions__item__id_tab_val_Extension_0), ('presence', 'optional')])], rr=[], ev=None, er=[])
+    ____WLANInformation_iE_Extensions__item__id_tab._val = ASN1Set(rv=[dict([('id', 72), ('criticality', 'reject'), ('Extension', _____WLANInformation_iE_Extensions__item__id_tab_val_Extension_0), ('presence', 'optional')])], rr=[], ev=[], er=[])
     ___WLANInformation_iE_Extensions__item__id._const_tab = ____WLANInformation_iE_Extensions__item__id_tab
     ___WLANInformation_iE_Extensions__item__id._const_tab_at = None
     ___WLANInformation_iE_Extensions__item__id._const_tab_id = 'id'
@@ -2962,19 +2962,19 @@ class XwAP_IEs:
     __WLANSecurityInfo_iE_Extensions__item_ = SEQ(name='_item_', mode=MODE_TYPE, typeref=ASN1RefType(('XwAP-Containers', 'ProtocolExtensionField')))
     ___WLANSecurityInfo_iE_Extensions__item__id = INT(name='id', mode=MODE_TYPE, tag=(0, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('XwAP-Containers', 'XWAP-PROTOCOL-EXTENSION'), ['id']))
     ____WLANSecurityInfo_iE_Extensions__item__id_tab = CLASS(name='_tab_XWAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('XwAP-Containers', 'XWAP-PROTOCOL-EXTENSION')))
-    ____WLANSecurityInfo_iE_Extensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____WLANSecurityInfo_iE_Extensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___WLANSecurityInfo_iE_Extensions__item__id._const_tab = ____WLANSecurityInfo_iE_Extensions__item__id_tab
     ___WLANSecurityInfo_iE_Extensions__item__id._const_tab_at = None
     ___WLANSecurityInfo_iE_Extensions__item__id._const_tab_id = 'id'
     ___WLANSecurityInfo_iE_Extensions__item__criticality = ENUM(name='criticality', mode=MODE_TYPE, tag=(1, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('XwAP-Containers', 'XWAP-PROTOCOL-EXTENSION'), ['criticality']))
     ____WLANSecurityInfo_iE_Extensions__item__criticality_tab = CLASS(name='_tab_XWAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('XwAP-Containers', 'XWAP-PROTOCOL-EXTENSION')))
-    ____WLANSecurityInfo_iE_Extensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____WLANSecurityInfo_iE_Extensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___WLANSecurityInfo_iE_Extensions__item__criticality._const_tab = ____WLANSecurityInfo_iE_Extensions__item__criticality_tab
     ___WLANSecurityInfo_iE_Extensions__item__criticality._const_tab_at = ('..', 'id')
     ___WLANSecurityInfo_iE_Extensions__item__criticality._const_tab_id = 'criticality'
     ___WLANSecurityInfo_iE_Extensions__item__extensionValue = OPEN(name='extensionValue', mode=MODE_TYPE, tag=(2, TAG_CONTEXT_SPEC, TAG_EXPLICIT), typeref=ASN1RefClassField(('XwAP-Containers', 'XWAP-PROTOCOL-EXTENSION'), ['Extension']))
     ____WLANSecurityInfo_iE_Extensions__item__extensionValue_tab = CLASS(name='_tab_XWAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('XwAP-Containers', 'XWAP-PROTOCOL-EXTENSION')))
-    ____WLANSecurityInfo_iE_Extensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____WLANSecurityInfo_iE_Extensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___WLANSecurityInfo_iE_Extensions__item__extensionValue._const_tab = ____WLANSecurityInfo_iE_Extensions__item__extensionValue_tab
     ___WLANSecurityInfo_iE_Extensions__item__extensionValue._const_tab_at = ('..', 'id')
     ___WLANSecurityInfo_iE_Extensions__item__extensionValue._const_tab_id = 'Extension'
@@ -3861,7 +3861,7 @@ class XwAP_PDU_Contents:
     ___XwSetupRequest_protocolIEs__item__id = INT(name='id', mode=MODE_TYPE, tag=(0, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('XwAP-Containers', 'XWAP-PROTOCOL-IES'), ['id']))
     ____XwSetupRequest_protocolIEs__item__id_tab = CLASS(name='_tab_XWAP-PROTOCOL-IES', mode=MODE_SET, typeref=ASN1RefType(('XwAP-Containers', 'XWAP-PROTOCOL-IES')))
     _____XwSetupRequest_protocolIEs__item__id_tab_val_Value_0 = SEQ(name='Value', mode=MODE_TYPE, typeref=ASN1RefType(('XwAP-IEs', 'Global-ENB-ID')))
-    ____XwSetupRequest_protocolIEs__item__id_tab._val = ASN1Set(rv=[dict([('id', 9), ('criticality', 'reject'), ('Value', _____XwSetupRequest_protocolIEs__item__id_tab_val_Value_0), ('presence', 'mandatory')])], rr=[], ev=None, er=[])
+    ____XwSetupRequest_protocolIEs__item__id_tab._val = ASN1Set(rv=[dict([('id', 9), ('criticality', 'reject'), ('Value', _____XwSetupRequest_protocolIEs__item__id_tab_val_Value_0), ('presence', 'mandatory')])], rr=[], ev=[], er=[])
     ___XwSetupRequest_protocolIEs__item__id._const_tab = ____XwSetupRequest_protocolIEs__item__id_tab
     ___XwSetupRequest_protocolIEs__item__id._const_tab_at = None
     ___XwSetupRequest_protocolIEs__item__id._const_tab_id = 'id'
@@ -3901,7 +3901,7 @@ class XwAP_PDU_Contents:
     _____XwSetupResponse_protocolIEs__item__id_tab_val_Value_1 = SEQ_OF(name='Value', mode=MODE_TYPE, typeref=ASN1RefType(('XwAP-IEs', 'WLANIdentifier-List')))
     _____XwSetupResponse_protocolIEs__item__id_tab_val_Value_2 = SEQ(name='Value', mode=MODE_TYPE, typeref=ASN1RefType(('XwAP-IEs', 'CriticalityDiagnostics')))
     _____XwSetupResponse_protocolIEs__item__id_tab_val_Value_3 = SEQ_OF(name='Value', mode=MODE_TYPE, typeref=ASN1RefType(('XwAP-IEs', 'ENBNeighbour-List')))
-    ____XwSetupResponse_protocolIEs__item__id_tab._val = ASN1Set(rv=[dict([('id', 23), ('criticality', 'reject'), ('Value', _____XwSetupResponse_protocolIEs__item__id_tab_val_Value_0), ('presence', 'mandatory')]), dict([('id', 18), ('criticality', 'reject'), ('Value', _____XwSetupResponse_protocolIEs__item__id_tab_val_Value_1), ('presence', 'mandatory')]), dict([('id', 7), ('criticality', 'ignore'), ('Value', _____XwSetupResponse_protocolIEs__item__id_tab_val_Value_2), ('presence', 'optional')]), dict([('id', 67), ('criticality', 'reject'), ('Value', _____XwSetupResponse_protocolIEs__item__id_tab_val_Value_3), ('presence', 'optional')])], rr=[], ev=None, er=[])
+    ____XwSetupResponse_protocolIEs__item__id_tab._val = ASN1Set(rv=[dict([('id', 23), ('criticality', 'reject'), ('Value', _____XwSetupResponse_protocolIEs__item__id_tab_val_Value_0), ('presence', 'mandatory')]), dict([('id', 18), ('criticality', 'reject'), ('Value', _____XwSetupResponse_protocolIEs__item__id_tab_val_Value_1), ('presence', 'mandatory')]), dict([('id', 7), ('criticality', 'ignore'), ('Value', _____XwSetupResponse_protocolIEs__item__id_tab_val_Value_2), ('presence', 'optional')]), dict([('id', 67), ('criticality', 'reject'), ('Value', _____XwSetupResponse_protocolIEs__item__id_tab_val_Value_3), ('presence', 'optional')])], rr=[], ev=[], er=[])
     ___XwSetupResponse_protocolIEs__item__id._const_tab = ____XwSetupResponse_protocolIEs__item__id_tab
     ___XwSetupResponse_protocolIEs__item__id._const_tab_at = None
     ___XwSetupResponse_protocolIEs__item__id._const_tab_id = 'id'
@@ -3943,7 +3943,7 @@ class XwAP_PDU_Contents:
     _____XwSetupFailure_protocolIEs__item__id_tab_val_Value_0 = CHOICE(name='Value', mode=MODE_TYPE, typeref=ASN1RefType(('XwAP-IEs', 'Cause')))
     _____XwSetupFailure_protocolIEs__item__id_tab_val_Value_1 = SEQ(name='Value', mode=MODE_TYPE, typeref=ASN1RefType(('XwAP-IEs', 'CriticalityDiagnostics')))
     _____XwSetupFailure_protocolIEs__item__id_tab_val_Value_2 = ENUM(name='Value', mode=MODE_TYPE, typeref=ASN1RefType(('XwAP-IEs', 'TimeToWait')))
-    ____XwSetupFailure_protocolIEs__item__id_tab._val = ASN1Set(rv=[dict([('id', 4), ('criticality', 'ignore'), ('Value', _____XwSetupFailure_protocolIEs__item__id_tab_val_Value_0), ('presence', 'mandatory')]), dict([('id', 7), ('criticality', 'ignore'), ('Value', _____XwSetupFailure_protocolIEs__item__id_tab_val_Value_1), ('presence', 'optional')]), dict([('id', 63), ('criticality', 'ignore'), ('Value', _____XwSetupFailure_protocolIEs__item__id_tab_val_Value_2), ('presence', 'optional')])], rr=[], ev=None, er=[])
+    ____XwSetupFailure_protocolIEs__item__id_tab._val = ASN1Set(rv=[dict([('id', 4), ('criticality', 'ignore'), ('Value', _____XwSetupFailure_protocolIEs__item__id_tab_val_Value_0), ('presence', 'mandatory')]), dict([('id', 7), ('criticality', 'ignore'), ('Value', _____XwSetupFailure_protocolIEs__item__id_tab_val_Value_1), ('presence', 'optional')]), dict([('id', 63), ('criticality', 'ignore'), ('Value', _____XwSetupFailure_protocolIEs__item__id_tab_val_Value_2), ('presence', 'optional')])], rr=[], ev=[], er=[])
     ___XwSetupFailure_protocolIEs__item__id._const_tab = ____XwSetupFailure_protocolIEs__item__id_tab
     ___XwSetupFailure_protocolIEs__item__id._const_tab_at = None
     ___XwSetupFailure_protocolIEs__item__id._const_tab_id = 'id'
@@ -3986,7 +3986,7 @@ class XwAP_PDU_Contents:
     _____WTConfigurationUpdate_protocolIEs__item__id_tab_val_Value_2 = SEQ_OF(name='Value', mode=MODE_TYPE, typeref=ASN1RefType(('XwAP-IEs', 'WLANIdentifiersToDelete-List')))
     _____WTConfigurationUpdate_protocolIEs__item__id_tab_val_Value_3 = SEQ_OF(name='Value', mode=MODE_TYPE, typeref=ASN1RefType(('XwAP-IEs', 'WLANIdentifiersToDeleteExtension-List')))
     _____WTConfigurationUpdate_protocolIEs__item__id_tab_val_Value_4 = SEQ_OF(name='Value', mode=MODE_TYPE, typeref=ASN1RefType(('XwAP-IEs', 'ENBNeighbour-List')))
-    ____WTConfigurationUpdate_protocolIEs__item__id_tab._val = ASN1Set(rv=[dict([('id', 19), ('criticality', 'reject'), ('Value', _____WTConfigurationUpdate_protocolIEs__item__id_tab_val_Value_0), ('presence', 'optional')]), dict([('id', 22), ('criticality', 'reject'), ('Value', _____WTConfigurationUpdate_protocolIEs__item__id_tab_val_Value_1), ('presence', 'optional')]), dict([('id', 21), ('criticality', 'reject'), ('Value', _____WTConfigurationUpdate_protocolIEs__item__id_tab_val_Value_2), ('presence', 'optional')]), dict([('id', 62), ('criticality', 'reject'), ('Value', _____WTConfigurationUpdate_protocolIEs__item__id_tab_val_Value_3), ('presence', 'optional')]), dict([('id', 67), ('criticality', 'reject'), ('Value', _____WTConfigurationUpdate_protocolIEs__item__id_tab_val_Value_4), ('presence', 'optional')])], rr=[], ev=None, er=[])
+    ____WTConfigurationUpdate_protocolIEs__item__id_tab._val = ASN1Set(rv=[dict([('id', 19), ('criticality', 'reject'), ('Value', _____WTConfigurationUpdate_protocolIEs__item__id_tab_val_Value_0), ('presence', 'optional')]), dict([('id', 22), ('criticality', 'reject'), ('Value', _____WTConfigurationUpdate_protocolIEs__item__id_tab_val_Value_1), ('presence', 'optional')]), dict([('id', 21), ('criticality', 'reject'), ('Value', _____WTConfigurationUpdate_protocolIEs__item__id_tab_val_Value_2), ('presence', 'optional')]), dict([('id', 62), ('criticality', 'reject'), ('Value', _____WTConfigurationUpdate_protocolIEs__item__id_tab_val_Value_3), ('presence', 'optional')]), dict([('id', 67), ('criticality', 'reject'), ('Value', _____WTConfigurationUpdate_protocolIEs__item__id_tab_val_Value_4), ('presence', 'optional')])], rr=[], ev=[], er=[])
     ___WTConfigurationUpdate_protocolIEs__item__id._const_tab = ____WTConfigurationUpdate_protocolIEs__item__id_tab
     ___WTConfigurationUpdate_protocolIEs__item__id._const_tab_at = None
     ___WTConfigurationUpdate_protocolIEs__item__id._const_tab_id = 'id'
@@ -4027,7 +4027,7 @@ class XwAP_PDU_Contents:
     ___WTConfigurationUpdateAcknowledge_protocolIEs__item__id = INT(name='id', mode=MODE_TYPE, tag=(0, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('XwAP-Containers', 'XWAP-PROTOCOL-IES'), ['id']))
     ____WTConfigurationUpdateAcknowledge_protocolIEs__item__id_tab = CLASS(name='_tab_XWAP-PROTOCOL-IES', mode=MODE_SET, typeref=ASN1RefType(('XwAP-Containers', 'XWAP-PROTOCOL-IES')))
     _____WTConfigurationUpdateAcknowledge_protocolIEs__item__id_tab_val_Value_0 = SEQ(name='Value', mode=MODE_TYPE, typeref=ASN1RefType(('XwAP-IEs', 'CriticalityDiagnostics')))
-    ____WTConfigurationUpdateAcknowledge_protocolIEs__item__id_tab._val = ASN1Set(rv=[dict([('id', 7), ('criticality', 'ignore'), ('Value', _____WTConfigurationUpdateAcknowledge_protocolIEs__item__id_tab_val_Value_0), ('presence', 'optional')])], rr=[], ev=None, er=[])
+    ____WTConfigurationUpdateAcknowledge_protocolIEs__item__id_tab._val = ASN1Set(rv=[dict([('id', 7), ('criticality', 'ignore'), ('Value', _____WTConfigurationUpdateAcknowledge_protocolIEs__item__id_tab_val_Value_0), ('presence', 'optional')])], rr=[], ev=[], er=[])
     ___WTConfigurationUpdateAcknowledge_protocolIEs__item__id._const_tab = ____WTConfigurationUpdateAcknowledge_protocolIEs__item__id_tab
     ___WTConfigurationUpdateAcknowledge_protocolIEs__item__id._const_tab_at = None
     ___WTConfigurationUpdateAcknowledge_protocolIEs__item__id._const_tab_id = 'id'
@@ -4066,7 +4066,7 @@ class XwAP_PDU_Contents:
     _____WTConfigurationUpdateFailure_protocolIEs__item__id_tab_val_Value_0 = CHOICE(name='Value', mode=MODE_TYPE, typeref=ASN1RefType(('XwAP-IEs', 'Cause')))
     _____WTConfigurationUpdateFailure_protocolIEs__item__id_tab_val_Value_1 = SEQ(name='Value', mode=MODE_TYPE, typeref=ASN1RefType(('XwAP-IEs', 'CriticalityDiagnostics')))
     _____WTConfigurationUpdateFailure_protocolIEs__item__id_tab_val_Value_2 = ENUM(name='Value', mode=MODE_TYPE, typeref=ASN1RefType(('XwAP-IEs', 'TimeToWait')))
-    ____WTConfigurationUpdateFailure_protocolIEs__item__id_tab._val = ASN1Set(rv=[dict([('id', 4), ('criticality', 'ignore'), ('Value', _____WTConfigurationUpdateFailure_protocolIEs__item__id_tab_val_Value_0), ('presence', 'mandatory')]), dict([('id', 7), ('criticality', 'ignore'), ('Value', _____WTConfigurationUpdateFailure_protocolIEs__item__id_tab_val_Value_1), ('presence', 'optional')]), dict([('id', 63), ('criticality', 'ignore'), ('Value', _____WTConfigurationUpdateFailure_protocolIEs__item__id_tab_val_Value_2), ('presence', 'optional')])], rr=[], ev=None, er=[])
+    ____WTConfigurationUpdateFailure_protocolIEs__item__id_tab._val = ASN1Set(rv=[dict([('id', 4), ('criticality', 'ignore'), ('Value', _____WTConfigurationUpdateFailure_protocolIEs__item__id_tab_val_Value_0), ('presence', 'mandatory')]), dict([('id', 7), ('criticality', 'ignore'), ('Value', _____WTConfigurationUpdateFailure_protocolIEs__item__id_tab_val_Value_1), ('presence', 'optional')]), dict([('id', 63), ('criticality', 'ignore'), ('Value', _____WTConfigurationUpdateFailure_protocolIEs__item__id_tab_val_Value_2), ('presence', 'optional')])], rr=[], ev=[], er=[])
     ___WTConfigurationUpdateFailure_protocolIEs__item__id._const_tab = ____WTConfigurationUpdateFailure_protocolIEs__item__id_tab
     ___WTConfigurationUpdateFailure_protocolIEs__item__id._const_tab_at = None
     ___WTConfigurationUpdateFailure_protocolIEs__item__id._const_tab_id = 'id'
@@ -4111,7 +4111,7 @@ class XwAP_PDU_Contents:
     _____WTStatusRequest_protocolIEs__item__id_tab_val_Value_4 = SEQ_OF(name='Value', mode=MODE_TYPE, typeref=ASN1RefType(('XwAP-IEs', 'BSSToReport-List')))
     _____WTStatusRequest_protocolIEs__item__id_tab_val_Value_5 = ENUM(name='Value', mode=MODE_TYPE, typeref=ASN1RefType(('XwAP-IEs', 'ReportingPeriodicity')))
     _____WTStatusRequest_protocolIEs__item__id_tab_val_Value_6 = ENUM(name='Value', mode=MODE_TYPE, typeref=ASN1RefType(('XwAP-IEs', 'PartialSuccessIndicator')))
-    ____WTStatusRequest_protocolIEs__item__id_tab._val = ASN1Set(rv=[dict([('id', 8), ('criticality', 'reject'), ('Value', _____WTStatusRequest_protocolIEs__item__id_tab_val_Value_0), ('presence', 'mandatory')]), dict([('id', 24), ('criticality', 'ignore'), ('Value', _____WTStatusRequest_protocolIEs__item__id_tab_val_Value_1), ('presence', 'conditional')]), dict([('id', 14), ('criticality', 'reject'), ('Value', _____WTStatusRequest_protocolIEs__item__id_tab_val_Value_2), ('presence', 'mandatory')]), dict([('id', 15), ('criticality', 'reject'), ('Value', _____WTStatusRequest_protocolIEs__item__id_tab_val_Value_3), ('presence', 'optional')]), dict([('id', 3), ('criticality', 'ignore'), ('Value', _____WTStatusRequest_protocolIEs__item__id_tab_val_Value_4), ('presence', 'mandatory')]), dict([('id', 16), ('criticality', 'ignore'), ('Value', _____WTStatusRequest_protocolIEs__item__id_tab_val_Value_5), ('presence', 'optional')]), dict([('id', 13), ('criticality', 'ignore'), ('Value', _____WTStatusRequest_protocolIEs__item__id_tab_val_Value_6), ('presence', 'optional')])], rr=[], ev=None, er=[])
+    ____WTStatusRequest_protocolIEs__item__id_tab._val = ASN1Set(rv=[dict([('id', 8), ('criticality', 'reject'), ('Value', _____WTStatusRequest_protocolIEs__item__id_tab_val_Value_0), ('presence', 'mandatory')]), dict([('id', 24), ('criticality', 'ignore'), ('Value', _____WTStatusRequest_protocolIEs__item__id_tab_val_Value_1), ('presence', 'conditional')]), dict([('id', 14), ('criticality', 'reject'), ('Value', _____WTStatusRequest_protocolIEs__item__id_tab_val_Value_2), ('presence', 'mandatory')]), dict([('id', 15), ('criticality', 'reject'), ('Value', _____WTStatusRequest_protocolIEs__item__id_tab_val_Value_3), ('presence', 'optional')]), dict([('id', 3), ('criticality', 'ignore'), ('Value', _____WTStatusRequest_protocolIEs__item__id_tab_val_Value_4), ('presence', 'mandatory')]), dict([('id', 16), ('criticality', 'ignore'), ('Value', _____WTStatusRequest_protocolIEs__item__id_tab_val_Value_5), ('presence', 'optional')]), dict([('id', 13), ('criticality', 'ignore'), ('Value', _____WTStatusRequest_protocolIEs__item__id_tab_val_Value_6), ('presence', 'optional')])], rr=[], ev=[], er=[])
     ___WTStatusRequest_protocolIEs__item__id._const_tab = ____WTStatusRequest_protocolIEs__item__id_tab
     ___WTStatusRequest_protocolIEs__item__id._const_tab_at = None
     ___WTStatusRequest_protocolIEs__item__id._const_tab_id = 'id'
@@ -4157,7 +4157,7 @@ class XwAP_PDU_Contents:
     _____WTStatusResponse_protocolIEs__item__id_tab_val_Value_1 = INT(name='Value', mode=MODE_TYPE, typeref=ASN1RefType(('XwAP-IEs', 'Measurement-ID')))
     _____WTStatusResponse_protocolIEs__item__id_tab_val_Value_2 = SEQ_OF(name='Value', mode=MODE_TYPE, typeref=ASN1RefType(('XwAP-IEs', 'MeasurementInitiationResult-List')))
     _____WTStatusResponse_protocolIEs__item__id_tab_val_Value_3 = SEQ(name='Value', mode=MODE_TYPE, typeref=ASN1RefType(('XwAP-IEs', 'CriticalityDiagnostics')))
-    ____WTStatusResponse_protocolIEs__item__id_tab._val = ASN1Set(rv=[dict([('id', 8), ('criticality', 'reject'), ('Value', _____WTStatusResponse_protocolIEs__item__id_tab_val_Value_0), ('presence', 'mandatory')]), dict([('id', 24), ('criticality', 'reject'), ('Value', _____WTStatusResponse_protocolIEs__item__id_tab_val_Value_1), ('presence', 'mandatory')]), dict([('id', 12), ('criticality', 'ignore'), ('Value', _____WTStatusResponse_protocolIEs__item__id_tab_val_Value_2), ('presence', 'optional')]), dict([('id', 7), ('criticality', 'ignore'), ('Value', _____WTStatusResponse_protocolIEs__item__id_tab_val_Value_3), ('presence', 'optional')])], rr=[], ev=None, er=[])
+    ____WTStatusResponse_protocolIEs__item__id_tab._val = ASN1Set(rv=[dict([('id', 8), ('criticality', 'reject'), ('Value', _____WTStatusResponse_protocolIEs__item__id_tab_val_Value_0), ('presence', 'mandatory')]), dict([('id', 24), ('criticality', 'reject'), ('Value', _____WTStatusResponse_protocolIEs__item__id_tab_val_Value_1), ('presence', 'mandatory')]), dict([('id', 12), ('criticality', 'ignore'), ('Value', _____WTStatusResponse_protocolIEs__item__id_tab_val_Value_2), ('presence', 'optional')]), dict([('id', 7), ('criticality', 'ignore'), ('Value', _____WTStatusResponse_protocolIEs__item__id_tab_val_Value_3), ('presence', 'optional')])], rr=[], ev=[], er=[])
     ___WTStatusResponse_protocolIEs__item__id._const_tab = ____WTStatusResponse_protocolIEs__item__id_tab
     ___WTStatusResponse_protocolIEs__item__id._const_tab_at = None
     ___WTStatusResponse_protocolIEs__item__id._const_tab_id = 'id'
@@ -4201,7 +4201,7 @@ class XwAP_PDU_Contents:
     _____WTStatusFailure_protocolIEs__item__id_tab_val_Value_2 = SEQ_OF(name='Value', mode=MODE_TYPE, typeref=ASN1RefType(('XwAP-IEs', 'CompleteFailureCauseInformation-List')))
     _____WTStatusFailure_protocolIEs__item__id_tab_val_Value_3 = CHOICE(name='Value', mode=MODE_TYPE, typeref=ASN1RefType(('XwAP-IEs', 'Cause')))
     _____WTStatusFailure_protocolIEs__item__id_tab_val_Value_4 = SEQ(name='Value', mode=MODE_TYPE, typeref=ASN1RefType(('XwAP-IEs', 'CriticalityDiagnostics')))
-    ____WTStatusFailure_protocolIEs__item__id_tab._val = ASN1Set(rv=[dict([('id', 8), ('criticality', 'reject'), ('Value', _____WTStatusFailure_protocolIEs__item__id_tab_val_Value_0), ('presence', 'mandatory')]), dict([('id', 24), ('criticality', 'reject'), ('Value', _____WTStatusFailure_protocolIEs__item__id_tab_val_Value_1), ('presence', 'mandatory')]), dict([('id', 6), ('criticality', 'ignore'), ('Value', _____WTStatusFailure_protocolIEs__item__id_tab_val_Value_2), ('presence', 'optional')]), dict([('id', 4), ('criticality', 'ignore'), ('Value', _____WTStatusFailure_protocolIEs__item__id_tab_val_Value_3), ('presence', 'mandatory')]), dict([('id', 7), ('criticality', 'ignore'), ('Value', _____WTStatusFailure_protocolIEs__item__id_tab_val_Value_4), ('presence', 'optional')])], rr=[], ev=None, er=[])
+    ____WTStatusFailure_protocolIEs__item__id_tab._val = ASN1Set(rv=[dict([('id', 8), ('criticality', 'reject'), ('Value', _____WTStatusFailure_protocolIEs__item__id_tab_val_Value_0), ('presence', 'mandatory')]), dict([('id', 24), ('criticality', 'reject'), ('Value', _____WTStatusFailure_protocolIEs__item__id_tab_val_Value_1), ('presence', 'mandatory')]), dict([('id', 6), ('criticality', 'ignore'), ('Value', _____WTStatusFailure_protocolIEs__item__id_tab_val_Value_2), ('presence', 'optional')]), dict([('id', 4), ('criticality', 'ignore'), ('Value', _____WTStatusFailure_protocolIEs__item__id_tab_val_Value_3), ('presence', 'mandatory')]), dict([('id', 7), ('criticality', 'ignore'), ('Value', _____WTStatusFailure_protocolIEs__item__id_tab_val_Value_4), ('presence', 'optional')])], rr=[], ev=[], er=[])
     ___WTStatusFailure_protocolIEs__item__id._const_tab = ____WTStatusFailure_protocolIEs__item__id_tab
     ___WTStatusFailure_protocolIEs__item__id._const_tab_at = None
     ___WTStatusFailure_protocolIEs__item__id._const_tab_id = 'id'
@@ -4244,7 +4244,7 @@ class XwAP_PDU_Contents:
     _____WTStatusReport_protocolIEs__item__id_tab_val_Value_0 = INT(name='Value', mode=MODE_TYPE, typeref=ASN1RefType(('XwAP-IEs', 'Measurement-ID')))
     _____WTStatusReport_protocolIEs__item__id_tab_val_Value_1 = INT(name='Value', mode=MODE_TYPE, typeref=ASN1RefType(('XwAP-IEs', 'Measurement-ID')))
     _____WTStatusReport_protocolIEs__item__id_tab_val_Value_2 = SEQ_OF(name='Value', mode=MODE_TYPE, typeref=ASN1RefType(('XwAP-IEs', 'BSSMeasurementResult-List')))
-    ____WTStatusReport_protocolIEs__item__id_tab._val = ASN1Set(rv=[dict([('id', 8), ('criticality', 'reject'), ('Value', _____WTStatusReport_protocolIEs__item__id_tab_val_Value_0), ('presence', 'mandatory')]), dict([('id', 24), ('criticality', 'reject'), ('Value', _____WTStatusReport_protocolIEs__item__id_tab_val_Value_1), ('presence', 'mandatory')]), dict([('id', 1), ('criticality', 'ignore'), ('Value', _____WTStatusReport_protocolIEs__item__id_tab_val_Value_2), ('presence', 'mandatory')])], rr=[], ev=None, er=[])
+    ____WTStatusReport_protocolIEs__item__id_tab._val = ASN1Set(rv=[dict([('id', 8), ('criticality', 'reject'), ('Value', _____WTStatusReport_protocolIEs__item__id_tab_val_Value_0), ('presence', 'mandatory')]), dict([('id', 24), ('criticality', 'reject'), ('Value', _____WTStatusReport_protocolIEs__item__id_tab_val_Value_1), ('presence', 'mandatory')]), dict([('id', 1), ('criticality', 'ignore'), ('Value', _____WTStatusReport_protocolIEs__item__id_tab_val_Value_2), ('presence', 'mandatory')])], rr=[], ev=[], er=[])
     ___WTStatusReport_protocolIEs__item__id._const_tab = ____WTStatusReport_protocolIEs__item__id_tab
     ___WTStatusReport_protocolIEs__item__id._const_tab_at = None
     ___WTStatusReport_protocolIEs__item__id._const_tab_id = 'id'
@@ -4286,7 +4286,7 @@ class XwAP_PDU_Contents:
     _____ErrorIndication_protocolIEs__item__id_tab_val_Value_1 = OCT_STR(name='Value', mode=MODE_TYPE, typeref=ASN1RefType(('XwAP-IEs', 'UE-XwAP-ID')))
     _____ErrorIndication_protocolIEs__item__id_tab_val_Value_2 = CHOICE(name='Value', mode=MODE_TYPE, typeref=ASN1RefType(('XwAP-IEs', 'Cause')))
     _____ErrorIndication_protocolIEs__item__id_tab_val_Value_3 = SEQ(name='Value', mode=MODE_TYPE, typeref=ASN1RefType(('XwAP-IEs', 'CriticalityDiagnostics')))
-    ____ErrorIndication_protocolIEs__item__id_tab._val = ASN1Set(rv=[dict([('id', 25), ('criticality', 'ignore'), ('Value', _____ErrorIndication_protocolIEs__item__id_tab_val_Value_0), ('presence', 'optional')]), dict([('id', 26), ('criticality', 'ignore'), ('Value', _____ErrorIndication_protocolIEs__item__id_tab_val_Value_1), ('presence', 'optional')]), dict([('id', 4), ('criticality', 'ignore'), ('Value', _____ErrorIndication_protocolIEs__item__id_tab_val_Value_2), ('presence', 'optional')]), dict([('id', 7), ('criticality', 'ignore'), ('Value', _____ErrorIndication_protocolIEs__item__id_tab_val_Value_3), ('presence', 'optional')])], rr=[], ev=None, er=[])
+    ____ErrorIndication_protocolIEs__item__id_tab._val = ASN1Set(rv=[dict([('id', 25), ('criticality', 'ignore'), ('Value', _____ErrorIndication_protocolIEs__item__id_tab_val_Value_0), ('presence', 'optional')]), dict([('id', 26), ('criticality', 'ignore'), ('Value', _____ErrorIndication_protocolIEs__item__id_tab_val_Value_1), ('presence', 'optional')]), dict([('id', 4), ('criticality', 'ignore'), ('Value', _____ErrorIndication_protocolIEs__item__id_tab_val_Value_2), ('presence', 'optional')]), dict([('id', 7), ('criticality', 'ignore'), ('Value', _____ErrorIndication_protocolIEs__item__id_tab_val_Value_3), ('presence', 'optional')])], rr=[], ev=[], er=[])
     ___ErrorIndication_protocolIEs__item__id._const_tab = ____ErrorIndication_protocolIEs__item__id_tab
     ___ErrorIndication_protocolIEs__item__id._const_tab_at = None
     ___ErrorIndication_protocolIEs__item__id._const_tab_id = 'id'
@@ -4326,7 +4326,7 @@ class XwAP_PDU_Contents:
     ___Reset_protocolIEs__item__id = INT(name='id', mode=MODE_TYPE, tag=(0, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('XwAP-Containers', 'XWAP-PROTOCOL-IES'), ['id']))
     ____Reset_protocolIEs__item__id_tab = CLASS(name='_tab_XWAP-PROTOCOL-IES', mode=MODE_SET, typeref=ASN1RefType(('XwAP-Containers', 'XWAP-PROTOCOL-IES')))
     _____Reset_protocolIEs__item__id_tab_val_Value_0 = CHOICE(name='Value', mode=MODE_TYPE, typeref=ASN1RefType(('XwAP-IEs', 'Cause')))
-    ____Reset_protocolIEs__item__id_tab._val = ASN1Set(rv=[dict([('id', 4), ('criticality', 'ignore'), ('Value', _____Reset_protocolIEs__item__id_tab_val_Value_0), ('presence', 'mandatory')])], rr=[], ev=None, er=[])
+    ____Reset_protocolIEs__item__id_tab._val = ASN1Set(rv=[dict([('id', 4), ('criticality', 'ignore'), ('Value', _____Reset_protocolIEs__item__id_tab_val_Value_0), ('presence', 'mandatory')])], rr=[], ev=[], er=[])
     ___Reset_protocolIEs__item__id._const_tab = ____Reset_protocolIEs__item__id_tab
     ___Reset_protocolIEs__item__id._const_tab_at = None
     ___Reset_protocolIEs__item__id._const_tab_id = 'id'
@@ -4363,7 +4363,7 @@ class XwAP_PDU_Contents:
     ___ResetResponse_protocolIEs__item__id = INT(name='id', mode=MODE_TYPE, tag=(0, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('XwAP-Containers', 'XWAP-PROTOCOL-IES'), ['id']))
     ____ResetResponse_protocolIEs__item__id_tab = CLASS(name='_tab_XWAP-PROTOCOL-IES', mode=MODE_SET, typeref=ASN1RefType(('XwAP-Containers', 'XWAP-PROTOCOL-IES')))
     _____ResetResponse_protocolIEs__item__id_tab_val_Value_0 = SEQ(name='Value', mode=MODE_TYPE, typeref=ASN1RefType(('XwAP-IEs', 'CriticalityDiagnostics')))
-    ____ResetResponse_protocolIEs__item__id_tab._val = ASN1Set(rv=[dict([('id', 7), ('criticality', 'ignore'), ('Value', _____ResetResponse_protocolIEs__item__id_tab_val_Value_0), ('presence', 'optional')])], rr=[], ev=None, er=[])
+    ____ResetResponse_protocolIEs__item__id_tab._val = ASN1Set(rv=[dict([('id', 7), ('criticality', 'ignore'), ('Value', _____ResetResponse_protocolIEs__item__id_tab_val_Value_0), ('presence', 'optional')])], rr=[], ev=[], er=[])
     ___ResetResponse_protocolIEs__item__id._const_tab = ____ResetResponse_protocolIEs__item__id_tab
     ___ResetResponse_protocolIEs__item__id._const_tab_at = None
     ___ResetResponse_protocolIEs__item__id._const_tab_id = 'id'
@@ -4406,7 +4406,7 @@ class XwAP_PDU_Contents:
     _____WTAdditionRequest_protocolIEs__item__id_tab_val_Value_4 = SEQ_OF(name='Value', mode=MODE_TYPE, typeref=ASN1RefType(('XwAP-PDU-Contents', 'E-RABs-ToBeAdded-List')))
     _____WTAdditionRequest_protocolIEs__item__id_tab_val_Value_5 = SEQ_OF(name='Value', mode=MODE_TYPE, typeref=ASN1RefType(('XwAP-IEs', 'MobilitySet')))
     _____WTAdditionRequest_protocolIEs__item__id_tab_val_Value_6 = OCT_STR(name='Value', mode=MODE_TYPE, typeref=ASN1RefType(('XwAP-IEs', 'UE-XwAP-ID')))
-    ____WTAdditionRequest_protocolIEs__item__id_tab._val = ASN1Set(rv=[dict([('id', 25), ('criticality', 'reject'), ('Value', _____WTAdditionRequest_protocolIEs__item__id_tab_val_Value_0), ('presence', 'mandatory')]), dict([('id', 30), ('criticality', 'reject'), ('Value', _____WTAdditionRequest_protocolIEs__item__id_tab_val_Value_1), ('presence', 'mandatory')]), dict([('id', 31), ('criticality', 'reject'), ('Value', _____WTAdditionRequest_protocolIEs__item__id_tab_val_Value_2), ('presence', 'optional')]), dict([('id', 55), ('criticality', 'ignore'), ('Value', _____WTAdditionRequest_protocolIEs__item__id_tab_val_Value_3), ('presence', 'optional')]), dict([('id', 28), ('criticality', 'reject'), ('Value', _____WTAdditionRequest_protocolIEs__item__id_tab_val_Value_4), ('presence', 'mandatory')]), dict([('id', 54), ('criticality', 'reject'), ('Value', _____WTAdditionRequest_protocolIEs__item__id_tab_val_Value_5), ('presence', 'mandatory')]), dict([('id', 26), ('criticality', 'reject'), ('Value', _____WTAdditionRequest_protocolIEs__item__id_tab_val_Value_6), ('presence', 'optional')])], rr=[], ev=None, er=[])
+    ____WTAdditionRequest_protocolIEs__item__id_tab._val = ASN1Set(rv=[dict([('id', 25), ('criticality', 'reject'), ('Value', _____WTAdditionRequest_protocolIEs__item__id_tab_val_Value_0), ('presence', 'mandatory')]), dict([('id', 30), ('criticality', 'reject'), ('Value', _____WTAdditionRequest_protocolIEs__item__id_tab_val_Value_1), ('presence', 'mandatory')]), dict([('id', 31), ('criticality', 'reject'), ('Value', _____WTAdditionRequest_protocolIEs__item__id_tab_val_Value_2), ('presence', 'optional')]), dict([('id', 55), ('criticality', 'ignore'), ('Value', _____WTAdditionRequest_protocolIEs__item__id_tab_val_Value_3), ('presence', 'optional')]), dict([('id', 28), ('criticality', 'reject'), ('Value', _____WTAdditionRequest_protocolIEs__item__id_tab_val_Value_4), ('presence', 'mandatory')]), dict([('id', 54), ('criticality', 'reject'), ('Value', _____WTAdditionRequest_protocolIEs__item__id_tab_val_Value_5), ('presence', 'mandatory')]), dict([('id', 26), ('criticality', 'reject'), ('Value', _____WTAdditionRequest_protocolIEs__item__id_tab_val_Value_6), ('presence', 'optional')])], rr=[], ev=[], er=[])
     ___WTAdditionRequest_protocolIEs__item__id._const_tab = ____WTAdditionRequest_protocolIEs__item__id_tab
     ___WTAdditionRequest_protocolIEs__item__id._const_tab_at = None
     ___WTAdditionRequest_protocolIEs__item__id._const_tab_id = 'id'
@@ -4448,7 +4448,7 @@ class XwAP_PDU_Contents:
     __E_RABs_ToBeAdded_List__item__id = INT(name='id', mode=MODE_TYPE, tag=(0, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('XwAP-Containers', 'XWAP-PROTOCOL-IES'), ['id']))
     ___E_RABs_ToBeAdded_List__item__id_tab = CLASS(name='_tab_XWAP-PROTOCOL-IES', mode=MODE_SET, typeref=ASN1RefType(('XwAP-Containers', 'XWAP-PROTOCOL-IES')))
     ____E_RABs_ToBeAdded_List__item__id_tab_val_Value_0 = SEQ(name='Value', mode=MODE_TYPE, typeref=ASN1RefType(('XwAP-PDU-Contents', 'E-RABs-ToBeAdded-Item')))
-    ___E_RABs_ToBeAdded_List__item__id_tab._val = ASN1Set(rv=[dict([('id', 29), ('criticality', 'reject'), ('Value', ____E_RABs_ToBeAdded_List__item__id_tab_val_Value_0), ('presence', 'mandatory')])], rr=[], ev=None, er=[])
+    ___E_RABs_ToBeAdded_List__item__id_tab._val = ASN1Set(rv=[dict([('id', 29), ('criticality', 'reject'), ('Value', ____E_RABs_ToBeAdded_List__item__id_tab_val_Value_0), ('presence', 'mandatory')])], rr=[], ev=[], er=[])
     __E_RABs_ToBeAdded_List__item__id._const_tab = ___E_RABs_ToBeAdded_List__item__id_tab
     __E_RABs_ToBeAdded_List__item__id._const_tab_at = None
     __E_RABs_ToBeAdded_List__item__id._const_tab_id = 'id'
@@ -4484,7 +4484,7 @@ class XwAP_PDU_Contents:
     ___E_RABs_ToBeAdded_Item_iE_Extensions__item__id = INT(name='id', mode=MODE_TYPE, tag=(0, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('XwAP-Containers', 'XWAP-PROTOCOL-EXTENSION'), ['id']))
     ____E_RABs_ToBeAdded_Item_iE_Extensions__item__id_tab = CLASS(name='_tab_XWAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('XwAP-Containers', 'XWAP-PROTOCOL-EXTENSION')))
     _____E_RABs_ToBeAdded_Item_iE_Extensions__item__id_tab_val_Extension_0 = INT(name='Extension', mode=MODE_TYPE, typeref=ASN1RefType(('XwAP-IEs', 'DRB-Identity')))
-    ____E_RABs_ToBeAdded_Item_iE_Extensions__item__id_tab._val = ASN1Set(rv=[dict([('id', 65), ('criticality', 'reject'), ('Extension', _____E_RABs_ToBeAdded_Item_iE_Extensions__item__id_tab_val_Extension_0), ('presence', 'optional')])], rr=[], ev=None, er=[])
+    ____E_RABs_ToBeAdded_Item_iE_Extensions__item__id_tab._val = ASN1Set(rv=[dict([('id', 65), ('criticality', 'reject'), ('Extension', _____E_RABs_ToBeAdded_Item_iE_Extensions__item__id_tab_val_Extension_0), ('presence', 'optional')])], rr=[], ev=[], er=[])
     ___E_RABs_ToBeAdded_Item_iE_Extensions__item__id._const_tab = ____E_RABs_ToBeAdded_Item_iE_Extensions__item__id_tab
     ___E_RABs_ToBeAdded_Item_iE_Extensions__item__id._const_tab_at = None
     ___E_RABs_ToBeAdded_Item_iE_Extensions__item__id._const_tab_id = 'id'
@@ -4529,7 +4529,7 @@ class XwAP_PDU_Contents:
     _____WTAdditionRequestAcknowledge_protocolIEs__item__id_tab_val_Value_3 = SEQ_OF(name='Value', mode=MODE_TYPE, typeref=ASN1RefType(('XwAP-IEs', 'E-RAB-List')))
     _____WTAdditionRequestAcknowledge_protocolIEs__item__id_tab_val_Value_4 = SEQ(name='Value', mode=MODE_TYPE, typeref=ASN1RefType(('XwAP-IEs', 'CriticalityDiagnostics')))
     _____WTAdditionRequestAcknowledge_protocolIEs__item__id_tab_val_Value_5 = OCT_STR(name='Value', mode=MODE_TYPE, typeref=ASN1RefType(('XwAP-IEs', 'WT-MAC-Address')))
-    ____WTAdditionRequestAcknowledge_protocolIEs__item__id_tab._val = ASN1Set(rv=[dict([('id', 25), ('criticality', 'ignore'), ('Value', _____WTAdditionRequestAcknowledge_protocolIEs__item__id_tab_val_Value_0), ('presence', 'mandatory')]), dict([('id', 26), ('criticality', 'ignore'), ('Value', _____WTAdditionRequestAcknowledge_protocolIEs__item__id_tab_val_Value_1), ('presence', 'mandatory')]), dict([('id', 32), ('criticality', 'ignore'), ('Value', _____WTAdditionRequestAcknowledge_protocolIEs__item__id_tab_val_Value_2), ('presence', 'mandatory')]), dict([('id', 34), ('criticality', 'ignore'), ('Value', _____WTAdditionRequestAcknowledge_protocolIEs__item__id_tab_val_Value_3), ('presence', 'optional')]), dict([('id', 7), ('criticality', 'ignore'), ('Value', _____WTAdditionRequestAcknowledge_protocolIEs__item__id_tab_val_Value_4), ('presence', 'optional')]), dict([('id', 73), ('criticality', 'ignore'), ('Value', _____WTAdditionRequestAcknowledge_protocolIEs__item__id_tab_val_Value_5), ('presence', 'optional')])], rr=[], ev=None, er=[])
+    ____WTAdditionRequestAcknowledge_protocolIEs__item__id_tab._val = ASN1Set(rv=[dict([('id', 25), ('criticality', 'ignore'), ('Value', _____WTAdditionRequestAcknowledge_protocolIEs__item__id_tab_val_Value_0), ('presence', 'mandatory')]), dict([('id', 26), ('criticality', 'ignore'), ('Value', _____WTAdditionRequestAcknowledge_protocolIEs__item__id_tab_val_Value_1), ('presence', 'mandatory')]), dict([('id', 32), ('criticality', 'ignore'), ('Value', _____WTAdditionRequestAcknowledge_protocolIEs__item__id_tab_val_Value_2), ('presence', 'mandatory')]), dict([('id', 34), ('criticality', 'ignore'), ('Value', _____WTAdditionRequestAcknowledge_protocolIEs__item__id_tab_val_Value_3), ('presence', 'optional')]), dict([('id', 7), ('criticality', 'ignore'), ('Value', _____WTAdditionRequestAcknowledge_protocolIEs__item__id_tab_val_Value_4), ('presence', 'optional')]), dict([('id', 73), ('criticality', 'ignore'), ('Value', _____WTAdditionRequestAcknowledge_protocolIEs__item__id_tab_val_Value_5), ('presence', 'optional')])], rr=[], ev=[], er=[])
     ___WTAdditionRequestAcknowledge_protocolIEs__item__id._const_tab = ____WTAdditionRequestAcknowledge_protocolIEs__item__id_tab
     ___WTAdditionRequestAcknowledge_protocolIEs__item__id._const_tab_at = None
     ___WTAdditionRequestAcknowledge_protocolIEs__item__id._const_tab_id = 'id'
@@ -4605,7 +4605,7 @@ class XwAP_PDU_Contents:
     ___E_RABs_Admitted_ToBeAdded_Item_iE_Extensions__item__id = INT(name='id', mode=MODE_TYPE, tag=(0, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('XwAP-Containers', 'XWAP-PROTOCOL-EXTENSION'), ['id']))
     ____E_RABs_Admitted_ToBeAdded_Item_iE_Extensions__item__id_tab = CLASS(name='_tab_XWAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('XwAP-Containers', 'XWAP-PROTOCOL-EXTENSION')))
     _____E_RABs_Admitted_ToBeAdded_Item_iE_Extensions__item__id_tab_val_Extension_0 = ENUM(name='Extension', mode=MODE_TYPE, typeref=ASN1RefType(('XwAP-IEs', 'LWA-WLAN-AC')))
-    ____E_RABs_Admitted_ToBeAdded_Item_iE_Extensions__item__id_tab._val = ASN1Set(rv=[dict([('id', 66), ('criticality', 'ignore'), ('Extension', _____E_RABs_Admitted_ToBeAdded_Item_iE_Extensions__item__id_tab_val_Extension_0), ('presence', 'optional')])], rr=[], ev=None, er=[])
+    ____E_RABs_Admitted_ToBeAdded_Item_iE_Extensions__item__id_tab._val = ASN1Set(rv=[dict([('id', 66), ('criticality', 'ignore'), ('Extension', _____E_RABs_Admitted_ToBeAdded_Item_iE_Extensions__item__id_tab_val_Extension_0), ('presence', 'optional')])], rr=[], ev=[], er=[])
     ___E_RABs_Admitted_ToBeAdded_Item_iE_Extensions__item__id._const_tab = ____E_RABs_Admitted_ToBeAdded_Item_iE_Extensions__item__id_tab
     ___E_RABs_Admitted_ToBeAdded_Item_iE_Extensions__item__id._const_tab_at = None
     ___E_RABs_Admitted_ToBeAdded_Item_iE_Extensions__item__id._const_tab_id = 'id'
@@ -4646,7 +4646,7 @@ class XwAP_PDU_Contents:
     _____WTAdditionRequestReject_protocolIEs__item__id_tab_val_Value_0 = OCT_STR(name='Value', mode=MODE_TYPE, typeref=ASN1RefType(('XwAP-IEs', 'UE-XwAP-ID')))
     _____WTAdditionRequestReject_protocolIEs__item__id_tab_val_Value_1 = CHOICE(name='Value', mode=MODE_TYPE, typeref=ASN1RefType(('XwAP-IEs', 'Cause')))
     _____WTAdditionRequestReject_protocolIEs__item__id_tab_val_Value_2 = SEQ(name='Value', mode=MODE_TYPE, typeref=ASN1RefType(('XwAP-IEs', 'CriticalityDiagnostics')))
-    ____WTAdditionRequestReject_protocolIEs__item__id_tab._val = ASN1Set(rv=[dict([('id', 25), ('criticality', 'ignore'), ('Value', _____WTAdditionRequestReject_protocolIEs__item__id_tab_val_Value_0), ('presence', 'mandatory')]), dict([('id', 4), ('criticality', 'ignore'), ('Value', _____WTAdditionRequestReject_protocolIEs__item__id_tab_val_Value_1), ('presence', 'mandatory')]), dict([('id', 7), ('criticality', 'ignore'), ('Value', _____WTAdditionRequestReject_protocolIEs__item__id_tab_val_Value_2), ('presence', 'optional')])], rr=[], ev=None, er=[])
+    ____WTAdditionRequestReject_protocolIEs__item__id_tab._val = ASN1Set(rv=[dict([('id', 25), ('criticality', 'ignore'), ('Value', _____WTAdditionRequestReject_protocolIEs__item__id_tab_val_Value_0), ('presence', 'mandatory')]), dict([('id', 4), ('criticality', 'ignore'), ('Value', _____WTAdditionRequestReject_protocolIEs__item__id_tab_val_Value_1), ('presence', 'mandatory')]), dict([('id', 7), ('criticality', 'ignore'), ('Value', _____WTAdditionRequestReject_protocolIEs__item__id_tab_val_Value_2), ('presence', 'optional')])], rr=[], ev=[], er=[])
     ___WTAdditionRequestReject_protocolIEs__item__id._const_tab = ____WTAdditionRequestReject_protocolIEs__item__id_tab
     ___WTAdditionRequestReject_protocolIEs__item__id._const_tab_at = None
     ___WTAdditionRequestReject_protocolIEs__item__id._const_tab_id = 'id'
@@ -4690,7 +4690,7 @@ class XwAP_PDU_Contents:
     _____WTModificationRequest_protocolIEs__item__id_tab_val_Value_3 = OCT_STR(name='Value', mode=MODE_TYPE, typeref=ASN1RefType(('XwAP-IEs', 'PLMN-Identity')))
     _____WTModificationRequest_protocolIEs__item__id_tab_val_Value_4 = SEQ(name='Value', mode=MODE_TYPE, typeref=ASN1RefType(('XwAP-PDU-Contents', 'UE-ContextInformationWTModReq')))
     _____WTModificationRequest_protocolIEs__item__id_tab_val_Value_5 = SEQ_OF(name='Value', mode=MODE_TYPE, typeref=ASN1RefType(('XwAP-IEs', 'MobilitySet')))
-    ____WTModificationRequest_protocolIEs__item__id_tab._val = ASN1Set(rv=[dict([('id', 25), ('criticality', 'reject'), ('Value', _____WTModificationRequest_protocolIEs__item__id_tab_val_Value_0), ('presence', 'mandatory')]), dict([('id', 26), ('criticality', 'reject'), ('Value', _____WTModificationRequest_protocolIEs__item__id_tab_val_Value_1), ('presence', 'mandatory')]), dict([('id', 4), ('criticality', 'ignore'), ('Value', _____WTModificationRequest_protocolIEs__item__id_tab_val_Value_2), ('presence', 'mandatory')]), dict([('id', 55), ('criticality', 'ignore'), ('Value', _____WTModificationRequest_protocolIEs__item__id_tab_val_Value_3), ('presence', 'optional')]), dict([('id', 36), ('criticality', 'reject'), ('Value', _____WTModificationRequest_protocolIEs__item__id_tab_val_Value_4), ('presence', 'optional')]), dict([('id', 54), ('criticality', 'reject'), ('Value', _____WTModificationRequest_protocolIEs__item__id_tab_val_Value_5), ('presence', 'optional')])], rr=[], ev=None, er=[])
+    ____WTModificationRequest_protocolIEs__item__id_tab._val = ASN1Set(rv=[dict([('id', 25), ('criticality', 'reject'), ('Value', _____WTModificationRequest_protocolIEs__item__id_tab_val_Value_0), ('presence', 'mandatory')]), dict([('id', 26), ('criticality', 'reject'), ('Value', _____WTModificationRequest_protocolIEs__item__id_tab_val_Value_1), ('presence', 'mandatory')]), dict([('id', 4), ('criticality', 'ignore'), ('Value', _____WTModificationRequest_protocolIEs__item__id_tab_val_Value_2), ('presence', 'mandatory')]), dict([('id', 55), ('criticality', 'ignore'), ('Value', _____WTModificationRequest_protocolIEs__item__id_tab_val_Value_3), ('presence', 'optional')]), dict([('id', 36), ('criticality', 'reject'), ('Value', _____WTModificationRequest_protocolIEs__item__id_tab_val_Value_4), ('presence', 'optional')]), dict([('id', 54), ('criticality', 'reject'), ('Value', _____WTModificationRequest_protocolIEs__item__id_tab_val_Value_5), ('presence', 'optional')])], rr=[], ev=[], er=[])
     ___WTModificationRequest_protocolIEs__item__id._const_tab = ____WTModificationRequest_protocolIEs__item__id_tab
     ___WTModificationRequest_protocolIEs__item__id._const_tab_at = None
     ___WTModificationRequest_protocolIEs__item__id._const_tab_id = 'id'
@@ -4735,19 +4735,19 @@ class XwAP_PDU_Contents:
     __UE_ContextInformationWTModReq_iE_Extensions__item_ = SEQ(name='_item_', mode=MODE_TYPE, typeref=ASN1RefType(('XwAP-Containers', 'ProtocolExtensionField')))
     ___UE_ContextInformationWTModReq_iE_Extensions__item__id = INT(name='id', mode=MODE_TYPE, tag=(0, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('XwAP-Containers', 'XWAP-PROTOCOL-EXTENSION'), ['id']))
     ____UE_ContextInformationWTModReq_iE_Extensions__item__id_tab = CLASS(name='_tab_XWAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('XwAP-Containers', 'XWAP-PROTOCOL-EXTENSION')))
-    ____UE_ContextInformationWTModReq_iE_Extensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____UE_ContextInformationWTModReq_iE_Extensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___UE_ContextInformationWTModReq_iE_Extensions__item__id._const_tab = ____UE_ContextInformationWTModReq_iE_Extensions__item__id_tab
     ___UE_ContextInformationWTModReq_iE_Extensions__item__id._const_tab_at = None
     ___UE_ContextInformationWTModReq_iE_Extensions__item__id._const_tab_id = 'id'
     ___UE_ContextInformationWTModReq_iE_Extensions__item__criticality = ENUM(name='criticality', mode=MODE_TYPE, tag=(1, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('XwAP-Containers', 'XWAP-PROTOCOL-EXTENSION'), ['criticality']))
     ____UE_ContextInformationWTModReq_iE_Extensions__item__criticality_tab = CLASS(name='_tab_XWAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('XwAP-Containers', 'XWAP-PROTOCOL-EXTENSION')))
-    ____UE_ContextInformationWTModReq_iE_Extensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____UE_ContextInformationWTModReq_iE_Extensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___UE_ContextInformationWTModReq_iE_Extensions__item__criticality._const_tab = ____UE_ContextInformationWTModReq_iE_Extensions__item__criticality_tab
     ___UE_ContextInformationWTModReq_iE_Extensions__item__criticality._const_tab_at = ('..', 'id')
     ___UE_ContextInformationWTModReq_iE_Extensions__item__criticality._const_tab_id = 'criticality'
     ___UE_ContextInformationWTModReq_iE_Extensions__item__extensionValue = OPEN(name='extensionValue', mode=MODE_TYPE, tag=(2, TAG_CONTEXT_SPEC, TAG_EXPLICIT), typeref=ASN1RefClassField(('XwAP-Containers', 'XWAP-PROTOCOL-EXTENSION'), ['Extension']))
     ____UE_ContextInformationWTModReq_iE_Extensions__item__extensionValue_tab = CLASS(name='_tab_XWAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('XwAP-Containers', 'XWAP-PROTOCOL-EXTENSION')))
-    ____UE_ContextInformationWTModReq_iE_Extensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____UE_ContextInformationWTModReq_iE_Extensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___UE_ContextInformationWTModReq_iE_Extensions__item__extensionValue._const_tab = ____UE_ContextInformationWTModReq_iE_Extensions__item__extensionValue_tab
     ___UE_ContextInformationWTModReq_iE_Extensions__item__extensionValue._const_tab_at = ('..', 'id')
     ___UE_ContextInformationWTModReq_iE_Extensions__item__extensionValue._const_tab_id = 'Extension'
@@ -4778,7 +4778,7 @@ class XwAP_PDU_Contents:
     __E_RABs_ToBeAdded_List_ModReq__item__id = INT(name='id', mode=MODE_TYPE, tag=(0, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('XwAP-Containers', 'XWAP-PROTOCOL-IES'), ['id']))
     ___E_RABs_ToBeAdded_List_ModReq__item__id_tab = CLASS(name='_tab_XWAP-PROTOCOL-IES', mode=MODE_SET, typeref=ASN1RefType(('XwAP-Containers', 'XWAP-PROTOCOL-IES')))
     ____E_RABs_ToBeAdded_List_ModReq__item__id_tab_val_Value_0 = SEQ(name='Value', mode=MODE_TYPE, typeref=ASN1RefType(('XwAP-PDU-Contents', 'E-RABs-ToBeAdded-ModReqItem')))
-    ___E_RABs_ToBeAdded_List_ModReq__item__id_tab._val = ASN1Set(rv=[dict([('id', 37), ('criticality', 'ignore'), ('Value', ____E_RABs_ToBeAdded_List_ModReq__item__id_tab_val_Value_0), ('presence', 'mandatory')])], rr=[], ev=None, er=[])
+    ___E_RABs_ToBeAdded_List_ModReq__item__id_tab._val = ASN1Set(rv=[dict([('id', 37), ('criticality', 'ignore'), ('Value', ____E_RABs_ToBeAdded_List_ModReq__item__id_tab_val_Value_0), ('presence', 'mandatory')])], rr=[], ev=[], er=[])
     __E_RABs_ToBeAdded_List_ModReq__item__id._const_tab = ___E_RABs_ToBeAdded_List_ModReq__item__id_tab
     __E_RABs_ToBeAdded_List_ModReq__item__id._const_tab_at = None
     __E_RABs_ToBeAdded_List_ModReq__item__id._const_tab_id = 'id'
@@ -4814,7 +4814,7 @@ class XwAP_PDU_Contents:
     ___E_RABs_ToBeAdded_ModReqItem_iE_Extensions__item__id = INT(name='id', mode=MODE_TYPE, tag=(0, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('XwAP-Containers', 'XWAP-PROTOCOL-EXTENSION'), ['id']))
     ____E_RABs_ToBeAdded_ModReqItem_iE_Extensions__item__id_tab = CLASS(name='_tab_XWAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('XwAP-Containers', 'XWAP-PROTOCOL-EXTENSION')))
     _____E_RABs_ToBeAdded_ModReqItem_iE_Extensions__item__id_tab_val_Extension_0 = INT(name='Extension', mode=MODE_TYPE, typeref=ASN1RefType(('XwAP-IEs', 'DRB-Identity')))
-    ____E_RABs_ToBeAdded_ModReqItem_iE_Extensions__item__id_tab._val = ASN1Set(rv=[dict([('id', 65), ('criticality', 'reject'), ('Extension', _____E_RABs_ToBeAdded_ModReqItem_iE_Extensions__item__id_tab_val_Extension_0), ('presence', 'optional')])], rr=[], ev=None, er=[])
+    ____E_RABs_ToBeAdded_ModReqItem_iE_Extensions__item__id_tab._val = ASN1Set(rv=[dict([('id', 65), ('criticality', 'reject'), ('Extension', _____E_RABs_ToBeAdded_ModReqItem_iE_Extensions__item__id_tab_val_Extension_0), ('presence', 'optional')])], rr=[], ev=[], er=[])
     ___E_RABs_ToBeAdded_ModReqItem_iE_Extensions__item__id._const_tab = ____E_RABs_ToBeAdded_ModReqItem_iE_Extensions__item__id_tab
     ___E_RABs_ToBeAdded_ModReqItem_iE_Extensions__item__id._const_tab_at = None
     ___E_RABs_ToBeAdded_ModReqItem_iE_Extensions__item__id._const_tab_id = 'id'
@@ -4853,7 +4853,7 @@ class XwAP_PDU_Contents:
     __E_RABs_ToBeModified_List_ModReq__item__id = INT(name='id', mode=MODE_TYPE, tag=(0, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('XwAP-Containers', 'XWAP-PROTOCOL-IES'), ['id']))
     ___E_RABs_ToBeModified_List_ModReq__item__id_tab = CLASS(name='_tab_XWAP-PROTOCOL-IES', mode=MODE_SET, typeref=ASN1RefType(('XwAP-Containers', 'XWAP-PROTOCOL-IES')))
     ____E_RABs_ToBeModified_List_ModReq__item__id_tab_val_Value_0 = SEQ(name='Value', mode=MODE_TYPE, typeref=ASN1RefType(('XwAP-PDU-Contents', 'E-RABs-ToBeModified-ModReqItem')))
-    ___E_RABs_ToBeModified_List_ModReq__item__id_tab._val = ASN1Set(rv=[dict([('id', 38), ('criticality', 'ignore'), ('Value', ____E_RABs_ToBeModified_List_ModReq__item__id_tab_val_Value_0), ('presence', 'mandatory')])], rr=[], ev=None, er=[])
+    ___E_RABs_ToBeModified_List_ModReq__item__id_tab._val = ASN1Set(rv=[dict([('id', 38), ('criticality', 'ignore'), ('Value', ____E_RABs_ToBeModified_List_ModReq__item__id_tab_val_Value_0), ('presence', 'mandatory')])], rr=[], ev=[], er=[])
     __E_RABs_ToBeModified_List_ModReq__item__id._const_tab = ___E_RABs_ToBeModified_List_ModReq__item__id_tab
     __E_RABs_ToBeModified_List_ModReq__item__id._const_tab_at = None
     __E_RABs_ToBeModified_List_ModReq__item__id._const_tab_id = 'id'
@@ -4888,19 +4888,19 @@ class XwAP_PDU_Contents:
     __E_RABs_ToBeModified_ModReqItem_iE_Extensions__item_ = SEQ(name='_item_', mode=MODE_TYPE, typeref=ASN1RefType(('XwAP-Containers', 'ProtocolExtensionField')))
     ___E_RABs_ToBeModified_ModReqItem_iE_Extensions__item__id = INT(name='id', mode=MODE_TYPE, tag=(0, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('XwAP-Containers', 'XWAP-PROTOCOL-EXTENSION'), ['id']))
     ____E_RABs_ToBeModified_ModReqItem_iE_Extensions__item__id_tab = CLASS(name='_tab_XWAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('XwAP-Containers', 'XWAP-PROTOCOL-EXTENSION')))
-    ____E_RABs_ToBeModified_ModReqItem_iE_Extensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____E_RABs_ToBeModified_ModReqItem_iE_Extensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___E_RABs_ToBeModified_ModReqItem_iE_Extensions__item__id._const_tab = ____E_RABs_ToBeModified_ModReqItem_iE_Extensions__item__id_tab
     ___E_RABs_ToBeModified_ModReqItem_iE_Extensions__item__id._const_tab_at = None
     ___E_RABs_ToBeModified_ModReqItem_iE_Extensions__item__id._const_tab_id = 'id'
     ___E_RABs_ToBeModified_ModReqItem_iE_Extensions__item__criticality = ENUM(name='criticality', mode=MODE_TYPE, tag=(1, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('XwAP-Containers', 'XWAP-PROTOCOL-EXTENSION'), ['criticality']))
     ____E_RABs_ToBeModified_ModReqItem_iE_Extensions__item__criticality_tab = CLASS(name='_tab_XWAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('XwAP-Containers', 'XWAP-PROTOCOL-EXTENSION')))
-    ____E_RABs_ToBeModified_ModReqItem_iE_Extensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____E_RABs_ToBeModified_ModReqItem_iE_Extensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___E_RABs_ToBeModified_ModReqItem_iE_Extensions__item__criticality._const_tab = ____E_RABs_ToBeModified_ModReqItem_iE_Extensions__item__criticality_tab
     ___E_RABs_ToBeModified_ModReqItem_iE_Extensions__item__criticality._const_tab_at = ('..', 'id')
     ___E_RABs_ToBeModified_ModReqItem_iE_Extensions__item__criticality._const_tab_id = 'criticality'
     ___E_RABs_ToBeModified_ModReqItem_iE_Extensions__item__extensionValue = OPEN(name='extensionValue', mode=MODE_TYPE, tag=(2, TAG_CONTEXT_SPEC, TAG_EXPLICIT), typeref=ASN1RefClassField(('XwAP-Containers', 'XWAP-PROTOCOL-EXTENSION'), ['Extension']))
     ____E_RABs_ToBeModified_ModReqItem_iE_Extensions__item__extensionValue_tab = CLASS(name='_tab_XWAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('XwAP-Containers', 'XWAP-PROTOCOL-EXTENSION')))
-    ____E_RABs_ToBeModified_ModReqItem_iE_Extensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____E_RABs_ToBeModified_ModReqItem_iE_Extensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___E_RABs_ToBeModified_ModReqItem_iE_Extensions__item__extensionValue._const_tab = ____E_RABs_ToBeModified_ModReqItem_iE_Extensions__item__extensionValue_tab
     ___E_RABs_ToBeModified_ModReqItem_iE_Extensions__item__extensionValue._const_tab_at = ('..', 'id')
     ___E_RABs_ToBeModified_ModReqItem_iE_Extensions__item__extensionValue._const_tab_id = 'Extension'
@@ -4930,7 +4930,7 @@ class XwAP_PDU_Contents:
     __E_RABs_ToBeReleased_List_ModReq__item__id = INT(name='id', mode=MODE_TYPE, tag=(0, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('XwAP-Containers', 'XWAP-PROTOCOL-IES'), ['id']))
     ___E_RABs_ToBeReleased_List_ModReq__item__id_tab = CLASS(name='_tab_XWAP-PROTOCOL-IES', mode=MODE_SET, typeref=ASN1RefType(('XwAP-Containers', 'XWAP-PROTOCOL-IES')))
     ____E_RABs_ToBeReleased_List_ModReq__item__id_tab_val_Value_0 = SEQ(name='Value', mode=MODE_TYPE, typeref=ASN1RefType(('XwAP-PDU-Contents', 'E-RABs-ToBeReleased-ModReqItem')))
-    ___E_RABs_ToBeReleased_List_ModReq__item__id_tab._val = ASN1Set(rv=[dict([('id', 39), ('criticality', 'ignore'), ('Value', ____E_RABs_ToBeReleased_List_ModReq__item__id_tab_val_Value_0), ('presence', 'mandatory')])], rr=[], ev=None, er=[])
+    ___E_RABs_ToBeReleased_List_ModReq__item__id_tab._val = ASN1Set(rv=[dict([('id', 39), ('criticality', 'ignore'), ('Value', ____E_RABs_ToBeReleased_List_ModReq__item__id_tab_val_Value_0), ('presence', 'mandatory')])], rr=[], ev=[], er=[])
     __E_RABs_ToBeReleased_List_ModReq__item__id._const_tab = ___E_RABs_ToBeReleased_List_ModReq__item__id_tab
     __E_RABs_ToBeReleased_List_ModReq__item__id._const_tab_at = None
     __E_RABs_ToBeReleased_List_ModReq__item__id._const_tab_id = 'id'
@@ -4964,19 +4964,19 @@ class XwAP_PDU_Contents:
     __E_RABs_ToBeReleased_ModReqItem_iE_Extensions__item_ = SEQ(name='_item_', mode=MODE_TYPE, typeref=ASN1RefType(('XwAP-Containers', 'ProtocolExtensionField')))
     ___E_RABs_ToBeReleased_ModReqItem_iE_Extensions__item__id = INT(name='id', mode=MODE_TYPE, tag=(0, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('XwAP-Containers', 'XWAP-PROTOCOL-EXTENSION'), ['id']))
     ____E_RABs_ToBeReleased_ModReqItem_iE_Extensions__item__id_tab = CLASS(name='_tab_XWAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('XwAP-Containers', 'XWAP-PROTOCOL-EXTENSION')))
-    ____E_RABs_ToBeReleased_ModReqItem_iE_Extensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____E_RABs_ToBeReleased_ModReqItem_iE_Extensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___E_RABs_ToBeReleased_ModReqItem_iE_Extensions__item__id._const_tab = ____E_RABs_ToBeReleased_ModReqItem_iE_Extensions__item__id_tab
     ___E_RABs_ToBeReleased_ModReqItem_iE_Extensions__item__id._const_tab_at = None
     ___E_RABs_ToBeReleased_ModReqItem_iE_Extensions__item__id._const_tab_id = 'id'
     ___E_RABs_ToBeReleased_ModReqItem_iE_Extensions__item__criticality = ENUM(name='criticality', mode=MODE_TYPE, tag=(1, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('XwAP-Containers', 'XWAP-PROTOCOL-EXTENSION'), ['criticality']))
     ____E_RABs_ToBeReleased_ModReqItem_iE_Extensions__item__criticality_tab = CLASS(name='_tab_XWAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('XwAP-Containers', 'XWAP-PROTOCOL-EXTENSION')))
-    ____E_RABs_ToBeReleased_ModReqItem_iE_Extensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____E_RABs_ToBeReleased_ModReqItem_iE_Extensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___E_RABs_ToBeReleased_ModReqItem_iE_Extensions__item__criticality._const_tab = ____E_RABs_ToBeReleased_ModReqItem_iE_Extensions__item__criticality_tab
     ___E_RABs_ToBeReleased_ModReqItem_iE_Extensions__item__criticality._const_tab_at = ('..', 'id')
     ___E_RABs_ToBeReleased_ModReqItem_iE_Extensions__item__criticality._const_tab_id = 'criticality'
     ___E_RABs_ToBeReleased_ModReqItem_iE_Extensions__item__extensionValue = OPEN(name='extensionValue', mode=MODE_TYPE, tag=(2, TAG_CONTEXT_SPEC, TAG_EXPLICIT), typeref=ASN1RefClassField(('XwAP-Containers', 'XWAP-PROTOCOL-EXTENSION'), ['Extension']))
     ____E_RABs_ToBeReleased_ModReqItem_iE_Extensions__item__extensionValue_tab = CLASS(name='_tab_XWAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('XwAP-Containers', 'XWAP-PROTOCOL-EXTENSION')))
-    ____E_RABs_ToBeReleased_ModReqItem_iE_Extensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____E_RABs_ToBeReleased_ModReqItem_iE_Extensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___E_RABs_ToBeReleased_ModReqItem_iE_Extensions__item__extensionValue._const_tab = ____E_RABs_ToBeReleased_ModReqItem_iE_Extensions__item__extensionValue_tab
     ___E_RABs_ToBeReleased_ModReqItem_iE_Extensions__item__extensionValue._const_tab_at = ('..', 'id')
     ___E_RABs_ToBeReleased_ModReqItem_iE_Extensions__item__extensionValue._const_tab_id = 'Extension'
@@ -5012,7 +5012,7 @@ class XwAP_PDU_Contents:
     _____WTModificationRequestAcknowledge_protocolIEs__item__id_tab_val_Value_4 = SEQ_OF(name='Value', mode=MODE_TYPE, typeref=ASN1RefType(('XwAP-PDU-Contents', 'E-RABs-Admitted-ToBeReleased-ModAckList')))
     _____WTModificationRequestAcknowledge_protocolIEs__item__id_tab_val_Value_5 = SEQ_OF(name='Value', mode=MODE_TYPE, typeref=ASN1RefType(('XwAP-IEs', 'E-RAB-List')))
     _____WTModificationRequestAcknowledge_protocolIEs__item__id_tab_val_Value_6 = SEQ(name='Value', mode=MODE_TYPE, typeref=ASN1RefType(('XwAP-IEs', 'CriticalityDiagnostics')))
-    ____WTModificationRequestAcknowledge_protocolIEs__item__id_tab._val = ASN1Set(rv=[dict([('id', 25), ('criticality', 'ignore'), ('Value', _____WTModificationRequestAcknowledge_protocolIEs__item__id_tab_val_Value_0), ('presence', 'mandatory')]), dict([('id', 26), ('criticality', 'ignore'), ('Value', _____WTModificationRequestAcknowledge_protocolIEs__item__id_tab_val_Value_1), ('presence', 'mandatory')]), dict([('id', 40), ('criticality', 'ignore'), ('Value', _____WTModificationRequestAcknowledge_protocolIEs__item__id_tab_val_Value_2), ('presence', 'optional')]), dict([('id', 42), ('criticality', 'ignore'), ('Value', _____WTModificationRequestAcknowledge_protocolIEs__item__id_tab_val_Value_3), ('presence', 'optional')]), dict([('id', 44), ('criticality', 'ignore'), ('Value', _____WTModificationRequestAcknowledge_protocolIEs__item__id_tab_val_Value_4), ('presence', 'optional')]), dict([('id', 34), ('criticality', 'ignore'), ('Value', _____WTModificationRequestAcknowledge_protocolIEs__item__id_tab_val_Value_5), ('presence', 'optional')]), dict([('id', 7), ('criticality', 'ignore'), ('Value', _____WTModificationRequestAcknowledge_protocolIEs__item__id_tab_val_Value_6), ('presence', 'optional')])], rr=[], ev=None, er=[])
+    ____WTModificationRequestAcknowledge_protocolIEs__item__id_tab._val = ASN1Set(rv=[dict([('id', 25), ('criticality', 'ignore'), ('Value', _____WTModificationRequestAcknowledge_protocolIEs__item__id_tab_val_Value_0), ('presence', 'mandatory')]), dict([('id', 26), ('criticality', 'ignore'), ('Value', _____WTModificationRequestAcknowledge_protocolIEs__item__id_tab_val_Value_1), ('presence', 'mandatory')]), dict([('id', 40), ('criticality', 'ignore'), ('Value', _____WTModificationRequestAcknowledge_protocolIEs__item__id_tab_val_Value_2), ('presence', 'optional')]), dict([('id', 42), ('criticality', 'ignore'), ('Value', _____WTModificationRequestAcknowledge_protocolIEs__item__id_tab_val_Value_3), ('presence', 'optional')]), dict([('id', 44), ('criticality', 'ignore'), ('Value', _____WTModificationRequestAcknowledge_protocolIEs__item__id_tab_val_Value_4), ('presence', 'optional')]), dict([('id', 34), ('criticality', 'ignore'), ('Value', _____WTModificationRequestAcknowledge_protocolIEs__item__id_tab_val_Value_5), ('presence', 'optional')]), dict([('id', 7), ('criticality', 'ignore'), ('Value', _____WTModificationRequestAcknowledge_protocolIEs__item__id_tab_val_Value_6), ('presence', 'optional')])], rr=[], ev=[], er=[])
     ___WTModificationRequestAcknowledge_protocolIEs__item__id._const_tab = ____WTModificationRequestAcknowledge_protocolIEs__item__id_tab
     ___WTModificationRequestAcknowledge_protocolIEs__item__id._const_tab_at = None
     ___WTModificationRequestAcknowledge_protocolIEs__item__id._const_tab_id = 'id'
@@ -5089,7 +5089,7 @@ class XwAP_PDU_Contents:
     ___E_RABs_Admitted_ToBeAdded_ModAckItem_iE_Extensions__item__id = INT(name='id', mode=MODE_TYPE, tag=(0, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('XwAP-Containers', 'XWAP-PROTOCOL-EXTENSION'), ['id']))
     ____E_RABs_Admitted_ToBeAdded_ModAckItem_iE_Extensions__item__id_tab = CLASS(name='_tab_XWAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('XwAP-Containers', 'XWAP-PROTOCOL-EXTENSION')))
     _____E_RABs_Admitted_ToBeAdded_ModAckItem_iE_Extensions__item__id_tab_val_Extension_0 = ENUM(name='Extension', mode=MODE_TYPE, typeref=ASN1RefType(('XwAP-IEs', 'LWA-WLAN-AC')))
-    ____E_RABs_Admitted_ToBeAdded_ModAckItem_iE_Extensions__item__id_tab._val = ASN1Set(rv=[dict([('id', 66), ('criticality', 'ignore'), ('Extension', _____E_RABs_Admitted_ToBeAdded_ModAckItem_iE_Extensions__item__id_tab_val_Extension_0), ('presence', 'optional')])], rr=[], ev=None, er=[])
+    ____E_RABs_Admitted_ToBeAdded_ModAckItem_iE_Extensions__item__id_tab._val = ASN1Set(rv=[dict([('id', 66), ('criticality', 'ignore'), ('Extension', _____E_RABs_Admitted_ToBeAdded_ModAckItem_iE_Extensions__item__id_tab_val_Extension_0), ('presence', 'optional')])], rr=[], ev=[], er=[])
     ___E_RABs_Admitted_ToBeAdded_ModAckItem_iE_Extensions__item__id._const_tab = ____E_RABs_Admitted_ToBeAdded_ModAckItem_iE_Extensions__item__id_tab
     ___E_RABs_Admitted_ToBeAdded_ModAckItem_iE_Extensions__item__id._const_tab_at = None
     ___E_RABs_Admitted_ToBeAdded_ModAckItem_iE_Extensions__item__id._const_tab_id = 'id'
@@ -5162,7 +5162,7 @@ class XwAP_PDU_Contents:
     ___E_RABs_Admitted_ToBeModified_ModAckItem_iE_Extensions__item__id = INT(name='id', mode=MODE_TYPE, tag=(0, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('XwAP-Containers', 'XWAP-PROTOCOL-EXTENSION'), ['id']))
     ____E_RABs_Admitted_ToBeModified_ModAckItem_iE_Extensions__item__id_tab = CLASS(name='_tab_XWAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('XwAP-Containers', 'XWAP-PROTOCOL-EXTENSION')))
     _____E_RABs_Admitted_ToBeModified_ModAckItem_iE_Extensions__item__id_tab_val_Extension_0 = ENUM(name='Extension', mode=MODE_TYPE, typeref=ASN1RefType(('XwAP-IEs', 'LWA-WLAN-AC')))
-    ____E_RABs_Admitted_ToBeModified_ModAckItem_iE_Extensions__item__id_tab._val = ASN1Set(rv=[dict([('id', 66), ('criticality', 'ignore'), ('Extension', _____E_RABs_Admitted_ToBeModified_ModAckItem_iE_Extensions__item__id_tab_val_Extension_0), ('presence', 'optional')])], rr=[], ev=None, er=[])
+    ____E_RABs_Admitted_ToBeModified_ModAckItem_iE_Extensions__item__id_tab._val = ASN1Set(rv=[dict([('id', 66), ('criticality', 'ignore'), ('Extension', _____E_RABs_Admitted_ToBeModified_ModAckItem_iE_Extensions__item__id_tab_val_Extension_0), ('presence', 'optional')])], rr=[], ev=[], er=[])
     ___E_RABs_Admitted_ToBeModified_ModAckItem_iE_Extensions__item__id._const_tab = ____E_RABs_Admitted_ToBeModified_ModAckItem_iE_Extensions__item__id_tab
     ___E_RABs_Admitted_ToBeModified_ModAckItem_iE_Extensions__item__id._const_tab_at = None
     ___E_RABs_Admitted_ToBeModified_ModAckItem_iE_Extensions__item__id._const_tab_id = 'id'
@@ -5233,19 +5233,19 @@ class XwAP_PDU_Contents:
     __E_RABs_Admitted_ToBeReleased_ModAckItem_iE_Extensions__item_ = SEQ(name='_item_', mode=MODE_TYPE, typeref=ASN1RefType(('XwAP-Containers', 'ProtocolExtensionField')))
     ___E_RABs_Admitted_ToBeReleased_ModAckItem_iE_Extensions__item__id = INT(name='id', mode=MODE_TYPE, tag=(0, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('XwAP-Containers', 'XWAP-PROTOCOL-EXTENSION'), ['id']))
     ____E_RABs_Admitted_ToBeReleased_ModAckItem_iE_Extensions__item__id_tab = CLASS(name='_tab_XWAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('XwAP-Containers', 'XWAP-PROTOCOL-EXTENSION')))
-    ____E_RABs_Admitted_ToBeReleased_ModAckItem_iE_Extensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____E_RABs_Admitted_ToBeReleased_ModAckItem_iE_Extensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___E_RABs_Admitted_ToBeReleased_ModAckItem_iE_Extensions__item__id._const_tab = ____E_RABs_Admitted_ToBeReleased_ModAckItem_iE_Extensions__item__id_tab
     ___E_RABs_Admitted_ToBeReleased_ModAckItem_iE_Extensions__item__id._const_tab_at = None
     ___E_RABs_Admitted_ToBeReleased_ModAckItem_iE_Extensions__item__id._const_tab_id = 'id'
     ___E_RABs_Admitted_ToBeReleased_ModAckItem_iE_Extensions__item__criticality = ENUM(name='criticality', mode=MODE_TYPE, tag=(1, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('XwAP-Containers', 'XWAP-PROTOCOL-EXTENSION'), ['criticality']))
     ____E_RABs_Admitted_ToBeReleased_ModAckItem_iE_Extensions__item__criticality_tab = CLASS(name='_tab_XWAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('XwAP-Containers', 'XWAP-PROTOCOL-EXTENSION')))
-    ____E_RABs_Admitted_ToBeReleased_ModAckItem_iE_Extensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____E_RABs_Admitted_ToBeReleased_ModAckItem_iE_Extensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___E_RABs_Admitted_ToBeReleased_ModAckItem_iE_Extensions__item__criticality._const_tab = ____E_RABs_Admitted_ToBeReleased_ModAckItem_iE_Extensions__item__criticality_tab
     ___E_RABs_Admitted_ToBeReleased_ModAckItem_iE_Extensions__item__criticality._const_tab_at = ('..', 'id')
     ___E_RABs_Admitted_ToBeReleased_ModAckItem_iE_Extensions__item__criticality._const_tab_id = 'criticality'
     ___E_RABs_Admitted_ToBeReleased_ModAckItem_iE_Extensions__item__extensionValue = OPEN(name='extensionValue', mode=MODE_TYPE, tag=(2, TAG_CONTEXT_SPEC, TAG_EXPLICIT), typeref=ASN1RefClassField(('XwAP-Containers', 'XWAP-PROTOCOL-EXTENSION'), ['Extension']))
     ____E_RABs_Admitted_ToBeReleased_ModAckItem_iE_Extensions__item__extensionValue_tab = CLASS(name='_tab_XWAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('XwAP-Containers', 'XWAP-PROTOCOL-EXTENSION')))
-    ____E_RABs_Admitted_ToBeReleased_ModAckItem_iE_Extensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____E_RABs_Admitted_ToBeReleased_ModAckItem_iE_Extensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___E_RABs_Admitted_ToBeReleased_ModAckItem_iE_Extensions__item__extensionValue._const_tab = ____E_RABs_Admitted_ToBeReleased_ModAckItem_iE_Extensions__item__extensionValue_tab
     ___E_RABs_Admitted_ToBeReleased_ModAckItem_iE_Extensions__item__extensionValue._const_tab_at = ('..', 'id')
     ___E_RABs_Admitted_ToBeReleased_ModAckItem_iE_Extensions__item__extensionValue._const_tab_id = 'Extension'
@@ -5277,7 +5277,7 @@ class XwAP_PDU_Contents:
     _____WTModificationRequestReject_protocolIEs__item__id_tab_val_Value_1 = OCT_STR(name='Value', mode=MODE_TYPE, typeref=ASN1RefType(('XwAP-IEs', 'UE-XwAP-ID')))
     _____WTModificationRequestReject_protocolIEs__item__id_tab_val_Value_2 = CHOICE(name='Value', mode=MODE_TYPE, typeref=ASN1RefType(('XwAP-IEs', 'Cause')))
     _____WTModificationRequestReject_protocolIEs__item__id_tab_val_Value_3 = SEQ(name='Value', mode=MODE_TYPE, typeref=ASN1RefType(('XwAP-IEs', 'CriticalityDiagnostics')))
-    ____WTModificationRequestReject_protocolIEs__item__id_tab._val = ASN1Set(rv=[dict([('id', 25), ('criticality', 'ignore'), ('Value', _____WTModificationRequestReject_protocolIEs__item__id_tab_val_Value_0), ('presence', 'mandatory')]), dict([('id', 26), ('criticality', 'ignore'), ('Value', _____WTModificationRequestReject_protocolIEs__item__id_tab_val_Value_1), ('presence', 'mandatory')]), dict([('id', 4), ('criticality', 'ignore'), ('Value', _____WTModificationRequestReject_protocolIEs__item__id_tab_val_Value_2), ('presence', 'mandatory')]), dict([('id', 7), ('criticality', 'ignore'), ('Value', _____WTModificationRequestReject_protocolIEs__item__id_tab_val_Value_3), ('presence', 'optional')])], rr=[], ev=None, er=[])
+    ____WTModificationRequestReject_protocolIEs__item__id_tab._val = ASN1Set(rv=[dict([('id', 25), ('criticality', 'ignore'), ('Value', _____WTModificationRequestReject_protocolIEs__item__id_tab_val_Value_0), ('presence', 'mandatory')]), dict([('id', 26), ('criticality', 'ignore'), ('Value', _____WTModificationRequestReject_protocolIEs__item__id_tab_val_Value_1), ('presence', 'mandatory')]), dict([('id', 4), ('criticality', 'ignore'), ('Value', _____WTModificationRequestReject_protocolIEs__item__id_tab_val_Value_2), ('presence', 'mandatory')]), dict([('id', 7), ('criticality', 'ignore'), ('Value', _____WTModificationRequestReject_protocolIEs__item__id_tab_val_Value_3), ('presence', 'optional')])], rr=[], ev=[], er=[])
     ___WTModificationRequestReject_protocolIEs__item__id._const_tab = ____WTModificationRequestReject_protocolIEs__item__id_tab
     ___WTModificationRequestReject_protocolIEs__item__id._const_tab_at = None
     ___WTModificationRequestReject_protocolIEs__item__id._const_tab_id = 'id'
@@ -5321,7 +5321,7 @@ class XwAP_PDU_Contents:
     _____WTModificationRequired_protocolIEs__item__id_tab_val_Value_2 = CHOICE(name='Value', mode=MODE_TYPE, typeref=ASN1RefType(('XwAP-IEs', 'Cause')))
     _____WTModificationRequired_protocolIEs__item__id_tab_val_Value_3 = SEQ_OF(name='Value', mode=MODE_TYPE, typeref=ASN1RefType(('XwAP-PDU-Contents', 'E-RABs-ToBeReleased-ModReqdList')))
     _____WTModificationRequired_protocolIEs__item__id_tab_val_Value_4 = SEQ_OF(name='Value', mode=MODE_TYPE, typeref=ASN1RefType(('XwAP-PDU-Contents', 'E-RABs-ToBeModified-ModReqdList')))
-    ____WTModificationRequired_protocolIEs__item__id_tab._val = ASN1Set(rv=[dict([('id', 25), ('criticality', 'reject'), ('Value', _____WTModificationRequired_protocolIEs__item__id_tab_val_Value_0), ('presence', 'mandatory')]), dict([('id', 26), ('criticality', 'reject'), ('Value', _____WTModificationRequired_protocolIEs__item__id_tab_val_Value_1), ('presence', 'mandatory')]), dict([('id', 4), ('criticality', 'ignore'), ('Value', _____WTModificationRequired_protocolIEs__item__id_tab_val_Value_2), ('presence', 'mandatory')]), dict([('id', 46), ('criticality', 'ignore'), ('Value', _____WTModificationRequired_protocolIEs__item__id_tab_val_Value_3), ('presence', 'optional')]), dict([('id', 56), ('criticality', 'ignore'), ('Value', _____WTModificationRequired_protocolIEs__item__id_tab_val_Value_4), ('presence', 'optional')])], rr=[], ev=None, er=[])
+    ____WTModificationRequired_protocolIEs__item__id_tab._val = ASN1Set(rv=[dict([('id', 25), ('criticality', 'reject'), ('Value', _____WTModificationRequired_protocolIEs__item__id_tab_val_Value_0), ('presence', 'mandatory')]), dict([('id', 26), ('criticality', 'reject'), ('Value', _____WTModificationRequired_protocolIEs__item__id_tab_val_Value_1), ('presence', 'mandatory')]), dict([('id', 4), ('criticality', 'ignore'), ('Value', _____WTModificationRequired_protocolIEs__item__id_tab_val_Value_2), ('presence', 'mandatory')]), dict([('id', 46), ('criticality', 'ignore'), ('Value', _____WTModificationRequired_protocolIEs__item__id_tab_val_Value_3), ('presence', 'optional')]), dict([('id', 56), ('criticality', 'ignore'), ('Value', _____WTModificationRequired_protocolIEs__item__id_tab_val_Value_4), ('presence', 'optional')])], rr=[], ev=[], er=[])
     ___WTModificationRequired_protocolIEs__item__id._const_tab = ____WTModificationRequired_protocolIEs__item__id_tab
     ___WTModificationRequired_protocolIEs__item__id._const_tab_at = None
     ___WTModificationRequired_protocolIEs__item__id._const_tab_id = 'id'
@@ -5361,7 +5361,7 @@ class XwAP_PDU_Contents:
     __E_RABs_ToBeReleased_ModReqdList__item__id = INT(name='id', mode=MODE_TYPE, tag=(0, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('XwAP-Containers', 'XWAP-PROTOCOL-IES'), ['id']))
     ___E_RABs_ToBeReleased_ModReqdList__item__id_tab = CLASS(name='_tab_XWAP-PROTOCOL-IES', mode=MODE_SET, typeref=ASN1RefType(('XwAP-Containers', 'XWAP-PROTOCOL-IES')))
     ____E_RABs_ToBeReleased_ModReqdList__item__id_tab_val_Value_0 = SEQ(name='Value', mode=MODE_TYPE, typeref=ASN1RefType(('XwAP-PDU-Contents', 'E-RABs-ToBeReleased-ModReqdItem')))
-    ___E_RABs_ToBeReleased_ModReqdList__item__id_tab._val = ASN1Set(rv=[dict([('id', 47), ('criticality', 'ignore'), ('Value', ____E_RABs_ToBeReleased_ModReqdList__item__id_tab_val_Value_0), ('presence', 'mandatory')])], rr=[], ev=None, er=[])
+    ___E_RABs_ToBeReleased_ModReqdList__item__id_tab._val = ASN1Set(rv=[dict([('id', 47), ('criticality', 'ignore'), ('Value', ____E_RABs_ToBeReleased_ModReqdList__item__id_tab_val_Value_0), ('presence', 'mandatory')])], rr=[], ev=[], er=[])
     __E_RABs_ToBeReleased_ModReqdList__item__id._const_tab = ___E_RABs_ToBeReleased_ModReqdList__item__id_tab
     __E_RABs_ToBeReleased_ModReqdList__item__id._const_tab_at = None
     __E_RABs_ToBeReleased_ModReqdList__item__id._const_tab_id = 'id'
@@ -5395,19 +5395,19 @@ class XwAP_PDU_Contents:
     __E_RABs_ToBeReleased_ModReqdItem_iE_Extensions__item_ = SEQ(name='_item_', mode=MODE_TYPE, typeref=ASN1RefType(('XwAP-Containers', 'ProtocolExtensionField')))
     ___E_RABs_ToBeReleased_ModReqdItem_iE_Extensions__item__id = INT(name='id', mode=MODE_TYPE, tag=(0, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('XwAP-Containers', 'XWAP-PROTOCOL-EXTENSION'), ['id']))
     ____E_RABs_ToBeReleased_ModReqdItem_iE_Extensions__item__id_tab = CLASS(name='_tab_XWAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('XwAP-Containers', 'XWAP-PROTOCOL-EXTENSION')))
-    ____E_RABs_ToBeReleased_ModReqdItem_iE_Extensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____E_RABs_ToBeReleased_ModReqdItem_iE_Extensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___E_RABs_ToBeReleased_ModReqdItem_iE_Extensions__item__id._const_tab = ____E_RABs_ToBeReleased_ModReqdItem_iE_Extensions__item__id_tab
     ___E_RABs_ToBeReleased_ModReqdItem_iE_Extensions__item__id._const_tab_at = None
     ___E_RABs_ToBeReleased_ModReqdItem_iE_Extensions__item__id._const_tab_id = 'id'
     ___E_RABs_ToBeReleased_ModReqdItem_iE_Extensions__item__criticality = ENUM(name='criticality', mode=MODE_TYPE, tag=(1, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('XwAP-Containers', 'XWAP-PROTOCOL-EXTENSION'), ['criticality']))
     ____E_RABs_ToBeReleased_ModReqdItem_iE_Extensions__item__criticality_tab = CLASS(name='_tab_XWAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('XwAP-Containers', 'XWAP-PROTOCOL-EXTENSION')))
-    ____E_RABs_ToBeReleased_ModReqdItem_iE_Extensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____E_RABs_ToBeReleased_ModReqdItem_iE_Extensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___E_RABs_ToBeReleased_ModReqdItem_iE_Extensions__item__criticality._const_tab = ____E_RABs_ToBeReleased_ModReqdItem_iE_Extensions__item__criticality_tab
     ___E_RABs_ToBeReleased_ModReqdItem_iE_Extensions__item__criticality._const_tab_at = ('..', 'id')
     ___E_RABs_ToBeReleased_ModReqdItem_iE_Extensions__item__criticality._const_tab_id = 'criticality'
     ___E_RABs_ToBeReleased_ModReqdItem_iE_Extensions__item__extensionValue = OPEN(name='extensionValue', mode=MODE_TYPE, tag=(2, TAG_CONTEXT_SPEC, TAG_EXPLICIT), typeref=ASN1RefClassField(('XwAP-Containers', 'XWAP-PROTOCOL-EXTENSION'), ['Extension']))
     ____E_RABs_ToBeReleased_ModReqdItem_iE_Extensions__item__extensionValue_tab = CLASS(name='_tab_XWAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('XwAP-Containers', 'XWAP-PROTOCOL-EXTENSION')))
-    ____E_RABs_ToBeReleased_ModReqdItem_iE_Extensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____E_RABs_ToBeReleased_ModReqdItem_iE_Extensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___E_RABs_ToBeReleased_ModReqdItem_iE_Extensions__item__extensionValue._const_tab = ____E_RABs_ToBeReleased_ModReqdItem_iE_Extensions__item__extensionValue_tab
     ___E_RABs_ToBeReleased_ModReqdItem_iE_Extensions__item__extensionValue._const_tab_at = ('..', 'id')
     ___E_RABs_ToBeReleased_ModReqdItem_iE_Extensions__item__extensionValue._const_tab_id = 'Extension'
@@ -5436,7 +5436,7 @@ class XwAP_PDU_Contents:
     __E_RABs_ToBeModified_ModReqdList__item__id = INT(name='id', mode=MODE_TYPE, tag=(0, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('XwAP-Containers', 'XWAP-PROTOCOL-IES'), ['id']))
     ___E_RABs_ToBeModified_ModReqdList__item__id_tab = CLASS(name='_tab_XWAP-PROTOCOL-IES', mode=MODE_SET, typeref=ASN1RefType(('XwAP-Containers', 'XWAP-PROTOCOL-IES')))
     ____E_RABs_ToBeModified_ModReqdList__item__id_tab_val_Value_0 = SEQ(name='Value', mode=MODE_TYPE, typeref=ASN1RefType(('XwAP-PDU-Contents', 'E-RABs-ToBeModified-ModReqdItem')))
-    ___E_RABs_ToBeModified_ModReqdList__item__id_tab._val = ASN1Set(rv=[dict([('id', 57), ('criticality', 'ignore'), ('Value', ____E_RABs_ToBeModified_ModReqdList__item__id_tab_val_Value_0), ('presence', 'mandatory')])], rr=[], ev=None, er=[])
+    ___E_RABs_ToBeModified_ModReqdList__item__id_tab._val = ASN1Set(rv=[dict([('id', 57), ('criticality', 'ignore'), ('Value', ____E_RABs_ToBeModified_ModReqdList__item__id_tab_val_Value_0), ('presence', 'mandatory')])], rr=[], ev=[], er=[])
     __E_RABs_ToBeModified_ModReqdList__item__id._const_tab = ___E_RABs_ToBeModified_ModReqdList__item__id_tab
     __E_RABs_ToBeModified_ModReqdList__item__id._const_tab_at = None
     __E_RABs_ToBeModified_ModReqdList__item__id._const_tab_id = 'id'
@@ -5471,7 +5471,7 @@ class XwAP_PDU_Contents:
     ___E_RABs_ToBeModified_ModReqdItem_iE_Extensions__item__id = INT(name='id', mode=MODE_TYPE, tag=(0, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('XwAP-Containers', 'XWAP-PROTOCOL-EXTENSION'), ['id']))
     ____E_RABs_ToBeModified_ModReqdItem_iE_Extensions__item__id_tab = CLASS(name='_tab_XWAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('XwAP-Containers', 'XWAP-PROTOCOL-EXTENSION')))
     _____E_RABs_ToBeModified_ModReqdItem_iE_Extensions__item__id_tab_val_Extension_0 = ENUM(name='Extension', mode=MODE_TYPE, typeref=ASN1RefType(('XwAP-IEs', 'LWA-WLAN-AC')))
-    ____E_RABs_ToBeModified_ModReqdItem_iE_Extensions__item__id_tab._val = ASN1Set(rv=[dict([('id', 66), ('criticality', 'ignore'), ('Extension', _____E_RABs_ToBeModified_ModReqdItem_iE_Extensions__item__id_tab_val_Extension_0), ('presence', 'optional')])], rr=[], ev=None, er=[])
+    ____E_RABs_ToBeModified_ModReqdItem_iE_Extensions__item__id_tab._val = ASN1Set(rv=[dict([('id', 66), ('criticality', 'ignore'), ('Extension', _____E_RABs_ToBeModified_ModReqdItem_iE_Extensions__item__id_tab_val_Extension_0), ('presence', 'optional')])], rr=[], ev=[], er=[])
     ___E_RABs_ToBeModified_ModReqdItem_iE_Extensions__item__id._const_tab = ____E_RABs_ToBeModified_ModReqdItem_iE_Extensions__item__id_tab
     ___E_RABs_ToBeModified_ModReqdItem_iE_Extensions__item__id._const_tab_at = None
     ___E_RABs_ToBeModified_ModReqdItem_iE_Extensions__item__id._const_tab_id = 'id'
@@ -5514,7 +5514,7 @@ class XwAP_PDU_Contents:
     _____WTModificationConfirm_protocolIEs__item__id_tab_val_Value_2 = SEQ_OF(name='Value', mode=MODE_TYPE, typeref=ASN1RefType(('XwAP-PDU-Contents', 'E-RABs-Confirmed-ToBeReleased-ModReqdList')))
     _____WTModificationConfirm_protocolIEs__item__id_tab_val_Value_3 = SEQ_OF(name='Value', mode=MODE_TYPE, typeref=ASN1RefType(('XwAP-PDU-Contents', 'E-RABs-Confirmed-ToBeModified-ModReqdList')))
     _____WTModificationConfirm_protocolIEs__item__id_tab_val_Value_4 = SEQ(name='Value', mode=MODE_TYPE, typeref=ASN1RefType(('XwAP-IEs', 'CriticalityDiagnostics')))
-    ____WTModificationConfirm_protocolIEs__item__id_tab._val = ASN1Set(rv=[dict([('id', 25), ('criticality', 'ignore'), ('Value', _____WTModificationConfirm_protocolIEs__item__id_tab_val_Value_0), ('presence', 'mandatory')]), dict([('id', 26), ('criticality', 'ignore'), ('Value', _____WTModificationConfirm_protocolIEs__item__id_tab_val_Value_1), ('presence', 'mandatory')]), dict([('id', 52), ('criticality', 'ignore'), ('Value', _____WTModificationConfirm_protocolIEs__item__id_tab_val_Value_2), ('presence', 'optional')]), dict([('id', 58), ('criticality', 'ignore'), ('Value', _____WTModificationConfirm_protocolIEs__item__id_tab_val_Value_3), ('presence', 'optional')]), dict([('id', 7), ('criticality', 'ignore'), ('Value', _____WTModificationConfirm_protocolIEs__item__id_tab_val_Value_4), ('presence', 'optional')])], rr=[], ev=None, er=[])
+    ____WTModificationConfirm_protocolIEs__item__id_tab._val = ASN1Set(rv=[dict([('id', 25), ('criticality', 'ignore'), ('Value', _____WTModificationConfirm_protocolIEs__item__id_tab_val_Value_0), ('presence', 'mandatory')]), dict([('id', 26), ('criticality', 'ignore'), ('Value', _____WTModificationConfirm_protocolIEs__item__id_tab_val_Value_1), ('presence', 'mandatory')]), dict([('id', 52), ('criticality', 'ignore'), ('Value', _____WTModificationConfirm_protocolIEs__item__id_tab_val_Value_2), ('presence', 'optional')]), dict([('id', 58), ('criticality', 'ignore'), ('Value', _____WTModificationConfirm_protocolIEs__item__id_tab_val_Value_3), ('presence', 'optional')]), dict([('id', 7), ('criticality', 'ignore'), ('Value', _____WTModificationConfirm_protocolIEs__item__id_tab_val_Value_4), ('presence', 'optional')])], rr=[], ev=[], er=[])
     ___WTModificationConfirm_protocolIEs__item__id._const_tab = ____WTModificationConfirm_protocolIEs__item__id_tab
     ___WTModificationConfirm_protocolIEs__item__id._const_tab_at = None
     ___WTModificationConfirm_protocolIEs__item__id._const_tab_id = 'id'
@@ -5554,7 +5554,7 @@ class XwAP_PDU_Contents:
     __E_RABs_Confirmed_ToBeReleased_ModReqdList__item__id = INT(name='id', mode=MODE_TYPE, tag=(0, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('XwAP-Containers', 'XWAP-PROTOCOL-IES'), ['id']))
     ___E_RABs_Confirmed_ToBeReleased_ModReqdList__item__id_tab = CLASS(name='_tab_XWAP-PROTOCOL-IES', mode=MODE_SET, typeref=ASN1RefType(('XwAP-Containers', 'XWAP-PROTOCOL-IES')))
     ____E_RABs_Confirmed_ToBeReleased_ModReqdList__item__id_tab_val_Value_0 = SEQ(name='Value', mode=MODE_TYPE, typeref=ASN1RefType(('XwAP-PDU-Contents', 'E-RABs-Confirmed-ToBeReleased-ModReqdItem')))
-    ___E_RABs_Confirmed_ToBeReleased_ModReqdList__item__id_tab._val = ASN1Set(rv=[dict([('id', 53), ('criticality', 'ignore'), ('Value', ____E_RABs_Confirmed_ToBeReleased_ModReqdList__item__id_tab_val_Value_0), ('presence', 'mandatory')])], rr=[], ev=None, er=[])
+    ___E_RABs_Confirmed_ToBeReleased_ModReqdList__item__id_tab._val = ASN1Set(rv=[dict([('id', 53), ('criticality', 'ignore'), ('Value', ____E_RABs_Confirmed_ToBeReleased_ModReqdList__item__id_tab_val_Value_0), ('presence', 'mandatory')])], rr=[], ev=[], er=[])
     __E_RABs_Confirmed_ToBeReleased_ModReqdList__item__id._const_tab = ___E_RABs_Confirmed_ToBeReleased_ModReqdList__item__id_tab
     __E_RABs_Confirmed_ToBeReleased_ModReqdList__item__id._const_tab_at = None
     __E_RABs_Confirmed_ToBeReleased_ModReqdList__item__id._const_tab_id = 'id'
@@ -5588,19 +5588,19 @@ class XwAP_PDU_Contents:
     __E_RABs_Confirmed_ToBeReleased_ModReqdItem_iE_Extensions__item_ = SEQ(name='_item_', mode=MODE_TYPE, typeref=ASN1RefType(('XwAP-Containers', 'ProtocolExtensionField')))
     ___E_RABs_Confirmed_ToBeReleased_ModReqdItem_iE_Extensions__item__id = INT(name='id', mode=MODE_TYPE, tag=(0, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('XwAP-Containers', 'XWAP-PROTOCOL-EXTENSION'), ['id']))
     ____E_RABs_Confirmed_ToBeReleased_ModReqdItem_iE_Extensions__item__id_tab = CLASS(name='_tab_XWAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('XwAP-Containers', 'XWAP-PROTOCOL-EXTENSION')))
-    ____E_RABs_Confirmed_ToBeReleased_ModReqdItem_iE_Extensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____E_RABs_Confirmed_ToBeReleased_ModReqdItem_iE_Extensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___E_RABs_Confirmed_ToBeReleased_ModReqdItem_iE_Extensions__item__id._const_tab = ____E_RABs_Confirmed_ToBeReleased_ModReqdItem_iE_Extensions__item__id_tab
     ___E_RABs_Confirmed_ToBeReleased_ModReqdItem_iE_Extensions__item__id._const_tab_at = None
     ___E_RABs_Confirmed_ToBeReleased_ModReqdItem_iE_Extensions__item__id._const_tab_id = 'id'
     ___E_RABs_Confirmed_ToBeReleased_ModReqdItem_iE_Extensions__item__criticality = ENUM(name='criticality', mode=MODE_TYPE, tag=(1, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('XwAP-Containers', 'XWAP-PROTOCOL-EXTENSION'), ['criticality']))
     ____E_RABs_Confirmed_ToBeReleased_ModReqdItem_iE_Extensions__item__criticality_tab = CLASS(name='_tab_XWAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('XwAP-Containers', 'XWAP-PROTOCOL-EXTENSION')))
-    ____E_RABs_Confirmed_ToBeReleased_ModReqdItem_iE_Extensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____E_RABs_Confirmed_ToBeReleased_ModReqdItem_iE_Extensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___E_RABs_Confirmed_ToBeReleased_ModReqdItem_iE_Extensions__item__criticality._const_tab = ____E_RABs_Confirmed_ToBeReleased_ModReqdItem_iE_Extensions__item__criticality_tab
     ___E_RABs_Confirmed_ToBeReleased_ModReqdItem_iE_Extensions__item__criticality._const_tab_at = ('..', 'id')
     ___E_RABs_Confirmed_ToBeReleased_ModReqdItem_iE_Extensions__item__criticality._const_tab_id = 'criticality'
     ___E_RABs_Confirmed_ToBeReleased_ModReqdItem_iE_Extensions__item__extensionValue = OPEN(name='extensionValue', mode=MODE_TYPE, tag=(2, TAG_CONTEXT_SPEC, TAG_EXPLICIT), typeref=ASN1RefClassField(('XwAP-Containers', 'XWAP-PROTOCOL-EXTENSION'), ['Extension']))
     ____E_RABs_Confirmed_ToBeReleased_ModReqdItem_iE_Extensions__item__extensionValue_tab = CLASS(name='_tab_XWAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('XwAP-Containers', 'XWAP-PROTOCOL-EXTENSION')))
-    ____E_RABs_Confirmed_ToBeReleased_ModReqdItem_iE_Extensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____E_RABs_Confirmed_ToBeReleased_ModReqdItem_iE_Extensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___E_RABs_Confirmed_ToBeReleased_ModReqdItem_iE_Extensions__item__extensionValue._const_tab = ____E_RABs_Confirmed_ToBeReleased_ModReqdItem_iE_Extensions__item__extensionValue_tab
     ___E_RABs_Confirmed_ToBeReleased_ModReqdItem_iE_Extensions__item__extensionValue._const_tab_at = ('..', 'id')
     ___E_RABs_Confirmed_ToBeReleased_ModReqdItem_iE_Extensions__item__extensionValue._const_tab_id = 'Extension'
@@ -5629,7 +5629,7 @@ class XwAP_PDU_Contents:
     __E_RABs_Confirmed_ToBeModified_ModReqdList__item__id = INT(name='id', mode=MODE_TYPE, tag=(0, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('XwAP-Containers', 'XWAP-PROTOCOL-IES'), ['id']))
     ___E_RABs_Confirmed_ToBeModified_ModReqdList__item__id_tab = CLASS(name='_tab_XWAP-PROTOCOL-IES', mode=MODE_SET, typeref=ASN1RefType(('XwAP-Containers', 'XWAP-PROTOCOL-IES')))
     ____E_RABs_Confirmed_ToBeModified_ModReqdList__item__id_tab_val_Value_0 = SEQ(name='Value', mode=MODE_TYPE, typeref=ASN1RefType(('XwAP-PDU-Contents', 'E-RABs-Confirmed-ToBeModified-ModReqdItem')))
-    ___E_RABs_Confirmed_ToBeModified_ModReqdList__item__id_tab._val = ASN1Set(rv=[dict([('id', 59), ('criticality', 'ignore'), ('Value', ____E_RABs_Confirmed_ToBeModified_ModReqdList__item__id_tab_val_Value_0), ('presence', 'mandatory')])], rr=[], ev=None, er=[])
+    ___E_RABs_Confirmed_ToBeModified_ModReqdList__item__id_tab._val = ASN1Set(rv=[dict([('id', 59), ('criticality', 'ignore'), ('Value', ____E_RABs_Confirmed_ToBeModified_ModReqdList__item__id_tab_val_Value_0), ('presence', 'mandatory')])], rr=[], ev=[], er=[])
     __E_RABs_Confirmed_ToBeModified_ModReqdList__item__id._const_tab = ___E_RABs_Confirmed_ToBeModified_ModReqdList__item__id_tab
     __E_RABs_Confirmed_ToBeModified_ModReqdList__item__id._const_tab_at = None
     __E_RABs_Confirmed_ToBeModified_ModReqdList__item__id._const_tab_id = 'id'
@@ -5662,19 +5662,19 @@ class XwAP_PDU_Contents:
     __E_RABs_Confirmed_ToBeModified_ModReqdItem_iE_Extensions__item_ = SEQ(name='_item_', mode=MODE_TYPE, typeref=ASN1RefType(('XwAP-Containers', 'ProtocolExtensionField')))
     ___E_RABs_Confirmed_ToBeModified_ModReqdItem_iE_Extensions__item__id = INT(name='id', mode=MODE_TYPE, tag=(0, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('XwAP-Containers', 'XWAP-PROTOCOL-EXTENSION'), ['id']))
     ____E_RABs_Confirmed_ToBeModified_ModReqdItem_iE_Extensions__item__id_tab = CLASS(name='_tab_XWAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('XwAP-Containers', 'XWAP-PROTOCOL-EXTENSION')))
-    ____E_RABs_Confirmed_ToBeModified_ModReqdItem_iE_Extensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____E_RABs_Confirmed_ToBeModified_ModReqdItem_iE_Extensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___E_RABs_Confirmed_ToBeModified_ModReqdItem_iE_Extensions__item__id._const_tab = ____E_RABs_Confirmed_ToBeModified_ModReqdItem_iE_Extensions__item__id_tab
     ___E_RABs_Confirmed_ToBeModified_ModReqdItem_iE_Extensions__item__id._const_tab_at = None
     ___E_RABs_Confirmed_ToBeModified_ModReqdItem_iE_Extensions__item__id._const_tab_id = 'id'
     ___E_RABs_Confirmed_ToBeModified_ModReqdItem_iE_Extensions__item__criticality = ENUM(name='criticality', mode=MODE_TYPE, tag=(1, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('XwAP-Containers', 'XWAP-PROTOCOL-EXTENSION'), ['criticality']))
     ____E_RABs_Confirmed_ToBeModified_ModReqdItem_iE_Extensions__item__criticality_tab = CLASS(name='_tab_XWAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('XwAP-Containers', 'XWAP-PROTOCOL-EXTENSION')))
-    ____E_RABs_Confirmed_ToBeModified_ModReqdItem_iE_Extensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____E_RABs_Confirmed_ToBeModified_ModReqdItem_iE_Extensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___E_RABs_Confirmed_ToBeModified_ModReqdItem_iE_Extensions__item__criticality._const_tab = ____E_RABs_Confirmed_ToBeModified_ModReqdItem_iE_Extensions__item__criticality_tab
     ___E_RABs_Confirmed_ToBeModified_ModReqdItem_iE_Extensions__item__criticality._const_tab_at = ('..', 'id')
     ___E_RABs_Confirmed_ToBeModified_ModReqdItem_iE_Extensions__item__criticality._const_tab_id = 'criticality'
     ___E_RABs_Confirmed_ToBeModified_ModReqdItem_iE_Extensions__item__extensionValue = OPEN(name='extensionValue', mode=MODE_TYPE, tag=(2, TAG_CONTEXT_SPEC, TAG_EXPLICIT), typeref=ASN1RefClassField(('XwAP-Containers', 'XWAP-PROTOCOL-EXTENSION'), ['Extension']))
     ____E_RABs_Confirmed_ToBeModified_ModReqdItem_iE_Extensions__item__extensionValue_tab = CLASS(name='_tab_XWAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('XwAP-Containers', 'XWAP-PROTOCOL-EXTENSION')))
-    ____E_RABs_Confirmed_ToBeModified_ModReqdItem_iE_Extensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____E_RABs_Confirmed_ToBeModified_ModReqdItem_iE_Extensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___E_RABs_Confirmed_ToBeModified_ModReqdItem_iE_Extensions__item__extensionValue._const_tab = ____E_RABs_Confirmed_ToBeModified_ModReqdItem_iE_Extensions__item__extensionValue_tab
     ___E_RABs_Confirmed_ToBeModified_ModReqdItem_iE_Extensions__item__extensionValue._const_tab_at = ('..', 'id')
     ___E_RABs_Confirmed_ToBeModified_ModReqdItem_iE_Extensions__item__extensionValue._const_tab_id = 'Extension'
@@ -5706,7 +5706,7 @@ class XwAP_PDU_Contents:
     _____WTModificationRefuse_protocolIEs__item__id_tab_val_Value_1 = OCT_STR(name='Value', mode=MODE_TYPE, typeref=ASN1RefType(('XwAP-IEs', 'UE-XwAP-ID')))
     _____WTModificationRefuse_protocolIEs__item__id_tab_val_Value_2 = CHOICE(name='Value', mode=MODE_TYPE, typeref=ASN1RefType(('XwAP-IEs', 'Cause')))
     _____WTModificationRefuse_protocolIEs__item__id_tab_val_Value_3 = SEQ(name='Value', mode=MODE_TYPE, typeref=ASN1RefType(('XwAP-IEs', 'CriticalityDiagnostics')))
-    ____WTModificationRefuse_protocolIEs__item__id_tab._val = ASN1Set(rv=[dict([('id', 25), ('criticality', 'ignore'), ('Value', _____WTModificationRefuse_protocolIEs__item__id_tab_val_Value_0), ('presence', 'mandatory')]), dict([('id', 26), ('criticality', 'ignore'), ('Value', _____WTModificationRefuse_protocolIEs__item__id_tab_val_Value_1), ('presence', 'mandatory')]), dict([('id', 4), ('criticality', 'ignore'), ('Value', _____WTModificationRefuse_protocolIEs__item__id_tab_val_Value_2), ('presence', 'mandatory')]), dict([('id', 7), ('criticality', 'ignore'), ('Value', _____WTModificationRefuse_protocolIEs__item__id_tab_val_Value_3), ('presence', 'optional')])], rr=[], ev=None, er=[])
+    ____WTModificationRefuse_protocolIEs__item__id_tab._val = ASN1Set(rv=[dict([('id', 25), ('criticality', 'ignore'), ('Value', _____WTModificationRefuse_protocolIEs__item__id_tab_val_Value_0), ('presence', 'mandatory')]), dict([('id', 26), ('criticality', 'ignore'), ('Value', _____WTModificationRefuse_protocolIEs__item__id_tab_val_Value_1), ('presence', 'mandatory')]), dict([('id', 4), ('criticality', 'ignore'), ('Value', _____WTModificationRefuse_protocolIEs__item__id_tab_val_Value_2), ('presence', 'mandatory')]), dict([('id', 7), ('criticality', 'ignore'), ('Value', _____WTModificationRefuse_protocolIEs__item__id_tab_val_Value_3), ('presence', 'optional')])], rr=[], ev=[], er=[])
     ___WTModificationRefuse_protocolIEs__item__id._const_tab = ____WTModificationRefuse_protocolIEs__item__id_tab
     ___WTModificationRefuse_protocolIEs__item__id._const_tab_at = None
     ___WTModificationRefuse_protocolIEs__item__id._const_tab_id = 'id'
@@ -5750,7 +5750,7 @@ class XwAP_PDU_Contents:
     _____WTReleaseRequest_protocolIEs__item__id_tab_val_Value_2 = CHOICE(name='Value', mode=MODE_TYPE, typeref=ASN1RefType(('XwAP-IEs', 'Cause')))
     _____WTReleaseRequest_protocolIEs__item__id_tab_val_Value_3 = SEQ_OF(name='Value', mode=MODE_TYPE, typeref=ASN1RefType(('XwAP-PDU-Contents', 'E-RABs-ToBeReleased-List-RelReq')))
     _____WTReleaseRequest_protocolIEs__item__id_tab_val_Value_4 = ENUM(name='Value', mode=MODE_TYPE, typeref=ASN1RefType(('XwAP-IEs', 'UE-ContextKeptIndicator')))
-    ____WTReleaseRequest_protocolIEs__item__id_tab._val = ASN1Set(rv=[dict([('id', 25), ('criticality', 'reject'), ('Value', _____WTReleaseRequest_protocolIEs__item__id_tab_val_Value_0), ('presence', 'mandatory')]), dict([('id', 26), ('criticality', 'reject'), ('Value', _____WTReleaseRequest_protocolIEs__item__id_tab_val_Value_1), ('presence', 'mandatory')]), dict([('id', 4), ('criticality', 'ignore'), ('Value', _____WTReleaseRequest_protocolIEs__item__id_tab_val_Value_2), ('presence', 'optional')]), dict([('id', 48), ('criticality', 'ignore'), ('Value', _____WTReleaseRequest_protocolIEs__item__id_tab_val_Value_3), ('presence', 'optional')]), dict([('id', 64), ('criticality', 'ignore'), ('Value', _____WTReleaseRequest_protocolIEs__item__id_tab_val_Value_4), ('presence', 'optional')])], rr=[], ev=None, er=[])
+    ____WTReleaseRequest_protocolIEs__item__id_tab._val = ASN1Set(rv=[dict([('id', 25), ('criticality', 'reject'), ('Value', _____WTReleaseRequest_protocolIEs__item__id_tab_val_Value_0), ('presence', 'mandatory')]), dict([('id', 26), ('criticality', 'reject'), ('Value', _____WTReleaseRequest_protocolIEs__item__id_tab_val_Value_1), ('presence', 'mandatory')]), dict([('id', 4), ('criticality', 'ignore'), ('Value', _____WTReleaseRequest_protocolIEs__item__id_tab_val_Value_2), ('presence', 'optional')]), dict([('id', 48), ('criticality', 'ignore'), ('Value', _____WTReleaseRequest_protocolIEs__item__id_tab_val_Value_3), ('presence', 'optional')]), dict([('id', 64), ('criticality', 'ignore'), ('Value', _____WTReleaseRequest_protocolIEs__item__id_tab_val_Value_4), ('presence', 'optional')])], rr=[], ev=[], er=[])
     ___WTReleaseRequest_protocolIEs__item__id._const_tab = ____WTReleaseRequest_protocolIEs__item__id_tab
     ___WTReleaseRequest_protocolIEs__item__id._const_tab_at = None
     ___WTReleaseRequest_protocolIEs__item__id._const_tab_id = 'id'
@@ -5790,7 +5790,7 @@ class XwAP_PDU_Contents:
     __E_RABs_ToBeReleased_List_RelReq__item__id = INT(name='id', mode=MODE_TYPE, tag=(0, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('XwAP-Containers', 'XWAP-PROTOCOL-IES'), ['id']))
     ___E_RABs_ToBeReleased_List_RelReq__item__id_tab = CLASS(name='_tab_XWAP-PROTOCOL-IES', mode=MODE_SET, typeref=ASN1RefType(('XwAP-Containers', 'XWAP-PROTOCOL-IES')))
     ____E_RABs_ToBeReleased_List_RelReq__item__id_tab_val_Value_0 = SEQ(name='Value', mode=MODE_TYPE, typeref=ASN1RefType(('XwAP-PDU-Contents', 'E-RABs-ToBeReleased-RelReqItem')))
-    ___E_RABs_ToBeReleased_List_RelReq__item__id_tab._val = ASN1Set(rv=[dict([('id', 49), ('criticality', 'ignore'), ('Value', ____E_RABs_ToBeReleased_List_RelReq__item__id_tab_val_Value_0), ('presence', 'mandatory')])], rr=[], ev=None, er=[])
+    ___E_RABs_ToBeReleased_List_RelReq__item__id_tab._val = ASN1Set(rv=[dict([('id', 49), ('criticality', 'ignore'), ('Value', ____E_RABs_ToBeReleased_List_RelReq__item__id_tab_val_Value_0), ('presence', 'mandatory')])], rr=[], ev=[], er=[])
     __E_RABs_ToBeReleased_List_RelReq__item__id._const_tab = ___E_RABs_ToBeReleased_List_RelReq__item__id_tab
     __E_RABs_ToBeReleased_List_RelReq__item__id._const_tab_at = None
     __E_RABs_ToBeReleased_List_RelReq__item__id._const_tab_id = 'id'
@@ -5824,19 +5824,19 @@ class XwAP_PDU_Contents:
     __E_RABs_ToBeReleased_RelReqItem_iE_Extensions__item_ = SEQ(name='_item_', mode=MODE_TYPE, typeref=ASN1RefType(('XwAP-Containers', 'ProtocolExtensionField')))
     ___E_RABs_ToBeReleased_RelReqItem_iE_Extensions__item__id = INT(name='id', mode=MODE_TYPE, tag=(0, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('XwAP-Containers', 'XWAP-PROTOCOL-EXTENSION'), ['id']))
     ____E_RABs_ToBeReleased_RelReqItem_iE_Extensions__item__id_tab = CLASS(name='_tab_XWAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('XwAP-Containers', 'XWAP-PROTOCOL-EXTENSION')))
-    ____E_RABs_ToBeReleased_RelReqItem_iE_Extensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____E_RABs_ToBeReleased_RelReqItem_iE_Extensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___E_RABs_ToBeReleased_RelReqItem_iE_Extensions__item__id._const_tab = ____E_RABs_ToBeReleased_RelReqItem_iE_Extensions__item__id_tab
     ___E_RABs_ToBeReleased_RelReqItem_iE_Extensions__item__id._const_tab_at = None
     ___E_RABs_ToBeReleased_RelReqItem_iE_Extensions__item__id._const_tab_id = 'id'
     ___E_RABs_ToBeReleased_RelReqItem_iE_Extensions__item__criticality = ENUM(name='criticality', mode=MODE_TYPE, tag=(1, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('XwAP-Containers', 'XWAP-PROTOCOL-EXTENSION'), ['criticality']))
     ____E_RABs_ToBeReleased_RelReqItem_iE_Extensions__item__criticality_tab = CLASS(name='_tab_XWAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('XwAP-Containers', 'XWAP-PROTOCOL-EXTENSION')))
-    ____E_RABs_ToBeReleased_RelReqItem_iE_Extensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____E_RABs_ToBeReleased_RelReqItem_iE_Extensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___E_RABs_ToBeReleased_RelReqItem_iE_Extensions__item__criticality._const_tab = ____E_RABs_ToBeReleased_RelReqItem_iE_Extensions__item__criticality_tab
     ___E_RABs_ToBeReleased_RelReqItem_iE_Extensions__item__criticality._const_tab_at = ('..', 'id')
     ___E_RABs_ToBeReleased_RelReqItem_iE_Extensions__item__criticality._const_tab_id = 'criticality'
     ___E_RABs_ToBeReleased_RelReqItem_iE_Extensions__item__extensionValue = OPEN(name='extensionValue', mode=MODE_TYPE, tag=(2, TAG_CONTEXT_SPEC, TAG_EXPLICIT), typeref=ASN1RefClassField(('XwAP-Containers', 'XWAP-PROTOCOL-EXTENSION'), ['Extension']))
     ____E_RABs_ToBeReleased_RelReqItem_iE_Extensions__item__extensionValue_tab = CLASS(name='_tab_XWAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('XwAP-Containers', 'XWAP-PROTOCOL-EXTENSION')))
-    ____E_RABs_ToBeReleased_RelReqItem_iE_Extensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____E_RABs_ToBeReleased_RelReqItem_iE_Extensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___E_RABs_ToBeReleased_RelReqItem_iE_Extensions__item__extensionValue._const_tab = ____E_RABs_ToBeReleased_RelReqItem_iE_Extensions__item__extensionValue_tab
     ___E_RABs_ToBeReleased_RelReqItem_iE_Extensions__item__extensionValue._const_tab_at = ('..', 'id')
     ___E_RABs_ToBeReleased_RelReqItem_iE_Extensions__item__extensionValue._const_tab_id = 'Extension'
@@ -5868,7 +5868,7 @@ class XwAP_PDU_Contents:
     _____WTReleaseRequired_protocolIEs__item__id_tab_val_Value_0 = OCT_STR(name='Value', mode=MODE_TYPE, typeref=ASN1RefType(('XwAP-IEs', 'UE-XwAP-ID')))
     _____WTReleaseRequired_protocolIEs__item__id_tab_val_Value_1 = OCT_STR(name='Value', mode=MODE_TYPE, typeref=ASN1RefType(('XwAP-IEs', 'UE-XwAP-ID')))
     _____WTReleaseRequired_protocolIEs__item__id_tab_val_Value_2 = CHOICE(name='Value', mode=MODE_TYPE, typeref=ASN1RefType(('XwAP-IEs', 'Cause')))
-    ____WTReleaseRequired_protocolIEs__item__id_tab._val = ASN1Set(rv=[dict([('id', 25), ('criticality', 'reject'), ('Value', _____WTReleaseRequired_protocolIEs__item__id_tab_val_Value_0), ('presence', 'mandatory')]), dict([('id', 26), ('criticality', 'reject'), ('Value', _____WTReleaseRequired_protocolIEs__item__id_tab_val_Value_1), ('presence', 'mandatory')]), dict([('id', 4), ('criticality', 'ignore'), ('Value', _____WTReleaseRequired_protocolIEs__item__id_tab_val_Value_2), ('presence', 'mandatory')])], rr=[], ev=None, er=[])
+    ____WTReleaseRequired_protocolIEs__item__id_tab._val = ASN1Set(rv=[dict([('id', 25), ('criticality', 'reject'), ('Value', _____WTReleaseRequired_protocolIEs__item__id_tab_val_Value_0), ('presence', 'mandatory')]), dict([('id', 26), ('criticality', 'reject'), ('Value', _____WTReleaseRequired_protocolIEs__item__id_tab_val_Value_1), ('presence', 'mandatory')]), dict([('id', 4), ('criticality', 'ignore'), ('Value', _____WTReleaseRequired_protocolIEs__item__id_tab_val_Value_2), ('presence', 'mandatory')])], rr=[], ev=[], er=[])
     ___WTReleaseRequired_protocolIEs__item__id._const_tab = ____WTReleaseRequired_protocolIEs__item__id_tab
     ___WTReleaseRequired_protocolIEs__item__id._const_tab_at = None
     ___WTReleaseRequired_protocolIEs__item__id._const_tab_id = 'id'
@@ -5910,7 +5910,7 @@ class XwAP_PDU_Contents:
     _____WTReleaseConfirm_protocolIEs__item__id_tab_val_Value_1 = OCT_STR(name='Value', mode=MODE_TYPE, typeref=ASN1RefType(('XwAP-IEs', 'UE-XwAP-ID')))
     _____WTReleaseConfirm_protocolIEs__item__id_tab_val_Value_2 = SEQ_OF(name='Value', mode=MODE_TYPE, typeref=ASN1RefType(('XwAP-PDU-Contents', 'E-RABs-ToBeReleased-List-RelConf')))
     _____WTReleaseConfirm_protocolIEs__item__id_tab_val_Value_3 = SEQ(name='Value', mode=MODE_TYPE, typeref=ASN1RefType(('XwAP-IEs', 'CriticalityDiagnostics')))
-    ____WTReleaseConfirm_protocolIEs__item__id_tab._val = ASN1Set(rv=[dict([('id', 25), ('criticality', 'ignore'), ('Value', _____WTReleaseConfirm_protocolIEs__item__id_tab_val_Value_0), ('presence', 'mandatory')]), dict([('id', 26), ('criticality', 'ignore'), ('Value', _____WTReleaseConfirm_protocolIEs__item__id_tab_val_Value_1), ('presence', 'mandatory')]), dict([('id', 50), ('criticality', 'ignore'), ('Value', _____WTReleaseConfirm_protocolIEs__item__id_tab_val_Value_2), ('presence', 'optional')]), dict([('id', 7), ('criticality', 'ignore'), ('Value', _____WTReleaseConfirm_protocolIEs__item__id_tab_val_Value_3), ('presence', 'optional')])], rr=[], ev=None, er=[])
+    ____WTReleaseConfirm_protocolIEs__item__id_tab._val = ASN1Set(rv=[dict([('id', 25), ('criticality', 'ignore'), ('Value', _____WTReleaseConfirm_protocolIEs__item__id_tab_val_Value_0), ('presence', 'mandatory')]), dict([('id', 26), ('criticality', 'ignore'), ('Value', _____WTReleaseConfirm_protocolIEs__item__id_tab_val_Value_1), ('presence', 'mandatory')]), dict([('id', 50), ('criticality', 'ignore'), ('Value', _____WTReleaseConfirm_protocolIEs__item__id_tab_val_Value_2), ('presence', 'optional')]), dict([('id', 7), ('criticality', 'ignore'), ('Value', _____WTReleaseConfirm_protocolIEs__item__id_tab_val_Value_3), ('presence', 'optional')])], rr=[], ev=[], er=[])
     ___WTReleaseConfirm_protocolIEs__item__id._const_tab = ____WTReleaseConfirm_protocolIEs__item__id_tab
     ___WTReleaseConfirm_protocolIEs__item__id._const_tab_at = None
     ___WTReleaseConfirm_protocolIEs__item__id._const_tab_id = 'id'
@@ -5949,7 +5949,7 @@ class XwAP_PDU_Contents:
     __E_RABs_ToBeReleased_List_RelConf__item__id = INT(name='id', mode=MODE_TYPE, tag=(0, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('XwAP-Containers', 'XWAP-PROTOCOL-IES'), ['id']))
     ___E_RABs_ToBeReleased_List_RelConf__item__id_tab = CLASS(name='_tab_XWAP-PROTOCOL-IES', mode=MODE_SET, typeref=ASN1RefType(('XwAP-Containers', 'XWAP-PROTOCOL-IES')))
     ____E_RABs_ToBeReleased_List_RelConf__item__id_tab_val_Value_0 = SEQ(name='Value', mode=MODE_TYPE, typeref=ASN1RefType(('XwAP-PDU-Contents', 'E-RABs-ToBeReleased-RelConfItem')))
-    ___E_RABs_ToBeReleased_List_RelConf__item__id_tab._val = ASN1Set(rv=[dict([('id', 51), ('criticality', 'ignore'), ('Value', ____E_RABs_ToBeReleased_List_RelConf__item__id_tab_val_Value_0), ('presence', 'mandatory')])], rr=[], ev=None, er=[])
+    ___E_RABs_ToBeReleased_List_RelConf__item__id_tab._val = ASN1Set(rv=[dict([('id', 51), ('criticality', 'ignore'), ('Value', ____E_RABs_ToBeReleased_List_RelConf__item__id_tab_val_Value_0), ('presence', 'mandatory')])], rr=[], ev=[], er=[])
     __E_RABs_ToBeReleased_List_RelConf__item__id._const_tab = ___E_RABs_ToBeReleased_List_RelConf__item__id_tab
     __E_RABs_ToBeReleased_List_RelConf__item__id._const_tab_at = None
     __E_RABs_ToBeReleased_List_RelConf__item__id._const_tab_id = 'id'
@@ -5983,19 +5983,19 @@ class XwAP_PDU_Contents:
     __E_RABs_ToBeReleased_RelConfItem_iE_Extensions__item_ = SEQ(name='_item_', mode=MODE_TYPE, typeref=ASN1RefType(('XwAP-Containers', 'ProtocolExtensionField')))
     ___E_RABs_ToBeReleased_RelConfItem_iE_Extensions__item__id = INT(name='id', mode=MODE_TYPE, tag=(0, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('XwAP-Containers', 'XWAP-PROTOCOL-EXTENSION'), ['id']))
     ____E_RABs_ToBeReleased_RelConfItem_iE_Extensions__item__id_tab = CLASS(name='_tab_XWAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('XwAP-Containers', 'XWAP-PROTOCOL-EXTENSION')))
-    ____E_RABs_ToBeReleased_RelConfItem_iE_Extensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____E_RABs_ToBeReleased_RelConfItem_iE_Extensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___E_RABs_ToBeReleased_RelConfItem_iE_Extensions__item__id._const_tab = ____E_RABs_ToBeReleased_RelConfItem_iE_Extensions__item__id_tab
     ___E_RABs_ToBeReleased_RelConfItem_iE_Extensions__item__id._const_tab_at = None
     ___E_RABs_ToBeReleased_RelConfItem_iE_Extensions__item__id._const_tab_id = 'id'
     ___E_RABs_ToBeReleased_RelConfItem_iE_Extensions__item__criticality = ENUM(name='criticality', mode=MODE_TYPE, tag=(1, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('XwAP-Containers', 'XWAP-PROTOCOL-EXTENSION'), ['criticality']))
     ____E_RABs_ToBeReleased_RelConfItem_iE_Extensions__item__criticality_tab = CLASS(name='_tab_XWAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('XwAP-Containers', 'XWAP-PROTOCOL-EXTENSION')))
-    ____E_RABs_ToBeReleased_RelConfItem_iE_Extensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____E_RABs_ToBeReleased_RelConfItem_iE_Extensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___E_RABs_ToBeReleased_RelConfItem_iE_Extensions__item__criticality._const_tab = ____E_RABs_ToBeReleased_RelConfItem_iE_Extensions__item__criticality_tab
     ___E_RABs_ToBeReleased_RelConfItem_iE_Extensions__item__criticality._const_tab_at = ('..', 'id')
     ___E_RABs_ToBeReleased_RelConfItem_iE_Extensions__item__criticality._const_tab_id = 'criticality'
     ___E_RABs_ToBeReleased_RelConfItem_iE_Extensions__item__extensionValue = OPEN(name='extensionValue', mode=MODE_TYPE, tag=(2, TAG_CONTEXT_SPEC, TAG_EXPLICIT), typeref=ASN1RefClassField(('XwAP-Containers', 'XWAP-PROTOCOL-EXTENSION'), ['Extension']))
     ____E_RABs_ToBeReleased_RelConfItem_iE_Extensions__item__extensionValue_tab = CLASS(name='_tab_XWAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('XwAP-Containers', 'XWAP-PROTOCOL-EXTENSION')))
-    ____E_RABs_ToBeReleased_RelConfItem_iE_Extensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____E_RABs_ToBeReleased_RelConfItem_iE_Extensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___E_RABs_ToBeReleased_RelConfItem_iE_Extensions__item__extensionValue._const_tab = ____E_RABs_ToBeReleased_RelConfItem_iE_Extensions__item__extensionValue_tab
     ___E_RABs_ToBeReleased_RelConfItem_iE_Extensions__item__extensionValue._const_tab_at = ('..', 'id')
     ___E_RABs_ToBeReleased_RelConfItem_iE_Extensions__item__extensionValue._const_tab_id = 'Extension'
@@ -6026,7 +6026,7 @@ class XwAP_PDU_Contents:
     ____WTAssociationConfirmation_protocolIEs__item__id_tab = CLASS(name='_tab_XWAP-PROTOCOL-IES', mode=MODE_SET, typeref=ASN1RefType(('XwAP-Containers', 'XWAP-PROTOCOL-IES')))
     _____WTAssociationConfirmation_protocolIEs__item__id_tab_val_Value_0 = OCT_STR(name='Value', mode=MODE_TYPE, typeref=ASN1RefType(('XwAP-IEs', 'UE-XwAP-ID')))
     _____WTAssociationConfirmation_protocolIEs__item__id_tab_val_Value_1 = OCT_STR(name='Value', mode=MODE_TYPE, typeref=ASN1RefType(('XwAP-IEs', 'UE-XwAP-ID')))
-    ____WTAssociationConfirmation_protocolIEs__item__id_tab._val = ASN1Set(rv=[dict([('id', 25), ('criticality', 'ignore'), ('Value', _____WTAssociationConfirmation_protocolIEs__item__id_tab_val_Value_0), ('presence', 'mandatory')]), dict([('id', 26), ('criticality', 'ignore'), ('Value', _____WTAssociationConfirmation_protocolIEs__item__id_tab_val_Value_1), ('presence', 'mandatory')])], rr=[], ev=None, er=[])
+    ____WTAssociationConfirmation_protocolIEs__item__id_tab._val = ASN1Set(rv=[dict([('id', 25), ('criticality', 'ignore'), ('Value', _____WTAssociationConfirmation_protocolIEs__item__id_tab_val_Value_0), ('presence', 'mandatory')]), dict([('id', 26), ('criticality', 'ignore'), ('Value', _____WTAssociationConfirmation_protocolIEs__item__id_tab_val_Value_1), ('presence', 'mandatory')])], rr=[], ev=[], er=[])
     ___WTAssociationConfirmation_protocolIEs__item__id._const_tab = ____WTAssociationConfirmation_protocolIEs__item__id_tab
     ___WTAssociationConfirmation_protocolIEs__item__id._const_tab_at = None
     ___WTAssociationConfirmation_protocolIEs__item__id._const_tab_id = 'id'
@@ -6063,19 +6063,19 @@ class XwAP_PDU_Contents:
     __PrivateMessage_privateIEs__item_ = SEQ(name='_item_', mode=MODE_TYPE, typeref=ASN1RefType(('XwAP-Containers', 'PrivateIE-Field')))
     ___PrivateMessage_privateIEs__item__id = CHOICE(name='id', mode=MODE_TYPE, tag=(0, TAG_CONTEXT_SPEC, TAG_EXPLICIT), typeref=ASN1RefClassField(('XwAP-Containers', 'XWAP-PRIVATE-IES'), ['id']))
     ____PrivateMessage_privateIEs__item__id_tab = CLASS(name='_tab_XWAP-PRIVATE-IES', mode=MODE_SET, typeref=ASN1RefType(('XwAP-Containers', 'XWAP-PRIVATE-IES')))
-    ____PrivateMessage_privateIEs__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____PrivateMessage_privateIEs__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___PrivateMessage_privateIEs__item__id._const_tab = ____PrivateMessage_privateIEs__item__id_tab
     ___PrivateMessage_privateIEs__item__id._const_tab_at = None
     ___PrivateMessage_privateIEs__item__id._const_tab_id = 'id'
     ___PrivateMessage_privateIEs__item__criticality = ENUM(name='criticality', mode=MODE_TYPE, tag=(1, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('XwAP-Containers', 'XWAP-PRIVATE-IES'), ['criticality']))
     ____PrivateMessage_privateIEs__item__criticality_tab = CLASS(name='_tab_XWAP-PRIVATE-IES', mode=MODE_SET, typeref=ASN1RefType(('XwAP-Containers', 'XWAP-PRIVATE-IES')))
-    ____PrivateMessage_privateIEs__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____PrivateMessage_privateIEs__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___PrivateMessage_privateIEs__item__criticality._const_tab = ____PrivateMessage_privateIEs__item__criticality_tab
     ___PrivateMessage_privateIEs__item__criticality._const_tab_at = ('..', 'id')
     ___PrivateMessage_privateIEs__item__criticality._const_tab_id = 'criticality'
     ___PrivateMessage_privateIEs__item__value = OPEN(name='value', mode=MODE_TYPE, tag=(2, TAG_CONTEXT_SPEC, TAG_EXPLICIT), typeref=ASN1RefClassField(('XwAP-Containers', 'XWAP-PRIVATE-IES'), ['Value']))
     ____PrivateMessage_privateIEs__item__value_tab = CLASS(name='_tab_XWAP-PRIVATE-IES', mode=MODE_SET, typeref=ASN1RefType(('XwAP-Containers', 'XWAP-PRIVATE-IES')))
-    ____PrivateMessage_privateIEs__item__value_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____PrivateMessage_privateIEs__item__value_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___PrivateMessage_privateIEs__item__value._const_tab = ____PrivateMessage_privateIEs__item__value_tab
     ___PrivateMessage_privateIEs__item__value._const_tab_at = ('..', 'id')
     ___PrivateMessage_privateIEs__item__value._const_tab_id = 'Value'
@@ -6108,7 +6108,7 @@ class XwAP_PDU_Contents:
     _____LWIPAdditionRequest_protocolIEs__item__id_tab_val_Value_3 = OCT_STR(name='Value', mode=MODE_TYPE, typeref=ASN1RefType(('XwAP-IEs', 'PLMN-Identity')))
     _____LWIPAdditionRequest_protocolIEs__item__id_tab_val_Value_4 = SEQ(name='Value', mode=MODE_TYPE, typeref=ASN1RefType(('XwAP-IEs', 'GTPtunnelEndpoint')))
     _____LWIPAdditionRequest_protocolIEs__item__id_tab_val_Value_5 = SEQ_OF(name='Value', mode=MODE_TYPE, typeref=ASN1RefType(('XwAP-IEs', 'MobilitySet')))
-    ____LWIPAdditionRequest_protocolIEs__item__id_tab._val = ASN1Set(rv=[dict([('id', 25), ('criticality', 'reject'), ('Value', _____LWIPAdditionRequest_protocolIEs__item__id_tab_val_Value_0), ('presence', 'mandatory')]), dict([('id', 30), ('criticality', 'reject'), ('Value', _____LWIPAdditionRequest_protocolIEs__item__id_tab_val_Value_1), ('presence', 'mandatory')]), dict([('id', 69), ('criticality', 'reject'), ('Value', _____LWIPAdditionRequest_protocolIEs__item__id_tab_val_Value_2), ('presence', 'mandatory')]), dict([('id', 55), ('criticality', 'ignore'), ('Value', _____LWIPAdditionRequest_protocolIEs__item__id_tab_val_Value_3), ('presence', 'optional')]), dict([('id', 70), ('criticality', 'reject'), ('Value', _____LWIPAdditionRequest_protocolIEs__item__id_tab_val_Value_4), ('presence', 'optional')]), dict([('id', 54), ('criticality', 'reject'), ('Value', _____LWIPAdditionRequest_protocolIEs__item__id_tab_val_Value_5), ('presence', 'optional')])], rr=[], ev=None, er=[])
+    ____LWIPAdditionRequest_protocolIEs__item__id_tab._val = ASN1Set(rv=[dict([('id', 25), ('criticality', 'reject'), ('Value', _____LWIPAdditionRequest_protocolIEs__item__id_tab_val_Value_0), ('presence', 'mandatory')]), dict([('id', 30), ('criticality', 'reject'), ('Value', _____LWIPAdditionRequest_protocolIEs__item__id_tab_val_Value_1), ('presence', 'mandatory')]), dict([('id', 69), ('criticality', 'reject'), ('Value', _____LWIPAdditionRequest_protocolIEs__item__id_tab_val_Value_2), ('presence', 'mandatory')]), dict([('id', 55), ('criticality', 'ignore'), ('Value', _____LWIPAdditionRequest_protocolIEs__item__id_tab_val_Value_3), ('presence', 'optional')]), dict([('id', 70), ('criticality', 'reject'), ('Value', _____LWIPAdditionRequest_protocolIEs__item__id_tab_val_Value_4), ('presence', 'optional')]), dict([('id', 54), ('criticality', 'reject'), ('Value', _____LWIPAdditionRequest_protocolIEs__item__id_tab_val_Value_5), ('presence', 'optional')])], rr=[], ev=[], er=[])
     ___LWIPAdditionRequest_protocolIEs__item__id._const_tab = ____LWIPAdditionRequest_protocolIEs__item__id_tab
     ___LWIPAdditionRequest_protocolIEs__item__id._const_tab_at = None
     ___LWIPAdditionRequest_protocolIEs__item__id._const_tab_id = 'id'
@@ -6155,7 +6155,7 @@ class XwAP_PDU_Contents:
     _____LWIPAdditionRequestAcknowledge_protocolIEs__item__id_tab_val_Value_3 = SEQ_OF(name='Value', mode=MODE_TYPE, typeref=ASN1RefType(('XwAP-PDU-Contents', 'E-RABs-Admitted-ToBeAdded-List')))
     _____LWIPAdditionRequestAcknowledge_protocolIEs__item__id_tab_val_Value_4 = SEQ_OF(name='Value', mode=MODE_TYPE, typeref=ASN1RefType(('XwAP-IEs', 'E-RAB-List')))
     _____LWIPAdditionRequestAcknowledge_protocolIEs__item__id_tab_val_Value_5 = SEQ(name='Value', mode=MODE_TYPE, typeref=ASN1RefType(('XwAP-IEs', 'CriticalityDiagnostics')))
-    ____LWIPAdditionRequestAcknowledge_protocolIEs__item__id_tab._val = ASN1Set(rv=[dict([('id', 25), ('criticality', 'ignore'), ('Value', _____LWIPAdditionRequestAcknowledge_protocolIEs__item__id_tab_val_Value_0), ('presence', 'mandatory')]), dict([('id', 26), ('criticality', 'ignore'), ('Value', _____LWIPAdditionRequestAcknowledge_protocolIEs__item__id_tab_val_Value_1), ('presence', 'mandatory')]), dict([('id', 71), ('criticality', 'reject'), ('Value', _____LWIPAdditionRequestAcknowledge_protocolIEs__item__id_tab_val_Value_2), ('presence', 'optional')]), dict([('id', 32), ('criticality', 'ignore'), ('Value', _____LWIPAdditionRequestAcknowledge_protocolIEs__item__id_tab_val_Value_3), ('presence', 'optional')]), dict([('id', 34), ('criticality', 'ignore'), ('Value', _____LWIPAdditionRequestAcknowledge_protocolIEs__item__id_tab_val_Value_4), ('presence', 'optional')]), dict([('id', 7), ('criticality', 'ignore'), ('Value', _____LWIPAdditionRequestAcknowledge_protocolIEs__item__id_tab_val_Value_5), ('presence', 'optional')])], rr=[], ev=None, er=[])
+    ____LWIPAdditionRequestAcknowledge_protocolIEs__item__id_tab._val = ASN1Set(rv=[dict([('id', 25), ('criticality', 'ignore'), ('Value', _____LWIPAdditionRequestAcknowledge_protocolIEs__item__id_tab_val_Value_0), ('presence', 'mandatory')]), dict([('id', 26), ('criticality', 'ignore'), ('Value', _____LWIPAdditionRequestAcknowledge_protocolIEs__item__id_tab_val_Value_1), ('presence', 'mandatory')]), dict([('id', 71), ('criticality', 'reject'), ('Value', _____LWIPAdditionRequestAcknowledge_protocolIEs__item__id_tab_val_Value_2), ('presence', 'optional')]), dict([('id', 32), ('criticality', 'ignore'), ('Value', _____LWIPAdditionRequestAcknowledge_protocolIEs__item__id_tab_val_Value_3), ('presence', 'optional')]), dict([('id', 34), ('criticality', 'ignore'), ('Value', _____LWIPAdditionRequestAcknowledge_protocolIEs__item__id_tab_val_Value_4), ('presence', 'optional')]), dict([('id', 7), ('criticality', 'ignore'), ('Value', _____LWIPAdditionRequestAcknowledge_protocolIEs__item__id_tab_val_Value_5), ('presence', 'optional')])], rr=[], ev=[], er=[])
     ___LWIPAdditionRequestAcknowledge_protocolIEs__item__id._const_tab = ____LWIPAdditionRequestAcknowledge_protocolIEs__item__id_tab
     ___LWIPAdditionRequestAcknowledge_protocolIEs__item__id._const_tab_at = None
     ___LWIPAdditionRequestAcknowledge_protocolIEs__item__id._const_tab_id = 'id'
@@ -6199,7 +6199,7 @@ class XwAP_PDU_Contents:
     _____LWIPAdditionRequestReject_protocolIEs__item__id_tab_val_Value_0 = OCT_STR(name='Value', mode=MODE_TYPE, typeref=ASN1RefType(('XwAP-IEs', 'UE-XwAP-ID')))
     _____LWIPAdditionRequestReject_protocolIEs__item__id_tab_val_Value_1 = CHOICE(name='Value', mode=MODE_TYPE, typeref=ASN1RefType(('XwAP-IEs', 'Cause')))
     _____LWIPAdditionRequestReject_protocolIEs__item__id_tab_val_Value_2 = SEQ(name='Value', mode=MODE_TYPE, typeref=ASN1RefType(('XwAP-IEs', 'CriticalityDiagnostics')))
-    ____LWIPAdditionRequestReject_protocolIEs__item__id_tab._val = ASN1Set(rv=[dict([('id', 25), ('criticality', 'ignore'), ('Value', _____LWIPAdditionRequestReject_protocolIEs__item__id_tab_val_Value_0), ('presence', 'mandatory')]), dict([('id', 4), ('criticality', 'ignore'), ('Value', _____LWIPAdditionRequestReject_protocolIEs__item__id_tab_val_Value_1), ('presence', 'mandatory')]), dict([('id', 7), ('criticality', 'ignore'), ('Value', _____LWIPAdditionRequestReject_protocolIEs__item__id_tab_val_Value_2), ('presence', 'optional')])], rr=[], ev=None, er=[])
+    ____LWIPAdditionRequestReject_protocolIEs__item__id_tab._val = ASN1Set(rv=[dict([('id', 25), ('criticality', 'ignore'), ('Value', _____LWIPAdditionRequestReject_protocolIEs__item__id_tab_val_Value_0), ('presence', 'mandatory')]), dict([('id', 4), ('criticality', 'ignore'), ('Value', _____LWIPAdditionRequestReject_protocolIEs__item__id_tab_val_Value_1), ('presence', 'mandatory')]), dict([('id', 7), ('criticality', 'ignore'), ('Value', _____LWIPAdditionRequestReject_protocolIEs__item__id_tab_val_Value_2), ('presence', 'optional')])], rr=[], ev=[], er=[])
     ___LWIPAdditionRequestReject_protocolIEs__item__id._const_tab = ____LWIPAdditionRequestReject_protocolIEs__item__id_tab
     ___LWIPAdditionRequestReject_protocolIEs__item__id._const_tab_at = None
     ___LWIPAdditionRequestReject_protocolIEs__item__id._const_tab_id = 'id'
@@ -6242,7 +6242,7 @@ class XwAP_PDU_Contents:
     _____LWIPModificationRequest_protocolIEs__item__id_tab_val_Value_2 = CHOICE(name='Value', mode=MODE_TYPE, typeref=ASN1RefType(('XwAP-IEs', 'Cause')))
     _____LWIPModificationRequest_protocolIEs__item__id_tab_val_Value_3 = OCT_STR(name='Value', mode=MODE_TYPE, typeref=ASN1RefType(('XwAP-IEs', 'PLMN-Identity')))
     _____LWIPModificationRequest_protocolIEs__item__id_tab_val_Value_4 = SEQ_OF(name='Value', mode=MODE_TYPE, typeref=ASN1RefType(('XwAP-IEs', 'MobilitySet')))
-    ____LWIPModificationRequest_protocolIEs__item__id_tab._val = ASN1Set(rv=[dict([('id', 25), ('criticality', 'reject'), ('Value', _____LWIPModificationRequest_protocolIEs__item__id_tab_val_Value_0), ('presence', 'mandatory')]), dict([('id', 26), ('criticality', 'reject'), ('Value', _____LWIPModificationRequest_protocolIEs__item__id_tab_val_Value_1), ('presence', 'mandatory')]), dict([('id', 4), ('criticality', 'ignore'), ('Value', _____LWIPModificationRequest_protocolIEs__item__id_tab_val_Value_2), ('presence', 'mandatory')]), dict([('id', 55), ('criticality', 'ignore'), ('Value', _____LWIPModificationRequest_protocolIEs__item__id_tab_val_Value_3), ('presence', 'optional')]), dict([('id', 54), ('criticality', 'reject'), ('Value', _____LWIPModificationRequest_protocolIEs__item__id_tab_val_Value_4), ('presence', 'optional')])], rr=[], ev=None, er=[])
+    ____LWIPModificationRequest_protocolIEs__item__id_tab._val = ASN1Set(rv=[dict([('id', 25), ('criticality', 'reject'), ('Value', _____LWIPModificationRequest_protocolIEs__item__id_tab_val_Value_0), ('presence', 'mandatory')]), dict([('id', 26), ('criticality', 'reject'), ('Value', _____LWIPModificationRequest_protocolIEs__item__id_tab_val_Value_1), ('presence', 'mandatory')]), dict([('id', 4), ('criticality', 'ignore'), ('Value', _____LWIPModificationRequest_protocolIEs__item__id_tab_val_Value_2), ('presence', 'mandatory')]), dict([('id', 55), ('criticality', 'ignore'), ('Value', _____LWIPModificationRequest_protocolIEs__item__id_tab_val_Value_3), ('presence', 'optional')]), dict([('id', 54), ('criticality', 'reject'), ('Value', _____LWIPModificationRequest_protocolIEs__item__id_tab_val_Value_4), ('presence', 'optional')])], rr=[], ev=[], er=[])
     ___LWIPModificationRequest_protocolIEs__item__id._const_tab = ____LWIPModificationRequest_protocolIEs__item__id_tab
     ___LWIPModificationRequest_protocolIEs__item__id._const_tab_at = None
     ___LWIPModificationRequest_protocolIEs__item__id._const_tab_id = 'id'
@@ -6285,7 +6285,7 @@ class XwAP_PDU_Contents:
     _____LWIPModificationRequestAcknowledge_protocolIEs__item__id_tab_val_Value_0 = OCT_STR(name='Value', mode=MODE_TYPE, typeref=ASN1RefType(('XwAP-IEs', 'UE-XwAP-ID')))
     _____LWIPModificationRequestAcknowledge_protocolIEs__item__id_tab_val_Value_1 = OCT_STR(name='Value', mode=MODE_TYPE, typeref=ASN1RefType(('XwAP-IEs', 'UE-XwAP-ID')))
     _____LWIPModificationRequestAcknowledge_protocolIEs__item__id_tab_val_Value_2 = SEQ(name='Value', mode=MODE_TYPE, typeref=ASN1RefType(('XwAP-IEs', 'CriticalityDiagnostics')))
-    ____LWIPModificationRequestAcknowledge_protocolIEs__item__id_tab._val = ASN1Set(rv=[dict([('id', 25), ('criticality', 'ignore'), ('Value', _____LWIPModificationRequestAcknowledge_protocolIEs__item__id_tab_val_Value_0), ('presence', 'mandatory')]), dict([('id', 26), ('criticality', 'ignore'), ('Value', _____LWIPModificationRequestAcknowledge_protocolIEs__item__id_tab_val_Value_1), ('presence', 'mandatory')]), dict([('id', 7), ('criticality', 'ignore'), ('Value', _____LWIPModificationRequestAcknowledge_protocolIEs__item__id_tab_val_Value_2), ('presence', 'optional')])], rr=[], ev=None, er=[])
+    ____LWIPModificationRequestAcknowledge_protocolIEs__item__id_tab._val = ASN1Set(rv=[dict([('id', 25), ('criticality', 'ignore'), ('Value', _____LWIPModificationRequestAcknowledge_protocolIEs__item__id_tab_val_Value_0), ('presence', 'mandatory')]), dict([('id', 26), ('criticality', 'ignore'), ('Value', _____LWIPModificationRequestAcknowledge_protocolIEs__item__id_tab_val_Value_1), ('presence', 'mandatory')]), dict([('id', 7), ('criticality', 'ignore'), ('Value', _____LWIPModificationRequestAcknowledge_protocolIEs__item__id_tab_val_Value_2), ('presence', 'optional')])], rr=[], ev=[], er=[])
     ___LWIPModificationRequestAcknowledge_protocolIEs__item__id._const_tab = ____LWIPModificationRequestAcknowledge_protocolIEs__item__id_tab
     ___LWIPModificationRequestAcknowledge_protocolIEs__item__id._const_tab_at = None
     ___LWIPModificationRequestAcknowledge_protocolIEs__item__id._const_tab_id = 'id'
@@ -6327,7 +6327,7 @@ class XwAP_PDU_Contents:
     _____LWIPModificationRequestReject_protocolIEs__item__id_tab_val_Value_1 = OCT_STR(name='Value', mode=MODE_TYPE, typeref=ASN1RefType(('XwAP-IEs', 'UE-XwAP-ID')))
     _____LWIPModificationRequestReject_protocolIEs__item__id_tab_val_Value_2 = CHOICE(name='Value', mode=MODE_TYPE, typeref=ASN1RefType(('XwAP-IEs', 'Cause')))
     _____LWIPModificationRequestReject_protocolIEs__item__id_tab_val_Value_3 = SEQ(name='Value', mode=MODE_TYPE, typeref=ASN1RefType(('XwAP-IEs', 'CriticalityDiagnostics')))
-    ____LWIPModificationRequestReject_protocolIEs__item__id_tab._val = ASN1Set(rv=[dict([('id', 25), ('criticality', 'ignore'), ('Value', _____LWIPModificationRequestReject_protocolIEs__item__id_tab_val_Value_0), ('presence', 'mandatory')]), dict([('id', 26), ('criticality', 'ignore'), ('Value', _____LWIPModificationRequestReject_protocolIEs__item__id_tab_val_Value_1), ('presence', 'mandatory')]), dict([('id', 4), ('criticality', 'ignore'), ('Value', _____LWIPModificationRequestReject_protocolIEs__item__id_tab_val_Value_2), ('presence', 'mandatory')]), dict([('id', 7), ('criticality', 'ignore'), ('Value', _____LWIPModificationRequestReject_protocolIEs__item__id_tab_val_Value_3), ('presence', 'optional')])], rr=[], ev=None, er=[])
+    ____LWIPModificationRequestReject_protocolIEs__item__id_tab._val = ASN1Set(rv=[dict([('id', 25), ('criticality', 'ignore'), ('Value', _____LWIPModificationRequestReject_protocolIEs__item__id_tab_val_Value_0), ('presence', 'mandatory')]), dict([('id', 26), ('criticality', 'ignore'), ('Value', _____LWIPModificationRequestReject_protocolIEs__item__id_tab_val_Value_1), ('presence', 'mandatory')]), dict([('id', 4), ('criticality', 'ignore'), ('Value', _____LWIPModificationRequestReject_protocolIEs__item__id_tab_val_Value_2), ('presence', 'mandatory')]), dict([('id', 7), ('criticality', 'ignore'), ('Value', _____LWIPModificationRequestReject_protocolIEs__item__id_tab_val_Value_3), ('presence', 'optional')])], rr=[], ev=[], er=[])
     ___LWIPModificationRequestReject_protocolIEs__item__id._const_tab = ____LWIPModificationRequestReject_protocolIEs__item__id_tab
     ___LWIPModificationRequestReject_protocolIEs__item__id._const_tab_at = None
     ___LWIPModificationRequestReject_protocolIEs__item__id._const_tab_id = 'id'
@@ -6369,7 +6369,7 @@ class XwAP_PDU_Contents:
     _____LWIPReleaseRequest_protocolIEs__item__id_tab_val_Value_0 = OCT_STR(name='Value', mode=MODE_TYPE, typeref=ASN1RefType(('XwAP-IEs', 'UE-XwAP-ID')))
     _____LWIPReleaseRequest_protocolIEs__item__id_tab_val_Value_1 = OCT_STR(name='Value', mode=MODE_TYPE, typeref=ASN1RefType(('XwAP-IEs', 'UE-XwAP-ID')))
     _____LWIPReleaseRequest_protocolIEs__item__id_tab_val_Value_2 = CHOICE(name='Value', mode=MODE_TYPE, typeref=ASN1RefType(('XwAP-IEs', 'Cause')))
-    ____LWIPReleaseRequest_protocolIEs__item__id_tab._val = ASN1Set(rv=[dict([('id', 25), ('criticality', 'reject'), ('Value', _____LWIPReleaseRequest_protocolIEs__item__id_tab_val_Value_0), ('presence', 'mandatory')]), dict([('id', 26), ('criticality', 'reject'), ('Value', _____LWIPReleaseRequest_protocolIEs__item__id_tab_val_Value_1), ('presence', 'mandatory')]), dict([('id', 4), ('criticality', 'ignore'), ('Value', _____LWIPReleaseRequest_protocolIEs__item__id_tab_val_Value_2), ('presence', 'optional')])], rr=[], ev=None, er=[])
+    ____LWIPReleaseRequest_protocolIEs__item__id_tab._val = ASN1Set(rv=[dict([('id', 25), ('criticality', 'reject'), ('Value', _____LWIPReleaseRequest_protocolIEs__item__id_tab_val_Value_0), ('presence', 'mandatory')]), dict([('id', 26), ('criticality', 'reject'), ('Value', _____LWIPReleaseRequest_protocolIEs__item__id_tab_val_Value_1), ('presence', 'mandatory')]), dict([('id', 4), ('criticality', 'ignore'), ('Value', _____LWIPReleaseRequest_protocolIEs__item__id_tab_val_Value_2), ('presence', 'optional')])], rr=[], ev=[], er=[])
     ___LWIPReleaseRequest_protocolIEs__item__id._const_tab = ____LWIPReleaseRequest_protocolIEs__item__id_tab
     ___LWIPReleaseRequest_protocolIEs__item__id._const_tab_at = None
     ___LWIPReleaseRequest_protocolIEs__item__id._const_tab_id = 'id'
@@ -6410,7 +6410,7 @@ class XwAP_PDU_Contents:
     _____LWIPReleaseRequired_protocolIEs__item__id_tab_val_Value_0 = OCT_STR(name='Value', mode=MODE_TYPE, typeref=ASN1RefType(('XwAP-IEs', 'UE-XwAP-ID')))
     _____LWIPReleaseRequired_protocolIEs__item__id_tab_val_Value_1 = OCT_STR(name='Value', mode=MODE_TYPE, typeref=ASN1RefType(('XwAP-IEs', 'UE-XwAP-ID')))
     _____LWIPReleaseRequired_protocolIEs__item__id_tab_val_Value_2 = CHOICE(name='Value', mode=MODE_TYPE, typeref=ASN1RefType(('XwAP-IEs', 'Cause')))
-    ____LWIPReleaseRequired_protocolIEs__item__id_tab._val = ASN1Set(rv=[dict([('id', 25), ('criticality', 'reject'), ('Value', _____LWIPReleaseRequired_protocolIEs__item__id_tab_val_Value_0), ('presence', 'mandatory')]), dict([('id', 26), ('criticality', 'reject'), ('Value', _____LWIPReleaseRequired_protocolIEs__item__id_tab_val_Value_1), ('presence', 'mandatory')]), dict([('id', 4), ('criticality', 'ignore'), ('Value', _____LWIPReleaseRequired_protocolIEs__item__id_tab_val_Value_2), ('presence', 'mandatory')])], rr=[], ev=None, er=[])
+    ____LWIPReleaseRequired_protocolIEs__item__id_tab._val = ASN1Set(rv=[dict([('id', 25), ('criticality', 'reject'), ('Value', _____LWIPReleaseRequired_protocolIEs__item__id_tab_val_Value_0), ('presence', 'mandatory')]), dict([('id', 26), ('criticality', 'reject'), ('Value', _____LWIPReleaseRequired_protocolIEs__item__id_tab_val_Value_1), ('presence', 'mandatory')]), dict([('id', 4), ('criticality', 'ignore'), ('Value', _____LWIPReleaseRequired_protocolIEs__item__id_tab_val_Value_2), ('presence', 'mandatory')])], rr=[], ev=[], er=[])
     ___LWIPReleaseRequired_protocolIEs__item__id._const_tab = ____LWIPReleaseRequired_protocolIEs__item__id_tab
     ___LWIPReleaseRequired_protocolIEs__item__id._const_tab_at = None
     ___LWIPReleaseRequired_protocolIEs__item__id._const_tab_id = 'id'
@@ -6451,7 +6451,7 @@ class XwAP_PDU_Contents:
     _____LWIPReleaseConfirm_protocolIEs__item__id_tab_val_Value_0 = OCT_STR(name='Value', mode=MODE_TYPE, typeref=ASN1RefType(('XwAP-IEs', 'UE-XwAP-ID')))
     _____LWIPReleaseConfirm_protocolIEs__item__id_tab_val_Value_1 = OCT_STR(name='Value', mode=MODE_TYPE, typeref=ASN1RefType(('XwAP-IEs', 'UE-XwAP-ID')))
     _____LWIPReleaseConfirm_protocolIEs__item__id_tab_val_Value_2 = SEQ(name='Value', mode=MODE_TYPE, typeref=ASN1RefType(('XwAP-IEs', 'CriticalityDiagnostics')))
-    ____LWIPReleaseConfirm_protocolIEs__item__id_tab._val = ASN1Set(rv=[dict([('id', 25), ('criticality', 'ignore'), ('Value', _____LWIPReleaseConfirm_protocolIEs__item__id_tab_val_Value_0), ('presence', 'mandatory')]), dict([('id', 26), ('criticality', 'ignore'), ('Value', _____LWIPReleaseConfirm_protocolIEs__item__id_tab_val_Value_1), ('presence', 'mandatory')]), dict([('id', 7), ('criticality', 'ignore'), ('Value', _____LWIPReleaseConfirm_protocolIEs__item__id_tab_val_Value_2), ('presence', 'optional')])], rr=[], ev=None, er=[])
+    ____LWIPReleaseConfirm_protocolIEs__item__id_tab._val = ASN1Set(rv=[dict([('id', 25), ('criticality', 'ignore'), ('Value', _____LWIPReleaseConfirm_protocolIEs__item__id_tab_val_Value_0), ('presence', 'mandatory')]), dict([('id', 26), ('criticality', 'ignore'), ('Value', _____LWIPReleaseConfirm_protocolIEs__item__id_tab_val_Value_1), ('presence', 'mandatory')]), dict([('id', 7), ('criticality', 'ignore'), ('Value', _____LWIPReleaseConfirm_protocolIEs__item__id_tab_val_Value_2), ('presence', 'optional')])], rr=[], ev=[], er=[])
     ___LWIPReleaseConfirm_protocolIEs__item__id._const_tab = ____LWIPReleaseConfirm_protocolIEs__item__id_tab
     ___LWIPReleaseConfirm_protocolIEs__item__id._const_tab_at = None
     ___LWIPReleaseConfirm_protocolIEs__item__id._const_tab_id = 'id'
@@ -7519,7 +7519,7 @@ class XwAP_PDU_Descriptions:
     ___InitiatingMessage_procedureCode_tab_val_InitiatingMessage_14 = SEQ(name='InitiatingMessage', mode=MODE_TYPE, typeref=ASN1RefType(('XwAP-PDU-Contents', 'WTAssociationConfirmation')))
     ___InitiatingMessage_procedureCode_tab_val_InitiatingMessage_15 = SEQ(name='InitiatingMessage', mode=MODE_TYPE, typeref=ASN1RefType(('XwAP-PDU-Contents', 'PrivateMessage')))
     ___InitiatingMessage_procedureCode_tab_val_InitiatingMessage_16 = SEQ(name='InitiatingMessage', mode=MODE_TYPE, typeref=ASN1RefType(('XwAP-PDU-Contents', 'LWIPReleaseRequest')))
-    __InitiatingMessage_procedureCode_tab._val = ASN1Set(rv=[dict([('InitiatingMessage', ___InitiatingMessage_procedureCode_tab_val_InitiatingMessage_0), ('SuccessfulOutcome', ___InitiatingMessage_procedureCode_tab_val_SuccessfulOutcome_0), ('UnsuccessfulOutcome', ___InitiatingMessage_procedureCode_tab_val_UnsuccessfulOutcome_0), ('procedureCode', 0), ('criticality', 'reject')]), dict([('InitiatingMessage', ___InitiatingMessage_procedureCode_tab_val_InitiatingMessage_1), ('SuccessfulOutcome', ___InitiatingMessage_procedureCode_tab_val_SuccessfulOutcome_1), ('UnsuccessfulOutcome', ___InitiatingMessage_procedureCode_tab_val_UnsuccessfulOutcome_1), ('procedureCode', 1), ('criticality', 'reject')]), dict([('InitiatingMessage', ___InitiatingMessage_procedureCode_tab_val_InitiatingMessage_2), ('SuccessfulOutcome', ___InitiatingMessage_procedureCode_tab_val_SuccessfulOutcome_2), ('UnsuccessfulOutcome', ___InitiatingMessage_procedureCode_tab_val_UnsuccessfulOutcome_2), ('procedureCode', 2), ('criticality', 'reject')]), dict([('InitiatingMessage', ___InitiatingMessage_procedureCode_tab_val_InitiatingMessage_3), ('SuccessfulOutcome', ___InitiatingMessage_procedureCode_tab_val_SuccessfulOutcome_3), ('procedureCode', 5), ('criticality', 'reject')]), dict([('InitiatingMessage', ___InitiatingMessage_procedureCode_tab_val_InitiatingMessage_4), ('SuccessfulOutcome', ___InitiatingMessage_procedureCode_tab_val_SuccessfulOutcome_4), ('UnsuccessfulOutcome', ___InitiatingMessage_procedureCode_tab_val_UnsuccessfulOutcome_4), ('procedureCode', 6), ('criticality', 'reject')]), dict([('InitiatingMessage', ___InitiatingMessage_procedureCode_tab_val_InitiatingMessage_5), ('SuccessfulOutcome', ___InitiatingMessage_procedureCode_tab_val_SuccessfulOutcome_5), ('UnsuccessfulOutcome', ___InitiatingMessage_procedureCode_tab_val_UnsuccessfulOutcome_5), ('procedureCode', 7), ('criticality', 'reject')]), dict([('InitiatingMessage', ___InitiatingMessage_procedureCode_tab_val_InitiatingMessage_6), ('SuccessfulOutcome', ___InitiatingMessage_procedureCode_tab_val_SuccessfulOutcome_6), ('UnsuccessfulOutcome', ___InitiatingMessage_procedureCode_tab_val_UnsuccessfulOutcome_6), ('procedureCode', 8), ('criticality', 'reject')]), dict([('InitiatingMessage', ___InitiatingMessage_procedureCode_tab_val_InitiatingMessage_7), ('SuccessfulOutcome', ___InitiatingMessage_procedureCode_tab_val_SuccessfulOutcome_7), ('procedureCode', 10), ('criticality', 'reject')]), dict([('InitiatingMessage', ___InitiatingMessage_procedureCode_tab_val_InitiatingMessage_8), ('SuccessfulOutcome', ___InitiatingMessage_procedureCode_tab_val_SuccessfulOutcome_8), ('UnsuccessfulOutcome', ___InitiatingMessage_procedureCode_tab_val_UnsuccessfulOutcome_8), ('procedureCode', 13), ('criticality', 'reject')]), dict([('InitiatingMessage', ___InitiatingMessage_procedureCode_tab_val_InitiatingMessage_9), ('SuccessfulOutcome', ___InitiatingMessage_procedureCode_tab_val_SuccessfulOutcome_9), ('UnsuccessfulOutcome', ___InitiatingMessage_procedureCode_tab_val_UnsuccessfulOutcome_9), ('procedureCode', 14), ('criticality', 'reject')]), dict([('InitiatingMessage', ___InitiatingMessage_procedureCode_tab_val_InitiatingMessage_10), ('SuccessfulOutcome', ___InitiatingMessage_procedureCode_tab_val_SuccessfulOutcome_10), ('procedureCode', 16), ('criticality', 'reject')]), dict([('InitiatingMessage', ___InitiatingMessage_procedureCode_tab_val_InitiatingMessage_11), ('procedureCode', 3), ('criticality', 'ignore')]), dict([('InitiatingMessage', ___InitiatingMessage_procedureCode_tab_val_InitiatingMessage_12), ('procedureCode', 4), ('criticality', 'ignore')]), dict([('InitiatingMessage', ___InitiatingMessage_procedureCode_tab_val_InitiatingMessage_13), ('procedureCode', 9), ('criticality', 'ignore')]), dict([('InitiatingMessage', ___InitiatingMessage_procedureCode_tab_val_InitiatingMessage_14), ('procedureCode', 11), ('criticality', 'ignore')]), dict([('InitiatingMessage', ___InitiatingMessage_procedureCode_tab_val_InitiatingMessage_15), ('procedureCode', 12), ('criticality', 'ignore')]), dict([('InitiatingMessage', ___InitiatingMessage_procedureCode_tab_val_InitiatingMessage_16), ('procedureCode', 15), ('criticality', 'ignore')])], rr=[], ev=None, er=[])
+    __InitiatingMessage_procedureCode_tab._val = ASN1Set(rv=[dict([('InitiatingMessage', ___InitiatingMessage_procedureCode_tab_val_InitiatingMessage_0), ('SuccessfulOutcome', ___InitiatingMessage_procedureCode_tab_val_SuccessfulOutcome_0), ('UnsuccessfulOutcome', ___InitiatingMessage_procedureCode_tab_val_UnsuccessfulOutcome_0), ('procedureCode', 0), ('criticality', 'reject')]), dict([('InitiatingMessage', ___InitiatingMessage_procedureCode_tab_val_InitiatingMessage_1), ('SuccessfulOutcome', ___InitiatingMessage_procedureCode_tab_val_SuccessfulOutcome_1), ('UnsuccessfulOutcome', ___InitiatingMessage_procedureCode_tab_val_UnsuccessfulOutcome_1), ('procedureCode', 1), ('criticality', 'reject')]), dict([('InitiatingMessage', ___InitiatingMessage_procedureCode_tab_val_InitiatingMessage_2), ('SuccessfulOutcome', ___InitiatingMessage_procedureCode_tab_val_SuccessfulOutcome_2), ('UnsuccessfulOutcome', ___InitiatingMessage_procedureCode_tab_val_UnsuccessfulOutcome_2), ('procedureCode', 2), ('criticality', 'reject')]), dict([('InitiatingMessage', ___InitiatingMessage_procedureCode_tab_val_InitiatingMessage_3), ('SuccessfulOutcome', ___InitiatingMessage_procedureCode_tab_val_SuccessfulOutcome_3), ('procedureCode', 5), ('criticality', 'reject')]), dict([('InitiatingMessage', ___InitiatingMessage_procedureCode_tab_val_InitiatingMessage_4), ('SuccessfulOutcome', ___InitiatingMessage_procedureCode_tab_val_SuccessfulOutcome_4), ('UnsuccessfulOutcome', ___InitiatingMessage_procedureCode_tab_val_UnsuccessfulOutcome_4), ('procedureCode', 6), ('criticality', 'reject')]), dict([('InitiatingMessage', ___InitiatingMessage_procedureCode_tab_val_InitiatingMessage_5), ('SuccessfulOutcome', ___InitiatingMessage_procedureCode_tab_val_SuccessfulOutcome_5), ('UnsuccessfulOutcome', ___InitiatingMessage_procedureCode_tab_val_UnsuccessfulOutcome_5), ('procedureCode', 7), ('criticality', 'reject')]), dict([('InitiatingMessage', ___InitiatingMessage_procedureCode_tab_val_InitiatingMessage_6), ('SuccessfulOutcome', ___InitiatingMessage_procedureCode_tab_val_SuccessfulOutcome_6), ('UnsuccessfulOutcome', ___InitiatingMessage_procedureCode_tab_val_UnsuccessfulOutcome_6), ('procedureCode', 8), ('criticality', 'reject')]), dict([('InitiatingMessage', ___InitiatingMessage_procedureCode_tab_val_InitiatingMessage_7), ('SuccessfulOutcome', ___InitiatingMessage_procedureCode_tab_val_SuccessfulOutcome_7), ('procedureCode', 10), ('criticality', 'reject')]), dict([('InitiatingMessage', ___InitiatingMessage_procedureCode_tab_val_InitiatingMessage_8), ('SuccessfulOutcome', ___InitiatingMessage_procedureCode_tab_val_SuccessfulOutcome_8), ('UnsuccessfulOutcome', ___InitiatingMessage_procedureCode_tab_val_UnsuccessfulOutcome_8), ('procedureCode', 13), ('criticality', 'reject')]), dict([('InitiatingMessage', ___InitiatingMessage_procedureCode_tab_val_InitiatingMessage_9), ('SuccessfulOutcome', ___InitiatingMessage_procedureCode_tab_val_SuccessfulOutcome_9), ('UnsuccessfulOutcome', ___InitiatingMessage_procedureCode_tab_val_UnsuccessfulOutcome_9), ('procedureCode', 14), ('criticality', 'reject')]), dict([('InitiatingMessage', ___InitiatingMessage_procedureCode_tab_val_InitiatingMessage_10), ('SuccessfulOutcome', ___InitiatingMessage_procedureCode_tab_val_SuccessfulOutcome_10), ('procedureCode', 16), ('criticality', 'reject')]), dict([('InitiatingMessage', ___InitiatingMessage_procedureCode_tab_val_InitiatingMessage_11), ('procedureCode', 3), ('criticality', 'ignore')]), dict([('InitiatingMessage', ___InitiatingMessage_procedureCode_tab_val_InitiatingMessage_12), ('procedureCode', 4), ('criticality', 'ignore')]), dict([('InitiatingMessage', ___InitiatingMessage_procedureCode_tab_val_InitiatingMessage_13), ('procedureCode', 9), ('criticality', 'ignore')]), dict([('InitiatingMessage', ___InitiatingMessage_procedureCode_tab_val_InitiatingMessage_14), ('procedureCode', 11), ('criticality', 'ignore')]), dict([('InitiatingMessage', ___InitiatingMessage_procedureCode_tab_val_InitiatingMessage_15), ('procedureCode', 12), ('criticality', 'ignore')]), dict([('InitiatingMessage', ___InitiatingMessage_procedureCode_tab_val_InitiatingMessage_16), ('procedureCode', 15), ('criticality', 'ignore')])], rr=[], ev=[], er=[])
     _InitiatingMessage_procedureCode._const_tab = __InitiatingMessage_procedureCode_tab
     _InitiatingMessage_procedureCode._const_tab_at = None
     _InitiatingMessage_procedureCode._const_tab_id = 'procedureCode'
@@ -7578,7 +7578,7 @@ class XwAP_PDU_Descriptions:
     ___SuccessfulOutcome_procedureCode_tab_val_InitiatingMessage_14 = SEQ(name='InitiatingMessage', mode=MODE_TYPE, typeref=ASN1RefType(('XwAP-PDU-Contents', 'WTAssociationConfirmation')))
     ___SuccessfulOutcome_procedureCode_tab_val_InitiatingMessage_15 = SEQ(name='InitiatingMessage', mode=MODE_TYPE, typeref=ASN1RefType(('XwAP-PDU-Contents', 'PrivateMessage')))
     ___SuccessfulOutcome_procedureCode_tab_val_InitiatingMessage_16 = SEQ(name='InitiatingMessage', mode=MODE_TYPE, typeref=ASN1RefType(('XwAP-PDU-Contents', 'LWIPReleaseRequest')))
-    __SuccessfulOutcome_procedureCode_tab._val = ASN1Set(rv=[dict([('InitiatingMessage', ___SuccessfulOutcome_procedureCode_tab_val_InitiatingMessage_0), ('SuccessfulOutcome', ___SuccessfulOutcome_procedureCode_tab_val_SuccessfulOutcome_0), ('UnsuccessfulOutcome', ___SuccessfulOutcome_procedureCode_tab_val_UnsuccessfulOutcome_0), ('procedureCode', 0), ('criticality', 'reject')]), dict([('InitiatingMessage', ___SuccessfulOutcome_procedureCode_tab_val_InitiatingMessage_1), ('SuccessfulOutcome', ___SuccessfulOutcome_procedureCode_tab_val_SuccessfulOutcome_1), ('UnsuccessfulOutcome', ___SuccessfulOutcome_procedureCode_tab_val_UnsuccessfulOutcome_1), ('procedureCode', 1), ('criticality', 'reject')]), dict([('InitiatingMessage', ___SuccessfulOutcome_procedureCode_tab_val_InitiatingMessage_2), ('SuccessfulOutcome', ___SuccessfulOutcome_procedureCode_tab_val_SuccessfulOutcome_2), ('UnsuccessfulOutcome', ___SuccessfulOutcome_procedureCode_tab_val_UnsuccessfulOutcome_2), ('procedureCode', 2), ('criticality', 'reject')]), dict([('InitiatingMessage', ___SuccessfulOutcome_procedureCode_tab_val_InitiatingMessage_3), ('SuccessfulOutcome', ___SuccessfulOutcome_procedureCode_tab_val_SuccessfulOutcome_3), ('procedureCode', 5), ('criticality', 'reject')]), dict([('InitiatingMessage', ___SuccessfulOutcome_procedureCode_tab_val_InitiatingMessage_4), ('SuccessfulOutcome', ___SuccessfulOutcome_procedureCode_tab_val_SuccessfulOutcome_4), ('UnsuccessfulOutcome', ___SuccessfulOutcome_procedureCode_tab_val_UnsuccessfulOutcome_4), ('procedureCode', 6), ('criticality', 'reject')]), dict([('InitiatingMessage', ___SuccessfulOutcome_procedureCode_tab_val_InitiatingMessage_5), ('SuccessfulOutcome', ___SuccessfulOutcome_procedureCode_tab_val_SuccessfulOutcome_5), ('UnsuccessfulOutcome', ___SuccessfulOutcome_procedureCode_tab_val_UnsuccessfulOutcome_5), ('procedureCode', 7), ('criticality', 'reject')]), dict([('InitiatingMessage', ___SuccessfulOutcome_procedureCode_tab_val_InitiatingMessage_6), ('SuccessfulOutcome', ___SuccessfulOutcome_procedureCode_tab_val_SuccessfulOutcome_6), ('UnsuccessfulOutcome', ___SuccessfulOutcome_procedureCode_tab_val_UnsuccessfulOutcome_6), ('procedureCode', 8), ('criticality', 'reject')]), dict([('InitiatingMessage', ___SuccessfulOutcome_procedureCode_tab_val_InitiatingMessage_7), ('SuccessfulOutcome', ___SuccessfulOutcome_procedureCode_tab_val_SuccessfulOutcome_7), ('procedureCode', 10), ('criticality', 'reject')]), dict([('InitiatingMessage', ___SuccessfulOutcome_procedureCode_tab_val_InitiatingMessage_8), ('SuccessfulOutcome', ___SuccessfulOutcome_procedureCode_tab_val_SuccessfulOutcome_8), ('UnsuccessfulOutcome', ___SuccessfulOutcome_procedureCode_tab_val_UnsuccessfulOutcome_8), ('procedureCode', 13), ('criticality', 'reject')]), dict([('InitiatingMessage', ___SuccessfulOutcome_procedureCode_tab_val_InitiatingMessage_9), ('SuccessfulOutcome', ___SuccessfulOutcome_procedureCode_tab_val_SuccessfulOutcome_9), ('UnsuccessfulOutcome', ___SuccessfulOutcome_procedureCode_tab_val_UnsuccessfulOutcome_9), ('procedureCode', 14), ('criticality', 'reject')]), dict([('InitiatingMessage', ___SuccessfulOutcome_procedureCode_tab_val_InitiatingMessage_10), ('SuccessfulOutcome', ___SuccessfulOutcome_procedureCode_tab_val_SuccessfulOutcome_10), ('procedureCode', 16), ('criticality', 'reject')]), dict([('InitiatingMessage', ___SuccessfulOutcome_procedureCode_tab_val_InitiatingMessage_11), ('procedureCode', 3), ('criticality', 'ignore')]), dict([('InitiatingMessage', ___SuccessfulOutcome_procedureCode_tab_val_InitiatingMessage_12), ('procedureCode', 4), ('criticality', 'ignore')]), dict([('InitiatingMessage', ___SuccessfulOutcome_procedureCode_tab_val_InitiatingMessage_13), ('procedureCode', 9), ('criticality', 'ignore')]), dict([('InitiatingMessage', ___SuccessfulOutcome_procedureCode_tab_val_InitiatingMessage_14), ('procedureCode', 11), ('criticality', 'ignore')]), dict([('InitiatingMessage', ___SuccessfulOutcome_procedureCode_tab_val_InitiatingMessage_15), ('procedureCode', 12), ('criticality', 'ignore')]), dict([('InitiatingMessage', ___SuccessfulOutcome_procedureCode_tab_val_InitiatingMessage_16), ('procedureCode', 15), ('criticality', 'ignore')])], rr=[], ev=None, er=[])
+    __SuccessfulOutcome_procedureCode_tab._val = ASN1Set(rv=[dict([('InitiatingMessage', ___SuccessfulOutcome_procedureCode_tab_val_InitiatingMessage_0), ('SuccessfulOutcome', ___SuccessfulOutcome_procedureCode_tab_val_SuccessfulOutcome_0), ('UnsuccessfulOutcome', ___SuccessfulOutcome_procedureCode_tab_val_UnsuccessfulOutcome_0), ('procedureCode', 0), ('criticality', 'reject')]), dict([('InitiatingMessage', ___SuccessfulOutcome_procedureCode_tab_val_InitiatingMessage_1), ('SuccessfulOutcome', ___SuccessfulOutcome_procedureCode_tab_val_SuccessfulOutcome_1), ('UnsuccessfulOutcome', ___SuccessfulOutcome_procedureCode_tab_val_UnsuccessfulOutcome_1), ('procedureCode', 1), ('criticality', 'reject')]), dict([('InitiatingMessage', ___SuccessfulOutcome_procedureCode_tab_val_InitiatingMessage_2), ('SuccessfulOutcome', ___SuccessfulOutcome_procedureCode_tab_val_SuccessfulOutcome_2), ('UnsuccessfulOutcome', ___SuccessfulOutcome_procedureCode_tab_val_UnsuccessfulOutcome_2), ('procedureCode', 2), ('criticality', 'reject')]), dict([('InitiatingMessage', ___SuccessfulOutcome_procedureCode_tab_val_InitiatingMessage_3), ('SuccessfulOutcome', ___SuccessfulOutcome_procedureCode_tab_val_SuccessfulOutcome_3), ('procedureCode', 5), ('criticality', 'reject')]), dict([('InitiatingMessage', ___SuccessfulOutcome_procedureCode_tab_val_InitiatingMessage_4), ('SuccessfulOutcome', ___SuccessfulOutcome_procedureCode_tab_val_SuccessfulOutcome_4), ('UnsuccessfulOutcome', ___SuccessfulOutcome_procedureCode_tab_val_UnsuccessfulOutcome_4), ('procedureCode', 6), ('criticality', 'reject')]), dict([('InitiatingMessage', ___SuccessfulOutcome_procedureCode_tab_val_InitiatingMessage_5), ('SuccessfulOutcome', ___SuccessfulOutcome_procedureCode_tab_val_SuccessfulOutcome_5), ('UnsuccessfulOutcome', ___SuccessfulOutcome_procedureCode_tab_val_UnsuccessfulOutcome_5), ('procedureCode', 7), ('criticality', 'reject')]), dict([('InitiatingMessage', ___SuccessfulOutcome_procedureCode_tab_val_InitiatingMessage_6), ('SuccessfulOutcome', ___SuccessfulOutcome_procedureCode_tab_val_SuccessfulOutcome_6), ('UnsuccessfulOutcome', ___SuccessfulOutcome_procedureCode_tab_val_UnsuccessfulOutcome_6), ('procedureCode', 8), ('criticality', 'reject')]), dict([('InitiatingMessage', ___SuccessfulOutcome_procedureCode_tab_val_InitiatingMessage_7), ('SuccessfulOutcome', ___SuccessfulOutcome_procedureCode_tab_val_SuccessfulOutcome_7), ('procedureCode', 10), ('criticality', 'reject')]), dict([('InitiatingMessage', ___SuccessfulOutcome_procedureCode_tab_val_InitiatingMessage_8), ('SuccessfulOutcome', ___SuccessfulOutcome_procedureCode_tab_val_SuccessfulOutcome_8), ('UnsuccessfulOutcome', ___SuccessfulOutcome_procedureCode_tab_val_UnsuccessfulOutcome_8), ('procedureCode', 13), ('criticality', 'reject')]), dict([('InitiatingMessage', ___SuccessfulOutcome_procedureCode_tab_val_InitiatingMessage_9), ('SuccessfulOutcome', ___SuccessfulOutcome_procedureCode_tab_val_SuccessfulOutcome_9), ('UnsuccessfulOutcome', ___SuccessfulOutcome_procedureCode_tab_val_UnsuccessfulOutcome_9), ('procedureCode', 14), ('criticality', 'reject')]), dict([('InitiatingMessage', ___SuccessfulOutcome_procedureCode_tab_val_InitiatingMessage_10), ('SuccessfulOutcome', ___SuccessfulOutcome_procedureCode_tab_val_SuccessfulOutcome_10), ('procedureCode', 16), ('criticality', 'reject')]), dict([('InitiatingMessage', ___SuccessfulOutcome_procedureCode_tab_val_InitiatingMessage_11), ('procedureCode', 3), ('criticality', 'ignore')]), dict([('InitiatingMessage', ___SuccessfulOutcome_procedureCode_tab_val_InitiatingMessage_12), ('procedureCode', 4), ('criticality', 'ignore')]), dict([('InitiatingMessage', ___SuccessfulOutcome_procedureCode_tab_val_InitiatingMessage_13), ('procedureCode', 9), ('criticality', 'ignore')]), dict([('InitiatingMessage', ___SuccessfulOutcome_procedureCode_tab_val_InitiatingMessage_14), ('procedureCode', 11), ('criticality', 'ignore')]), dict([('InitiatingMessage', ___SuccessfulOutcome_procedureCode_tab_val_InitiatingMessage_15), ('procedureCode', 12), ('criticality', 'ignore')]), dict([('InitiatingMessage', ___SuccessfulOutcome_procedureCode_tab_val_InitiatingMessage_16), ('procedureCode', 15), ('criticality', 'ignore')])], rr=[], ev=[], er=[])
     _SuccessfulOutcome_procedureCode._const_tab = __SuccessfulOutcome_procedureCode_tab
     _SuccessfulOutcome_procedureCode._const_tab_at = None
     _SuccessfulOutcome_procedureCode._const_tab_id = 'procedureCode'
@@ -7637,7 +7637,7 @@ class XwAP_PDU_Descriptions:
     ___UnsuccessfulOutcome_procedureCode_tab_val_InitiatingMessage_14 = SEQ(name='InitiatingMessage', mode=MODE_TYPE, typeref=ASN1RefType(('XwAP-PDU-Contents', 'WTAssociationConfirmation')))
     ___UnsuccessfulOutcome_procedureCode_tab_val_InitiatingMessage_15 = SEQ(name='InitiatingMessage', mode=MODE_TYPE, typeref=ASN1RefType(('XwAP-PDU-Contents', 'PrivateMessage')))
     ___UnsuccessfulOutcome_procedureCode_tab_val_InitiatingMessage_16 = SEQ(name='InitiatingMessage', mode=MODE_TYPE, typeref=ASN1RefType(('XwAP-PDU-Contents', 'LWIPReleaseRequest')))
-    __UnsuccessfulOutcome_procedureCode_tab._val = ASN1Set(rv=[dict([('InitiatingMessage', ___UnsuccessfulOutcome_procedureCode_tab_val_InitiatingMessage_0), ('SuccessfulOutcome', ___UnsuccessfulOutcome_procedureCode_tab_val_SuccessfulOutcome_0), ('UnsuccessfulOutcome', ___UnsuccessfulOutcome_procedureCode_tab_val_UnsuccessfulOutcome_0), ('procedureCode', 0), ('criticality', 'reject')]), dict([('InitiatingMessage', ___UnsuccessfulOutcome_procedureCode_tab_val_InitiatingMessage_1), ('SuccessfulOutcome', ___UnsuccessfulOutcome_procedureCode_tab_val_SuccessfulOutcome_1), ('UnsuccessfulOutcome', ___UnsuccessfulOutcome_procedureCode_tab_val_UnsuccessfulOutcome_1), ('procedureCode', 1), ('criticality', 'reject')]), dict([('InitiatingMessage', ___UnsuccessfulOutcome_procedureCode_tab_val_InitiatingMessage_2), ('SuccessfulOutcome', ___UnsuccessfulOutcome_procedureCode_tab_val_SuccessfulOutcome_2), ('UnsuccessfulOutcome', ___UnsuccessfulOutcome_procedureCode_tab_val_UnsuccessfulOutcome_2), ('procedureCode', 2), ('criticality', 'reject')]), dict([('InitiatingMessage', ___UnsuccessfulOutcome_procedureCode_tab_val_InitiatingMessage_3), ('SuccessfulOutcome', ___UnsuccessfulOutcome_procedureCode_tab_val_SuccessfulOutcome_3), ('procedureCode', 5), ('criticality', 'reject')]), dict([('InitiatingMessage', ___UnsuccessfulOutcome_procedureCode_tab_val_InitiatingMessage_4), ('SuccessfulOutcome', ___UnsuccessfulOutcome_procedureCode_tab_val_SuccessfulOutcome_4), ('UnsuccessfulOutcome', ___UnsuccessfulOutcome_procedureCode_tab_val_UnsuccessfulOutcome_4), ('procedureCode', 6), ('criticality', 'reject')]), dict([('InitiatingMessage', ___UnsuccessfulOutcome_procedureCode_tab_val_InitiatingMessage_5), ('SuccessfulOutcome', ___UnsuccessfulOutcome_procedureCode_tab_val_SuccessfulOutcome_5), ('UnsuccessfulOutcome', ___UnsuccessfulOutcome_procedureCode_tab_val_UnsuccessfulOutcome_5), ('procedureCode', 7), ('criticality', 'reject')]), dict([('InitiatingMessage', ___UnsuccessfulOutcome_procedureCode_tab_val_InitiatingMessage_6), ('SuccessfulOutcome', ___UnsuccessfulOutcome_procedureCode_tab_val_SuccessfulOutcome_6), ('UnsuccessfulOutcome', ___UnsuccessfulOutcome_procedureCode_tab_val_UnsuccessfulOutcome_6), ('procedureCode', 8), ('criticality', 'reject')]), dict([('InitiatingMessage', ___UnsuccessfulOutcome_procedureCode_tab_val_InitiatingMessage_7), ('SuccessfulOutcome', ___UnsuccessfulOutcome_procedureCode_tab_val_SuccessfulOutcome_7), ('procedureCode', 10), ('criticality', 'reject')]), dict([('InitiatingMessage', ___UnsuccessfulOutcome_procedureCode_tab_val_InitiatingMessage_8), ('SuccessfulOutcome', ___UnsuccessfulOutcome_procedureCode_tab_val_SuccessfulOutcome_8), ('UnsuccessfulOutcome', ___UnsuccessfulOutcome_procedureCode_tab_val_UnsuccessfulOutcome_8), ('procedureCode', 13), ('criticality', 'reject')]), dict([('InitiatingMessage', ___UnsuccessfulOutcome_procedureCode_tab_val_InitiatingMessage_9), ('SuccessfulOutcome', ___UnsuccessfulOutcome_procedureCode_tab_val_SuccessfulOutcome_9), ('UnsuccessfulOutcome', ___UnsuccessfulOutcome_procedureCode_tab_val_UnsuccessfulOutcome_9), ('procedureCode', 14), ('criticality', 'reject')]), dict([('InitiatingMessage', ___UnsuccessfulOutcome_procedureCode_tab_val_InitiatingMessage_10), ('SuccessfulOutcome', ___UnsuccessfulOutcome_procedureCode_tab_val_SuccessfulOutcome_10), ('procedureCode', 16), ('criticality', 'reject')]), dict([('InitiatingMessage', ___UnsuccessfulOutcome_procedureCode_tab_val_InitiatingMessage_11), ('procedureCode', 3), ('criticality', 'ignore')]), dict([('InitiatingMessage', ___UnsuccessfulOutcome_procedureCode_tab_val_InitiatingMessage_12), ('procedureCode', 4), ('criticality', 'ignore')]), dict([('InitiatingMessage', ___UnsuccessfulOutcome_procedureCode_tab_val_InitiatingMessage_13), ('procedureCode', 9), ('criticality', 'ignore')]), dict([('InitiatingMessage', ___UnsuccessfulOutcome_procedureCode_tab_val_InitiatingMessage_14), ('procedureCode', 11), ('criticality', 'ignore')]), dict([('InitiatingMessage', ___UnsuccessfulOutcome_procedureCode_tab_val_InitiatingMessage_15), ('procedureCode', 12), ('criticality', 'ignore')]), dict([('InitiatingMessage', ___UnsuccessfulOutcome_procedureCode_tab_val_InitiatingMessage_16), ('procedureCode', 15), ('criticality', 'ignore')])], rr=[], ev=None, er=[])
+    __UnsuccessfulOutcome_procedureCode_tab._val = ASN1Set(rv=[dict([('InitiatingMessage', ___UnsuccessfulOutcome_procedureCode_tab_val_InitiatingMessage_0), ('SuccessfulOutcome', ___UnsuccessfulOutcome_procedureCode_tab_val_SuccessfulOutcome_0), ('UnsuccessfulOutcome', ___UnsuccessfulOutcome_procedureCode_tab_val_UnsuccessfulOutcome_0), ('procedureCode', 0), ('criticality', 'reject')]), dict([('InitiatingMessage', ___UnsuccessfulOutcome_procedureCode_tab_val_InitiatingMessage_1), ('SuccessfulOutcome', ___UnsuccessfulOutcome_procedureCode_tab_val_SuccessfulOutcome_1), ('UnsuccessfulOutcome', ___UnsuccessfulOutcome_procedureCode_tab_val_UnsuccessfulOutcome_1), ('procedureCode', 1), ('criticality', 'reject')]), dict([('InitiatingMessage', ___UnsuccessfulOutcome_procedureCode_tab_val_InitiatingMessage_2), ('SuccessfulOutcome', ___UnsuccessfulOutcome_procedureCode_tab_val_SuccessfulOutcome_2), ('UnsuccessfulOutcome', ___UnsuccessfulOutcome_procedureCode_tab_val_UnsuccessfulOutcome_2), ('procedureCode', 2), ('criticality', 'reject')]), dict([('InitiatingMessage', ___UnsuccessfulOutcome_procedureCode_tab_val_InitiatingMessage_3), ('SuccessfulOutcome', ___UnsuccessfulOutcome_procedureCode_tab_val_SuccessfulOutcome_3), ('procedureCode', 5), ('criticality', 'reject')]), dict([('InitiatingMessage', ___UnsuccessfulOutcome_procedureCode_tab_val_InitiatingMessage_4), ('SuccessfulOutcome', ___UnsuccessfulOutcome_procedureCode_tab_val_SuccessfulOutcome_4), ('UnsuccessfulOutcome', ___UnsuccessfulOutcome_procedureCode_tab_val_UnsuccessfulOutcome_4), ('procedureCode', 6), ('criticality', 'reject')]), dict([('InitiatingMessage', ___UnsuccessfulOutcome_procedureCode_tab_val_InitiatingMessage_5), ('SuccessfulOutcome', ___UnsuccessfulOutcome_procedureCode_tab_val_SuccessfulOutcome_5), ('UnsuccessfulOutcome', ___UnsuccessfulOutcome_procedureCode_tab_val_UnsuccessfulOutcome_5), ('procedureCode', 7), ('criticality', 'reject')]), dict([('InitiatingMessage', ___UnsuccessfulOutcome_procedureCode_tab_val_InitiatingMessage_6), ('SuccessfulOutcome', ___UnsuccessfulOutcome_procedureCode_tab_val_SuccessfulOutcome_6), ('UnsuccessfulOutcome', ___UnsuccessfulOutcome_procedureCode_tab_val_UnsuccessfulOutcome_6), ('procedureCode', 8), ('criticality', 'reject')]), dict([('InitiatingMessage', ___UnsuccessfulOutcome_procedureCode_tab_val_InitiatingMessage_7), ('SuccessfulOutcome', ___UnsuccessfulOutcome_procedureCode_tab_val_SuccessfulOutcome_7), ('procedureCode', 10), ('criticality', 'reject')]), dict([('InitiatingMessage', ___UnsuccessfulOutcome_procedureCode_tab_val_InitiatingMessage_8), ('SuccessfulOutcome', ___UnsuccessfulOutcome_procedureCode_tab_val_SuccessfulOutcome_8), ('UnsuccessfulOutcome', ___UnsuccessfulOutcome_procedureCode_tab_val_UnsuccessfulOutcome_8), ('procedureCode', 13), ('criticality', 'reject')]), dict([('InitiatingMessage', ___UnsuccessfulOutcome_procedureCode_tab_val_InitiatingMessage_9), ('SuccessfulOutcome', ___UnsuccessfulOutcome_procedureCode_tab_val_SuccessfulOutcome_9), ('UnsuccessfulOutcome', ___UnsuccessfulOutcome_procedureCode_tab_val_UnsuccessfulOutcome_9), ('procedureCode', 14), ('criticality', 'reject')]), dict([('InitiatingMessage', ___UnsuccessfulOutcome_procedureCode_tab_val_InitiatingMessage_10), ('SuccessfulOutcome', ___UnsuccessfulOutcome_procedureCode_tab_val_SuccessfulOutcome_10), ('procedureCode', 16), ('criticality', 'reject')]), dict([('InitiatingMessage', ___UnsuccessfulOutcome_procedureCode_tab_val_InitiatingMessage_11), ('procedureCode', 3), ('criticality', 'ignore')]), dict([('InitiatingMessage', ___UnsuccessfulOutcome_procedureCode_tab_val_InitiatingMessage_12), ('procedureCode', 4), ('criticality', 'ignore')]), dict([('InitiatingMessage', ___UnsuccessfulOutcome_procedureCode_tab_val_InitiatingMessage_13), ('procedureCode', 9), ('criticality', 'ignore')]), dict([('InitiatingMessage', ___UnsuccessfulOutcome_procedureCode_tab_val_InitiatingMessage_14), ('procedureCode', 11), ('criticality', 'ignore')]), dict([('InitiatingMessage', ___UnsuccessfulOutcome_procedureCode_tab_val_InitiatingMessage_15), ('procedureCode', 12), ('criticality', 'ignore')]), dict([('InitiatingMessage', ___UnsuccessfulOutcome_procedureCode_tab_val_InitiatingMessage_16), ('procedureCode', 15), ('criticality', 'ignore')])], rr=[], ev=[], er=[])
     _UnsuccessfulOutcome_procedureCode._const_tab = __UnsuccessfulOutcome_procedureCode_tab
     _UnsuccessfulOutcome_procedureCode._const_tab_at = None
     _UnsuccessfulOutcome_procedureCode._const_tab_id = 'procedureCode'

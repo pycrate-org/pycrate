@@ -222,7 +222,7 @@ class ULP_Components:
     SLPAddress = CHOICE(name='SLPAddress', mode=MODE_TYPE)
     _SLPAddress_iPAddress = CHOICE(name='iPAddress', mode=MODE_TYPE, tag=(0, TAG_CONTEXT_SPEC, TAG_EXPLICIT), typeref=ASN1RefType(('ULP-Components', 'IPAddress')))
     _SLPAddress_fqdn = STR_VIS(name='fqdn', mode=MODE_TYPE, tag=(1, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefType(('ULP-Components', 'FQDN')))
-    _SLPAddress_fqdn._const_alpha = ASN1Set(rv=['.', '-'], rr=[ASN1RangeStr(lb='a', ub='z'), ASN1RangeStr(lb='A', ub='Z'), ASN1RangeStr(lb='0', ub='9')], ev=None, er=[])
+    _SLPAddress_fqdn._const_alpha = ASN1Set(rv=['.', '-'], rr=[ASN1RangeStr(lb='0', ub='9'), ASN1RangeStr(lb='A', ub='Z'), ASN1RangeStr(lb='a', ub='z')], ev=None, er=[])
     SLPAddress._cont = ASN1Dict([
         ('iPAddress', _SLPAddress_iPAddress),
         ('fqdn', _SLPAddress_fqdn),
@@ -232,7 +232,7 @@ class ULP_Components:
     #-----< FQDN >-----#
     FQDN = STR_VIS(name='FQDN', mode=MODE_TYPE)
     FQDN._const_sz = ASN1Set(rv=[], rr=[ASN1RangeInt(lb=1, ub=255)], ev=None, er=[])
-    FQDN._const_alpha = ASN1Set(rv=['.', '-'], rr=[ASN1RangeStr(lb='a', ub='z'), ASN1RangeStr(lb='A', ub='Z'), ASN1RangeStr(lb='0', ub='9')], ev=None, er=[])
+    FQDN._const_alpha = ASN1Set(rv=['.', '-'], rr=[ASN1RangeStr(lb='0', ub='9'), ASN1RangeStr(lb='A', ub='Z'), ASN1RangeStr(lb='a', ub='z')], ev=None, er=[])
     
     #-----< Ver >-----#
     Ver = BIT_STR(name='Ver', mode=MODE_TYPE)
@@ -1935,7 +1935,7 @@ class Ver2_ULP_Components:
     _SPCTID_rand = BIT_STR(name='rand', mode=MODE_TYPE, tag=(0, TAG_CONTEXT_SPEC, TAG_IMPLICIT))
     _SPCTID_rand._const_sz = ASN1Set(rv=[128], rr=[], ev=None, er=[])
     _SPCTID_slpFQDN = STR_VIS(name='slpFQDN', mode=MODE_TYPE, tag=(1, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefType(('ULP-Components', 'FQDN')))
-    _SPCTID_slpFQDN._const_alpha = ASN1Set(rv=['.', '-'], rr=[ASN1RangeStr(lb='a', ub='z'), ASN1RangeStr(lb='A', ub='Z'), ASN1RangeStr(lb='0', ub='9')], ev=None, er=[])
+    _SPCTID_slpFQDN._const_alpha = ASN1Set(rv=['.', '-'], rr=[ASN1RangeStr(lb='0', ub='9'), ASN1RangeStr(lb='A', ub='Z'), ASN1RangeStr(lb='a', ub='z')], ev=None, er=[])
     SPCTID._cont = ASN1Dict([
         ('rand', _SPCTID_rand),
         ('slpFQDN', _SPCTID_slpFQDN),
@@ -1967,17 +1967,17 @@ class Ver2_ULP_Components:
     _ThirdPartyID_emailaddr._const_sz = ASN1Set(rv=[], rr=[ASN1RangeInt(lb=1, ub=1000)], ev=None, er=[])
     _ThirdPartyID_sip_uri = STR_VIS(name='sip-uri', mode=MODE_TYPE, tag=(3, TAG_CONTEXT_SPEC, TAG_IMPLICIT))
     _ThirdPartyID_sip_uri._const_sz = ASN1Set(rv=[], rr=[ASN1RangeInt(lb=1, ub=255)], ev=None, er=[])
-    _ThirdPartyID_sip_uri._const_alpha = ASN1Set(rv=[':', '.', '/', '-', '_', '~', '#', '@', '?'], rr=[ASN1RangeStr(lb='a', ub='z'), ASN1RangeStr(lb='A', ub='Z'), ASN1RangeStr(lb='0', ub='9')], ev=None, er=[])
+    _ThirdPartyID_sip_uri._const_alpha = ASN1Set(rv=[':', '.', '/', '-', '_', '~', '#', '@', '?'], rr=[ASN1RangeStr(lb='0', ub='9'), ASN1RangeStr(lb='A', ub='Z'), ASN1RangeStr(lb='a', ub='z')], ev=None, er=[])
     _ThirdPartyID_ims_public_identity = STR_VIS(name='ims-public-identity', mode=MODE_TYPE, tag=(4, TAG_CONTEXT_SPEC, TAG_IMPLICIT))
     _ThirdPartyID_ims_public_identity._const_sz = ASN1Set(rv=[], rr=[ASN1RangeInt(lb=1, ub=255)], ev=None, er=[])
-    _ThirdPartyID_ims_public_identity._const_alpha = ASN1Set(rv=[':', '.', '/', '-', '_', '~', '#', '@', '?'], rr=[ASN1RangeStr(lb='a', ub='z'), ASN1RangeStr(lb='A', ub='Z'), ASN1RangeStr(lb='0', ub='9')], ev=None, er=[])
+    _ThirdPartyID_ims_public_identity._const_alpha = ASN1Set(rv=[':', '.', '/', '-', '_', '~', '#', '@', '?'], rr=[ASN1RangeStr(lb='0', ub='9'), ASN1RangeStr(lb='A', ub='Z'), ASN1RangeStr(lb='a', ub='z')], ev=None, er=[])
     _ThirdPartyID_min = BIT_STR(name='min', mode=MODE_TYPE, tag=(5, TAG_CONTEXT_SPEC, TAG_IMPLICIT))
     _ThirdPartyID_min._const_sz = ASN1Set(rv=[34], rr=[], ev=None, er=[])
     _ThirdPartyID_mdn = OCT_STR(name='mdn', mode=MODE_TYPE, tag=(6, TAG_CONTEXT_SPEC, TAG_IMPLICIT))
     _ThirdPartyID_mdn._const_sz = ASN1Set(rv=[8], rr=[], ev=None, er=[])
     _ThirdPartyID_uri = STR_VIS(name='uri', mode=MODE_TYPE, tag=(7, TAG_CONTEXT_SPEC, TAG_IMPLICIT))
     _ThirdPartyID_uri._const_sz = ASN1Set(rv=[], rr=[ASN1RangeInt(lb=1, ub=255)], ev=None, er=[])
-    _ThirdPartyID_uri._const_alpha = ASN1Set(rv=['.', '/', '-', '_', '~', '#'], rr=[ASN1RangeStr(lb='a', ub='z'), ASN1RangeStr(lb='A', ub='Z'), ASN1RangeStr(lb='0', ub='9')], ev=None, er=[])
+    _ThirdPartyID_uri._const_alpha = ASN1Set(rv=['.', '/', '-', '_', '~', '#'], rr=[ASN1RangeStr(lb='0', ub='9'), ASN1RangeStr(lb='A', ub='Z'), ASN1RangeStr(lb='a', ub='z')], ev=None, er=[])
     ThirdPartyID._cont = ASN1Dict([
         ('logicalName', _ThirdPartyID_logicalName),
         ('msisdn', _ThirdPartyID_msisdn),

@@ -3749,7 +3749,7 @@ class EfcInfoExchange:
     ____AuthenticatorEfc_signatureAlgorithm_algorithm_tab_val_Type_0 = NULL(name='Type', mode=MODE_TYPE)
     ____AuthenticatorEfc_signatureAlgorithm_algorithm_tab_val_Type_1 = NULL(name='Type', mode=MODE_TYPE)
     ____AuthenticatorEfc_signatureAlgorithm_algorithm_tab_val_Type_2 = SEQ(name='Type', mode=MODE_TYPE, typeref=ASN1RefType(('EfcInfoExchange', 'RsaSsaPssParameters')))
-    ___AuthenticatorEfc_signatureAlgorithm_algorithm_tab._val = ASN1Set(rv=[dict([('id', (1, 2, 840, 113549, 1, 1, 1)), ('Type', ____AuthenticatorEfc_signatureAlgorithm_algorithm_tab_val_Type_0)]), dict([('id', (1, 2, 840, 113549, 1, 1, 11)), ('Type', ____AuthenticatorEfc_signatureAlgorithm_algorithm_tab_val_Type_1)]), dict([('id', (1, 2, 840, 113549, 1, 1, 10)), ('Type', ____AuthenticatorEfc_signatureAlgorithm_algorithm_tab_val_Type_2)])], rr=[], ev=None, er=[])
+    ___AuthenticatorEfc_signatureAlgorithm_algorithm_tab._val = ASN1Set(rv=[dict([('id', (1, 2, 840, 113549, 1, 1, 1)), ('Type', ____AuthenticatorEfc_signatureAlgorithm_algorithm_tab_val_Type_0)]), dict([('id', (1, 2, 840, 113549, 1, 1, 11)), ('Type', ____AuthenticatorEfc_signatureAlgorithm_algorithm_tab_val_Type_1)]), dict([('id', (1, 2, 840, 113549, 1, 1, 10)), ('Type', ____AuthenticatorEfc_signatureAlgorithm_algorithm_tab_val_Type_2)])], rr=[], ev=[], er=[])
     __AuthenticatorEfc_signatureAlgorithm_algorithm._const_tab = ___AuthenticatorEfc_signatureAlgorithm_algorithm_tab
     __AuthenticatorEfc_signatureAlgorithm_algorithm._const_tab_at = None
     __AuthenticatorEfc_signatureAlgorithm_algorithm._const_tab_id = 'id'
@@ -3779,7 +3779,7 @@ class EfcInfoExchange:
     ____TbsAuthenticatorEfc_signatureAlgorithm_algorithm_tab_val_Type_0 = NULL(name='Type', mode=MODE_TYPE)
     ____TbsAuthenticatorEfc_signatureAlgorithm_algorithm_tab_val_Type_1 = NULL(name='Type', mode=MODE_TYPE)
     ____TbsAuthenticatorEfc_signatureAlgorithm_algorithm_tab_val_Type_2 = SEQ(name='Type', mode=MODE_TYPE, typeref=ASN1RefType(('EfcInfoExchange', 'RsaSsaPssParameters')))
-    ___TbsAuthenticatorEfc_signatureAlgorithm_algorithm_tab._val = ASN1Set(rv=[dict([('id', (1, 2, 840, 113549, 1, 1, 1)), ('Type', ____TbsAuthenticatorEfc_signatureAlgorithm_algorithm_tab_val_Type_0)]), dict([('id', (1, 2, 840, 113549, 1, 1, 11)), ('Type', ____TbsAuthenticatorEfc_signatureAlgorithm_algorithm_tab_val_Type_1)]), dict([('id', (1, 2, 840, 113549, 1, 1, 10)), ('Type', ____TbsAuthenticatorEfc_signatureAlgorithm_algorithm_tab_val_Type_2)])], rr=[], ev=None, er=[])
+    ___TbsAuthenticatorEfc_signatureAlgorithm_algorithm_tab._val = ASN1Set(rv=[dict([('id', (1, 2, 840, 113549, 1, 1, 1)), ('Type', ____TbsAuthenticatorEfc_signatureAlgorithm_algorithm_tab_val_Type_0)]), dict([('id', (1, 2, 840, 113549, 1, 1, 11)), ('Type', ____TbsAuthenticatorEfc_signatureAlgorithm_algorithm_tab_val_Type_1)]), dict([('id', (1, 2, 840, 113549, 1, 1, 10)), ('Type', ____TbsAuthenticatorEfc_signatureAlgorithm_algorithm_tab_val_Type_2)])], rr=[], ev=[], er=[])
     __TbsAuthenticatorEfc_signatureAlgorithm_algorithm._const_tab = ___TbsAuthenticatorEfc_signatureAlgorithm_algorithm_tab
     __TbsAuthenticatorEfc_signatureAlgorithm_algorithm._const_tab_at = None
     __TbsAuthenticatorEfc_signatureAlgorithm_algorithm._const_tab_id = 'id'
@@ -3819,7 +3819,7 @@ class EfcInfoExchange:
     __ApduContentDigest_hashAlgorithm_algorithm = OID(name='algorithm', mode=MODE_TYPE, tag=(0, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('EfcInfoExchange', 'ALGORITHM-IDENTIFIER'), ['id']))
     ___ApduContentDigest_hashAlgorithm_algorithm_tab = CLASS(name='_tab_ALGORITHM-IDENTIFIER', mode=MODE_SET, typeref=ASN1RefType(('EfcInfoExchange', 'ALGORITHM-IDENTIFIER')))
     ____ApduContentDigest_hashAlgorithm_algorithm_tab_val_Type_0 = NULL(name='Type', mode=MODE_TYPE)
-    ___ApduContentDigest_hashAlgorithm_algorithm_tab._val = ASN1Set(rv=[dict([('id', (2, 16, 840, 1, 101, 3, 4, 2, 1)), ('Type', ____ApduContentDigest_hashAlgorithm_algorithm_tab_val_Type_0)])], rr=[], ev=None, er=[])
+    ___ApduContentDigest_hashAlgorithm_algorithm_tab._val = ASN1Set(rv=[dict([('id', (2, 16, 840, 1, 101, 3, 4, 2, 1)), ('Type', ____ApduContentDigest_hashAlgorithm_algorithm_tab_val_Type_0)])], rr=[], ev=[], er=[])
     __ApduContentDigest_hashAlgorithm_algorithm._const_tab = ___ApduContentDigest_hashAlgorithm_algorithm_tab
     __ApduContentDigest_hashAlgorithm_algorithm._const_tab_at = None
     __ApduContentDigest_hashAlgorithm_algorithm._const_tab_id = 'id'
@@ -3845,7 +3845,7 @@ class EfcInfoExchange:
     __CertHash_hashAlgorithm_algorithm = OID(name='algorithm', mode=MODE_TYPE, tag=(0, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('EfcInfoExchange', 'ALGORITHM-IDENTIFIER'), ['id']))
     ___CertHash_hashAlgorithm_algorithm_tab = CLASS(name='_tab_ALGORITHM-IDENTIFIER', mode=MODE_SET, typeref=ASN1RefType(('EfcInfoExchange', 'ALGORITHM-IDENTIFIER')))
     ____CertHash_hashAlgorithm_algorithm_tab_val_Type_0 = NULL(name='Type', mode=MODE_TYPE)
-    ___CertHash_hashAlgorithm_algorithm_tab._val = ASN1Set(rv=[dict([('id', (2, 16, 840, 1, 101, 3, 4, 2, 1)), ('Type', ____CertHash_hashAlgorithm_algorithm_tab_val_Type_0)])], rr=[], ev=None, er=[])
+    ___CertHash_hashAlgorithm_algorithm_tab._val = ASN1Set(rv=[dict([('id', (2, 16, 840, 1, 101, 3, 4, 2, 1)), ('Type', ____CertHash_hashAlgorithm_algorithm_tab_val_Type_0)])], rr=[], ev=[], er=[])
     __CertHash_hashAlgorithm_algorithm._const_tab = ___CertHash_hashAlgorithm_algorithm_tab
     __CertHash_hashAlgorithm_algorithm._const_tab_at = None
     __CertHash_hashAlgorithm_algorithm._const_tab_id = 'id'
@@ -4368,7 +4368,7 @@ class EfcInfoExchange:
     _____PublicKeyObject_algorithmIdentifier_rsa_algorithm_tab_val_Type_0 = NULL(name='Type', mode=MODE_TYPE)
     _____PublicKeyObject_algorithmIdentifier_rsa_algorithm_tab_val_Type_1 = NULL(name='Type', mode=MODE_TYPE)
     _____PublicKeyObject_algorithmIdentifier_rsa_algorithm_tab_val_Type_2 = SEQ(name='Type', mode=MODE_TYPE, typeref=ASN1RefType(('EfcInfoExchange', 'RsaSsaPssParameters')))
-    ____PublicKeyObject_algorithmIdentifier_rsa_algorithm_tab._val = ASN1Set(rv=[dict([('id', (1, 2, 840, 113549, 1, 1, 1)), ('Type', _____PublicKeyObject_algorithmIdentifier_rsa_algorithm_tab_val_Type_0)]), dict([('id', (1, 2, 840, 113549, 1, 1, 11)), ('Type', _____PublicKeyObject_algorithmIdentifier_rsa_algorithm_tab_val_Type_1)]), dict([('id', (1, 2, 840, 113549, 1, 1, 10)), ('Type', _____PublicKeyObject_algorithmIdentifier_rsa_algorithm_tab_val_Type_2)])], rr=[], ev=None, er=[])
+    ____PublicKeyObject_algorithmIdentifier_rsa_algorithm_tab._val = ASN1Set(rv=[dict([('id', (1, 2, 840, 113549, 1, 1, 1)), ('Type', _____PublicKeyObject_algorithmIdentifier_rsa_algorithm_tab_val_Type_0)]), dict([('id', (1, 2, 840, 113549, 1, 1, 11)), ('Type', _____PublicKeyObject_algorithmIdentifier_rsa_algorithm_tab_val_Type_1)]), dict([('id', (1, 2, 840, 113549, 1, 1, 10)), ('Type', _____PublicKeyObject_algorithmIdentifier_rsa_algorithm_tab_val_Type_2)])], rr=[], ev=[], er=[])
     ___PublicKeyObject_algorithmIdentifier_rsa_algorithm._const_tab = ____PublicKeyObject_algorithmIdentifier_rsa_algorithm_tab
     ___PublicKeyObject_algorithmIdentifier_rsa_algorithm._const_tab_at = None
     ___PublicKeyObject_algorithmIdentifier_rsa_algorithm._const_tab_id = 'id'
@@ -4385,7 +4385,7 @@ class EfcInfoExchange:
     ___PublicKeyObject_algorithmIdentifier_ecc_algorithm = OID(name='algorithm', mode=MODE_TYPE, tag=(0, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('EfcInfoExchange', 'ALGORITHM-IDENTIFIER'), ['id']))
     ____PublicKeyObject_algorithmIdentifier_ecc_algorithm_tab = CLASS(name='_tab_ALGORITHM-IDENTIFIER', mode=MODE_SET, typeref=ASN1RefType(('EfcInfoExchange', 'ALGORITHM-IDENTIFIER')))
     _____PublicKeyObject_algorithmIdentifier_ecc_algorithm_tab_val_Type_0 = SEQ(name='Type', mode=MODE_TYPE, typeref=ASN1RefType(('EfcInfoExchange', 'EccParameters')))
-    ____PublicKeyObject_algorithmIdentifier_ecc_algorithm_tab._val = ASN1Set(rv=[dict([('id', (1, 2, 840, 10045, 3, 1, 7)), ('Type', _____PublicKeyObject_algorithmIdentifier_ecc_algorithm_tab_val_Type_0)])], rr=[], ev=None, er=[])
+    ____PublicKeyObject_algorithmIdentifier_ecc_algorithm_tab._val = ASN1Set(rv=[dict([('id', (1, 2, 840, 10045, 3, 1, 7)), ('Type', _____PublicKeyObject_algorithmIdentifier_ecc_algorithm_tab_val_Type_0)])], rr=[], ev=[], er=[])
     ___PublicKeyObject_algorithmIdentifier_ecc_algorithm._const_tab = ____PublicKeyObject_algorithmIdentifier_ecc_algorithm_tab
     ___PublicKeyObject_algorithmIdentifier_ecc_algorithm._const_tab_at = None
     ___PublicKeyObject_algorithmIdentifier_ecc_algorithm._const_tab_id = 'id'
@@ -4506,7 +4506,7 @@ class EfcInfoExchange:
     ___KeyType_normativeReference_des_algorithm = OID(name='algorithm', mode=MODE_TYPE, tag=(0, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('EfcInfoExchange', 'ALGORITHM-IDENTIFIER'), ['id']))
     ____KeyType_normativeReference_des_algorithm_tab = CLASS(name='_tab_ALGORITHM-IDENTIFIER', mode=MODE_SET, typeref=ASN1RefType(('EfcInfoExchange', 'ALGORITHM-IDENTIFIER')))
     _____KeyType_normativeReference_des_algorithm_tab_val_Type_0 = NULL(name='Type', mode=MODE_TYPE)
-    ____KeyType_normativeReference_des_algorithm_tab._val = ASN1Set(rv=[dict([('id', (1, 0, 9979, 4)), ('Type', _____KeyType_normativeReference_des_algorithm_tab_val_Type_0)])], rr=[], ev=None, er=[])
+    ____KeyType_normativeReference_des_algorithm_tab._val = ASN1Set(rv=[dict([('id', (1, 0, 9979, 4)), ('Type', _____KeyType_normativeReference_des_algorithm_tab_val_Type_0)])], rr=[], ev=[], er=[])
     ___KeyType_normativeReference_des_algorithm._const_tab = ____KeyType_normativeReference_des_algorithm_tab
     ___KeyType_normativeReference_des_algorithm._const_tab_at = None
     ___KeyType_normativeReference_des_algorithm._const_tab_id = 'id'
@@ -4524,7 +4524,7 @@ class EfcInfoExchange:
     ____KeyType_normativeReference_aes_algorithm_tab = CLASS(name='_tab_ALGORITHM-IDENTIFIER', mode=MODE_SET, typeref=ASN1RefType(('EfcInfoExchange', 'ALGORITHM-IDENTIFIER')))
     _____KeyType_normativeReference_aes_algorithm_tab_val_Type_0 = NULL(name='Type', mode=MODE_TYPE)
     _____KeyType_normativeReference_aes_algorithm_tab_val_Type_1 = NULL(name='Type', mode=MODE_TYPE)
-    ____KeyType_normativeReference_aes_algorithm_tab._val = ASN1Set(rv=[dict([('id', (2, 16, 840, 1, 101, 3, 4, 1, 1)), ('Type', _____KeyType_normativeReference_aes_algorithm_tab_val_Type_0)]), dict([('id', (2, 16, 840, 1, 101, 3, 4, 1, 41)), ('Type', _____KeyType_normativeReference_aes_algorithm_tab_val_Type_1)])], rr=[], ev=None, er=[])
+    ____KeyType_normativeReference_aes_algorithm_tab._val = ASN1Set(rv=[dict([('id', (2, 16, 840, 1, 101, 3, 4, 1, 1)), ('Type', _____KeyType_normativeReference_aes_algorithm_tab_val_Type_0)]), dict([('id', (2, 16, 840, 1, 101, 3, 4, 1, 41)), ('Type', _____KeyType_normativeReference_aes_algorithm_tab_val_Type_1)])], rr=[], ev=[], er=[])
     ___KeyType_normativeReference_aes_algorithm._const_tab = ____KeyType_normativeReference_aes_algorithm_tab
     ___KeyType_normativeReference_aes_algorithm._const_tab_at = None
     ___KeyType_normativeReference_aes_algorithm._const_tab_id = 'id'
@@ -4647,7 +4647,7 @@ class EfcInfoExchange:
     _HashAlgorithm_algorithm = OID(name='algorithm', mode=MODE_TYPE, tag=(0, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('EfcInfoExchange', 'ALGORITHM-IDENTIFIER'), ['id']))
     __HashAlgorithm_algorithm_tab = CLASS(name='_tab_ALGORITHM-IDENTIFIER', mode=MODE_SET, typeref=ASN1RefType(('EfcInfoExchange', 'ALGORITHM-IDENTIFIER')))
     ___HashAlgorithm_algorithm_tab_val_Type_0 = NULL(name='Type', mode=MODE_TYPE)
-    __HashAlgorithm_algorithm_tab._val = ASN1Set(rv=[dict([('id', (2, 16, 840, 1, 101, 3, 4, 2, 1)), ('Type', ___HashAlgorithm_algorithm_tab_val_Type_0)])], rr=[], ev=None, er=[])
+    __HashAlgorithm_algorithm_tab._val = ASN1Set(rv=[dict([('id', (2, 16, 840, 1, 101, 3, 4, 2, 1)), ('Type', ___HashAlgorithm_algorithm_tab_val_Type_0)])], rr=[], ev=[], er=[])
     _HashAlgorithm_algorithm._const_tab = __HashAlgorithm_algorithm_tab
     _HashAlgorithm_algorithm._const_tab_at = None
     _HashAlgorithm_algorithm._const_tab_id = 'id'
@@ -4666,7 +4666,7 @@ class EfcInfoExchange:
     _MaskGenAlgorithm_algorithm = OID(name='algorithm', mode=MODE_TYPE, tag=(0, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('EfcInfoExchange', 'ALGORITHM-IDENTIFIER'), ['id']))
     __MaskGenAlgorithm_algorithm_tab = CLASS(name='_tab_ALGORITHM-IDENTIFIER', mode=MODE_SET, typeref=ASN1RefType(('EfcInfoExchange', 'ALGORITHM-IDENTIFIER')))
     ___MaskGenAlgorithm_algorithm_tab_val_Type_0 = SEQ(name='Type', mode=MODE_TYPE, typeref=ASN1RefType(('EfcInfoExchange', 'HashAlgorithm')))
-    __MaskGenAlgorithm_algorithm_tab._val = ASN1Set(rv=[dict([('id', (1, 2, 840, 113549, 1, 1, 8)), ('Type', ___MaskGenAlgorithm_algorithm_tab_val_Type_0)])], rr=[], ev=None, er=[])
+    __MaskGenAlgorithm_algorithm_tab._val = ASN1Set(rv=[dict([('id', (1, 2, 840, 113549, 1, 1, 8)), ('Type', ___MaskGenAlgorithm_algorithm_tab_val_Type_0)])], rr=[], ev=[], er=[])
     _MaskGenAlgorithm_algorithm._const_tab = __MaskGenAlgorithm_algorithm_tab
     _MaskGenAlgorithm_algorithm._const_tab_at = None
     _MaskGenAlgorithm_algorithm._const_tab_id = 'id'
@@ -4687,7 +4687,7 @@ class EfcInfoExchange:
     ___RsaSsaPssAlgorithmIdentifier_algorithm_tab_val_Type_0 = NULL(name='Type', mode=MODE_TYPE)
     ___RsaSsaPssAlgorithmIdentifier_algorithm_tab_val_Type_1 = NULL(name='Type', mode=MODE_TYPE)
     ___RsaSsaPssAlgorithmIdentifier_algorithm_tab_val_Type_2 = SEQ(name='Type', mode=MODE_TYPE, typeref=ASN1RefType(('EfcInfoExchange', 'RsaSsaPssParameters')))
-    __RsaSsaPssAlgorithmIdentifier_algorithm_tab._val = ASN1Set(rv=[dict([('id', (1, 2, 840, 113549, 1, 1, 1)), ('Type', ___RsaSsaPssAlgorithmIdentifier_algorithm_tab_val_Type_0)]), dict([('id', (1, 2, 840, 113549, 1, 1, 11)), ('Type', ___RsaSsaPssAlgorithmIdentifier_algorithm_tab_val_Type_1)]), dict([('id', (1, 2, 840, 113549, 1, 1, 10)), ('Type', ___RsaSsaPssAlgorithmIdentifier_algorithm_tab_val_Type_2)])], rr=[], ev=None, er=[])
+    __RsaSsaPssAlgorithmIdentifier_algorithm_tab._val = ASN1Set(rv=[dict([('id', (1, 2, 840, 113549, 1, 1, 1)), ('Type', ___RsaSsaPssAlgorithmIdentifier_algorithm_tab_val_Type_0)]), dict([('id', (1, 2, 840, 113549, 1, 1, 11)), ('Type', ___RsaSsaPssAlgorithmIdentifier_algorithm_tab_val_Type_1)]), dict([('id', (1, 2, 840, 113549, 1, 1, 10)), ('Type', ___RsaSsaPssAlgorithmIdentifier_algorithm_tab_val_Type_2)])], rr=[], ev=[], er=[])
     _RsaSsaPssAlgorithmIdentifier_algorithm._const_tab = __RsaSsaPssAlgorithmIdentifier_algorithm_tab
     _RsaSsaPssAlgorithmIdentifier_algorithm._const_tab_at = None
     _RsaSsaPssAlgorithmIdentifier_algorithm._const_tab_id = 'id'
@@ -4708,7 +4708,7 @@ class EfcInfoExchange:
     ___RsaAlgorithmIdentifier_algorithm_tab_val_Type_0 = NULL(name='Type', mode=MODE_TYPE)
     ___RsaAlgorithmIdentifier_algorithm_tab_val_Type_1 = NULL(name='Type', mode=MODE_TYPE)
     ___RsaAlgorithmIdentifier_algorithm_tab_val_Type_2 = SEQ(name='Type', mode=MODE_TYPE, typeref=ASN1RefType(('EfcInfoExchange', 'RsaSsaPssParameters')))
-    __RsaAlgorithmIdentifier_algorithm_tab._val = ASN1Set(rv=[dict([('id', (1, 2, 840, 113549, 1, 1, 1)), ('Type', ___RsaAlgorithmIdentifier_algorithm_tab_val_Type_0)]), dict([('id', (1, 2, 840, 113549, 1, 1, 11)), ('Type', ___RsaAlgorithmIdentifier_algorithm_tab_val_Type_1)]), dict([('id', (1, 2, 840, 113549, 1, 1, 10)), ('Type', ___RsaAlgorithmIdentifier_algorithm_tab_val_Type_2)])], rr=[], ev=None, er=[])
+    __RsaAlgorithmIdentifier_algorithm_tab._val = ASN1Set(rv=[dict([('id', (1, 2, 840, 113549, 1, 1, 1)), ('Type', ___RsaAlgorithmIdentifier_algorithm_tab_val_Type_0)]), dict([('id', (1, 2, 840, 113549, 1, 1, 11)), ('Type', ___RsaAlgorithmIdentifier_algorithm_tab_val_Type_1)]), dict([('id', (1, 2, 840, 113549, 1, 1, 10)), ('Type', ___RsaAlgorithmIdentifier_algorithm_tab_val_Type_2)])], rr=[], ev=[], er=[])
     _RsaAlgorithmIdentifier_algorithm._const_tab = __RsaAlgorithmIdentifier_algorithm_tab
     _RsaAlgorithmIdentifier_algorithm._const_tab_at = None
     _RsaAlgorithmIdentifier_algorithm._const_tab_id = 'id'
@@ -4727,7 +4727,7 @@ class EfcInfoExchange:
     _EccAlgorithmIdentifier_algorithm = OID(name='algorithm', mode=MODE_TYPE, tag=(0, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('EfcInfoExchange', 'ALGORITHM-IDENTIFIER'), ['id']))
     __EccAlgorithmIdentifier_algorithm_tab = CLASS(name='_tab_ALGORITHM-IDENTIFIER', mode=MODE_SET, typeref=ASN1RefType(('EfcInfoExchange', 'ALGORITHM-IDENTIFIER')))
     ___EccAlgorithmIdentifier_algorithm_tab_val_Type_0 = SEQ(name='Type', mode=MODE_TYPE, typeref=ASN1RefType(('EfcInfoExchange', 'EccParameters')))
-    __EccAlgorithmIdentifier_algorithm_tab._val = ASN1Set(rv=[dict([('id', (1, 2, 840, 10045, 3, 1, 7)), ('Type', ___EccAlgorithmIdentifier_algorithm_tab_val_Type_0)])], rr=[], ev=None, er=[])
+    __EccAlgorithmIdentifier_algorithm_tab._val = ASN1Set(rv=[dict([('id', (1, 2, 840, 10045, 3, 1, 7)), ('Type', ___EccAlgorithmIdentifier_algorithm_tab_val_Type_0)])], rr=[], ev=[], er=[])
     _EccAlgorithmIdentifier_algorithm._const_tab = __EccAlgorithmIdentifier_algorithm_tab
     _EccAlgorithmIdentifier_algorithm._const_tab_at = None
     _EccAlgorithmIdentifier_algorithm._const_tab_id = 'id'
@@ -4746,7 +4746,7 @@ class EfcInfoExchange:
     _DesAlgorithmIdentifier_algorithm = OID(name='algorithm', mode=MODE_TYPE, tag=(0, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('EfcInfoExchange', 'ALGORITHM-IDENTIFIER'), ['id']))
     __DesAlgorithmIdentifier_algorithm_tab = CLASS(name='_tab_ALGORITHM-IDENTIFIER', mode=MODE_SET, typeref=ASN1RefType(('EfcInfoExchange', 'ALGORITHM-IDENTIFIER')))
     ___DesAlgorithmIdentifier_algorithm_tab_val_Type_0 = NULL(name='Type', mode=MODE_TYPE)
-    __DesAlgorithmIdentifier_algorithm_tab._val = ASN1Set(rv=[dict([('id', (1, 0, 9979, 4)), ('Type', ___DesAlgorithmIdentifier_algorithm_tab_val_Type_0)])], rr=[], ev=None, er=[])
+    __DesAlgorithmIdentifier_algorithm_tab._val = ASN1Set(rv=[dict([('id', (1, 0, 9979, 4)), ('Type', ___DesAlgorithmIdentifier_algorithm_tab_val_Type_0)])], rr=[], ev=[], er=[])
     _DesAlgorithmIdentifier_algorithm._const_tab = __DesAlgorithmIdentifier_algorithm_tab
     _DesAlgorithmIdentifier_algorithm._const_tab_at = None
     _DesAlgorithmIdentifier_algorithm._const_tab_id = 'id'
@@ -4766,7 +4766,7 @@ class EfcInfoExchange:
     __AesAlgorithmIdentifier_algorithm_tab = CLASS(name='_tab_ALGORITHM-IDENTIFIER', mode=MODE_SET, typeref=ASN1RefType(('EfcInfoExchange', 'ALGORITHM-IDENTIFIER')))
     ___AesAlgorithmIdentifier_algorithm_tab_val_Type_0 = NULL(name='Type', mode=MODE_TYPE)
     ___AesAlgorithmIdentifier_algorithm_tab_val_Type_1 = NULL(name='Type', mode=MODE_TYPE)
-    __AesAlgorithmIdentifier_algorithm_tab._val = ASN1Set(rv=[dict([('id', (2, 16, 840, 1, 101, 3, 4, 1, 1)), ('Type', ___AesAlgorithmIdentifier_algorithm_tab_val_Type_0)]), dict([('id', (2, 16, 840, 1, 101, 3, 4, 1, 41)), ('Type', ___AesAlgorithmIdentifier_algorithm_tab_val_Type_1)])], rr=[], ev=None, er=[])
+    __AesAlgorithmIdentifier_algorithm_tab._val = ASN1Set(rv=[dict([('id', (2, 16, 840, 1, 101, 3, 4, 1, 1)), ('Type', ___AesAlgorithmIdentifier_algorithm_tab_val_Type_0)]), dict([('id', (2, 16, 840, 1, 101, 3, 4, 1, 41)), ('Type', ___AesAlgorithmIdentifier_algorithm_tab_val_Type_1)])], rr=[], ev=[], er=[])
     _AesAlgorithmIdentifier_algorithm._const_tab = __AesAlgorithmIdentifier_algorithm_tab
     _AesAlgorithmIdentifier_algorithm._const_tab_at = None
     _AesAlgorithmIdentifier_algorithm._const_tab_id = 'id'
