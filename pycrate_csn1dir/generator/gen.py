@@ -10,9 +10,12 @@ from pycrate_csn1.trans import *
 
 
 # local path, specifications name, python file header, python import prefix
-PATH    = os.path.dirname(os.path.abspath( __file__ )) + os.sep
+# the .csn source directories and the generated modules are in the parent
+# directory of the generator
+GENPATH = os.path.dirname(os.path.abspath( __file__ )) + os.sep
+PATH    = os.path.dirname(os.path.dirname(os.path.abspath( __file__ ))) + os.sep
 SPECS   = ['24008', '44018', '44060']
-HEAD    = open(PATH + 'header.txt').readlines()
+HEAD    = open(GENPATH + 'header.txt').readlines()
 IMPPREF = PATH.split(os.sep)[-2]
 
 
@@ -31,6 +34,11 @@ def process_file(spec, fn):
     fd = open(PATH + spec + os.sep + fn)
     lines = fd.readlines()
     fd.close()
+    #
+    if len(lines) < 4 or not all(l[:2] == '--' for l in lines[:3]):
+        print('    [ERR] %s/%s: missing the 3 lines comment header (specification, '\
+              'section, top-level object) or empty source' % (spec, fn))
+        raise(Exception('CSN.1 source file error'))
     #
     # 1) get infos (in CSN.1 comment in the 3 1st lines)
     obj_name = lines[2][2:].strip()
