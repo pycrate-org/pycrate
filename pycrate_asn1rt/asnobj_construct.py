@@ -1473,7 +1473,8 @@ class _CONSTRUCT(ASN1Obj):
         GEN = []
         if not self._cont and self._ext is None:
             # empty sequence
-            return GEN
+            self._struct = Envelope(self._name, GEN=())
+            return self._struct
         
         extended = False
         ext_bit = 0

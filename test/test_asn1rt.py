@@ -3304,6 +3304,7 @@ def _load_oer_mod():
     if 'Test-Asn1rt-Oer' not in GLOBAL.MOD:
         _compile_inline('''Test-Asn1rt-Oer DEFINITIONS AUTOMATIC TAGS ::= BEGIN
 SN ::= SEQUENCE { n NULL, b BOOLEAN }
+SE ::= SEQUENCE { }
 END''', 'Test-Asn1rt-Oer')
     return GLOBAL.MOD['Test-Asn1rt-Oer']
 
@@ -3331,6 +3332,12 @@ def test_oer_empty():
     assert( Obj.to_oer(0) == Obj.to_oer_ws(0) == Obj.to_coer(0) == Obj.to_coer_ws(0) == b'' )
     Obj.from_oer(b'')
     assert( Obj._val == 0 )
+
+
+def test_oer_empty_seq():
+    # empty SEQUENCE in OER with structure (#161)
+    Mod = _load_oer_mod()
+    _oer_rt(Mod['SE'], {}, b'')
 
 
 def test_perf_asn1rt():
