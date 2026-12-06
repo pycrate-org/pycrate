@@ -3324,6 +3324,15 @@ def test_oer_null():
     _oer_rt(Mod['SN'], {'n': 0, 'b': True}, b'\xff')
 
 
+def test_oer_empty():
+    # an empty OER encoding is not replaced by a zero octet (#155)
+    Obj = NULL(name='N')
+    Obj._tagc = [(0, 5)]
+    assert( Obj.to_oer(0) == Obj.to_oer_ws(0) == Obj.to_coer(0) == Obj.to_coer_ws(0) == b'' )
+    Obj.from_oer(b'')
+    assert( Obj._val == 0 )
+
+
 def test_perf_asn1rt():
     
     _load_rt_base()

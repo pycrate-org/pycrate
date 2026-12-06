@@ -2115,11 +2115,8 @@ class ASN1Obj(Element):
         if val is not None:
             self.set_val(val)
         if self._val is not None:
-            ret = pack_val(*self._to_oer())[0]
-            if ret:
-                return ret
-            else:
-                return b'\0'
+            # an empty encoding is valid in OER (X.696 8.5.2)
+            return pack_val(*self._to_oer())[0]
         else:
             return None
 
@@ -2130,12 +2127,8 @@ class ASN1Obj(Element):
         if val is not None:
             self.set_val(val)
         if self._val is not None:
-            _struct = self._to_oer_ws()
-            ret = _struct.to_bytes()
-            if ret:
-                return ret
-            else:
-                return b'\0'
+            # an empty encoding is valid in OER (X.696 8.5.2)
+            return self._to_oer_ws().to_bytes()
         else:
             return None
 
@@ -2152,11 +2145,8 @@ class ASN1Obj(Element):
         if val is not None:
             self.set_val(val)
         if self._val is not None:
-            ret = pack_val(*self._to_oer())[0]
-            if ret:
-                return ret
-            else:
-                return b'\0'
+            # an empty encoding is valid in OER (X.696 8.5.2)
+            return pack_val(*self._to_oer())[0]
         else:
             return None
 
@@ -2167,12 +2157,8 @@ class ASN1Obj(Element):
         if val is not None:
             self.set_val(val)
         if self._val is not None:
-            _struct = self._to_oer_ws()
-            ret = _struct.to_bytes()
-            if ret:
-                return ret
-            else:
-                return b'\0'
+            # an empty encoding is valid in OER (X.696 8.5.2)
+            return self._to_oer_ws().to_bytes()
         else:
             return None
 
