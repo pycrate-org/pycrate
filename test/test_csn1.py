@@ -1014,6 +1014,17 @@ def test_csn1dir_emr_bitmap_end():
     assert( o.to_bytes() == unhexlify('1002000000000000000000000001') )
 
 
+def test_csn1dir_psi16_drx_coeff():
+    # issue #228: TS 44.118 9.3.16, the CN domain specific DRX cycle length
+    # coefficient is 2 bits
+    from pycrate_csn1dir.psi16_message_content import psi16_message_content
+    o = psi16_message_content.clone()
+    o.from_bytes(unhexlify('000091a136d5e6d68b'))
+    v = o.get_val()
+    assert( v[7] == [[0, 3], [1, 2]] )
+    assert( o.to_bytes() == unhexlify('000091a136d5e6d68b') )
+
+
 def test_perf_csn1():
     
     print('[+] CSN.1 MS network capability decoding and re-encoding')
