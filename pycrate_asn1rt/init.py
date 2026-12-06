@@ -230,6 +230,13 @@ def init_modules(*args, **kwargs):
             try:
                 # resolve cross-reference
                 Obj._tr = get_typeref(Obj, GLOB)
+                # parameterized objects are not initialized, but their own
+                # typeref is required to bind attributes through them
+                tr = Obj._tr
+                while tr is not None and tr._param and tr._typeref is not None \
+                and tr._tr is None:
+                    tr._tr = get_typeref(tr, GLOB)
+                    tr = tr._tr
             except:
                 pass
             else:
@@ -477,9 +484,13 @@ def get_cont_tags_canon(Obj):
 def bind_attrs(Obj, *attrs):
     attr = attrs[0]
     if getattr(Obj, attr) is None:
-        tr = Obj._tr if (Obj._tr is not None and not Obj._tr._param) else None
-        # look recursively into typeref
+        tr = Obj._tr
+        # look recursively into typeref, through parameterized objects
+        # which do not hold any attribute
         while tr is not None:
+            if tr._param:
+                tr = tr._tr
+                continue
             try:
                 v = getattr(tr, attr)
             except Exception as err:
@@ -496,7 +507,7 @@ def bind_attrs(Obj, *attrs):
                         setattr(Obj, a, getattr(tr, a))
                 tr = None
             else:
-                tr = tr._tr if (tr._tr is not None and not tr._tr._param) else None
+                tr = tr._tr
 
 
 def bind_all_attrs(Obj):

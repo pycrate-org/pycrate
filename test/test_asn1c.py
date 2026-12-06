@@ -626,3 +626,14 @@ END''').M
             self.assertRaises(ASN1RtErr, m.T.set_val, l * b'a')
         m.V.set_val('cd')
         self.assertRaises(ASN1RtErr, m.V.set_val, 'ef')
+
+    def test_param_type_derived_from_typeref(self):
+        # issue 8: a parameterized type derived from another type reference
+        # (IEEE 1609.2.1 Ieee1609Dot2Data-Signed) keeps its content and tag
+        m = _gen('''M DEFINITIONS AUTOMATIC TAGS ::= BEGIN
+S ::= SEQUENCE { a INTEGER, b BOOLEAN }
+Sub{INTEGER:x} ::= [3] S (WITH COMPONENTS {..., a (x)})
+Use ::= Sub{1}
+END''').M
+        m.Use.set_val({'a': 1, 'b': True})
+        self.assertEqual(m.Use.to_ber(), bytes.fromhex('a3068001018101ff'))
