@@ -4627,7 +4627,7 @@ class ASN1Obj(object):
             ObjProxy.parse_value(text_enc)
             assert( ObjProxy._val is not None )
             _path_pop()
-            _path_trunc(2)
+            _path_trunc(3)
             #
             # 3) transfer the parsed OID value from ObjProxy to self
             const['enc'] = ObjProxy._val
