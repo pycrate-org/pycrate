@@ -1333,11 +1333,12 @@ class ASN1Obj(Element):
     def set_val(self, val):
         """sets the given value `val' into self
         """
-        self._val = val
+        # check the value before setting it, to keep the previous one on error
         if self._SAFE_VAL:
-            self._safechk_val(self._val)
+            self._safechk_val(val)
         if self._SAFE_BND:
-            self._safechk_bnd(self._val)
+            self._safechk_bnd(val)
+        self._val = val
     
     def unset_val(self):
         """reset internal values corresponding to self._val and its impacted 

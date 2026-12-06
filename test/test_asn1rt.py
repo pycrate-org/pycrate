@@ -3540,6 +3540,22 @@ def test_ber_real_invalid():
         ASN1CodecBER.DEC_REAL_STRICT = True
 
 
+def test_set_val_invalid():
+    # an invalid value is not set (#21)
+    Mod = _compile_inline('''Test-Asn1rt-Setval DEFINITIONS AUTOMATIC TAGS ::= BEGIN
+I ::= INTEGER (0..127)
+END''', 'Test-Asn1rt-Setval')
+    Mod.I.set_val(5)
+    for val in (-128, 'a'):
+        try:
+            Mod.I.set_val(val)
+        except ASN1ObjErr:
+            pass
+        else:
+            assert()
+        assert( Mod.I._val == 5 )
+
+
 def test_perf_asn1rt():
     
     _load_rt_base()
