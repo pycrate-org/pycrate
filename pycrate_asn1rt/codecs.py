@@ -519,9 +519,10 @@ class ASN1CodecPER(ASN1Codec):
             F._from_char(char)
             B.append( F.to_bytes() )
             GEN.append(F)
+            # each fragment counts for its own length (X.691 11.9.3.8)
+            L += ldet
             ldet, _gen = cla.decode_count_ws(char)
             GEN.extend( _gen )
-            L += ldet
             if L > cla.DEC_MAXL:
                 raise(ASN1PERDecodeErr('too much fragments, {0!r}'.format(L)))
         if bits:
@@ -550,8 +551,9 @@ class ASN1CodecPER(ASN1Codec):
                 B.append( char.get_bytes(8*ldet) )
                 if cla.ALIGNED:
                     cla._off[-1] += 8*ldet
-            ldet = cla.decode_count(char)
+            # each fragment counts for its own length (X.691 11.9.3.8)
             L += ldet
+            ldet = cla.decode_count(char)
             if L > cla.DEC_MAXL:
                 raise(ASN1PERDecodeErr('too much fragments, {0!r}'.format(L)))
         if bits:
@@ -580,7 +582,7 @@ class ASN1CodecPER(ASN1Codec):
             for i in range(fn):
                 GEN.extend( cla.encode_count_ws(fs) )
                 if bits:
-                    GEN.append( Buf('F_%r' % fs, val=buf[off:off+fs>>3], bl=fs, rep=REPR_BIN) )
+                    GEN.append( Buf('F_%r' % fs, val=buf[off:off+(fs>>3)], bl=fs, rep=REPR_BIN) )
                     off += fs>>3
                     if cla.ALIGNED:
                         cla._off[-1] += fs
@@ -616,7 +618,7 @@ class ASN1CodecPER(ASN1Codec):
             for i in range(fn):
                 GEN.extend( cla.encode_count(fs) )
                 if bits:
-                    GEN.append( (T_BYTES, buf[off:off+fs>>3], fs) )
+                    GEN.append( (T_BYTES, buf[off:off+(fs>>3)], fs) )
                     off += fs>>3
                     if cla.ALIGNED:
                         cla._off[-1] += fs

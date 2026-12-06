@@ -4357,6 +4357,33 @@ END''', 'Test-Asn1rt-Jer-EmptyBits')
             assert()
 
 
+def test_per_bit_str_frag():
+    # PER fragmentation of BIT STRING and INTEGER values with 16K bits / octets
+    # or more (X.691 11.9.3.8), found by the Erlang/OTP cross-check
+    Mod = _compile_inline('''Test-Asn1rt-Per-BitsFrag DEFINITIONS AUTOMATIC TAGS ::= BEGIN
+B ::= BIT STRING
+I ::= INTEGER
+END''', 'Test-Asn1rt-Per-BitsFrag')
+    meths = (('to_aper', 'from_aper'), ('to_uper', 'from_uper'),
+             ('to_aper_ws', 'from_aper_ws'), ('to_uper_ws', 'from_uper_ws'))
+    for bl in (16384, 16385, 32768, 65536, 65537, 81920, 100000):
+        val = (int.from_bytes(bytes(range(256)) * (bl // 2048 + 1), 'big') >> (2048 * (bl // 2048 + 1) - bl), bl)
+        for enc, dec in meths:
+            Mod.B.set_val(val)
+            buf = getattr(Mod.B, enc)()
+            if enc == 'to_uper' and bl == 16385:
+                # 1 fragment of 16K bits, then 1 remaining bit
+                assert( buf[:1] == b'\xc1' and buf[2049:2050] == b'\x01' and len(buf) == 2051 )
+            getattr(Mod.B, dec)(buf)
+            assert( Mod.B._val == val )
+    for n in (16384, 16385, 20000):
+        val = int.from_bytes(bytes(range(1, 128)) * (n // 127 + 1), 'big') >> (8 * (127 * (n // 127 + 1) - n))
+        for enc, dec in meths:
+            Mod.I.set_val(val)
+            getattr(Mod.I, dec)(getattr(Mod.I, enc)())
+            assert( Mod.I._val == val )
+
+
 def test_perf_asn1rt():
     
     _load_rt_base()
