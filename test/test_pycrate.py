@@ -39,6 +39,8 @@ from test.test_media  import *
 from test.test_ether  import *
 from test.test_csn1   import *
 from test.test_asn1rt import *
+from test.test_asn1_spec_examples import TestX690Examples, TestX691Examples, \
+    TestX696Examples, TestX697Examples
 from test.test_mobile import *
 from test.test_pfcp   import TestPFCPFieldLayouts, TestPFCPRegressions
 from test.test_asn1c  import TestASN1C
