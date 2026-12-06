@@ -2945,6 +2945,7 @@ B ::= BIT STRING
 N ::= NumericString
 I5 ::= IA5String
 Sub ::= CHOICE { imsi [0] OCTET STRING (SIZE (3..8)), msisdn [1] OCTET STRING }
+SO ::= SET OF INTEGER
 END''', 'Test-Asn1rt-Ber')
     return GLOBAL.MOD['Test-Asn1rt-Ber']
 
@@ -3092,6 +3093,17 @@ def test_ber_encode_tlv():
                 unhexlify('30800201050000') )
     finally:
         ASN1CodecBER.ENC_LUNDEF = False
+
+
+def test_der_set_of():
+    # CER / DER SET OF components sorted by their encoding (#81)
+    Mod = _load_ber_mod()
+    SO = Mod['SO']
+    SO.set_val([3, 1, 256, 2])
+    assert( SO.to_der() == SO.to_der_ws() == unhexlify('310d02010102010202010302020100') )
+    assert( SO.to_cer() == SO.to_cer_ws() == unhexlify('3180020101020102020103020201000000') )
+    assert( SO._val == [3, 1, 256, 2] )
+    assert( SO.to_ber() == unhexlify('310d02010302010102020100020102') )
 
 
 def test_perf_asn1rt():
