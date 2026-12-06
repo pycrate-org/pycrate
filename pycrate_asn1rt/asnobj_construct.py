@@ -501,7 +501,7 @@ Specific attributes:
                 val = Cho[-1]._val
                 # restore parents and set value
                 for i in range(len(_par)):
-                    Cho[i] = _par[i]
+                    Cho[i]._parent = _par[i]
                 for ident in reversed(path[1:]):
                     val = (ident, val)
                 self._val = (path[0], val)
@@ -2349,7 +2349,7 @@ Specific attributes:
                     val = Comp[-1]._val
                     # restore parents and set value
                     for i in range(len(_par)):
-                        Comp[i] = _par[i]
+                        Comp[i]._parent = _par[i]
                     for ident in reversed(path[1:]):
                         val = (ident, val)
                     sval[path[0]] = val
@@ -2440,7 +2440,7 @@ Specific attributes:
                     val = Comp[-1]._val
                     # restore parents and set value
                     for i in range(len(_par)):
-                        Comp[i] = _par[i]
+                        Comp[i]._parent = _par[i]
                     for ident in reversed(path[1:]):
                         val = (ident, val)
                     sval[path[0]] = val
