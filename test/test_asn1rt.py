@@ -2425,6 +2425,20 @@ END''')
         assert( T._val == val )
 
 
+def test_per_ext_group_default():
+    # an extension addition group with OPTIONAL and DEFAULT components only
+    Mod = _compile_mod('''Test-Per-ExtGroupDef DEFINITIONS AUTOMATIC TAGS ::= BEGIN
+S ::= SEQUENCE { a BOOLEAN, ..., [[ b INTEGER (0..7) OPTIONAL, c BOOLEAN DEFAULT TRUE ]] }
+END''')
+    S = Mod.S
+    val = {'a': True, 'b': 3}
+    for enc, buf in (('uper', b'\xc0\x40\x66\x00'), ('aper', b'\xc0\x40\x01\x98')):
+        S.set_val(val)
+        assert( getattr(S, 'to_' + enc)() == getattr(S, 'to_' + enc + '_ws')() == buf )
+        getattr(S, 'from_' + enc)(buf)
+        assert( S._val['b'] == 3 and S._val.get('c', True) is True )
+
+
 pkts_rrc3g = tuple(map(unhexlify, (
     # PagingType1 (PCCH)
     '4455c803999055c601b95855aa06b09e',

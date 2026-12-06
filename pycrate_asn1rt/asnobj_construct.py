@@ -779,7 +779,7 @@ class _CONSTRUCT(ASN1Obj):
                 if e in self._ext_ident:
                     grp_id = self._ext_ident[e]
                     for ident, grp_comp in self._ext_group_obj[grp_id]._cont.items():
-                        if not grp_comp._opt:
+                        if not grp_comp._opt and grp_comp._def is None:
                             if ident not in ext:
                                 raise(ASN1ObjErr('{0}: missing extended value for group {1}, {2!r}'\
                                       .format(self.fullname(), grp_id, val)))
