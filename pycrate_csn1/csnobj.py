@@ -304,7 +304,7 @@ class CSN1Obj(Element):
         #logger.debug('%-20s: offset %i' % (self._name, self._off))
         if num == 1:
             self._from_char_obj(char)
-        elif num > 1:
+        elif num == 0 or num > 1:
             val = []
             for i in range(num):
                 self._from_char_obj(char)
@@ -363,10 +363,10 @@ class CSN1Obj(Element):
         #logger.debug('%-20s: offset %i' % (self._name, self._off))
         if num == 1:
             ret.extend( self._to_pack_obj() )
-        elif num == -1 or num > 1:
+        elif num == -1 or num == 0 or num > 1:
             # self._val is a list
             assert( isinstance(self._val, list) )
-            if num > 1:
+            if num >= 0:
                 assert( len(self._val) == num )
             sval = self._val
             for v in sval:
@@ -466,15 +466,13 @@ class CSN1Obj(Element):
             #
             if num == 1:
                 self._from_jval(val)
-            elif num == -1 or num > 1:
-                if not isinstance(val, list):
+            elif num == -1 or num == 0 or num > 1:
+                if not isinstance(val, list) or (num >= 0 and len(val) != num):
                     raise(CSN1Err('{0}: invalid json value, {1}'.format(self._name, val)))
                 sval = []
-                for i, v in enumerate(val):
+                for v in val:
                     self._from_jval(v)
                     sval.append( self._val )
-                    if num > 1 and i >= num:
-                        raise(CSN1Err('{0}: invalid json value, {1}'.format(self._name, val)))
                 self._val = sval
             else:
                 assert()
@@ -509,10 +507,10 @@ class CSN1Obj(Element):
             ret = None
             if num == 1:
                 ret = self._to_jval()
-            elif num == -1 or num > 1:
+            elif num == -1 or num == 0 or num > 1:
                 # self._val is a list
                 assert( isinstance(self._val, list) )
-                if num > 1:
+                if num >= 0:
                     assert( len(self._val) == num )
                 snum, sval, ret = self._num, self._val, []
                 self._num = 1

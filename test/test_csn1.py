@@ -596,6 +596,22 @@ def test_si13r():
         assert( Obj.get_val() == val )
 
 
+def test_csn1_zero_repetition():
+    # issue #99 / #235: a repetition count of 0 is valid
+    from pycrate_csn1dir.packet_measurement_report_message_content import nc_measurement_report_struct
+    from pycrate_csn1dir.ps_handover_radio_resources_3_ie import ccn_support_description_struct
+    nc = nc_measurement_report_struct.clone()
+    nc.from_bytes(unhexlify('0000'))
+    assert( nc.to_bytes() == b'\x00\x00' )
+    ccn = ccn_support_description_struct.clone()
+    ccn.from_bytes(b'\x00')
+    assert( ccn.get_val() == [0, []] )
+    assert( ccn.to_bytes() == b'\x00' )
+    if _with_json:
+        ccn.from_json(ccn.to_json())
+        assert( ccn.get_val() == [0, []] )
+
+
 def test_perf_csn1():
     
     print('[+] CSN.1 MS network capability decoding and re-encoding')
