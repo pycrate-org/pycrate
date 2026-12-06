@@ -2660,6 +2660,16 @@ pkts_tcap_map = tuple(map(unhexlify, (
     '6581d74804102b2e0f4904100108736c81c8a181c50201020201073081bca781b9a309040111840105810101a309040112840105820102a30b0401418401053003830110a30b0401418401043003820110a30b0401418401043003820118a306040114840100a01d0401293018300683011084010430068201108401043006820118840104a01d04012a3018300683011084010430068201108401043006820118840104a01d04012b3018300683011084010430068201108401043006820118840104a015040121301030068301108401043006820110840104'
     )))
 
+# real captures from test/res/tcapmap_pcapr.json
+pkts_tcap_map_v2 = tuple(map(unhexlify, (
+    # invoke, sendIdentification with an TMSI as argument
+    '62364804000008116b1e281c060700118605010101a011600f80020780a109060704000001000f026c0ea10c020101020137040470f0d55e',
+    # returnResult, sendIdentification
+    '6481dd4904000008116b262824060700118605010101a0196117a109060704000001000f02a203020100a305a1030201006c81aca281a90201013081a302013730819d040804057320471543f230819030220410480e11e62a9bbfaee869b9204ea08f9b04045c9cc91304085c14ebdb9a5b03c7302204107c1c2af9ed1fd0ce087e2edec7918fce0404b950b1dd040801065ea06ff99d9d3022041099d05237ff58c8dd556c9ba53233119404048cbf11f6040887981262cdbea9f630220410ac3ff21c31a93a11d3f2d767907425ff0404169efd9b0408a39b6cea1fce52b2',
+    # returnError, with an ENUMERATED parameter
+    '643b4904000008146b262824060700118605010101a0196117a109060704000001000102a203020100a305a1030201006c0ba3090201010201080a0100',
+    )))
+
 def _load_tcap_map():
     #try:
     #    GLOBAL.clear()
@@ -2692,6 +2702,17 @@ def _test_tcap_map():
             txt = M.to_jer()
             M.from_jer(txt)
             assert( M() == val )
+    # MAP v2 argument, result and error parameter, not matching the type of
+    # the MAP v3 operation: kept as unknown open type values
+    for p in pkts_tcap_map_v2:
+        M.from_ber(p)
+        val = M()
+        M.reset_val()
+        M.set_val(val)
+        assert( M.to_ber() == p )
+        M.from_ber_ws(p)
+        assert( M() == val )
+        assert( M.to_ber_ws() == p )
 
 
 def _test_tcap_map_rt():
@@ -2903,6 +2924,94 @@ def test_ber_scan_tlv():
     for buf in ('3003020105', '30800201050000'):
         Obj.from_ber(unhexlify(buf))
         assert( Obj._val == ('_unk_0116', b'\x02\x01\x05') )
+
+
+def _load_ber_mod():
+    if 'Test-Asn1rt-Ber' not in GLOBAL.MOD:
+        _compile_inline('''Test-Asn1rt-Ber DEFINITIONS IMPLICIT TAGS ::= BEGIN
+V ::= SEQUENCE { a [1] OCTET STRING OPTIONAL, b [4] OCTET STRING OPTIONAL, ... }
+V2 ::= SEQUENCE { a [0] INTEGER OPTIONAL, ... }
+XM ::= SEQUENCE { a BOOLEAN, ..., b INTEGER }
+XG ::= SEQUENCE { a BOOLEAN, ..., [[ b [1] OCTET STRING, c [2] OCTET STRING OPTIONAL ]] }
+OPER ::= CLASS { &code INTEGER UNIQUE, &Arg OPTIONAL } WITH SYNTAX { CODE &code [ARG &Arg] }
+Arg1 ::= SEQUENCE { x INTEGER }
+Opers OPER ::= { { CODE 1 ARG Arg1 } | { CODE 2 } }
+Inv ::= SEQUENCE { code OPER.&code ({Opers}), arg OPER.&Arg ({Opers}{@code}) OPTIONAL }
+Res ::= SEQUENCE { code OPER.&code ({Opers}), arg OPER.&Arg ({Opers}{@code}) }
+W ::= SEQUENCE { a [0] INTEGER OPTIONAL }
+ExtSet ::= SET { a [1] OCTET STRING OPTIONAL, b [4] OCTET STRING OPTIONAL, ... }
+END''', 'Test-Asn1rt-Ber')
+    return GLOBAL.MOD['Test-Asn1rt-Ber']
+
+
+def _ber_dec(Obj, hexbuf):
+    # decode with and without structure, returns the value
+    vals = []
+    for meth in ('from_ber', 'from_ber_ws'):
+        getattr(Obj, meth)(unhexlify(hexbuf))
+        vals.append(Obj._val)
+    assert( vals[0] == vals[1] )
+    return vals[0]
+
+
+def _ber_dec_err(Obj, hexbuf):
+    for meth in ('from_ber', 'from_ber_ws'):
+        try:
+            getattr(Obj, meth)(unhexlify(hexbuf))
+        except ASN1BERDecodeErr:
+            pass
+        else:
+            assert()
+
+
+def test_ber_seq_ext():
+    # unknown extensions in SEQUENCE: last TLV of a definite length encoding
+    # (#102), extensions after a decoded component (#112), first unknown
+    # extension with the tag of a trailing OPTIONAL component (#113)
+    Mod = _load_ber_mod()
+    V, V2, W = Mod['V'], Mod['V2'], Mod['W']
+    assert( _ber_dec(V2, '3006040400000000') == {'_ext_004': b'\x00\x00\x00\x00'} )
+    assert( V2.to_ber() == unhexlify('3006040400000000') )
+    assert( _ber_dec(V2, '30800404000000000000') == {'_ext_004': b'\x00\x00\x00\x00'} )
+    _ber_dec_err(W, '3006040400000000')
+    for buf in ('3009810100850100860100', '30808101008501008601000000'):
+        assert( _ber_dec(V, buf) == {'a': b'\x00', '_ext_205': b'\x00', '_ext_206': b'\x00'} )
+    assert( V.to_ber() == unhexlify('3009810100850100860100') )
+    assert( _ber_dec(V, '300c810100850100810100840100') == \
+            {'a': b'\x00', '_ext_205': b'\x00', '_ext_201': b'\x00', '_ext_204': b'\x00'} )
+    assert( _ber_dec(V, '300a810100a5053003020101') == \
+            {'a': b'\x00', '_ext_215': b'\x30\x03\x02\x01\x01'} )
+    # the trailing series of OPTIONAL / DEFAULT components ends with an
+    # extension addition not marked so (X.680 25.6.1): a later version can
+    # add a component with the same tag after it
+    XM, XG = Mod['XM'], Mod['XG']
+    assert( _ber_dec(XM, '30090101ff020102020103') == {'a': True, 'b': 2, '_ext_002': b'\x03'} )
+    assert( XM.to_ber() == unhexlify('30090101ff020102020103') )
+    assert( _ber_dec(XG, '30090101ff810100810101') == {'a': True, 'b': b'\x00', '_ext_201': b'\x01'} )
+    # an untagged open type which is mandatory, or the last component of a
+    # SEQUENCE which is not extensible, takes a TLV not matching the type
+    # selected by its table constraint
+    Inv, Res = Mod['Inv'], Mod['Res']
+    assert( _ber_dec(Inv, '30080201013003020105') == {'code': 1, 'arg': ('Arg1', {'x': 5})} )
+    assert( _ber_dec(Inv, '3003020102') == {'code': 2} )
+    for Obj in (Inv, Res):
+        assert( _ber_dec(Obj, '3009020101040470f0d55e') == \
+                {'code': 1, 'arg': ('_unk_004', b'\x70\xf0\xd5\x5e')} )
+        assert( Obj.to_ber() == unhexlify('3009020101040470f0d55e') )
+    # a truncated encoding of a recursive type is an error
+    sys.path.insert(0, '')
+    from test import test_asn1rt_rec_mod
+    DList = GLOBAL.MOD['Test-Asn1rt-Rec']['DList']
+    for meth in ('from_ber', 'from_ber_ws'):
+        try:
+            _no_hang(getattr(DList, meth), unhexlify('3008a006a004a0028301'))
+        except ASN1Err:
+            pass
+        else:
+            assert()
+    #
+    for buf in ('3006810100810100', '30808101008101000000', '3009810100810100850100'):
+        _ber_dec_err(V, buf)
 
 
 def test_perf_asn1rt():

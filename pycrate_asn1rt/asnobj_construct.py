@@ -1913,6 +1913,31 @@ Specific attributes:
     # conversion between internal value and ASN.1 BER encoding
     ###
     
+    def _chk_ber_ext_first(self, tag):
+        # the first unknown extension can not have the tag of a component
+        # in the trailing series of OPTIONAL / DEFAULT ones (X.680 25.6, 52.7)
+        # the series ends with the first component not marked OPTIONAL or
+        # DEFAULT, whether it is a root component or an extension addition
+        # (X.680 25.6.1)
+        for Comp in reversed(list(self._cont.values())):
+            if not Comp._opt and Comp._def is None:
+                break
+            if (Comp._tagc and tag == Comp._tagc[0]) or \
+            (not Comp._tagc and Comp.TYPE == TYPE_CHOICE and tag in Comp._cont_tags):
+                raise(ASN1BERDecodeErr('{0}: invalid repeated or unordered component, {1}'\
+                      .format(self.fullname(), Comp._name)))
+    
+    def _is_ber_open_present(self, Comp):
+        # An untagged open type takes any tag: a TLV not matching the type
+        # selected by its table constraint (e.g. a PDU of another version
+        # of the protocol) still belongs to it when it can not be anything
+        # else, i.e. when the component is mandatory, or is the last one of
+        # a SEQUENCE which is not extensible.
+        # It is then decoded as an unknown value, see OPEN._decode_ber_cont().
+        return Comp.TYPE in (TYPE_OPEN, TYPE_ANY) and not Comp._tagc and \
+               (Comp._name in self._root_mand or \
+                (Comp._name == self._cont._index[-1] and self._ext is None))
+    
     def _decode_ber_cont_ws(self, char, tlv):
         # tlv: list of list of tag, length and value corresponding to the SEQUENCE
         if not isinstance(tlv, list):
@@ -1961,6 +1986,8 @@ Specific attributes:
                         if Comp._name in self._root_mand:
                             # component is mandatory, so we will still try to decode it
                             next = True
+                elif self._is_ber_open_present(Comp):
+                    next = True
             #
             if next:
                 # 3) decode the current component
@@ -1985,17 +2012,23 @@ Specific attributes:
             if mandcomp not in dec:
                 raise(ASN1BERDecodeErr('{0}: missing mandatory component, {1}'\
                       .format(self.fullname(), mandcomp)))
-        if eoc and ind < len(tlv)-1:
+        # number of TLV, without the potential ending EOC marker
+        tlv_num = len(tlv)
+        if tlv[-1][1:4] == [0, 0, 0] and tlv[-1][5] == 0:
+            tlv_num -= 1
+        if eoc and ind < tlv_num:
             raise(ASN1BERDecodeErr('{0}: invalid EOC marker in between TLV components'\
                   .format(self.fullname())))
         #
         # 4) decode unknown provided extensions
-        elif ind < len(tlv)-1 and self._ext is None:
+        elif ind < tlv_num and self._ext is None:
             raise(ASN1BERDecodeErr('{0}: invalid extension to be decoded, {1!r}'\
                   .format(self.fullname(), tlv[ind])))
-        while ind < len(tlv)-1:
+        elif ind < tlv_num:
+            self._chk_ber_ext_first((tlv[ind][1], tlv[ind][3]))
+        while ind < tlv_num:
             Tag, cl, pc, tval, Len, lval = tlv[ind][0:6]
-            if (cl, pc, tval, lval) == (0, 0, 0, 0) and ind < len(tlv)-1:
+            if (cl, pc, tval, lval) == (0, 0, 0, 0):
                 raise(ASN1BERDecodeErr('{0}: invalid EOC marker in between TLV components'\
                       .format(self.fullname())))
             else:
@@ -2008,7 +2041,7 @@ Specific attributes:
                                          Buf('V', val=val, bl=8*len(val), rep=REPR_HEX))) )
                 elif lval >= 0:
                     # primitive object
-                    char._cur = tlv[ind][6][0]
+                    char._cur, char._len_bit = tlv[ind][6][0], tlv[ind][6][1]
                     Val = Buf('V', bl=8*lval, rep=REPR_HEX)
                     Val._from_char(char)
                     val = Val.to_bytes()
@@ -2069,6 +2102,8 @@ Specific attributes:
                         if Comp._name in self._root_mand:
                             # component is mandatory, so we will still try to decode it
                             next = True
+                elif self._is_ber_open_present(Comp):
+                    next = True
             #
             if next:
                 # 3) decode the current component
@@ -2092,17 +2127,23 @@ Specific attributes:
             if mandcomp not in dec:
                 raise(ASN1BERDecodeErr('{0}: missing mandatory component, {1}'\
                       .format(self.fullname(), mandcomp)))
-        if eoc and ind < len(tlv)-1:
+        # number of TLV, without the potential ending EOC marker
+        tlv_num = len(tlv)
+        if tlv[-1][0:4] == [0, 0, 0, 0]:
+            tlv_num -= 1
+        if eoc and ind < tlv_num:
             raise(ASN1BERDecodeErr('{0}: invalid EOC marker in between TLV components'\
                   .format(self.fullname())))
         #
         # 4) decode unknown provided extensions
-        if ind < len(tlv)-1 and self._ext is None:
+        if ind < tlv_num and self._ext is None:
             raise(ASN1BERDecodeErr('{0}: invalid extension to be decoded, {1!r}'\
                   .format(self.fullname(), tlv[ind])))
-        while ind < len(tlv)-1:
+        elif ind < tlv_num:
+            self._chk_ber_ext_first((tlv[ind][0], tlv[ind][2]))
+        while ind < tlv_num:
             cl, pc, tval, lval = tlv[ind][0:4]
-            if (cl, pc, tval, lval) == (0, 0, 0, 0) and ind < len(tlv)-1:
+            if (cl, pc, tval, lval) == (0, 0, 0, 0):
                 raise(ASN1BERDecodeErr('{0}: invalid EOC marker in between TLV components'\
                       .format(self.fullname())))
             else:
@@ -2113,7 +2154,7 @@ Specific attributes:
                     val = ASN1CodecBER.scan_tlv(char, tlv[ind])
                 elif lval >= 0:
                     # primitive object
-                    char._cur = tlv[ind][4][0]
+                    char._cur, char._len_bit = tlv[ind][4][0], tlv[ind][4][1]
                     val = char.to_bytes(8*lval)
                 else:
                     raise(ASN1BERDecodeErr('{0}: invalid SEQUENCE extended tag and length, {1!r}, {2!r}'\
