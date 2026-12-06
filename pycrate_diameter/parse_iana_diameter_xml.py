@@ -139,7 +139,7 @@ def build_dict_from_val_name(recordlist):
         code, name = rec.getchildren()[:2]
         m = RE_INT.match(code.text)
         if m:
-            d[int(m.group())] = re.sub('\s{1,}', ' ', name.text)
+            d[int(m.group())] = re.sub(r'\s{1,}', ' ', name.text)
     return d
 
 
@@ -157,12 +157,12 @@ def build_dict_from_avp_spec_val(registrylist):
                 val, name = rec.getchildren()[:2]
                 m = RE_INT.match(val.text)
                 if m:
-                    subd[int(m.group())] = re.sub('\s{1,}', ' ', name.text)
+                    subd[int(m.group())] = re.sub(r'\s{1,}', ' ', name.text)
                 # can also have flag values, e.g. 0x0000000000000020
                 else:
                     m = RE_HEX.match(val.text)
                     if m:
-                        subd[int(m.group(), 16)] = re.sub('\s{1,}', ' ', name.text)
+                        subd[int(m.group(), 16)] = re.sub(r'\s{1,}', ' ', name.text)
     return d
 
 

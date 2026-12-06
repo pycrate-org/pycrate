@@ -39,7 +39,7 @@ _SNL = '\x09\x0a\x0b\x0c\x0d\x20' + '\xa0' # a0 is not a valid UTF-8 char
 REScannerSNL = '[%s]{1,}' % _SNL
 
 # exclude more characters
-_EXC = '(?![a-zA-Z0-9\-]{1,})'
+_EXC = r'(?![a-zA-Z0-9\-]{1,})'
 
 # native types
 REScannerNTypes = '|'.join((
@@ -86,10 +86,10 @@ REScannerNTypes = '|'.join((
     ))
 
 # integer
-REScannerInt = '([+\-](?:[%s]{0,})){0,1}[0-9]{1,}' % _SNL
+REScannerInt = r'([+\-](?:[%s]{0,})){0,1}[0-9]{1,}' % _SNL
 
 # real           int     dec                   exp
-REScannerReal = '(%s){1}(?:\.([0-9]{1,})){0,1}(?:[eE](%s)){0,1}'\
+REScannerReal = r'(%s){1}(?:\.([0-9]{1,})){0,1}(?:[eE](%s)){0,1}'\
                 % (REScannerInt, REScannerInt)
 
 # bstring
