@@ -255,6 +255,7 @@ class TestPycrate(unittest.TestCase):
         test_der_set_of_default()
         test_der_set_ext()
         test_der_set_untagged_choice()
+        test_der_named_bits()
         test_rrc3g()
         test_lteran()
         test_nrran()

@@ -985,6 +985,16 @@ Specific constraints attributes:
             return buf, 8*len(buf)
         else:
             # 2) value is the standard (uint, bit length)
+            if ASN1CodecBER.ENC_CANON and self._cont and self._val[1]:
+                # CER / DER: trailing 0 bits removed with named bits (X.690 11.2.2)
+                uint, bl = self._val[0], self._val[1]
+                while bl and not uint & 1:
+                    uint >>= 1
+                    bl -= 1
+                if bl:
+                    return uint_to_bytes(uint, bl), bl
+                else:
+                    return b'', 0
             if self._val[1]:
                 return uint_to_bytes(self._val[0], self._val[1]), self._val[1]
             else:
