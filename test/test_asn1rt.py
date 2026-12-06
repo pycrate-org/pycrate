@@ -3256,6 +3256,13 @@ def test_ber_int_minimal():
         ASN1CodecBER.DEC_INT_STRICT = True
 
 
+def test_ber_real_constructed():
+    # REAL in constructed form (#124)
+    Mod = _load_ber_mod()
+    for buf in ('29020900', '298009000000'):
+        _ber_dec_err(Mod['RE'], buf)
+
+
 def test_perf_asn1rt():
     
     _load_rt_base()

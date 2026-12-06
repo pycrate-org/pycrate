@@ -955,6 +955,10 @@ Specific attribute:
                 return bytes((0x80 + (S<<6) + LE-1, )) + E + N
     
     def _decode_ber_cont_ws(self, char, vbnd):
+        if not isinstance(vbnd, tuple):
+            # the encoding of a REAL is primitive (X.690 8.5.1)
+            raise(ASN1BERDecodeErr('{0}: invalid REAL constructed structure'\
+                  .format(self.fullname())))
         char._cur, char._len_bit = vbnd[0], vbnd[1]
         V = Buf('V', bl=vbnd[1]-vbnd[0])
         V._from_char(char)
@@ -962,6 +966,10 @@ Specific attribute:
         return V
     
     def _decode_ber_cont(self, char, vbnd):
+        if not isinstance(vbnd, tuple):
+            # the encoding of a REAL is primitive (X.690 8.5.1)
+            raise(ASN1BERDecodeErr('{0}: invalid REAL constructed structure'\
+                  .format(self.fullname())))
         char._cur, char._len_bit = vbnd[0], vbnd[1]
         self._decode_cont(char.get_bytes(vbnd[1]-vbnd[0]))
     
