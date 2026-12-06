@@ -859,7 +859,7 @@ class ASN1CodecPER(ASN1Codec):
         if const_sz.rdyn != 0:
             # decode the constrained length determinant
             ldet, GEN = cla.decode_intconst_ws(char, const_sz)
-            # no padding after a zero length (X.691 11.9.3.3)
+            # padding after a zero length: see ALIGN_ZERO_LEN
             if cla.ALIGNED and (ldet or cla.ALIGN_ZERO_LEN) and cla._off[-1] % 8:
                 GEN.extend( cla.decode_pad_ws(char) )
         else:
@@ -943,7 +943,7 @@ class ASN1CodecPER(ASN1Codec):
         if const_sz.rdyn != 0:
             # decode the constrained length determinant
             ldet = cla.decode_intconst(char, const_sz)
-            # no padding after a zero length (X.691 11.9.3.3)
+            # padding after a zero length: see ALIGN_ZERO_LEN
             if cla.ALIGNED and (ldet or cla.ALIGN_ZERO_LEN) and cla._off[-1] % 8:
                 cla.decode_pad(char)
         else:
@@ -1048,7 +1048,7 @@ class ASN1CodecPER(ASN1Codec):
             # encode the constrained length determinant
             GEN = cla.encode_intconst_ws(ldet, const_sz, name='C')
             if cla.ALIGNED:
-                # no padding after a zero length (X.691 11.9.3.3)
+                # padding after a zero length: see ALIGN_ZERO_LEN
                 if (ldet or cla.ALIGN_ZERO_LEN) and cla._off[-1] % 8:
                     GEN.extend( cla.encode_pad_ws() )
                 cla._off[-1] += 8*ldet
@@ -1088,7 +1088,7 @@ class ASN1CodecPER(ASN1Codec):
             # encode the constrained length determinant
             GEN = cla.encode_intconst(ldet, const_sz)
             if cla.ALIGNED:
-                # no padding after a zero length (X.691 11.9.3.3)
+                # padding after a zero length: see ALIGN_ZERO_LEN
                 if (ldet or cla.ALIGN_ZERO_LEN) and cla._off[-1] % 8:
                     GEN.extend( cla.encode_pad() )
                 cla._off[-1] += 8*ldet

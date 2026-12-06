@@ -430,7 +430,7 @@ Specific constraints attributes:
                     ldet, _gen = ASN1CodecPER.decode_intconst_ws(char, self._const_sz, name='C')
                     GEN.extend(_gen)
                     if ASN1CodecPER.ALIGNED:
-                        # realignment, but not after a zero length (X.691 11.9.3.3)
+                        # realignment, after a zero length too with ALIGN_ZERO_LEN
                         if (ldet or ASN1CodecPER.ALIGN_ZERO_LEN) and ASN1CodecPER._off[-1] % 8:
                             GEN.extend( ASN1CodecPER.decode_pad_ws(char) )
                         ASN1CodecPER._off[-1] += ldet
@@ -544,7 +544,7 @@ Specific constraints attributes:
                 else:
                     ldet = ASN1CodecPER.decode_intconst(char, self._const_sz)
                     if ASN1CodecPER.ALIGNED:
-                        # realignment, but not after a zero length (X.691 11.9.3.3)
+                        # realignment, after a zero length too with ALIGN_ZERO_LEN
                         if (ldet or ASN1CodecPER.ALIGN_ZERO_LEN) and ASN1CodecPER._off[-1] % 8:
                             ASN1CodecPER.decode_pad(char)
                         ASN1CodecPER._off[-1] += ldet
@@ -655,7 +655,7 @@ Specific constraints attributes:
                 else:
                     GEN.extend( ASN1CodecPER.encode_intconst_ws(ldet, self._const_sz, name='C') )
                     if ASN1CodecPER.ALIGNED:
-                        # realignment, but not after a zero length (X.691 11.9.3.3)
+                        # realignment, after a zero length too with ALIGN_ZERO_LEN
                         if (ldet or ASN1CodecPER.ALIGN_ZERO_LEN) and ASN1CodecPER._off[-1] % 8:
                             GEN.extend( ASN1CodecPER.encode_pad_ws() )
                         ASN1CodecPER._off[-1] += ldet
@@ -769,7 +769,7 @@ Specific constraints attributes:
                     GEN.extend( ASN1CodecPER.encode_intconst(ldet, self._const_sz) )
                     if ASN1CodecPER.ALIGNED:
                         if (ldet or ASN1CodecPER.ALIGN_ZERO_LEN) and ASN1CodecPER._off[-1] % 8:
-                            # realignment, but not after a zero length (X.691 11.9.3.3)
+                            # realignment, after a zero length too with ALIGN_ZERO_LEN
                             GEN.extend( ASN1CodecPER.encode_pad() )
                         ASN1CodecPER._off[-1] += ldet
                     GEN.append( (T_BYTES, buf, ldet) )
