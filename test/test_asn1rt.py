@@ -3014,6 +3014,17 @@ def test_ber_seq_ext():
         _ber_dec_err(V, buf)
 
 
+def test_ber_set_ext():
+    # unknown extensions in SET (#119), repeated SET component (#117)
+    Mod = _load_ber_mod()
+    ExtSet = Mod['ExtSet']
+    assert( _ber_dec(ExtSet, '3103850100') == {'_ext_205': b'\x00'} )
+    assert( _ber_dec(ExtSet, '3106810101850100') == {'a': b'\x01', '_ext_205': b'\x00'} )
+    assert( _ber_dec(ExtSet, '31808501008601000000') == {'_ext_205': b'\x00', '_ext_206': b'\x00'} )
+    _ber_dec_err(ExtSet, '3106810101810102')
+    _ber_dec_err(ExtSet, '3106850100850101')
+
+
 def test_perf_asn1rt():
     
     _load_rt_base()

@@ -2362,6 +2362,9 @@ Specific attributes:
             if (cl, tval) in self._cont_tags:
                 # select the component
                 path = self._cont_tags[(cl, tval)]
+                if (path[0] if isinstance(path, list) else path) in sval:
+                    raise(ASN1BERDecodeErr('{0}: invalid repeated component, {1!r}'\
+                          .format(self.fullname(), (cl, tval))))
                 if isinstance(path, list):
                     # select untagged component(s)
                     Comp = [self._cont[path[0]]]
@@ -2401,6 +2404,9 @@ Specific attributes:
             elif self._ext is not None:
                 logger.info('SET._decode_ber_cont_ws: %s, unknown extension tag %r' % (self.fullname(), (cl, tval)))
                 ident = '_ext_%i%i%i' % (cl, pc, tval)
+                if ident in sval:
+                    raise(ASN1BERDecodeErr('{0}: invalid repeated component, {1!r}'\
+                          .format(self.fullname(), (cl, tval))))
                 if pc == 1:
                     # constructed object
                     val = ASN1CodecBER.scan_tlv_ws(char, comp_tlv)
@@ -2408,7 +2414,7 @@ Specific attributes:
                                          Buf('V', val=val, bl=8*len(val), rep=REPR_HEX))) )
                 elif lval >= 0:
                     # primitive object
-                    char._cur = comp_tlv[6][0]
+                    char._cur, char._len_bit = comp_tlv[6][0], comp_tlv[6][1]
                     Val = Buf('V', bl=8*lval, rep=REPR_HEX)
                     Val._from_char(char)
                     val = Val.to_bytes()
@@ -2446,6 +2452,9 @@ Specific attributes:
             cl, pc, tval, lval = comp_tlv[0:4]
             if (cl, tval) in self._cont_tags:
                 path = self._cont_tags[(cl, tval)]
+                if (path[0] if isinstance(path, list) else path) in sval:
+                    raise(ASN1BERDecodeErr('{0}: invalid repeated component, {1!r}'\
+                          .format(self.fullname(), (cl, tval))))
                 if isinstance(path, list):
                     # select untagged component(s)
                     Comp = [self._cont[path[0]]]
@@ -2483,12 +2492,15 @@ Specific attributes:
             elif self._ext is not None:
                 logger.info('SET._decode_ber_cont: %s, unknown extension tag %r' % (self.fullname(), (cl, tval)))
                 ident = '_ext_%i%i%i' % (cl, pc, tval)
+                if ident in sval:
+                    raise(ASN1BERDecodeErr('{0}: invalid repeated component, {1!r}'\
+                          .format(self.fullname(), (cl, tval))))
                 if pc == 1:
                     # constructed object
                     val = ASN1CodecBER.scan_tlv(char, comp_tlv)
                 elif lval >= 0:
                     # primitive object
-                    char._cur = comp_tlv[6][0]
+                    char._cur, char._len_bit = comp_tlv[4][0], comp_tlv[4][1]
                     val = char.get_bytes(8*lval)
                 else:
                     raise(ASN1BERDecodeErr('{0}: invalid SEQUENCE extended tag and length, {1!r}, {2!r}'\

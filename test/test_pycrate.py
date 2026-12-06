@@ -247,6 +247,7 @@ class TestPycrate(unittest.TestCase):
         test_tag_explicit()
         test_ber_scan_tlv()
         test_ber_seq_ext()
+        test_ber_set_ext()
         test_rrc3g()
         test_lteran()
         test_nrran()
