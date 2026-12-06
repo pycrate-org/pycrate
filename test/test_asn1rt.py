@@ -3307,6 +3307,7 @@ SN ::= SEQUENCE { n NULL, b BOOLEAN }
 SE ::= SEQUENCE { }
 Old ::= SEQUENCE { a INTEGER, ... }
 New ::= SEQUENCE { a INTEGER, ..., b INTEGER OPTIONAL }
+SD ::= SEQUENCE { a INTEGER DEFAULT 5 }
 END''', 'Test-Asn1rt-Oer')
     return GLOBAL.MOD['Test-Asn1rt-Oer']
 
@@ -3349,6 +3350,25 @@ def test_oer_unk_ext():
     Mod['New'].set_val({'a': 1, 'b': 2})
     assert( Mod['New'].to_oer() == buf )
     _oer_rt(Mod['Old'], {'a': 1, '_ext_0': b'\x01\x02'}, buf)
+
+
+def test_oer_default():
+    # OER encoding does not modify the value provided (#189)
+    Mod = _load_oer_mod()
+    SD = Mod['SD']
+    for meth in ('to_oer', 'to_oer_ws'):
+        val = {'a': 5}
+        assert( getattr(SD, meth)(val) == b'\x00' )
+        assert( val == {'a': 5} )
+    # recursive type: a component equal to its DEFAULT value is absent at
+    # every level (X.696 16.2.2 preambles 80 80 40, then d)
+    sys.path.insert(0, '')
+    from test import test_asn1rt_rec_mod
+    DList = GLOBAL.MOD['Test-Asn1rt-Rec']['DList']
+    for meth in ('to_oer', 'to_oer_ws', 'to_coer', 'to_coer_ws'):
+        val = {'next': {'next': {'d': 7}, 'd': 5}}
+        assert( getattr(DList, meth)(val) == unhexlify('80804007') )
+        assert( val == {'next': {'next': {'d': 7}, 'd': 5}} )
 
 
 def test_perf_asn1rt():
