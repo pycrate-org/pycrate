@@ -2828,10 +2828,10 @@ class ASN1Obj(object):
             #
             if path[0] == 'val':
                 path = path[1:]
-            if path[0] in ('root', 'ext') and GLOBAL.COMP['NS']['setdisp']:
+            if path[:1] in (['root'], ['ext']) and GLOBAL.COMP['NS']['setdisp']:
                 assert( len(path) >= 2 )
                 if path_cur:
-                    path_full = path_root[:1-len(path_cur)] + path[2:]
+                    path_full = path_root[:len(path_root)+1-len(path_cur)] + path[2:]
                 else:
                     path_full = path_root + path[2:]
                 # keep track of the domain and index of the value within the
@@ -2840,7 +2840,7 @@ class ASN1Obj(object):
                                                      len(path)-2) )
             else:
                 if path_cur:
-                    path_full = path_root[:1-len(path_cur)] + path
+                    path_full = path_root[:len(path_root)+1-len(path_cur)] + path
                 else:
                     path_full = path_root + path
             param_loc['ref'].append( path_full )
