@@ -812,6 +812,43 @@ class _CONSTRUCT(ASN1Obj):
     
     # this class implements the methods that are common to SEQ and SET
     
+    def _from_open_late(self, val, codec):
+        # OPEN components with a table constraint referencing a component
+        # following them (X.682 10.10) are left undecoded by their decoder:
+        # they are decoded here, once all components of self are decoded
+        # BER does not require this, as tags select the objects
+        for ident, Comp in self._cont.items():
+            if Comp.TYPE != TYPE_OPEN or ident not in val \
+            or not getattr(Comp, '_dec_late', False):
+                continue
+            Comp._dec_late = False
+            _par = Comp._parent
+            Comp._parent = self
+            obj_type, Obj = Comp._get_tab_obj()
+            if obj_type == CLASET_MULT:
+                Obj = Obj[0]
+            elif obj_type != CLASET_UNIQ:
+                Obj = None
+            raw = val[ident][1]
+            if Obj is None:
+                if codec == 'jer':
+                    Comp._from_jval_unk(raw)
+            else:
+                if codec == 'jer':
+                    Obj._from_jval(raw)
+                elif codec == 'oer':
+                    Obj.from_oer(raw)
+                elif ASN1CodecPER.ALIGNED:
+                    Obj.from_aper(raw)
+                else:
+                    Obj.from_uper(raw)
+                if Obj._typeref is not None:
+                    Comp._val = (Obj._typeref.called[1], Obj._val)
+                else:
+                    Comp._val = (Obj.TYPE, Obj._val)
+            Comp._parent = _par
+            val[ident] = Comp._val
+    
     def _is_def_val(self, ident):
         # check if the value of the component ident is its DEFAULT value
         Comp = self._cont[ident]
@@ -1034,6 +1071,7 @@ class _CONSTRUCT(ASN1Obj):
                         val['_ext_%r' % i] = buf
                     GEN.extend(_gen)
         #
+        self._from_open_late(val, 'per')
         self._val    = val
         self._struct = Envelope(self._name, GEN=tuple(GEN))
         return
@@ -1128,6 +1166,7 @@ class _CONSTRUCT(ASN1Obj):
                         # unknown extension
                         val['_ext_%r' % i] = ASN1CodecPER.decode_unconst_open(char)
         #
+        self._from_open_late(val, 'per')
         self._val = val
         return
     
@@ -1448,6 +1487,7 @@ class _CONSTRUCT(ASN1Obj):
             if val_cp:
                 for ident, comp_val in val_cp.items():
                     sval['_ext_%s' % ident] = comp_val
+            self._from_open_late(sval, 'jer')
             self._val = sval
             try:
                 self._safechk_val(sval, rec=False)
@@ -1829,6 +1869,7 @@ class _CONSTRUCT(ASN1Obj):
                     else:
                         # unknown extension
                         val['_ext_%r' % i] = ASN1CodecOER.decode_open_type(char)
+        self._from_open_late(val, 'oer')
         self._val = val
         return
     
@@ -1933,6 +1974,7 @@ class _CONSTRUCT(ASN1Obj):
                         val['_ext_%r' % i] = val_bytes
                         GEN.append(_struct)
         
+        self._from_open_late(val, 'oer')
         self._val    = val
         self._struct = Envelope(self._name, GEN=tuple(GEN))
         return
