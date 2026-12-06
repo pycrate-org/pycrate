@@ -3526,6 +3526,13 @@ class ASN1Obj(object):
                     raise(ASN1ProcTextErr('{0}: more than 2 extension markers'\
                           .format(self.fullname())))
                 comp_t = comp[3:].strip()
+                if comp_t[:1] == '!':
+                    # X.680 53.4: ExceptionSpec, ignored
+                    if not comp_t[1:].strip():
+                        raise(ASN1ProcTextErr(
+                              '{0}: missing exception identification, {1}'\
+                              .format(self.fullname(), comp)))
+                    comp_t = ''
             #
             # 4) get group of options
             elif not extgroup and self._ext is not None and not ext_end and \
