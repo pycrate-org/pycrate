@@ -260,6 +260,7 @@ class TestPycrate(unittest.TestCase):
         test_ber_explicit_single()
         test_ber_choice_parent()
         test_ber_bool_len()
+        test_ber_int_minimal()
         test_rrc3g()
         test_lteran()
         test_nrran()

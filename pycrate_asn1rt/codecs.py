@@ -1061,6 +1061,13 @@ class ASN1CodecBER(ASN1Codec):
     # the ASN.1 standard has a max of 126 here, anyway...
     DEC_MAXL = 32
     
+    # make the decoder reject an INTEGER or ENUMERATED value whose contents
+    # octets are not minimal, i.e. start with 9 bits all 0 or all 1
+    # (X.690 8.3.2)
+    # DEC_INT_STRICT = False makes the decoder accept them, as some equipments
+    # emit fixed-width integers
+    DEC_INT_STRICT = True
+    
     # force the encoder to use the long format of the length if ENC_LLONG > 0
     # then provides the maximum value between ENC_LLONG and the minimum of bytes 
     # required for encoding the length

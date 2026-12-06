@@ -311,6 +311,13 @@ Single value: Python bool
 # INTEGER and REAL
 #------------------------------------------------------------------------------#
 
+def _chk_ber_int_len(Obj, val, vbnd):
+    # the encoding shall be minimal (X.690 8.3.2, 8.4)
+    if ASN1CodecBER.DEC_INT_STRICT and vbnd[1] - vbnd[0] != 8*int_bytelen(val):
+        raise(ASN1BERDecodeErr('{0}: invalid non-minimal encoding, {1!r}'\
+              .format(Obj.fullname(), val)))
+
+
 class INT(ASN1Obj):
     __doc__ = """
 ASN.1 basic type INTEGER object
@@ -544,6 +551,7 @@ Specific attribute:
         V = Int('V', bl=vbnd[1]-vbnd[0])
         V._from_char(char)
         self._val = V()
+        _chk_ber_int_len(self, self._val, vbnd)
         return V
     
     def _decode_ber_cont(self, char, vbnd):
@@ -555,6 +563,7 @@ Specific attribute:
                   .format(self.fullname(), vbnd[1]-vbnd[0])))
         char._cur, char._len_bit = vbnd[0], vbnd[1]
         self._val = char.get_int(vbnd[1]-vbnd[0])
+        _chk_ber_int_len(self, self._val, vbnd)
     
     def _encode_ber_cont_ws(self):
         if isinstance(self._val, str_types):
@@ -1444,16 +1453,20 @@ Specific attribute:
             raise(ASN1BERDecodeErr('{0}: invalid ENUMERATED constructed structure'\
                   .format(self.fullname())))
         char._cur, char._len_bit = vbnd[0], vbnd[1]
+        if vbnd[1] - vbnd[0] <= 0:
+            raise(ASN1BERDecodeErr('{0}: invalid ENUMERATED length, {1!r}'\
+                  .format(self.fullname(), vbnd[1]-vbnd[0])))
         V = Int('V', bl=vbnd[1]-vbnd[0])
         V._from_char(char)
         val = V()
+        _chk_ber_int_len(self, val, vbnd)
         if val not in self._cont_rev:
             if self._ext is not None:
                 # unknown extension
                 logger.info('ENUM._from_ber_ws: %s, unknown extension value %r' % (self._name, val))
                 self._val = '_ext_%r' % val
             else:
-                raise(ASN1BERDecodeErr('{0}: invalid ENUMERATED value, %r'\
+                raise(ASN1BERDecodeErr('{0}: invalid ENUMERATED value, {1!r}'\
                       .format(self.fullname(), val)))
         else:
             self._val = self._cont_rev[val]
@@ -1463,15 +1476,19 @@ Specific attribute:
         if not isinstance(vbnd, tuple):
             raise(ASN1BERDecodeErr('{0}: invalid ENUMERATED constructed structure'\
                   .format(self.fullname())))
+        if vbnd[1] - vbnd[0] <= 0:
+            raise(ASN1BERDecodeErr('{0}: invalid ENUMERATED length, {1!r}'\
+                  .format(self.fullname(), vbnd[1]-vbnd[0])))
         char._cur, char._len_bit = vbnd[0], vbnd[1]
         val = char.get_int(vbnd[1]-vbnd[0])
+        _chk_ber_int_len(self, val, vbnd)
         if val not in self._cont_rev:
             if self._ext is not None:
                 # unknown extension
                 logger.info('ENUM._from_ber_ws: %s, unknown extension value %r' % (self._name, val))
                 self._val = '_ext_%r' % val
             else:
-                raise(ASN1BERDecodeErr('{0}: invalid ENUMERATED value, %r'\
+                raise(ASN1BERDecodeErr('{0}: invalid ENUMERATED value, {1!r}'\
                       .format(self.fullname(), val)))
         else:
             self._val = self._cont_rev[val]
