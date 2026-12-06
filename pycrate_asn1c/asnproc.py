@@ -731,6 +731,146 @@ def _unbalanced_decl(declared):
     return declared.count('{') < declared.count('}')
 
 
+_RE_ASSIGN_TOK = re.compile(
+    r'("(?:[^"]|"")*"|\'[^\']*\'[BH]?)|(::=)|([{(\[])|([})\]])|(:)|([^\s{}()\[\]:"\']+)')
+_RE_ASSIGN_IDENT = re.compile(r'[a-zA-Z][a-zA-Z0-9\-]*$')
+
+def _tok_assign_line(l):
+    # returns the list of top-level tokens (type, text, offset) of the line,
+    # type being: s(tring), a(ssignment), w(ord), ":", or an opening bracket
+    # for a whole group between brackets
+    toks, depth = [], 0
+    for m in _RE_ASSIGN_TOK.finditer(l):
+        cstr, assign, opn, clo, colon, word = m.groups()
+        if opn:
+            if depth == 0:
+                toks.append( (opn, opn, m.start()) )
+            depth += 1
+        elif clo:
+            if depth:
+                depth -= 1
+            else:
+                toks.append( ('w', clo, m.start()) )
+        elif depth == 0:
+            if cstr:
+                toks.append( ('s', cstr, m.start()) )
+            elif assign:
+                toks.append( ('a', assign, m.start()) )
+            elif colon:
+                toks.append( (':', colon, m.start()) )
+            else:
+                toks.append( ('w', word, m.start()) )
+    return toks
+
+def _skip_assign_type(toks, i):
+    # returns the index of the token following the type starting at index i,
+    # or None
+    tok = lambda j: toks[j][:2] if j < len(toks) else (None, None)
+    if tok(i)[0] == '[':
+        # tag
+        i += 1
+        if tok(i) in (('w', 'IMPLICIT'), ('w', 'EXPLICIT')):
+            i += 1
+    typ, word = tok(i)
+    if typ != 'w':
+        return None
+    nxt = tok(i+1)
+    if word in ('SEQUENCE', 'SET'):
+        i += 1
+        if tok(i) == ('w', 'SIZE'):
+            i += 1
+        if tok(i)[0] == '(':
+            i += 1
+        if tok(i) == ('w', 'OF'):
+            i += 1
+            if tok(i)[0] == 'w' and tok(i)[1][0:1].islower() and tok(i+1)[0] in ('w', '['):
+                # named item
+                i += 1
+            return _skip_assign_type(toks, i)
+        elif tok(i)[0] != '{':
+            return None
+        i += 1
+    elif word in ('CHOICE', 'ENUMERATED', 'CLASS'):
+        if nxt[0] != '{':
+            return None
+        i += 2
+        if word == 'CLASS' and tok(i) == ('w', 'WITH') and tok(i+1) == ('w', 'SYNTAX') \
+        and tok(i+2)[0] == '{':
+            i += 3
+    elif word == 'INSTANCE' and nxt == ('w', 'OF'):
+        return _skip_assign_type(toks, i+2)
+    elif word == 'ANY' and nxt == ('w', 'DEFINED') and tok(i+2) == ('w', 'BY'):
+        i += 4
+    elif nxt == ('w', '<'):
+        # selection type
+        return _skip_assign_type(toks, i+2)
+    else:
+        if (word in ('BIT', 'OCTET', 'CHARACTER') and nxt == ('w', 'STRING')) or \
+        (word, nxt) in (('OBJECT', ('w', 'IDENTIFIER')), ('EMBEDDED', ('w', 'PDV'))):
+            i += 1
+        elif not _RE_ASSIGN_IDENT.match(word.replace('.&', '-').replace('.', '-')):
+            return None
+        i += 1
+        if tok(i)[0] == '{':
+            # named numbers / bits, or actual parameters
+            i += 1
+    while tok(i)[0] == '(':
+        # constraints
+        i += 1
+    return i
+
+def _skip_assign_value(toks, i):
+    # returns the index of the token following the value (or set reference)
+    # starting at index i, or None
+    tok = lambda j: toks[j][:2] if j < len(toks) else (None, None)
+    typ, word = tok(i)
+    if typ in ('{', 's'):
+        return i + 1
+    elif typ != 'w':
+        return None
+    if word[0:1].isupper():
+        # value of an open type, Type : Value
+        j = _skip_assign_type(toks, i)
+        if j is not None and tok(j)[0] == ':':
+            return _skip_assign_value(toks, j+1)
+    i += 1
+    if tok(i)[0] == '{' and _RE_ASSIGN_IDENT.match(word):
+        # actual parameters
+        i += 1
+    if tok(i)[0] == ':':
+        # value of a CHOICE, identifier : Value
+        return _skip_assign_value(toks, i+1)
+    return i
+
+def _split_assign_line(l):
+    # splits a line with several assignments before the left part of each
+    # following assignment: the type or value defined by an assignment is
+    # skipped according to the left part of this assignment
+    toks = _tok_assign_line(l)
+    assigns = [i for i, t in enumerate(toks) if t[0] == 'a']
+    if len(assigns) < 2:
+        return [l]
+    ret, start, decl = [], 0, toks[:assigns[0]]
+    for a, a_next in zip(assigns, assigns[1:]):
+        if not decl or decl[0][0] != 'w' or decl[0][1][0:1].isupper() and \
+        not [t for t in decl[1:] if t[0] != '{']:
+            # type or class assignment, or left part on the previous lines
+            end = _skip_assign_type(toks, a+1)
+            if end is None and (not decl or decl[0][0] != 'w'):
+                end = _skip_assign_value(toks, a+1)
+        else:
+            # value, value set, object or object set assignment
+            end = _skip_assign_value(toks, a+1)
+        if end is None or not a+1 < end < a_next or toks[end][0] != 'w' \
+        or not _RE_ASSIGN_IDENT.match(toks[end][1]):
+            raise(ASN1ProcTextErr('several assignments on a single line, unable to '\
+                  'split them, {0}'.format(l.strip())))
+        ret.append( l[start:toks[end][2]] )
+        start, decl = toks[end][2], toks[end:a_next]
+    ret.append( l[start:] )
+    return ret
+
+
 def module_extract_assign(lines):
     """
     Consumes the lines to find a 1st assignment "::=".
@@ -747,6 +887,11 @@ def module_extract_assign(lines):
     # TODO: the way assignments are extracted, scanning for ::=, is bad...
     # e.g. in case an "::=" character string is defined somewhere, 
     # it will break this processing
+    #
+    # X.680 12.1.4: several assignments can be on a single line,
+    # split them into one line each
+    if any([l.count('::=') > 1 for l in lines]):
+        lines[:] = sum([_split_assign_line(l) for l in lines], [])
     #
     content, entered, Obj = [], False, None
     line_num = 0
