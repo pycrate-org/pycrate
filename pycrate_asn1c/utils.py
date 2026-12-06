@@ -857,6 +857,10 @@ def extract_set(text=''):
     # between { and } or not
     innerset = 0
     #
+    # state that says if we are inside a parenthesized set of elements,
+    # between ( and ) or not (X.680 50.5)
+    parenth = 0
+    #
     # go char by char
     for char in text:
         value.append(char)
@@ -874,7 +878,11 @@ def extract_set(text=''):
                     if innerset < 0:
                         raise(ASN1Err('extract_set, invalid number of closing curlybrackets'\
                               .format(text)))
-                if innerset == 0:
+                if char == '(':
+                    parenth += 1
+                elif char == ')' and parenth:
+                    parenth -= 1
+                if innerset == 0 and parenth == 0:
                     if char == '|':
                         valgrp.append( ''.join(value[:-1]).strip() )
                         value = []

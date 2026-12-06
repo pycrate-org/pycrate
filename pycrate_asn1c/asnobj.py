@@ -343,6 +343,22 @@ the following attributes of typeref are "inherited":
   declared
 """
 
+def _flatten_parenth_union(elts):
+    # replaces each element which is a parenthesized union of elements, e.g. 
+    # "(1..3 | 5)", with the elements of the union
+    ret = []
+    for elt in elts:
+        rest, inner = extract_parenth(elt)
+        if inner is not None and not rest and inner[:1] != '{':
+            inner_val = extract_set(inner)
+            if inner_val['ext'] is None and \
+            not any(['^' in e or 'EXCEPT' in e for e in inner_val['root']]):
+                ret.extend(_flatten_parenth_union(inner_val['root']))
+                continue
+        ret.append(elt)
+    return ret
+
+
 class ASN1Obj(object):
     __doc__ = """
     ASN1Obj is the parent class for all ASN.1 objects (type, value, set, class, 
@@ -4094,6 +4110,11 @@ class ASN1Obj(object):
             return text
         const = {'text': text_const}
         m = SYNT_RE_CONST_DISPATCH.match(text_const)
+        if m is None and text_const[:1] == '(':
+            # parenthesized union of WITH COMPONENTS constraints (X.680 50.1)
+            m = SYNT_RE_CONST_DISPATCH.match(text_const.lstrip('( '))
+            if m is not None and not m.group(4):
+                m = None
         if m is None:
             if not text_const:
                 raise(ASN1ProcTextErr('{0}: invalid empty constraint'\
@@ -6063,6 +6084,10 @@ class ASN1Obj(object):
         # 1) split the textual values
         try:
             text_val = extract_set(text)
+            # X.680 50.1 NOTE 3: parenthesized unions of elements
+            text_val['root'] = _flatten_parenth_union(text_val['root'])
+            if text_val['ext'] is not None:
+                text_val['ext'] = _flatten_parenth_union(text_val['ext'])
         except ASN1Err as err:
             raise(ASN1ProcTextErr('{0}: {1}'.format(self.fullname(), err)))
         #
