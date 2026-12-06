@@ -206,3 +206,14 @@ END''').M
         self.assertEqual(m.s._val, 'a  b')
         self.assertEqual(m.t._val, 'twolines')
         self.assertEqual(sorted(m.T._const_alpha.root), ['"', 'a', 'b'])
+
+    def test_class_field_named_as_type(self):
+        # issue 78: a class field may share its name with a type
+        _compile('''EricssonMAP DEFINITIONS ::= BEGIN
+MAP-EXTENSION ::= CLASS { &ExtensionType }
+ExtensionSet MAP-EXTENSION ::= { { &ExtensionType ExtensionType } }
+ExtensionType ::= CHOICE { one INTEGER }
+END''')
+        for t in ('T ::= T', 'T ::= U\nU ::= T'):
+            self.assertTrue(_compile_fails(
+                'M DEFINITIONS ::= BEGIN\n%s\nEND' % t))
