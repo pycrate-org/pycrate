@@ -317,6 +317,10 @@ def typeref_to_defin(Obj):
             assert()
 
 
+# general constraints (X.682 8.1), which are not subtype constraints
+_CONST_GENERAL = (CONST_TABLE, CONST_CONTAINING, CONST_ENCODE_BY, CONST_CONSTRAIN_BY)
+
+
 class PycrateGenerator(_Generator):
     """
     PycrateGenerator generates Python source code to be loaded into the pycrate
@@ -650,6 +654,17 @@ class PycrateGenerator(_Generator):
         # alphabet constraint
         Consts_alpha = [C for C in Obj.get_const() if C['type'] == CONST_ALPHABET]
         if Consts_alpha:
+            # as for the size, a constraint serially applied after an extensible
+            # permitted alphabet makes it not extensible (X.691 B.3, A17)
+            Consts_sub = [C for C in Obj.get_const() if C['type'] not in _CONST_GENERAL]
+            i = len(Consts_sub) - 1
+            while i > 0 and Consts_sub[i].get('inter'):
+                i -= 1
+            for C in Consts_sub[:i]:
+                if C['type'] == CONST_ALPHABET and C['ext'] is not None:
+                    Cne = dict(C)
+                    Cne['ext'] = None
+                    Consts_alpha[[id(Ca) for Ca in Consts_alpha].index(id(C))] = Cne
             Salpha = reduce_setdicts(Consts_alpha)
             self.wrl('{0}._const_alpha = {1}'.format(Obj._pyname, set_to_defin(Salpha, Obj, self)))
     
@@ -794,15 +809,34 @@ class PycrateGenerator(_Generator):
     #--------------------------------------------------------------------------#
     
     def gen_const_sz(self, Obj):
-        # if no local size constraint, just return
-        if not [C for C in Obj._const if C['type'] == CONST_SIZE]:
+        # if no local size constraint, and no local constraint changing the
+        # extensibility of an inherited size constraint, just return
+        if not Obj._const:
             return
+        if not [C for C in Obj._const if C['type'] == CONST_SIZE]:
+            try:
+                Consts_size = [C for C in Obj.get_const() if C['type'] == CONST_SIZE]
+            except Exception:
+                return
+            if not [C for C in Consts_size if C['ext'] is not None]:
+                return
+        else:
+            Consts_size = [C for C in Obj.get_const() if C['type'] == CONST_SIZE]
+        # the extensibility of a constrained type depends solely on the last
+        # constraint serially applied (X.680 50.11, X.691 10.3.20)
+        last = Obj._const[-1]
+        for i, C in enumerate(Consts_size):
+            if C['ext'] is not None:
+                C = dict(C)
+                C['ext'] = None
+                Consts_size[i] = C
         # size constraint: reducing all size constraint to a single one
-        Consts_size = [C for C in Obj.get_const() if C['type'] == CONST_SIZE]
         if Consts_size:
             # size is a set of INTEGER values
             SzProxy = INT()
             Ssz = reduce_setdicts(Consts_size)
+            if last['type'] == CONST_SIZE and last['ext'] is not None:
+                Ssz = ASN1Set({'root': Ssz.root, 'ext': last['ext']})
             # SIZE has always an lb of 0 for range, even if they are defined as (MIN..XYZ)
             for rr in Ssz._rr:
                 if rr.lb is None:
