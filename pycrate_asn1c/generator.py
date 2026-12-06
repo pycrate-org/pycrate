@@ -824,7 +824,20 @@ class PycrateGenerator(_Generator):
             Consts_size = [C for C in Obj.get_const() if C['type'] == CONST_SIZE]
         # the extensibility of a constrained type depends solely on the last
         # constraint serially applied (X.680 50.11, X.691 10.3.20)
-        last = Obj._const[-1]
+        # (operands of an intersection being parts of a single constraint)
+        # WNG: X.691 10.3.20 NOTE 1 states that a final constraint which is not
+        # PER-visible makes the type not extensible, whereas the NOTE of X.680
+        # 50.11, which it refers to, states that a general constraint (X.682:
+        # user-defined, table and contents constraints) does not affect the
+        # extensibility of the parent type: the latter is applied here
+        Consts_loc = [C for C in Obj._const if C['type'] not in _CONST_GENERAL]
+        if not Consts_loc:
+            return
+        i = len(Consts_loc) - 1
+        while i > 0 and Consts_loc[i].get('inter'):
+            i -= 1
+        last = [C for C in Consts_loc[i:] if C['type'] == CONST_SIZE and \
+                                             C['ext'] is not None]
         for i, C in enumerate(Consts_size):
             if C['ext'] is not None:
                 C = dict(C)
@@ -835,8 +848,8 @@ class PycrateGenerator(_Generator):
             # size is a set of INTEGER values
             SzProxy = INT()
             Ssz = reduce_setdicts(Consts_size)
-            if last['type'] == CONST_SIZE and last['ext'] is not None:
-                Ssz = ASN1Set({'root': Ssz.root, 'ext': last['ext']})
+            if last:
+                Ssz = ASN1Set({'root': Ssz.root, 'ext': last[-1]['ext']})
             # SIZE has always an lb of 0 for range, even if they are defined as (MIN..XYZ)
             for rr in Ssz._rr:
                 if rr.lb is None:

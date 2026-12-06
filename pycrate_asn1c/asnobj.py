@@ -4233,12 +4233,32 @@ class ASN1Obj(object):
             rest = rest[m.end():].lstrip()
         elif rest[0:1] == '^':
             # intersection with a 2nd constraint
-            self._parse_const('(%s)' % rest[1:].lstrip())
+            self._parse_const_inter(const_index, rest[1:].lstrip())
             # this is a hack, and this is bad
             rest = ''
         if rest:
             raise(ASN1ProcTextErr('{0}: remaining text for SIZE constraint, {1}'\
                  .format(self.fullname(), rest)))
+    
+    def _parse_const_inter(self, const_index, text):
+        # parses the constraint(s) intersected with the one at const_index
+        ext = False
+        coma_off = search_top_lvl_sep(text, ',')
+        if coma_off and text[coma_off[-1]+1:].strip() == '...':
+            # an extension marker at the outer level of the intersection makes
+            # the whole constraint extensible (X.680 50.4)
+            text = text[:coma_off[-1]].rstrip()
+            ext = True
+        cont_len = len(self._const)
+        self._parse_const('(%s)' % text)
+        for const in self._const[cont_len:]:
+            # keep track that this constraint is intersected with the previous one,
+            # so that they are handled as a single constraint
+            const['inter'] = True
+        if ext:
+            for const in self._const[const_index:]:
+                if 'ext' in const and const['ext'] is None:
+                    const['ext'] = []
     
     def _parse_const_alphabet(self, const):
         const_index = len(self._const)
@@ -4302,7 +4322,7 @@ class ASN1Obj(object):
             rest = rest[m.end():].lstrip()
         elif rest[0:1] == '^':
             # intersection with a 2nd constraint
-            self._parse_const('(%s)' % rest[1:].lstrip())
+            self._parse_const_inter(const_index, rest[1:].lstrip())
             # this is a hack, and this is bad
             rest = ''
         if rest:
