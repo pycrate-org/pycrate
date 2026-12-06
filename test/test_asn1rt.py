@@ -1035,7 +1035,7 @@ def _test_rt_base():
     assert( Rea01._val == (856323, 10, 210) )
     # jer
     if _with_json:
-        assert( Rea01._to_jval() == {'base10Value': '856323e210'} )
+        assert( Rea01.to_jer() == '{\n "base10Value": 856323e210\n}' )
         Rea01.from_jer('{"base10Value": "856323E210"}')
         assert( Rea01._val == (856323, 10, 210) )
     #
@@ -1072,8 +1072,10 @@ def _test_rt_base():
     assert( Rea01._val == (1929, 2, -47) )
     # jer
     if _with_json:
-        # we are losing some precision here
-        assert( Rea01._to_jval() == {'base10Value': '1.3706369372812333e-11'} )
+        # exact decimal expansion of 1929 * 2**-47
+        assert( Rea01.to_jer() == '%ie-47' % (1929 * 5**47) )
+        Rea01.from_jer(Rea01.to_jer())
+        assert( Rea01._val == (1929, 2, -47) )
         Rea01.from_jer( '{"base10Value": "1.3706369372812333e-11"}' )
         assert( Rea01._val == (13706369372812333, 10, -27) )
     # OER/COER
@@ -2255,10 +2257,54 @@ def test_real():
         # JER float with a fractional part
         Rea01.from_jer('0.375')
         assert( Rea01._val == (3, 2, -3) )
-        # JER value of the smallest subnormal double, with a mantissa that
-        # does not fit a double
+        # JER value of a mantissa that does not fit a double, as an exact
+        # JSON number (#163)
         Rea01.set_val(((1<<52) + 1, 2, -1126))
-        assert( Rea01._to_jval() == {'base10Value': '4.9406564584124654e-324'} )
+        assert( Rea01.to_jer() == '%ie-1126' % (((1<<52) + 1) * 5**1126) )
+        Rea01.from_jer(Rea01.to_jer())
+        assert( Rea01._val == ((1<<52) + 1, 2, -1126) )
+        # JSON numbers for base 2 and base 10 values (#163)
+        for val, jer in (((3, 2, 4), '48'), ((3, 2, -3), '375e-3'),
+                         ((5, 10, 0), '{\n "base10Value": 5e0\n}'),
+                         ((25, 10, -1), '{\n "base10Value": 25e-1\n}')):
+            Rea01.set_val(val)
+            assert( Rea01.to_jer() == jer )
+        Rea01.from_jer('{"base10Value": 25e-1}')
+        assert( Rea01._val == (25, 10, -1) )
+        Rea01.from_jer('-0.375')
+        assert( Rea01._val == (-3, 2, -3) )
+        # the value 0 is a JSON number whatever its base (X.697 23.1.2)
+        for val in ((0, 10, 0), (0, 2, 0), (0, 2, -4), (0, 10, 3)):
+            Rea01.set_val(val)
+            assert( Rea01.to_jer() == '0' )
+        # any JSON number denoting 0 is decoded, also within the JSON object
+        for jer in ('0', '0e0', '0E5', '0e-4', '0.0', '{"base10Value": 0}',
+                    '{"base10Value": 0.0}', '{"base10Value": 0e0}'):
+            Rea01.from_jer(jer)
+            assert( Rea01._val == (0, 2, 0) )
+        # everything emitted is decoded
+        for val in ((1, 2, -1), (-3, 2, -2), (250, 10, -1), (-5, 10, 3), (1, 2, -1074),
+                    (0, None, -1), (1, None, None), (-1, None, None), (0, None, None)):
+            Rea01.set_val(val)
+            Rea01.from_jer(Rea01.to_jer())
+            assert( Rea01._val == val )
+        # a JSON boolean is not a number
+        for jer in ('true', '{"base10Value": false}'):
+            try:
+                Rea01.from_jer(jer)
+            except ASN1JERDecodeErr:
+                pass
+            else:
+                assert()
+        # a character string is never emitted as a JSON number
+        Mod = GLOBAL.MOD['Test-Asn1rt']
+        Utf01 = Mod['U8s01']
+        for val in ('\x00jer-number:12e5', '12e5', '"12e5"'):
+            Utf01.set_val(val)
+            jer = Utf01.to_jer()
+            assert( jer[:1] == jer[-1:] == '"' )
+            Utf01.from_jer(jer)
+            assert( Utf01._val == val )
 
 
 def test_rt_ext_align():
