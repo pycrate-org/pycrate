@@ -197,7 +197,9 @@ def value_to_defin(v, Obj=None, Gen=None, ind=None):
                     # get the typeref object defined in v, and use it to define the ObjVal value
                     ObjValTr = v[ObjVal._typeref.ced_path[0]]
                     for p in ObjVal._typeref.ced_path[1:]:
-                        ObjValTr = ObjValTr.get_cont()[p]
+                        # X.681 9.8: chain of object fields (object values)
+                        ObjValTr = ObjValTr[p] if isinstance(ObjValTr, (dict, ASN1Dict)) \
+                                   else ObjValTr.get_cont()[p]
                     r.append('({0}, {1})'.format(repr(name), value_to_defin(value, ObjValTr, Gen)))
                 else:
                     r.append('({0}, {1})'.format(repr(name), value_to_defin(value, ObjVal, Gen)))
@@ -206,8 +208,10 @@ def value_to_defin(v, Obj=None, Gen=None, ind=None):
                     # get the typeref object defined in v, and use it to define the ObjVal value
                     ObjValTr = v[ObjVal._typeref.ced_path[0]]
                     for p in ObjVal._typeref.ced_path[1:]:
-                        ObjValTr = ObjValTr.get_cont()[p]
-                    r.append('({0}, {1})'.format(repr(name), set_to_defin(value, ObjValTr, Gen)))
+                        # X.681 9.8: chain of object fields (object values)
+                        ObjValTr = ObjValTr[p] if isinstance(ObjValTr, (dict, ASN1Dict)) \
+                                   else ObjValTr.get_cont()[p]
+                    r.append('({0}, {1})'.format(repr(name), set_to_defin(ASN1Set(value), ObjValTr, Gen)))
                 else:
                     r.append('({0}, {1})'.format(repr(name), set_to_defin(ASN1Set(value), ObjVal, Gen)))
             else:
