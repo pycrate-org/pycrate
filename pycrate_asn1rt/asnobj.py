@@ -1477,22 +1477,26 @@ class ASN1Obj(Element):
         if self._param:
             raise(ASN1ObjErr('Parameterized object cannot be used for decoding'))
         ASN1CodecPER.ALIGNED = True
+        off_lvl = len(ASN1CodecPER._off)
         ASN1CodecPER._off.append(0)
-        if isinstance(buf, bytes_types):
-            char = Charpy(buf)
-        else:
-            char = buf
-            assert( char.len_bit() % 8 == 0 )
-        self._from_per(char)
-        if ASN1CodecPER._off[-1] == 0:
-            # char was not consumed at all (all decoded values were implicit)
-            # hence a null byte must be consumed
-            # (completion bits are not checked, as when realigning)
-            char.get_bytes(8)
-        elif ASN1CodecPER._off[-1] % 8:
-            # realignement required for outer decoding
-            char.forward(8 - (ASN1CodecPER._off[-1]%8))
-        del ASN1CodecPER._off[-1]
+        try:
+            if isinstance(buf, bytes_types):
+                char = Charpy(buf)
+            else:
+                char = buf
+                assert( char.len_bit() % 8 == 0 )
+            self._from_per(char)
+            if ASN1CodecPER._off[-1] == 0:
+                # char was not consumed at all (all decoded values were implicit)
+                # hence a null byte must be consumed
+                # (completion bits are not checked, as when realigning)
+                char.get_bytes(8)
+            elif ASN1CodecPER._off[-1] % 8:
+                # realignement required for outer decoding
+                char.forward(8 - (ASN1CodecPER._off[-1]%8))
+        finally:
+            # restore the APER offset stack, also when the encoding or decoding fails
+            del ASN1CodecPER._off[off_lvl:]
         if self._SAFE_BND:
             self._safechk_bnd(self._val)
     
@@ -1503,11 +1507,15 @@ class ASN1Obj(Element):
         if val is not None:
             self.set_val(val)
         if self._val is not None:
+            off_lvl = len(ASN1CodecPER._off)
             ASN1CodecPER._off.append(0)
-            ret = pack_val(*self._to_per())[0]
-            if not ret:
-                ret = b'\0'
-            del ASN1CodecPER._off[-1]
+            try:
+                ret = pack_val(*self._to_per())[0]
+                if not ret:
+                    ret = b'\0'
+            finally:
+                # restore the APER offset stack, also when the encoding or decoding fails
+                del ASN1CodecPER._off[off_lvl:]
             return ret
         else:
             return None
@@ -1569,26 +1577,30 @@ class ASN1Obj(Element):
         if self._param:
             raise(ASN1ObjErr('Parameterized object cannot be used for decoding'))
         ASN1CodecPER.ALIGNED = True
+        off_lvl = len(ASN1CodecPER._off)
         ASN1CodecPER._off.append(0)
-        if isinstance(buf, bytes_types):
-            char = Charpy(buf)
-        else:
-            char = buf
-            assert( char.len_bit() % 8 == 0 )
-        self._from_per_ws(char)
-        if ASN1CodecPER._off[-1] == 0:
-            # char was not consumed at all (all decoded values were implicit)
-            # hence a null byte must be consumed
-            # (completion bits are not checked, as when realigning)
-            pad = Uint('P', val=0, bl=8, rep=REPR_BIN)
-            pad._from_char(char)
-            self._struct.append(pad)
-        elif ASN1CodecPER._off[-1] % 8:
-            # realignement required for outer decoding
-            pad = Uint('P', val=0, bl=(8 - (ASN1CodecPER._off[-1]%8)), rep=REPR_BIN)
-            pad._from_char(char)
-            self._struct.append(pad)
-        del ASN1CodecPER._off[-1]
+        try:
+            if isinstance(buf, bytes_types):
+                char = Charpy(buf)
+            else:
+                char = buf
+                assert( char.len_bit() % 8 == 0 )
+            self._from_per_ws(char)
+            if ASN1CodecPER._off[-1] == 0:
+                # char was not consumed at all (all decoded values were implicit)
+                # hence a null byte must be consumed
+                # (completion bits are not checked, as when realigning)
+                pad = Uint('P', val=0, bl=8, rep=REPR_BIN)
+                pad._from_char(char)
+                self._struct.append(pad)
+            elif ASN1CodecPER._off[-1] % 8:
+                # realignement required for outer decoding
+                pad = Uint('P', val=0, bl=(8 - (ASN1CodecPER._off[-1]%8)), rep=REPR_BIN)
+                pad._from_char(char)
+                self._struct.append(pad)
+        finally:
+            # restore the APER offset stack, also when the encoding or decoding fails
+            del ASN1CodecPER._off[off_lvl:]
         if self._SAFE_BND:
             self._safechk_bnd(self._val)
     
@@ -1599,13 +1611,17 @@ class ASN1Obj(Element):
         if val is not None:
             self.set_val(val)
         if self._val is not None:
+            off_lvl = len(ASN1CodecPER._off)
             ASN1CodecPER._off.append(0)
-            _struct = self._to_per_ws()
-            if ASN1CodecPER._off[-1] == 0:
-                _struct.append( Uint('P', val=0, bl=8, rep=REPR_BIN) )
-            elif ASN1CodecPER._off[-1] % 8:
-                _struct.append( Uint('P', val=0, bl=(8-(ASN1CodecPER._off[-1]%8)), rep=REPR_BIN) )
-            del ASN1CodecPER._off[-1]
+            try:
+                _struct = self._to_per_ws()
+                if ASN1CodecPER._off[-1] == 0:
+                    _struct.append( Uint('P', val=0, bl=8, rep=REPR_BIN) )
+                elif ASN1CodecPER._off[-1] % 8:
+                    _struct.append( Uint('P', val=0, bl=(8-(ASN1CodecPER._off[-1]%8)), rep=REPR_BIN) )
+            finally:
+                # restore the APER offset stack, also when the encoding or decoding fails
+                del ASN1CodecPER._off[off_lvl:]
             return _struct.to_bytes()
         else:
             return None

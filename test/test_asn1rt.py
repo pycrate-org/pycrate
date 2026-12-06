@@ -2439,6 +2439,18 @@ END''')
         assert( S._val['b'] == 3 and S._val.get('c', True) is True )
 
 
+def test_per_aper_off_restore():
+    # a failed APER decoding must not leave entries in the codec offset stack
+    from pycrate_asn1rt.codecs import ASN1CodecPER
+    lvl = len(ASN1CodecPER._off)
+    for meth in ('from_aper', 'from_aper_ws'):
+        try:
+            getattr(INT(name='I'), meth)(b'')
+        except Exception:
+            pass
+        assert( len(ASN1CodecPER._off) == lvl )
+
+
 pkts_rrc3g = tuple(map(unhexlify, (
     # PagingType1 (PCCH)
     '4455c803999055c601b95855aa06b09e',
