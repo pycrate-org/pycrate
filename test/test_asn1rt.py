@@ -1992,22 +1992,24 @@ def _test_rt_base():
     # Cho01 ::= CHOICE { --check test_asn1rt_mod.asn file-- }
     Cho01 = Mod['Cho01']
     Cho01.from_asn1('int: 2000')
+    # the root alternatives are indexed in the canonical order of their tags
+    # (X.691 23.2): boo, enu, int
     # encoding
-    assert( Cho01.to_aper() == Cho01.to_aper_ws() == b' \x02\x07\xcf' )
-    assert( Cho01.to_uper() == Cho01.to_uper_ws() == b' @\xf9\xe0' )
+    assert( Cho01.to_aper() == Cho01.to_aper_ws() == b'@\x02\x07\xcf' )
+    assert( Cho01.to_uper() == Cho01.to_uper_ws() == b'@@\xf9\xe0' )
     assert( Cho01.to_ber() == Cho01.to_ber_ws() == b'\xaa\x07\x7fP\x04\x02\x02\x07\xd0' )
     assert( Cho01.to_cer() == Cho01.to_cer_ws() == b'\xaa\x80\x7fP\x80\x02\x02\x07\xd0\x00\x00\x00\x00' )
     assert( Cho01.to_der() == Cho01.to_der_ws() == b'\xaa\x07\x7fP\x04\x02\x02\x07\xd0' )
     assert( Cho01.to_oer() == Cho01.to_oer_ws() == b'\x8a\x02\x07\xd0' )
     assert( Cho01.to_coer() == Cho01.to_coer_ws() == b'\x8a\x02\x07\xd0' )
     # decoding
-    Cho01.from_aper(b' \x02\x07\xcf')
+    Cho01.from_aper(b'@\x02\x07\xcf')
     assert( Cho01._val == ('int', 2000) )
-    Cho01.from_aper_ws(b' \x02\x07\xcf')
+    Cho01.from_aper_ws(b'@\x02\x07\xcf')
     assert( Cho01._val == ('int', 2000) )
-    Cho01.from_uper(b' @\xf9\xe0')
+    Cho01.from_uper(b'@@\xf9\xe0')
     assert( Cho01._val == ('int', 2000) )
-    Cho01.from_uper_ws(b' @\xf9\xe0')
+    Cho01.from_uper_ws(b'@@\xf9\xe0')
     assert( Cho01._val == ('int', 2000) )
     Cho01.from_ber(b'\xaa\x07\x7fP\x04\x02\x02\x07\xd0')
     assert( Cho01._val == ('int', 2000) )
@@ -2545,6 +2547,54 @@ END''')
         assert( St._val == val )
         St.from_aper(aper)
         assert( St._val == val )
+
+
+def test_per_choice_canon():
+    # PER CHOICE indexes follow the canonical order of the root alternatives'
+    # tags (X.691 23.2), an untagged CHOICE being ordered by the smallest tag
+    # of its root alternatives (X.680 8.6)
+    Mod = _compile_mod('''Test-Per-ChoiceCanon DEFINITIONS IMPLICIT TAGS ::= BEGIN
+Inner ::= CHOICE { p [PRIVATE 0] BOOLEAN, a [APPLICATION 7] BOOLEAN }
+Outer2 ::= CHOICE { c [5] BOOLEAN, inner Inner }
+CE ::= CHOICE { x [APPLICATION 9] BOOLEAN, ..., y [APPLICATION 1] BOOLEAN }
+S4 ::= SET { c CE, z [APPLICATION 5] BOOLEAN }
+END''')
+    Outer2 = Mod.Outer2
+    for val, buf in (
+        (('c', True), b'\xc0'),
+        (('inner', ('a', True)), b'\x20'),
+        (('inner', ('p', True)), b'\x60')):
+        Outer2.set_val(val)
+        for enc in ('uper', 'aper'):
+            assert( getattr(Outer2, 'to_' + enc)() == getattr(Outer2, 'to_' + enc + '_ws')() == buf )
+            getattr(Outer2, 'from_' + enc)(buf)
+            assert( Outer2._val == val )
+            getattr(Outer2, 'from_' + enc + '_ws')(buf)
+            assert( Outer2._val == val )
+    S4 = Mod.S4
+    assert( S4._root_canon == ['z', 'c'] )
+    S4.set_val({'c': ('x', True), 'z': False})
+    assert( S4.to_uper() == b'\x20' )
+    # ASN1CodecPER.CHOICE_IDX_TEXTUAL indexes the root alternatives in their
+    # textual order instead, which only changes the index within a CHOICE
+    assert( ASN1CodecPER.CHOICE_IDX_TEXTUAL is False )
+    ASN1CodecPER.CHOICE_IDX_TEXTUAL = True
+    try:
+        for val, buf in (
+            (('c', True), b'\x40'),
+            (('inner', ('a', True)), b'\xe0'),
+            (('inner', ('p', True)), b'\xa0')):
+            Outer2.set_val(val)
+            for enc in ('uper', 'aper'):
+                assert( getattr(Outer2, 'to_' + enc)() == getattr(Outer2, 'to_' + enc + '_ws')() == buf )
+                getattr(Outer2, 'from_' + enc)(buf)
+                assert( Outer2._val == val )
+                getattr(Outer2, 'from_' + enc + '_ws')(buf)
+                assert( Outer2._val == val )
+        S4.set_val({'c': ('x', True), 'z': False})
+        assert( S4.to_uper() == b'\x20' )
+    finally:
+        ASN1CodecPER.CHOICE_IDX_TEXTUAL = False
 
 
 pkts_rrc3g = tuple(map(unhexlify, (

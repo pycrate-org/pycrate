@@ -48,6 +48,14 @@ class ASN1CodecPER(ASN1Codec):
     
     ALIGNED = False # True: aligned PER (APER), False: unaligned PER (UPER)
     
+    # the index of a CHOICE root alternative follows the canonical order of
+    # the alternatives' tags (X.691 23.2: "taking the alternatives in the
+    # canonical order specified in Rec. ITU-T X.680 | ISO/IEC 8824-1, 8.6");
+    # enabling this uses their textual (definition) order instead, as
+    # Erlang/OTP asn1 and the former versions of pycrate do: both differ only
+    # for a CHOICE whose root alternatives are not defined in tag order
+    CHOICE_IDX_TEXTUAL = False
+    
     # canonicity is used to decide wether to encode default values or not in 
     # constructed object
     CANONICAL = True

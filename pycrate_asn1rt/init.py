@@ -254,6 +254,15 @@ def init_modules(*args, **kwargs):
         elif Obj.TYPE == TYPE_CHOICE:
             # set an ASN1Dict of tags: objects for the content
             Obj._cont_tags = get_cont_tags_dict(Obj)
+            # PER indexes the root alternatives in the canonical order of
+            # their tags (X.691 23.2)
+            try:
+                Obj._root_canon = get_cont_tags_canon(Obj)
+            except Exception:
+                logger.warning('init_modules: %s, unable to order the root alternatives '\
+                               'by tag, PER encodes the CHOICE with their textual order'\
+                               % Obj.fullname())
+                Obj._root_canon = Obj._root
         elif Obj.TYPE == TYPE_SET:
             # set an ASN1Dict of tags: objects for the content
             Obj._cont_tags = get_cont_tags_dict(Obj)
@@ -421,6 +430,22 @@ def get_cont_tags_dict(Obj):
     return tagd
 
 
+def get_choice_root_tag_min(Obj):
+    """
+    returns the smallest tag of the root alternatives of the CHOICE Obj
+    """
+    tags = []
+    for ident in Obj._root:
+        Comp = Obj._cont[ident]
+        if Comp._tagc:
+            tags.append(Comp._tagc[0])
+        elif Comp.TYPE == TYPE_CHOICE:
+            tags.append(get_choice_root_tag_min(Comp))
+        else:
+            assert()
+    return min(tags)
+
+
 def get_cont_tags_canon(Obj):
     """
     returns the list of components in the canonical order of their tags
@@ -431,9 +456,9 @@ def get_cont_tags_canon(Obj):
         if not Comp._tagc:
             # untagged component
             if Comp.TYPE == TYPE_CHOICE:
-                cho_tags = get_cont_tags_dict(Comp)
-                # use the "lowest" tag of the dict to order it
-                cho_tag = sorted(cho_tags.keys())[0]
+                # use the "lowest" tag of the root alternatives to order it
+                # (X.680 8.6)
+                cho_tag = get_choice_root_tag_min(Comp)
                 if cho_tag in tagcan:
                     assert()
                 tagcan[cho_tag] = ident
