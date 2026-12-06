@@ -441,8 +441,25 @@ class ASN1Obj(object):
     
     # ASN.1 types supporting the definition of range of values
     # WNG: for _String types, only ascii characters are supported
-    _RANGE_TYPE_STR = (TYPE_STR_IA5, TYPE_STR_PRINT, TYPE_STR_VIS)
+    _RANGE_TYPE_STR = ASN1Range._TYPE_STR
     _RANGE_TYPE     = (TYPE_INT, TYPE_REAL) + _RANGE_TYPE_STR
+    # smallest and greatest characters of string types supporting ranges
+    _RANGE_STR_MINMAX = {
+        TYPE_STR_IA5    : ('\x00', '\x7f'),
+        TYPE_STR_PRINT  : (' ', 'z'),
+        TYPE_STR_VIS    : (' ', '~'),
+        TYPE_STR_ISO646 : (' ', '~'),
+        TYPE_STR_NUM    : (' ', '9'),
+        TYPE_STR_BMP    : ('\x00', '\uffff'),
+        TYPE_STR_UNIV   : ('\x00', '\U0010ffff'),
+        }
+    # characters of the string types which are not a contiguous range, in
+    # their canonical order (X.680 43.5 and 43.6)
+    _RANGE_STR_ALPHA = {
+        TYPE_STR_NUM    : ' 0123456789',
+        TYPE_STR_PRINT  : ' \'()+,-./0123456789:=?' \
+                          'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz',
+        }
     
     
     # the following keywords are used to identify all ASN.1 object attributes
@@ -4278,7 +4295,21 @@ class ASN1Obj(object):
             if isinstance(v, ASN1Ref):
                 ind_map[i] = len(ret)
                 ret.append(v)
-            elif isinstance(v, ASN1Range) or len(v) == 1:
+            elif isinstance(v, ASN1Range):
+                if self._type in self._RANGE_STR_ALPHA and \
+                isinstance(v.lb, str_types) and isinstance(v.ub, str_types):
+                    # X.680 43.5, 43.6 and 51.4.4: the range goes over the
+                    # canonical order of the characters of the type, which
+                    # are not contiguous code points
+                    chars = [c for c in self._RANGE_STR_ALPHA[self._type] \
+                             if v.lb <= c <= v.ub]
+                    if not chars:
+                        raise(ASN1ProcTextErr('{0}: no {1} character in range {2!r}'\
+                              .format(self.fullname(), self._type, v)))
+                    ret.extend(chars)
+                else:
+                    ret.append(v)
+            elif len(v) == 1:
                 ret.append(v)
             else:
                 ret.extend(v)
@@ -6276,7 +6307,10 @@ class ASN1Obj(object):
                 ub_incl = True
             self.select_set(_path_cur(), ra)
             # set value to boundaries
-            if self._type not in (TYPE_INT, TYPE_REAL) or text_lb != 'MIN':
+            if self._type in ASN1Range._TYPE_STR and text_lb == 'MIN':
+                # X.680 51.4.2, MIN: smallest char of the parent alphabet
+                ra.lb = self._RANGE_STR_MINMAX[self._type][0]
+            elif self._type not in (TYPE_INT, TYPE_REAL) or text_lb != 'MIN':
                 # keeps None for lb for TYPE_INT, MINUS-INFINITY for TYPE_REAL
                 _path_ext(['lb'])
                 rest = self.parse_value(text_lb)
@@ -6284,7 +6318,10 @@ class ASN1Obj(object):
                 if rest:
                     raise(ASN1ProcTextErr('{0}: invalid range lower bound, {1}'\
                           .format(self.fullname(), text_lb)))
-            if self._type not in (TYPE_INT, TYPE_REAL) or text_ub != 'MAX':
+            if self._type in ASN1Range._TYPE_STR and text_ub == 'MAX':
+                ra.ub = self._RANGE_STR_MINMAX[self._type][1]
+                text = ''
+            elif self._type not in (TYPE_INT, TYPE_REAL) or text_ub != 'MAX':
                 # keeps None for ub for TYPE_INT, PLUS-INFINITY for TYPE_REAL
                 _path_ext(['ub'])
                 text = self.parse_value(text_ub)
@@ -6300,11 +6337,15 @@ class ASN1Obj(object):
             else:
                 if not lb_incl:
                     # increment lower bound
-                    if ra.lb is not None:
+                    if isinstance(ra.lb, str_types):
+                        ra.lb = chr(ord(ra.lb) + 1)
+                    elif ra.lb is not None:
                         ra.lb += 1
                 if not ub_incl:
                     # decrement higher bound
-                    if ra.ub is not None:
+                    if isinstance(ra.ub, str_types):
+                        ra.ub = chr(ord(ra.ub) - 1)
+                    elif ra.ub is not None:
                         ra.ub -= 1
         else:
             text = self.parse_value(text)

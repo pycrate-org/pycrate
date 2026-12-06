@@ -53,7 +53,8 @@ class ASN1Range(object):
     When type is TYPE_INT or TYPE_STR_*, lb_incl and ub_incl shall always be True
     """
     
-    _TYPE_STR = (TYPE_STR_IA5, TYPE_STR_PRINT, TYPE_STR_VIS)
+    _TYPE_STR = (TYPE_STR_IA5, TYPE_STR_PRINT, TYPE_STR_VIS, TYPE_STR_NUM,
+                 TYPE_STR_ISO646, TYPE_STR_BMP, TYPE_STR_UNIV)
     _TYPE     = (TYPE_INT, TYPE_REAL) + _TYPE_STR
     
     # methods for emulating a dictionnary
