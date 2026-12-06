@@ -660,6 +660,56 @@ def test_nas_cag_info():
     assert( o.to_bytes() == unhexlify(buf) )
 
 
+def test_5gsid_suci_sba():
+    # TS 29.503 annex C SBA representation of SUCI, and NAI SUCI values
+    from pycrate_mobile.TS24501_IE import FGSIDSUPI
+    outp = 32*'11' + 'aabbcc' + 8*'22'
+    o = FGSIDSUPI()
+    o.from_sba('0-001-01-0-1-3-' + outp)
+    assert( o.to_sba() == 'suci-0-001-01-0-1-3-' + outp )
+    assert( o.to_bytes() == unhexlify('0100f110f0ff0103' + outp) )
+    o = FGSIDSUPI()
+    o.from_sba('suci-0-001-01-0-0-0-0123')
+    assert( o.to_sba() == 'suci-0-001-01-0-0-0-0123' )
+    assert( o.to_bytes() == unhexlify('0100f110f0ff00001032') )
+    # TS 23.003, 28.2: a 2-digit MNC is prefixed with a zero in the realm only,
+    # it keeps its 0xF filler in the PLMN identity (TS 24.008, 10.5.1.3)
+    nai = 'type0.rid0.schid0.userid0123@5gc.mnc001.mcc001.3gppnetwork.org'
+    assert( o.to_nai() == nai )
+    o = FGSIDSUPI()
+    o.from_nai(nai)
+    assert( o.to_bytes() == unhexlify('0100f110f0ff00001032') )
+    o.from_nai(nai, mnc_len=3)
+    assert( o.to_bytes() == unhexlify('01001100f0ff00001032') )
+    assert( o.to_nai() == nai )
+    # MCC 208 / MNC 69: PLMN identity 02 f8 96
+    buf = unhexlify('0102f8962143000021436587')
+    o = FGSID()
+    o.from_bytes(buf)
+    typ, dec = o.decode()
+    assert( dec == 'type0.rid1234.schid0.userid12345678@5gc.mnc069.mcc208.3gppnetwork.org' )
+    o = FGSID()
+    o.encode(typ, dec)
+    assert( o.to_bytes() == buf )
+    # MCC 310 / MNC 012, listed with 3 digits in MNC_dict: PLMN identity 13 20 10
+    buf = unhexlify('01132010f0ff00001032')
+    o = FGSID()
+    o.from_bytes(buf)
+    typ, dec = o.decode()
+    assert( dec == 'type0.rid0.schid0.userid0123@5gc.mnc012.mcc310.3gppnetwork.org' )
+    o = FGSID()
+    o.encode(typ, dec)
+    assert( o.to_bytes() == buf )
+    o = FGSIDSUPI()
+    o.from_nai('type1.rid0.schid1.hnkey0.ecckey%s.cipaabbcc.mac%s@example.org'
+               % (32*'11', 8*'22'))
+    nai = o['Value'].get_alt()
+    assert( nai.to_sba() == 'suci-1-example.org-0-1-0-' + outp )
+    val = nai.get_val_d()
+    nai.set_val(val)
+    assert( nai.get_val_d() == val )
+
+
 def test_perf_mobile():
     
     print('[+] NAS MO decoding and re-encoding')
