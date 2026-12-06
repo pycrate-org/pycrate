@@ -277,6 +277,7 @@ class TestPycrate(unittest.TestCase):
         test_real_range()
         test_real_range_minmax()
         test_ber_real_invalid()
+        test_set_val_invalid()
         test_rrc3g()
         test_lteran()
         test_nrran()
