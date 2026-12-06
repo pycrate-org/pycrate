@@ -179,3 +179,8 @@ class TestPFCPRegressions(unittest.TestCase):
     def test_usage_report_session_report_req_mand(self):
         # issue #241: TS 29.244 table 7.5.8.3-1, mandatory IEs of the Usage Report
         self.assertEqual(sorted(P.UsageReportSessionReportReq().MAND), [63, 81, 104])
+
+    def test_header_message_priority_labels(self):
+        # issue #242: TS 29.244 7.2.2.4.1, 0 is the highest priority
+        mp = [x for x in P.PFCPHdr._GEN if x._name == 'MPSel'][0]._GEN[1]['MsgPriority']
+        self.assertEqual(mp._dic, {0: 'highest priority', 15: 'lowest priority'})
