@@ -637,3 +637,50 @@ Use ::= Sub{1}
 END''').M
         m.Use.set_val({'a': 1, 'b': True})
         self.assertEqual(m.Use.to_ber(), bytes.fromhex('a3068001018101ff'))
+
+    def test_table_relative_at_within_choice(self):
+        # issue 67: X.682 10.10 b), "@." starts from the innermost enclosing
+        # SEQUENCE or SET, not from a CHOICE; each additional "." goes one up
+        m = _gen('''Nested DEFINITIONS AUTOMATIC TAGS ::= BEGIN
+C ::= CLASS { &id INTEGER UNIQUE, &Type }
+E C ::= { { &id 7, &Type INTEGER } | { &id 8, &Type BOOLEAN } }
+X ::= SEQUENCE { id C.&id ({E}), p CHOICE { specific C.&Type ({E}{@.id}), all NULL } }
+Y ::= SEQUENCE { id C.&id ({E}), s SEQUENCE { v C.&Type ({E}{@..id}) } }
+END''').Nested
+        m.X.set_val({'id': 8, 'p': ('specific', ('BOOLEAN', True))})
+        buf = m.X.to_ber()
+        m.X.from_ber(buf)
+        self.assertEqual(m.X.get_val(), {'id': 8, 'p': ('specific', ('BOOLEAN', True))})
+        # the example of X.682 10.10: each additional "." goes up by one level,
+        # which can be a SEQUENCE OF
+        hdr = '''M DEFINITIONS AUTOMATIC TAGS ::= BEGIN
+ERROR ::= CLASS { &id INTEGER UNIQUE, &severity INTEGER, &Type }
+Errors ERROR ::= { { &id 1, &severity 3, &Type BOOLEAN } |
+                   { &id 2, &severity 4, &Type INTEGER (0..255) } }
+'''
+        n = _gen(hdr + '''ErrorMessage ::= SEQUENCE {
+    severity       ERROR.&severity({Errors}),
+    parameters     SEQUENCE OF SEQUENCE {
+         errorId ERROR.&id({Errors}),
+         data      SEQUENCE OF SEQUENCE {
+              value   ERROR.&Type({Errors}{@...errorId}),
+              text VisibleString}}}
+END''').M
+        val = {'severity': 3, 'parameters': [
+            {'errorId': 1, 'data': [{'value': ('BOOLEAN', True), 'text': 'a'}]},
+            {'errorId': 2, 'data': [{'value': ('INTEGER', 65), 'text': 'b'},
+                                    {'value': ('INTEGER', 66), 'text': 'c'}]}]}
+        # X.691: all lengths and unconstrained integers on 1 octet, open types
+        # 80, 41 and 42, characters on 7 bits
+        buf = bytes.fromhex('010302010101018001c20204040282038805080718')
+        self.assertEqual(n.ErrorMessage.to_uper(val), buf)
+        n.ErrorMessage.from_uper(buf)
+        self.assertEqual(n.ErrorMessage.get_val(), val)
+        # the SEQUENCE OF has no component, and there is no level above L
+        for at in ('@..errorId', '@....errorId'):
+            self.assertTrue(_compile_fails(hdr + '''L ::= SEQUENCE {
+ errorId ERROR.&id({Errors}),
+ l SEQUENCE OF SEQUENCE { value ERROR.&Type({Errors}{%s}) } }
+END''' % at), at)
+        self.assertEqual(m.X._cont['p']._cont['specific']._const_tab_at, ('..', '..', 'id'))
+        self.assertEqual(m.Y._cont['s']._cont['v']._const_tab_at, ('..', '..', 'id'))

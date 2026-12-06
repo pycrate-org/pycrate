@@ -4354,10 +4354,26 @@ class ASN1Obj(object):
             at_name = at_name[1:].split('.')
             # ensure the chain of at_name items matches with the content
             if at_name[0] == '':
-                # path starting with . is relative
-                const['at'] = ['..'] + at_name[1:]
-                parent = self._parent
+                # path starting with . is relative (X.682 10.10 b): it starts
+                # from the innermost textually enclosing SET or SEQUENCE, going
+                # upwards by one level (SET, SET OF, SEQUENCE, SEQUENCE OF or
+                # CHOICE) for each additional "."
                 at_name = at_name[1:]
+                lvl, parent = 1, self._parent
+                while parent is not None and parent._type not in (TYPE_SEQ, TYPE_SET):
+                    lvl += 1
+                    parent = parent._parent
+                while at_name[:1] == [''] and parent is not None:
+                    del at_name[0]
+                    lvl += 1
+                    parent = parent._parent
+                if parent is None or \
+                parent._type not in (TYPE_SEQ, TYPE_SET, TYPE_CHOICE):
+                    # X.682 10.8
+                    raise(ASN1ProcTextErr(
+                          '{0}: invalid parent for table constraint reference, {1}'\
+                          .format(self.fullname(), const['text'])))
+                const['at'] = ['..'] * lvl + at_name
             else:
                 # complete path starting from the root object:
                 # count the number of parent until the root object
