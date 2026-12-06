@@ -262,6 +262,7 @@ class TestPycrate(unittest.TestCase):
         test_ber_bool_len()
         test_ber_int_minimal()
         test_ber_real_constructed()
+        test_ber_str_alpha()
         test_rrc3g()
         test_lteran()
         test_nrran()

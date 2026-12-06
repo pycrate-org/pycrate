@@ -2955,6 +2955,9 @@ BO ::= BOOLEAN
 IN ::= INTEGER
 EN ::= ENUMERATED { zero(0), one(1) }
 RE ::= REAL
+VS ::= VisibleString
+PS ::= PrintableString
+UT ::= UTCTime
 END''', 'Test-Asn1rt-Ber')
     return GLOBAL.MOD['Test-Asn1rt-Ber']
 
@@ -3261,6 +3264,28 @@ def test_ber_real_constructed():
     Mod = _load_ber_mod()
     for buf in ('29020900', '298009000000'):
         _ber_dec_err(Mod['RE'], buf)
+
+
+def test_ber_str_alpha():
+    # character set of restricted character strings (#114)
+    Mod = _load_ber_mod()
+    VS, PS, N, I5 = Mod['VS'], Mod['PS'], Mod['N'], Mod['I5']
+    for Obj, buf in ((VS, '1a011f'), (VS, '1a017f'), (PS, '130140'), (PS, '13012a'),
+                     (N, '120141'), (N, '12012f'), (N, '320604013004012f'), (I5, '160180')):
+        _ber_dec_err(Obj, buf)
+    assert( _ber_dec(VS, '1a0141') == 'A' )
+    assert( _ber_dec(N, '12023120') == '1 ' )
+    assert( _ber_dec(Mod['UT'], '170d3236303130313132303030305a') == ('26', '01', '01', '12', '00', '00', 'Z') )
+    # they are accepted when disabling DEC_STR_STRICT
+    from pycrate_asn1rt.codecs import ASN1CodecBER
+    assert( ASN1CodecBER.DEC_STR_STRICT is True )
+    ASN1CodecBER.DEC_STR_STRICT = False
+    try:
+        for Obj, buf, val in ((VS, '1a011f', '\x1f'), (PS, '130140', '@'), (PS, '13012a', '*'),
+                              (PS, '13015f', '_'), (PS, '130126', '&'), (N, '120141', 'A')):
+            assert( _ber_dec(Obj, buf) == val )
+    finally:
+        ASN1CodecBER.DEC_STR_STRICT = True
 
 
 def test_perf_asn1rt():
