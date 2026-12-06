@@ -2409,6 +2409,22 @@ END''')
             assert( List._val == val )
 
 
+def test_per_set_ext_group():
+    # PER encoding of an extension addition group within a SET
+    Mod = _compile_mod('''Test-Per-SetExtGroup DEFINITIONS AUTOMATIC TAGS ::= BEGIN
+T ::= SET { a BOOLEAN, ..., [[ b INTEGER (0..7) OPTIONAL ]] }
+END''')
+    T = Mod.T
+    val = {'a': True, 'b': 3}
+    for enc, buf in (('uper', b'\xc0\x40\x6c\x00'), ('aper', b'\xc0\x40\x01\xb0')):
+        T.set_val(val)
+        assert( getattr(T, 'to_' + enc)() == getattr(T, 'to_' + enc + '_ws')() == buf )
+        getattr(T, 'from_' + enc)(buf)
+        assert( T._val == val )
+        getattr(T, 'from_' + enc + '_ws')(buf)
+        assert( T._val == val )
+
+
 pkts_rrc3g = tuple(map(unhexlify, (
     # PagingType1 (PCCH)
     '4455c803999055c601b95855aa06b09e',
