@@ -2912,7 +2912,7 @@ class ASN1Obj(object):
                 # just select it
                 ObjOpen = self.select(path[:-1])
                 assert( isinstance(ObjOpen, ASN1Obj) )
-                assert( ObjOpen._type == TYPE_OPEN )
+                assert( ObjOpen._type in (TYPE_OPEN, TYPE_CLASS) )
             #
             # 4) parse the new object
             Obj = ASN1Obj(name=ObjOpen._name, mode=ObjOpen._mode)
