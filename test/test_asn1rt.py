@@ -3466,6 +3466,18 @@ def test_asn1dir_efc_ac_import():
         assert( list(M._cont['algorithmIdentifier']._cont.keys()) == ['algorithm', 'parameters'] )
 
 
+def test_asn1dir_ansi_tcap_rejectproblem():
+    # issue #182: exception identifiers must match the RejectProblem identifiers
+    import os, re
+    from pycrate_asn1dir import TCAP_ANSI
+    path = os.path.join(os.path.dirname(TCAP_ANSI.__file__), 'ANSI_TCAP', 'TCAPPackage.asn')
+    with open(path) as fd:
+        txt = fd.read()
+    names = set(TCAP_ANSI.TCAPPackage.RejectProblem._cont.keys())
+    refs = re.findall(r'RejectProblem:([a-zA-Z0-9-]*Correlation[a-zA-Z0-9-]*)', txt)
+    assert( len(refs) == 3 and all([r in names for r in refs]) )
+
+
 def _load_X509():
     #try:
     #    GLOBAL.clear()
