@@ -34,7 +34,7 @@ import unittest
 
 from pycrate_asn1c.asnproc import GLOBAL, compile_text, generate_modules, \
      PycrateGenerator
-from pycrate_asn1c.err     import ASN1Err
+from pycrate_asn1c.err     import ASN1Err, ASN1NotSuppErr
 from pycrate_asn1rt.err    import ASN1Err as ASN1RtErr
 
 
@@ -840,3 +840,22 @@ C ::= CLASS { &id INTEGER UNIQUE, &Type }
 E C ::= { { &id 7, &Type INTEGER } }
 Late ::= SEQUENCE { value C.&Type ({E}{@.idx}), id C.&id ({E}) }
 END'''))
+
+    def test_param_tagged_actual_diagnostic(self):
+        # issue 129: a tagged actual type for an automatically tagged dummy
+        # reports an error instead of an AssertionError
+        # X.680 25.10 NOTE 1: the automatic tag of the dummy is explicit
+        m = _gen('''P DEFINITIONS AUTOMATIC TAGS ::= BEGIN
+Box{Payload} ::= SEQUENCE { value Payload }
+Use ::= Box{INTEGER}
+END''').P
+        self.assertEqual(m.Use.to_ber({'value': 1}), bytes.fromhex('3005a003020101'))
+        try:
+            _compile('''P DEFINITIONS AUTOMATIC TAGS ::= BEGIN
+Box{Payload} ::= SEQUENCE { value Payload }
+Use ::= Box{[0] INTEGER}
+END''')
+            # WNG: the expected encoding of value 1 would be 3005a003800101
+            self.fail('tagged actual type for a tagged dummy not reported')
+        except ASN1NotSuppErr:
+            pass
