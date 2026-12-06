@@ -449,3 +449,19 @@ END''').Probe
             'M DEFINITIONS ::= BEGIN\n------------------\nU ::= INTEGER -- c -- (0..2)\n'
             's IA5String ::= "a--b"\nEND\n'), ['U', 's'])
         self.assertEqual(GLOBAL.MOD['M']['s']._val, 'a--b')
+
+    def test_serial_size_on_seqof(self):
+        # issue 59: serial extensible SIZE constraints on SEQUENCE OF
+        m = _gen('''M DEFINITIONS AUTOMATIC TAGS ::= BEGIN
+PS ::= SEQUENCE { polygon SO (SIZE(3..16,...)) }
+SO ::= SEQUENCE (SIZE(1..16, ...)) OF CP
+CP ::= SEQUENCE { x CC, y CC }
+CC ::= INTEGER { neg (-32768), pos (32767) } (-32768..32767)
+END''').M
+        v = {'polygon': [{'x': 1, 'y': 2}] * 3}
+        # X.691 20.4, 11.9, 13.2: extension bit 0, length 3 - 3 on 4 bits,
+        # then 3 times 0x8001 and 0x8002 on 16 bits
+        self.assertEqual(m.PS.to_uper(v),
+                         bytes.fromhex('04000c0014000c0014000c0010'))
+        m.PS.from_uper(m.PS.to_uper(v))
+        self.assertEqual(m.PS.get_val(), v)
