@@ -3288,6 +3288,18 @@ def test_ber_str_alpha():
         ASN1CodecBER.DEC_STR_STRICT = True
 
 
+def test_ia5_del():
+    # IA5String includes the DEL character (#115)
+    Mod = _load_ber_mod()
+    I5 = Mod['I5']
+    I5.set_val('A\x7f')
+    assert( I5.to_ber() == unhexlify('1602417f') )
+    assert( _ber_dec(I5, '1602417f') == 'A\x7f' )
+    assert( I5.to_uper() == unhexlify('0283fc') )
+    I5.from_uper(unhexlify('0283fc'))
+    assert( I5._val == 'A\x7f' )
+
+
 def test_perf_asn1rt():
     
     _load_rt_base()
