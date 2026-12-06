@@ -3061,6 +3061,11 @@ class ASN1Obj(object):
             else:
                 # named offset is an integer value
                 self._cont[name] = int(m.group(3))
+        # X.680 19.5 and 22.3: named values / bits must be distinct
+        vals = [v for v in self._cont.values() if v is not None]
+        if len(set(vals)) != len(vals):
+            raise(ASN1ProcTextErr('{0}: duplicated value in {1} named values'\
+                  .format(self.fullname(), self._type)))
         return rest
     
     def _parse_cont_enum(self, text):
@@ -3170,6 +3175,9 @@ class ASN1Obj(object):
         # 1) on the root part
         indused = [self._cont[ident] for ident in self._root if \
                    self._cont[ident] is not None]
+        if len(set(indused)) != len(indused):
+            raise(ASN1ProcTextErr('{0}: duplicated value in ENUMERATED root'\
+                  .format(self.fullname())))
         ind = 0
         while ind in indused:
             ind += 1
@@ -3196,6 +3204,8 @@ class ASN1Obj(object):
                     raise(ASN1ProcTextErr(
                           '{0}: invalid numbering of extension {1}, {2}'\
                           .format(self.fullname(), ident, self._cont[ident])))
+                else:
+                    indused.append(self._cont[ident])
     
     def __parse_cont_enum_reorder(self):
         # reorder the _cont ASN1Dict according to the enum numbering
