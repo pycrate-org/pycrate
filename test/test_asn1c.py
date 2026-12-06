@@ -91,3 +91,12 @@ END''').ExtRef
         for T, enc in ((m.T, '40'), (m.T7, '40'), (m.Tu, '20'), (m.Te, '20')):
             self.assertEqual(T.to_uper(3), bytes.fromhex(enc))
         self.assertEqual(m.Referenced._cont['value']._const_tab._val.ext, [])
+
+    def test_containing_encoded_by_param(self):
+        # issue 179: CONTAINING .. ENCODED BY must restore the parsing path
+        m = _gen('''M DEFINITIONS ::= BEGIN
+P{OBJECT IDENTIFIER:e, INTEGER:n} ::= SEQUENCE {
+ f OCTET STRING (CONTAINING INTEGER ENCODED BY e), g INTEGER (0..n) }
+T ::= P{{1 2 3}, 5}
+END''').M
+        self.assertEqual(m.T._cont['g']._const_val.ub, 5)
