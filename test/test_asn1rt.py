@@ -2728,6 +2728,33 @@ END''')
     assert( Z.to_der() == b'\x30\x03\x80\x01\x43' )
 
 
+def test_per_canon_default():
+    # CANONICAL-PER does not encode components equal to their DEFAULT value,
+    # extension additions included (X.691 19.5), and removes trailing 0 bits of
+    # BIT STRING with named bits (X.691 16.2)
+    from pycrate_asn1rt.codecs import ASN1CodecPER
+    Mod = _compile_mod('''Test-Per-CanonDefault DEFINITIONS AUTOMATIC TAGS ::= BEGIN
+Flags ::= BIT STRING { a(0), b(1), c(2) } (SIZE (0..8))
+Bare ::= SEQUENCE { key BOOLEAN, ..., bare INTEGER (0..255) DEFAULT 9 }
+Root ::= SEQUENCE { key INTEGER (0..7), flags Flags DEFAULT { b } }
+END''')
+    canon = ASN1CodecPER.CANONICAL
+    ASN1CodecPER.CANONICAL = True
+    try:
+        for Obj, val, uper in (
+            (Mod.Bare, {'key': True, 'bare': 9}, b'\x40'),
+            (Mod.Bare, {'key': True, 'bare': 8}, b'\xc0\x40\x42\x00'),
+            (Mod.Root, {'key': 1, 'flags': (2, 3)}, b'\x10'),
+            (Mod.Root, {'key': 1, 'flags': (4, 3)}, b'\x91\x80'),
+            (Mod.Root, {'key': 1, 'flags': (6, 3)}, b'\x92\xc0')):
+            Obj.set_val(val)
+            assert( Obj.to_uper() == uper )
+            Obj.set_val(val)
+            assert( Obj.to_uper_ws() == uper )
+    finally:
+        ASN1CodecPER.CANONICAL = canon
+
+
 pkts_rrc3g = tuple(map(unhexlify, (
     # PagingType1 (PCCH)
     '4455c803999055c601b95855aa06b09e',

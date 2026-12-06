@@ -757,12 +757,6 @@ Specific attributes:
 # SEQUENCE and SET
 #------------------------------------------------------------------------------#
 
-# composite types, for which PER leaves the encoding of a value equal to the
-# DEFAULT one as a sender's option (X.691 3.7.5 and 19.5)
-_PER_COMPOSITE_TYPES = (TYPE_SEQ, TYPE_SEQ_OF, TYPE_SET, TYPE_SET_OF, TYPE_CHOICE,
-                        TYPE_EXT, TYPE_EMB_PDV, TYPE_CHAR_STR)
-
-
 def _norm_abstract_val(Obj, val):
     """returns a normalized version of val, so that two values of Obj that are
     the same abstract value compare equal
@@ -788,6 +782,24 @@ def _norm_abstract_val(Obj, val):
                 m //= 5
                 e5 += 1
         return (m, b, e2, e5)
+    elif Obj.TYPE == TYPE_BIT_STR and Obj._cont:
+        # trailing 0 bits are not significant for a BIT STRING with named
+        # bits (X.680 22.7)
+        if isinstance(val, (set, list)):
+            try:
+                off = [Obj._cont[name] for name in val]
+            except Exception:
+                return val
+            if not off:
+                return (0, 0)
+            moff = max(off)
+            val = (sum([1<<(moff-i) for i in set(off)]), 1+moff)
+        if isinstance(val, tuple) and len(val) == 2 and isinstance(val[0], integer_types):
+            u, bl = val
+            while bl and not u & 1:
+                u >>= 1
+                bl -= 1
+            return (u, bl)
     return val
 
 
@@ -1088,7 +1100,9 @@ class _CONSTRUCT(ASN1Obj):
         if self._ext is not None:
             # check if some extended components are provided
             for k in self._val:
-                if k in self._ext or k[:5] == '_ext_':
+                if k[:5] == '_ext_' or (k in self._ext and \
+                not (ASN1CodecPER.CANONICAL and k not in self._ext_ident and \
+                     self._is_def_val(k))):
                     extended = True
                     break
             if extended:
@@ -1154,7 +1168,10 @@ class _CONSTRUCT(ASN1Obj):
                         _gen_ext.append( (self._ext_group_obj[gid], grp_val) )
                         Bm.append(cnt)
                 else:
-                    if ident in self._val:
+                    # with CANONICAL-PER, an extension addition equal to its
+                    # DEFAULT value is not encoded either (X.691 19.5)
+                    if ident in self._val and not (ASN1CodecPER.CANONICAL and \
+                    self._is_def_val(ident)):
                         # single extension present in the encoding
                         _gen_ext.append( (self._cont[ident], self._val[ident]) )
                         Bm.append(cnt)
@@ -1228,7 +1245,9 @@ class _CONSTRUCT(ASN1Obj):
         if self._ext is not None:
             # check if some extended components are provided
             for k in self._val:
-                if k in self._ext or k[:5] == '_ext_':
+                if k[:5] == '_ext_' or (k in self._ext and \
+                not (ASN1CodecPER.CANONICAL and k not in self._ext_ident and \
+                     self._is_def_val(k))):
                     extended = True
                     break
             if extended:
@@ -1294,7 +1313,10 @@ class _CONSTRUCT(ASN1Obj):
                         _gen_ext.append( (self._ext_group_obj[gid], grp_val) )
                         Bm.append(cnt)
                 else:
-                    if ident in self._val:
+                    # with CANONICAL-PER, an extension addition equal to its
+                    # DEFAULT value is not encoded either (X.691 19.5)
+                    if ident in self._val and not (ASN1CodecPER.CANONICAL and \
+                    self._is_def_val(ident)):
                         # single extension
                         _gen_ext.append( (self._cont[ident], self._val[ident]) )
                         Bm.append(cnt)
