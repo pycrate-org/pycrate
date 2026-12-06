@@ -147,6 +147,13 @@ Specific attributes:
     # conversion between internal value and ASN.1 PER encoding
     ###
     
+    def _per_root(self):
+        # root alternatives in the order of their PER index (X.691 23.2)
+        if ASN1CodecPER.CHOICE_IDX_TEXTUAL:
+            return self._root
+        else:
+            return self._root_canon
+    
     def _from_per_ws(self, char):
         GEN = []
         if self._ext is not None:
@@ -200,7 +207,7 @@ Specific attributes:
             ind, _gen = ASN1CodecPER.decode_intconst_ws(char, self._const_ind, name='I')
             GEN.extend(_gen)
         try:
-            ident = self._root[ind]
+            ident = self._per_root()[ind]
         except IndexError:
             raise(ASN1PERDecodeErr('{0}: invalid CHOICE index, {1!r}'.format(self.fullname(), ind)))
         Cho = self._cont[ident]
@@ -256,7 +263,7 @@ Specific attributes:
             # index decoded as a constrained integer
             ind = ASN1CodecPER.decode_intconst(char, self._const_ind)
         try:
-            ident = self._root[ind]
+            ident = self._per_root()[ind]
         except IndexError:
             raise(ASN1PERDecodeErr('{0}: invalid CHOICE index, {1!r}'.format(self.fullname(), ind)))
         Cho = self._cont[ident]
@@ -277,7 +284,7 @@ Specific attributes:
                 GEN.append( Uint('E', val=0, bl=1) )
                 if ASN1CodecPER.ALIGNED:
                     ASN1CodecPER._off[-1] += 1
-                ind = self._root.index(self._val[0])
+                ind = self._per_root().index(self._val[0])
             else:
                 # extended choice index
                 GEN.append( Uint('E', val=1, bl=1) )
@@ -311,7 +318,7 @@ Specific attributes:
                 self._struct = Envelope(self._name, GEN=tuple(GEN))
                 return self._struct
         else:
-            ind = self._root.index(self._val[0])
+            ind = self._per_root().index(self._val[0])
         # choice index in the root part
         if len(self._root) > 1:
             # choice index encoded as a constrained integer
@@ -331,7 +338,7 @@ Specific attributes:
                 GEN.append( (T_UINT, 0, 1) )
                 if ASN1CodecPER.ALIGNED:
                     ASN1CodecPER._off[-1] += 1
-                ind = self._root.index(self._val[0])
+                ind = self._per_root().index(self._val[0])
             else:
                 # extended choice index
                 GEN.append( (T_UINT, 1, 1) )
@@ -364,7 +371,7 @@ Specific attributes:
                 GEN.extend( ASN1CodecPER.encode_unconst_buf(buf) )
                 return GEN
         else:
-            ind = self._root.index(self._val[0])
+            ind = self._per_root().index(self._val[0])
         # choice index in the root part
         if len(self._root) > 1:
             # choice index encoded as a constrained integer
