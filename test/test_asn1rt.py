@@ -2898,6 +2898,21 @@ END''')
             assert( Obj._val == 'ab' )
 
 
+def test_per_inter_after_pattern():
+    # a constraint intersected after a PATTERN or CONSTRAINED BY constraint is
+    # kept (X.680 I.4.3)
+    Mod = _compile_mod('''Test-Per-InterPattern DEFINITIONS AUTOMATIC TAGS ::= BEGIN
+P  ::= IA5String (PATTERN "x^" ^ SIZE (1..4))
+C  ::= IA5String (CONSTRAINED BY {} ^ SIZE (1..4))
+PS ::= IA5String (SIZE (1..4) ^ PATTERN "x")
+END''')
+    for Obj in (Mod.P, Mod.C, Mod.PS):
+        Obj.set_val('ab')
+        assert( Obj.to_uper() == b'\x70\xe2' )
+        Obj.from_uper(b'\x70\xe2')
+        assert( Obj._val == 'ab' )
+
+
 pkts_rrc3g = tuple(map(unhexlify, (
     # PagingType1 (PCCH)
     '4455c803999055c601b95855aa06b09e',
