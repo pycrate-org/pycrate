@@ -343,3 +343,20 @@ END'''
                 _compile(src % exports)
                 logging.getLogger('pycrate.asn1c').warning('marker')
             self.assertEqual(cm.output, ['WARNING:pycrate.asn1c:marker'], exports)
+
+    def test_external_ref_requires_import(self):
+        # issue 128: X.680 13.16 c) and d), External<X>Reference and IMPORTS
+        src = """Other DEFINITIONS ::= BEGIN
+Payload ::= BOOLEAN
+Request ::= SEQUENCE { flag BOOLEAN }
+val INTEGER ::= 1
+END
+Owner DEFINITIONS ::= BEGIN
+%s
+Qualified ::= Other.Payload
+v INTEGER ::= Other.val
+END"""
+        for clause in ('IMPORTS;', 'IMPORTS Request FROM Other;'):
+            self.assertTrue(_compile_fails(src % clause), clause)
+        for clause in ('', 'IMPORTS Payload, val FROM Other;'):
+            _compile(src % clause)
