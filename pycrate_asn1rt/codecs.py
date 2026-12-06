@@ -65,6 +65,16 @@ class ASN1CodecPER(ASN1Codec):
     # for a CHOICE whose root alternatives are not defined in tag order
     CHOICE_IDX_TEXTUAL = False
     
+    # the characters of a NumericString with a permitted alphabet (FROM) are
+    # encoded with their index in this alphabet (X.691 30.5.4 b): "The first
+    # is assigned the value zero and the next in canonical order is assigned a
+    # value that is one greater", and its NOTE: a NumericString "always
+    # encodes into four bits or less using b)"), as Erlang/OTP asn1 does;
+    # enabling this encodes them, when they take 4 bits, with the values of
+    # the unconstrained NumericString instead (space: 0, "0" to "9": 1 to 10),
+    # as asn1c and the former versions of pycrate do
+    NUMSTR_FROM_LEGACY = False
+    
     # canonicity is used to decide wether to encode default values or not in 
     # constructed object
     CANONICAL = True
