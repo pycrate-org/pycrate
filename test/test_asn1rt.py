@@ -3063,6 +3063,25 @@ def test_ber_str_frag():
         assert( I5._val == 1001*'a' )
 
 
+def test_ber_codec_restore():
+    # CER / DER codec parameters are restored after an error (#149)
+    Obj = INT(name='i')
+    Obj._tagc = [(0, 2)]
+    for meth in ('to_der', 'to_der_ws', 'to_cer', 'to_cer_ws'):
+        try:
+            getattr(Obj, meth)('invalid')
+        except ASN1Err:
+            pass
+        assert( ASN1CodecBER.ENC_TIME_CANON is False )
+        assert( ASN1CodecBER.ENC_LUNDEF is False )
+    for meth in ('from_der', 'from_der_ws', 'from_cer', 'from_cer_ws'):
+        try:
+            getattr(Obj, meth)(b'\x04\x00')
+        except ASN1Err:
+            pass
+        assert( ASN1CodecBER.ENC_TIME_CANON is False )
+
+
 def test_perf_asn1rt():
     
     _load_rt_base()
