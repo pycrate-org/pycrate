@@ -3575,49 +3575,50 @@ class ASN1Obj(object):
         #
         elif self._type == TYPE_SEQ:
             # for SEQUENCE, verifies that all optional successive root components 
-            # have distinct tags
-            prev_tag = None
+            # and the component following them have distinct tags (X.680 25.6.1)
+            run_tags, run_open = None, False
             for ident in self._cont:
-                Comp, err = self._cont[ident], False
-                if Comp.is_opt() or prev_tag is not None:
-                    tag = Comp.get_tag()
+                Comp = self._cont[ident]
+                if Comp.is_opt() or run_tags is not None:
+                    tag, untagged = Comp.get_tag(), False
                     if tag is None:
                         tag = Comp.get_tag_univ()
                     if tag is None:
                         # untagged CHOICE / OPEN / ANY
                         if Comp._type == TYPE_CHOICE:
                             tag = Comp.__choice_expand_tags()
-                        else:
-                            logger.warning('{0}.{1}, untagged OPEN / ANY in SEQUENCE with {2}'\
+                        elif isinstance(Comp._typeref, ASN1RefType) and \
+                        isinstance(Comp._typeref.called, ASN1RefParam):
+                            # a DummyReference is not an open type: its tag
+                            # depends on the actual parameter
+                            pass
+                        elif Comp._type == TYPE_ANY:
+                            # legacy ANY (X.208), not part of X.680
+                            logger.warning('{0}.{1}, untagged ANY in SEQUENCE with {2}'\
                                            .format(GLOBAL.COMP['NS']['mod'], self.fullname(), ident))
-                    #
-                    if prev_tag is not None:
-                        if isinstance(prev_tag, set):
-                            if isinstance(tag, set):
-                                inter = prev_tag.intersection(tag)
-                                if inter:
-                                    err = True
-                            elif isinstance(tag, list):
-                                if tuple(tag) in prev_tag:
-                                    err = True
-                        elif isinstance(prev_tag, list):
-                            if isinstance(tag, set):
-                                inter = tag.intersection(tuple(prev_tag))
-                                if inter:
-                                    err = True
-                            elif isinstance(tag, list):
-                                if tag == prev_tag:
-                                    err = True 
-                        if err:
-                            raise(ASN1ProcTextErr('{0}: duplicate tag in SEQUENCE with {1}, {2!r}'\
-                                  .format(self.fullname(), ident, tag)))
                         else:
-                            prev_tag = tag
+                            untagged = True
+                    if isinstance(tag, set):
+                        tags = tag
+                    elif isinstance(tag, list):
+                        tags = set([tuple(tag)])
                     else:
-                        prev_tag = tag
+                        tags = set()
+                    if run_tags is None:
+                        run_tags = set()
+                    elif run_tags.intersection(tags):
+                        raise(ASN1ProcTextErr('{0}: duplicate tag in SEQUENCE with {1}, {2!r}'\
+                              .format(self.fullname(), ident, tag)))
+                    elif untagged or run_open:
+                        # X.681 14.2 b): an untagged open type has an indeterminate
+                        # tag, which cannot be distinct from the other ones
+                        raise(ASN1ProcTextErr('{0}: untagged OPEN in SEQUENCE '\
+                              'without distinct tags with {1}'.format(self.fullname(), ident)))
+                    run_tags.update(tags)
+                    run_open = run_open or untagged
                 #
                 if not Comp.is_opt():
-                    prev_tag = None
+                    run_tags, run_open = None, False
     
     def __choice_expand_tags(self):
         tag_db = set()
