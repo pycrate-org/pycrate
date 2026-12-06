@@ -264,6 +264,7 @@ class TestPycrate(unittest.TestCase):
         test_ber_real_constructed()
         test_ber_str_alpha()
         test_ia5_del()
+        test_oer_null()
         test_rrc3g()
         test_lteran()
         test_nrran()

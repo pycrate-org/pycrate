@@ -144,7 +144,7 @@ Single value: int 0
         self._from_per(char)
 
     def _from_oer_ws(self, char):
-        self._from_per_ws()
+        self._from_per_ws(char)
 
     def _to_oer(self):
         return self._to_per()
