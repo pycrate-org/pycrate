@@ -39,6 +39,9 @@
 
 from pycrate_csn1.csnobj import *
 
+# p() and q() are defined in tables 11.2.9b.2.a and 11.2.9b.2.b of TS 44.060
+from pycrate_csn1dir.psi3_quater_message_content import trans_p, trans_q
+
 spare_bits = CSN1Bit(name='spare_bits', num=-1)
 Spare_bits = spare_bits
 Spare_Bits = spare_bits
@@ -51,7 +54,8 @@ repeated_utran_fdd_neighbour_cells_struct = CSN1List(name='repeated_utran_fdd_ne
   CSN1Bit(name='fdd_arfcn', bit=14),
   CSN1Bit(name='fdd_indic0'),
   CSN1Bit(name='nr_of_fdd_cells', bit=5),
-  CSN1Bit(name='fdd_cell_information_field', bit=('# unprocessed: (p(NR_OF_FDD_CELLS))', lambda: 0))])
+  #CSN1Bit(name='fdd_cell_information_field', bit=('# unprocessed: (p(NR_OF_FDD_CELLS))', lambda: 0))])
+  CSN1Bit(name='fdd_cell_information_field', bit=([2], trans_p))])
 
 _3g_neighbour_cell_description = CSN1Alt(name='_3g_neighbour_cell_description', alt={
   '0': ('', []),

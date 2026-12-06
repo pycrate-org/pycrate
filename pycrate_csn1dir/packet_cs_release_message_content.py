@@ -47,6 +47,29 @@ from pycrate_csn1dir.egprs_modulation_and_coding_scheme_ie import egprs_modulati
 
 from pycrate_csn1.csnobj import *
 
+# TS 44.060: N is the number of timeslots assigned to the MS in the Global
+# Timeslot description, i.e. the bits set in MS_TIMESLOT_ALLOCATION, or the
+# timeslots provided with a GAMMA_TN value in the description with power
+# control parameters. M is the number of timeslots assigned to the TBF in the
+# TBF_TIMESLOT_ALLOCATION if present, else in the Global Timeslot description.
+# Both are resolved through the CSN1Ref object referring to the Uplink TBF
+# Assignment struct, which is hence not decodable on its own when it has a
+# TBF_TIMESLOT_ALLOCATION or different USF.
+
+def _ts_num(desc):
+    # desc: value of the Timeslot description struct
+    if desc[0] == '0':
+        return bin(desc[1]).count('1')
+    else:
+        return len([gamma for gamma in desc[2:] if gamma[0] == '1'])
+
+def _usf_num(desc, alloc, ts_num=_ts_num):
+    # alloc: value of the TBF_TIMESLOT_ALLOCATION alternative
+    if alloc[0] == '1':
+        return max(0, bin(alloc[1]).count('1') - 1)
+    else:
+        return max(0, ts_num(desc) - 1)
+
 downlink_tbf_assignment_struct = CSN1List(name='downlink_tbf_assignment_struct', list=[
   CSN1Alt(alt={
     '0': ('', []),
@@ -148,13 +171,15 @@ uplink_tbf_assignment_struct = CSN1List(name='uplink_tbf_assignment_struct', lis
   CSN1Alt(alt={
     '0': ('', []),
     '1': ('', [
-    CSN1Bit(name='tbf_timeslot_allocation', bit=('# unprocessed: (N)', lambda: 0))])}),
+    #CSN1Bit(name='tbf_timeslot_allocation', bit=('# unprocessed: (N)', lambda: 0))])}),
+    CSN1Bit(name='tbf_timeslot_allocation', bit=([-1, -1, -1, 1], _ts_num))])}),
   CSN1Alt(alt={
     '0': ('', [
     CSN1Bit(name='usf_allocation', bit=3)]),
     '1': ('', [
     CSN1Bit(name='usf_allocation', bit=3),
-    CSN1Alt(num=('# unprocessed: (M-1)', lambda: 0), alt={
+    #CSN1Alt(num=('# unprocessed: (M-1)', lambda: 0), alt={
+    CSN1Alt(num=(([-1, -1, -1, 1], [-1, 6]), _usf_num), alt={
       '0': ('', []),
       '1': ('', [
       CSN1Bit(name='usf_allocation', bit=3)])})])})])

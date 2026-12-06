@@ -38,6 +38,7 @@ from pycrate_csn1dir.si2quater_rest_octets            import si2quater_rest_octe
 from pycrate_csn1dir.si_13_rest_octets                import si_13_rest_octets
 
 from pycrate_csn1.csnobj import _with_json
+from pycrate_core.utils  import uint_to_bitstr
 
 
 def test_msnetcap():
@@ -779,6 +780,173 @@ def test_csn1dir_mua2_n_pairs():
     assert( char.len_bit() == 0 )
     assert( o.get_val()[7][4] == [['1', 0, [['0'], 1, 9, ['0'], ['0'], ['0'], ['0'], 1, ['0'], ['1', 3, ['1', 1], ['0']]]]] )
     assert( o.bin() == bits )
+
+
+def test_csn1_unprocessed_ref():
+    # issue #231: a width or count the translator could not process must not
+    # silently decode as 0 bit
+    from pycrate_core.charpy import Charpy
+    from pycrate_csn1.utils import CSN1Err
+    from pycrate_csn1.csnobj import CSN1List, CSN1Bit
+    from pycrate_csn1dir.multiple_tbf_uplink_assignment_message_content import \
+        uplink_assignment_2_struct
+    o = CSN1List(name='t', list=[
+        CSN1Bit(name='n', bit=2),
+        CSN1Bit(name='v', bit=('# unprocessed: (N)', lambda: 0))])
+    try:
+        o._from_char(Charpy(b'\xff'))
+    except CSN1Err:
+        pass
+    else:
+        assert()
+    # TS 44.060 11.2.29a, Uplink Assignment 2 struct in RTTI mode: N and M
+    # depend on the PDCH pairs description and on the RTTI_USF_MODE which
+    # follows the Uplink TBF Assignment 2 struct, they are not resolved
+    # no optional field, RTTI mode, default PDCH pair configuration, without
+    # power control parameters, 1 TBF: PFI, RLC_MODE, TFI, 2 absent fields,
+    # USF_GRANULARITY, 2 absent fields, then RTTI_USF_MODE
+    bits = '0' + '0' + '0' + '0' + '0' + '1' + '0' + '1' \
+           + '000' + '0' \
+           + '1' + '0000001' + '0' + '00001' + '0' + '0' + '0' + '0' + '0' \
+           + '%s' + '0' + '0'
+    for alloc, ok in (('0' + '0' + '010' + '0', True), ('1' + '11' + '0' + '010' + '0', False),
+                      ('0' + '1' + '010' + '1' + '011', False)):
+        char = Charpy()
+        char.set_uint(int(bits % alloc, 2), len(bits % alloc))
+        o = uplink_assignment_2_struct.clone()
+        try:
+            o.from_bytes(char)
+        except CSN1Err:
+            assert( not ok )
+        else:
+            assert( ok and char.len_bit() == 0 and o.bin() == bits % alloc )
+
+
+def test_csn1dir_tbf_timeslot_allocation():
+    # issue #231: TS 44.060 11.2.29a, 11.2.31a, 11.2.7a (Packet CS Release),
+    # 12.42 and 12.48, Uplink TBF Assignment struct:
+    # < TBF_TIMESLOT_ALLOCATION : bit (N) >, N being the number of timeslots
+    # assigned to the MS in the Global Timeslot description, and
+    # { 0 | 1 < USF_ALLOCATION : bit (3) > } * (M-1), M being the number of
+    # timeslots assigned to the TBF in the TBF_TIMESLOT_ALLOCATION if present,
+    # else in the Global Timeslot description
+    from pycrate_core.charpy import Charpy
+    from pycrate_csn1dir import ps_handover_radio_resources_ie as ps_ho
+    from pycrate_csn1dir import dtm_handover_ps_radio_resources_ie as dtm_ho
+    from pycrate_csn1dir.packet_cs_release_message_content import \
+        multiple_uplink_assignment_struct as cs_rel_struct
+    from pycrate_csn1dir.multiple_tbf_uplink_assignment_message_content import \
+        uplink_assignment_struct, uplink_assignment_2_struct
+    from pycrate_csn1dir.multiple_tbf_timeslot_reconfigure_message_content import \
+        multiple_uplink_assignment_struct, multiple_uplink_assignment_2_struct
+    #
+    # Global Timeslot description:
+    # MS_TIMESLOT_ALLOCATION with TN1, TN2 and TN3 assigned, N = 3
+    gtd_3 = '0' + '01110000'
+    # with power control parameters, GAMMA_TN1 and GAMMA_TN7, N = 2
+    gtd_2 = '1' + '0000' + '0' + '1' + '00001' + 5*'0' + '1' + '00010'
+    # end of an Uplink TBF Assignment struct, from USF_GRANULARITY:
+    # TBF_TIMESLOT_ALLOCATION 101, M = 2, USF 3 then a different USF 6
+    tbf_3a = '0' + '1' + '101' + '1' + '011' + '1' + '110'
+    val_3a = [0, ['1', 5], ['1', 3, ['1', 6]]]
+    # no TBF_TIMESLOT_ALLOCATION, M = N = 3, USF 1, the same USF, then USF 7
+    tbf_3b = '0' + '0' + '1' + '001' + '0' + '1' + '111'
+    val_3b = [0, ['0'], ['1', 1, [['0'], ['1', 7]]]]
+    # TBF_TIMESLOT_ALLOCATION 01, M = 1, USF 2 on the single timeslot
+    tbf_2a = '0' + '1' + '01' + '1' + '010'
+    val_2a = [0, ['1', 1], ['1', 2, []]]
+    # TBF_TIMESLOT_ALLOCATION 11, same USF 4 on all timeslots
+    tbf_2b = '0' + '1' + '11' + '0' + '100'
+    val_2b = [0, ['1', 3], ['0', 4]]
+    #
+    # start of the Uplink TBF Assignment struct, up to USF_GRANULARITY, and
+    # bits before and after the Global Timeslot description and the TBFs
+    for obj, pre, tbf, post in (
+            # PS Handover Radio Resources, GPRS mode struct: no
+            # CHANNEL_CODING_COMMAND / no PFI, RLC_MODE, TFI, 3 absent fields
+            (ps_ho.gprs_mode_struct, '0' + '1', '0' + '0' + '00101' + '000', '0'),
+            (dtm_ho.gprs_mode_struct, '0' + '1', '0' + '0' + '00101' + '000', '0'),
+            # Packet CS Release, Multiple Uplink Assignment struct:
+            # EXTENDED_DYNAMIC_ALLOCATION, no P0 / no PFI, TFI, 3 absent fields
+            (cs_rel_struct, '0' + '0' + '1', '0' + '00101' + '000', ''),
+            # Multiple TBF Timeslot Reconfigure, Multiple Uplink Assignment struct:
+            # EXTENDED_DYNAMIC_ALLOCATION, no P0 and starting time / PFI,
+            # RLC_MODE, TFI, 3 absent fields
+            (multiple_uplink_assignment_struct, '0' + '0' + '0' + '1',
+             '1' + '0000001' + '0' + '00101' + '000', ''),
+            # Multiple TBF Uplink Assignment, Uplink Assignment struct:
+            # EXTENDED_DYNAMIC_ALLOCATION, no control timeslot, P0 and starting
+            # time / PFI, RLC_MODE, TFI, 3 absent fields
+            (uplink_assignment_struct, '0' + '0' + '0' + '0' + '1',
+             '1' + '0000001' + '0' + '00101' + '000', '')):
+        for gtd, tbfs, vals in (
+                (gtd_3, (tbf_3a, tbf_3b), (val_3a, val_3b)),
+                (gtd_2, (tbf_2a, tbf_2b), (val_2a, val_2b))):
+            bits = pre + gtd + ''.join(['1' + tbf + t for t in tbfs]) + '0' + post
+            char = Charpy()
+            char.set_uint(int(bits, 2), len(bits))
+            o = obj.clone()
+            o.from_bytes(char)
+            assert( char.len_bit() == 0 )
+            # values of the TBFs, within the last alternative of the uplink part
+            alt = [v for v in o.get_val() if isinstance(v, list) and len(v) == 4][-1]
+            assert( [t[1][-3:] for t in alt[2]] == list(vals) )
+            assert( o.bin() == bits )
+            if _with_json:
+                txt = o.to_json()
+                o = obj.clone()
+                o.from_json(txt)
+                assert( o.bin() == bits )
+            o.repr()
+    #
+    # Uplink Assignment 2 struct in BTTI mode, Timeslot description 2 struct:
+    # MS_TIMESLOT_ALLOCATION_C1 TN0 and TN1, MS_TIMESLOT_ALLOCATION_C2 TN2,
+    # N = 3, TBF_TIMESLOT_ALLOCATION 110, M = 2, USF 2 then the same USF
+    for obj, pre, tbf in (
+            # Multiple TBF Uplink Assignment: EXTENDED_DYNAMIC_ALLOCATION, no
+            # control timeslots, P0 and FANR, BTTI mode / PFI, RLC_MODE, TFI,
+            # 2 absent fields, USF_GRANULARITY, 2 absent fields
+            (uplink_assignment_2_struct, '0' + '0' + '0' + '0' + '0' + '1' + '1',
+             '0000001' + '0' + '00001' + '00' + '0' + '00'),
+            # Multiple TBF Timeslot Reconfigure: EXTENDED_DYNAMIC_ALLOCATION, no
+            # P0 and FANR, BTTI mode / PFI, RLC_MODE, TFI, 4 absent fields,
+            # USF_GRANULARITY
+            (multiple_uplink_assignment_2_struct, '0' + '0' + '0' + '1' + '1',
+             '0000001' + '0' + '00001' + '0000' + '0')):
+        bits = pre \
+               + '0' + '11000000' + '1' + '00100000' \
+               + '1' + tbf + '1' + '110' + '1' + '010' + '0' + '0' + '0'
+        char = Charpy()
+        char.set_uint(int(bits, 2), len(bits))
+        o = obj.clone()
+        o.from_bytes(char)
+        assert( char.len_bit() == 0 )
+        tbf_val = o.get_val()[-1][1][2][0][1]
+        assert( tbf_val[-2:] == [['1', 6], ['1', 2, ['0']]] )
+        assert( o.bin() == bits )
+
+
+def test_gmr1_csn1_cell_information_field():
+    # issue #231: ETSI TS 101 376-4-8 11.5.2.126 and TS 101 376-4-12 11.2.4,
+    # FDD_CELL_INFORMATION Field : bit (p(NR_OF_FDD_CELLS)), with "p(x) defined
+    # in table 11.2.9b.2.a / ETSI TS 144 060": p(0) = 0, p(1) = 10, p(2) = 19,
+    # and q(1) = 9 in table 11.2.9b.2.b
+    from pycrate_core.charpy import Charpy
+    from pycrate_gmr1_csn1 import segment_4a
+    from pycrate_gmr1_csn1 import packet_cell_change_order_message_content as pcco
+    for obj, pre, nr, bl in (
+            (segment_4a.repeated_utran_fdd_neighbour_cells_struct, '', 1, 10),
+            (segment_4a.repeated_utran_fdd_neighbour_cells_struct, '', 2, 19),
+            (pcco.repeated_utran_fdd_neighbour_cells_struct, '0', 1, 10),
+            (pcco.repeated_utran_tdd_neighbour_cells_struct, '0', 1, 9)):
+        bits = pre + '00000000000001' + '0' + uint_to_bitstr(nr, 5) + bl * '1'
+        char = Charpy()
+        char.set_uint(int(bits, 2), len(bits))
+        o = obj.clone()
+        o.from_bytes(char)
+        assert( char.len_bit() == 0 )
+        assert( o.get_val()[-3:] == [0, nr, (1 << bl) - 1] )
+        assert( o.bin() == bits )
 
 
 def test_perf_csn1():
