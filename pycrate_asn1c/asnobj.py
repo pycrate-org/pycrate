@@ -6325,13 +6325,30 @@ class ASN1Obj(object):
             val = self.__parse_set_elem(rv, val, dom, len(text_val['root']) == 1)
         #
         # 4) collect values in the extension domain
-        if text_val['ext'] is None:
-            return
-        dom = 'ext'
-        if val['ext'] is None:
-            val['ext'] = []
-        for ev in text_val['ext']:
-            val = self.__parse_set_elem(ev, val, dom, False)
+        if text_val['ext'] is not None:
+            dom = 'ext'
+            if val['ext'] is None:
+                val['ext'] = []
+            for ev in text_val['ext']:
+                val = self.__parse_set_elem(ev, val, dom, False)
+        #
+        # 5) X.680 50.5: values determined to be root values are not extension
+        # additions (unless references to parameters are to be resolved later)
+        if val['ext'] and val['root'] and not GLOBAL.COMP['NS']['par'] and \
+        not any([isinstance(v, ASN1Ref) for v in val['ext']]):
+            root = val['root']
+            if self._type == TYPE_CLASS:
+                # objects are identified by their UNIQUE fields (X.681 9.5)
+                cont = self.get_cont()
+                uniq = [] if cont is None else \
+                       [f for f in cont if cont[f]._flag and FLAG_UNIQ in cont[f]._flag]
+                if uniq:
+                    key  = lambda v: tuple([repr(v.get(f)) for f in uniq]) \
+                                     if isinstance(v, dict) else repr(v)
+                    root = set([key(v) for v in root])
+                    val['ext'] = [v for v in val['ext'] if key(v) not in root]
+            else:
+                val['ext'] = [v for v in val['ext'] if v not in root]
     
     def __parse_set_elem(self, text, val, dom, single, dedup=True):
         # parses a single element of a set (i.e. between "|"), followed by

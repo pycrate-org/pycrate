@@ -984,3 +984,18 @@ END''').M
         self.assertRaises(ASN1RtErr, m.C.set_val, 3)
         m.A.set_val(1000)
         self.assertRaises(ASN1RtErr, m.A.set_val, 3)
+
+    def test_objset_union_ext_additions(self):
+        # issue 198: X.680 50.5, root values are not extension additions
+        m = _gen('''M DEFINITIONS ::= BEGIN
+C ::= CLASS { &id INTEGER UNIQUE, &Type }
+D C ::= { { &id 1, &Type INTEGER }, ..., { &id 7, &Type INTEGER } }
+E C ::= { { &id 7, &Type INTEGER } }
+U C ::= { D | E }
+Use ::= SEQUENCE { id C.&id ({D | E}), value C.&Type ({D | E}{@.id}) }
+I ::= INTEGER (1..4, ..., 3 | 9)
+END''').M
+        for S in (m.U._val, m.Use._cont['value']._const_tab._val):
+            self.assertEqual(sorted(o['id'] for o in S.root), [1, 7])
+            self.assertEqual(S.ext, [])
+        self.assertEqual(m.I._const_val.ext, [9])
