@@ -620,6 +620,14 @@ def test_csn1_trunc_restore_cursor():
         assert( hexlify(m.to_bytes()).decode() == h )
 
 
+def test_csn1dir_generator_psi3_quater():
+    # issue #224: the generator finds the .csn sources and PSI3 quater has a source
+    from pycrate_csn1dir.generator import gen
+    header, externs, pycode, objs = gen.process_file('44060', 'psi3_quater_message_content.csn')
+    assert( 'psi3_quater_message_content' in objs )
+    assert( '_3g_neighbour_cells_description_struct' in objs )
+
+
 def test_perf_csn1():
     
     print('[+] CSN.1 MS network capability decoding and re-encoding')
