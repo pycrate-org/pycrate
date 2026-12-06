@@ -53,6 +53,92 @@ except ImportError:
 
 
 #------------------------------------------------------------------------------#
+# BER constructed strings
+#------------------------------------------------------------------------------#
+
+def _ber_frag_get(Obj, char, vs, ftag, fname, decprim, alt=None):
+    """walks the list of BER segments vs of a constructed string, segments
+    being tagged with the UNIVERSAL tag ftag and possibly constructed themselves
+    (X.690 8.6.4, 8.7.3, 8.23)
+    
+    decprim(char, lval) is called for each primitive segment, with char set to
+    its value boundary, and its return value is appended to the list returned
+    
+    alt is another UNIVERSAL tag accepted for the segments, when
+    ASN1CodecBER.DEC_STR_FRAG_STRICT is disabled
+    """
+    if ASN1CodecBER.DEC_STR_FRAG_STRICT:
+        alt = None
+    data = []
+    for tlv in vs:
+        cl, pc, tval, lval = tlv[0:4]
+        if (cl, pc, tval, lval) == (0, 0, 0, 0):
+            # EOC marker
+            if tlv is not vs[-1]:
+                raise(ASN1BERDecodeErr('{0}: invalid EOC within {1} fragments'\
+                      .format(Obj.fullname(), fname)))
+        elif cl != 0:
+            raise(ASN1BERDecodeErr('{0}: invalid {1} fragment tag class, {2!r}'\
+                  .format(Obj.fullname(), fname, cl)))
+        elif tval != ftag and tval != alt:
+            raise(ASN1BERDecodeErr('{0}: invalid {1} fragment tag value, {2!r}'\
+                  .format(Obj.fullname(), fname, tval)))
+        elif pc != 0:
+            # fragments within fragments
+            data.extend( _ber_frag_get(Obj, char, tlv[4], ftag, fname, decprim, alt) )
+        else:
+            char._cur, char._len_bit = tlv[4][0], tlv[4][1]
+            data.append( decprim(char, lval) )
+    return data
+
+
+def _ber_frag_get_ws(Obj, char, vs, ftag, fname, decprim, alt=None):
+    """same as _ber_frag_get(), with structure
+    
+    decprim(char, lval) must return a 2-tuple (V envelope, data),
+    returns the list of fragments envelopes and the list of data
+    """
+    if ASN1CodecBER.DEC_STR_FRAG_STRICT:
+        alt = None
+    Frag, data = [], []
+    for tlv in vs:
+        Tag, cl, pc, tval, Len, lval = tlv[0:6]
+        if (cl, pc, tval, lval) == (0, 0, 0, 0):
+            # EOC marker
+            if tlv is not vs[-1]:
+                raise(ASN1BERDecodeErr('{0}: invalid EOC within {1} fragments'\
+                      .format(Obj.fullname(), fname)))
+            Frag.append( Envelope('EOC', GEN=(Tag, Len)) )
+        elif cl != 0:
+            raise(ASN1BERDecodeErr('{0}: invalid {1} fragment tag class, {2!r}'\
+                  .format(Obj.fullname(), fname, cl)))
+        elif tval != ftag and tval != alt:
+            raise(ASN1BERDecodeErr('{0}: invalid {1} fragment tag value, {2!r}'\
+                  .format(Obj.fullname(), fname, tval)))
+        elif pc != 0:
+            # fragments within fragments
+            F, d = _ber_frag_get_ws(Obj, char, tlv[6], ftag, fname, decprim, alt)
+            Frag.append( Envelope('TLV', GEN=(Tag, Len, Envelope('V', GEN=tuple(F)))) )
+            data.extend(d)
+        else:
+            char._cur, char._len_bit = tlv[6][0], tlv[6][1]
+            V, d = decprim(char, lval)
+            Frag.append( Envelope('TLV', GEN=(Tag, Len, V)) )
+            data.append(d)
+    return Frag, data
+
+
+def _ber_frag_dec_buf(char, lval):
+    return char.get_bytes(8*lval)
+
+
+def _ber_frag_dec_buf_ws(char, lval):
+    V = Buf('V', bl=8*lval, rep=REPR_HEX)
+    V._from_char(char)
+    return V, V.to_bytes()
+
+
+#------------------------------------------------------------------------------#
 # BIT STRING and OCTET STRING
 #------------------------------------------------------------------------------#
 
@@ -712,45 +798,44 @@ Specific constraints attributes:
     # conversion between internal value and ASN.1 BER encoding
     ###
     
+    def __dec_ber_frag(self, char, lval):
+        if lval == 0:
+            raise(ASN1BERDecodeErr('{0}: invalid BIT STRING fragment length'\
+                  .format(self.fullname())))
+        bu = char.get_uint(8)
+        if bu > 7:
+            raise(ASN1BERDecodeErr('{0}: invalid BIT STRING counter for unused bits'\
+                  .format(self.fullname())))
+        return (T_BYTES, char.get_bytes(8*(lval-1)), 8*(lval-1)-bu)
+    
+    def __dec_ber_frag_ws(self, char, lval):
+        if lval == 0:
+            raise(ASN1BERDecodeErr('{0}: invalid BIT STRING fragment length'\
+                  .format(self.fullname())))
+        Bu = Uint8('BU')
+        Bu._from_char(char)
+        bu = Bu()
+        if bu > 7:
+            raise(ASN1BERDecodeErr('{0}: invalid BIT STRING counter for unused bits'\
+                  .format(self.fullname())))
+        Bs = Buf('BS', bl=8*(lval-1), rep=REPR_HEX)
+        Bs._from_char(char)
+        return Envelope('V', GEN=(Bu, Bs)), (T_BYTES, Bs.to_bytes(), 8*(lval-1)-bu)
+    
+    def __chk_ber_frag(self, bsfrag):
+        # only the last segment can have unused bits (X.690 8.6.4)
+        for frag in bsfrag[:-1]:
+            if frag[2] % 8:
+                raise(ASN1BERDecodeErr('{0}: invalid BIT STRING fragment with unused bits'\
+                      .format(self.fullname())))
+    
     def _decode_ber_cont_ws(self, char, vs):
         if isinstance(vs, list):
             # constructed / fragmented form
             # vs: list of TLV
-            Frag, bsfrag = [], []
-            for tlv in vs:
-                Tag, cl, pc, tval, Len, lval = tlv[0:6]
-                if cl != 0:
-                    raise(ASN1BERDecodeErr('{0}: invalid BIT STRING fragment tag class, {1!r}'\
-                          .format(self.fullname(), cl)))
-                elif tval != 3:
-                    raise(ASN1BERDecodeErr('{0}: invalid BIT STRING fragment tag value, {1!r}'\
-                          .format(self.fullname(), tval)))
-                elif lval == 0:
-                    raise(ASN1BERDecodeErr('{0}: invalid BIT STRING fragment length'\
-                          .format(self.fullname())))
-                elif pc != 0:
-                    # fragmenting the fragment... damned BER recursivity !
-                    raise(ASN1NotSuppErr('{0}: BIT STRING fragments within fragments'\
-                          .format(self.fullname())))
-                elif (tval, lval) == (0, 0):
-                    # EOC marker
-                    if tlv != vs[-1]:
-                        raise(ASN1BERDecodeErr('{0}: invalid EOC within BIT STRING fragments'))
-                    Frag.append( Envelope('EOC', GEN=(Tag, Len)) )
-                else:
-                    char._cur, char._len_bit = tlv[6][0], tlv[6][1]
-                    Bu = Uint8('BU')
-                    Bu._from_char(char)
-                    bu = Bu()
-                    if bu > 7:
-                        raise(ASN1BERDecodeErr('{0}: invalid BIT STRING counter for unused bits'\
-                              .format(self.fullname())))
-                    Bs = Buf('BS', bl=tlv[6][1]-tlv[6][0]-8, rep=REPR_HEX)
-                    Bs._from_char(char)
-                    # concat the fragment of bit string
-                    bsfrag.append( (T_BYTES, Bs.to_bytes(), tlv[6][1]-tlv[6][0]-8-bu) )
-                    # generate the fragment envelope
-                    Frag.append( Envelope('TLV', GEN=(Tag, Len, Envelope('V', GEN=(Bu, Bs)))) )
+            Frag, bsfrag = _ber_frag_get_ws(self, char, vs, 3, 'BIT STRING',
+                                            self.__dec_ber_frag_ws)
+            self.__chk_ber_frag(bsfrag)
             # generate the complete V envelope
             V = Envelope('V', GEN=tuple(Frag))
             # process the defragmented bit string
@@ -780,35 +865,9 @@ Specific constraints attributes:
         if isinstance(vs, list):
             # constructed / fragmented form
             # vs: list of TLV
-            bsfrag = []
-            for tlv in vs:
-                cl, pc, tval, lval = tlv[0:4]
-                if cl != 0:
-                    raise(ASN1BERDecodeErr('{0}: invalid BIT STRING fragment tag class, {1!r}'\
-                          .format(self.fullname(), cl)))
-                elif tval != 3:
-                    raise(ASN1BERDecodeErr('{0}: invalid BIT STRING fragment tag value, {1!r}'\
-                          .format(self.fullname(), tval)))
-                elif lval == 0:
-                    raise(ASN1BERDecodeErr('{0}: invalid BIT STRING fragment length'\
-                          .format(self.fullname())))
-                elif pc != 0:
-                    # fragmenting the fragment... damned BER recursivity !
-                    raise(ASN1NotSuppErr('{0}: BIT STRING fragments within fragments'\
-                          .format(self.fullname())))
-                elif (tval, lval) == (0, 0):
-                    # EOC marker
-                    if tlv != vs[-1]:
-                        raise(ASN1BERDecodeErr('{0}: invalid EOC within BIT STRING fragments'))
-                else:
-                    char._cur, char._len_bit = tlv[4][0], tlv[4][1]
-                    bu = char.get_uint(8)
-                    if bu > 7:
-                        raise(ASN1BERDecodeErr('{0}: invalid BIT STRING counter for unused bits'\
-                              .format(self.fullname())))
-                    bs = char.get_bytes(8*(lval-1))
-                    # concat the fragment of bit string
-                    bsfrag.append( (T_BYTES, bs, tlv[4][1]-tlv[4][0]-8-bu) )
+            bsfrag = _ber_frag_get(self, char, vs, 3, 'BIT STRING',
+                                   self.__dec_ber_frag)
+            self.__chk_ber_frag(bsfrag)
             # process the defragmented bit string
             self.__from_ber_buf( *pack_val(*bsfrag) )
         else:
@@ -1590,30 +1649,8 @@ Specific constraints attributes:
         if isinstance(vs, list):
             # constructed / fragmented form
             # vs: list of TLV
-            Frag, osfrag = [], []
-            for tlv in vs:
-                Tag, cl, pc, tval, Len, lval = tlv[0:6]
-                if cl != 0:
-                    raise(ASN1BERDecodeErr('{0}: invalid OCTET STRING fragment tag class, {1!r}'\
-                          .format(self.fullname(), cl)))
-                elif tval != 4:
-                    raise(ASN1BERDecodeErr('{0}: invalid OCTET STRING fragment tag value, {1!r}'\
-                          .format(self.fullname(), tval)))
-                elif pc != 0:
-                    # fragmenting the fragment... damned BER recursivity !
-                    raise(ASN1NotSuppErr('{0}: OCTET STRING fragments within fragments'\
-                          .format(self.fullname())))
-                elif (tval, lval) == (0, 0):
-                    # EOC marker
-                    if tlv != vs[-1]:
-                        raise(ASN1BERDecodeErr('{0}: invalid EOC within OCTET STRING fragments'))
-                    Frag.append( Envelope('EOC', GEN=(Tag, Len)) )
-                else:
-                    char._cur, char._len_bit = tlv[6][0], tlv[6][1]
-                    Val = Buf('V', bl=tlv[6][1]-tlv[6][0], rep=REPR_HEX)
-                    Val._from_char(char)
-                    osfrag.append( Val.to_bytes() )
-                    Frag.append( Envelope('TLV', GEN=(Tag, Len, Val)) )
+            Frag, osfrag = _ber_frag_get_ws(self, char, vs, 4, 'OCTET STRING',
+                                            _ber_frag_dec_buf_ws)
             # generate the complete V envelope
             V = Envelope('V', GEN=tuple(Frag))
             # process the defragmented octet string
@@ -1632,26 +1669,8 @@ Specific constraints attributes:
         if isinstance(vs, list):
             # constructed / fragmented form
             # vs: list of TLV
-            osfrag = []
-            for tlv in vs:
-                cl, pc, tval, lval = tlv[0:4]
-                if cl != 0:
-                    raise(ASN1BERDecodeErr('{0}: invalid OCTET STRING fragment tag class, {1!r}'\
-                          .format(self.fullname(), cl)))
-                elif tval != 4:
-                    raise(ASN1BERDecodeErr('{0}: invalid OCTET STRING fragment tag value, {1!r}'\
-                          .format(self.fullname(), tval)))
-                elif pc != 0:
-                    # fragmenting the fragment... damned BER recursivity !
-                    raise(ASN1NotSuppErr('{0}: OCTET STRING fragments within fragments'\
-                          .format(self.fullname())))
-                elif (tval, lval) == (0, 0):
-                    # EOC marker
-                    if tlv != vs[-1]:
-                        raise(ASN1BERDecodeErr('{0}: invalid EOC within OCTET STRING fragments'))
-                else:
-                    char._cur, char._len_bit = tlv[4][0], tlv[4][1]
-                    osfrag.append( char.get_bytes() )
+            osfrag = _ber_frag_get(self, char, vs, 4, 'OCTET STRING',
+                                   _ber_frag_dec_buf)
             # process the defragmented octet string
             self.__from_ber_buf( b''.join(osfrag) )
         else:
@@ -2580,30 +2599,9 @@ Virtual parent for any ASN.1 *String object
         if isinstance(vs, list):
             # constructed / fragmented form
             # vs: list of TLV
-            Frag, sfrag = [], []
-            for tlv in vs:
-                Tag, cl, pc, tval, Len, lval = tlv[0:6]
-                if (tval, lval) == (0, 0):
-                    # EOC marker
-                    if tlv != vs[-1]:
-                        raise(ASN1BERDecodeErr('{0}: invalid EOC within String fragments'))
-                    Frag.append( Envelope('EOC', GEN=(Tag, Len)) )
-                elif cl != 0:
-                    raise(ASN1BERDecodeErr('{0}: invalid String fragment tag class, {1!r}'\
-                          .format(self.fullname(), cl)))
-                elif tval != self.TAG:
-                    raise(ASN1BERDecodeErr('{0}: invalid String fragment tag value, {1!r}'\
-                          .format(self.fullname(), tval)))
-                elif pc != 0:
-                    # fragmenting the fragment... damned BER recursivity !
-                    raise(ASN1NotSuppErr('{0}: String fragments within fragments'\
-                          .format(self.fullname())))
-                else:
-                    char._cur, char._len_bit = tlv[6][0], tlv[6][1]
-                    Val = Buf('V', bl=tlv[6][1]-tlv[6][0])
-                    Val._from_char(char)
-                    sfrag.append( Val.to_bytes() )
-                    Frag.append( Envelope('TLV', GEN=(Tag, Len, Val)) )
+            # segments are encoded as OCTET STRING (X.690 8.23.3, 8.23.5)
+            Frag, sfrag = _ber_frag_get_ws(self, char, vs, 4, 'String',
+                                           _ber_frag_dec_buf_ws, self.TAG)
             # generate the V envelope
             V = Envelope('V', GEN=tuple(Frag))
             # process the defragmented string
@@ -2636,26 +2634,8 @@ Virtual parent for any ASN.1 *String object
         if isinstance(vs, list):
             # constructed / fragmented form
             # vs: list of TLV
-            sfrag = []
-            for tlv in vs:
-                cl, pc, tval, lval = tlv[0:4]
-                if (tval, lval) == (0, 0):
-                    # EOC marker
-                    if tlv != vs[-1]:
-                        raise(ASN1BERDecodeErr('{0}: invalid EOC within String fragments'))
-                elif cl != 0:
-                    raise(ASN1BERDecodeErr('{0}: invalid String fragment tag class, {1!r}'\
-                          .format(self.fullname(), cl)))
-                elif tval != self.TAG:
-                    raise(ASN1BERDecodeErr('{0}: invalid String fragment tag value, {1!r}'\
-                          .format(self.fullname(), tval)))
-                elif pc != 0:
-                    # fragmenting the fragment... damned BER recursivity !
-                    raise(ASN1NotSuppErr('{0}: String fragments of fragments'\
-                          .format(self.fullname())))
-                else:
-                    char._cur, char._len_bit = tlv[4][0], tlv[4][1]
-                    sfrag.append( char.get_bytes() )
+            # segments are encoded as OCTET STRING (X.690 8.23.3, 8.23.5)
+            sfrag = _ber_frag_get(self, char, vs, 4, 'String', _ber_frag_dec_buf, self.TAG)
             # process the defragmented string
             if self._codec is None:
                 raise(ASN1NotSuppErr('{0}: ISO 2022 codec not supported'\
@@ -2693,7 +2673,7 @@ Virtual parent for any ASN.1 *String object
             for i in range(0, len(buf), ASN1CodecBER.ENC_OSTR_FRAG):
                 frag = buf[i:i+ASN1CodecBER.ENC_OSTR_FRAG]
                 TLV = Envelope('TLV', GEN=(
-                        ASN1CodecBER.encode_tag_ws(0, 0, self.TAG),
+                        ASN1CodecBER.encode_tag_ws(0, 0, 4),
                         ASN1CodecBER.encode_len_ws(len(frag)),
                         Buf('V', val=frag, bl=8*len(frag))))
                 Frag.append(TLV)
@@ -2717,7 +2697,7 @@ Virtual parent for any ASN.1 *String object
             TLV, lval = [], 0
             for i in range(0, len(buf), ASN1CodecBER.ENC_OSTR_FRAG):
                 frag = buf[i:i+ASN1CodecBER.ENC_OSTR_FRAG]
-                TLV.extend( ASN1CodecBER.encode_tag(0, 0, self.TAG) )
+                TLV.extend( ASN1CodecBER.encode_tag(0, 0, 4) )
                 L = ASN1CodecBER.encode_len(len(frag))
                 TLV.extend( L )
                 TLV.append( (T_BYTES, frag, 8*len(frag)) )

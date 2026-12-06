@@ -2940,6 +2940,11 @@ Inv ::= SEQUENCE { code OPER.&code ({Opers}), arg OPER.&Arg ({Opers}{@code}) OPT
 Res ::= SEQUENCE { code OPER.&code ({Opers}), arg OPER.&Arg ({Opers}{@code}) }
 W ::= SEQUENCE { a [0] INTEGER OPTIONAL }
 ExtSet ::= SET { a [1] OCTET STRING OPTIONAL, b [4] OCTET STRING OPTIONAL, ... }
+O ::= OCTET STRING
+B ::= BIT STRING
+N ::= NumericString
+I5 ::= IA5String
+Sub ::= CHOICE { imsi [0] OCTET STRING (SIZE (3..8)), msisdn [1] OCTET STRING }
 END''', 'Test-Asn1rt-Ber')
     return GLOBAL.MOD['Test-Asn1rt-Ber']
 
@@ -3023,6 +3028,39 @@ def test_ber_set_ext():
     assert( _ber_dec(ExtSet, '31808501008601000000') == {'_ext_205': b'\x00', '_ext_206': b'\x00'} )
     _ber_dec_err(ExtSet, '3106810101810102')
     _ber_dec_err(ExtSet, '3106850100850101')
+
+
+def test_ber_str_frag():
+    # constructed strings: indefinite length (#105), OCTET STRING segments for
+    # restricted character strings (#106), nested segments (#75)
+    Mod = _load_ber_mod()
+    O, B, N, I5, Sub = Mod['O'], Mod['B'], Mod['N'], Mod['I5'], Mod['Sub']
+    assert( _ber_dec(O, '24800401000000') == b'\x00' )
+    assert( _ber_dec(B, '2380030200ff0000') == (255, 8) )
+    assert( _ber_dec(B, '230c030200ff2380030200f00000') == (0xfff0, 16) )
+    _ber_dec_err(B, '2308030201fe030200ff')
+    assert( _ber_dec(N, '32080402303004023030') == '0000' )
+    assert( _ber_dec(N, '328004023030040230300000') == '0000' )
+    _ber_dec_err(N, '32081202303012023030')
+    # segments with the tag of the character string type, as emitted by
+    # former versions, are accepted when disabling DEC_STR_FRAG_STRICT
+    from pycrate_asn1rt.codecs import ASN1CodecBER
+    assert( ASN1CodecBER.DEC_STR_FRAG_STRICT is True )
+    ASN1CodecBER.DEC_STR_FRAG_STRICT = False
+    try:
+        assert( _ber_dec(N, '32081202303012023030') == '0000' )
+        assert( _ber_dec(N, '32080402303012023030') == '0000' )
+        _ber_dec_err(N, '32081302303013023030')
+    finally:
+        ASN1CodecBER.DEC_STR_FRAG_STRICT = True
+    assert( _ber_dec(Sub, 'a009240704010004020121') == ('imsi', b'\x00\x01!') )
+    assert( _ber_dec(Sub, 'a080248004010004000402012100000000') == ('imsi', b'\x00\x01!') )
+    # CER encoding of a long restricted character string
+    I5.set_val(1001*'a')
+    for buf in (I5.to_cer(), I5.to_cer_ws()):
+        assert( buf[:6] == unhexlify('3680048203e8') )
+        I5.from_ber(buf)
+        assert( I5._val == 1001*'a' )
 
 
 def test_perf_asn1rt():
