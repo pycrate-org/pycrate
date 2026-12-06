@@ -865,8 +865,14 @@ class _CONSTRUCT(ASN1Obj):
     def _safechk_bnd(self, val):
         for (name, Obj) in self._cont.items():
             if name in val:
+                # with a recursive type, Obj can be the object holding the value
+                # of an enclosing level, which must hence be restored
+                _val = Obj._val
                 Obj._val = val[name]
-                Obj._safechk_bnd(Obj._val)
+                try:
+                    Obj._safechk_bnd(Obj._val)
+                finally:
+                    Obj._val = _val
     
     ###
     # conversion between internal value and ASN.1 syntax

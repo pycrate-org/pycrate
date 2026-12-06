@@ -2913,6 +2913,25 @@ END''')
         assert( Obj._val == 'ab' )
 
 
+def test_per_recursive_ext():
+    # a recursive SEQUENCE nested through an extension addition decodes all its
+    # levels
+    Mod = _compile_mod('''Test-Per-RecExt DEFINITIONS AUTOMATIC TAGS ::= BEGIN
+Nest ::= SEQUENCE { data OCTET STRING, ..., next Nest OPTIONAL, wide INTEGER (0..65535) OPTIONAL, after BOOLEAN OPTIONAL }
+END''')
+    Nest = Mod.Nest
+    def build(n):
+        v = {'data': b'\x01', 'wide': 42330, 'after': False}
+        return v if n == 1 else dict(v, next=build(n-1))
+    for n in (2, 3, 5):
+        val = build(n)
+        for enc in ('uper', 'aper', 'ber', 'oer'):
+            Nest.set_val(val)
+            buf = getattr(Nest, 'to_' + enc)()
+            getattr(Nest, 'from_' + enc)(buf)
+            assert( Nest._val == val )
+
+
 pkts_rrc3g = tuple(map(unhexlify, (
     # PagingType1 (PCCH)
     '4455c803999055c601b95855aa06b09e',
