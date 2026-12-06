@@ -425,3 +425,27 @@ Use2 ::= Pair{INTEGER, BOOLEAN}
 END''').Probe
         self.assertEqual(m.Use.to_uper({'value': 1}), b'\x01\x01')
         self.assertEqual(list(m.Use2._cont.keys()), ['a', 'b'])
+
+    def test_comments_lexing(self):
+        # issue 111: X.680 12.6.3 and 12.6.4, "--" comments end at the next
+        # pair of hyphens, C-style comments nest, and "--" within a C-style
+        # comment or a cstring is not a comment
+        defined = lambda t: (_compile(t), sorted(k for k in GLOBAL.MOD['M']
+                                                 if not k.startswith('_')))[1]
+        self.assertEqual(defined(
+            'M DEFINITIONS ::= BEGIN\nU ::= INTEGER\n---- T ::= BOOLEAN\nEND\n'),
+            ['T', 'U'])
+        # banner lines closed by hyphens are tolerated as comments
+        self.assertEqual(defined(
+            'M DEFINITIONS ::= BEGIN\nU ::= INTEGER\n---- Section ----\n'
+            'V ::= BOOLEAN ---- end of V ---\n-------- Section --------\n'
+            '---- W ::= NULL\nEND\n'),
+            ['U', 'V', 'W'])
+        self.assertEqual(defined(
+            'M DEFINITIONS ::= BEGIN\nU ::= INTEGER\n/* outer /* inner */\n'
+            'T ::= BOOLEAN\n-- */\nEND\n'),
+            ['U'])
+        self.assertEqual(defined(
+            'M DEFINITIONS ::= BEGIN\n------------------\nU ::= INTEGER -- c -- (0..2)\n'
+            's IA5String ::= "a--b"\nEND\n'), ['U', 's'])
+        self.assertEqual(GLOBAL.MOD['M']['s']._val, 'a--b')
