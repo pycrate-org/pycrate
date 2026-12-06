@@ -3457,6 +3457,15 @@ def test_asn1dir_ocsp_crlreason():
     assert( R.to_ber()[-5:] == unhexlify('a0030a0101') )
 
 
+def test_asn1dir_efc_ac_import():
+    # issue #186: AlgorithmIdentifier is used with its actual parameter
+    import importlib
+    for name in ('AC_2016', 'CCC_2015', 'EFC_2015'):
+        mod = importlib.import_module('pycrate_asn1dir.' + name)
+        M = mod.EfcAutonomousCharging.MacMessageAuthenticator
+        assert( list(M._cont['algorithmIdentifier']._cont.keys()) == ['algorithm', 'parameters'] )
+
+
 def _load_X509():
     #try:
     #    GLOBAL.clear()
