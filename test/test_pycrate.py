@@ -253,6 +253,8 @@ class TestPycrate(unittest.TestCase):
         test_ber_encode_tlv()
         test_der_set_of()
         test_der_set_of_default()
+        test_der_set_ext()
+        test_der_set_untagged_choice()
         test_rrc3g()
         test_lteran()
         test_nrran()
