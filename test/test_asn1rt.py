@@ -2853,6 +2853,30 @@ END''')
             assert()
 
 
+def test_per_serial_const_ext():
+    # the extensibility of a constrained type depends solely on the last
+    # constraint serially applied (X.680 50.11, X.691 10.3.20)
+    Mod = _compile_mod('''Test-Per-SerialConst DEFINITIONS AUTOMATIC TAGS ::= BEGIN
+P  ::= IA5String (SIZE (1..4))
+F  ::= P (SIZE (1..2, ...))
+PE ::= IA5String (SIZE (1..4, ...))
+G  ::= PE (FROM ("a".."z"))
+A14 ::= IA5String (SIZE(1..10,...,29)) (FROM("A".."D"))
+END''')
+    for Obj, val, uper, aper in (
+        (Mod.F, 'ab', b'\x70\xe2', None),
+        (Mod.G, 'ab', b'\x40\x10', None),
+        (Mod.A14, 'AB', b'\x11', b'\x10\x10')):
+        Obj.set_val(val)
+        assert( Obj.to_uper() == uper )
+        Obj.from_uper(uper)
+        assert( Obj._val == val )
+        if aper is not None:
+            assert( Obj.to_aper() == aper )
+            Obj.from_aper(aper)
+            assert( Obj._val == val )
+
+
 pkts_rrc3g = tuple(map(unhexlify, (
     # PagingType1 (PCCH)
     '4455c803999055c601b95855aa06b09e',
