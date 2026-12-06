@@ -2374,6 +2374,41 @@ def test_rt_recursive():
         assert( Obj._val == val )
 
 
+def _compile_mod(asntext):
+    # compile an ASN.1 module, generate its Python code and load it, returning
+    # the runtime module object
+    import importlib.util, tempfile, os
+    from pycrate_asn1c.asnproc import GLOBAL as GLOBAL_C, compile_text, \
+        generate_modules, PycrateGenerator
+    name = asntext.split()[0]
+    GLOBAL_C.clear()
+    compile_text(asntext)
+    path = os.path.join(tempfile.mkdtemp(), 'mod_%s.py' % name.replace('-', '_'))
+    generate_modules(PycrateGenerator, path)
+    spec = importlib.util.spec_from_file_location('mod_%s' % name, path)
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    return getattr(mod, name.replace('-', '_'))
+
+
+def test_per_seqof_frag():
+    # APER fragmentation of a SEQUENCE OF with 16K components or more (X.691 11.9.3.8)
+    Mod = _compile_mod('''Test-Per-SeqOfFrag DEFINITIONS AUTOMATIC TAGS ::= BEGIN
+List ::= SEQUENCE OF BOOLEAN
+END''')
+    List = Mod.List
+    for num in (16384, 20000, 70000):
+        val = [bool(i % 3) for i in range(num)]
+        List.set_val(val)
+        for enc in ('aper', 'uper'):
+            buf = getattr(List, 'to_' + enc)()
+            assert( getattr(List, 'to_' + enc + '_ws')() == buf )
+            getattr(List, 'from_' + enc)(buf)
+            assert( List._val == val )
+            getattr(List, 'from_' + enc + '_ws')(buf)
+            assert( List._val == val )
+
+
 pkts_rrc3g = tuple(map(unhexlify, (
     # PagingType1 (PCCH)
     '4455c803999055c601b95855aa06b09e',

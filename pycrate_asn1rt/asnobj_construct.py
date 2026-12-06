@@ -2911,7 +2911,7 @@ class _CONSTRUCT_OF(ASN1Obj):
                     return self._struct
         # 4) size is semi-constrained or has no constraint
         # encoded as unconstrained integer
-        self.__to_per_ws_szunconst(buf, ldet, GEN)
+        self.__to_per_ws_szunconst(GEN)
         return self._struct
     
     def __to_per_ws_szunconst(self, GEN):
@@ -3021,8 +3021,8 @@ class _CONSTRUCT_OF(ASN1Obj):
             # complete fragments
             for (fs, fn) in frags:
                 for i in range(fn):
-                    if ASN1CodecPER.ALIGNED:
-                        GEN.extend( ASN1CodecPER.encode_pas() )
+                    if ASN1CodecPER.ALIGNED and ASN1CodecPER._off[-1] % 8:
+                        GEN.extend( ASN1CodecPER.encode_pad() )
                     GEN.extend( ASN1CodecPER.encode_count(fs) )
                     self.__to_per_cont(GEN, fs, off, bl)
                     off += fs
