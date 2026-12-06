@@ -79,6 +79,13 @@ class ASN1CodecPER(ASN1Codec):
     # constructed object
     CANONICAL = True
     
+    # with BASIC-PER (CANONICAL disabled), a component of a simple type equal
+    # to its DEFAULT value is not encoded either (X.691 19.5), only composite
+    # types being encoded at the sender's option;
+    # this enables encoding such simple type components anyway, e.g. to
+    # reproduce encodings from some equipments
+    ENC_DEF_SIMPLE = False
+    
     # this is used to return default values, even when absent from the transfer syntax
     GET_DEFVAL = True
     

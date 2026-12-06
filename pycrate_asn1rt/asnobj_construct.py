@@ -803,6 +803,11 @@ def _norm_abstract_val(Obj, val):
     return val
 
 
+# composite types (X.691 3.7.5)
+_PER_COMPOSITE_TYPES = (TYPE_SET, TYPE_SET_OF, TYPE_SEQ, TYPE_SEQ_OF, TYPE_CHOICE,
+                        TYPE_EMB_PDV, TYPE_EXT, TYPE_CHAR_STR)
+
+
 class _CONSTRUCT(ASN1Obj):
     
     # this class implements the methods that are common to SEQ and SET
@@ -816,6 +821,19 @@ class _CONSTRUCT(ASN1Obj):
         if _is_val_def(Comp, val):
             return True
         return _norm_abstract_val(Comp, val) == _norm_abstract_val(Comp, defval)
+    
+    def _per_omit_def(self, ident):
+        # check if the value of the component ident is not to be encoded in PER,
+        # being equal to its DEFAULT value: always in CANONICAL-PER, and only
+        # for simple types in BASIC-PER, composite types being encoded at the
+        # sender's option (X.691 19.5)
+        if not self._is_def_val(ident):
+            return False
+        elif ASN1CodecPER.CANONICAL:
+            return True
+        else:
+            return not ASN1CodecPER.ENC_DEF_SIMPLE and \
+                   self._cont[ident].TYPE not in _PER_COMPOSITE_TYPES
     
     def _safechk_val(self, val, rec=True):
         if not isinstance(val, dict):
@@ -1124,9 +1142,10 @@ class _CONSTRUCT(ASN1Obj):
         if self._ext is not None:
             # check if some extended components are provided
             for k in self._val:
-                if k[:5] == '_ext_' or (k in self._ext and \
-                not (ASN1CodecPER.CANONICAL and k not in self._ext_ident and \
-                     self._is_def_val(k))):
+                # an extension addition, or a component of an extension
+                # addition group, equal to its DEFAULT value and hence not
+                # encoded, does not make the value extended (X.691 19.5, 19.9)
+                if k[:5] == '_ext_' or (k in self._ext and not self._per_omit_def(k)):
                     extended = True
                     break
             if extended:
@@ -1142,7 +1161,7 @@ class _CONSTRUCT(ASN1Obj):
             for i in range(opt_len):
                 ident = self._root_opt[i]
                 if ident in self._val:
-                    if ASN1CodecPER.CANONICAL and self._is_def_val(ident):
+                    if self._per_omit_def(ident):
                         # the value provided equals the default one
                         # hence will not be encoded
                         logger.info('_CONSTRUCT._to_per_ws: %s.%s, removing value equal to the default one' % (
@@ -1183,7 +1202,10 @@ class _CONSTRUCT(ASN1Obj):
                     # group of extension
                     grp_val, gid = {}, None
                     for ident_inner in ident:
-                        if ident_inner in self._val:
+                        # a group whose components are all missing, including
+                        # those equal to their DEFAULT value and not encoded,
+                        # is a missing extension addition (X.691 19.9)
+                        if ident_inner in self._val and not self._per_omit_def(ident_inner):
                             grp_val[ident_inner] = self._val[ident_inner]
                             if gid is None:
                                 gid = self._ext_ident[ident_inner]
@@ -1192,10 +1214,9 @@ class _CONSTRUCT(ASN1Obj):
                         _gen_ext.append( (self._ext_group_obj[gid], grp_val) )
                         Bm.append(cnt)
                 else:
-                    # with CANONICAL-PER, an extension addition equal to its
+                    # an extension addition equal to its
                     # DEFAULT value is not encoded either (X.691 19.5)
-                    if ident in self._val and not (ASN1CodecPER.CANONICAL and \
-                    self._is_def_val(ident)):
+                    if ident in self._val and not self._per_omit_def(ident):
                         # single extension present in the encoding
                         _gen_ext.append( (self._cont[ident], self._val[ident]) )
                         Bm.append(cnt)
@@ -1269,9 +1290,10 @@ class _CONSTRUCT(ASN1Obj):
         if self._ext is not None:
             # check if some extended components are provided
             for k in self._val:
-                if k[:5] == '_ext_' or (k in self._ext and \
-                not (ASN1CodecPER.CANONICAL and k not in self._ext_ident and \
-                     self._is_def_val(k))):
+                # an extension addition, or a component of an extension
+                # addition group, equal to its DEFAULT value and hence not
+                # encoded, does not make the value extended (X.691 19.5, 19.9)
+                if k[:5] == '_ext_' or (k in self._ext and not self._per_omit_def(k)):
                     extended = True
                     break
             if extended:
@@ -1287,7 +1309,7 @@ class _CONSTRUCT(ASN1Obj):
             for i in range(opt_len):
                 ident = self._root_opt[i]
                 if ident in self._val:
-                    if ASN1CodecPER.CANONICAL and self._is_def_val(ident):
+                    if self._per_omit_def(ident):
                         # the value provided equals the default one
                         # hence will not be encoded
                         logger.info('_CONSTRUCT._to_per: %s.%s, removing value equal to the default one' % (
@@ -1328,7 +1350,10 @@ class _CONSTRUCT(ASN1Obj):
                     # group of extension
                     grp_val, gid = {}, None
                     for ident_inner in ident:
-                        if ident_inner in self._val:
+                        # a group whose components are all missing, including
+                        # those equal to their DEFAULT value and not encoded,
+                        # is a missing extension addition (X.691 19.9)
+                        if ident_inner in self._val and not self._per_omit_def(ident_inner):
                             grp_val[ident_inner] = self._val[ident_inner]
                             if gid is None:
                                 gid = self._ext_ident[ident_inner]
@@ -1337,10 +1362,9 @@ class _CONSTRUCT(ASN1Obj):
                         _gen_ext.append( (self._ext_group_obj[gid], grp_val) )
                         Bm.append(cnt)
                 else:
-                    # with CANONICAL-PER, an extension addition equal to its
+                    # an extension addition equal to its
                     # DEFAULT value is not encoded either (X.691 19.5)
-                    if ident in self._val and not (ASN1CodecPER.CANONICAL and \
-                    self._is_def_val(ident)):
+                    if ident in self._val and not self._per_omit_def(ident):
                         # single extension
                         _gen_ext.append( (self._cont[ident], self._val[ident]) )
                         Bm.append(cnt)

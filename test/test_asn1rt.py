@@ -2737,6 +2737,7 @@ def test_per_canon_default():
 Flags ::= BIT STRING { a(0), b(1), c(2) } (SIZE (0..8))
 Bare ::= SEQUENCE { key BOOLEAN, ..., bare INTEGER (0..255) DEFAULT 9 }
 Root ::= SEQUENCE { key INTEGER (0..7), flags Flags DEFAULT { b } }
+Grp ::= SEQUENCE { a BOOLEAN, ..., [[ b BOOLEAN DEFAULT TRUE, c INTEGER (0..7) OPTIONAL ]] }
 END''')
     canon = ASN1CodecPER.CANONICAL
     ASN1CodecPER.CANONICAL = True
@@ -2746,13 +2747,56 @@ END''')
             (Mod.Bare, {'key': True, 'bare': 8}, b'\xc0\x40\x42\x00'),
             (Mod.Root, {'key': 1, 'flags': (2, 3)}, b'\x10'),
             (Mod.Root, {'key': 1, 'flags': (4, 3)}, b'\x91\x80'),
-            (Mod.Root, {'key': 1, 'flags': (6, 3)}, b'\x92\xc0')):
+            (Mod.Root, {'key': 1, 'flags': (6, 3)}, b'\x92\xc0'),
+            # an extension addition group whose components are all missing,
+            # those equal to their DEFAULT value included, is a missing
+            # extension addition (X.691 19.9)
+            (Mod.Grp, {'a': True}, b'\x40'),
+            (Mod.Grp, {'a': True, 'b': True}, b'\x40'),
+            # extension bit, a, bitmap of 1 bit (0000000 1), open type of 1
+            # octet with the preamble (b, c) and b
+            (Mod.Grp, {'a': True, 'b': False}, b'\xc0\x40\x60\x00')):
             Obj.set_val(val)
             assert( Obj.to_uper() == uper )
             Obj.set_val(val)
             assert( Obj.to_uper_ws() == uper )
     finally:
         ASN1CodecPER.CANONICAL = canon
+
+
+def test_per_basic_default_simple():
+    # BASIC-PER does not encode a component of a simple type equal to its
+    # DEFAULT value, composite types only being encoded at the sender's option
+    # (X.691 19.5, 3.7.5), unless ENC_DEF_SIMPLE is enabled
+    from pycrate_asn1rt.codecs import ASN1CodecPER
+    Mod = _compile_mod('''Test-Per-BasicDefault DEFINITIONS AUTOMATIC TAGS ::= BEGIN
+Status ::= ENUMERATED { a, b, c }
+Pair ::= SEQUENCE { x BOOLEAN, y BOOLEAN }
+Root ::= SEQUENCE { key BOOLEAN, status Status DEFAULT b, ...,
+                    ext INTEGER (0..7) DEFAULT 2 }
+Comp ::= SEQUENCE { key BOOLEAN, pair Pair DEFAULT { x TRUE, y FALSE } }
+END''')
+    canon, defsimple = ASN1CodecPER.CANONICAL, ASN1CodecPER.ENC_DEF_SIMPLE
+    ASN1CodecPER.CANONICAL = False
+    try:
+        for defs, Obj, val, uper, aper in (
+            (False, Mod.Root, {'key': True, 'status': 'b'}, b'\x20', b'\x20'),
+            (False, Mod.Root, {'key': True, 'status': 'b', 'ext': 2}, b'\x20', b'\x20'),
+            # composite type: encoded at the sender's option
+            (False, Mod.Comp, {'key': True, 'pair': {'x': True, 'y': False}}, b'\xe0', b'\xe0'),
+            (True, Mod.Root, {'key': True, 'status': 'b'}, b'\x68', b'\x68'),
+            (True, Mod.Root, {'key': True, 'status': 'b', 'ext': 2}, b'\xe8\x08\x0a\x00', b'\xe8\x08\x01\x40')):
+            ASN1CodecPER.ENC_DEF_SIMPLE = defs
+            Obj.set_val(dict(val))
+            assert( Obj.to_uper() == uper )
+            Obj.set_val(dict(val))
+            assert( Obj.to_uper_ws() == uper )
+            Obj.set_val(dict(val))
+            assert( Obj.to_aper() == aper )
+            Obj.set_val(dict(val))
+            assert( Obj.to_aper_ws() == aper )
+    finally:
+        ASN1CodecPER.CANONICAL, ASN1CodecPER.ENC_DEF_SIMPLE = canon, defsimple
 
 
 def test_per_valueset_size():
@@ -3082,29 +3126,38 @@ def _test_rrc3g():
             ULDCCH.from_jer(txt)
             assert( ULDCCH() == val )
     #
-    ASN1CodecPER.GET_DEFVAL = False
-    ASN1CodecPER.CANONICAL  = False
-    #
-    for p in pkts_rrc3g_nc:
-        DLDCCH.from_uper(p)
-        val = DLDCCH()
-        ret = DLDCCH.to_uper()
-        assert( ret == p )
-        DLDCCH.from_uper_ws(p)
-        val_ws = DLDCCH()
-        struct = DLDCCH._struct()
-        ret = DLDCCH.to_uper_ws()
-        assert( ret == p )
-        assert( val == val_ws )
-        assert( DLDCCH._struct() == struct )
-        txt = DLDCCH.to_asn1()
-        DLDCCH.from_asn1(txt)
-        assert( DLDCCH() == val )
-        # jer
-        if _with_json:
-            txt = DLDCCH.to_jer()
-            DLDCCH.from_jer(txt)
+    # the RNC encodes a simple type component equal to its DEFAULT value,
+    # which BASIC-PER does not allow (X.691 19.5)
+    defval, canon, defsimple = ASN1CodecPER.GET_DEFVAL, ASN1CodecPER.CANONICAL, \
+                               ASN1CodecPER.ENC_DEF_SIMPLE
+    ASN1CodecPER.GET_DEFVAL      = False
+    ASN1CodecPER.CANONICAL       = False
+    ASN1CodecPER.ENC_DEF_SIMPLE  = True
+    try:
+        for p in pkts_rrc3g_nc:
+            DLDCCH.from_uper(p)
+            val = DLDCCH()
+            ret = DLDCCH.to_uper()
+            assert( ret == p )
+            DLDCCH.from_uper_ws(p)
+            val_ws = DLDCCH()
+            struct = DLDCCH._struct()
+            ret = DLDCCH.to_uper_ws()
+            assert( ret == p )
+            assert( val == val_ws )
+            assert( DLDCCH._struct() == struct )
+            txt = DLDCCH.to_asn1()
+            DLDCCH.from_asn1(txt)
             assert( DLDCCH() == val )
+            # jer
+            if _with_json:
+                txt = DLDCCH.to_jer()
+                DLDCCH.from_jer(txt)
+                assert( DLDCCH() == val )
+    finally:
+        ASN1CodecPER.GET_DEFVAL      = defval
+        ASN1CodecPER.CANONICAL       = canon
+        ASN1CodecPER.ENC_DEF_SIMPLE  = defsimple
 
 def test_rrc3g():
     _load_rrc3g()
