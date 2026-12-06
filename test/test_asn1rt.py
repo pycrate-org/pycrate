@@ -2778,6 +2778,30 @@ END''')
     assert( T2.to_uper() == b'\x01' )
 
 
+def test_per_param_const_scope():
+    # a constraint applied to a use of a parameterized type applies to that use
+    # only (X.680 49.1, X.683 9.7)
+    Mod = _compile_mod('''Test-Per-ParamConst DEFINITIONS AUTOMATIC TAGS ::= BEGIN
+Box{Payload} ::= SEQUENCE OF Payload
+Use ::= Box{OCTET STRING (SIZE(1))}
+Use3 ::= Box{BOOLEAN}
+Use2 ::= Box{INTEGER (0..7)} (SIZE(1..2))
+Wrap{Elem} ::= SEQUENCE { a Elem (SIZE(1..3)) }
+UseW ::= Wrap{Box{INTEGER}}
+Use4 ::= Box{BOOLEAN}
+END''')
+    for Obj, val, uper in (
+        (Mod.Use3, [True], b'\x01\x80'),
+        (Mod.Use3, [True, False, True], b'\x03\xa0'),
+        (Mod.Use4, [True], b'\x01\x80'),
+        (Mod.Use2, [1], b'\x10'),
+        (Mod.UseW, {'a': [1]}, b'\x00\x40\x40')):
+        Obj.set_val(val)
+        assert( Obj.to_uper() == uper )
+        Obj.from_uper(uper)
+        assert( Obj._val == val )
+
+
 pkts_rrc3g = tuple(map(unhexlify, (
     # PagingType1 (PCCH)
     '4455c803999055c601b95855aa06b09e',
