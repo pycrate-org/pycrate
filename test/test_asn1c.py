@@ -228,3 +228,12 @@ END''')
                      % body).M
             self.assertEqual(len(m.T._cont), 3 if body[0] == 'E' else 2, body)
             self.assertEqual(len(m.T._ext), 1, body)
+
+    def test_param_single_letter_type(self):
+        # issue 125: a one-letter (all upper-case) formal type parameter
+        m = _gen('''M DEFINITIONS AUTOMATIC TAGS ::= BEGIN
+Small ::= INTEGER (0..255)
+Box {T} ::= SEQUENCE { value T }
+SmallBox ::= Box {Small}
+END''').M
+        self.assertEqual(m.SmallBox.to_uper({'value': 7}), b'\x07')
