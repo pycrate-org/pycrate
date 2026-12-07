@@ -47,6 +47,7 @@ from test.test_asn1c  import TestASN1C
 from test.test_asn1_conformance_vectors import TestETSIITSATSVectors
 from test.test_ref_pkits import TestNISTPKITSVectors
 from test.test_ref_rfc import TestRFC4134Examples, TestRFC9500Keys
+from test.test_ref_cits import TestEUCITSTrustLists, TestEtsiTs102941Compile
 from test.test_3gpp_vectors import TestTS33501SUCIVectors, \
     TestTS23003SUCINAIVectors, TestTS29503SUCISBAVectors
 from test.test_gsmrr  import *
