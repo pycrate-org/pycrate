@@ -4912,11 +4912,7 @@ class ASN1Obj(object):
                 else:
                     ind_prev = ind
         if not partial:
-            # ensure all mandatory components have been constrained
-            if not all([ident in done for ident in self.get_root_mand()]):
-                raise(ASN1ProcTextErr(
-                      '{0}: missing mandatory components in WITH COMPONENTS'\
-                      .format(self.fullname())))
+            # mandatory components do not need to be listed (X.680 51.8.7)
             for ident in self.get_root_opt():
                 # all OPTIONAL / DEFAULT components not listed in done are 
                 # considered ABSENT
