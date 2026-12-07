@@ -953,7 +953,11 @@ Specific constraints attributes:
                 _const_cont_par = Obj._parent
                 Obj._parent = self._parent
                 try:
-                    Obj.from_ber(char, single=False)
+                    Obj.from_ber(char, single=True)
+                    if char._cur != char._len_bit:
+                        # the string is not the encoding of a single contained
+                        # value: keeping it raw, not to lose the trailing part
+                        raise(ASN1BERDecodeErr('trailing data'))
                 except Exception:
                     logger.warning('BIT_STR.__from_ber_buf: %s, CONTAINING object decoding failed' % self._name)
                     Obj._parent = _const_cont_par
@@ -1801,7 +1805,11 @@ Specific constraints attributes:
                 _const_cont_par = Obj._parent
                 Obj._parent = self._parent
                 try:
-                    Obj.from_ber(char, single=False)
+                    Obj.from_ber(char, single=True)
+                    if char._cur != char._len_bit:
+                        # the string is not the encoding of a single contained
+                        # value: keeping it raw, not to lose the trailing part
+                        raise(ASN1BERDecodeErr('trailing data'))
                 except Exception:
                     logger.warning('OCT_STR.__from_ber_buf: %s, CONTAINING object decoding failed' % self._name)
                     Obj._parent = _const_cont_par
