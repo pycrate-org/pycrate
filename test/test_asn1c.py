@@ -1124,3 +1124,16 @@ END''').M
         self.assertEqual(m.Q2.to_ber(val), bytes.fromhex('3008800101a103810101'))
         for T in (m.T, m.T2):
             self.assertEqual(T.to_ber({'v': 1}), bytes.fromhex('3005a003020101'))
+
+    def test_value_set_size_not_extensible(self):
+        # issue 205: X.680 16.8 and 52.4, a value set used as a contained
+        # subtype brings the SIZE constraint of its governor without its
+        # extension marker, an outer extension marker being required
+        m = _gen('''M DEFINITIONS AUTOMATIC TAGS ::= BEGIN
+VS OCTET STRING (SIZE(1, ...)) ::= {'00'H | '01'H}
+T ::= OCTET STRING (VS)
+Te ::= OCTET STRING (VS, ...)
+END''').M
+        # X.691 17.6: a single octet, preceded by a 0 bit when extensible
+        self.assertEqual(m.T.to_uper(b'\x01'), bytes.fromhex('01'))
+        self.assertEqual(m.Te.to_uper(b'\x01'), bytes.fromhex('0080'))
