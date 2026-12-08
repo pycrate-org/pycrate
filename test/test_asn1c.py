@@ -1137,3 +1137,35 @@ END''').M
         # X.691 17.6: a single octet, preceded by a 0 bit when extensible
         self.assertEqual(m.T.to_uper(b'\x01'), bytes.fromhex('01'))
         self.assertEqual(m.Te.to_uper(b'\x01'), bytes.fromhex('0080'))
+
+    def test_serial_constraints_extensibility(self):
+        # issue 92: X.680 50.11 and X.691 10.3.20, the extensibility comes from
+        # the last constraint serially applied
+        # WNG: X.691 10.3.20 NOTE 1 states that a final constraint which is not
+        # PER-visible makes the type not extensible, whereas the NOTE of X.680
+        # 50.11 states that a general constraint (X.682) does not affect the
+        # extensibility of the parent type ; Erlang/OTP keeps the extension
+        # bit, asn1c drops it. The NOTE of X.680 50.11 is applied.
+        m = _gen('''M DEFINITIONS AUTOMATIC TAGS ::= BEGIN
+Y1 ::= OCTET STRING (SIZE(1..4, ...)) (CONTAINING INTEGER)
+Y2 ::= OCTET STRING (SIZE(1..4, ...)) (CONSTRAINED BY {})
+C ::= CLASS { &id OCTET STRING (SIZE(1..4, ...)) UNIQUE, &Type }
+S C ::= { { &id '0105'H, &Type INTEGER } }
+Y3 ::= SEQUENCE { id C.&id ({S}), v C.&Type ({S}{@id}) }
+I1 ::= INTEGER (1..10, ...) (CONSTRAINED BY {})
+A17 ::= IA5String (FROM("A".."D"), ...) (SIZE(1..10))
+A17r ::= A17
+END''').M
+        # extension bit 0, length 2 - 1 on 2 bits, then both octets
+        for T in (m.Y1, m.Y2):
+            self.assertEqual(T.to_uper(b'\x01\x05'), bytes.fromhex('2020a0'))
+        # followed by the open type: length 2, INTEGER 0 of length 1
+        self.assertEqual(m.Y3.to_uper({'id': b'\x01\x05', 'v': ('INTEGER', 0)}),
+                         bytes.fromhex('2020a0402000'))
+        # extension bit 0, then 3 - 1 on 4 bits
+        self.assertEqual(m.I1.to_uper(3), b'\x10')
+        # X.691 B.3, A17: the alphabet constraint is not extensible because
+        # of the serial application of the SIZE: length 2 - 1 on 4 bits, then
+        # A and B on 2 bits
+        for T in (m.A17, m.A17r):
+            self.assertEqual(T.to_uper('AB'), b'\x11')
