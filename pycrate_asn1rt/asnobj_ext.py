@@ -425,6 +425,9 @@ Single value: Python 2-tuple
         if not isinstance(tlv, list):
             raise(ASN1BERDecodeErr('{0}: invalid OPEN / ANY primitive structure'\
                   .format(self.fullname())))
+        if not tlv or tlv[0][1:4] + [tlv[0][5]] == [0, 0, 0, 0]:
+            raise(ASN1BERDecodeErr('{0}: missing OPEN / ANY value'\
+                  .format(self.fullname())))
         # select the inner encoding
         tlv = tlv[0]
         Tag, cl, pc, tval, Len, lval = tlv[0:6]
@@ -517,6 +520,9 @@ Single value: Python 2-tuple
         # tlv: list of list of tag, length and value corresponding to the CHOICE
         if not isinstance(tlv, list):
             raise(ASN1BERDecodeErr('{0}: invalid OPEN / ANY primitive structure'\
+                  .format(self.fullname())))
+        if not tlv or tlv[0][0:4] == [0, 0, 0, 0]:
+            raise(ASN1BERDecodeErr('{0}: missing OPEN / ANY value'\
                   .format(self.fullname())))
         # select the inner encoding
         tlv = tlv[0]
