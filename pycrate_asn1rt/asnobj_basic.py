@@ -669,6 +669,7 @@ Single value: Python tuple of 3 int
     (-1, None, None): MINUS-INFINITY
     (1,  None, None): PLUS-INFINITY
     (0,  None, None): NOT-A-NUMBER
+    (0,  None, -1)  : minus zero
 
 Specific attribute:
     
@@ -701,7 +702,17 @@ Specific attribute:
                 'NOT-A-NUMBER'  : ( 0, None, None),
                 (-1, None, None): 'MINUS-INFINITY',
                 ( 1, None, None): 'PLUS-INFINITY',
-                ( 0, None, None): 'NOT-A-NUMBER'}
+                ( 0, None, None): 'NOT-A-NUMBER',
+                ( 0, None, -1)  : '-0'}
+    
+    # X.690 8.5.9: special real values, as content octet and JER string
+    _SPECIAL = {( 1, None, None): (b'\x40', 'INF'),
+                (-1, None, None): (b'\x41', '-INF'),
+                ( 0, None, None): (b'\x42', 'NaN'),
+                ( 0, None, -1)  : (b'\x43', '-0')}
+    
+    # X.690 8.5.7.2: binary base 2, 8 or 16, as a power of 2
+    _BASE_LOG2 = (1, 3, 4)
     
     _JER_RE = re.compile(r'[ 0]{0,}([-+]{0,1}[0-9]{0,})(?:[\.,]{1}([0-9]{0,})){0,1}[eE]([-+]{0,1}[0-9]{1,})')
     
@@ -835,14 +846,17 @@ Specific attribute:
                     self._val = (0, None, None)
                 elif B0 == 67:
                     # minus zero
-                    self._val = ASN1CodecBER.DEC_REALNULL
+                    self._val = (0, None, -1)
                 else:
                     raise(ASN1BERDecodeErr('{0}: invalid REAL special value, {1!r}'\
                           .format(self.fullname(), B0&0x3F)))
             else:
-                # base 2 encoding
+                # binary encoding: base 2, 8 or 16, scale factor F
                 B0 &= 0x3F
                 S, B, F, LE = b2&1, B0>>4, (B0>>2)&3, B0&3
+                if B == 3:
+                    raise(ASN1BERDecodeErr('{0}: invalid REAL base, reserved value'\
+                          .format(self.fullname())))
                 # decode the exponent
                 if LE < 3:
                     E = bytes_to_int(bytes[1:2+LE], 8*(1+LE))
@@ -856,24 +870,15 @@ Specific attribute:
                     E = bytes_to_int(bytes[2:2+LE], 8*LE)
                     bytes = bytes[2+LE:]
                 N = bytes_to_uint(bytes, 8*len(bytes))
-                # REAL value = (-1)**S * N * 2**F * B**E
-                # F is just increasing E, for the REAL standard base 2 notation
-                self._val = (N * (-1)**S, 2, E<<F)
+                # REAL value = (-1)**S * N * 2**F * B**E, with B = 2**_BASE_LOG2[B]
+                # expressed in base 2: mantissa N * 2**F, exponent E * log2(B)
+                self._val = ((N<<F) * (-1)**S, 2, E * self._BASE_LOG2[B])
     
     def _encode_cont(self):
-        if self._val[0] == 0:
+        if self._val in self._SPECIAL:
+            return self._SPECIAL[self._val][0]
+        elif self._val[0] == 0:
             return b''
-        elif self._val in self._ASN_LUT:
-            # special values
-            if self._val == (1, None, None):
-                # PLUS-INFINITY
-                return b'\x40'
-            elif self._val == (-1, None, None):
-                # MINUS-INFINITY
-                return b'\x41'
-            else:
-                # NOT-A-NUMBER
-                return b'\x42'
         elif self._val[1] == 10:
             # base 10: character string encoding
             if ASN1CodecBER.ENC_REALNR == 1:
@@ -914,8 +919,10 @@ Specific attribute:
                     i = i[:-1]
                     e += 1
                 if e == 0:
+                    # X.690 11.3.2.6 (CER / DER): a zero exponent is "+0"
                     e = b'+0'
-                e = bytes(str(e), 'ascii')
+                else:
+                    e = bytes(str(e), 'ascii')
                 return b'\x03' + i + b'.E' + e
         else:
             # base 2, encoding the CER / DER way:
@@ -971,7 +978,7 @@ Specific attribute:
             elif isinstance(val, float):
                 if val == float('inf'):
                     self._val = (1, None, None)
-                elif val == float('nan'):
+                elif val != val:
                     self._val = (0, None, None)
                 elif val == float('-inf'):
                     self._val = (-1, None, None)
@@ -980,9 +987,18 @@ Specific attribute:
                     # den is the fractionnal denominator, which must be a pow of 2
                     p = 0
                     while den > 1:
-                        den >> 1
+                        den >>= 1
                         p += 1
-                    self._val = (num, 2, p)
+                    self._val = (num, 2, -p)
+            elif isinstance(val, str_types):
+                # X.697 23.2: special values
+                for spec, (_, jer) in self._SPECIAL.items():
+                    if val == jer:
+                        self._val = spec
+                        break
+                else:
+                    raise(ASN1JERDecodeErr('{0}: invalid json value, {1!r}'\
+                          .format(self.fullname(), val)))
             elif isinstance(val, dict):
                 try:
                     sci = val['base10Value']
@@ -1010,11 +1026,14 @@ Specific attribute:
                       .format(self.fullname(), val)))
         
         def _to_jval(self):
-            if self._val[1] == 2:
+            if self._val in self._SPECIAL:
+                return self._SPECIAL[self._val][1]
+            elif self._val[1] == 2:
                 if self._val[2] >= 0:
-                    return self._val[0] * (2<<self._val[2])
+                    return self._val[0] << self._val[2]
                 else:
-                    return {'base10Value': '%.16e' % (self._val[0]*(2**self._val[2]))}
+                    # exact division, 2**exponent alone may underflow
+                    return {'base10Value': '%.16e' % (self._val[0] / (1 << -self._val[2]))}
             else:
                 #self._val[1] == 10
                 # TODO: some constraints on the mantissa / base / exponent should

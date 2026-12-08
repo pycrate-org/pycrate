@@ -52,6 +52,22 @@ from pycrate_asn1rt.asnobj_ext       import *
 from pycrate_asn1rt.codecs           import _with_json
 
 
+def _no_hang(func, *args):
+    # call func(*args), failing instead of looping forever
+    import signal
+    if not hasattr(signal, 'SIGALRM'):
+        return func(*args)
+    def _timeout(signum, frame):
+        raise AssertionError('%r does not return' % func)
+    prev = signal.signal(signal.SIGALRM, _timeout)
+    signal.alarm(30)
+    try:
+        return func(*args)
+    finally:
+        signal.alarm(0)
+        signal.signal(signal.SIGALRM, prev)
+
+
 # handle default values in PER the canonical way
 ASN1CodecPER.GET_DEFVAL = True
 ASN1CodecPER.CANONICAL  = True
@@ -2185,6 +2201,131 @@ def test_setobj_intersect():
 def test_rt_base():
     _load_rt_base()
     _test_rt_base()
+
+
+def test_real():
+    # REAL encodings from X.690 8.5 which pycrate does not produce itself,
+    # but must decode correctly
+    _load_rt_base()
+    Rea01 = GLOBAL.MOD['Test-Asn1rt']['Rea01']
+    for cont, val in (
+        # binary encoding with a scale factor F: N * 2**F * 2**E
+        (b'\xc4\x00\x01', (-2, 2, 0)),
+        (b'\x8c\x00\x01', (8, 2, 0)),
+        # binary encoding in base 8 and 16
+        (b'\x90\x01\x01', (1, 2, 3)),
+        (b'\xa0\x01\x01', (1, 2, 4)),
+        (b'\xa4\xff\x03', (6, 2, -4)),
+        # special values
+        (b'\x40', (1, None, None)),
+        (b'\x41', (-1, None, None)),
+        (b'\x42', (0, None, None)),
+        (b'\x43', (0, None, -1)),
+        ):
+        Rea01.from_aper(bytes((len(cont), )) + cont)
+        assert( Rea01._val == val )
+        Rea01.from_ber(b'\x09' + bytes((len(cont), )) + cont)
+        assert( Rea01._val == val )
+    #
+    # special values are accepted as values and encoded as in X.690 8.5.9
+    for val, cont, jer in (
+        ((1, None, None),  b'\x40', '"INF"'),
+        ((-1, None, None), b'\x41', '"-INF"'),
+        ((0, None, None),  b'\x42', '"NaN"'),
+        ((0, None, -1),    b'\x43', '"-0"'),
+        ):
+        Rea01.set_val(val)
+        assert( Rea01.to_aper() == b'\x01' + cont )
+        assert( Rea01.to_ber() == b'\x09\x01' + cont )
+        if _with_json:
+            assert( Rea01.to_jer() == jer )
+            Rea01.from_jer(jer)
+            assert( Rea01._val == val )
+    #
+    # NR3 encoding of a zero exponent (X.690 11.3.2.6)
+    Rea01.set_val((1, 10, 0))
+    assert( Rea01.to_aper() == b'\x06\x031.E+0' )
+    Rea01.from_aper(b'\x06\x031.E+0')
+    assert( Rea01._val == (1, 10, 0) )
+    #
+    if _with_json:
+        # JER value of a binary REAL with a positive exponent
+        Rea01.set_val((3, 2, 2))
+        assert( Rea01.to_jer() == '12' )
+        # JER float with a fractional part
+        Rea01.from_jer('0.375')
+        assert( Rea01._val == (3, 2, -3) )
+        # JER value of the smallest subnormal double, with a mantissa that
+        # does not fit a double
+        Rea01.set_val(((1<<52) + 1, 2, -1126))
+        assert( Rea01._to_jval() == {'base10Value': '4.9406564584124654e-324'} )
+
+
+def test_rt_ext_align():
+    # PER: extension additions are open types following the extension bitmap,
+    # their alignment hence depends on the bitmap length (X.691 19.7 - 19.9)
+    sys.path.insert(0, '')
+    from test import test_asn1rt_ext_mod
+    Ext01 = GLOBAL.MOD['Test-Asn1rt-Ext']['Ext01']
+    for val, aper in (
+        # bitmap ending on an octet boundary: no padding before the open type
+        ({'bst': (1, 31), 'int1': 5}, b'\xc8\x00\x00\x00\x02\x06\x01\x05'),
+        ({'bst': (1, 30), 'int1': 5}, b'\xc0\x00\x00\x00\x04\x0c\x01\x05'),
+        ({'bst': (1, 31), 'int1': 5, 'int2': 6},
+         b'\xc8\x00\x00\x00\x02\x07\x01\x05\x01\x06'),
+        # bitmap requiring padding
+        ({'bst': (1, 32), 'int1': 5}, b'\xd0\x00\x00\x00\x01\x03\x00\x01\x05'),
+        ):
+        Ext01.set_val(val)
+        assert( Ext01.to_aper() == Ext01.to_aper_ws() == aper )
+        Ext01.from_aper(aper)
+        assert( Ext01._val == val )
+        Ext01.from_aper_ws(aper)
+        assert( Ext01._val == val )
+
+
+def test_rt_recursive():
+    # recursive types: encoding an inner value must not overwrite the value
+    # of the enclosing one, which is held by the same object
+    sys.path.insert(0, '')
+    from test import test_asn1rt_rec_mod
+    Mod = GLOBAL.MOD['Test-Asn1rt-Rec']
+    #
+    # the component of a recursive type is its own parent from the 3rd level
+    # on: building its full name (log and error messages) must terminate
+    DList = Mod['DList']
+    assert( DList._cont['next']._cont['next'] is DList._cont['next'] )
+    # X.691 19.2 to 19.5: preamble (next, d) of each level, d equal to its
+    # DEFAULT value being absent: 10 10 00
+    DList.set_val({'next': {'next': {'d': 5}}})
+    assert( _no_hang(DList.to_uper) == b'\xa0' )
+    if _with_json:
+        try:
+            _no_hang(DList.from_jer, '{"next":{"next":{"next":{"d":999}}}}')
+        except ASN1Err:
+            pass
+        else:
+            assert()
+    #
+    for Obj, val in (
+        (Mod['Tree'], ('node', [('node', [('leaf', 1)]), ('leaf', 2), ('leaf', 3)])),
+        (Mod['Tree'], ('node', [('node', [('node', [('leaf', 1)]), ('leaf', 2)]), ('leaf', 3)])),
+        (Mod['List'], {'val': 1, 'next': {'val': 2, 'next': {'val': 3}}}),
+        ):
+        codecs = [('aper', 'aper'), ('aper_ws', 'aper'), ('uper', 'uper'), ('uper_ws', 'uper'),
+                  ('ber', 'ber'), ('ber_ws', 'ber'), ('der', 'der'), ('oer', 'oer'),
+                  ('oer_ws', 'oer')]
+        if _with_json:
+            codecs.append(('jer', 'jer'))
+        for enc, dec in codecs:
+            Obj.set_val(val)
+            buf = getattr(Obj, 'to_' + enc)()
+            assert( Obj._val == val )
+            getattr(Obj, 'from_' + dec)(buf)
+            assert( Obj._val == val )
+        Obj.set_val(val)
+        Obj.to_asn1()
+        assert( Obj._val == val )
 
 
 pkts_rrc3g = tuple(map(unhexlify, (

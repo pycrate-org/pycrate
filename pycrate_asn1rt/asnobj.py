@@ -251,6 +251,9 @@ class ASN1Obj(Element):
                   .format(self.fullname(), val)))
     
     def _safechk_val_real(self, val):
+        if val in ((1, None, None), (-1, None, None), (0, None, None), (0, None, -1)):
+            # special values: PLUS-INFINITY, MINUS-INFINITY, NOT-A-NUMBER, minus zero
+            return
         if not isinstance(val, tuple) or len(val) != 3 or \
         not isinstance(val[0], integer_types) or \
         val[1] not in (2, 10) or \
@@ -414,8 +417,12 @@ class ASN1Obj(Element):
     def fullname(self):
         name = [self._name]
         obj = self
-        while obj._parent is not None:
+        # the component of a recursive type can become its own parent while
+        # it is processed: stop at the first object met a second time
+        seen = {id(obj)}
+        while obj._parent is not None and id(obj._parent) not in seen:
             obj = obj._parent
+            seen.add(id(obj))
             name.append(obj._name)
         return '.'.join(reversed(name))
     
