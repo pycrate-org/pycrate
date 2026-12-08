@@ -1563,6 +1563,9 @@ ENC_BSTR_FRAG, ENC_OSTR_FRAG, ENC_TIME_CANON, ENC_DEF_CANON, ENC_CANON.
                 v += Tag[-1].get_val()
                 if d == cla.DEC_MAXT:
                     raise(ASN1BERDecodeErr('tag too long, more than {0!r} bytes'.format(d)))
+            if v < 31:
+                # X.690 8.1.2.2: single identifier octet up to 30
+                raise(ASN1BERDecodeErr('invalid extended tag value, {0!r}'.format(v)))
         return Tag, Tag[0].get_val(), Tag[1].get_val(), v
     
     @classmethod
@@ -1584,7 +1587,10 @@ ENC_BSTR_FRAG, ENC_OSTR_FRAG, ENC_TIME_CANON, ENC_DEF_CANON, ENC_CANON.
                 val += B & 0x7f
                 cnt += 1
                 if cnt == cla.DEC_MAXT:
-                    raise(ASN1BERDecodeErr('tag too long, more than {0!r} bytes'.format(d)))
+                    raise(ASN1BERDecodeErr('tag too long, more than {0!r} bytes'.format(cnt)))
+            if val < 31:
+                # X.690 8.1.2.2: single identifier octet up to 30
+                raise(ASN1BERDecodeErr('invalid extended tag value, {0!r}'.format(val)))
         return cl, pc, val    
     
     @classmethod
