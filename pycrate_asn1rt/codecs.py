@@ -1718,15 +1718,24 @@ ENC_BSTR_FRAG, ENC_OSTR_FRAG, ENC_TIME_CANON, ENC_DEF_CANON, ENC_CANON.
         Len, lval = cla.decode_len_ws(char)
         # keep track of the char cursor
         ccur = char._cur
+        if lval > 0 and ccur + 8*lval > char._len_bit:
+            # contents octets going past the enclosing value or the buffer
+            raise(ASN1BERDecodeErr('invalid length, {0!r} bytes for {1!r} available'\
+                  .format(lval, (char._len_bit - ccur) >> 3)))
         # value
         if pc == 1:
             # constructed (can have an undefinite length)
             if lval == -1:
                 V = cla.decode_all_ws(char, lundef=True)
+                if not V or V[-1][1:4] + [V[-1][5]] != [0, 0, 0, 0]:
+                    raise(ASN1BERDecodeErr('missing EOC marker'))
             else:
                 char_lb = char._len_bit
                 char._len_bit = char._cur + 8*lval
                 V = cla.decode_all_ws(char, lundef=False)
+                if char._cur != char._len_bit:
+                    # contents octets not made of complete TLV
+                    raise(ASN1BERDecodeErr('invalid constructed content'))
                 char._len_bit = char_lb
             TLV = [Tag, cl, pc, tval, Len, lval, V, ccur]
         else:
@@ -1763,15 +1772,24 @@ ENC_BSTR_FRAG, ENC_OSTR_FRAG, ENC_TIME_CANON, ENC_DEF_CANON, ENC_CANON.
         lval = cla.decode_len(char)
         # keep track of the char cursor
         ccur = char._cur
+        if lval > 0 and ccur + 8*lval > char._len_bit:
+            # contents octets going past the enclosing value or the buffer
+            raise(ASN1BERDecodeErr('invalid length, {0!r} bytes for {1!r} available'\
+                  .format(lval, (char._len_bit - ccur) >> 3)))
         # value
         if pc == 1:
             # constructed (can have an undefinite length)
             if lval == -1:
                 V = cla.decode_all(char, lundef=True)
+                if not V or V[-1][0:4] != [0, 0, 0, 0]:
+                    raise(ASN1BERDecodeErr('missing EOC marker'))
             else:
                 char_lb = char._len_bit
                 char._len_bit = char._cur + 8*lval
                 V = cla.decode_all(char, lundef=False)
+                if char._cur != char._len_bit:
+                    # contents octets not made of complete TLV
+                    raise(ASN1BERDecodeErr('invalid constructed content'))
                 char._len_bit = char_lb
             TLV = [cl, pc, tval, lval, V, ccur]
         else:
