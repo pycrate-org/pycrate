@@ -45,12 +45,111 @@ class ASN1CodecASN(ASN1Codec):
 
 
 class ASN1CodecPER(ASN1Codec):
+    """PER codec (ITU-T X.691), aligned and unaligned variants
+
+Options are class attributes, to be set on the class itself, e.g.
+ASN1CodecPER.ALIGN_ZERO_LEN = False: they apply to all ASN.1 objects, until
+they are set back. See also doc/asn1rt_options.md.
+
+The clause numbers are those of the 2008 and later editions of X.691. The
+ASN.1 types of the examples are defined in a module with AUTOMATIC TAGS.
+
+Options changing the encoding produced and the encoding expected: a decoder
+cannot tell which setting was used by the encoder, both peers must hence
+agree on it.
+
+    - ALIGN_ZERO_LEN (default True), APER only:
+        when a length determinant encodes a zero length, the padding to an
+        octet boundary is still added, as if the empty contents was
+        octet-aligned. This is what asn1c, Erlang/OTP asn1 and pycrate up to
+        0.8.1 do. When disabled, there is no such padding, as X.691 11.9.3.3
+        reads ('If "n" is zero there shall be no further addition to the
+        field-list'), which is not interoperable with these implementations.
+            Oct ::= SEQUENCE { f BOOLEAN, a OCTET STRING (SIZE(0..8)), b BOOLEAN }
+            {f TRUE, a ''H, b TRUE}, APER: 8080 (True), 84 (False)
+    
+    - CHOICE_IDX_TEXTUAL (default False):
+        the index of a root alternative of a CHOICE follows the canonical
+        order of the tags of the alternatives (X.691 23.2: "taking the
+        alternatives in the canonical order specified in Rec. ITU-T X.680 |
+        ISO/IEC 8824-1, 8.6"), as asn1c does. When enabled, it follows their
+        textual order, as Erlang/OTP asn1 and pycrate up to 0.8.1 do. This
+        only matters for a CHOICE whose root alternatives are not defined in
+        the order of their tags, and has no effect on SET components.
+            Ch ::= CHOICE { q [5] BOOLEAN, p [1] BOOLEAN }
+            p: TRUE, UPER and APER: 40 (False), c0 (True)
+    
+    - NUMSTR_FROM_LEGACY (default False):
+        the characters of a NumericString with a permitted alphabet (FROM)
+        are encoded with their index in this alphabet (X.691 30.5.4 b): "The
+        first is assigned the value zero and the next in canonical order is
+        assigned a value that is one greater than the value assigned to the
+        previous character", and its NOTE: "Item a) above can never apply to
+        a constrained or unconstrained NumericString character, which always
+        encodes into four bits or less using b)"), as Erlang/OTP asn1 does.
+        When enabled, characters encoded in 4 bits (alphabet of 9 to 16
+        characters, and of 5 to 8 characters in APER) take the values they
+        have in the unconstrained type instead (space: 0, "0" to "9": 1 to
+        10), as asn1c and pycrate up to 0.8.1 do.
+            N10 ::= NumericString (FROM("0123456789")) (SIZE(3))
+            "019", UPER and APER: 0190 (False), 12a0 (True)
+            "123", UPER and APER: 1230 (False), 2340 (True)
+
+Options changing the encoding produced only, both forms being decoded:
+
+    - ENC_DEF_SIMPLE (default False), only when CANONICAL is disabled:
+        with BASIC-PER, a component of a simple type equal to its DEFAULT
+        value is not encoded (X.691 19.5: "encodings of components marked
+        DEFAULT shall always be absent if the value to be encoded is the
+        default value of a simple type"). When enabled, it is encoded, as
+        pycrate up to 0.8.1 does when CANONICAL is disabled.
+            Status ::= ENUMERATED { a, b, c }
+            Root ::= SEQUENCE { key BOOLEAN, status Status DEFAULT b }
+            {key TRUE, status b}, UPER, CANONICAL disabled: 40 (False), d0 (True)
+    
+    - ENC_CONT_BSTR_PAD (default False), UPER only:
+        the encoding of a value contained in a BIT STRING (CONTAINING) is not
+        padded to an octet boundary (X.691 11.1.3.2: "No padding bits shall
+        be appended"). When enabled, it is padded as a top-level encoding
+        (X.691 11.1.3.1), as Erlang/OTP asn1 and pycrate up to 0.8.1 do.
+            Inner ::= SEQUENCE { a BOOLEAN, b BOOLEAN }
+            Outer ::= SEQUENCE { x BIT STRING (CONTAINING Inner) }
+            {x {a TRUE, b FALSE}}, UPER: 0280 (False), 0880 (True)
+
+Other options:
+
+    - ALIGNED (default False): aligned (APER) or unaligned (UPER) variant,
+        set by the to_aper() / to_uper() / from_aper() / from_uper() methods
+    - CANONICAL (default True): CANONICAL-PER, DEFAULT values are not encoded
+    - GET_DEFVAL (default True): return DEFAULT values absent from the encoding
+    - DEC_MAXL (default 1M): maximum length of a fragmented value to decode
+    """
     
     ALIGNED = False # True: aligned PER (APER), False: unaligned PER (UPER)
+    
+    # pad after a length determinant encoding a zero length (APER), see the
+    # class docstring
+    ALIGN_ZERO_LEN = True
+    
+    # index CHOICE root alternatives in their textual order instead of the
+    # canonical order of their tags, see the class docstring
+    CHOICE_IDX_TEXTUAL = False
+    
+    # encode the characters of a NumericString with a permitted alphabet with
+    # their values in the unconstrained type, see the class docstring
+    NUMSTR_FROM_LEGACY = False
     
     # canonicity is used to decide wether to encode default values or not in 
     # constructed object
     CANONICAL = True
+    
+    # with BASIC-PER (CANONICAL disabled), encode a component of a simple type
+    # equal to its DEFAULT value anyway, see the class docstring
+    ENC_DEF_SIMPLE = False
+    
+    # with UPER, pad the encoding of a value contained in a BIT STRING to an
+    # octet boundary anyway, see the class docstring
+    ENC_CONT_BSTR_PAD = False
     
     # this is used to return default values, even when absent from the transfer syntax
     GET_DEFVAL = True
@@ -478,9 +577,10 @@ class ASN1CodecPER(ASN1Codec):
             F._from_char(char)
             B.append( F.to_bytes() )
             GEN.append(F)
+            # each fragment counts for its own length (X.691 11.9.3.8)
+            L += ldet
             ldet, _gen = cla.decode_count_ws(char)
             GEN.extend( _gen )
-            L += ldet
             if L > cla.DEC_MAXL:
                 raise(ASN1PERDecodeErr('too much fragments, {0!r}'.format(L)))
         if bits:
@@ -509,8 +609,9 @@ class ASN1CodecPER(ASN1Codec):
                 B.append( char.get_bytes(8*ldet) )
                 if cla.ALIGNED:
                     cla._off[-1] += 8*ldet
-            ldet = cla.decode_count(char)
+            # each fragment counts for its own length (X.691 11.9.3.8)
             L += ldet
+            ldet = cla.decode_count(char)
             if L > cla.DEC_MAXL:
                 raise(ASN1PERDecodeErr('too much fragments, {0!r}'.format(L)))
         if bits:
@@ -520,7 +621,7 @@ class ASN1CodecPER(ASN1Codec):
         else:
             B.append( char.get_bytes(8*ldet) )
             if cla.ALIGNED:
-                cla._off[-1] += ldet
+                cla._off[-1] += 8*ldet
         L += ldet
         return b''.join(B), L
     
@@ -539,7 +640,7 @@ class ASN1CodecPER(ASN1Codec):
             for i in range(fn):
                 GEN.extend( cla.encode_count_ws(fs) )
                 if bits:
-                    GEN.append( Buf('F_%r' % fs, val=buf[off:off+fs>>3], bl=fs, rep=REPR_BIN) )
+                    GEN.append( Buf('F_%r' % fs, val=buf[off:off+(fs>>3)], bl=fs, rep=REPR_BIN) )
                     off += fs>>3
                     if cla.ALIGNED:
                         cla._off[-1] += fs
@@ -575,7 +676,7 @@ class ASN1CodecPER(ASN1Codec):
             for i in range(fn):
                 GEN.extend( cla.encode_count(fs) )
                 if bits:
-                    GEN.append( (T_BYTES, buf[off:off+fs>>3], fs) )
+                    GEN.append( (T_BYTES, buf[off:off+(fs>>3)], fs) )
                     off += fs>>3
                     if cla.ALIGNED:
                         cla._off[-1] += fs
@@ -641,9 +742,14 @@ class ASN1CodecPER(ASN1Codec):
         # arr = True is for array of uint, otherwise a bytes value is expected
         frags, rem = factor_perfrag(ldet)
         V, L = [], 0
+        if cdyn:
+            get_uints = lambda num: [char.get_uint(cdyn) for i in range(num)]
+        else:
+            # single character alphabet, encoded with 0 bit (X.691 30.5.2)
+            get_uints = lambda num: num * [0]
         while ldet in (65536, 49152, 32768, 16384):
             if arr:
-                V.extend( [char.get_uint(cdyn) for i in range(ldet)] )
+                V.extend( get_uints(ldet) )
             else:
                 V.append( char.get_bytes(cdyn*ldet) )
             if cla.ALIGNED:
@@ -653,7 +759,7 @@ class ASN1CodecPER(ASN1Codec):
             if L > cla.DEC_MAXL:
                 raise(ASN1PERDecodeErr('too much fragments, {0!r}'.format(L)))
         if arr:
-            V.extend( [char.get_uint(cdyn) for i in range(ldet)] )
+            V.extend( get_uints(ldet) )
         else:
             V.append( char.get_bytes(cdyn*ldet) )
         if cla.ALIGNED:
@@ -811,7 +917,8 @@ class ASN1CodecPER(ASN1Codec):
         if const_sz.rdyn != 0:
             # decode the constrained length determinant
             ldet, GEN = cla.decode_intconst_ws(char, const_sz)
-            if cla.ALIGNED and cla._off[-1] % 8:
+            # padding after a zero length: see ALIGN_ZERO_LEN
+            if cla.ALIGNED and (ldet or cla.ALIGN_ZERO_LEN) and cla._off[-1] % 8:
                 GEN.extend( cla.decode_pad_ws(char) )
         else:
             # implicit length determinant
@@ -894,7 +1001,8 @@ class ASN1CodecPER(ASN1Codec):
         if const_sz.rdyn != 0:
             # decode the constrained length determinant
             ldet = cla.decode_intconst(char, const_sz)
-            if cla.ALIGNED and cla._off[-1] % 8:
+            # padding after a zero length: see ALIGN_ZERO_LEN
+            if cla.ALIGNED and (ldet or cla.ALIGN_ZERO_LEN) and cla._off[-1] % 8:
                 cla.decode_pad(char)
         else:
             # implicit length determinant
@@ -998,7 +1106,8 @@ class ASN1CodecPER(ASN1Codec):
             # encode the constrained length determinant
             GEN = cla.encode_intconst_ws(ldet, const_sz, name='C')
             if cla.ALIGNED:
-                if cla._off[-1] % 8:
+                # padding after a zero length: see ALIGN_ZERO_LEN
+                if (ldet or cla.ALIGN_ZERO_LEN) and cla._off[-1] % 8:
                     GEN.extend( cla.encode_pad_ws() )
                 cla._off[-1] += 8*ldet
         else:
@@ -1037,7 +1146,8 @@ class ASN1CodecPER(ASN1Codec):
             # encode the constrained length determinant
             GEN = cla.encode_intconst(ldet, const_sz)
             if cla.ALIGNED:
-                if cla._off[-1] % 8:
+                # padding after a zero length: see ALIGN_ZERO_LEN
+                if (ldet or cla.ALIGN_ZERO_LEN) and cla._off[-1] % 8:
                     GEN.extend( cla.encode_pad() )
                 cla._off[-1] += 8*ldet
         else:
@@ -1054,12 +1164,70 @@ class ASN1CodecPER(ASN1Codec):
 
 
 class ASN1CodecBER(ASN1Codec):
+    """BER, CER and DER codec (ITU-T X.690)
+
+Options are class attributes, to be set on the class itself, e.g.
+ASN1CodecBER.DEC_INT_STRICT = False: they apply to all ASN.1 objects, until
+they are set back. See also doc/asn1rt_options.md.
+
+Options of the decoder: each makes it reject (default, True) or accept (False)
+encodings forbidden by X.690, that pycrate up to 0.8.1 and Erlang/OTP asn1
+accept. They have no effect on the encoder.
+
+    - DEC_INT_STRICT (default True):
+        reject an INTEGER or ENUMERATED value whose contents octets are not
+        minimal, i.e. start with 9 bits all 0 or all 1 (X.690 8.3.2).
+        Disabling it accepts e.g. fixed-width integers.
+            I ::= INTEGER
+            02020000: rejected (True), 0 (False)
+    
+    - DEC_STR_STRICT (default True):
+        reject a NumericString, PrintableString, VisibleString, IA5String,
+        UTCTime or GeneralizedTime value with a character out of the
+        character set of its type (X.680 clause 41). Disabling it accepts
+        e.g. PrintableString values with * @ _ or & found in X.509
+        certificates.
+            P ::= PrintableString
+            130140: rejected (True), "@" (False)
+    
+    - DEC_REAL_STRICT (default True):
+        reject REAL contents octets that are complete but forbidden: a
+        special value followed by further octets (X.690 8.5.9), a binary
+        encoding with a zero mantissa (X.690 8.5.2) or with an exponent in
+        the long form starting with 9 bits all 0 or all 1 (X.690 8.5.7.4 d).
+        This applies to PER and OER too, which hold the same contents octets.
+            R ::= REAL
+            0903800000: rejected (True), (0, 2, 0) (False)
+    
+    - DEC_STR_FRAG_STRICT (default True):
+        reject a constructed restricted character string with segments that
+        are not OCTET STRING ones (X.690 8.23.3 to 8.23.5). Disabling it also accepts
+        segments with the tag of the character string type, as emitted by
+        pycrate up to 0.8.1 for strings fragmented with ENC_OSTR_FRAG or in
+        CER.
+            N ::= NumericString
+            32081202303012023030: rejected (True), "0000" (False)
+
+Other options of the decoder:
+
+    - DEC_MAXT, DEC_MAXL (default 32): maximum number of bytes of a tag and of
+        a length
+    - DEC_REALNULL (default (0, 2, 0)): value of a REAL without contents octets
+
+Options of the encoder, see the comments in the source: ENC_LLONG, ENC_LUNDEF,
+ENC_BOOLTRUE, ENC_REALNR and ENC_REALNR*, ENC_OID_LEXT, ENC_TAG_LEXT,
+ENC_BSTR_FRAG, ENC_OSTR_FRAG, ENC_TIME_CANON, ENC_DEF_CANON, ENC_CANON.
+    """
     
     # maximum number of bytes the decoder accepts for a tag integral value
     DEC_MAXT = 32
     # maximum number of bytes the decoder accepts for a length integral value
     # the ASN.1 standard has a max of 126 here, anyway...
     DEC_MAXL = 32
+    
+    # make the decoder reject an INTEGER or ENUMERATED value whose contents
+    # octets are not minimal (X.690 8.3.2), see the class docstring
+    DEC_INT_STRICT = True
     
     # force the encoder to use the long format of the length if ENC_LLONG > 0
     # then provides the maximum value between ENC_LLONG and the minimum of bytes 
@@ -1079,6 +1247,10 @@ class ASN1CodecBER(ASN1Codec):
     # set the default null value for decoding REAL
     #DEC_REALNULL = (0, 10, 1)
     DEC_REALNULL = (0, 2, 0)
+    
+    # make the decoder reject REAL contents octets that are complete but
+    # forbidden (X.690 8.5), in PER and OER too, see the class docstring
+    DEC_REAL_STRICT = True
     
     # force the encoder to a given Number Representation for REAL base 10 encoding
     # NR 1, 2 or 3 are possible
@@ -1109,11 +1281,25 @@ class ASN1CodecBER(ASN1Codec):
     ENC_BSTR_FRAG = 0
     ENC_OSTR_FRAG = 0
     
+    # make the decoder reject a restricted character string or time value
+    # with a character out of the character set of its type (X.680 clause 41),
+    # see the class docstring
+    DEC_STR_STRICT = True
+    
     # force the encoder to produce canonical time representation
     ENC_TIME_CANON = False
     
+    # make the decoder reject a constructed restricted character string with
+    # segments that are not OCTET STRING ones (X.690 8.23.3 to 8.23.5), see
+    # the class docstring
+    DEC_STR_FRAG_STRICT = True
+    
     # force the encoder not to encode DEFAULT values within SEQUENCE / SET
     ENC_DEF_CANON = False
+    
+    # force the encoder to apply the CER / DER canonical rules (X.690 clause 11):
+    # ordering of SET and SET OF components, removal of BIT STRING trailing 0
+    ENC_CANON = False
     
     # tag classes
     TagClassLUT = {0: TAG_UNIVERSAL,
@@ -1268,8 +1454,9 @@ class ASN1CodecBER(ASN1Codec):
                 l = -1
                 GEN.append( cla.encode_len_ws(l) )
                 GEN.append( Buf('V', val=val, rep=REPR_HEX) )
+                # EOC marker
                 GEN.append( cla.encode_tag_ws(0, 0, 0) )
-                GEN.append( cla.encode_len_ws(l) )
+                GEN.append( cla.encode_len_ws(0) )
             else:
                 l = len(val)
                 GEN.append( cla.encode_len_ws(l) )
@@ -1376,6 +1563,9 @@ class ASN1CodecBER(ASN1Codec):
                 v += Tag[-1].get_val()
                 if d == cla.DEC_MAXT:
                     raise(ASN1BERDecodeErr('tag too long, more than {0!r} bytes'.format(d)))
+            if v < 31:
+                # X.690 8.1.2.2: single identifier octet up to 30
+                raise(ASN1BERDecodeErr('invalid extended tag value, {0!r}'.format(v)))
         return Tag, Tag[0].get_val(), Tag[1].get_val(), v
     
     @classmethod
@@ -1397,7 +1587,10 @@ class ASN1CodecBER(ASN1Codec):
                 val += B & 0x7f
                 cnt += 1
                 if cnt == cla.DEC_MAXT:
-                    raise(ASN1BERDecodeErr('tag too long, more than {0!r} bytes'.format(d)))
+                    raise(ASN1BERDecodeErr('tag too long, more than {0!r} bytes'.format(cnt)))
+            if val < 31:
+                # X.690 8.1.2.2: single identifier octet up to 30
+                raise(ASN1BERDecodeErr('invalid extended tag value, {0!r}'.format(val)))
         return cl, pc, val    
     
     @classmethod
@@ -1531,15 +1724,24 @@ class ASN1CodecBER(ASN1Codec):
         Len, lval = cla.decode_len_ws(char)
         # keep track of the char cursor
         ccur = char._cur
+        if lval > 0 and ccur + 8*lval > char._len_bit:
+            # contents octets going past the enclosing value or the buffer
+            raise(ASN1BERDecodeErr('invalid length, {0!r} bytes for {1!r} available'\
+                  .format(lval, (char._len_bit - ccur) >> 3)))
         # value
         if pc == 1:
             # constructed (can have an undefinite length)
             if lval == -1:
                 V = cla.decode_all_ws(char, lundef=True)
+                if not V or V[-1][1:4] + [V[-1][5]] != [0, 0, 0, 0]:
+                    raise(ASN1BERDecodeErr('missing EOC marker'))
             else:
                 char_lb = char._len_bit
                 char._len_bit = char._cur + 8*lval
                 V = cla.decode_all_ws(char, lundef=False)
+                if char._cur != char._len_bit:
+                    # contents octets not made of complete TLV
+                    raise(ASN1BERDecodeErr('invalid constructed content'))
                 char._len_bit = char_lb
             TLV = [Tag, cl, pc, tval, Len, lval, V, ccur]
         else:
@@ -1576,15 +1778,24 @@ class ASN1CodecBER(ASN1Codec):
         lval = cla.decode_len(char)
         # keep track of the char cursor
         ccur = char._cur
+        if lval > 0 and ccur + 8*lval > char._len_bit:
+            # contents octets going past the enclosing value or the buffer
+            raise(ASN1BERDecodeErr('invalid length, {0!r} bytes for {1!r} available'\
+                  .format(lval, (char._len_bit - ccur) >> 3)))
         # value
         if pc == 1:
             # constructed (can have an undefinite length)
             if lval == -1:
                 V = cla.decode_all(char, lundef=True)
+                if not V or V[-1][0:4] != [0, 0, 0, 0]:
+                    raise(ASN1BERDecodeErr('missing EOC marker'))
             else:
                 char_lb = char._len_bit
                 char._len_bit = char._cur + 8*lval
                 V = cla.decode_all(char, lundef=False)
+                if char._cur != char._len_bit:
+                    # contents octets not made of complete TLV
+                    raise(ASN1BERDecodeErr('invalid constructed content'))
                 char._len_bit = char_lb
             TLV = [cl, pc, tval, lval, V, ccur]
         else:
@@ -1620,6 +1831,7 @@ class ASN1CodecBER(ASN1Codec):
         lval, char._cur = tlv[5], tlv[-1]
         if lval >= 0:
             # lval >= 0, just get the char cursor and extract the given buffer
+            char._len_bit = char._cur + 8*lval
             return char.get_bytes(8*lval)
         else:
             # lval == -1, need to scan up to an EOC marker
@@ -1635,6 +1847,7 @@ class ASN1CodecBER(ASN1Codec):
                 raise(ASN1BERDecodeErr('missing EOC marker'))
             # get the buffer up to the end of this EOC - 16
             ecur = V[-1][-1] - 16
+            char._len_bit = ecur
             return char.get_bytes(ecur - char._cur)
             
     @classmethod
@@ -1644,11 +1857,12 @@ class ASN1CodecBER(ASN1Codec):
         lval, char._cur = tlv[3], tlv[-1]
         if lval >= 0:
             # lval >= 0, just get the char cursor and extract the given buffer
+            char._len_bit = char._cur + 8*lval
             return char.get_bytes(8*lval)
         else:
             # lval == -1, need to scan up to an EOC marker
             # requires pc == 1
-            if tlv[2] != 1:
+            if tlv[1] != 1:
                 raise(ASN1BERDecodeErr('invalid primitive tag'))
             # tlv[6] is a list of tlv
             V = tlv[4]
@@ -1659,6 +1873,7 @@ class ASN1CodecBER(ASN1Codec):
                 raise(ASN1BERDecodeErr('missing EOC marker'))
             # get the buffer up to the end of this EOC - 16
             ecur = V[-1][-1] - 16
+            char._len_bit = ecur
             return char.get_bytes(ecur - char._cur)
 
 
@@ -1687,12 +1902,12 @@ class ASN1CodecOER(ASN1Codec):
     LenFormLUT = {0: 'short', 1: 'long'}
     REAL_IEEE754_32_MANTIS_MIN = -2 ** 24 + 1
     REAL_IEEE754_32_MANTIS_MAX = 2 ** 24 - 1
-    REAL_IEEE754_64_MANTIS_MIN = -2 ** 53 - 1
+    REAL_IEEE754_64_MANTIS_MIN = -2 ** 53 + 1
     REAL_IEEE754_64_MANTIS_MAX = 2 ** 53 - 1
-    REAL_IEEE754_32_EXP_MIN = -126
-    REAL_IEEE754_32_EXP_MAX = 127
-    REAL_IEEE754_64_EXP_MIN = -1022
-    REAL_IEEE754_64_EXP_MAX = 1023
+    REAL_IEEE754_32_EXP_MIN = -149
+    REAL_IEEE754_32_EXP_MAX = 104
+    REAL_IEEE754_64_EXP_MIN = -1074
+    REAL_IEEE754_64_EXP_MAX = 971
 
     # tag classes
     TagClassLUT = {0b00: TAG_UNIVERSAL,

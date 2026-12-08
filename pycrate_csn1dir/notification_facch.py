@@ -52,7 +52,7 @@ emergency_ind = CSN1Alt(name='emergency_ind', alt={
   'L': ('', [])})
 
 nas_type4_lv = CSN1List(name='nas_type4_lv', list=[
-  CSN1Bit(name='length', bit=8),
+  CSN1Bit(name='length', bit=8, excl=['00000000']),
   CSN1Bit(name='value', bit=([0], lambda x: 8 * x))])
 
 group_channel_description = CSN1List(name='group_channel_description', list=[

@@ -5460,13 +5460,13 @@ class MAP_ExtensionDataTypes:
     PrivateExtension = SEQ(name='PrivateExtension', mode=MODE_TYPE)
     _PrivateExtension_extId = OID(name='extId', mode=MODE_TYPE, typeref=ASN1RefClassField(('MAP-ExtensionDataTypes', 'MAP-EXTENSION'), ['extensionId']))
     __PrivateExtension_extId_tab = CLASS(name='_tab_MAP-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('MAP-ExtensionDataTypes', 'MAP-EXTENSION')))
-    __PrivateExtension_extId_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    __PrivateExtension_extId_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     _PrivateExtension_extId._const_tab = __PrivateExtension_extId_tab
     _PrivateExtension_extId._const_tab_at = None
     _PrivateExtension_extId._const_tab_id = 'extensionId'
     _PrivateExtension_extType = OPEN(name='extType', mode=MODE_TYPE, typeref=ASN1RefClassField(('MAP-ExtensionDataTypes', 'MAP-EXTENSION'), ['ExtensionType']), opt=True)
     __PrivateExtension_extType_tab = CLASS(name='_tab_MAP-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('MAP-ExtensionDataTypes', 'MAP-EXTENSION')))
-    __PrivateExtension_extType_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    __PrivateExtension_extType_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     _PrivateExtension_extType._const_tab = __PrivateExtension_extType_tab
     _PrivateExtension_extType._const_tab_at = ('..', 'extId')
     _PrivateExtension_extType._const_tab_id = 'ExtensionType'
@@ -27233,7 +27233,7 @@ class Pycrate_TCAP_MAP_Dialogue:
     ___TcapDialogueExternal_direct_reference_tab_val_Type_0 = CHOICE(name='Type', mode=MODE_TYPE, typeref=ASN1RefType(('DialoguePDUs', 'DialoguePDU')))
     ___TcapDialogueExternal_direct_reference_tab_val_Type_1 = CHOICE(name='Type', mode=MODE_TYPE, typeref=ASN1RefType(('UnidialoguePDUs', 'UniDialoguePDU')))
     ___TcapDialogueExternal_direct_reference_tab_val_Type_2 = CHOICE(name='Type', mode=MODE_TYPE, typeref=ASN1RefType(('MAP-DialogueInformation', 'MAP-DialoguePDU')))
-    __TcapDialogueExternal_direct_reference_tab._val = ASN1Set(rv=[dict([('ref', (0, 0, 17, 773, 1, 1, 1)), ('Type', ___TcapDialogueExternal_direct_reference_tab_val_Type_0)]), dict([('ref', (0, 0, 17, 773, 1, 2, 1)), ('Type', ___TcapDialogueExternal_direct_reference_tab_val_Type_1)]), dict([('ref', (0, 4, 0, 0, 1, 1, 1, 1)), ('Type', ___TcapDialogueExternal_direct_reference_tab_val_Type_2)])], rr=[], ev=None, er=[])
+    __TcapDialogueExternal_direct_reference_tab._val = ASN1Set(rv=[dict([('ref', (0, 0, 17, 773, 1, 1, 1)), ('Type', ___TcapDialogueExternal_direct_reference_tab_val_Type_0)]), dict([('ref', (0, 0, 17, 773, 1, 2, 1)), ('Type', ___TcapDialogueExternal_direct_reference_tab_val_Type_1)]), dict([('ref', (0, 4, 0, 0, 1, 1, 1, 1)), ('Type', ___TcapDialogueExternal_direct_reference_tab_val_Type_2)])], rr=[], ev=[], er=[])
     _TcapDialogueExternal_direct_reference._const_tab = __TcapDialogueExternal_direct_reference_tab
     _TcapDialogueExternal_direct_reference._const_tab_at = None
     _TcapDialogueExternal_direct_reference._const_tab_id = 'ref'
@@ -27306,7 +27306,7 @@ class TCAP_MAP_Messages:
     TCAP_MAP_Message = CHOICE(name='TCAP-MAP-Message', mode=MODE_TYPE, typeref=ASN1RefType(('TCAPMessages', 'TCMessage')))
     _TCAP_MAP_Message_unidirectional = SEQ(name='unidirectional', mode=MODE_TYPE, tag=(1, TAG_APPLICATION, TAG_IMPLICIT), typeref=ASN1RefType(('TCAPMessages', 'Unidirectional')))
     __TCAP_MAP_Message_unidirectional_dialoguePortion = SEQ(name='dialoguePortion', mode=MODE_TYPE, typeref=ASN1RefType(('TCAPMessages', 'DialoguePortion')), opt=True)
-    __TCAP_MAP_Message_unidirectional_components = SEQ_OF(name='components', mode=MODE_TYPE, tag=(12, TAG_APPLICATION, TAG_IMPLICIT), typeref=ASN1RefType(('TCAPMessages', 'ComponentPortion')))
+    __TCAP_MAP_Message_unidirectional_components = SEQ_OF(name='components', mode=MODE_TYPE, typeref=ASN1RefType(('TCAPMessages', 'ComponentPortion')))
     ___TCAP_MAP_Message_unidirectional_components__item_ = CHOICE(name='_item_', mode=MODE_TYPE, typeref=ASN1RefType(('TCAPMessages', 'Component')))
     ____TCAP_MAP_Message_unidirectional_components__item__basicROS = CHOICE(name='basicROS', mode=MODE_TYPE, typeref=ASN1RefType(('Remote-Operations-Generic-ROS-PDUs', 'ROS')))
     _____TCAP_MAP_Message_unidirectional_components__item__basicROS_invoke = SEQ(name='invoke', mode=MODE_TYPE, tag=(1, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefType(('Remote-Operations-Generic-ROS-PDUs', 'Invoke')))
@@ -27806,7 +27806,7 @@ class TCAP_MAP_Messages:
     _TCAP_MAP_Message_begin = SEQ(name='begin', mode=MODE_TYPE, tag=(2, TAG_APPLICATION, TAG_IMPLICIT), typeref=ASN1RefType(('TCAPMessages', 'Begin')))
     __TCAP_MAP_Message_begin_otid = OCT_STR(name='otid', mode=MODE_TYPE, typeref=ASN1RefType(('TCAPMessages', 'OrigTransactionID')))
     __TCAP_MAP_Message_begin_dialoguePortion = SEQ(name='dialoguePortion', mode=MODE_TYPE, typeref=ASN1RefType(('TCAPMessages', 'DialoguePortion')), opt=True)
-    __TCAP_MAP_Message_begin_components = SEQ_OF(name='components', mode=MODE_TYPE, tag=(12, TAG_APPLICATION, TAG_IMPLICIT), typeref=ASN1RefType(('TCAPMessages', 'ComponentPortion')), opt=True)
+    __TCAP_MAP_Message_begin_components = SEQ_OF(name='components', mode=MODE_TYPE, typeref=ASN1RefType(('TCAPMessages', 'ComponentPortion')), opt=True)
     ___TCAP_MAP_Message_begin_components__item_ = CHOICE(name='_item_', mode=MODE_TYPE, typeref=ASN1RefType(('TCAPMessages', 'Component')))
     ____TCAP_MAP_Message_begin_components__item__basicROS = CHOICE(name='basicROS', mode=MODE_TYPE, typeref=ASN1RefType(('Remote-Operations-Generic-ROS-PDUs', 'ROS')))
     _____TCAP_MAP_Message_begin_components__item__basicROS_invoke = SEQ(name='invoke', mode=MODE_TYPE, tag=(1, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefType(('Remote-Operations-Generic-ROS-PDUs', 'Invoke')))
@@ -27917,7 +27917,7 @@ class TCAP_MAP_Messages:
     _TCAP_MAP_Message_end = SEQ(name='end', mode=MODE_TYPE, tag=(4, TAG_APPLICATION, TAG_IMPLICIT), typeref=ASN1RefType(('TCAPMessages', 'End')))
     __TCAP_MAP_Message_end_dtid = OCT_STR(name='dtid', mode=MODE_TYPE, typeref=ASN1RefType(('TCAPMessages', 'DestTransactionID')))
     __TCAP_MAP_Message_end_dialoguePortion = SEQ(name='dialoguePortion', mode=MODE_TYPE, typeref=ASN1RefType(('TCAPMessages', 'DialoguePortion')), opt=True)
-    __TCAP_MAP_Message_end_components = SEQ_OF(name='components', mode=MODE_TYPE, tag=(12, TAG_APPLICATION, TAG_IMPLICIT), typeref=ASN1RefType(('TCAPMessages', 'ComponentPortion')), opt=True)
+    __TCAP_MAP_Message_end_components = SEQ_OF(name='components', mode=MODE_TYPE, typeref=ASN1RefType(('TCAPMessages', 'ComponentPortion')), opt=True)
     ___TCAP_MAP_Message_end_components__item_ = CHOICE(name='_item_', mode=MODE_TYPE, typeref=ASN1RefType(('TCAPMessages', 'Component')))
     ____TCAP_MAP_Message_end_components__item__basicROS = CHOICE(name='basicROS', mode=MODE_TYPE, typeref=ASN1RefType(('Remote-Operations-Generic-ROS-PDUs', 'ROS')))
     _____TCAP_MAP_Message_end_components__item__basicROS_invoke = SEQ(name='invoke', mode=MODE_TYPE, tag=(1, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefType(('Remote-Operations-Generic-ROS-PDUs', 'Invoke')))
@@ -28029,7 +28029,7 @@ class TCAP_MAP_Messages:
     __TCAP_MAP_Message_continue__otid = OCT_STR(name='otid', mode=MODE_TYPE, typeref=ASN1RefType(('TCAPMessages', 'OrigTransactionID')))
     __TCAP_MAP_Message_continue__dtid = OCT_STR(name='dtid', mode=MODE_TYPE, typeref=ASN1RefType(('TCAPMessages', 'DestTransactionID')))
     __TCAP_MAP_Message_continue__dialoguePortion = SEQ(name='dialoguePortion', mode=MODE_TYPE, typeref=ASN1RefType(('TCAPMessages', 'DialoguePortion')), opt=True)
-    __TCAP_MAP_Message_continue__components = SEQ_OF(name='components', mode=MODE_TYPE, tag=(12, TAG_APPLICATION, TAG_IMPLICIT), typeref=ASN1RefType(('TCAPMessages', 'ComponentPortion')), opt=True)
+    __TCAP_MAP_Message_continue__components = SEQ_OF(name='components', mode=MODE_TYPE, typeref=ASN1RefType(('TCAPMessages', 'ComponentPortion')), opt=True)
     ___TCAP_MAP_Message_continue__components__item_ = CHOICE(name='_item_', mode=MODE_TYPE, typeref=ASN1RefType(('TCAPMessages', 'Component')))
     ____TCAP_MAP_Message_continue__components__item__basicROS = CHOICE(name='basicROS', mode=MODE_TYPE, typeref=ASN1RefType(('Remote-Operations-Generic-ROS-PDUs', 'ROS')))
     _____TCAP_MAP_Message_continue__components__item__basicROS_invoke = SEQ(name='invoke', mode=MODE_TYPE, tag=(1, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefType(('Remote-Operations-Generic-ROS-PDUs', 'Invoke')))

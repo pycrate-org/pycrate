@@ -36,6 +36,23 @@ jobs:
         run: tox
         env:
           TOX_OS: ${{ matrix.os }}
+  asn1-erlang-crosscheck:
+    runs-on: ubuntu-latest
+    steps:
+      - name: checkout
+        uses: actions/checkout@v3
+      - name: setup python ${{ env.DEFAULT_PYTHON }}
+        uses: actions/setup-python@v4
+        with:
+          python-version: ${{ env.DEFAULT_PYTHON }}
+      - name: setup Erlang/OTP
+        uses: erlef/setup-beam@v1
+        with:
+          otp-version: '29'
+      - name: cross-check the ASN.1 runtime against Erlang/OTP asn1
+        run: python tools/asn1_erlang_crosscheck.py -n 20 -s 0
+      - name: check the known Erlang/OTP deviations
+        run: python tools/asn1_erlang_crosscheck.py --self-test
   build:
     runs-on: ubuntu-latest
     strategy:

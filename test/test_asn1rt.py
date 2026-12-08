@@ -52,6 +52,22 @@ from pycrate_asn1rt.asnobj_ext       import *
 from pycrate_asn1rt.codecs           import _with_json
 
 
+def _no_hang(func, *args):
+    # call func(*args), failing instead of looping forever
+    import signal
+    if not hasattr(signal, 'SIGALRM'):
+        return func(*args)
+    def _timeout(signum, frame):
+        raise AssertionError('%r does not return' % func)
+    prev = signal.signal(signal.SIGALRM, _timeout)
+    signal.alarm(30)
+    try:
+        return func(*args)
+    finally:
+        signal.alarm(0)
+        signal.signal(signal.SIGALRM, prev)
+
+
 # handle default values in PER the canonical way
 ASN1CodecPER.GET_DEFVAL = True
 ASN1CodecPER.CANONICAL  = True
@@ -59,6 +75,13 @@ ASN1CodecPER.CANONICAL  = True
 # set to False to enable the parsing of the ASN.1 syntax generated
 BIT_STR._ASN_WASC = False
 OCT_STR._ASN_WASC = False
+
+
+def _dir_obj(pymod, modname, objname):
+    # GLOBAL.MOD is shared by all loaded pycrate_asn1dir specs, and a spec loaded later
+    # replaces the entries of an ASN.1 module with the same name (e.g. TCAPMessages
+    # exists in both TCAP_MAP and TCAP_CAP), so look objects up in their own spec
+    return getattr(getattr(pymod, name_to_defin(modname)), name_to_defin(objname))
 
 
 def _load_rt_base():
@@ -1019,7 +1042,7 @@ def _test_rt_base():
     assert( Rea01._val == (856323, 10, 210) )
     # jer
     if _with_json:
-        assert( Rea01._to_jval() == {'base10Value': '856323e210'} )
+        assert( Rea01.to_jer() == '{\n "base10Value": 856323e210\n}' )
         Rea01.from_jer('{"base10Value": "856323E210"}')
         assert( Rea01._val == (856323, 10, 210) )
     #
@@ -1031,8 +1054,8 @@ def _test_rt_base():
     assert( Rea01.to_ber() == Rea01.to_ber_ws() == b'\t\x04\x80\xd1\x07\x89' )
     assert( Rea01.to_cer() == Rea01.to_cer_ws() == b'\t\x04\x80\xd1\x07\x89' )
     assert( Rea01.to_der() == Rea01.to_der_ws() == b'\t\x04\x80\xd1\x07\x89' )
-    assert( Rea01.to_oer() == Rea01.to_oer_ws() == b'\x06\t\x04\x80\xd1\x07\x89' )
-    assert( Rea01.to_coer() == Rea01.to_coer_ws() == b'\x06\t\x04\x80\xd1\x07\x89' )
+    assert( Rea01.to_oer() == Rea01.to_oer_ws() == b'\x04\x80\xd1\x07\x89' )
+    assert( Rea01.to_coer() == Rea01.to_coer_ws() == b'\x04\x80\xd1\x07\x89' )
     # decoding
     Rea01.from_aper(b'\x04\x80\xd1\x07\x89')
     assert( Rea01._val == (1929, 2, -47) )
@@ -1056,18 +1079,20 @@ def _test_rt_base():
     assert( Rea01._val == (1929, 2, -47) )
     # jer
     if _with_json:
-        # we are losing some precision here
-        assert( Rea01._to_jval() == {'base10Value': '1.3706369372812333e-11'} )
+        # exact decimal expansion of 1929 * 2**-47
+        assert( Rea01.to_jer() == '%ie-47' % (1929 * 5**47) )
+        Rea01.from_jer(Rea01.to_jer())
+        assert( Rea01._val == (1929, 2, -47) )
         Rea01.from_jer( '{"base10Value": "1.3706369372812333e-11"}' )
         assert( Rea01._val == (13706369372812333, 10, -27) )
     # OER/COER
-    Rea01.from_oer(b'\x06\t\x04\x80\xd1\x07\x89')
+    Rea01.from_oer(b'\x04\x80\xd1\x07\x89')
     assert( Rea01._val == (1929, 2, -47) )
-    Rea01.from_oer_ws(b'\x06\t\x04\x80\xd1\x07\x89')
+    Rea01.from_oer_ws(b'\x04\x80\xd1\x07\x89')
     assert( Rea01._val == (1929, 2, -47) )
-    Rea01.from_coer(b'\x06\t\x04\x80\xd1\x07\x89')
+    Rea01.from_coer(b'\x04\x80\xd1\x07\x89')
     assert( Rea01._val == (1929, 2, -47) )
-    Rea01.from_coer_ws(b'\x06\t\x04\x80\xd1\x07\x89')
+    Rea01.from_coer_ws(b'\x04\x80\xd1\x07\x89')
     assert( Rea01._val == (1929, 2, -47) )
     
     # Enu01 ::= ENUMERATED {cheese, cake, coffee, tea}
@@ -1974,22 +1999,24 @@ def _test_rt_base():
     # Cho01 ::= CHOICE { --check test_asn1rt_mod.asn file-- }
     Cho01 = Mod['Cho01']
     Cho01.from_asn1('int: 2000')
+    # the root alternatives are indexed in the canonical order of their tags
+    # (X.691 23.2): boo, enu, int
     # encoding
-    assert( Cho01.to_aper() == Cho01.to_aper_ws() == b' \x02\x07\xcf' )
-    assert( Cho01.to_uper() == Cho01.to_uper_ws() == b' @\xf9\xe0' )
+    assert( Cho01.to_aper() == Cho01.to_aper_ws() == b'@\x02\x07\xcf' )
+    assert( Cho01.to_uper() == Cho01.to_uper_ws() == b'@@\xf9\xe0' )
     assert( Cho01.to_ber() == Cho01.to_ber_ws() == b'\xaa\x07\x7fP\x04\x02\x02\x07\xd0' )
     assert( Cho01.to_cer() == Cho01.to_cer_ws() == b'\xaa\x80\x7fP\x80\x02\x02\x07\xd0\x00\x00\x00\x00' )
     assert( Cho01.to_der() == Cho01.to_der_ws() == b'\xaa\x07\x7fP\x04\x02\x02\x07\xd0' )
     assert( Cho01.to_oer() == Cho01.to_oer_ws() == b'\x8a\x02\x07\xd0' )
     assert( Cho01.to_coer() == Cho01.to_coer_ws() == b'\x8a\x02\x07\xd0' )
     # decoding
-    Cho01.from_aper(b' \x02\x07\xcf')
+    Cho01.from_aper(b'@\x02\x07\xcf')
     assert( Cho01._val == ('int', 2000) )
-    Cho01.from_aper_ws(b' \x02\x07\xcf')
+    Cho01.from_aper_ws(b'@\x02\x07\xcf')
     assert( Cho01._val == ('int', 2000) )
-    Cho01.from_uper(b' @\xf9\xe0')
+    Cho01.from_uper(b'@@\xf9\xe0')
     assert( Cho01._val == ('int', 2000) )
-    Cho01.from_uper_ws(b' @\xf9\xe0')
+    Cho01.from_uper_ws(b'@@\xf9\xe0')
     assert( Cho01._val == ('int', 2000) )
     Cho01.from_ber(b'\xaa\x07\x7fP\x04\x02\x02\x07\xd0')
     assert( Cho01._val == ('int', 2000) )
@@ -2187,6 +2214,875 @@ def test_rt_base():
     _test_rt_base()
 
 
+def test_real():
+    # REAL encodings from X.690 8.5 which pycrate does not produce itself,
+    # but must decode correctly
+    _load_rt_base()
+    Rea01 = GLOBAL.MOD['Test-Asn1rt']['Rea01']
+    for cont, val in (
+        # binary encoding with a scale factor F: N * 2**F * 2**E
+        (b'\xc4\x00\x01', (-2, 2, 0)),
+        (b'\x8c\x00\x01', (8, 2, 0)),
+        # binary encoding in base 8 and 16
+        (b'\x90\x01\x01', (1, 2, 3)),
+        (b'\xa0\x01\x01', (1, 2, 4)),
+        (b'\xa4\xff\x03', (6, 2, -4)),
+        # special values
+        (b'\x40', (1, None, None)),
+        (b'\x41', (-1, None, None)),
+        (b'\x42', (0, None, None)),
+        (b'\x43', (0, None, -1)),
+        ):
+        Rea01.from_aper(bytes((len(cont), )) + cont)
+        assert( Rea01._val == val )
+        Rea01.from_ber(b'\x09' + bytes((len(cont), )) + cont)
+        assert( Rea01._val == val )
+    #
+    # special values are accepted as values and encoded as in X.690 8.5.9
+    for val, cont, jer in (
+        ((1, None, None),  b'\x40', '"INF"'),
+        ((-1, None, None), b'\x41', '"-INF"'),
+        ((0, None, None),  b'\x42', '"NaN"'),
+        ((0, None, -1),    b'\x43', '"-0"'),
+        ):
+        Rea01.set_val(val)
+        assert( Rea01.to_aper() == b'\x01' + cont )
+        assert( Rea01.to_ber() == b'\x09\x01' + cont )
+        if _with_json:
+            assert( Rea01.to_jer() == jer )
+            Rea01.from_jer(jer)
+            assert( Rea01._val == val )
+    #
+    # NR3 encoding of a zero exponent (X.690 11.3.2.6)
+    Rea01.set_val((1, 10, 0))
+    assert( Rea01.to_aper() == b'\x06\x031.E+0' )
+    Rea01.from_aper(b'\x06\x031.E+0')
+    assert( Rea01._val == (1, 10, 0) )
+    #
+    if _with_json:
+        # JER value of a binary REAL with a positive exponent
+        Rea01.set_val((3, 2, 2))
+        assert( Rea01.to_jer() == '12' )
+        # JER float with a fractional part
+        Rea01.from_jer('0.375')
+        assert( Rea01._val == (3, 2, -3) )
+        # JER value of a mantissa that does not fit a double, as an exact
+        # JSON number (#163)
+        Rea01.set_val(((1<<52) + 1, 2, -1126))
+        assert( Rea01.to_jer() == '%ie-1126' % (((1<<52) + 1) * 5**1126) )
+        Rea01.from_jer(Rea01.to_jer())
+        assert( Rea01._val == ((1<<52) + 1, 2, -1126) )
+        # JSON numbers for base 2 and base 10 values (#163)
+        for val, jer in (((3, 2, 4), '48'), ((3, 2, -3), '375e-3'),
+                         ((5, 10, 0), '{\n "base10Value": 5e0\n}'),
+                         ((25, 10, -1), '{\n "base10Value": 25e-1\n}')):
+            Rea01.set_val(val)
+            assert( Rea01.to_jer() == jer )
+        Rea01.from_jer('{"base10Value": 25e-1}')
+        assert( Rea01._val == (25, 10, -1) )
+        Rea01.from_jer('-0.375')
+        assert( Rea01._val == (-3, 2, -3) )
+        # the value 0 is a JSON number whatever its base (X.697 23.1.2)
+        for val in ((0, 10, 0), (0, 2, 0), (0, 2, -4), (0, 10, 3)):
+            Rea01.set_val(val)
+            assert( Rea01.to_jer() == '0' )
+        # any JSON number denoting 0 is decoded, also within the JSON object
+        for jer in ('0', '0e0', '0E5', '0e-4', '0.0', '{"base10Value": 0}',
+                    '{"base10Value": 0.0}', '{"base10Value": 0e0}'):
+            Rea01.from_jer(jer)
+            assert( Rea01._val == (0, 2, 0) )
+        # everything emitted is decoded
+        for val in ((1, 2, -1), (-3, 2, -2), (250, 10, -1), (-5, 10, 3), (1, 2, -1074),
+                    (0, None, -1), (1, None, None), (-1, None, None), (0, None, None)):
+            Rea01.set_val(val)
+            Rea01.from_jer(Rea01.to_jer())
+            assert( Rea01._val == val )
+        # a JSON boolean is not a number
+        for jer in ('true', '{"base10Value": false}'):
+            try:
+                Rea01.from_jer(jer)
+            except ASN1JERDecodeErr:
+                pass
+            else:
+                assert()
+        # a character string is never emitted as a JSON number
+        Mod = GLOBAL.MOD['Test-Asn1rt']
+        Utf01 = Mod['U8s01']
+        for val in ('\x00jer-number:12e5', '12e5', '"12e5"'):
+            Utf01.set_val(val)
+            jer = Utf01.to_jer()
+            assert( jer[:1] == jer[-1:] == '"' )
+            Utf01.from_jer(jer)
+            assert( Utf01._val == val )
+
+
+def test_rt_ext_align():
+    # PER: extension additions are open types following the extension bitmap,
+    # their alignment hence depends on the bitmap length (X.691 19.7 - 19.9)
+    sys.path.insert(0, '')
+    from test import test_asn1rt_ext_mod
+    Ext01 = GLOBAL.MOD['Test-Asn1rt-Ext']['Ext01']
+    for val, aper in (
+        # bitmap ending on an octet boundary: no padding before the open type
+        ({'bst': (1, 31), 'int1': 5}, b'\xc8\x00\x00\x00\x02\x06\x01\x05'),
+        ({'bst': (1, 30), 'int1': 5}, b'\xc0\x00\x00\x00\x04\x0c\x01\x05'),
+        ({'bst': (1, 31), 'int1': 5, 'int2': 6},
+         b'\xc8\x00\x00\x00\x02\x07\x01\x05\x01\x06'),
+        # bitmap requiring padding
+        ({'bst': (1, 32), 'int1': 5}, b'\xd0\x00\x00\x00\x01\x03\x00\x01\x05'),
+        ):
+        Ext01.set_val(val)
+        assert( Ext01.to_aper() == Ext01.to_aper_ws() == aper )
+        Ext01.from_aper(aper)
+        assert( Ext01._val == val )
+        Ext01.from_aper_ws(aper)
+        assert( Ext01._val == val )
+
+
+def test_rt_recursive():
+    # recursive types: encoding an inner value must not overwrite the value
+    # of the enclosing one, which is held by the same object
+    sys.path.insert(0, '')
+    from test import test_asn1rt_rec_mod
+    Mod = GLOBAL.MOD['Test-Asn1rt-Rec']
+    #
+    # the component of a recursive type is its own parent from the 3rd level
+    # on: building its full name (log and error messages) must terminate
+    DList = Mod['DList']
+    assert( DList._cont['next']._cont['next'] is DList._cont['next'] )
+    # X.691 19.2 to 19.5: preamble (next, d) of each level, d equal to its
+    # DEFAULT value being absent: 10 10 00
+    DList.set_val({'next': {'next': {'d': 5}}})
+    assert( _no_hang(DList.to_uper) == b'\xa0' )
+    if _with_json:
+        try:
+            _no_hang(DList.from_jer, '{"next":{"next":{"next":{"d":999}}}}')
+        except ASN1Err:
+            pass
+        else:
+            assert()
+    #
+    for Obj, val in (
+        (Mod['Tree'], ('node', [('node', [('leaf', 1)]), ('leaf', 2), ('leaf', 3)])),
+        (Mod['Tree'], ('node', [('node', [('node', [('leaf', 1)]), ('leaf', 2)]), ('leaf', 3)])),
+        (Mod['List'], {'val': 1, 'next': {'val': 2, 'next': {'val': 3}}}),
+        ):
+        codecs = [('aper', 'aper'), ('aper_ws', 'aper'), ('uper', 'uper'), ('uper_ws', 'uper'),
+                  ('ber', 'ber'), ('ber_ws', 'ber'), ('der', 'der'), ('oer', 'oer'),
+                  ('oer_ws', 'oer')]
+        if _with_json:
+            codecs.append(('jer', 'jer'))
+        for enc, dec in codecs:
+            Obj.set_val(val)
+            buf = getattr(Obj, 'to_' + enc)()
+            assert( Obj._val == val )
+            getattr(Obj, 'from_' + dec)(buf)
+            assert( Obj._val == val )
+        Obj.set_val(val)
+        Obj.to_asn1()
+        assert( Obj._val == val )
+
+
+def _compile_mod(asntext):
+    # compile an ASN.1 module, generate its Python code and load it, returning
+    # the runtime module object
+    import importlib.util, tempfile, os
+    from pycrate_asn1c.asnproc import GLOBAL as GLOBAL_C, compile_text, \
+        generate_modules, PycrateGenerator
+    name = asntext.split()[0]
+    GLOBAL_C.clear()
+    compile_text(asntext)
+    path = os.path.join(tempfile.mkdtemp(), 'mod_%s.py' % name.replace('-', '_'))
+    generate_modules(PycrateGenerator, path)
+    spec = importlib.util.spec_from_file_location('mod_%s' % name, path)
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    return getattr(mod, name.replace('-', '_'))
+
+
+def test_per_seqof_frag():
+    # APER fragmentation of a SEQUENCE OF with 16K components or more (X.691 11.9.3.8)
+    Mod = _compile_mod('''Test-Per-SeqOfFrag DEFINITIONS AUTOMATIC TAGS ::= BEGIN
+List ::= SEQUENCE OF BOOLEAN
+END''')
+    List = Mod.List
+    for num in (16384, 20000, 70000):
+        val = [bool(i % 3) for i in range(num)]
+        List.set_val(val)
+        for enc in ('aper', 'uper'):
+            buf = getattr(List, 'to_' + enc)()
+            assert( getattr(List, 'to_' + enc + '_ws')() == buf )
+            getattr(List, 'from_' + enc)(buf)
+            assert( List._val == val )
+            getattr(List, 'from_' + enc + '_ws')(buf)
+            assert( List._val == val )
+
+
+def test_per_set_ext_group():
+    # PER encoding of an extension addition group within a SET
+    Mod = _compile_mod('''Test-Per-SetExtGroup DEFINITIONS AUTOMATIC TAGS ::= BEGIN
+T ::= SET { a BOOLEAN, ..., [[ b INTEGER (0..7) OPTIONAL ]] }
+END''')
+    T = Mod.T
+    val = {'a': True, 'b': 3}
+    for enc, buf in (('uper', b'\xc0\x40\x6c\x00'), ('aper', b'\xc0\x40\x01\xb0')):
+        T.set_val(val)
+        assert( getattr(T, 'to_' + enc)() == getattr(T, 'to_' + enc + '_ws')() == buf )
+        getattr(T, 'from_' + enc)(buf)
+        assert( T._val == val )
+        getattr(T, 'from_' + enc + '_ws')(buf)
+        assert( T._val == val )
+
+
+def test_per_ext_group_default():
+    # an extension addition group with OPTIONAL and DEFAULT components only
+    Mod = _compile_mod('''Test-Per-ExtGroupDef DEFINITIONS AUTOMATIC TAGS ::= BEGIN
+S ::= SEQUENCE { a BOOLEAN, ..., [[ b INTEGER (0..7) OPTIONAL, c BOOLEAN DEFAULT TRUE ]] }
+END''')
+    S = Mod.S
+    val = {'a': True, 'b': 3}
+    for enc, buf in (('uper', b'\xc0\x40\x66\x00'), ('aper', b'\xc0\x40\x01\x98')):
+        S.set_val(val)
+        assert( getattr(S, 'to_' + enc)() == getattr(S, 'to_' + enc + '_ws')() == buf )
+        getattr(S, 'from_' + enc)(buf)
+        assert( S._val['b'] == 3 and S._val.get('c', True) is True )
+
+
+def test_per_aper_off_restore():
+    # a failed APER decoding must not leave entries in the codec offset stack
+    from pycrate_asn1rt.codecs import ASN1CodecPER
+    lvl = len(ASN1CodecPER._off)
+    for meth in ('from_aper', 'from_aper_ws'):
+        try:
+            getattr(INT(name='I'), meth)(b'')
+        except Exception:
+            pass
+        assert( len(ASN1CodecPER._off) == lvl )
+
+
+def test_per_ext_bitmap_long():
+    # extension bitmap of more than 64 bits, its length being a normally small
+    # length encoded as a length determinant (X.691 11.9.3.4)
+    Mod = _compile_mod('''Test-Per-ExtBitmapLong DEFINITIONS AUTOMATIC TAGS ::= BEGIN
+T1 ::= SEQUENCE { item1 INTEGER (1..127), ... }
+T2 ::= SEQUENCE { item1 INTEGER (1..127), ..., %s }
+END''' % ', '.join(['e%i BOOLEAN OPTIONAL' % i for i in range(66)]))
+    # 65 extensions bits, the 3rd one being set
+    buf = bytes.fromhex('80a09000000000000000004000')
+    Mod.T1.from_uper(buf)
+    assert( Mod.T1._val == {'item1': 1, '_ext_2': b'\x00'} )
+    Mod.T1.from_uper_ws(buf)
+    assert( Mod.T1._val == {'item1': 1, '_ext_2': b'\x00'} )
+    T2 = Mod.T2
+    val = {'item1': 1, 'e0': True, 'e65': False}
+    for enc, buf in (
+        ('uper', bytes.fromhex('80a140000000000000002030002000')),
+        ('aper', bytes.fromhex('80804280000000000000004001800100'))):
+        T2.set_val(val)
+        assert( getattr(T2, 'to_' + enc)() == getattr(T2, 'to_' + enc + '_ws')() == buf )
+        getattr(T2, 'from_' + enc)(buf)
+        assert( T2._val == val )
+        getattr(T2, 'from_' + enc + '_ws')(buf)
+        assert( T2._val == val )
+
+
+def test_per_ext_unknown_reenc():
+    # unknown extensions must be re-encoded at their original position
+    Mod = _compile_mod('''Test-Per-ExtUnknown DEFINITIONS AUTOMATIC TAGS ::= BEGIN
+Status ::= ENUMERATED {a, b, c}
+Holder ::= SEQUENCE {root INTEGER (0..7), ..., early BOOLEAN OPTIONAL,
+ [[x INTEGER (0..255) OPTIONAL, y INTEGER (0..65535) OPTIONAL]],
+ after BOOLEAN OPTIONAL, status Status OPTIONAL}
+END''')
+    Holder = Mod.Holder
+    buf = bytes.fromhex('d09d018004c08000c0010002dead')
+    Holder.from_uper(buf)
+    assert( Holder._val['_ext_4'] == b'\xde\xad' )
+    assert( Holder.to_uper() == Holder.to_uper_ws() == buf )
+    Holder.from_aper(Holder.to_aper())
+    assert( Holder._val['_ext_4'] == b'\xde\xad' )
+
+
+def test_per_ext_end_marker():
+    # components following an extension end marker are root components (X.680 25.1)
+    Mod = _compile_mod('''Test-Per-ExtEndMarker DEFINITIONS AUTOMATIC TAGS ::= BEGIN
+E2 ::= SEQUENCE { a INTEGER OPTIONAL, ..., b INTEGER OPTIONAL, ..., c INTEGER OPTIONAL }
+E3 ::= SEQUENCE { a INTEGER OPTIONAL, ..., b INTEGER OPTIONAL, ..., c INTEGER }
+T1 ::= SET { a INTEGER OPTIONAL, ..., b INTEGER OPTIONAL, ..., c INTEGER, d BOOLEAN DEFAULT TRUE }
+G ::= SEQUENCE { a INTEGER OPTIONAL, ..., [[ b INTEGER, b2 INTEGER ]], e INTEGER OPTIONAL, ..., c INTEGER OPTIONAL }
+END''')
+    E2, E3 = Mod.E2, Mod.E3
+    assert( E2._root == ['a', 'c'] and E2._ext == ['b'] )
+    assert( E3._root_mand == ['c'] )
+    # automatic tags number the root components, then the extension additions
+    # (X.680 25.10 c) and d)): c is [1] and b is [2], same encodings as Erlang/OTP
+    assert( [C._tag[0] for C in Mod.T1._cont.values()] == [0, 3, 1, 2] )
+    assert( Mod.G.to_ber({'a': 1, 'b': 2, 'b2': 3, 'e': 4, 'c': 5}) == \
+            bytes.fromhex('300f800101820102830103840104810105') )
+    for val, uper, ber in (
+        ({'c': 2}, b'\x20\x20\x40', b'\x30\x03\x81\x01\x02'),
+        ({'b': 1, 'c': 2}, bytes.fromhex('a0204020402020'), bytes.fromhex('3006820101810102'))):
+        E2.set_val(val)
+        assert( E2.to_uper() == E2.to_uper_ws() == uper )
+        assert( E2.to_ber() == ber )
+        E2.from_uper(uper)
+        assert( E2._val == val )
+        E2.from_ber(ber)
+        assert( E2._val == val )
+    try:
+        E3.from_ber(b'\x30\x03\x80\x01\x01')
+    except ASN1BERDecodeErr:
+        pass
+    else:
+        assert()
+
+
+def test_per_set_bitmap_canon():
+    # the presence bitmap of a SET follows the canonical order of its components (X.691 21.1)
+    Mod = _compile_mod('''Test-Per-SetBitmap DEFINITIONS ::= BEGIN
+St ::= SET { i INTEGER OPTIONAL, b BOOLEAN OPTIONAL }
+END''')
+    St = Mod.St
+    for val, uper, aper in (
+        ({'i': 9}, b'\x40\x42\x40', b'\x40\x01\x09'),
+        ({'b': True}, b'\xa0', b'\xa0'),
+        ({'i': 9, 'b': False}, b'\xc0\x21\x20', b'\xc0\x01\x09')):
+        St.set_val(val)
+        assert( St.to_uper() == St.to_uper_ws() == uper )
+        assert( St.to_aper() == St.to_aper_ws() == aper )
+        St.from_uper(uper)
+        assert( St._val == val )
+        St.from_aper(aper)
+        assert( St._val == val )
+
+
+def test_per_choice_canon():
+    # PER CHOICE indexes follow the canonical order of the root alternatives'
+    # tags (X.691 23.2), an untagged CHOICE being ordered by the smallest tag
+    # of its root alternatives (X.680 8.6)
+    Mod = _compile_mod('''Test-Per-ChoiceCanon DEFINITIONS IMPLICIT TAGS ::= BEGIN
+Inner ::= CHOICE { p [PRIVATE 0] BOOLEAN, a [APPLICATION 7] BOOLEAN }
+Outer2 ::= CHOICE { c [5] BOOLEAN, inner Inner }
+CE ::= CHOICE { x [APPLICATION 9] BOOLEAN, ..., y [APPLICATION 1] BOOLEAN }
+S4 ::= SET { c CE, z [APPLICATION 5] BOOLEAN }
+END''')
+    Outer2 = Mod.Outer2
+    for val, buf in (
+        (('c', True), b'\xc0'),
+        (('inner', ('a', True)), b'\x20'),
+        (('inner', ('p', True)), b'\x60')):
+        Outer2.set_val(val)
+        for enc in ('uper', 'aper'):
+            assert( getattr(Outer2, 'to_' + enc)() == getattr(Outer2, 'to_' + enc + '_ws')() == buf )
+            getattr(Outer2, 'from_' + enc)(buf)
+            assert( Outer2._val == val )
+            getattr(Outer2, 'from_' + enc + '_ws')(buf)
+            assert( Outer2._val == val )
+    S4 = Mod.S4
+    assert( S4._root_canon == ['z', 'c'] )
+    S4.set_val({'c': ('x', True), 'z': False})
+    assert( S4.to_uper() == b'\x20' )
+    # ASN1CodecPER.CHOICE_IDX_TEXTUAL indexes the root alternatives in their
+    # textual order instead, which only changes the index within a CHOICE
+    assert( ASN1CodecPER.CHOICE_IDX_TEXTUAL is False )
+    ASN1CodecPER.CHOICE_IDX_TEXTUAL = True
+    try:
+        for val, buf in (
+            (('c', True), b'\x40'),
+            (('inner', ('a', True)), b'\xe0'),
+            (('inner', ('p', True)), b'\xa0')):
+            Outer2.set_val(val)
+            for enc in ('uper', 'aper'):
+                assert( getattr(Outer2, 'to_' + enc)() == getattr(Outer2, 'to_' + enc + '_ws')() == buf )
+                getattr(Outer2, 'from_' + enc)(buf)
+                assert( Outer2._val == val )
+                getattr(Outer2, 'from_' + enc + '_ws')(buf)
+                assert( Outer2._val == val )
+        S4.set_val({'c': ('x', True), 'z': False})
+        assert( S4.to_uper() == b'\x20' )
+    finally:
+        ASN1CodecPER.CHOICE_IDX_TEXTUAL = False
+
+
+def test_per_str_align():
+    # APER alignment of size-constrained strings: known-multiplier character
+    # strings depend on aub * b (X.691 30.5.6, 30.5.7); the padding after a
+    # zero length is kept by default, as in the former versions, asn1c and
+    # Erlang/OTP (see ASN1CodecPER.ALIGN_ZERO_LEN)
+    Mod = _compile_mod('''Test-Per-StrAlign DEFINITIONS AUTOMATIC TAGS ::= BEGIN
+Var01   ::= SEQUENCE { b BOOLEAN, s PrintableString (SIZE (0..1)) }
+NumFix4 ::= SEQUENCE { b BOOLEAN, s NumericString (SIZE (4)) }
+Bmp2    ::= SEQUENCE { b BOOLEAN, s BMPString (SIZE (2)) }
+Str0    ::= SEQUENCE { s IA5String (SIZE (0..4)), b BOOLEAN }
+Oct0    ::= SEQUENCE { s OCTET STRING (SIZE (0..2)), b BOOLEAN }
+Bit0    ::= SEQUENCE { s BIT STRING (SIZE (0..8)), b BOOLEAN }
+END''')
+    for Obj, val, aper in (
+        (Mod.Var01, {'b': True, 's': 'a'}, b'\xd8\x40'),
+        (Mod.NumFix4, {'b': True, 's': '1234'}, b'\x91\xa2\x80'),
+        (Mod.Bmp2, {'b': True, 's': '\xe9\u4e2d'}, b'\x80\x00\xe9\x4e\x2d'),
+        (Mod.Str0, {'s': '', 'b': True}, b'\x00\x80'),
+        (Mod.Str0, {'s': 'AB', 'b': True}, b'\x40\x41\x42\x80'),
+        (Mod.Oct0, {'s': b'', 'b': True}, b'\x00\x80'),
+        (Mod.Oct0, {'s': b'\x01', 'b': True}, b'\x40\x01\x80'),
+        (Mod.Bit0, {'s': (0, 0), 'b': True}, b'\x00\x80'),
+        (Mod.Bit0, {'s': (1, 1), 'b': True}, b'\x10\xc0')):
+        Obj.set_val(val)
+        assert( Obj.to_aper() == Obj.to_aper_ws() == aper )
+        Obj.from_aper(aper)
+        assert( Obj._val == val )
+        Obj.from_aper_ws(aper)
+        assert( Obj._val == val )
+
+
+def test_per_str_alpha_values():
+    # characters of a restricted alphabet are encoded with their value when it
+    # fits in b bits, and with their index otherwise (X.691 30.5.4)
+    Mod = _compile_mod('''Test-Per-StrAlpha DEFINITIONS ::= BEGIN
+B ::= BMPString (FROM("ABCDEFGHIJKLMNOPQRSTUVWXYZ")) (SIZE(2))
+U ::= UniversalString (FROM("ABCDEFGHIJKLMNOPQRSTUVWXYZ")) (SIZE(2))
+I ::= IA5String (FROM("ABCDEFGHIJKLMNOPQRSTUVWXYZ")) (SIZE(2))
+N10 ::= NumericString (FROM("0123456789")) (SIZE(3))
+N ::= NumericString (SIZE(3))
+N9s ::= NumericString (FROM(" 12345678")) (SIZE(3))
+N5 ::= NumericString (FROM("13579")) (SIZE(3))
+NE ::= NumericString (SIZE(3)) (FROM("0123456789", ...))
+END''')
+    for Obj in (Mod.B, Mod.U, Mod.I):
+        Obj.set_val('QZ')
+        for enc, buf in (('aper', b'\x51\x5a'), ('uper', b'\x86\x40')):
+            assert( getattr(Obj, 'to_' + enc)() == getattr(Obj, 'to_' + enc + '_ws')() == buf )
+            getattr(Obj, 'from_' + enc)(buf)
+            assert( Obj._val == 'QZ' )
+            getattr(Obj, 'from_' + enc + '_ws')(buf)
+            assert( Obj._val == 'QZ' )
+    # a NumericString never fits its character values in 4 bits: with a
+    # permitted alphabet, even of 9 to 16 characters, the index within it is
+    # encoded (X.691 30.5.4 b) and NOTE), "0" being here the first character
+    # (same bytes as Erlang/OTP)
+    for Obj, val, buf in ((Mod.N10, '019', b'\x01\x90'),
+                          # no permitted alphabet: " " is the first character
+                          (Mod.N, '019', b'\x12\xa0')):
+        Obj.set_val(val)
+        for enc in ('aper', 'uper'):
+            assert( getattr(Obj, 'to_' + enc)() == getattr(Obj, 'to_' + enc + '_ws')() == buf )
+            getattr(Obj, 'from_' + enc)(buf)
+            assert( Obj._val == val )
+            getattr(Obj, 'from_' + enc + '_ws')(buf)
+            assert( Obj._val == val )
+    # ASN1CodecPER.NUMSTR_FROM_LEGACY: the characters of a NumericString with
+    # a permitted alphabet, when they are encoded in 4 bits, take their values
+    # in the unconstrained type (space: 0, "0" to "9": 1 to 10), as in the
+    # former versions of pycrate and in asn1c;
+    # 5 to 8 characters are encoded in 3 bits in UPER, and in 4 bits in APER
+    # val, default APER and UPER, legacy APER and UPER
+    from pycrate_asn1rt.codecs import ASN1CodecPER
+    assert( ASN1CodecPER.NUMSTR_FROM_LEGACY is False )
+    for Obj, val, std_aper, std_uper, leg_aper, leg_uper in (
+        (Mod.N10, '019', b'\x01\x90', b'\x01\x90', b'\x12\xa0', b'\x12\xa0'),
+        (Mod.N9s, ' 84', b'\x08\x40', b'\x08\x40', b'\x09\x50', b'\x09\x50'),
+        (Mod.N5,  '195', b'\x04\x20', b'\x11\x00', b'\x2a\x60', b'\x11\x00'),
+        # no PER-visible permitted alphabet
+        (Mod.NE,  '019', b'\x12\xa0', b'\x12\xa0', b'\x12\xa0', b'\x12\xa0'),
+        (Mod.N,   '019', b'\x12\xa0', b'\x12\xa0', b'\x12\xa0', b'\x12\xa0')):
+        Obj.set_val(val)
+        for legacy, bufs in ((False, (std_aper, std_uper)), (True, (leg_aper, leg_uper))):
+            ASN1CodecPER.NUMSTR_FROM_LEGACY = legacy
+            try:
+                for enc, buf in zip(('aper', 'uper'), bufs):
+                    assert( getattr(Obj, 'to_' + enc)() == getattr(Obj, 'to_' + enc + '_ws')() == buf )
+                    getattr(Obj, 'from_' + enc)(buf)
+                    assert( Obj._val == val )
+                    getattr(Obj, 'from_' + enc + '_ws')(buf)
+                    assert( Obj._val == val )
+            finally:
+                ASN1CodecPER.NUMSTR_FROM_LEGACY = False
+
+
+def test_real_default_abstract():
+    # a REAL equal to its DEFAULT value with another mantissa and exponent is
+    # the same abstract value (X.680 21.3), and is not encoded
+    Mod = _compile_mod('''Test-RealDefault DEFINITIONS AUTOMATIC TAGS ::= BEGIN
+T ::= SEQUENCE { key BOOLEAN, d REAL DEFAULT 1.5 }
+Z ::= SEQUENCE { r REAL DEFAULT 0, u UTF8String OPTIONAL }
+END''')
+    T = Mod.T
+    for d in ((15, 10, -1), (150, 10, -2)):
+        T.set_val({'key': True, 'd': d})
+        assert( T.to_uper() == T.to_uper_ws() == b'\x40' )
+        T.set_val({'key': True, 'd': d})
+        assert( T.to_der() == T.to_der_ws() == b'\x30\x03\x80\x01\xff' )
+        T.set_val({'key': True, 'd': d})
+        assert( T.to_coer() == T.to_coer_ws() == b'\x00\xff' )
+    # base 2 value: distinct abstract value
+    T.set_val({'key': True, 'd': (3, 2, -1)})
+    assert( T.to_uper() != b'\x40' )
+    # plus zero is a single abstract value, whatever its base and exponent
+    # (X.680 21.3): DEFAULT 0 is (0, 10, 0), decoders return (0, 2, 0)
+    Z = Mod.Z
+    for r in ((0, 10, 0), (0, 2, 0), (0, 10, 3), (0, 2, -4)):
+        Z.set_val({'r': r})
+        assert( Z.to_uper() == Z.to_uper_ws() == b'\x00' )
+        Z.set_val({'r': r})
+        assert( Z.to_der() == Z.to_der_ws() == b'\x30\x00' )
+        Z.set_val({'r': r})
+        assert( Z.to_coer() == Z.to_coer_ws() == b'\x00' )
+    # an explicit zero in BER is not re-encoded in DER (X.690 11.5)
+    Z.from_ber(b'\x30\x02\x80\x00')
+    assert( Z.to_der() == b'\x30\x00' )
+    # minus zero is another value
+    Z.set_val({'r': (0, None, -1)})
+    assert( Z.to_der() == b'\x30\x03\x80\x01\x43' )
+
+
+def test_per_canon_default():
+    # CANONICAL-PER does not encode components equal to their DEFAULT value,
+    # extension additions included (X.691 19.5), and removes trailing 0 bits of
+    # BIT STRING with named bits (X.691 16.2)
+    from pycrate_asn1rt.codecs import ASN1CodecPER
+    Mod = _compile_mod('''Test-Per-CanonDefault DEFINITIONS AUTOMATIC TAGS ::= BEGIN
+Flags ::= BIT STRING { a(0), b(1), c(2) } (SIZE (0..8))
+Bare ::= SEQUENCE { key BOOLEAN, ..., bare INTEGER (0..255) DEFAULT 9 }
+Root ::= SEQUENCE { key INTEGER (0..7), flags Flags DEFAULT { b } }
+Grp ::= SEQUENCE { a BOOLEAN, ..., [[ b BOOLEAN DEFAULT TRUE, c INTEGER (0..7) OPTIONAL ]] }
+END''')
+    canon = ASN1CodecPER.CANONICAL
+    ASN1CodecPER.CANONICAL = True
+    try:
+        for Obj, val, uper in (
+            (Mod.Bare, {'key': True, 'bare': 9}, b'\x40'),
+            (Mod.Bare, {'key': True, 'bare': 8}, b'\xc0\x40\x42\x00'),
+            (Mod.Root, {'key': 1, 'flags': (2, 3)}, b'\x10'),
+            (Mod.Root, {'key': 1, 'flags': (4, 3)}, b'\x91\x80'),
+            (Mod.Root, {'key': 1, 'flags': (6, 3)}, b'\x92\xc0'),
+            # an extension addition group whose components are all missing,
+            # those equal to their DEFAULT value included, is a missing
+            # extension addition (X.691 19.9)
+            (Mod.Grp, {'a': True}, b'\x40'),
+            (Mod.Grp, {'a': True, 'b': True}, b'\x40'),
+            # extension bit, a, bitmap of 1 bit (0000000 1), open type of 1
+            # octet with the preamble (b, c) and b
+            (Mod.Grp, {'a': True, 'b': False}, b'\xc0\x40\x60\x00')):
+            Obj.set_val(val)
+            assert( Obj.to_uper() == uper )
+            Obj.set_val(val)
+            assert( Obj.to_uper_ws() == uper )
+    finally:
+        ASN1CodecPER.CANONICAL = canon
+
+
+def test_per_basic_default_simple():
+    # BASIC-PER does not encode a component of a simple type equal to its
+    # DEFAULT value, composite types only being encoded at the sender's option
+    # (X.691 19.5, 3.7.5), unless ENC_DEF_SIMPLE is enabled
+    from pycrate_asn1rt.codecs import ASN1CodecPER
+    Mod = _compile_mod('''Test-Per-BasicDefault DEFINITIONS AUTOMATIC TAGS ::= BEGIN
+Status ::= ENUMERATED { a, b, c }
+Pair ::= SEQUENCE { x BOOLEAN, y BOOLEAN }
+Root ::= SEQUENCE { key BOOLEAN, status Status DEFAULT b, ...,
+                    ext INTEGER (0..7) DEFAULT 2 }
+Comp ::= SEQUENCE { key BOOLEAN, pair Pair DEFAULT { x TRUE, y FALSE } }
+END''')
+    canon, defsimple = ASN1CodecPER.CANONICAL, ASN1CodecPER.ENC_DEF_SIMPLE
+    ASN1CodecPER.CANONICAL = False
+    try:
+        for defs, Obj, val, uper, aper in (
+            (False, Mod.Root, {'key': True, 'status': 'b'}, b'\x20', b'\x20'),
+            (False, Mod.Root, {'key': True, 'status': 'b', 'ext': 2}, b'\x20', b'\x20'),
+            # composite type: encoded at the sender's option
+            (False, Mod.Comp, {'key': True, 'pair': {'x': True, 'y': False}}, b'\xe0', b'\xe0'),
+            (True, Mod.Root, {'key': True, 'status': 'b'}, b'\x68', b'\x68'),
+            (True, Mod.Root, {'key': True, 'status': 'b', 'ext': 2}, b'\xe8\x08\x0a\x00', b'\xe8\x08\x01\x40')):
+            ASN1CodecPER.ENC_DEF_SIMPLE = defs
+            Obj.set_val(dict(val))
+            assert( Obj.to_uper() == uper )
+            Obj.set_val(dict(val))
+            assert( Obj.to_uper_ws() == uper )
+            Obj.set_val(dict(val))
+            assert( Obj.to_aper() == aper )
+            Obj.set_val(dict(val))
+            assert( Obj.to_aper_ws() == aper )
+    finally:
+        ASN1CodecPER.CANONICAL, ASN1CodecPER.ENC_DEF_SIMPLE = canon, defsimple
+
+
+def test_uper_bitstr_containing():
+    # with UPER, the encoding of a value contained in a BIT STRING is not padded
+    # to an octet boundary, and an empty one is a single 0 bit (X.691 11.1.3.2),
+    # unless ENC_CONT_BSTR_PAD is enabled; APER pads it (X.691 11.1.4)
+    from pycrate_asn1rt.codecs import ASN1CodecPER
+    Mod = _compile_mod('''Test-Uper-BitStrCont DEFINITIONS AUTOMATIC TAGS ::= BEGIN
+Inner ::= SEQUENCE { a BOOLEAN, b BOOLEAN }
+Outer ::= SEQUENCE { x BIT STRING (CONTAINING Inner) }
+Empty ::= SEQUENCE { y BIT STRING (CONTAINING NULL) }
+Fixed ::= SEQUENCE { b BIT STRING (CONTAINING INTEGER (5..5)) }
+Seq ::= SEQUENCE { x BIT STRING (CONTAINING SEQUENCE { a BOOLEAN, n INTEGER (0..1023) }) }
+END''')
+    pad = ASN1CodecPER.ENC_CONT_BSTR_PAD
+    try:
+        for Obj, val, uper, uper_pad, aper in (
+            (Mod.Outer, {'x': ('Inner', {'a': True, 'b': False})}, b'\x02\x80', b'\x08\x80', b'\x08\x80'),
+            (Mod.Empty, {'y': ('NULL', 0)}, b'\x01\x00', b'\x08\x00', b'\x08\x00'),
+            (Mod.Fixed, {'b': ('INTEGER', 5)}, b'\x01\x00', b'\x08\x00', b'\x08\x00')):
+            for opt, enc in ((False, uper), (True, uper_pad)):
+                ASN1CodecPER.ENC_CONT_BSTR_PAD = opt
+                Obj.set_val(val)
+                assert( Obj.to_uper() == enc )
+                Obj.set_val(val)
+                assert( Obj.to_uper_ws() == enc )
+                Obj.set_val(val)
+                assert( Obj.to_aper() == aper )
+                Obj.set_val(val)
+                assert( Obj.to_aper_ws() == aper )
+                # both forms are decoded
+                for buf in (uper, uper_pad):
+                    Obj.from_uper(buf)
+                    assert( Obj._val == val )
+                    Obj.from_uper_ws(buf)
+                    assert( Obj._val == val )
+        # a BIT STRING shorter than the encoding it contains is not decoded
+        # as a contained value: it is kept as is
+        for Obj, buf, val in (
+            (Mod.Outer, b'\x01\x80', {'x': (1, 1)}),
+            (Mod.Seq, b'\x0a\x80\x00', {'x': (512, 10)}),
+            (Mod.Seq, b'\x0b\x80\x20', {'x': ('SEQUENCE', {'a': True, 'n': 1})}),
+            (Mod.Empty, b'\x00', {'y': (0, 0)})):
+            Obj.from_uper(buf)
+            assert( Obj._val == val )
+            Obj.from_uper_ws(buf)
+            assert( Obj._val == val )
+    finally:
+        ASN1CodecPER.ENC_CONT_BSTR_PAD = pad
+
+
+def test_aper_align_zero_len():
+    # with APER, the padding after a length determinant encoding a zero length
+    # is added by default, as asn1c, Erlang/OTP and the former versions do
+    # (reference encodings from Erlang erlc -bper); there is none, as X.691
+    # 11.9.3.3 reads, when ALIGN_ZERO_LEN is disabled
+    from pycrate_asn1rt.codecs import ASN1CodecPER
+    Mod = _compile_mod('''Test-Aper-AlignZeroLen DEFINITIONS AUTOMATIC TAGS ::= BEGIN
+Str ::= SEQUENCE { a PrintableString (SIZE(0..8),...), b PrintableString (SIZE(0..8),...) }
+Oct ::= SEQUENCE { f BOOLEAN, a OCTET STRING (SIZE(0..8)), b BOOLEAN }
+Bit ::= SEQUENCE { f BOOLEAN, a BIT STRING (SIZE(0..8)), b BOOLEAN }
+END''')
+    align = ASN1CodecPER.ALIGN_ZERO_LEN
+    assert( align is True )
+    try:
+        for Obj, val, spec, padded in (
+            (Mod.Str, {'a': '', 'b': 'ab'}, b'\x00\x80\x61\x62', b'\x00\x10\x61\x62'),
+            (Mod.Oct, {'f': True, 'a': b'', 'b': True}, b'\x84', b'\x80\x80'),
+            (Mod.Bit, {'f': True, 'a': (0, 0), 'b': True}, b'\x84', b'\x80\x80')):
+            for opt, enc in ((False, spec), (True, padded)):
+                ASN1CodecPER.ALIGN_ZERO_LEN = opt
+                Obj.set_val(val)
+                assert( Obj.to_aper() == enc )
+                Obj.set_val(val)
+                assert( Obj.to_aper_ws() == enc )
+                Obj.from_aper(enc)
+                assert( Obj._val == val )
+                Obj.from_aper_ws(enc)
+                assert( Obj._val == val )
+    finally:
+        ASN1CodecPER.ALIGN_ZERO_LEN = align
+
+
+def test_per_valueset_size():
+    # a value set reference used as a contained subtype brings its governor's
+    # SIZE constraint, made extensible by an outer extension marker (X.680 16.8)
+    Mod = _compile_mod('''Test-Per-ValueSetSize DEFINITIONS ::= BEGIN
+VS OCTET STRING (SIZE(1)) ::= {'00'H | '01'H}
+T ::= OCTET STRING (VS, ...)
+T2 ::= OCTET STRING (VS)
+END''')
+    T, T2 = Mod.T, Mod.T2
+    for val, uper, aper in (
+        (b'\x00', b'\x00\x00', b'\x00\x00'),
+        (b'\x01\x02', b'\x81\x00\x81\x00', b'\x80\x02\x01\x02')):
+        T.set_val(val)
+        assert( T.to_uper() == T.to_uper_ws() == uper )
+        assert( T.to_aper() == T.to_aper_ws() == aper )
+        T.from_uper(uper)
+        assert( T._val == val )
+        T.from_aper(aper)
+        assert( T._val == val )
+    T2.set_val(b'\x01')
+    assert( T2.to_uper() == b'\x01' )
+
+
+def test_per_param_const_scope():
+    # a constraint applied to a use of a parameterized type applies to that use
+    # only (X.680 49.1, X.683 9.7)
+    Mod = _compile_mod('''Test-Per-ParamConst DEFINITIONS AUTOMATIC TAGS ::= BEGIN
+Box{Payload} ::= SEQUENCE OF Payload
+Use ::= Box{OCTET STRING (SIZE(1))}
+Use3 ::= Box{BOOLEAN}
+Use2 ::= Box{INTEGER (0..7)} (SIZE(1..2))
+Wrap{Elem} ::= SEQUENCE { a Elem (SIZE(1..3)) }
+UseW ::= Wrap{Box{INTEGER}}
+Use4 ::= Box{BOOLEAN}
+END''')
+    for Obj, val, uper in (
+        (Mod.Use3, [True], b'\x01\x80'),
+        (Mod.Use3, [True, False, True], b'\x03\xa0'),
+        (Mod.Use4, [True], b'\x01\x80'),
+        (Mod.Use2, [1], b'\x10'),
+        (Mod.UseW, {'a': [1]}, b'\x00\x40\x40')):
+        Obj.set_val(val)
+        assert( Obj.to_uper() == uper )
+        Obj.from_uper(uper)
+        assert( Obj._val == val )
+
+
+def test_per_open_tab_same_type():
+    # an open type value is resolved through the table constraint, not only by
+    # its type name, when several objects provide the same built-in type
+    Mod = _compile_mod('''Test-Per-OpenTab DEFINITIONS AUTOMATIC TAGS ::= BEGIN
+C ::= CLASS { &Data, &key INTEGER (0..1) UNIQUE } WITH SYNTAX { KEY &key DATA &Data }
+a C ::= { KEY 0 DATA INTEGER (0..255) }
+b C ::= { KEY 1 DATA INTEGER (0..255,...) }
+Rows C ::= { a | b }
+Wrapper ::= SEQUENCE { key C.&key ({Rows}), data C.&Data ({Rows}{@key}) }
+END''')
+    Wrapper = Mod.Wrapper
+    for val, aper, uper in (
+        ({'key': 1, 'data': ('INTEGER', 5)}, '80020005', '81014000'),
+        ({'key': 1, 'data': ('INTEGER', 256)}, '800480020100', '824080400000'),
+        ({'key': 0, 'data': ('INTEGER', 5)}, '000105', '008280')):
+        for enc, buf in (('aper', unhexlify(aper)), ('uper', unhexlify(uper))):
+            Wrapper.set_val(val)
+            assert( getattr(Wrapper, 'to_' + enc)() == getattr(Wrapper, 'to_' + enc + '_ws')() == buf )
+            getattr(Wrapper, 'from_' + enc)(buf)
+            assert( Wrapper._val == val )
+            getattr(Wrapper, 'from_' + enc + '_ws')(buf)
+            assert( Wrapper._val == val )
+    # the object is selected by the key of the value being set, not by the
+    # one the object held before
+    Mod = _compile_mod('''Test-Per-OpenTabSeq DEFINITIONS AUTOMATIC TAGS ::= BEGIN
+C ::= CLASS { &Data, &key INTEGER (0..3) UNIQUE } WITH SYNTAX { KEY &key DATA &Data }
+c C ::= { KEY 2 DATA SEQUENCE { x INTEGER (0..255) } }
+d C ::= { KEY 3 DATA SEQUENCE { y BOOLEAN } }
+Rows C ::= { c | d }
+Wrapper ::= SEQUENCE { key C.&key ({Rows}), data C.&Data ({Rows}{@key}) }
+END''')
+    Wrapper = Mod.Wrapper
+    val2, val3 = {'key': 2, 'data': ('SEQUENCE', {'x': 3})}, {'key': 3, 'data': ('SEQUENCE', {'y': True})}
+    # X.691 11.5 (key on 2 bits), 11.2 (open type): 10 pad 01 03, 11 pad 01 80
+    for val, buf in ((val3, 'c00180'), (val2, '800103'), (val2, '800103'), (val3, 'c00180')):
+        Wrapper.set_val(val)
+        assert( Wrapper.to_aper() == unhexlify(buf) )
+    Wrapper.from_aper(unhexlify('c00180'))
+    assert( Wrapper._val == val3 )
+    Wrapper.set_val(val2)
+    assert( Wrapper.to_aper() == unhexlify('800103') )
+    for key in (2, 3):
+        Wrapper.set_val({2: val2, 3: val3}[key])
+        try:
+            Wrapper.set_val({'key': 5 - key, 'data': {2: val2, 3: val3}[key]['data']})
+        except ASN1ObjErr:
+            pass
+        else:
+            assert()
+
+
+def test_per_serial_const_ext():
+    # the extensibility of a constrained type depends solely on the last
+    # constraint serially applied (X.680 50.11, X.691 10.3.20)
+    Mod = _compile_mod('''Test-Per-SerialConst DEFINITIONS AUTOMATIC TAGS ::= BEGIN
+P  ::= IA5String (SIZE (1..4))
+F  ::= P (SIZE (1..2, ...))
+PE ::= IA5String (SIZE (1..4, ...))
+G  ::= PE (FROM ("a".."z"))
+A14 ::= IA5String (SIZE(1..10,...,29)) (FROM("A".."D"))
+END''')
+    for Obj, val, uper, aper in (
+        (Mod.F, 'ab', b'\x70\xe2', None),
+        (Mod.G, 'ab', b'\x40\x10', None),
+        (Mod.A14, 'AB', b'\x11', b'\x10\x10')):
+        Obj.set_val(val)
+        assert( Obj.to_uper() == uper )
+        Obj.from_uper(uper)
+        assert( Obj._val == val )
+        if aper is not None:
+            assert( Obj.to_aper() == aper )
+            Obj.from_aper(aper)
+            assert( Obj._val == val )
+
+
+def test_per_inter_outer_ext():
+    # an extension marker at the outer level of an intersection makes the whole
+    # constraint extensible (X.680 50.4, X.691 B.3 A12 and A16)
+    Mod = _compile_mod('''Test-Per-InterExt DEFINITIONS AUTOMATIC TAGS ::= BEGIN
+Outer ::= IA5String (SIZE (1..4) ^ FROM ("a".."z"), ...)
+Inner ::= IA5String (SIZE (1..4) ^ FROM ("a".."z", ...))
+Swap  ::= IA5String (FROM ("a".."z") ^ SIZE (1..4), ...)
+Plain ::= IA5String (SIZE (1..4) ^ FROM ("a".."z"))
+END''')
+    for Obj, uper, aper in (
+        (Mod.Outer, '387100', '206162'),
+        (Mod.Inner, '70e2', '406162'),
+        (Mod.Swap, '387100', '206162'),
+        (Mod.Plain, '4010', '406162')):
+        for enc, buf in (('uper', unhexlify(uper)), ('aper', unhexlify(aper))):
+            Obj.set_val('ab')
+            assert( getattr(Obj, 'to_' + enc)() == buf )
+            getattr(Obj, 'from_' + enc)(buf)
+            assert( Obj._val == 'ab' )
+
+
+def test_per_inter_after_pattern():
+    # a constraint intersected after a PATTERN or CONSTRAINED BY constraint is
+    # kept (X.680 I.4.3)
+    Mod = _compile_mod('''Test-Per-InterPattern DEFINITIONS AUTOMATIC TAGS ::= BEGIN
+P  ::= IA5String (PATTERN "x^" ^ SIZE (1..4))
+C  ::= IA5String (CONSTRAINED BY {} ^ SIZE (1..4))
+PS ::= IA5String (SIZE (1..4) ^ PATTERN "x")
+END''')
+    for Obj in (Mod.P, Mod.C, Mod.PS):
+        Obj.set_val('ab')
+        assert( Obj.to_uper() == b'\x70\xe2' )
+        Obj.from_uper(b'\x70\xe2')
+        assert( Obj._val == 'ab' )
+
+
+def test_per_recursive_ext():
+    # a recursive SEQUENCE nested through an extension addition decodes all its
+    # levels
+    Mod = _compile_mod('''Test-Per-RecExt DEFINITIONS AUTOMATIC TAGS ::= BEGIN
+Nest ::= SEQUENCE { data OCTET STRING, ..., next Nest OPTIONAL, wide INTEGER (0..65535) OPTIONAL, after BOOLEAN OPTIONAL }
+END''')
+    Nest = Mod.Nest
+    def build(n):
+        v = {'data': b'\x01', 'wide': 42330, 'after': False}
+        return v if n == 1 else dict(v, next=build(n-1))
+    for n in (2, 3, 5):
+        val = build(n)
+        for enc in ('uper', 'aper', 'ber', 'oer'):
+            Nest.set_val(val)
+            buf = getattr(Nest, 'to_' + enc)()
+            getattr(Nest, 'from_' + enc)(buf)
+            assert( Nest._val == val )
+
+
+def test_per_open_frag_align():
+    # APER: the offset after a fragmented open type must account for all its
+    # octets, for the alignment of the following fields (X.691 11.9.3.8)
+    Mod = _compile_mod('''Test-Per-OpenFrag DEFINITIONS AUTOMATIC TAGS ::= BEGIN
+Inner ::= SEQUENCE { data OCTET STRING }
+Outer ::= SEQUENCE { a BOOLEAN, ..., inner Inner OPTIONAL, wide INTEGER (0..65535) OPTIONAL, after BOOLEAN OPTIONAL }
+END''')
+    Outer = Mod.Outer
+    for size in (16380, 20000):
+        val = {'a': True, 'inner': {'data': bytes(range(256))*(size//256)}, 'wide': 0xa55a, 'after': False}
+        Outer.set_val(val)
+        buf = Outer.to_aper()
+        assert( Outer.to_aper_ws() == buf )
+        Outer.from_aper(buf)
+        assert( Outer._val == val )
+        Outer.from_aper_ws(buf)
+        assert( Outer._val == val )
+
+
 pkts_rrc3g = tuple(map(unhexlify, (
     # PagingType1 (PCCH)
     '4455c803999055c601b95855aa06b09e',
@@ -2252,7 +3148,8 @@ def _load_rrc3g():
     from pycrate_asn1dir import RRC3G
 
 def _test_rrc3g():
-    PCCH = GLOBAL.MOD['Class-definitions']['PCCH-Message']
+    from pycrate_asn1dir import RRC3G
+    PCCH = _dir_obj(RRC3G, 'Class-definitions', 'PCCH-Message')
     for p in pkts_rrc3g[:3]:
         PCCH.from_uper(p)
         val = PCCH()
@@ -2274,7 +3171,7 @@ def _test_rrc3g():
             PCCH.from_jer(txt)
             assert( PCCH() == val )
     #
-    DLDCCH = GLOBAL.MOD['Class-definitions']['DL-DCCH-Message']
+    DLDCCH = _dir_obj(RRC3G, 'Class-definitions', 'DL-DCCH-Message')
     for p in pkts_rrc3g[3:14]:
         DLDCCH.from_uper(p)
         val = DLDCCH()
@@ -2296,17 +3193,25 @@ def _test_rrc3g():
             DLDCCH.from_jer(txt)
             assert( DLDCCH() == val )
     #
-    ULDCCH = GLOBAL.MOD['Class-definitions']['UL-DCCH-Message']
+    ULDCCH = _dir_obj(RRC3G, 'Class-definitions', 'UL-DCCH-Message')
+    pad = ASN1CodecPER.ENC_CONT_BSTR_PAD
     for p in pkts_rrc3g[14:]:
         ULDCCH.from_uper(p)
         val = ULDCCH()
-        ret = ULDCCH.to_uper()
-        assert( ret == p )
-        ULDCCH.from_uper_ws(p)
-        val_ws = ULDCCH()
-        struct = ULDCCH._struct()
-        ret = ULDCCH.to_uper_ws()
-        assert( ret == p )
+        # the UE pads the UPER encodings contained in BIT STRING of
+        # RRCConnectionSetupComplete to an octet boundary, which X.691 11.1.3.2
+        # does not allow
+        ASN1CodecPER.ENC_CONT_BSTR_PAD = (p == pkts_rrc3g[-1])
+        try:
+            ret = ULDCCH.to_uper()
+            assert( ret == p )
+            ULDCCH.from_uper_ws(p)
+            val_ws = ULDCCH()
+            struct = ULDCCH._struct()
+            ret = ULDCCH.to_uper_ws()
+            assert( ret == p )
+        finally:
+            ASN1CodecPER.ENC_CONT_BSTR_PAD = pad
         assert( val == val_ws )
         assert( ULDCCH._struct() == struct )
         txt = ULDCCH.to_asn1()
@@ -2318,29 +3223,38 @@ def _test_rrc3g():
             ULDCCH.from_jer(txt)
             assert( ULDCCH() == val )
     #
-    ASN1CodecPER.GET_DEFVAL = False
-    ASN1CodecPER.CANONICAL  = False
-    #
-    for p in pkts_rrc3g_nc:
-        DLDCCH.from_uper(p)
-        val = DLDCCH()
-        ret = DLDCCH.to_uper()
-        assert( ret == p )
-        DLDCCH.from_uper_ws(p)
-        val_ws = DLDCCH()
-        struct = DLDCCH._struct()
-        ret = DLDCCH.to_uper_ws()
-        assert( ret == p )
-        assert( val == val_ws )
-        assert( DLDCCH._struct() == struct )
-        txt = DLDCCH.to_asn1()
-        DLDCCH.from_asn1(txt)
-        assert( DLDCCH() == val )
-        # jer
-        if _with_json:
-            txt = DLDCCH.to_jer()
-            DLDCCH.from_jer(txt)
+    # the RNC encodes a simple type component equal to its DEFAULT value,
+    # which BASIC-PER does not allow (X.691 19.5)
+    defval, canon, defsimple = ASN1CodecPER.GET_DEFVAL, ASN1CodecPER.CANONICAL, \
+                               ASN1CodecPER.ENC_DEF_SIMPLE
+    ASN1CodecPER.GET_DEFVAL      = False
+    ASN1CodecPER.CANONICAL       = False
+    ASN1CodecPER.ENC_DEF_SIMPLE  = True
+    try:
+        for p in pkts_rrc3g_nc:
+            DLDCCH.from_uper(p)
+            val = DLDCCH()
+            ret = DLDCCH.to_uper()
+            assert( ret == p )
+            DLDCCH.from_uper_ws(p)
+            val_ws = DLDCCH()
+            struct = DLDCCH._struct()
+            ret = DLDCCH.to_uper_ws()
+            assert( ret == p )
+            assert( val == val_ws )
+            assert( DLDCCH._struct() == struct )
+            txt = DLDCCH.to_asn1()
+            DLDCCH.from_asn1(txt)
             assert( DLDCCH() == val )
+            # jer
+            if _with_json:
+                txt = DLDCCH.to_jer()
+                DLDCCH.from_jer(txt)
+                assert( DLDCCH() == val )
+    finally:
+        ASN1CodecPER.GET_DEFVAL      = defval
+        ASN1CodecPER.CANONICAL       = canon
+        ASN1CodecPER.ENC_DEF_SIMPLE  = defsimple
 
 def test_rrc3g():
     _load_rrc3g()
@@ -2358,7 +3272,12 @@ pkts_s1ap = tuple(map(unhexlify, (
     '200900220000030000400200640008400200010033400f000032400a0a1f7f0001014ca724db',
     '00124015000003000000020064000800020001000240020280',
     '001700110000020063000400640001000240020280',
-    '2017000f000002000040020064000840020001'
+    '2017000f000002000040020064000840020001',
+    # E-RABReleaseCommand from a real MME (test/res/s1ap_pcapr.json), with an
+    # E-RABItem sent with criticality reject where the E-RABItemIEs row says
+    # ignore: an extensible object set does not make the decoder reject it
+    # (X.680 clause 6)
+    '000700290000040000000200d70008000200050021000700002300020c40001a000b0a27bacc6133046206cd24',
     )))
 
 
@@ -2389,7 +3308,10 @@ def _load_lteran():
     from pycrate_asn1dir import RRCLTE
 
 def _test_lteran():
-    S1PDU = GLOBAL.MOD['S1AP-PDU-Descriptions']['S1AP-PDU']
+    from pycrate_asn1dir import S1AP
+    from pycrate_asn1dir import X2AP
+    from pycrate_asn1dir import RRCLTE
+    S1PDU = _dir_obj(S1AP, 'S1AP-PDU-Descriptions', 'S1AP-PDU')
     for p in pkts_s1ap:
         S1PDU.from_aper(p)
         val = S1PDU()
@@ -2413,7 +3335,7 @@ def _test_lteran():
             S1PDU.from_jer(txt)
             assert( S1PDU() == val )
     #
-    X2PDU = GLOBAL.MOD['X2AP-PDU-Descriptions']['X2AP-PDU']
+    X2PDU = _dir_obj(X2AP, 'X2AP-PDU-Descriptions', 'X2AP-PDU')
     for p in pkts_x2ap:
         X2PDU.from_aper(p)
         val = X2PDU()
@@ -2437,7 +3359,7 @@ def _test_lteran():
             X2PDU.from_jer(txt)
             assert( X2PDU() == val )
     #
-    NBIoT_SIB1 = GLOBAL.MOD['NBIOT-RRC-Definitions']['BCCH-DL-SCH-Message-NB']
+    NBIoT_SIB1 = _dir_obj(RRCLTE, 'NBIOT-RRC-Definitions', 'BCCH-DL-SCH-Message-NB')
     for p in pkts_nbiot:
         NBIoT_SIB1.from_uper(p)
         val = NBIoT_SIB1()
@@ -2480,7 +3402,8 @@ def _load_nrran():
     from pycrate_asn1dir import XnAP
 
 def _test_nrran():
-    CGCfgInf = GLOBAL.MOD['NR-InterNodeDefinitions']['CG-ConfigInfo']
+    from pycrate_asn1dir import RRCNR
+    CGCfgInf = _dir_obj(RRCNR, 'NR-InterNodeDefinitions', 'CG-ConfigInfo')
     for p in pkts_rrc_nr:
         CGCfgInf.from_uper(p)
         val = CGCfgInf()
@@ -2519,6 +3442,16 @@ pkts_tcap_map = tuple(map(unhexlify, (
     '6581d74804102b2e0f4904100108736c81c8a181c50201020201073081bca781b9a309040111840105810101a309040112840105820102a30b0401418401053003830110a30b0401418401043003820110a30b0401418401043003820118a306040114840100a01d0401293018300683011084010430068201108401043006820118840104a01d04012a3018300683011084010430068201108401043006820118840104a01d04012b3018300683011084010430068201108401043006820118840104a015040121301030068301108401043006820110840104'
     )))
 
+# real captures from test/res/tcapmap_pcapr.json
+pkts_tcap_map_v2 = tuple(map(unhexlify, (
+    # invoke, sendIdentification with an TMSI as argument
+    '62364804000008116b1e281c060700118605010101a011600f80020780a109060704000001000f026c0ea10c020101020137040470f0d55e',
+    # returnResult, sendIdentification
+    '6481dd4904000008116b262824060700118605010101a0196117a109060704000001000f02a203020100a305a1030201006c81aca281a90201013081a302013730819d040804057320471543f230819030220410480e11e62a9bbfaee869b9204ea08f9b04045c9cc91304085c14ebdb9a5b03c7302204107c1c2af9ed1fd0ce087e2edec7918fce0404b950b1dd040801065ea06ff99d9d3022041099d05237ff58c8dd556c9ba53233119404048cbf11f6040887981262cdbea9f630220410ac3ff21c31a93a11d3f2d767907425ff0404169efd9b0408a39b6cea1fce52b2',
+    # returnError, with an ENUMERATED parameter
+    '643b4904000008146b262824060700118605010101a0196117a109060704000001000102a203020100a305a1030201006c0ba3090201010201080a0100',
+    )))
+
 def _load_tcap_map():
     #try:
     #    GLOBAL.clear()
@@ -2527,7 +3460,8 @@ def _load_tcap_map():
     from pycrate_asn1dir import TCAP_MAP
 
 def _test_tcap_map():
-    M = GLOBAL.MOD['TCAP-MAP-Messages']['TCAP-MAP-Message']
+    from pycrate_asn1dir import TCAP_MAP
+    M = _dir_obj(TCAP_MAP, 'TCAP-MAP-Messages', 'TCAP-MAP-Message')
     for p in pkts_tcap_map:
         M.from_ber(p)
         val = M()
@@ -2551,6 +3485,17 @@ def _test_tcap_map():
             txt = M.to_jer()
             M.from_jer(txt)
             assert( M() == val )
+    # MAP v2 argument, result and error parameter, not matching the type of
+    # the MAP v3 operation: kept as unknown open type values
+    for p in pkts_tcap_map_v2:
+        M.from_ber(p)
+        val = M()
+        M.reset_val()
+        M.set_val(val)
+        assert( M.to_ber() == p )
+        M.from_ber_ws(p)
+        assert( M() == val )
+        assert( M.to_ber_ws() == p )
 
 
 def _test_tcap_map_rt():
@@ -2559,12 +3504,12 @@ def _test_tcap_map_rt():
     
     from pycrate_asn1dir import TCAP_MAP
     #
-    M = GLOBAL.MOD['TCAP-MAP-Messages']['TCAP-MAP-Message']
+    M = _dir_obj(TCAP_MAP, 'TCAP-MAP-Messages', 'TCAP-MAP-Message')
     p = pkts_tcap_map[1]
     M.from_ber(p)
     #
     assert( M.get_internals()['root'] == ['unidirectional', 'begin', 'end', 'continue', 'abort'] )
-    assert( M.get_typeref() == M._tr == GLOBAL.MOD['TCAPMessages']['TCMessage'] )
+    assert( M.get_typeref() == M._tr == _dir_obj(TCAP_MAP, 'TCAPMessages', 'TCMessage') )
     #
     prot = M.get_proto(w_opt=True, w_enum=True)
     assert( len(prot[1]) == 5 and len(prot[1]['begin'][1]) == 3 )
@@ -2582,7 +3527,7 @@ def _test_tcap_map_rt():
     #
     imei = M.get_at(mvp[11][0])
     assert( imei._mod == 'MAP-MS-DataTypes' )
-    assert( imei.get_typeref_list()[0] == GLOBAL.MOD['MAP-CommonDataTypes']['IMEI'] )
+    assert( imei.get_typeref_list()[0] == _dir_obj(TCAP_MAP, 'MAP-CommonDataTypes', 'IMEI') )
     assert( imei.get_type_list() == ['IMEI', 'TBCD-STRING', 'OCTET STRING'] )
     assert( M.get_val_at(mvp[11][0]) == mvp[11][1] )
     M.set_val_at(mvp[11][0], mvp[11][1])
@@ -2627,7 +3572,8 @@ def _load_tcap_cap():
     from pycrate_asn1dir import TCAP_CAP
 
 def _test_tcap_cap():
-    M = GLOBAL.MOD['CAP-gsmSSF-gsmSCF-pkgs-contracts-acs']['GenericSSF-gsmSCF-PDUs']
+    from pycrate_asn1dir import TCAP_CAP
+    M = _dir_obj(TCAP_CAP, 'CAP-gsmSSF-gsmSCF-pkgs-contracts-acs', 'GenericSSF-gsmSCF-PDUs')
     for p in pkts_tcap_cap:
         M.from_ber(p)
         val = M()
@@ -2664,6 +3610,50 @@ pkts_X509 = tuple(map(unhexlify, (
 '308207fb30820764a003020102021008309462d1fea60ae0babff5ef8bc545300d06092a864886f70d01010b05003070310b300906035504061302555331153013060355040a130c446967694365727420496e6331193017060355040b13107777772e64696769636572742e636f6d312f302d06035504031326446967694365727420534841322048696768204173737572616e636520536572766572204341301e170d3137313232313030303030305a170d3139303132343132303030305a3079310b3009060355040613025553311330110603550408130a43616c69666f726e6961311630140603550407130d53616e204672616e636973636f31233021060355040a131a57696b696d6564696120466f756e646174696f6e2c20496e632e3118301606035504030c0f2a2e77696b6970656469612e6f72673059301306072a8648ce3d020106082a8648ce3d03010703420004fdc06b1e5673e346198eaa48b37b13bf0b2c79b2059e1c707c97b7726da48b8223d232de50231c3dba6d2b7178f5028bb0840de136553ae4e504ad6e7a6e87dfa38205d2308205ce301f0603551d230418301680145168ff90af0207753cccd9656462a212b859723b301d0603551d0e041604146ead11b1ee671ceb54ddf22a6654c1bed03b2839308202f80603551d11048202ef308202eb820f2a2e77696b6970656469612e6f7267820d77696b6970656469612e6f726782112a2e6d2e77696b6970656469612e6f726782142a2e7a65726f2e77696b6970656469612e6f7267820d77696b696d656469612e6f7267820f2a2e77696b696d656469612e6f726782112a2e6d2e77696b696d656469612e6f726782162a2e706c616e65742e77696b696d656469612e6f7267820d6d6564696177696b692e6f7267820f2a2e6d6564696177696b692e6f726782112a2e6d2e6d6564696177696b692e6f7267820d77696b69626f6f6b732e6f7267820f2a2e77696b69626f6f6b732e6f726782112a2e6d2e77696b69626f6f6b732e6f7267820c77696b69646174612e6f7267820e2a2e77696b69646174612e6f726782102a2e6d2e77696b69646174612e6f7267820c77696b696e6577732e6f7267820e2a2e77696b696e6577732e6f726782102a2e6d2e77696b696e6577732e6f7267820d77696b6971756f74652e6f7267820f2a2e77696b6971756f74652e6f726782112a2e6d2e77696b6971756f74652e6f7267820e77696b69736f757263652e6f726782102a2e77696b69736f757263652e6f726782122a2e6d2e77696b69736f757263652e6f7267820f77696b69766572736974792e6f726782112a2e77696b69766572736974792e6f726782132a2e6d2e77696b69766572736974792e6f7267820e77696b69766f796167652e6f726782102a2e77696b69766f796167652e6f726782122a2e6d2e77696b69766f796167652e6f7267820e77696b74696f6e6172792e6f726782102a2e77696b74696f6e6172792e6f726782122a2e6d2e77696b74696f6e6172792e6f7267821777696b696d65646961666f756e646174696f6e2e6f726782192a2e77696b696d65646961666f756e646174696f6e2e6f7267821b2a2e6d2e77696b696d65646961666f756e646174696f6e2e6f72678212776d6675736572636f6e74656e742e6f726782142a2e776d6675736572636f6e74656e742e6f72678206772e77696b69300e0603551d0f0101ff040403020780301d0603551d250416301406082b0601050507030106082b0601050507030230750603551d1f046e306c3034a032a030862e687474703a2f2f63726c332e64696769636572742e636f6d2f736861322d68612d7365727665722d67362e63726c3034a032a030862e687474703a2f2f63726c342e64696769636572742e636f6d2f736861322d68612d7365727665722d67362e63726c304c0603551d2004453043303706096086480186fd6c0101302a302806082b06010505070201161c68747470733a2f2f7777772e64696769636572742e636f6d2f4350533008060667810c01020230818306082b0601050507010104773075302406082b060105050730018618687474703a2f2f6f6373702e64696769636572742e636f6d304d06082b060105050730028641687474703a2f2f636163657274732e64696769636572742e636f6d2f446967694365727453484132486967684173737572616e636553657276657243412e637274300c0603551d130101ff0402300030820106060a2b06010401d6790204020481f70481f400f2007700bbd9dfbc1f8a71b593942397aa927b473857950aab52e81a909664368e1ed185000001607a45bfcf0000040300483046022100980489c6f161ded7c3bdbda10f9c7c472d846a39c73bc221ba482c9b769cc24d0221008803ca3c5a82bcb11cdd98e2fada0633ddfceb088b92963667fbb97a61210ea00077008775bfe7597cf88c43995fbdf36eff568d475636ff4ab560c1b4eaff5ea0830f000001607a45c0280000040300483046022100c489c8514a18f9429f4e241f710b7406af9157fa0a17a42f8af85fba5e39cf7c02210094805673169057465d69ba85d0f12dfbf469999ba87ca4310f9eb1729818b1d4300d06092a864886f70d01010b0500038181000a7ee30358296bc5ef3e56686988c704b75c0440090ca4b86add461ef697ac418deb0738b54452942f09d36495f6df4842643fc95c24e0e633181a9602a083364bc211b95e69dec436158451d1aa5739494f63e3a76294b471cb4c84e6118da518663b6a68c425cc89a716846d95bc381a225da8f3ec394897e227874998b40b',
 )))
 
+def test_asn1dir_ocsp_crlreason():
+    # issue #197: RFC 5912 erratum 3259, OCSP imports CRLReason (ENUMERATED)
+    from pycrate_asn1dir import RFC5912
+    R = RFC5912.OCSP_2009.RevokedInfo
+    R.from_asn1("{ revocationTime \"20200101000000Z\", revocationReason keyCompromise }")
+    assert( R.to_ber()[-5:] == unhexlify('a0030a0101') )
+
+
+def test_asn1dir_efc_ac_import():
+    # issue #186: AlgorithmIdentifier is used with its actual parameter
+    import importlib
+    for name in ('AC_2016', 'CCC_2015', 'EFC_2015'):
+        mod = importlib.import_module('pycrate_asn1dir.' + name)
+        M = mod.EfcAutonomousCharging.MacMessageAuthenticator
+        assert( list(M._cont['algorithmIdentifier']._cont.keys()) == ['algorithm', 'parameters'] )
+
+
+def test_asn1dir_ansi_tcap_rejectproblem():
+    # issue #182: exception identifiers must match the RejectProblem identifiers
+    import os, re
+    from pycrate_asn1dir import TCAP_ANSI
+    path = os.path.join(os.path.dirname(TCAP_ANSI.__file__), 'ANSI_TCAP', 'TCAPPackage.asn')
+    with open(path) as fd:
+        txt = fd.read()
+    names = set(TCAP_ANSI.TCAPPackage.RejectProblem._cont.keys())
+    refs = re.findall(r'RejectProblem:([a-zA-Z0-9-]*Correlation[a-zA-Z0-9-]*)', txt)
+    assert( len(refs) == 3 and all([r in names for r in refs]) )
+
+
+def test_asn1dir_its_ieee1609_21():
+    # issue #8: the IEEE 1609.2.1 module compiles and is shipped
+    from pycrate_asn1dir import ITS_IEEE1609_21
+    Pdu = ITS_IEEE1609_21.Ieee1609Dot2Dot1CamRaInterface.CamRaInterfacePdu
+    val = ('raCamBatchRequest', {'version': 2, 'eeId': b'\x01\x02\x03\x04\x05',
+                                 'periodList': [1, 2]})
+    buf = unhexlify('80000201020304050102' '00010002')
+    Pdu.set_val(val)
+    assert( Pdu.to_oer() == Pdu.to_oer_ws() == buf )
+    Pdu.from_oer(buf)
+    assert( Pdu._val == val )
+    Pdu.from_oer_ws(buf)
+    assert( Pdu._val == val )
+
+
 def _load_X509():
     #try:
     #    GLOBAL.clear()
@@ -2672,7 +3662,8 @@ def _load_X509():
     from pycrate_asn1dir import RFC5912
 
 def _test_X509():
-    Cert = GLOBAL.MOD['PKIX1Explicit-2009']['Certificate']
+    from pycrate_asn1dir import RFC5912
+    Cert = _dir_obj(RFC5912, 'PKIX1Explicit-2009', 'Certificate')
     for i, p in enumerate(pkts_X509):
         Cert.from_der(p)
         val = Cert()
@@ -2699,6 +3690,765 @@ def _test_X509():
 def test_X509():
     _load_X509()
     _test_X509()
+
+
+def _compile_inline(text, name):
+    # compile an ASN.1 module given as text, and load its generated runtime
+    # module, returning the module class
+    import os, tempfile, importlib.util
+    from pycrate_asn1c.asnproc import GLOBAL as GLOBAL_C, compile_text, \
+        generate_modules, PycrateGenerator
+    GLOBAL_C.clear()
+    compile_text(text)
+    fd, path = tempfile.mkstemp(suffix='.py')
+    os.close(fd)
+    try:
+        generate_modules(PycrateGenerator, path)
+        spec = importlib.util.spec_from_file_location('_asn1rt_inline_' + name, path)
+        mod  = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(mod)
+    finally:
+        os.remove(path)
+        GLOBAL_C.clear()
+    return getattr(mod, name.replace('-', '_'))
+
+
+def test_tag_auto():
+    # AUTOMATIC TAGS does not apply as soon as one component is tagged,
+    # whatever its position (X.680 25.3, 29.2)
+    Mod = _compile_inline('''Test-Tag-Auto DEFINITIONS AUTOMATIC TAGS ::= BEGIN
+S4 ::= SEQUENCE { a INTEGER, b INTEGER, c INTEGER, d [5] INTEGER }
+C4 ::= CHOICE { a INTEGER, b BOOLEAN, c NULL, d [5] INTEGER }
+END''', 'Test-Tag-Auto')
+    assert( Mod.S4.to_ber({'a': 1, 'b': 2, 'c': 3, 'd': 4}) == \
+            unhexlify('300c020101020102020103850104') )
+    assert( Mod.C4.to_ber(('a', 1)) == unhexlify('020101') )
+
+
+def test_tag_explicit():
+    # X.680 31.2.7: in an IMPLICIT / AUTOMATIC TAGS module, a tag is explicit
+    # only when the tagged type is an untagged CHOICE, OPEN or DummyReference
+    Mod = _compile_inline('''Test-Tag-Expl DEFINITIONS AUTOMATIC TAGS ::= BEGIN
+R ::= [65] CHOICE { ok SEQUENCE { dummy INTEGER }, err INTEGER }
+Q ::= SEQUENCE { t OCTET STRING, r R }
+Box { Dummy } ::= SEQUENCE { value [3] Dummy }
+T ::= Box { INTEGER }
+END''', 'Test-Tag-Expl')
+    buf = unhexlify('300a8003010203a103810101')
+    assert( Mod.Q.to_ber({'t': b'\x01\x02\x03', 'r': ('err', 1)}) == buf )
+    Mod.Q.from_ber(buf)
+    assert( Mod.Q._val == {'t': b'\x01\x02\x03', 'r': ('err', 1)} )
+    assert( Mod.T.to_ber({'value': 1}) == unhexlify('3005a303020101') )
+    Mod = _compile_inline('''Test-Tag-Expl2 DEFINITIONS IMPLICIT TAGS ::= BEGIN
+Box { Dummy } ::= SEQUENCE { value [3] Dummy }
+T ::= Box { INTEGER }
+END''', 'Test-Tag-Expl2')
+    assert( Mod.T.to_ber({'value': 1}) == unhexlify('3005a303020101') )
+
+
+def test_ber_scan_tlv():
+    # scanning an indefinite length constructed TLV (#141)
+    Obj = OPEN(name='s')
+    Obj._tagc = []
+    for buf in ('3003020105', '30800201050000'):
+        Obj.from_ber(unhexlify(buf))
+        assert( Obj._val == ('_unk_0116', b'\x02\x01\x05') )
+
+
+def _load_ber_mod():
+    if 'Test-Asn1rt-Ber' not in GLOBAL.MOD:
+        _compile_inline('''Test-Asn1rt-Ber DEFINITIONS IMPLICIT TAGS ::= BEGIN
+V ::= SEQUENCE { a [1] OCTET STRING OPTIONAL, b [4] OCTET STRING OPTIONAL, ... }
+V2 ::= SEQUENCE { a [0] INTEGER OPTIONAL, ... }
+XM ::= SEQUENCE { a BOOLEAN, ..., b INTEGER }
+XG ::= SEQUENCE { a BOOLEAN, ..., [[ b [1] OCTET STRING, c [2] OCTET STRING OPTIONAL ]] }
+OPER ::= CLASS { &code INTEGER UNIQUE, &Arg OPTIONAL } WITH SYNTAX { CODE &code [ARG &Arg] }
+Arg1 ::= SEQUENCE { x INTEGER }
+Opers OPER ::= { { CODE 1 ARG Arg1 } | { CODE 2 } }
+Inv ::= SEQUENCE { code OPER.&code ({Opers}), arg OPER.&Arg ({Opers}{@code}) OPTIONAL }
+Res ::= SEQUENCE { code OPER.&code ({Opers}), arg OPER.&Arg ({Opers}{@code}) }
+W ::= SEQUENCE { a [0] INTEGER OPTIONAL }
+ExtSet ::= SET { a [1] OCTET STRING OPTIONAL, b [4] OCTET STRING OPTIONAL, ... }
+O ::= OCTET STRING
+B ::= BIT STRING
+N ::= NumericString
+I5 ::= IA5String
+Sub ::= CHOICE { imsi [0] OCTET STRING (SIZE (3..8)), msisdn [1] OCTET STRING }
+SO ::= SET OF INTEGER
+SX ::= SET { a [20] BOOLEAN, ..., z [10] INTEGER OPTIONAL }
+NB ::= BIT STRING { a(0), b(2) }
+NBS ::= BIT STRING { first(0), seventh(6) } (SIZE (7..16))
+SE ::= SEQUENCE { a [20] BOOLEAN, d [3] EXPLICIT INTEGER OPTIONAL }
+CE ::= [5] CHOICE { i INTEGER, b BOOLEAN }
+BO ::= BOOLEAN
+IN ::= INTEGER
+EN ::= ENUMERATED { zero(0), one(1) }
+RE ::= REAL
+VS ::= VisibleString
+PS ::= PrintableString
+UT ::= UTCTime
+END''', 'Test-Asn1rt-Ber')
+    return GLOBAL.MOD['Test-Asn1rt-Ber']
+
+
+def _ber_dec(Obj, hexbuf):
+    # decode with and without structure, returns the value
+    vals = []
+    for meth in ('from_ber', 'from_ber_ws'):
+        getattr(Obj, meth)(unhexlify(hexbuf))
+        vals.append(Obj._val)
+    assert( vals[0] == vals[1] )
+    return vals[0]
+
+
+def _ber_dec_err(Obj, hexbuf):
+    for meth in ('from_ber', 'from_ber_ws'):
+        try:
+            getattr(Obj, meth)(unhexlify(hexbuf))
+        except ASN1BERDecodeErr:
+            pass
+        else:
+            assert()
+
+
+def test_ber_seq_ext():
+    # unknown extensions in SEQUENCE: last TLV of a definite length encoding
+    # (#102), extensions after a decoded component (#112), first unknown
+    # extension with the tag of a trailing OPTIONAL component (#113)
+    Mod = _load_ber_mod()
+    V, V2, W = Mod['V'], Mod['V2'], Mod['W']
+    assert( _ber_dec(V2, '3006040400000000') == {'_ext_004': b'\x00\x00\x00\x00'} )
+    assert( V2.to_ber() == unhexlify('3006040400000000') )
+    assert( _ber_dec(V2, '30800404000000000000') == {'_ext_004': b'\x00\x00\x00\x00'} )
+    _ber_dec_err(W, '3006040400000000')
+    for buf in ('3009810100850100860100', '30808101008501008601000000'):
+        assert( _ber_dec(V, buf) == {'a': b'\x00', '_ext_205': b'\x00', '_ext_206': b'\x00'} )
+    assert( V.to_ber() == unhexlify('3009810100850100860100') )
+    assert( _ber_dec(V, '300c810100850100810100840100') == \
+            {'a': b'\x00', '_ext_205': b'\x00', '_ext_201': b'\x00', '_ext_204': b'\x00'} )
+    assert( _ber_dec(V, '300a810100a5053003020101') == \
+            {'a': b'\x00', '_ext_215': b'\x30\x03\x02\x01\x01'} )
+    # the trailing series of OPTIONAL / DEFAULT components ends with an
+    # extension addition not marked so (X.680 25.6.1): a later version can
+    # add a component with the same tag after it
+    XM, XG = Mod['XM'], Mod['XG']
+    assert( _ber_dec(XM, '30090101ff020102020103') == {'a': True, 'b': 2, '_ext_002': b'\x03'} )
+    assert( XM.to_ber() == unhexlify('30090101ff020102020103') )
+    assert( _ber_dec(XG, '30090101ff810100810101') == {'a': True, 'b': b'\x00', '_ext_201': b'\x01'} )
+    # an untagged open type which is mandatory, or the last component of a
+    # SEQUENCE which is not extensible, takes a TLV not matching the type
+    # selected by its table constraint
+    Inv, Res = Mod['Inv'], Mod['Res']
+    assert( _ber_dec(Inv, '30080201013003020105') == {'code': 1, 'arg': ('Arg1', {'x': 5})} )
+    assert( _ber_dec(Inv, '3003020102') == {'code': 2} )
+    for Obj in (Inv, Res):
+        assert( _ber_dec(Obj, '3009020101040470f0d55e') == \
+                {'code': 1, 'arg': ('_unk_004', b'\x70\xf0\xd5\x5e')} )
+        assert( Obj.to_ber() == unhexlify('3009020101040470f0d55e') )
+    # a truncated encoding of a recursive type is an error
+    sys.path.insert(0, '')
+    from test import test_asn1rt_rec_mod
+    DList = GLOBAL.MOD['Test-Asn1rt-Rec']['DList']
+    for meth in ('from_ber', 'from_ber_ws'):
+        try:
+            _no_hang(getattr(DList, meth), unhexlify('3008a006a004a0028301'))
+        except ASN1Err:
+            pass
+        else:
+            assert()
+    #
+    for buf in ('3006810100810100', '30808101008101000000', '3009810100810100850100'):
+        _ber_dec_err(V, buf)
+
+
+def test_ber_set_ext():
+    # unknown extensions in SET (#119), repeated SET component (#117)
+    Mod = _load_ber_mod()
+    ExtSet = Mod['ExtSet']
+    assert( _ber_dec(ExtSet, '3103850100') == {'_ext_205': b'\x00'} )
+    assert( _ber_dec(ExtSet, '3106810101850100') == {'a': b'\x01', '_ext_205': b'\x00'} )
+    assert( _ber_dec(ExtSet, '31808501008601000000') == {'_ext_205': b'\x00', '_ext_206': b'\x00'} )
+    _ber_dec_err(ExtSet, '3106810101810102')
+    _ber_dec_err(ExtSet, '3106850100850101')
+
+
+def test_ber_str_frag():
+    # constructed strings: indefinite length (#105), OCTET STRING segments for
+    # restricted character strings (#106), nested segments (#75)
+    Mod = _load_ber_mod()
+    O, B, N, I5, Sub = Mod['O'], Mod['B'], Mod['N'], Mod['I5'], Mod['Sub']
+    assert( _ber_dec(O, '24800401000000') == b'\x00' )
+    assert( _ber_dec(B, '2380030200ff0000') == (255, 8) )
+    assert( _ber_dec(B, '230c030200ff2380030200f00000') == (0xfff0, 16) )
+    _ber_dec_err(B, '2308030201fe030200ff')
+    assert( _ber_dec(N, '32080402303004023030') == '0000' )
+    assert( _ber_dec(N, '328004023030040230300000') == '0000' )
+    _ber_dec_err(N, '32081202303012023030')
+    # segments with the tag of the character string type, as emitted by
+    # former versions, are accepted when disabling DEC_STR_FRAG_STRICT
+    from pycrate_asn1rt.codecs import ASN1CodecBER
+    assert( ASN1CodecBER.DEC_STR_FRAG_STRICT is True )
+    ASN1CodecBER.DEC_STR_FRAG_STRICT = False
+    try:
+        assert( _ber_dec(N, '32081202303012023030') == '0000' )
+        assert( _ber_dec(N, '32080402303012023030') == '0000' )
+        _ber_dec_err(N, '32081302303013023030')
+    finally:
+        ASN1CodecBER.DEC_STR_FRAG_STRICT = True
+    assert( _ber_dec(Sub, 'a009240704010004020121') == ('imsi', b'\x00\x01!') )
+    assert( _ber_dec(Sub, 'a080248004010004000402012100000000') == ('imsi', b'\x00\x01!') )
+    # CER encoding of a long restricted character string
+    I5.set_val(1001*'a')
+    for buf in (I5.to_cer(), I5.to_cer_ws()):
+        assert( buf[:6] == unhexlify('3680048203e8') )
+        I5.from_ber(buf)
+        assert( I5._val == 1001*'a' )
+
+
+def test_ber_codec_restore():
+    # CER / DER codec parameters are restored after an error (#149)
+    Obj = INT(name='i')
+    Obj._tagc = [(0, 2)]
+    for meth in ('to_der', 'to_der_ws', 'to_cer', 'to_cer_ws'):
+        try:
+            getattr(Obj, meth)('invalid')
+        except ASN1Err:
+            pass
+        assert( ASN1CodecBER.ENC_TIME_CANON is False )
+        assert( ASN1CodecBER.ENC_LUNDEF is False )
+    for meth in ('from_der', 'from_der_ws', 'from_cer', 'from_cer_ws'):
+        try:
+            getattr(Obj, meth)(b'\x04\x00')
+        except ASN1Err:
+            pass
+        assert( ASN1CodecBER.ENC_TIME_CANON is False )
+
+
+def test_ber_encode_tlv():
+    # generic TLV encoder with an indefinite length (#151)
+    ASN1CodecBER.ENC_LUNDEF = True
+    try:
+        assert( pack_val(*ASN1CodecBER.encode_tlv(0, 16, b'\x02\x01\x05', pc=1))[0] == \
+                unhexlify('30800201050000') )
+        assert( ASN1CodecBER.encode_tlv_ws(0, 16, b'\x02\x01\x05', pc=1).to_bytes() == \
+                unhexlify('30800201050000') )
+    finally:
+        ASN1CodecBER.ENC_LUNDEF = False
+
+
+def test_der_set_of():
+    # CER / DER SET OF components sorted by their encoding (#81)
+    Mod = _load_ber_mod()
+    SO = Mod['SO']
+    SO.set_val([3, 1, 256, 2])
+    assert( SO.to_der() == SO.to_der_ws() == unhexlify('310d02010102010202010302020100') )
+    assert( SO.to_cer() == SO.to_cer_ws() == unhexlify('3180020101020102020103020201000000') )
+    assert( SO._val == [3, 1, 256, 2] )
+    assert( SO.to_ber() == unhexlify('310d02010302010102020100020102') )
+
+
+def test_der_set_of_default():
+    # SET OF DEFAULT value with its components in another order (#136)
+    Mod = _compile_inline('''Test-Asn1rt-Der-Def DEFINITIONS AUTOMATIC TAGS ::= BEGIN
+Items ::= SEQUENCE { values SET OF OCTET STRING DEFAULT {'02'H, '01'H} }
+ItemSet ::= SET { values SET OF OCTET STRING DEFAULT {'02'H, '01'H} }
+END''', 'Test-Asn1rt-Der-Def')
+    for Obj, buf in ((Mod.Items, b'\x30\x00'), (Mod.ItemSet, b'\x31\x00')):
+        for val in ([b'\x01', b'\x02'], [b'\x02', b'\x01']):
+            assert( Obj.to_der({'values': val}) == Obj.to_der_ws({'values': val}) == buf )
+        assert( Obj.to_der({'values': [b'\x01', b'\x01']}) != buf )
+
+
+def test_der_set_ext():
+    # CER / DER SET extension additions sorted with the root components (#94)
+    Mod = _load_ber_mod()
+    SX = Mod['SX']
+    SX.set_val({'a': True, 'z': 1})
+    assert( SX.to_der() == SX.to_der_ws() == unhexlify('31068a01019401ff') )
+    assert( SX.to_cer() == SX.to_cer_ws() == unhexlify('31808a01019401ff0000') )
+    SX.set_val({'a': True, 'z': 1, '_ext_205': b'\x00'})
+    assert( SX.to_der() == SX.to_der_ws() == unhexlify('3109850100 8a01019401ff'.replace(' ', '')) )
+    assert( SX.to_ber() == SX.to_ber_ws() == unhexlify('31099401ff8a0101850100') )
+
+
+def test_der_set_untagged_choice():
+    # DER SET with an untagged CHOICE component, ordered with the tag of the
+    # alternative being encoded (X.690 10.3), found by the Erlang/OTP
+    # cross-check
+    # CER SET with an untagged CHOICE component, ordered with the smallest tag
+    # of the CHOICE (X.690 9.3): here u always comes first, for its tag [1]
+    Mod = _compile_inline('''Test-Asn1rt-Der-SetCho DEFINITIONS IMPLICIT TAGS ::= BEGIN
+S ::= SET { a [2] BOOLEAN, u CHOICE { x [7] BOOLEAN, w CHOICE { y [1] NULL, z [3] BOOLEAN } } }
+A ::= SET { a [3] INTEGER, b [1] CHOICE { c [2] INTEGER, d [4] INTEGER },
+    e CHOICE { f CHOICE { g [5] INTEGER, h [6] INTEGER }, i CHOICE { j [0] INTEGER } } }
+END''', 'Test-Asn1rt-Der-SetCho')
+    for val, der, cer in (
+        ({'a': True, 'u': ('x', True)}, '31068201ff8701ff', '31808701ff8201ff0000'),
+        ({'a': True, 'u': ('w', ('z', True))}, '31068201ff8301ff', '31808301ff8201ff0000'),
+        ({'a': True, 'u': ('w', ('y', 0))}, '310581008201ff', '318081008201ff0000')):
+        Mod.S.set_val(val)
+        assert( Mod.S.to_der() == Mod.S.to_der_ws() == unhexlify(der) )
+        assert( Mod.S.to_cer() == Mod.S.to_cer_ws() == unhexlify(cer) )
+        Mod.S.from_der(unhexlify(der))
+        assert( Mod.S._val == val )
+        Mod.S.from_cer(unhexlify(cer))
+        assert( Mod.S._val == val )
+    # example of X.690 9.3: "the order in which the components of the set are
+    # encoded will always be e, b, a"
+    val = {'a': 1, 'b': ('c', 2), 'e': ('f', ('g', 3))}
+    Mod.A.set_val(val)
+    assert( Mod.A.to_cer() == Mod.A.to_cer_ws() == unhexlify('3180850103a18082010200008301010000') )
+    # in DER, b [1], a [3], then e with the tag [5] of g
+    assert( Mod.A.to_der() == Mod.A.to_der_ws() == unhexlify('310ba103820102830101850103') )
+
+
+def test_der_named_bits():
+    # CER / DER BIT STRING with named bits without trailing 0 bits (#79)
+    Mod = _load_ber_mod()
+    NB = Mod['NB']
+    for val, der in (((0xa0, 8), '030205a0'), ((0, 8), '030100'), ((1, 1), '03020780')):
+        NB.set_val(val)
+        assert( NB.to_der() == NB.to_der_ws() == unhexlify(der) )
+        assert( NB.to_cer() == NB.to_cer_ws() == unhexlify(der) )
+    NB.set_val((0xa0, 8))
+    assert( NB.to_ber() == unhexlify('030200a0') )
+
+
+def test_ber_named_bits_size():
+    # BER BIT STRING with named bits and trailing 0 bits removed below the
+    # size constraint (#159)
+    Mod = _load_ber_mod()
+    NBS = Mod['NBS']
+    assert( _ber_dec(NBS, '030100') == (0, 7) )
+    assert( _ber_dec(NBS, '03020780') == (64, 7) )
+    assert( _ber_dec(NBS, '030300ff00') == (0xff00, 16) )
+    assert( _ber_dec(NBS, '030400ff8000') == (0x1ff, 9) )
+
+
+def test_ber_explicit_single():
+    # explicit tag and tagged CHOICE encapsulate a single TLV (#95)
+    Mod = _load_ber_mod()
+    SE, CE = Mod['SE'], Mod['CE']
+    assert( _ber_dec(SE, '30089401ffa303020105') == {'a': True, 'd': 5} )
+    assert( _ber_dec(SE, '300a9401ffa3800201050000') == {'a': True, 'd': 5} )
+    _ber_dec_err(SE, '300a9401ffa3050201050500')
+    assert( _ber_dec(CE, 'a503020105') == ('i', 5) )
+    assert( _ber_dec(CE, 'a5800201050000') == ('i', 5) )
+    _ber_dec_err(CE, 'a506020105020106')
+
+
+def test_ber_choice_parent():
+    # decoding nested untagged CHOICE restores the parents (#152)
+    Mod = _compile_inline('''Test-Asn1rt-Par DEFINITIONS ::= BEGIN
+Inner ::= CHOICE { i INTEGER, b BOOLEAN }
+Middle ::= CHOICE { inner Inner, octets OCTET STRING }
+Outer ::= CHOICE { middle Middle, empty NULL }
+OuterSet ::= SET { middle Middle, n NULL }
+END''', 'Test-Asn1rt-Par')
+    for Obj, buf, val in (
+        (Mod.Outer, '020105', ('middle', ('inner', ('i', 5)))),
+        (Mod.OuterSet, '3105020105 0500', {'middle': ('inner', ('i', 5)), 'n': 0}),
+        ):
+        Middle = Obj._cont['middle']
+        Inner = Middle._cont['inner']
+        par = (Middle._parent, Inner._parent, Inner._cont['i']._parent)
+        assert( _ber_dec(Obj, buf.replace(' ', '')) == val )
+        assert( par == (Middle._parent, Inner._parent, Inner._cont['i']._parent) )
+
+
+def test_ber_bool_len():
+    # BOOLEAN with an invalid length (#120)
+    Mod = _load_ber_mod()
+    for buf in ('0100', '01020000'):
+        _ber_dec_err(Mod['BO'], buf)
+
+
+def test_ber_int_minimal():
+    # non-minimal INTEGER and ENUMERATED encodings (#118)
+    Mod = _load_ber_mod()
+    IN, EN = Mod['IN'], Mod['EN']
+    for buf, val in (('020100', 0), ('020180', -128), ('02020080', 128), ('0202ff7f', -129)):
+        assert( _ber_dec(IN, buf) == val )
+    for buf in ('02020000', '0202ff80', '0203ffff80', '0202007f', '0200'):
+        _ber_dec_err(IN, buf)
+    assert( _ber_dec(EN, '0a0101') == 'one' )
+    for buf in ('0a020001', '0a00'):
+        _ber_dec_err(EN, buf)
+    # they are accepted when disabling DEC_INT_STRICT
+    from pycrate_asn1rt.codecs import ASN1CodecBER
+    assert( ASN1CodecBER.DEC_INT_STRICT is True )
+    ASN1CodecBER.DEC_INT_STRICT = False
+    try:
+        for buf, val in (('02020000', 0), ('0202ff80', -128), ('0203ffff80', -128), ('0202007f', 127)):
+            assert( _ber_dec(IN, buf) == val )
+        assert( _ber_dec(EN, '0a020001') == 'one' )
+        for Obj, buf in ((IN, '0200'), (EN, '0a00')):
+            _ber_dec_err(Obj, buf)
+    finally:
+        ASN1CodecBER.DEC_INT_STRICT = True
+
+
+def test_ber_real_constructed():
+    # REAL in constructed form (#124)
+    Mod = _load_ber_mod()
+    for buf in ('29020900', '298009000000'):
+        _ber_dec_err(Mod['RE'], buf)
+
+
+def test_ber_str_alpha():
+    # character set of restricted character strings (#114)
+    Mod = _load_ber_mod()
+    VS, PS, N, I5 = Mod['VS'], Mod['PS'], Mod['N'], Mod['I5']
+    for Obj, buf in ((VS, '1a011f'), (VS, '1a017f'), (PS, '130140'), (PS, '13012a'),
+                     (N, '120141'), (N, '12012f'), (N, '320604013004012f'), (I5, '160180')):
+        _ber_dec_err(Obj, buf)
+    assert( _ber_dec(VS, '1a0141') == 'A' )
+    assert( _ber_dec(N, '12023120') == '1 ' )
+    assert( _ber_dec(Mod['UT'], '170d3236303130313132303030305a') == ('26', '01', '01', '12', '00', '00', 'Z') )
+    # they are accepted when disabling DEC_STR_STRICT
+    from pycrate_asn1rt.codecs import ASN1CodecBER
+    assert( ASN1CodecBER.DEC_STR_STRICT is True )
+    ASN1CodecBER.DEC_STR_STRICT = False
+    try:
+        for Obj, buf, val in ((VS, '1a011f', '\x1f'), (PS, '130140', '@'), (PS, '13012a', '*'),
+                              (PS, '13015f', '_'), (PS, '130126', '&'), (N, '120141', 'A')):
+            assert( _ber_dec(Obj, buf) == val )
+    finally:
+        ASN1CodecBER.DEC_STR_STRICT = True
+
+
+def test_ia5_del():
+    # IA5String includes the DEL character (#115)
+    Mod = _load_ber_mod()
+    I5 = Mod['I5']
+    I5.set_val('A\x7f')
+    assert( I5.to_ber() == unhexlify('1602417f') )
+    assert( _ber_dec(I5, '1602417f') == 'A\x7f' )
+    assert( I5.to_uper() == unhexlify('0283fc') )
+    I5.from_uper(unhexlify('0283fc'))
+    assert( I5._val == 'A\x7f' )
+
+
+def _load_oer_mod():
+    if 'Test-Asn1rt-Oer' not in GLOBAL.MOD:
+        _compile_inline('''Test-Asn1rt-Oer DEFINITIONS AUTOMATIC TAGS ::= BEGIN
+SN ::= SEQUENCE { n NULL, b BOOLEAN }
+SE ::= SEQUENCE { }
+Old ::= SEQUENCE { a INTEGER, ... }
+New ::= SEQUENCE { a INTEGER, ..., b INTEGER OPTIONAL }
+SD ::= SEQUENCE { a INTEGER DEFAULT 5 }
+N2 ::= NumericString (SIZE(2))
+B2 ::= BMPString (SIZE(2))
+END''', 'Test-Asn1rt-Oer')
+    return GLOBAL.MOD['Test-Asn1rt-Oer']
+
+
+def _oer_rt(Obj, val, buf):
+    # check OER encoding and decoding, with and without structure
+    Obj.set_val(val)
+    assert( Obj.to_oer() == Obj.to_oer_ws() == buf )
+    Obj.from_oer(buf)
+    assert( Obj._val == val )
+    Obj.from_oer_ws(buf)
+    assert( Obj._val == val )
+
+
+def test_oer_null():
+    # NULL in OER with structure (#160)
+    Mod = _load_oer_mod()
+    _oer_rt(Mod['SN'], {'n': 0, 'b': True}, b'\xff')
+
+
+def test_oer_empty():
+    # an empty OER encoding is not replaced by a zero octet (#155)
+    Obj = NULL(name='N')
+    Obj._tagc = [(0, 5)]
+    assert( Obj.to_oer(0) == Obj.to_oer_ws(0) == Obj.to_coer(0) == Obj.to_coer_ws(0) == b'' )
+    Obj.from_oer(b'')
+    assert( Obj._val == 0 )
+
+
+def test_oer_empty_seq():
+    # empty SEQUENCE in OER with structure (#161)
+    Mod = _load_oer_mod()
+    _oer_rt(Mod['SE'], {}, b'')
+
+
+def test_oer_unk_ext():
+    # OER re-encoding of an unknown extension (#188)
+    Mod = _load_oer_mod()
+    buf = unhexlify('800101020780020102')
+    Mod['New'].set_val({'a': 1, 'b': 2})
+    assert( Mod['New'].to_oer() == buf )
+    _oer_rt(Mod['Old'], {'a': 1, '_ext_0': b'\x01\x02'}, buf)
+
+
+def test_oer_default():
+    # OER encoding does not modify the value provided (#189)
+    Mod = _load_oer_mod()
+    SD = Mod['SD']
+    for meth in ('to_oer', 'to_oer_ws'):
+        val = {'a': 5}
+        assert( getattr(SD, meth)(val) == b'\x00' )
+        assert( val == {'a': 5} )
+    # recursive type: a component equal to its DEFAULT value is absent at
+    # every level (X.696 16.2.2 preambles 80 80 40, then d)
+    sys.path.insert(0, '')
+    from test import test_asn1rt_rec_mod
+    DList = GLOBAL.MOD['Test-Asn1rt-Rec']['DList']
+    for meth in ('to_oer', 'to_oer_ws', 'to_coer', 'to_coer_ws'):
+        val = {'next': {'next': {'d': 7}, 'd': 5}}
+        assert( getattr(DList, meth)(val) == unhexlify('80804007') )
+        assert( val == {'next': {'next': {'d': 7}, 'd': 5}} )
+
+
+def test_oer_fixed_str():
+    # OER fixed-size known-multiplier character strings (#199)
+    Mod = _load_oer_mod()
+    _oer_rt(Mod['N2'], '13', b'13')
+    _oer_rt(Mod['B2'], 'ab', b'\x00a\x00b')
+
+
+def test_oer_oid_struct():
+    # OER decoding of OID with structure (#203)
+    Obj = OID(name='id')
+    Obj.to_oer_ws((1, 3))
+    Obj.from_oer_ws(unhexlify('012a'))
+    assert( Obj._val == (1, 2) )
+    assert( Obj._struct.to_bytes() == unhexlify('012a') )
+
+
+def test_oer_real():
+    # OER REAL: length determinant and DER contents octets (#157), also with
+    # a value range constraint (#167)
+    Obj = REAL(name='R')
+    Obj._tagc = [(0, 9)]
+    for val, buf in (((1, 2, -1), '0380ff01'), ((1, None, None), '0140'),
+                     ((0, 2, 0), '00'), ((5, 10, 0), '0603352e452b30')):
+        Obj.set_val(val)
+        assert( Obj.to_oer() == Obj.to_oer_ws() == unhexlify(buf) )
+        Obj.from_oer(unhexlify(buf))
+        assert( Obj._val == val )
+        Obj.from_oer_ws(unhexlify(buf))
+        assert( Obj._val == val )
+    Obj._const_val = ASN1Set(rr=[ASN1RangeReal((1, 2, 0), (10, 2, 0))])
+    Obj._SAFE_BND = False
+    Obj.set_val((5, 2, 0))
+    assert( Obj.to_oer() == Obj.to_oer_ws() == unhexlify('03800005') )
+    Obj.from_oer(unhexlify('03800005'))
+    assert( Obj._val == (5, 2, 0) )
+
+
+def test_ieee754():
+    # IEEE 754 decoding of zero and subnormal values (#169)
+    from pycrate_asn1rt.utils import decode_ieee754_32, decode_ieee754_64
+    for buf, val in (('00000000', (0, 2, 0)), ('00000001', (1, 2, -149)),
+                     ('3fc00000', (3, 2, -1)), ('80000000', (0, None, -1)),
+                     ('7f800000', (1, None, None))):
+        assert( decode_ieee754_32(Charpy(unhexlify(buf))) == val )
+    for buf, val in (('0000000000000000', (0, 2, 0)), ('0000000000000001', (1, 2, -1074)),
+                     ('3ff8000000000000', (3, 2, -1))):
+        assert( decode_ieee754_64(Charpy(unhexlify(buf))) == val )
+
+
+def test_real_order():
+    # exact ordering of REAL values (#166)
+    import pycrate_asn1c.setobj as setobj_c
+    import pycrate_asn1rt.setobj as setobj_rt
+    for mod in (setobj_c, setobj_rt):
+        assert( mod.real_lowest((9007199254740993, 2, 0), (9007199254740992, 2, 0)) == \
+                (9007199254740992, 2, 0) )
+        assert( mod.real_highest((1, 2, -2000), (1, 10, -700)) == (1, 2, -2000) )
+        assert( mod.real_highest((1, 10, 400), (1, 2, 1000)) == (1, 10, 400) )
+
+
+def test_real_range():
+    # REAL value range membership (#165)
+    import pycrate_asn1c.setobj as setobj_c
+    for RangeReal in (ASN1RangeReal, setobj_c.ASN1RangeReal):
+        ra = RangeReal((0, 10, 0), (10, 10, 0))
+        for val in ((5, 10, 0), (0, 2, 0), (10, 10, 0), (1, 2, -1), (0, None, -1)):
+            assert( val in ra )
+        for val in ((11, 10, 0), (-1, 2, -1), (1, None, None), (-1, None, None), (0, None, None)):
+            assert( val not in ra )
+        ra = RangeReal((0, 10, 0), (10, 10, 0), lb_incl=False, ub_incl=False)
+        assert( (10, 10, 0) not in ra and (0, 2, 0) not in ra and (9, 10, 0) in ra )
+        ra = RangeReal(ub=(9007199254740992, 10, 0))
+        assert( (9007199254740992, 10, 0) in ra and (-1, None, None) in ra )
+        assert( (1, None, None) not in ra )
+    Obj = REAL(name='R')
+    Obj._const_val = ASN1Set(rr=[ASN1RangeReal((0, 10, 0), (10, 10, 0))])
+    Obj.set_val((5, 10, 0))
+
+
+def test_real_range_minmax():
+    # REAL value range with MIN and MAX bounds (#187)
+    Mod = _compile_inline('''Test-Asn1rt-Real-Minmax DEFINITIONS ::= BEGIN
+R1 ::= REAL (MIN..MAX)
+R2 ::= REAL (0..MAX)
+R3 ::= REAL (MIN..0)
+END''', 'Test-Asn1rt-Real-Minmax')
+    Mod.R1.set_val((-1, None, None))
+    Mod.R2.set_val((5, 10, 3))
+    Mod.R3.set_val((-1, 2, 0))
+    for Obj, val in ((Mod.R2, (-1, 2, 0)), (Mod.R3, (1, 2, 0))):
+        try:
+            Obj.set_val(val)
+        except ASN1ObjErr:
+            pass
+        else:
+            assert()
+
+
+def test_ber_real_invalid():
+    # REAL contents forbidden by X.690 8.5 (#227)
+    Mod = _load_ber_mod()
+    RE = Mod['RE']
+    for buf in ('0903b00001', '09058302000001', '09058302ffff01', '0903800000',
+                '09024000', '090180', '09028300'):
+        _ber_dec_err(RE, buf)
+    assert( _ber_dec(RE, '0906830201000001') == (1, 2, 256) )
+    # complete contents are accepted when disabling DEC_REAL_STRICT, but
+    # neither a reserved base nor truncated ones
+    from pycrate_asn1rt.codecs import ASN1CodecBER
+    assert( ASN1CodecBER.DEC_REAL_STRICT is True )
+    ASN1CodecBER.DEC_REAL_STRICT = False
+    try:
+        for buf, val in (('09058302000001', (1, 2, 0)), ('09058302ffff01', (1, 2, -1)),
+                         ('0903800000', (0, 2, 0)), ('09024000', (1, None, None))):
+            assert( _ber_dec(RE, buf) == val )
+        for buf in ('0903b00001', '090180', '09028300'):
+            _ber_dec_err(RE, buf)
+    finally:
+        ASN1CodecBER.DEC_REAL_STRICT = True
+
+
+def test_set_val_invalid():
+    # an invalid value is not set (#21)
+    Mod = _compile_inline('''Test-Asn1rt-Setval DEFINITIONS AUTOMATIC TAGS ::= BEGIN
+I ::= INTEGER (0..127)
+END''', 'Test-Asn1rt-Setval')
+    Mod.I.set_val(5)
+    for val in (-128, 'a'):
+        try:
+            Mod.I.set_val(val)
+        except ASN1ObjErr:
+            pass
+        else:
+            assert()
+        assert( Mod.I._val == 5 )
+
+
+def test_per_completion_bits():
+    # nonzero PER completion bits handled the same way with and without
+    # structure (#217)
+    Mod = _compile_inline('''Test-Asn1rt-Per-Pad DEFINITIONS ::= BEGIN
+Tail ::= SEQUENCE { key BOOLEAN }
+END''', 'Test-Asn1rt-Per-Pad')
+    for meth in ('from_uper', 'from_uper_ws', 'from_aper', 'from_aper_ws'):
+        getattr(Mod.Tail, meth)(b'\x81')
+        assert( Mod.Tail._val == {'key': True} )
+
+
+def test_per_single_char_alpha():
+    # UPER string with a single character permitted alphabet (#89)
+    Mod = _compile_inline('''Test-Asn1rt-Per-Alpha DEFINITIONS AUTOMATIC TAGS ::= BEGIN
+One ::= IA5String (FROM ("A")) (SIZE (2))
+H ::= SEQUENCE { s One, b BOOLEAN }
+Two ::= IA5String (FROM ("A"))
+END''', 'Test-Asn1rt-Per-Alpha')
+    for Obj, val, buf in ((Mod.H, {'s': 'AA', 'b': True}, b'\x80'), (Mod.Two, 'AAA', b'\x03')):
+        Obj.set_val(val)
+        assert( Obj.to_uper() == Obj.to_uper_ws() == buf )
+        for meth in ('from_uper', 'from_uper_ws'):
+            getattr(Obj, meth)(buf)
+            assert( Obj._val == val )
+    # fragmented: one fragment of 16K characters (c1) then 3616 ones (8e20),
+    # all of 0 bit (X.691 11.9.3.8)
+    Mod.Two.set_val(20000*'A')
+    assert( Mod.Two.to_uper() == Mod.Two.to_uper_ws() == b'\xc1\x8e\x20' )
+    for meth in ('from_uper', 'from_uper_ws'):
+        getattr(Mod.Two, meth)(b'\xc1\x8e\x20')
+        assert( Mod.Two._val == 20000*'A' )
+
+
+def test_jer_bit_string_ext_size():
+    import json
+    # JER BIT STRING with an extensible fixed size is encoded with its length,
+    # as an extensible constraint is not JER-visible (X.697 7.2.2 g))
+    Mod = _compile_inline('''Test-Asn1rt-Jer-Bits DEFINITIONS ::= BEGIN
+Fixed ::= BIT STRING (SIZE (10))
+Ext ::= BIT STRING (SIZE (10, ...))
+END''', 'Test-Asn1rt-Jer-Bits')
+    for Obj, txt in ((Mod.Fixed, '"5540"'),
+                     (Mod.Ext, '{"value": "5540", "length": 10}')):
+        assert( json.loads(Obj.to_jer((0x155, 10))) == json.loads(txt) )
+        Obj.from_jer(txt)
+        assert( Obj._val == (0x155, 10) )
+    try:
+        Mod.Ext.from_jer('"5540"')
+    except ASN1JERDecodeErr:
+        pass
+    else:
+        assert()
+
+
+def test_jer_empty_bit_str():
+    # JER decoding of an empty BIT STRING, whose hex digits are an empty string
+    # (X.697 22), found by the Erlang/OTP cross-check
+    Mod = _compile_inline('''Test-Asn1rt-Jer-EmptyBits DEFINITIONS AUTOMATIC TAGS ::= BEGIN
+S ::= SEQUENCE { b0 BIT STRING, b1 BIT STRING (SIZE (0)) OPTIONAL }
+F ::= SEQUENCE { b8 BIT STRING (SIZE (8)), b5 BIT STRING (SIZE (5)) }
+END''', 'Test-Asn1rt-Jer-EmptyBits')
+    for txt, val in (('{"b0": {"value": "", "length": 0}}', {'b0': (0, 0)}),
+                     ('{"b0": {"value": "", "length": 0}, "b1": ""}', {'b0': (0, 0), 'b1': (0, 0)})):
+        Mod.S.from_jer(txt)
+        assert( Mod.S._val == val )
+        Mod.S.from_jer(Mod.S.to_jer())
+        assert( Mod.S._val == val )
+    # X.697 24.2.1: each pair of digits encodes a group of 8 bits, an empty
+    # string is hence only an empty bit string
+    Mod.F.from_jer('{"b8": "a5", "b5": "a8"}')
+    assert( Mod.F._val == {'b8': (0xa5, 8), 'b5': (0x15, 5)} )
+    for Obj, txt in ((Mod.F, '{"b8": "", "b5": "a8"}'),
+                     (Mod.F, '{"b8": "a5a5", "b5": "a8"}'),
+                     (Mod.F, '{"b8": "a5", "b5": ""}'),
+                     (Mod.S, '{"b0": {"value": "", "length": 3}}'),
+                     (Mod.S, '{"b0": {"value": "a5"}}'),
+                     (Mod.S, '{"b0": {"value": "a5", "length": "8"}}')):
+        try:
+            Obj.from_jer(txt)
+        except ASN1JERDecodeErr:
+            pass
+        else:
+            assert()
+
+
+def test_per_bit_str_frag():
+    # PER fragmentation of BIT STRING and INTEGER values with 16K bits / octets
+    # or more (X.691 11.9.3.8), found by the Erlang/OTP cross-check
+    Mod = _compile_inline('''Test-Asn1rt-Per-BitsFrag DEFINITIONS AUTOMATIC TAGS ::= BEGIN
+B ::= BIT STRING
+I ::= INTEGER
+END''', 'Test-Asn1rt-Per-BitsFrag')
+    meths = (('to_aper', 'from_aper'), ('to_uper', 'from_uper'),
+             ('to_aper_ws', 'from_aper_ws'), ('to_uper_ws', 'from_uper_ws'))
+    for bl in (16384, 16385, 32768, 65536, 65537, 81920, 100000):
+        val = (int.from_bytes(bytes(range(256)) * (bl // 2048 + 1), 'big') >> (2048 * (bl // 2048 + 1) - bl), bl)
+        for enc, dec in meths:
+            Mod.B.set_val(val)
+            buf = getattr(Mod.B, enc)()
+            if enc == 'to_uper' and bl == 16385:
+                # 1 fragment of 16K bits, then 1 remaining bit
+                assert( buf[:1] == b'\xc1' and buf[2049:2050] == b'\x01' and len(buf) == 2051 )
+            getattr(Mod.B, dec)(buf)
+            assert( Mod.B._val == val )
+    for n in (16384, 16385, 20000):
+        val = int.from_bytes(bytes(range(1, 128)) * (n // 127 + 1), 'big') >> (8 * (127 * (n // 127 + 1) - n))
+        for enc, dec in meths:
+            Mod.I.set_val(val)
+            getattr(Mod.I, dec)(getattr(Mod.I, enc)())
+            assert( Mod.I._val == val )
 
 
 def test_perf_asn1rt():
@@ -2743,3 +4493,240 @@ def test_perf_asn1rt():
 if __name__ == '__main__':
     test_perf_asn1rt()
 
+
+
+def test_default_val_not_modified():
+    # BER, CER, DER and PER encodings do not modify the value provided
+    # (counterpart of #189)
+    _compile_inline('''Test-Asn1rt-Def DEFINITIONS AUTOMATIC TAGS ::= BEGIN
+SQ ::= SEQUENCE { a INTEGER DEFAULT 5, b BOOLEAN }
+ST ::= SET { a INTEGER DEFAULT 5, b BOOLEAN }
+END''', 'Test-Asn1rt-Def')
+    Mod = GLOBAL.MOD['Test-Asn1rt-Def']
+    # recursive type: a component equal to its DEFAULT value is absent at
+    # every level
+    sys.path.insert(0, '')
+    from test import test_asn1rt_rec_mod
+    DList = GLOBAL.MOD['Test-Asn1rt-Rec']['DList']
+    for meth, buf in (
+        # X.691 19.2 to 19.4: preambles 10 10 01, then d on 8 bits
+        ('to_uper', 'a41c'), ('to_uper_ws', 'a41c'),
+        # d is octet-aligned in the ALIGNED variant (X.691 11.5.7.2)
+        ('to_aper', 'a407'), ('to_aper_ws', 'a407'),
+        # X.690 11.5
+        ('to_der', '3007a005a003810107'), ('to_der_ws', '3007a005a003810107'),
+        ):
+        val = {'next': {'next': {'d': 7}, 'd': 5}}
+        assert( getattr(DList, meth)(val) == unhexlify(buf) ), meth
+        assert( val == {'next': {'next': {'d': 7}, 'd': 5}} ), meth
+    #
+    for name in ('SQ', 'ST'):
+        for meth in ('to_ber', 'to_ber_ws', 'to_cer', 'to_cer_ws', 'to_der', 'to_der_ws',
+                     'to_aper', 'to_aper_ws', 'to_uper', 'to_uper_ws'):
+            val = {'a': 5, 'b': True}
+            getattr(Mod[name], meth)(val)
+            assert( val == {'a': 5, 'b': True} ), (name, meth)
+
+
+def test_oer_choice_unk_ext_ws():
+    # OER decoding with structure of an unknown CHOICE extension keeps the
+    # bytes of the open type
+    _compile_inline('''Test-Asn1rt-Oer-Cho DEFINITIONS AUTOMATIC TAGS ::= BEGIN
+CO ::= CHOICE { a INTEGER, ... }
+END''', 'Test-Asn1rt-Oer-Cho')
+    CO = GLOBAL.MOD['Test-Asn1rt-Oer-Cho']['CO']
+    buf = unhexlify('82020103')
+    for meth in ('from_oer', 'from_oer_ws'):
+        getattr(CO, meth)(buf)
+        assert( CO._val == ('_ext_202', b'\x01\x03') )
+        assert( CO.to_oer() == CO.to_oer_ws() == buf )
+
+
+def test_per_frag_utf8():
+    # PER fragmented decoding of a non-known-multiplier character string
+    U = STR_UTF8(name='U')
+    val = 'aé' * 12000
+    for enc, dec in (('to_aper', 'from_aper'), ('to_aper_ws', 'from_aper_ws'),
+                     ('to_uper', 'from_uper'), ('to_uper_ws', 'from_uper_ws')):
+        U.set_val(val)
+        buf = getattr(U, enc)()
+        getattr(U, dec)(buf)
+        assert( U._val == val ), (enc, dec)
+
+
+def test_typeref_shared_module_name():
+    # TCAP_MAP and TCAP_CAP both define the TCAPMessages module: loading the latter
+    # replaces GLOBAL.MOD['TCAPMessages'], which must not change the typeref of
+    # objects from the former
+    from pycrate_asn1dir import TCAP_MAP
+    from pycrate_asn1dir import TCAP_CAP
+    M = _dir_obj(TCAP_MAP, 'TCAP-MAP-Messages', 'TCAP-MAP-Message')
+    TCMsg = _dir_obj(TCAP_MAP, 'TCAPMessages', 'TCMessage')
+    assert( GLOBAL.MOD['TCAPMessages']['TCMessage'] is not TCMsg )
+    assert( M.get_typeref() is M._tr is TCMsg )
+    assert( M.get_typeref_list()[0] is TCMsg )
+
+
+# examples of doc/asn1rt_options.md and of the docstrings of ASN1CodecPER,
+# ASN1CodecBER and CSN1Bit, checked by test_codec_options()
+_CODEC_OPTIONS_MOD = '''Codec-Options DEFINITIONS AUTOMATIC TAGS ::= BEGIN
+Oct ::= SEQUENCE { f BOOLEAN, a OCTET STRING (SIZE(0..8)), b BOOLEAN }
+Ch ::= CHOICE { q [5] BOOLEAN, p [1] BOOLEAN }
+N10 ::= NumericString (FROM("0123456789")) (SIZE(3))
+Status ::= ENUMERATED { a, b, c }
+Root ::= SEQUENCE { key BOOLEAN, status Status DEFAULT b }
+Inner ::= SEQUENCE { a BOOLEAN, b BOOLEAN }
+Outer ::= SEQUENCE { x BIT STRING (CONTAINING Inner) }
+I ::= INTEGER
+P ::= PrintableString
+R ::= REAL
+N ::= NumericString
+C ::= CLASS { &id INTEGER UNIQUE, &number INTEGER }
+E C ::= { { &id 7, &number 11 } }
+Use ::= SEQUENCE { id C.&id ({E}), number C.&number ({E}{@.id}) }
+END'''
+
+# option, default, other PER settings, type, value, method, encoding with the
+# default, encoding with the option switched
+_CODEC_OPTIONS_PER = (
+    ('ALIGN_ZERO_LEN', True, {}, 'Oct', {'f': True, 'a': b'', 'b': True}, 'aper', '8080', '84'),
+    ('CHOICE_IDX_TEXTUAL', False, {}, 'Ch', ('p', True), 'uper', '40', 'c0'),
+    ('CHOICE_IDX_TEXTUAL', False, {}, 'Ch', ('p', True), 'aper', '40', 'c0'),
+    ('NUMSTR_FROM_LEGACY', False, {}, 'N10', '019', 'uper', '0190', '12a0'),
+    ('NUMSTR_FROM_LEGACY', False, {}, 'N10', '019', 'aper', '0190', '12a0'),
+    ('NUMSTR_FROM_LEGACY', False, {}, 'N10', '123', 'uper', '1230', '2340'),
+    ('ENC_DEF_SIMPLE', False, {'CANONICAL': False}, 'Root', {'key': True, 'status': 'b'}, 'uper', '40', 'd0'),
+    ('ENC_CONT_BSTR_PAD', False, {}, 'Outer', {'x': ('Inner', {'a': True, 'b': False})}, 'uper', '0280', '0880'),
+    )
+
+# option, type, encoding rejected by default, value decoded with the option disabled
+_CODEC_OPTIONS_BER = (
+    ('DEC_INT_STRICT', 'I', '02020000', 0),
+    ('DEC_STR_STRICT', 'P', '130140', '@'),
+    ('DEC_REAL_STRICT', 'R', '0903800000', (0, 2, 0)),
+    ('DEC_STR_FRAG_STRICT', 'N', '32081202303012023030', '0000'),
+    )
+
+# CSN1Bit._SAFE_EXCL: bits of a Notification/FACCH message (TS 44.018 9.1.21a)
+# with a <NAS Type4 LV> field of 0 value octet
+_CODEC_OPTIONS_CSN1 = '00000100 1 00000000 00 0'
+
+
+def test_codec_options():
+    import os
+    from pycrate_asn1rt.codecs import ASN1CodecPER, ASN1CodecBER
+    from pycrate_asn1rt.asnobj import ASN1Obj
+    from pycrate_core.charpy   import Charpy
+    from pycrate_csn1.csnobj   import CSN1Bit
+    from pycrate_csn1.utils    import CSN1InvalidValueErr
+    from pycrate_csn1dir.notification_facch import notification_facch
+    Mod = _compile_mod(_CODEC_OPTIONS_MOD)
+    shown = []
+    #
+    # PER options: the encoding depends on the setting, and is decoded back
+    # to the value with the same setting
+    for opt, default, other, tname, val, rule, enc_def, enc_alt in _CODEC_OPTIONS_PER:
+        assert( getattr(ASN1CodecPER, opt) is default )
+        Obj = getattr(Mod, tname)
+        saved = dict([(name, getattr(ASN1CodecPER, name)) for name in other])
+        try:
+            for name, setting in other.items():
+                setattr(ASN1CodecPER, name, setting)
+            for setting, enc in ((default, enc_def), (not default, enc_alt)):
+                setattr(ASN1CodecPER, opt, setting)
+                for ws in ('', '_ws'):
+                    Obj.set_val(val)
+                    assert( getattr(Obj, 'to_' + rule + ws)() == unhexlify(enc) )
+                    getattr(Obj, 'from_' + rule + ws)(unhexlify(enc))
+                    assert( Obj.get_val() == val )
+                shown.append(enc)
+        finally:
+            setattr(ASN1CodecPER, opt, default)
+            for name, setting in saved.items():
+                setattr(ASN1CodecPER, name, setting)
+    # a decoder cannot tell which setting was used by the encoder
+    ASN1CodecPER.CHOICE_IDX_TEXTUAL = True
+    try:
+        Mod.Ch.from_uper(unhexlify('40'))
+        assert( Mod.Ch.get_val() == ('q', True) )
+    finally:
+        ASN1CodecPER.CHOICE_IDX_TEXTUAL = False
+    ASN1CodecPER.ALIGN_ZERO_LEN = False
+    try:
+        Mod.Oct.from_aper(unhexlify('8080'))
+        assert( Mod.Oct.get_val() == {'f': True, 'a': b'', 'b': False} )
+    finally:
+        ASN1CodecPER.ALIGN_ZERO_LEN = True
+    # "123" with NUMSTR_FROM_LEGACY enabled
+    Mod.N10.from_uper(unhexlify('2340'))
+    assert( Mod.N10.get_val() == '234' )
+    shown.extend(('1230', '2340'))
+    #
+    # BER options: the encoding is rejected by default
+    for opt, tname, enc, val in _CODEC_OPTIONS_BER:
+        assert( getattr(ASN1CodecBER, opt) is True )
+        Obj = getattr(Mod, tname)
+        _ber_dec_err(Obj, enc)
+        setattr(ASN1CodecBER, opt, False)
+        try:
+            assert( _ber_dec(Obj, enc) == val )
+        finally:
+            setattr(ASN1CodecBER, opt, True)
+        shown.append(enc)
+    #
+    # ASN1Obj._SAFE_BNDTAB: value differing from the one of the row selected
+    # in an object set which is not extensible
+    assert( ASN1Obj._SAFE_BNDTAB is True )
+    for meth in ('from_ber', 'from_ber_ws'):
+        try:
+            getattr(Mod.Use, meth)(unhexlify('300680010781010c'))
+        except ASN1ObjErr:
+            pass
+        else:
+            assert()
+    ASN1Obj._SAFE_BNDTAB = False
+    try:
+        assert( _ber_dec(Mod.Use, '300680010781010c') == {'id': 7, 'number': 12} )
+    finally:
+        ASN1Obj._SAFE_BNDTAB = True
+    assert( _ber_dec(Mod.Use, '300680010781010b') == {'id': 7, 'number': 11} )
+    shown.extend(('300680010781010c', '300680010781010b'))
+    #
+    # CSN1Bit._SAFE_EXCL
+    assert( CSN1Bit._SAFE_EXCL is True )
+    bits = _CODEC_OPTIONS_CSN1.replace(' ', '')
+    char = Charpy()
+    char.set_uint(int(bits, 2), len(bits))
+    Msg = notification_facch.clone()
+    try:
+        Msg.from_bytes(char)
+    except CSN1InvalidValueErr:
+        pass
+    else:
+        assert()
+    CSN1Bit._SAFE_EXCL = False
+    try:
+        char = Charpy()
+        char.set_uint(int(bits, 2), len(bits))
+        Msg = notification_facch.clone()
+        Msg.from_bytes(char)
+    finally:
+        CSN1Bit._SAFE_EXCL = True
+    assert( Msg.bin() == bits )
+    shown.append(_CODEC_OPTIONS_CSN1)
+    #
+    # every option and encoding above is given in the documentation
+    path = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))),
+                        'doc', 'asn1rt_options.md')
+    docs = [(ASN1CodecPER.__doc__ or '') + (ASN1CodecBER.__doc__ or '') + \
+            (ASN1Obj.__doc__ or '') + (CSN1Bit.__doc__ or '')]
+    if os.path.exists(path):
+        with open(path, encoding='utf-8') as fd:
+            docs.append(fd.read())
+    names = [ent[0] for ent in _CODEC_OPTIONS_PER + _CODEC_OPTIONS_BER] + ['_SAFE_BNDTAB', '_SAFE_EXCL']
+    for doc in docs:
+        for text in names + shown:
+            assert( text in doc ), text
+        # the ASN.1 types of the examples are those compiled here
+        for line in _CODEC_OPTIONS_MOD.split('\n')[1:-1]:
+            assert( line in doc ), line

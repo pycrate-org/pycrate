@@ -4082,19 +4082,19 @@ class RANAP_IEs:
     __Additional_CSPS_coordination_information_iE_Extensions__item_ = SEQ(name='_item_', mode=MODE_TYPE, typeref=ASN1RefType(('RANAP-Containers', 'ProtocolExtensionField')))
     ___Additional_CSPS_coordination_information_iE_Extensions__item__id = INT(name='id', mode=MODE_TYPE, tag=(0, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION'), ['id']))
     ____Additional_CSPS_coordination_information_iE_Extensions__item__id_tab = CLASS(name='_tab_RANAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION')))
-    ____Additional_CSPS_coordination_information_iE_Extensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____Additional_CSPS_coordination_information_iE_Extensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___Additional_CSPS_coordination_information_iE_Extensions__item__id._const_tab = ____Additional_CSPS_coordination_information_iE_Extensions__item__id_tab
     ___Additional_CSPS_coordination_information_iE_Extensions__item__id._const_tab_at = None
     ___Additional_CSPS_coordination_information_iE_Extensions__item__id._const_tab_id = 'id'
     ___Additional_CSPS_coordination_information_iE_Extensions__item__criticality = ENUM(name='criticality', mode=MODE_TYPE, tag=(1, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION'), ['criticality']))
     ____Additional_CSPS_coordination_information_iE_Extensions__item__criticality_tab = CLASS(name='_tab_RANAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION')))
-    ____Additional_CSPS_coordination_information_iE_Extensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____Additional_CSPS_coordination_information_iE_Extensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___Additional_CSPS_coordination_information_iE_Extensions__item__criticality._const_tab = ____Additional_CSPS_coordination_information_iE_Extensions__item__criticality_tab
     ___Additional_CSPS_coordination_information_iE_Extensions__item__criticality._const_tab_at = ('..', 'id')
     ___Additional_CSPS_coordination_information_iE_Extensions__item__criticality._const_tab_id = 'criticality'
     ___Additional_CSPS_coordination_information_iE_Extensions__item__extensionValue = OPEN(name='extensionValue', mode=MODE_TYPE, tag=(2, TAG_CONTEXT_SPEC, TAG_EXPLICIT), typeref=ASN1RefClassField(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION'), ['Extension']))
     ____Additional_CSPS_coordination_information_iE_Extensions__item__extensionValue_tab = CLASS(name='_tab_RANAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION')))
-    ____Additional_CSPS_coordination_information_iE_Extensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____Additional_CSPS_coordination_information_iE_Extensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___Additional_CSPS_coordination_information_iE_Extensions__item__extensionValue._const_tab = ____Additional_CSPS_coordination_information_iE_Extensions__item__extensionValue_tab
     ___Additional_CSPS_coordination_information_iE_Extensions__item__extensionValue._const_tab_at = ('..', 'id')
     ___Additional_CSPS_coordination_information_iE_Extensions__item__extensionValue._const_tab_id = 'Extension'
@@ -4139,19 +4139,19 @@ class RANAP_IEs:
     __AllocationOrRetentionPriority_iE_Extensions__item_ = SEQ(name='_item_', mode=MODE_TYPE, typeref=ASN1RefType(('RANAP-Containers', 'ProtocolExtensionField')))
     ___AllocationOrRetentionPriority_iE_Extensions__item__id = INT(name='id', mode=MODE_TYPE, tag=(0, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION'), ['id']))
     ____AllocationOrRetentionPriority_iE_Extensions__item__id_tab = CLASS(name='_tab_RANAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION')))
-    ____AllocationOrRetentionPriority_iE_Extensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____AllocationOrRetentionPriority_iE_Extensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___AllocationOrRetentionPriority_iE_Extensions__item__id._const_tab = ____AllocationOrRetentionPriority_iE_Extensions__item__id_tab
     ___AllocationOrRetentionPriority_iE_Extensions__item__id._const_tab_at = None
     ___AllocationOrRetentionPriority_iE_Extensions__item__id._const_tab_id = 'id'
     ___AllocationOrRetentionPriority_iE_Extensions__item__criticality = ENUM(name='criticality', mode=MODE_TYPE, tag=(1, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION'), ['criticality']))
     ____AllocationOrRetentionPriority_iE_Extensions__item__criticality_tab = CLASS(name='_tab_RANAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION')))
-    ____AllocationOrRetentionPriority_iE_Extensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____AllocationOrRetentionPriority_iE_Extensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___AllocationOrRetentionPriority_iE_Extensions__item__criticality._const_tab = ____AllocationOrRetentionPriority_iE_Extensions__item__criticality_tab
     ___AllocationOrRetentionPriority_iE_Extensions__item__criticality._const_tab_at = ('..', 'id')
     ___AllocationOrRetentionPriority_iE_Extensions__item__criticality._const_tab_id = 'criticality'
     ___AllocationOrRetentionPriority_iE_Extensions__item__extensionValue = OPEN(name='extensionValue', mode=MODE_TYPE, tag=(2, TAG_CONTEXT_SPEC, TAG_EXPLICIT), typeref=ASN1RefClassField(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION'), ['Extension']))
     ____AllocationOrRetentionPriority_iE_Extensions__item__extensionValue_tab = CLASS(name='_tab_RANAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION')))
-    ____AllocationOrRetentionPriority_iE_Extensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____AllocationOrRetentionPriority_iE_Extensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___AllocationOrRetentionPriority_iE_Extensions__item__extensionValue._const_tab = ____AllocationOrRetentionPriority_iE_Extensions__item__extensionValue_tab
     ___AllocationOrRetentionPriority_iE_Extensions__item__extensionValue._const_tab_at = ('..', 'id')
     ___AllocationOrRetentionPriority_iE_Extensions__item__extensionValue._const_tab_id = 'Extension'
@@ -4189,7 +4189,7 @@ class RANAP_IEs:
     _____Alt_RAB_Parameters_iE_Extensions__item__id_tab_val_Extension_2 = SEQ(name='Extension', mode=MODE_TYPE, typeref=ASN1RefType(('RANAP-IEs', 'Alt-RAB-Parameter-ExtendedMaxBitrateInf')))
     _____Alt_RAB_Parameters_iE_Extensions__item__id_tab_val_Extension_3 = SEQ(name='Extension', mode=MODE_TYPE, typeref=ASN1RefType(('RANAP-IEs', 'Alt-RAB-Parameter-SupportedMaxBitrateInf')))
     _____Alt_RAB_Parameters_iE_Extensions__item__id_tab_val_Extension_4 = SEQ(name='Extension', mode=MODE_TYPE, typeref=ASN1RefType(('RANAP-IEs', 'Alt-RAB-Parameter-SupportedGuaranteedBitrateInf')))
-    ____Alt_RAB_Parameters_iE_Extensions__item__id_tab._val = ASN1Set(rv=[dict([('id', 158), ('criticality', 'ignore'), ('Extension', _____Alt_RAB_Parameters_iE_Extensions__item__id_tab_val_Extension_0), ('presence', 'optional')]), dict([('id', 172), ('criticality', 'ignore'), ('Extension', _____Alt_RAB_Parameters_iE_Extensions__item__id_tab_val_Extension_1), ('presence', 'optional')]), dict([('id', 173), ('criticality', 'ignore'), ('Extension', _____Alt_RAB_Parameters_iE_Extensions__item__id_tab_val_Extension_2), ('presence', 'optional')]), dict([('id', 215), ('criticality', 'reject'), ('Extension', _____Alt_RAB_Parameters_iE_Extensions__item__id_tab_val_Extension_3), ('presence', 'optional')]), dict([('id', 214), ('criticality', 'reject'), ('Extension', _____Alt_RAB_Parameters_iE_Extensions__item__id_tab_val_Extension_4), ('presence', 'optional')])], rr=[], ev=None, er=[])
+    ____Alt_RAB_Parameters_iE_Extensions__item__id_tab._val = ASN1Set(rv=[dict([('id', 158), ('criticality', 'ignore'), ('Extension', _____Alt_RAB_Parameters_iE_Extensions__item__id_tab_val_Extension_0), ('presence', 'optional')]), dict([('id', 172), ('criticality', 'ignore'), ('Extension', _____Alt_RAB_Parameters_iE_Extensions__item__id_tab_val_Extension_1), ('presence', 'optional')]), dict([('id', 173), ('criticality', 'ignore'), ('Extension', _____Alt_RAB_Parameters_iE_Extensions__item__id_tab_val_Extension_2), ('presence', 'optional')]), dict([('id', 215), ('criticality', 'reject'), ('Extension', _____Alt_RAB_Parameters_iE_Extensions__item__id_tab_val_Extension_3), ('presence', 'optional')]), dict([('id', 214), ('criticality', 'reject'), ('Extension', _____Alt_RAB_Parameters_iE_Extensions__item__id_tab_val_Extension_4), ('presence', 'optional')])], rr=[], ev=[], er=[])
     ___Alt_RAB_Parameters_iE_Extensions__item__id._const_tab = ____Alt_RAB_Parameters_iE_Extensions__item__id_tab
     ___Alt_RAB_Parameters_iE_Extensions__item__id._const_tab_at = None
     ___Alt_RAB_Parameters_iE_Extensions__item__id._const_tab_id = 'id'
@@ -4282,19 +4282,19 @@ class RANAP_IEs:
     __Alt_RAB_Parameter_SupportedGuaranteedBitrateInf_iE_Extensions__item_ = SEQ(name='_item_', mode=MODE_TYPE, typeref=ASN1RefType(('RANAP-Containers', 'ProtocolExtensionField')))
     ___Alt_RAB_Parameter_SupportedGuaranteedBitrateInf_iE_Extensions__item__id = INT(name='id', mode=MODE_TYPE, tag=(0, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION'), ['id']))
     ____Alt_RAB_Parameter_SupportedGuaranteedBitrateInf_iE_Extensions__item__id_tab = CLASS(name='_tab_RANAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION')))
-    ____Alt_RAB_Parameter_SupportedGuaranteedBitrateInf_iE_Extensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____Alt_RAB_Parameter_SupportedGuaranteedBitrateInf_iE_Extensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___Alt_RAB_Parameter_SupportedGuaranteedBitrateInf_iE_Extensions__item__id._const_tab = ____Alt_RAB_Parameter_SupportedGuaranteedBitrateInf_iE_Extensions__item__id_tab
     ___Alt_RAB_Parameter_SupportedGuaranteedBitrateInf_iE_Extensions__item__id._const_tab_at = None
     ___Alt_RAB_Parameter_SupportedGuaranteedBitrateInf_iE_Extensions__item__id._const_tab_id = 'id'
     ___Alt_RAB_Parameter_SupportedGuaranteedBitrateInf_iE_Extensions__item__criticality = ENUM(name='criticality', mode=MODE_TYPE, tag=(1, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION'), ['criticality']))
     ____Alt_RAB_Parameter_SupportedGuaranteedBitrateInf_iE_Extensions__item__criticality_tab = CLASS(name='_tab_RANAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION')))
-    ____Alt_RAB_Parameter_SupportedGuaranteedBitrateInf_iE_Extensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____Alt_RAB_Parameter_SupportedGuaranteedBitrateInf_iE_Extensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___Alt_RAB_Parameter_SupportedGuaranteedBitrateInf_iE_Extensions__item__criticality._const_tab = ____Alt_RAB_Parameter_SupportedGuaranteedBitrateInf_iE_Extensions__item__criticality_tab
     ___Alt_RAB_Parameter_SupportedGuaranteedBitrateInf_iE_Extensions__item__criticality._const_tab_at = ('..', 'id')
     ___Alt_RAB_Parameter_SupportedGuaranteedBitrateInf_iE_Extensions__item__criticality._const_tab_id = 'criticality'
     ___Alt_RAB_Parameter_SupportedGuaranteedBitrateInf_iE_Extensions__item__extensionValue = OPEN(name='extensionValue', mode=MODE_TYPE, tag=(2, TAG_CONTEXT_SPEC, TAG_EXPLICIT), typeref=ASN1RefClassField(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION'), ['Extension']))
     ____Alt_RAB_Parameter_SupportedGuaranteedBitrateInf_iE_Extensions__item__extensionValue_tab = CLASS(name='_tab_RANAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION')))
-    ____Alt_RAB_Parameter_SupportedGuaranteedBitrateInf_iE_Extensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____Alt_RAB_Parameter_SupportedGuaranteedBitrateInf_iE_Extensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___Alt_RAB_Parameter_SupportedGuaranteedBitrateInf_iE_Extensions__item__extensionValue._const_tab = ____Alt_RAB_Parameter_SupportedGuaranteedBitrateInf_iE_Extensions__item__extensionValue_tab
     ___Alt_RAB_Parameter_SupportedGuaranteedBitrateInf_iE_Extensions__item__extensionValue._const_tab_at = ('..', 'id')
     ___Alt_RAB_Parameter_SupportedGuaranteedBitrateInf_iE_Extensions__item__extensionValue._const_tab_id = 'Extension'
@@ -4380,19 +4380,19 @@ class RANAP_IEs:
     __Alt_RAB_Parameter_SupportedMaxBitrateInf_iE_Extensions__item_ = SEQ(name='_item_', mode=MODE_TYPE, typeref=ASN1RefType(('RANAP-Containers', 'ProtocolExtensionField')))
     ___Alt_RAB_Parameter_SupportedMaxBitrateInf_iE_Extensions__item__id = INT(name='id', mode=MODE_TYPE, tag=(0, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION'), ['id']))
     ____Alt_RAB_Parameter_SupportedMaxBitrateInf_iE_Extensions__item__id_tab = CLASS(name='_tab_RANAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION')))
-    ____Alt_RAB_Parameter_SupportedMaxBitrateInf_iE_Extensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____Alt_RAB_Parameter_SupportedMaxBitrateInf_iE_Extensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___Alt_RAB_Parameter_SupportedMaxBitrateInf_iE_Extensions__item__id._const_tab = ____Alt_RAB_Parameter_SupportedMaxBitrateInf_iE_Extensions__item__id_tab
     ___Alt_RAB_Parameter_SupportedMaxBitrateInf_iE_Extensions__item__id._const_tab_at = None
     ___Alt_RAB_Parameter_SupportedMaxBitrateInf_iE_Extensions__item__id._const_tab_id = 'id'
     ___Alt_RAB_Parameter_SupportedMaxBitrateInf_iE_Extensions__item__criticality = ENUM(name='criticality', mode=MODE_TYPE, tag=(1, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION'), ['criticality']))
     ____Alt_RAB_Parameter_SupportedMaxBitrateInf_iE_Extensions__item__criticality_tab = CLASS(name='_tab_RANAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION')))
-    ____Alt_RAB_Parameter_SupportedMaxBitrateInf_iE_Extensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____Alt_RAB_Parameter_SupportedMaxBitrateInf_iE_Extensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___Alt_RAB_Parameter_SupportedMaxBitrateInf_iE_Extensions__item__criticality._const_tab = ____Alt_RAB_Parameter_SupportedMaxBitrateInf_iE_Extensions__item__criticality_tab
     ___Alt_RAB_Parameter_SupportedMaxBitrateInf_iE_Extensions__item__criticality._const_tab_at = ('..', 'id')
     ___Alt_RAB_Parameter_SupportedMaxBitrateInf_iE_Extensions__item__criticality._const_tab_id = 'criticality'
     ___Alt_RAB_Parameter_SupportedMaxBitrateInf_iE_Extensions__item__extensionValue = OPEN(name='extensionValue', mode=MODE_TYPE, tag=(2, TAG_CONTEXT_SPEC, TAG_EXPLICIT), typeref=ASN1RefClassField(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION'), ['Extension']))
     ____Alt_RAB_Parameter_SupportedMaxBitrateInf_iE_Extensions__item__extensionValue_tab = CLASS(name='_tab_RANAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION')))
-    ____Alt_RAB_Parameter_SupportedMaxBitrateInf_iE_Extensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____Alt_RAB_Parameter_SupportedMaxBitrateInf_iE_Extensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___Alt_RAB_Parameter_SupportedMaxBitrateInf_iE_Extensions__item__extensionValue._const_tab = ____Alt_RAB_Parameter_SupportedMaxBitrateInf_iE_Extensions__item__extensionValue_tab
     ___Alt_RAB_Parameter_SupportedMaxBitrateInf_iE_Extensions__item__extensionValue._const_tab_at = ('..', 'id')
     ___Alt_RAB_Parameter_SupportedMaxBitrateInf_iE_Extensions__item__extensionValue._const_tab_id = 'Extension'
@@ -4500,7 +4500,7 @@ class RANAP_IEs:
     _____Ass_RAB_Parameters_iE_Extensions__item__id_tab_val_Extension_1 = SEQ_OF(name='Extension', mode=MODE_TYPE, typeref=ASN1RefType(('RANAP-IEs', 'Ass-RAB-Parameter-ExtendedMaxBitrateList')))
     _____Ass_RAB_Parameters_iE_Extensions__item__id_tab_val_Extension_2 = SEQ_OF(name='Extension', mode=MODE_TYPE, typeref=ASN1RefType(('RANAP-IEs', 'SupportedRAB-ParameterBitrateList')))
     _____Ass_RAB_Parameters_iE_Extensions__item__id_tab_val_Extension_3 = SEQ_OF(name='Extension', mode=MODE_TYPE, typeref=ASN1RefType(('RANAP-IEs', 'SupportedRAB-ParameterBitrateList')))
-    ____Ass_RAB_Parameters_iE_Extensions__item__id_tab._val = ASN1Set(rv=[dict([('id', 174), ('criticality', 'reject'), ('Extension', _____Ass_RAB_Parameters_iE_Extensions__item__id_tab_val_Extension_0), ('presence', 'optional')]), dict([('id', 175), ('criticality', 'reject'), ('Extension', _____Ass_RAB_Parameters_iE_Extensions__item__id_tab_val_Extension_1), ('presence', 'optional')]), dict([('id', 217), ('criticality', 'ignore'), ('Extension', _____Ass_RAB_Parameters_iE_Extensions__item__id_tab_val_Extension_2), ('presence', 'optional')]), dict([('id', 216), ('criticality', 'ignore'), ('Extension', _____Ass_RAB_Parameters_iE_Extensions__item__id_tab_val_Extension_3), ('presence', 'optional')])], rr=[], ev=None, er=[])
+    ____Ass_RAB_Parameters_iE_Extensions__item__id_tab._val = ASN1Set(rv=[dict([('id', 174), ('criticality', 'reject'), ('Extension', _____Ass_RAB_Parameters_iE_Extensions__item__id_tab_val_Extension_0), ('presence', 'optional')]), dict([('id', 175), ('criticality', 'reject'), ('Extension', _____Ass_RAB_Parameters_iE_Extensions__item__id_tab_val_Extension_1), ('presence', 'optional')]), dict([('id', 217), ('criticality', 'ignore'), ('Extension', _____Ass_RAB_Parameters_iE_Extensions__item__id_tab_val_Extension_2), ('presence', 'optional')]), dict([('id', 216), ('criticality', 'ignore'), ('Extension', _____Ass_RAB_Parameters_iE_Extensions__item__id_tab_val_Extension_3), ('presence', 'optional')])], rr=[], ev=[], er=[])
     ___Ass_RAB_Parameters_iE_Extensions__item__id._const_tab = ____Ass_RAB_Parameters_iE_Extensions__item__id_tab
     ___Ass_RAB_Parameters_iE_Extensions__item__id._const_tab_at = None
     ___Ass_RAB_Parameters_iE_Extensions__item__id._const_tab_id = 'id'
@@ -4568,19 +4568,19 @@ class RANAP_IEs:
     ___AuthorisedPLMNs__item__iE_Extensions__item_ = SEQ(name='_item_', mode=MODE_TYPE, typeref=ASN1RefType(('RANAP-Containers', 'ProtocolExtensionField')))
     ____AuthorisedPLMNs__item__iE_Extensions__item__id = INT(name='id', mode=MODE_TYPE, tag=(0, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION'), ['id']))
     _____AuthorisedPLMNs__item__iE_Extensions__item__id_tab = CLASS(name='_tab_RANAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION')))
-    _____AuthorisedPLMNs__item__iE_Extensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    _____AuthorisedPLMNs__item__iE_Extensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ____AuthorisedPLMNs__item__iE_Extensions__item__id._const_tab = _____AuthorisedPLMNs__item__iE_Extensions__item__id_tab
     ____AuthorisedPLMNs__item__iE_Extensions__item__id._const_tab_at = None
     ____AuthorisedPLMNs__item__iE_Extensions__item__id._const_tab_id = 'id'
     ____AuthorisedPLMNs__item__iE_Extensions__item__criticality = ENUM(name='criticality', mode=MODE_TYPE, tag=(1, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION'), ['criticality']))
     _____AuthorisedPLMNs__item__iE_Extensions__item__criticality_tab = CLASS(name='_tab_RANAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION')))
-    _____AuthorisedPLMNs__item__iE_Extensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    _____AuthorisedPLMNs__item__iE_Extensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ____AuthorisedPLMNs__item__iE_Extensions__item__criticality._const_tab = _____AuthorisedPLMNs__item__iE_Extensions__item__criticality_tab
     ____AuthorisedPLMNs__item__iE_Extensions__item__criticality._const_tab_at = ('..', 'id')
     ____AuthorisedPLMNs__item__iE_Extensions__item__criticality._const_tab_id = 'criticality'
     ____AuthorisedPLMNs__item__iE_Extensions__item__extensionValue = OPEN(name='extensionValue', mode=MODE_TYPE, tag=(2, TAG_CONTEXT_SPEC, TAG_EXPLICIT), typeref=ASN1RefClassField(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION'), ['Extension']))
     _____AuthorisedPLMNs__item__iE_Extensions__item__extensionValue_tab = CLASS(name='_tab_RANAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION')))
-    _____AuthorisedPLMNs__item__iE_Extensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    _____AuthorisedPLMNs__item__iE_Extensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ____AuthorisedPLMNs__item__iE_Extensions__item__extensionValue._const_tab = _____AuthorisedPLMNs__item__iE_Extensions__item__extensionValue_tab
     ____AuthorisedPLMNs__item__iE_Extensions__item__extensionValue._const_tab_at = ('..', 'id')
     ____AuthorisedPLMNs__item__iE_Extensions__item__extensionValue._const_tab_id = 'Extension'
@@ -4700,19 +4700,19 @@ class RANAP_IEs:
     __CellBased_iE_Extensions__item_ = SEQ(name='_item_', mode=MODE_TYPE, typeref=ASN1RefType(('RANAP-Containers', 'ProtocolExtensionField')))
     ___CellBased_iE_Extensions__item__id = INT(name='id', mode=MODE_TYPE, tag=(0, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION'), ['id']))
     ____CellBased_iE_Extensions__item__id_tab = CLASS(name='_tab_RANAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION')))
-    ____CellBased_iE_Extensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____CellBased_iE_Extensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___CellBased_iE_Extensions__item__id._const_tab = ____CellBased_iE_Extensions__item__id_tab
     ___CellBased_iE_Extensions__item__id._const_tab_at = None
     ___CellBased_iE_Extensions__item__id._const_tab_id = 'id'
     ___CellBased_iE_Extensions__item__criticality = ENUM(name='criticality', mode=MODE_TYPE, tag=(1, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION'), ['criticality']))
     ____CellBased_iE_Extensions__item__criticality_tab = CLASS(name='_tab_RANAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION')))
-    ____CellBased_iE_Extensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____CellBased_iE_Extensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___CellBased_iE_Extensions__item__criticality._const_tab = ____CellBased_iE_Extensions__item__criticality_tab
     ___CellBased_iE_Extensions__item__criticality._const_tab_at = ('..', 'id')
     ___CellBased_iE_Extensions__item__criticality._const_tab_id = 'criticality'
     ___CellBased_iE_Extensions__item__extensionValue = OPEN(name='extensionValue', mode=MODE_TYPE, tag=(2, TAG_CONTEXT_SPEC, TAG_EXPLICIT), typeref=ASN1RefClassField(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION'), ['Extension']))
     ____CellBased_iE_Extensions__item__extensionValue_tab = CLASS(name='_tab_RANAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION')))
-    ____CellBased_iE_Extensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____CellBased_iE_Extensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___CellBased_iE_Extensions__item__extensionValue._const_tab = ____CellBased_iE_Extensions__item__extensionValue_tab
     ___CellBased_iE_Extensions__item__extensionValue._const_tab_at = ('..', 'id')
     ___CellBased_iE_Extensions__item__extensionValue._const_tab_id = 'Extension'
@@ -4758,19 +4758,19 @@ class RANAP_IEs:
     __CellLoadInformation_iE_Extensions__item_ = SEQ(name='_item_', mode=MODE_TYPE, typeref=ASN1RefType(('RANAP-Containers', 'ProtocolExtensionField')))
     ___CellLoadInformation_iE_Extensions__item__id = INT(name='id', mode=MODE_TYPE, tag=(0, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION'), ['id']))
     ____CellLoadInformation_iE_Extensions__item__id_tab = CLASS(name='_tab_RANAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION')))
-    ____CellLoadInformation_iE_Extensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____CellLoadInformation_iE_Extensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___CellLoadInformation_iE_Extensions__item__id._const_tab = ____CellLoadInformation_iE_Extensions__item__id_tab
     ___CellLoadInformation_iE_Extensions__item__id._const_tab_at = None
     ___CellLoadInformation_iE_Extensions__item__id._const_tab_id = 'id'
     ___CellLoadInformation_iE_Extensions__item__criticality = ENUM(name='criticality', mode=MODE_TYPE, tag=(1, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION'), ['criticality']))
     ____CellLoadInformation_iE_Extensions__item__criticality_tab = CLASS(name='_tab_RANAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION')))
-    ____CellLoadInformation_iE_Extensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____CellLoadInformation_iE_Extensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___CellLoadInformation_iE_Extensions__item__criticality._const_tab = ____CellLoadInformation_iE_Extensions__item__criticality_tab
     ___CellLoadInformation_iE_Extensions__item__criticality._const_tab_at = ('..', 'id')
     ___CellLoadInformation_iE_Extensions__item__criticality._const_tab_id = 'criticality'
     ___CellLoadInformation_iE_Extensions__item__extensionValue = OPEN(name='extensionValue', mode=MODE_TYPE, tag=(2, TAG_CONTEXT_SPEC, TAG_EXPLICIT), typeref=ASN1RefClassField(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION'), ['Extension']))
     ____CellLoadInformation_iE_Extensions__item__extensionValue_tab = CLASS(name='_tab_RANAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION')))
-    ____CellLoadInformation_iE_Extensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____CellLoadInformation_iE_Extensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___CellLoadInformation_iE_Extensions__item__extensionValue._const_tab = ____CellLoadInformation_iE_Extensions__item__extensionValue_tab
     ___CellLoadInformation_iE_Extensions__item__extensionValue._const_tab_at = ('..', 'id')
     ___CellLoadInformation_iE_Extensions__item__extensionValue._const_tab_id = 'Extension'
@@ -4804,19 +4804,19 @@ class RANAP_IEs:
     __CellLoadInformationGroup_iE_Extensions__item_ = SEQ(name='_item_', mode=MODE_TYPE, typeref=ASN1RefType(('RANAP-Containers', 'ProtocolExtensionField')))
     ___CellLoadInformationGroup_iE_Extensions__item__id = INT(name='id', mode=MODE_TYPE, tag=(0, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION'), ['id']))
     ____CellLoadInformationGroup_iE_Extensions__item__id_tab = CLASS(name='_tab_RANAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION')))
-    ____CellLoadInformationGroup_iE_Extensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____CellLoadInformationGroup_iE_Extensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___CellLoadInformationGroup_iE_Extensions__item__id._const_tab = ____CellLoadInformationGroup_iE_Extensions__item__id_tab
     ___CellLoadInformationGroup_iE_Extensions__item__id._const_tab_at = None
     ___CellLoadInformationGroup_iE_Extensions__item__id._const_tab_id = 'id'
     ___CellLoadInformationGroup_iE_Extensions__item__criticality = ENUM(name='criticality', mode=MODE_TYPE, tag=(1, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION'), ['criticality']))
     ____CellLoadInformationGroup_iE_Extensions__item__criticality_tab = CLASS(name='_tab_RANAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION')))
-    ____CellLoadInformationGroup_iE_Extensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____CellLoadInformationGroup_iE_Extensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___CellLoadInformationGroup_iE_Extensions__item__criticality._const_tab = ____CellLoadInformationGroup_iE_Extensions__item__criticality_tab
     ___CellLoadInformationGroup_iE_Extensions__item__criticality._const_tab_at = ('..', 'id')
     ___CellLoadInformationGroup_iE_Extensions__item__criticality._const_tab_id = 'criticality'
     ___CellLoadInformationGroup_iE_Extensions__item__extensionValue = OPEN(name='extensionValue', mode=MODE_TYPE, tag=(2, TAG_CONTEXT_SPEC, TAG_EXPLICIT), typeref=ASN1RefClassField(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION'), ['Extension']))
     ____CellLoadInformationGroup_iE_Extensions__item__extensionValue_tab = CLASS(name='_tab_RANAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION')))
-    ____CellLoadInformationGroup_iE_Extensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____CellLoadInformationGroup_iE_Extensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___CellLoadInformationGroup_iE_Extensions__item__extensionValue._const_tab = ____CellLoadInformationGroup_iE_Extensions__item__extensionValue_tab
     ___CellLoadInformationGroup_iE_Extensions__item__extensionValue._const_tab_at = ('..', 'id')
     ___CellLoadInformationGroup_iE_Extensions__item__extensionValue._const_tab_id = 'Extension'
@@ -4863,19 +4863,19 @@ class RANAP_IEs:
     __CriticalityDiagnostics_iE_Extensions__item_ = SEQ(name='_item_', mode=MODE_TYPE, typeref=ASN1RefType(('RANAP-Containers', 'ProtocolExtensionField')))
     ___CriticalityDiagnostics_iE_Extensions__item__id = INT(name='id', mode=MODE_TYPE, tag=(0, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION'), ['id']))
     ____CriticalityDiagnostics_iE_Extensions__item__id_tab = CLASS(name='_tab_RANAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION')))
-    ____CriticalityDiagnostics_iE_Extensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____CriticalityDiagnostics_iE_Extensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___CriticalityDiagnostics_iE_Extensions__item__id._const_tab = ____CriticalityDiagnostics_iE_Extensions__item__id_tab
     ___CriticalityDiagnostics_iE_Extensions__item__id._const_tab_at = None
     ___CriticalityDiagnostics_iE_Extensions__item__id._const_tab_id = 'id'
     ___CriticalityDiagnostics_iE_Extensions__item__criticality = ENUM(name='criticality', mode=MODE_TYPE, tag=(1, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION'), ['criticality']))
     ____CriticalityDiagnostics_iE_Extensions__item__criticality_tab = CLASS(name='_tab_RANAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION')))
-    ____CriticalityDiagnostics_iE_Extensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____CriticalityDiagnostics_iE_Extensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___CriticalityDiagnostics_iE_Extensions__item__criticality._const_tab = ____CriticalityDiagnostics_iE_Extensions__item__criticality_tab
     ___CriticalityDiagnostics_iE_Extensions__item__criticality._const_tab_at = ('..', 'id')
     ___CriticalityDiagnostics_iE_Extensions__item__criticality._const_tab_id = 'criticality'
     ___CriticalityDiagnostics_iE_Extensions__item__extensionValue = OPEN(name='extensionValue', mode=MODE_TYPE, tag=(2, TAG_CONTEXT_SPEC, TAG_EXPLICIT), typeref=ASN1RefClassField(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION'), ['Extension']))
     ____CriticalityDiagnostics_iE_Extensions__item__extensionValue_tab = CLASS(name='_tab_RANAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION')))
-    ____CriticalityDiagnostics_iE_Extensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____CriticalityDiagnostics_iE_Extensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___CriticalityDiagnostics_iE_Extensions__item__extensionValue._const_tab = ____CriticalityDiagnostics_iE_Extensions__item__extensionValue_tab
     ___CriticalityDiagnostics_iE_Extensions__item__extensionValue._const_tab_at = ('..', 'id')
     ___CriticalityDiagnostics_iE_Extensions__item__extensionValue._const_tab_id = 'Extension'
@@ -4912,7 +4912,7 @@ class RANAP_IEs:
     _____CriticalityDiagnostics_IE_List__item__iE_Extensions__item__id_tab = CLASS(name='_tab_RANAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION')))
     ______CriticalityDiagnostics_IE_List__item__iE_Extensions__item__id_tab_val_Extension_0 = SEQ_OF(name='Extension', mode=MODE_TYPE, typeref=ASN1RefType(('RANAP-IEs', 'MessageStructure')))
     ______CriticalityDiagnostics_IE_List__item__iE_Extensions__item__id_tab_val_Extension_1 = ENUM(name='Extension', mode=MODE_TYPE, typeref=ASN1RefType(('RANAP-IEs', 'TypeOfError')))
-    _____CriticalityDiagnostics_IE_List__item__iE_Extensions__item__id_tab._val = ASN1Set(rv=[dict([('id', 88), ('criticality', 'ignore'), ('Extension', ______CriticalityDiagnostics_IE_List__item__iE_Extensions__item__id_tab_val_Extension_0), ('presence', 'optional')]), dict([('id', 93), ('criticality', 'ignore'), ('Extension', ______CriticalityDiagnostics_IE_List__item__iE_Extensions__item__id_tab_val_Extension_1), ('presence', 'mandatory')])], rr=[], ev=None, er=[])
+    _____CriticalityDiagnostics_IE_List__item__iE_Extensions__item__id_tab._val = ASN1Set(rv=[dict([('id', 88), ('criticality', 'ignore'), ('Extension', ______CriticalityDiagnostics_IE_List__item__iE_Extensions__item__id_tab_val_Extension_0), ('presence', 'optional')]), dict([('id', 93), ('criticality', 'ignore'), ('Extension', ______CriticalityDiagnostics_IE_List__item__iE_Extensions__item__id_tab_val_Extension_1), ('presence', 'mandatory')])], rr=[], ev=[], er=[])
     ____CriticalityDiagnostics_IE_List__item__iE_Extensions__item__id._const_tab = _____CriticalityDiagnostics_IE_List__item__iE_Extensions__item__id_tab
     ____CriticalityDiagnostics_IE_List__item__iE_Extensions__item__id._const_tab_at = None
     ____CriticalityDiagnostics_IE_List__item__iE_Extensions__item__id._const_tab_id = 'id'
@@ -4957,19 +4957,19 @@ class RANAP_IEs:
     ___MessageStructure__item__iE_Extensions__item_ = SEQ(name='_item_', mode=MODE_TYPE, typeref=ASN1RefType(('RANAP-Containers', 'ProtocolExtensionField')))
     ____MessageStructure__item__iE_Extensions__item__id = INT(name='id', mode=MODE_TYPE, tag=(0, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION'), ['id']))
     _____MessageStructure__item__iE_Extensions__item__id_tab = CLASS(name='_tab_RANAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION')))
-    _____MessageStructure__item__iE_Extensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    _____MessageStructure__item__iE_Extensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ____MessageStructure__item__iE_Extensions__item__id._const_tab = _____MessageStructure__item__iE_Extensions__item__id_tab
     ____MessageStructure__item__iE_Extensions__item__id._const_tab_at = None
     ____MessageStructure__item__iE_Extensions__item__id._const_tab_id = 'id'
     ____MessageStructure__item__iE_Extensions__item__criticality = ENUM(name='criticality', mode=MODE_TYPE, tag=(1, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION'), ['criticality']))
     _____MessageStructure__item__iE_Extensions__item__criticality_tab = CLASS(name='_tab_RANAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION')))
-    _____MessageStructure__item__iE_Extensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    _____MessageStructure__item__iE_Extensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ____MessageStructure__item__iE_Extensions__item__criticality._const_tab = _____MessageStructure__item__iE_Extensions__item__criticality_tab
     ____MessageStructure__item__iE_Extensions__item__criticality._const_tab_at = ('..', 'id')
     ____MessageStructure__item__iE_Extensions__item__criticality._const_tab_id = 'criticality'
     ____MessageStructure__item__iE_Extensions__item__extensionValue = OPEN(name='extensionValue', mode=MODE_TYPE, tag=(2, TAG_CONTEXT_SPEC, TAG_EXPLICIT), typeref=ASN1RefClassField(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION'), ['Extension']))
     _____MessageStructure__item__iE_Extensions__item__extensionValue_tab = CLASS(name='_tab_RANAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION')))
-    _____MessageStructure__item__iE_Extensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    _____MessageStructure__item__iE_Extensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ____MessageStructure__item__iE_Extensions__item__extensionValue._const_tab = _____MessageStructure__item__iE_Extensions__item__extensionValue_tab
     ____MessageStructure__item__iE_Extensions__item__extensionValue._const_tab_at = ('..', 'id')
     ____MessageStructure__item__iE_Extensions__item__extensionValue._const_tab_id = 'Extension'
@@ -5004,7 +5004,7 @@ class RANAP_IEs:
     ___CGI_iE_Extensions__item__id = INT(name='id', mode=MODE_TYPE, tag=(0, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION'), ['id']))
     ____CGI_iE_Extensions__item__id_tab = CLASS(name='_tab_RANAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION')))
     _____CGI_iE_Extensions__item__id_tab_val_Extension_0 = OCT_STR(name='Extension', mode=MODE_TYPE, typeref=ASN1RefType(('RANAP-IEs', 'RAC')))
-    ____CGI_iE_Extensions__item__id_tab._val = ASN1Set(rv=[dict([('id', 55), ('criticality', 'ignore'), ('Extension', _____CGI_iE_Extensions__item__id_tab_val_Extension_0), ('presence', 'optional')])], rr=[], ev=None, er=[])
+    ____CGI_iE_Extensions__item__id_tab._val = ASN1Set(rv=[dict([('id', 55), ('criticality', 'ignore'), ('Extension', _____CGI_iE_Extensions__item__id_tab_val_Extension_0), ('presence', 'optional')])], rr=[], ev=[], er=[])
     ___CGI_iE_Extensions__item__id._const_tab = ____CGI_iE_Extensions__item__id_tab
     ___CGI_iE_Extensions__item__id._const_tab_at = None
     ___CGI_iE_Extensions__item__id._const_tab_id = 'id'
@@ -5128,7 +5128,7 @@ class RANAP_IEs:
     ____DeltaRAListofIdleModeUEs_iE_Extensions__item__id_tab = CLASS(name='_tab_RANAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION')))
     _____DeltaRAListofIdleModeUEs_iE_Extensions__item__id_tab_val_Extension_0 = SEQ_OF(name='Extension', mode=MODE_TYPE, typeref=ASN1RefType(('RANAP-IEs', 'LAListofIdleModeUEs')))
     _____DeltaRAListofIdleModeUEs_iE_Extensions__item__id_tab_val_Extension_1 = SEQ_OF(name='Extension', mode=MODE_TYPE, typeref=ASN1RefType(('RANAP-IEs', 'LAListofIdleModeUEs')))
-    ____DeltaRAListofIdleModeUEs_iE_Extensions__item__id_tab._val = ASN1Set(rv=[dict([('id', 181), ('criticality', 'reject'), ('Extension', _____DeltaRAListofIdleModeUEs_iE_Extensions__item__id_tab_val_Extension_0), ('presence', 'conditional')]), dict([('id', 182), ('criticality', 'reject'), ('Extension', _____DeltaRAListofIdleModeUEs_iE_Extensions__item__id_tab_val_Extension_1), ('presence', 'conditional')])], rr=[], ev=None, er=[])
+    ____DeltaRAListofIdleModeUEs_iE_Extensions__item__id_tab._val = ASN1Set(rv=[dict([('id', 181), ('criticality', 'reject'), ('Extension', _____DeltaRAListofIdleModeUEs_iE_Extensions__item__id_tab_val_Extension_0), ('presence', 'conditional')]), dict([('id', 182), ('criticality', 'reject'), ('Extension', _____DeltaRAListofIdleModeUEs_iE_Extensions__item__id_tab_val_Extension_1), ('presence', 'conditional')])], rr=[], ev=[], er=[])
     ___DeltaRAListofIdleModeUEs_iE_Extensions__item__id._const_tab = ____DeltaRAListofIdleModeUEs_iE_Extensions__item__id_tab
     ___DeltaRAListofIdleModeUEs_iE_Extensions__item__id._const_tab_at = None
     ___DeltaRAListofIdleModeUEs_iE_Extensions__item__id._const_tab_id = 'id'
@@ -5237,19 +5237,19 @@ class RANAP_IEs:
     __EncryptionInformation_iE_Extensions__item_ = SEQ(name='_item_', mode=MODE_TYPE, typeref=ASN1RefType(('RANAP-Containers', 'ProtocolExtensionField')))
     ___EncryptionInformation_iE_Extensions__item__id = INT(name='id', mode=MODE_TYPE, tag=(0, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION'), ['id']))
     ____EncryptionInformation_iE_Extensions__item__id_tab = CLASS(name='_tab_RANAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION')))
-    ____EncryptionInformation_iE_Extensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____EncryptionInformation_iE_Extensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___EncryptionInformation_iE_Extensions__item__id._const_tab = ____EncryptionInformation_iE_Extensions__item__id_tab
     ___EncryptionInformation_iE_Extensions__item__id._const_tab_at = None
     ___EncryptionInformation_iE_Extensions__item__id._const_tab_id = 'id'
     ___EncryptionInformation_iE_Extensions__item__criticality = ENUM(name='criticality', mode=MODE_TYPE, tag=(1, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION'), ['criticality']))
     ____EncryptionInformation_iE_Extensions__item__criticality_tab = CLASS(name='_tab_RANAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION')))
-    ____EncryptionInformation_iE_Extensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____EncryptionInformation_iE_Extensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___EncryptionInformation_iE_Extensions__item__criticality._const_tab = ____EncryptionInformation_iE_Extensions__item__criticality_tab
     ___EncryptionInformation_iE_Extensions__item__criticality._const_tab_at = ('..', 'id')
     ___EncryptionInformation_iE_Extensions__item__criticality._const_tab_id = 'criticality'
     ___EncryptionInformation_iE_Extensions__item__extensionValue = OPEN(name='extensionValue', mode=MODE_TYPE, tag=(2, TAG_CONTEXT_SPEC, TAG_EXPLICIT), typeref=ASN1RefClassField(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION'), ['Extension']))
     ____EncryptionInformation_iE_Extensions__item__extensionValue_tab = CLASS(name='_tab_RANAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION')))
-    ____EncryptionInformation_iE_Extensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____EncryptionInformation_iE_Extensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___EncryptionInformation_iE_Extensions__item__extensionValue._const_tab = ____EncryptionInformation_iE_Extensions__item__extensionValue_tab
     ___EncryptionInformation_iE_Extensions__item__extensionValue._const_tab_at = ('..', 'id')
     ___EncryptionInformation_iE_Extensions__item__extensionValue._const_tab_id = 'Extension'
@@ -5389,19 +5389,19 @@ class RANAP_IEs:
     __GeographicalCoordinates_iE_Extensions__item_ = SEQ(name='_item_', mode=MODE_TYPE, typeref=ASN1RefType(('RANAP-Containers', 'ProtocolExtensionField')))
     ___GeographicalCoordinates_iE_Extensions__item__id = INT(name='id', mode=MODE_TYPE, tag=(0, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION'), ['id']))
     ____GeographicalCoordinates_iE_Extensions__item__id_tab = CLASS(name='_tab_RANAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION')))
-    ____GeographicalCoordinates_iE_Extensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____GeographicalCoordinates_iE_Extensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___GeographicalCoordinates_iE_Extensions__item__id._const_tab = ____GeographicalCoordinates_iE_Extensions__item__id_tab
     ___GeographicalCoordinates_iE_Extensions__item__id._const_tab_at = None
     ___GeographicalCoordinates_iE_Extensions__item__id._const_tab_id = 'id'
     ___GeographicalCoordinates_iE_Extensions__item__criticality = ENUM(name='criticality', mode=MODE_TYPE, tag=(1, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION'), ['criticality']))
     ____GeographicalCoordinates_iE_Extensions__item__criticality_tab = CLASS(name='_tab_RANAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION')))
-    ____GeographicalCoordinates_iE_Extensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____GeographicalCoordinates_iE_Extensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___GeographicalCoordinates_iE_Extensions__item__criticality._const_tab = ____GeographicalCoordinates_iE_Extensions__item__criticality_tab
     ___GeographicalCoordinates_iE_Extensions__item__criticality._const_tab_at = ('..', 'id')
     ___GeographicalCoordinates_iE_Extensions__item__criticality._const_tab_id = 'criticality'
     ___GeographicalCoordinates_iE_Extensions__item__extensionValue = OPEN(name='extensionValue', mode=MODE_TYPE, tag=(2, TAG_CONTEXT_SPEC, TAG_EXPLICIT), typeref=ASN1RefClassField(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION'), ['Extension']))
     ____GeographicalCoordinates_iE_Extensions__item__extensionValue_tab = CLASS(name='_tab_RANAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION')))
-    ____GeographicalCoordinates_iE_Extensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____GeographicalCoordinates_iE_Extensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___GeographicalCoordinates_iE_Extensions__item__extensionValue._const_tab = ____GeographicalCoordinates_iE_Extensions__item__extensionValue_tab
     ___GeographicalCoordinates_iE_Extensions__item__extensionValue._const_tab_at = ('..', 'id')
     ___GeographicalCoordinates_iE_Extensions__item__extensionValue._const_tab_id = 'Extension'
@@ -5455,19 +5455,19 @@ class RANAP_IEs:
     __GA_EllipsoidArc_iE_Extensions__item_ = SEQ(name='_item_', mode=MODE_TYPE, typeref=ASN1RefType(('RANAP-Containers', 'ProtocolExtensionField')))
     ___GA_EllipsoidArc_iE_Extensions__item__id = INT(name='id', mode=MODE_TYPE, tag=(0, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION'), ['id']))
     ____GA_EllipsoidArc_iE_Extensions__item__id_tab = CLASS(name='_tab_RANAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION')))
-    ____GA_EllipsoidArc_iE_Extensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____GA_EllipsoidArc_iE_Extensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___GA_EllipsoidArc_iE_Extensions__item__id._const_tab = ____GA_EllipsoidArc_iE_Extensions__item__id_tab
     ___GA_EllipsoidArc_iE_Extensions__item__id._const_tab_at = None
     ___GA_EllipsoidArc_iE_Extensions__item__id._const_tab_id = 'id'
     ___GA_EllipsoidArc_iE_Extensions__item__criticality = ENUM(name='criticality', mode=MODE_TYPE, tag=(1, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION'), ['criticality']))
     ____GA_EllipsoidArc_iE_Extensions__item__criticality_tab = CLASS(name='_tab_RANAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION')))
-    ____GA_EllipsoidArc_iE_Extensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____GA_EllipsoidArc_iE_Extensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___GA_EllipsoidArc_iE_Extensions__item__criticality._const_tab = ____GA_EllipsoidArc_iE_Extensions__item__criticality_tab
     ___GA_EllipsoidArc_iE_Extensions__item__criticality._const_tab_at = ('..', 'id')
     ___GA_EllipsoidArc_iE_Extensions__item__criticality._const_tab_id = 'criticality'
     ___GA_EllipsoidArc_iE_Extensions__item__extensionValue = OPEN(name='extensionValue', mode=MODE_TYPE, tag=(2, TAG_CONTEXT_SPEC, TAG_EXPLICIT), typeref=ASN1RefClassField(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION'), ['Extension']))
     ____GA_EllipsoidArc_iE_Extensions__item__extensionValue_tab = CLASS(name='_tab_RANAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION')))
-    ____GA_EllipsoidArc_iE_Extensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____GA_EllipsoidArc_iE_Extensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___GA_EllipsoidArc_iE_Extensions__item__extensionValue._const_tab = ____GA_EllipsoidArc_iE_Extensions__item__extensionValue_tab
     ___GA_EllipsoidArc_iE_Extensions__item__extensionValue._const_tab_at = ('..', 'id')
     ___GA_EllipsoidArc_iE_Extensions__item__extensionValue._const_tab_id = 'Extension'
@@ -5501,19 +5501,19 @@ class RANAP_IEs:
     __GA_Point_iE_Extensions__item_ = SEQ(name='_item_', mode=MODE_TYPE, typeref=ASN1RefType(('RANAP-Containers', 'ProtocolExtensionField')))
     ___GA_Point_iE_Extensions__item__id = INT(name='id', mode=MODE_TYPE, tag=(0, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION'), ['id']))
     ____GA_Point_iE_Extensions__item__id_tab = CLASS(name='_tab_RANAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION')))
-    ____GA_Point_iE_Extensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____GA_Point_iE_Extensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___GA_Point_iE_Extensions__item__id._const_tab = ____GA_Point_iE_Extensions__item__id_tab
     ___GA_Point_iE_Extensions__item__id._const_tab_at = None
     ___GA_Point_iE_Extensions__item__id._const_tab_id = 'id'
     ___GA_Point_iE_Extensions__item__criticality = ENUM(name='criticality', mode=MODE_TYPE, tag=(1, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION'), ['criticality']))
     ____GA_Point_iE_Extensions__item__criticality_tab = CLASS(name='_tab_RANAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION')))
-    ____GA_Point_iE_Extensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____GA_Point_iE_Extensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___GA_Point_iE_Extensions__item__criticality._const_tab = ____GA_Point_iE_Extensions__item__criticality_tab
     ___GA_Point_iE_Extensions__item__criticality._const_tab_at = ('..', 'id')
     ___GA_Point_iE_Extensions__item__criticality._const_tab_id = 'criticality'
     ___GA_Point_iE_Extensions__item__extensionValue = OPEN(name='extensionValue', mode=MODE_TYPE, tag=(2, TAG_CONTEXT_SPEC, TAG_EXPLICIT), typeref=ASN1RefClassField(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION'), ['Extension']))
     ____GA_Point_iE_Extensions__item__extensionValue_tab = CLASS(name='_tab_RANAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION')))
-    ____GA_Point_iE_Extensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____GA_Point_iE_Extensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___GA_Point_iE_Extensions__item__extensionValue._const_tab = ____GA_Point_iE_Extensions__item__extensionValue_tab
     ___GA_Point_iE_Extensions__item__extensionValue._const_tab_at = ('..', 'id')
     ___GA_Point_iE_Extensions__item__extensionValue._const_tab_id = 'Extension'
@@ -5543,19 +5543,19 @@ class RANAP_IEs:
     __GA_PointWithAltitude_iE_Extensions__item_ = SEQ(name='_item_', mode=MODE_TYPE, typeref=ASN1RefType(('RANAP-Containers', 'ProtocolExtensionField')))
     ___GA_PointWithAltitude_iE_Extensions__item__id = INT(name='id', mode=MODE_TYPE, tag=(0, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION'), ['id']))
     ____GA_PointWithAltitude_iE_Extensions__item__id_tab = CLASS(name='_tab_RANAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION')))
-    ____GA_PointWithAltitude_iE_Extensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____GA_PointWithAltitude_iE_Extensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___GA_PointWithAltitude_iE_Extensions__item__id._const_tab = ____GA_PointWithAltitude_iE_Extensions__item__id_tab
     ___GA_PointWithAltitude_iE_Extensions__item__id._const_tab_at = None
     ___GA_PointWithAltitude_iE_Extensions__item__id._const_tab_id = 'id'
     ___GA_PointWithAltitude_iE_Extensions__item__criticality = ENUM(name='criticality', mode=MODE_TYPE, tag=(1, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION'), ['criticality']))
     ____GA_PointWithAltitude_iE_Extensions__item__criticality_tab = CLASS(name='_tab_RANAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION')))
-    ____GA_PointWithAltitude_iE_Extensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____GA_PointWithAltitude_iE_Extensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___GA_PointWithAltitude_iE_Extensions__item__criticality._const_tab = ____GA_PointWithAltitude_iE_Extensions__item__criticality_tab
     ___GA_PointWithAltitude_iE_Extensions__item__criticality._const_tab_at = ('..', 'id')
     ___GA_PointWithAltitude_iE_Extensions__item__criticality._const_tab_id = 'criticality'
     ___GA_PointWithAltitude_iE_Extensions__item__extensionValue = OPEN(name='extensionValue', mode=MODE_TYPE, tag=(2, TAG_CONTEXT_SPEC, TAG_EXPLICIT), typeref=ASN1RefClassField(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION'), ['Extension']))
     ____GA_PointWithAltitude_iE_Extensions__item__extensionValue_tab = CLASS(name='_tab_RANAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION')))
-    ____GA_PointWithAltitude_iE_Extensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____GA_PointWithAltitude_iE_Extensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___GA_PointWithAltitude_iE_Extensions__item__extensionValue._const_tab = ____GA_PointWithAltitude_iE_Extensions__item__extensionValue_tab
     ___GA_PointWithAltitude_iE_Extensions__item__extensionValue._const_tab_at = ('..', 'id')
     ___GA_PointWithAltitude_iE_Extensions__item__extensionValue._const_tab_id = 'Extension'
@@ -5591,19 +5591,19 @@ class RANAP_IEs:
     __GA_PointWithAltitudeAndUncertaintyEllipsoid_iE_Extensions__item_ = SEQ(name='_item_', mode=MODE_TYPE, typeref=ASN1RefType(('RANAP-Containers', 'ProtocolExtensionField')))
     ___GA_PointWithAltitudeAndUncertaintyEllipsoid_iE_Extensions__item__id = INT(name='id', mode=MODE_TYPE, tag=(0, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION'), ['id']))
     ____GA_PointWithAltitudeAndUncertaintyEllipsoid_iE_Extensions__item__id_tab = CLASS(name='_tab_RANAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION')))
-    ____GA_PointWithAltitudeAndUncertaintyEllipsoid_iE_Extensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____GA_PointWithAltitudeAndUncertaintyEllipsoid_iE_Extensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___GA_PointWithAltitudeAndUncertaintyEllipsoid_iE_Extensions__item__id._const_tab = ____GA_PointWithAltitudeAndUncertaintyEllipsoid_iE_Extensions__item__id_tab
     ___GA_PointWithAltitudeAndUncertaintyEllipsoid_iE_Extensions__item__id._const_tab_at = None
     ___GA_PointWithAltitudeAndUncertaintyEllipsoid_iE_Extensions__item__id._const_tab_id = 'id'
     ___GA_PointWithAltitudeAndUncertaintyEllipsoid_iE_Extensions__item__criticality = ENUM(name='criticality', mode=MODE_TYPE, tag=(1, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION'), ['criticality']))
     ____GA_PointWithAltitudeAndUncertaintyEllipsoid_iE_Extensions__item__criticality_tab = CLASS(name='_tab_RANAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION')))
-    ____GA_PointWithAltitudeAndUncertaintyEllipsoid_iE_Extensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____GA_PointWithAltitudeAndUncertaintyEllipsoid_iE_Extensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___GA_PointWithAltitudeAndUncertaintyEllipsoid_iE_Extensions__item__criticality._const_tab = ____GA_PointWithAltitudeAndUncertaintyEllipsoid_iE_Extensions__item__criticality_tab
     ___GA_PointWithAltitudeAndUncertaintyEllipsoid_iE_Extensions__item__criticality._const_tab_at = ('..', 'id')
     ___GA_PointWithAltitudeAndUncertaintyEllipsoid_iE_Extensions__item__criticality._const_tab_id = 'criticality'
     ___GA_PointWithAltitudeAndUncertaintyEllipsoid_iE_Extensions__item__extensionValue = OPEN(name='extensionValue', mode=MODE_TYPE, tag=(2, TAG_CONTEXT_SPEC, TAG_EXPLICIT), typeref=ASN1RefClassField(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION'), ['Extension']))
     ____GA_PointWithAltitudeAndUncertaintyEllipsoid_iE_Extensions__item__extensionValue_tab = CLASS(name='_tab_RANAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION')))
-    ____GA_PointWithAltitudeAndUncertaintyEllipsoid_iE_Extensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____GA_PointWithAltitudeAndUncertaintyEllipsoid_iE_Extensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___GA_PointWithAltitudeAndUncertaintyEllipsoid_iE_Extensions__item__extensionValue._const_tab = ____GA_PointWithAltitudeAndUncertaintyEllipsoid_iE_Extensions__item__extensionValue_tab
     ___GA_PointWithAltitudeAndUncertaintyEllipsoid_iE_Extensions__item__extensionValue._const_tab_at = ('..', 'id')
     ___GA_PointWithAltitudeAndUncertaintyEllipsoid_iE_Extensions__item__extensionValue._const_tab_id = 'Extension'
@@ -5636,19 +5636,19 @@ class RANAP_IEs:
     __GA_PointWithUnCertainty_iE_Extensions__item_ = SEQ(name='_item_', mode=MODE_TYPE, typeref=ASN1RefType(('RANAP-Containers', 'ProtocolExtensionField')))
     ___GA_PointWithUnCertainty_iE_Extensions__item__id = INT(name='id', mode=MODE_TYPE, tag=(0, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION'), ['id']))
     ____GA_PointWithUnCertainty_iE_Extensions__item__id_tab = CLASS(name='_tab_RANAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION')))
-    ____GA_PointWithUnCertainty_iE_Extensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____GA_PointWithUnCertainty_iE_Extensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___GA_PointWithUnCertainty_iE_Extensions__item__id._const_tab = ____GA_PointWithUnCertainty_iE_Extensions__item__id_tab
     ___GA_PointWithUnCertainty_iE_Extensions__item__id._const_tab_at = None
     ___GA_PointWithUnCertainty_iE_Extensions__item__id._const_tab_id = 'id'
     ___GA_PointWithUnCertainty_iE_Extensions__item__criticality = ENUM(name='criticality', mode=MODE_TYPE, tag=(1, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION'), ['criticality']))
     ____GA_PointWithUnCertainty_iE_Extensions__item__criticality_tab = CLASS(name='_tab_RANAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION')))
-    ____GA_PointWithUnCertainty_iE_Extensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____GA_PointWithUnCertainty_iE_Extensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___GA_PointWithUnCertainty_iE_Extensions__item__criticality._const_tab = ____GA_PointWithUnCertainty_iE_Extensions__item__criticality_tab
     ___GA_PointWithUnCertainty_iE_Extensions__item__criticality._const_tab_at = ('..', 'id')
     ___GA_PointWithUnCertainty_iE_Extensions__item__criticality._const_tab_id = 'criticality'
     ___GA_PointWithUnCertainty_iE_Extensions__item__extensionValue = OPEN(name='extensionValue', mode=MODE_TYPE, tag=(2, TAG_CONTEXT_SPEC, TAG_EXPLICIT), typeref=ASN1RefClassField(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION'), ['Extension']))
     ____GA_PointWithUnCertainty_iE_Extensions__item__extensionValue_tab = CLASS(name='_tab_RANAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION')))
-    ____GA_PointWithUnCertainty_iE_Extensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____GA_PointWithUnCertainty_iE_Extensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___GA_PointWithUnCertainty_iE_Extensions__item__extensionValue._const_tab = ____GA_PointWithUnCertainty_iE_Extensions__item__extensionValue_tab
     ___GA_PointWithUnCertainty_iE_Extensions__item__extensionValue._const_tab_at = ('..', 'id')
     ___GA_PointWithUnCertainty_iE_Extensions__item__extensionValue._const_tab_id = 'Extension'
@@ -5683,19 +5683,19 @@ class RANAP_IEs:
     __GA_PointWithUnCertaintyEllipse_iE_Extensions__item_ = SEQ(name='_item_', mode=MODE_TYPE, typeref=ASN1RefType(('RANAP-Containers', 'ProtocolExtensionField')))
     ___GA_PointWithUnCertaintyEllipse_iE_Extensions__item__id = INT(name='id', mode=MODE_TYPE, tag=(0, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION'), ['id']))
     ____GA_PointWithUnCertaintyEllipse_iE_Extensions__item__id_tab = CLASS(name='_tab_RANAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION')))
-    ____GA_PointWithUnCertaintyEllipse_iE_Extensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____GA_PointWithUnCertaintyEllipse_iE_Extensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___GA_PointWithUnCertaintyEllipse_iE_Extensions__item__id._const_tab = ____GA_PointWithUnCertaintyEllipse_iE_Extensions__item__id_tab
     ___GA_PointWithUnCertaintyEllipse_iE_Extensions__item__id._const_tab_at = None
     ___GA_PointWithUnCertaintyEllipse_iE_Extensions__item__id._const_tab_id = 'id'
     ___GA_PointWithUnCertaintyEllipse_iE_Extensions__item__criticality = ENUM(name='criticality', mode=MODE_TYPE, tag=(1, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION'), ['criticality']))
     ____GA_PointWithUnCertaintyEllipse_iE_Extensions__item__criticality_tab = CLASS(name='_tab_RANAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION')))
-    ____GA_PointWithUnCertaintyEllipse_iE_Extensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____GA_PointWithUnCertaintyEllipse_iE_Extensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___GA_PointWithUnCertaintyEllipse_iE_Extensions__item__criticality._const_tab = ____GA_PointWithUnCertaintyEllipse_iE_Extensions__item__criticality_tab
     ___GA_PointWithUnCertaintyEllipse_iE_Extensions__item__criticality._const_tab_at = ('..', 'id')
     ___GA_PointWithUnCertaintyEllipse_iE_Extensions__item__criticality._const_tab_id = 'criticality'
     ___GA_PointWithUnCertaintyEllipse_iE_Extensions__item__extensionValue = OPEN(name='extensionValue', mode=MODE_TYPE, tag=(2, TAG_CONTEXT_SPEC, TAG_EXPLICIT), typeref=ASN1RefClassField(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION'), ['Extension']))
     ____GA_PointWithUnCertaintyEllipse_iE_Extensions__item__extensionValue_tab = CLASS(name='_tab_RANAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION')))
-    ____GA_PointWithUnCertaintyEllipse_iE_Extensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____GA_PointWithUnCertaintyEllipse_iE_Extensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___GA_PointWithUnCertaintyEllipse_iE_Extensions__item__extensionValue._const_tab = ____GA_PointWithUnCertaintyEllipse_iE_Extensions__item__extensionValue_tab
     ___GA_PointWithUnCertaintyEllipse_iE_Extensions__item__extensionValue._const_tab_at = ('..', 'id')
     ___GA_PointWithUnCertaintyEllipse_iE_Extensions__item__extensionValue._const_tab_id = 'Extension'
@@ -5727,19 +5727,19 @@ class RANAP_IEs:
     ___GA_Polygon__item__iE_Extensions__item_ = SEQ(name='_item_', mode=MODE_TYPE, typeref=ASN1RefType(('RANAP-Containers', 'ProtocolExtensionField')))
     ____GA_Polygon__item__iE_Extensions__item__id = INT(name='id', mode=MODE_TYPE, tag=(0, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION'), ['id']))
     _____GA_Polygon__item__iE_Extensions__item__id_tab = CLASS(name='_tab_RANAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION')))
-    _____GA_Polygon__item__iE_Extensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    _____GA_Polygon__item__iE_Extensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ____GA_Polygon__item__iE_Extensions__item__id._const_tab = _____GA_Polygon__item__iE_Extensions__item__id_tab
     ____GA_Polygon__item__iE_Extensions__item__id._const_tab_at = None
     ____GA_Polygon__item__iE_Extensions__item__id._const_tab_id = 'id'
     ____GA_Polygon__item__iE_Extensions__item__criticality = ENUM(name='criticality', mode=MODE_TYPE, tag=(1, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION'), ['criticality']))
     _____GA_Polygon__item__iE_Extensions__item__criticality_tab = CLASS(name='_tab_RANAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION')))
-    _____GA_Polygon__item__iE_Extensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    _____GA_Polygon__item__iE_Extensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ____GA_Polygon__item__iE_Extensions__item__criticality._const_tab = _____GA_Polygon__item__iE_Extensions__item__criticality_tab
     ____GA_Polygon__item__iE_Extensions__item__criticality._const_tab_at = ('..', 'id')
     ____GA_Polygon__item__iE_Extensions__item__criticality._const_tab_id = 'criticality'
     ____GA_Polygon__item__iE_Extensions__item__extensionValue = OPEN(name='extensionValue', mode=MODE_TYPE, tag=(2, TAG_CONTEXT_SPEC, TAG_EXPLICIT), typeref=ASN1RefClassField(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION'), ['Extension']))
     _____GA_Polygon__item__iE_Extensions__item__extensionValue_tab = CLASS(name='_tab_RANAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION')))
-    _____GA_Polygon__item__iE_Extensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    _____GA_Polygon__item__iE_Extensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ____GA_Polygon__item__iE_Extensions__item__extensionValue._const_tab = _____GA_Polygon__item__iE_Extensions__item__extensionValue_tab
     ____GA_Polygon__item__iE_Extensions__item__extensionValue._const_tab_at = ('..', 'id')
     ____GA_Polygon__item__iE_Extensions__item__extensionValue._const_tab_id = 'Extension'
@@ -5790,19 +5790,19 @@ class RANAP_IEs:
     __GERAN_Cell_ID_iE_Extensions__item_ = SEQ(name='_item_', mode=MODE_TYPE, typeref=ASN1RefType(('RANAP-Containers', 'ProtocolExtensionField')))
     ___GERAN_Cell_ID_iE_Extensions__item__id = INT(name='id', mode=MODE_TYPE, tag=(0, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION'), ['id']))
     ____GERAN_Cell_ID_iE_Extensions__item__id_tab = CLASS(name='_tab_RANAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION')))
-    ____GERAN_Cell_ID_iE_Extensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____GERAN_Cell_ID_iE_Extensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___GERAN_Cell_ID_iE_Extensions__item__id._const_tab = ____GERAN_Cell_ID_iE_Extensions__item__id_tab
     ___GERAN_Cell_ID_iE_Extensions__item__id._const_tab_at = None
     ___GERAN_Cell_ID_iE_Extensions__item__id._const_tab_id = 'id'
     ___GERAN_Cell_ID_iE_Extensions__item__criticality = ENUM(name='criticality', mode=MODE_TYPE, tag=(1, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION'), ['criticality']))
     ____GERAN_Cell_ID_iE_Extensions__item__criticality_tab = CLASS(name='_tab_RANAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION')))
-    ____GERAN_Cell_ID_iE_Extensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____GERAN_Cell_ID_iE_Extensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___GERAN_Cell_ID_iE_Extensions__item__criticality._const_tab = ____GERAN_Cell_ID_iE_Extensions__item__criticality_tab
     ___GERAN_Cell_ID_iE_Extensions__item__criticality._const_tab_at = ('..', 'id')
     ___GERAN_Cell_ID_iE_Extensions__item__criticality._const_tab_id = 'criticality'
     ___GERAN_Cell_ID_iE_Extensions__item__extensionValue = OPEN(name='extensionValue', mode=MODE_TYPE, tag=(2, TAG_CONTEXT_SPEC, TAG_EXPLICIT), typeref=ASN1RefClassField(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION'), ['Extension']))
     ____GERAN_Cell_ID_iE_Extensions__item__extensionValue_tab = CLASS(name='_tab_RANAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION')))
-    ____GERAN_Cell_ID_iE_Extensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____GERAN_Cell_ID_iE_Extensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___GERAN_Cell_ID_iE_Extensions__item__extensionValue._const_tab = ____GERAN_Cell_ID_iE_Extensions__item__extensionValue_tab
     ___GERAN_Cell_ID_iE_Extensions__item__extensionValue._const_tab_at = ('..', 'id')
     ___GERAN_Cell_ID_iE_Extensions__item__extensionValue._const_tab_id = 'Extension'
@@ -5879,19 +5879,19 @@ class RANAP_IEs:
     __IMEIGroup_iE_Extensions__item_ = SEQ(name='_item_', mode=MODE_TYPE, typeref=ASN1RefType(('RANAP-Containers', 'ProtocolExtensionField')))
     ___IMEIGroup_iE_Extensions__item__id = INT(name='id', mode=MODE_TYPE, tag=(0, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION'), ['id']))
     ____IMEIGroup_iE_Extensions__item__id_tab = CLASS(name='_tab_RANAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION')))
-    ____IMEIGroup_iE_Extensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____IMEIGroup_iE_Extensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___IMEIGroup_iE_Extensions__item__id._const_tab = ____IMEIGroup_iE_Extensions__item__id_tab
     ___IMEIGroup_iE_Extensions__item__id._const_tab_at = None
     ___IMEIGroup_iE_Extensions__item__id._const_tab_id = 'id'
     ___IMEIGroup_iE_Extensions__item__criticality = ENUM(name='criticality', mode=MODE_TYPE, tag=(1, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION'), ['criticality']))
     ____IMEIGroup_iE_Extensions__item__criticality_tab = CLASS(name='_tab_RANAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION')))
-    ____IMEIGroup_iE_Extensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____IMEIGroup_iE_Extensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___IMEIGroup_iE_Extensions__item__criticality._const_tab = ____IMEIGroup_iE_Extensions__item__criticality_tab
     ___IMEIGroup_iE_Extensions__item__criticality._const_tab_at = ('..', 'id')
     ___IMEIGroup_iE_Extensions__item__criticality._const_tab_id = 'criticality'
     ___IMEIGroup_iE_Extensions__item__extensionValue = OPEN(name='extensionValue', mode=MODE_TYPE, tag=(2, TAG_CONTEXT_SPEC, TAG_EXPLICIT), typeref=ASN1RefClassField(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION'), ['Extension']))
     ____IMEIGroup_iE_Extensions__item__extensionValue_tab = CLASS(name='_tab_RANAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION')))
-    ____IMEIGroup_iE_Extensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____IMEIGroup_iE_Extensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___IMEIGroup_iE_Extensions__item__extensionValue._const_tab = ____IMEIGroup_iE_Extensions__item__extensionValue_tab
     ___IMEIGroup_iE_Extensions__item__extensionValue._const_tab_at = ('..', 'id')
     ___IMEIGroup_iE_Extensions__item__extensionValue._const_tab_id = 'Extension'
@@ -5933,19 +5933,19 @@ class RANAP_IEs:
     __IMEISVGroup_iE_Extensions__item_ = SEQ(name='_item_', mode=MODE_TYPE, typeref=ASN1RefType(('RANAP-Containers', 'ProtocolExtensionField')))
     ___IMEISVGroup_iE_Extensions__item__id = INT(name='id', mode=MODE_TYPE, tag=(0, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION'), ['id']))
     ____IMEISVGroup_iE_Extensions__item__id_tab = CLASS(name='_tab_RANAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION')))
-    ____IMEISVGroup_iE_Extensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____IMEISVGroup_iE_Extensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___IMEISVGroup_iE_Extensions__item__id._const_tab = ____IMEISVGroup_iE_Extensions__item__id_tab
     ___IMEISVGroup_iE_Extensions__item__id._const_tab_at = None
     ___IMEISVGroup_iE_Extensions__item__id._const_tab_id = 'id'
     ___IMEISVGroup_iE_Extensions__item__criticality = ENUM(name='criticality', mode=MODE_TYPE, tag=(1, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION'), ['criticality']))
     ____IMEISVGroup_iE_Extensions__item__criticality_tab = CLASS(name='_tab_RANAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION')))
-    ____IMEISVGroup_iE_Extensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____IMEISVGroup_iE_Extensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___IMEISVGroup_iE_Extensions__item__criticality._const_tab = ____IMEISVGroup_iE_Extensions__item__criticality_tab
     ___IMEISVGroup_iE_Extensions__item__criticality._const_tab_at = ('..', 'id')
     ___IMEISVGroup_iE_Extensions__item__criticality._const_tab_id = 'criticality'
     ___IMEISVGroup_iE_Extensions__item__extensionValue = OPEN(name='extensionValue', mode=MODE_TYPE, tag=(2, TAG_CONTEXT_SPEC, TAG_EXPLICIT), typeref=ASN1RefClassField(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION'), ['Extension']))
     ____IMEISVGroup_iE_Extensions__item__extensionValue_tab = CLASS(name='_tab_RANAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION')))
-    ____IMEISVGroup_iE_Extensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____IMEISVGroup_iE_Extensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___IMEISVGroup_iE_Extensions__item__extensionValue._const_tab = ____IMEISVGroup_iE_Extensions__item__extensionValue_tab
     ___IMEISVGroup_iE_Extensions__item__extensionValue._const_tab_at = ('..', 'id')
     ___IMEISVGroup_iE_Extensions__item__extensionValue._const_tab_id = 'Extension'
@@ -5987,7 +5987,7 @@ class RANAP_IEs:
     _____ImmediateMDT_iE_Extensions__item__id_tab_val_Extension_1 = CHOICE(name='Extension', mode=MODE_TYPE, typeref=ASN1RefType(('RANAP-IEs', 'M5Report')))
     _____ImmediateMDT_iE_Extensions__item__id_tab_val_Extension_2 = SEQ(name='Extension', mode=MODE_TYPE, typeref=ASN1RefType(('RANAP-IEs', 'M6Report')))
     _____ImmediateMDT_iE_Extensions__item__id_tab_val_Extension_3 = SEQ(name='Extension', mode=MODE_TYPE, typeref=ASN1RefType(('RANAP-IEs', 'M7Report')))
-    ____ImmediateMDT_iE_Extensions__item__id_tab._val = ASN1Set(rv=[dict([('id', 265), ('criticality', 'ignore'), ('Extension', _____ImmediateMDT_iE_Extensions__item__id_tab_val_Extension_0), ('presence', 'optional')]), dict([('id', 266), ('criticality', 'ignore'), ('Extension', _____ImmediateMDT_iE_Extensions__item__id_tab_val_Extension_1), ('presence', 'optional')]), dict([('id', 267), ('criticality', 'ignore'), ('Extension', _____ImmediateMDT_iE_Extensions__item__id_tab_val_Extension_2), ('presence', 'optional')]), dict([('id', 268), ('criticality', 'ignore'), ('Extension', _____ImmediateMDT_iE_Extensions__item__id_tab_val_Extension_3), ('presence', 'optional')])], rr=[], ev=None, er=[])
+    ____ImmediateMDT_iE_Extensions__item__id_tab._val = ASN1Set(rv=[dict([('id', 265), ('criticality', 'ignore'), ('Extension', _____ImmediateMDT_iE_Extensions__item__id_tab_val_Extension_0), ('presence', 'optional')]), dict([('id', 266), ('criticality', 'ignore'), ('Extension', _____ImmediateMDT_iE_Extensions__item__id_tab_val_Extension_1), ('presence', 'optional')]), dict([('id', 267), ('criticality', 'ignore'), ('Extension', _____ImmediateMDT_iE_Extensions__item__id_tab_val_Extension_2), ('presence', 'optional')]), dict([('id', 268), ('criticality', 'ignore'), ('Extension', _____ImmediateMDT_iE_Extensions__item__id_tab_val_Extension_3), ('presence', 'optional')])], rr=[], ev=[], er=[])
     ___ImmediateMDT_iE_Extensions__item__id._const_tab = ____ImmediateMDT_iE_Extensions__item__id_tab
     ___ImmediateMDT_iE_Extensions__item__id._const_tab_at = None
     ___ImmediateMDT_iE_Extensions__item__id._const_tab_id = 'id'
@@ -6086,19 +6086,19 @@ class RANAP_IEs:
     __IntegrityProtectionInformation_iE_Extensions__item_ = SEQ(name='_item_', mode=MODE_TYPE, typeref=ASN1RefType(('RANAP-Containers', 'ProtocolExtensionField')))
     ___IntegrityProtectionInformation_iE_Extensions__item__id = INT(name='id', mode=MODE_TYPE, tag=(0, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION'), ['id']))
     ____IntegrityProtectionInformation_iE_Extensions__item__id_tab = CLASS(name='_tab_RANAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION')))
-    ____IntegrityProtectionInformation_iE_Extensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____IntegrityProtectionInformation_iE_Extensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___IntegrityProtectionInformation_iE_Extensions__item__id._const_tab = ____IntegrityProtectionInformation_iE_Extensions__item__id_tab
     ___IntegrityProtectionInformation_iE_Extensions__item__id._const_tab_at = None
     ___IntegrityProtectionInformation_iE_Extensions__item__id._const_tab_id = 'id'
     ___IntegrityProtectionInformation_iE_Extensions__item__criticality = ENUM(name='criticality', mode=MODE_TYPE, tag=(1, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION'), ['criticality']))
     ____IntegrityProtectionInformation_iE_Extensions__item__criticality_tab = CLASS(name='_tab_RANAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION')))
-    ____IntegrityProtectionInformation_iE_Extensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____IntegrityProtectionInformation_iE_Extensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___IntegrityProtectionInformation_iE_Extensions__item__criticality._const_tab = ____IntegrityProtectionInformation_iE_Extensions__item__criticality_tab
     ___IntegrityProtectionInformation_iE_Extensions__item__criticality._const_tab_at = ('..', 'id')
     ___IntegrityProtectionInformation_iE_Extensions__item__criticality._const_tab_id = 'criticality'
     ___IntegrityProtectionInformation_iE_Extensions__item__extensionValue = OPEN(name='extensionValue', mode=MODE_TYPE, tag=(2, TAG_CONTEXT_SPEC, TAG_EXPLICIT), typeref=ASN1RefClassField(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION'), ['Extension']))
     ____IntegrityProtectionInformation_iE_Extensions__item__extensionValue_tab = CLASS(name='_tab_RANAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION')))
-    ____IntegrityProtectionInformation_iE_Extensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____IntegrityProtectionInformation_iE_Extensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___IntegrityProtectionInformation_iE_Extensions__item__extensionValue._const_tab = ____IntegrityProtectionInformation_iE_Extensions__item__extensionValue_tab
     ___IntegrityProtectionInformation_iE_Extensions__item__extensionValue._const_tab_at = ('..', 'id')
     ___IntegrityProtectionInformation_iE_Extensions__item__extensionValue._const_tab_id = 'Extension'
@@ -6141,19 +6141,19 @@ class RANAP_IEs:
     __InterSystemInformation_TransparentContainer_iE_Extensions__item_ = SEQ(name='_item_', mode=MODE_TYPE, typeref=ASN1RefType(('RANAP-Containers', 'ProtocolExtensionField')))
     ___InterSystemInformation_TransparentContainer_iE_Extensions__item__id = INT(name='id', mode=MODE_TYPE, tag=(0, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION'), ['id']))
     ____InterSystemInformation_TransparentContainer_iE_Extensions__item__id_tab = CLASS(name='_tab_RANAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION')))
-    ____InterSystemInformation_TransparentContainer_iE_Extensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____InterSystemInformation_TransparentContainer_iE_Extensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___InterSystemInformation_TransparentContainer_iE_Extensions__item__id._const_tab = ____InterSystemInformation_TransparentContainer_iE_Extensions__item__id_tab
     ___InterSystemInformation_TransparentContainer_iE_Extensions__item__id._const_tab_at = None
     ___InterSystemInformation_TransparentContainer_iE_Extensions__item__id._const_tab_id = 'id'
     ___InterSystemInformation_TransparentContainer_iE_Extensions__item__criticality = ENUM(name='criticality', mode=MODE_TYPE, tag=(1, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION'), ['criticality']))
     ____InterSystemInformation_TransparentContainer_iE_Extensions__item__criticality_tab = CLASS(name='_tab_RANAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION')))
-    ____InterSystemInformation_TransparentContainer_iE_Extensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____InterSystemInformation_TransparentContainer_iE_Extensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___InterSystemInformation_TransparentContainer_iE_Extensions__item__criticality._const_tab = ____InterSystemInformation_TransparentContainer_iE_Extensions__item__criticality_tab
     ___InterSystemInformation_TransparentContainer_iE_Extensions__item__criticality._const_tab_at = ('..', 'id')
     ___InterSystemInformation_TransparentContainer_iE_Extensions__item__criticality._const_tab_id = 'criticality'
     ___InterSystemInformation_TransparentContainer_iE_Extensions__item__extensionValue = OPEN(name='extensionValue', mode=MODE_TYPE, tag=(2, TAG_CONTEXT_SPEC, TAG_EXPLICIT), typeref=ASN1RefClassField(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION'), ['Extension']))
     ____InterSystemInformation_TransparentContainer_iE_Extensions__item__extensionValue_tab = CLASS(name='_tab_RANAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION')))
-    ____InterSystemInformation_TransparentContainer_iE_Extensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____InterSystemInformation_TransparentContainer_iE_Extensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___InterSystemInformation_TransparentContainer_iE_Extensions__item__extensionValue._const_tab = ____InterSystemInformation_TransparentContainer_iE_Extensions__item__extensionValue_tab
     ___InterSystemInformation_TransparentContainer_iE_Extensions__item__extensionValue._const_tab_at = ('..', 'id')
     ___InterSystemInformation_TransparentContainer_iE_Extensions__item__extensionValue._const_tab_id = 'Extension'
@@ -6208,19 +6208,19 @@ class RANAP_IEs:
     ___LA_LIST__item__iE_Extensions__item_ = SEQ(name='_item_', mode=MODE_TYPE, typeref=ASN1RefType(('RANAP-Containers', 'ProtocolExtensionField')))
     ____LA_LIST__item__iE_Extensions__item__id = INT(name='id', mode=MODE_TYPE, tag=(0, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION'), ['id']))
     _____LA_LIST__item__iE_Extensions__item__id_tab = CLASS(name='_tab_RANAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION')))
-    _____LA_LIST__item__iE_Extensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    _____LA_LIST__item__iE_Extensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ____LA_LIST__item__iE_Extensions__item__id._const_tab = _____LA_LIST__item__iE_Extensions__item__id_tab
     ____LA_LIST__item__iE_Extensions__item__id._const_tab_at = None
     ____LA_LIST__item__iE_Extensions__item__id._const_tab_id = 'id'
     ____LA_LIST__item__iE_Extensions__item__criticality = ENUM(name='criticality', mode=MODE_TYPE, tag=(1, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION'), ['criticality']))
     _____LA_LIST__item__iE_Extensions__item__criticality_tab = CLASS(name='_tab_RANAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION')))
-    _____LA_LIST__item__iE_Extensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    _____LA_LIST__item__iE_Extensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ____LA_LIST__item__iE_Extensions__item__criticality._const_tab = _____LA_LIST__item__iE_Extensions__item__criticality_tab
     ____LA_LIST__item__iE_Extensions__item__criticality._const_tab_at = ('..', 'id')
     ____LA_LIST__item__iE_Extensions__item__criticality._const_tab_id = 'criticality'
     ____LA_LIST__item__iE_Extensions__item__extensionValue = OPEN(name='extensionValue', mode=MODE_TYPE, tag=(2, TAG_CONTEXT_SPEC, TAG_EXPLICIT), typeref=ASN1RefClassField(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION'), ['Extension']))
     _____LA_LIST__item__iE_Extensions__item__extensionValue_tab = CLASS(name='_tab_RANAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION')))
-    _____LA_LIST__item__iE_Extensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    _____LA_LIST__item__iE_Extensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ____LA_LIST__item__iE_Extensions__item__extensionValue._const_tab = _____LA_LIST__item__iE_Extensions__item__extensionValue_tab
     ____LA_LIST__item__iE_Extensions__item__extensionValue._const_tab_at = ('..', 'id')
     ____LA_LIST__item__iE_Extensions__item__extensionValue._const_tab_id = 'Extension'
@@ -6257,19 +6257,19 @@ class RANAP_IEs:
     __LAI_iE_Extensions__item_ = SEQ(name='_item_', mode=MODE_TYPE, typeref=ASN1RefType(('RANAP-Containers', 'ProtocolExtensionField')))
     ___LAI_iE_Extensions__item__id = INT(name='id', mode=MODE_TYPE, tag=(0, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION'), ['id']))
     ____LAI_iE_Extensions__item__id_tab = CLASS(name='_tab_RANAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION')))
-    ____LAI_iE_Extensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____LAI_iE_Extensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___LAI_iE_Extensions__item__id._const_tab = ____LAI_iE_Extensions__item__id_tab
     ___LAI_iE_Extensions__item__id._const_tab_at = None
     ___LAI_iE_Extensions__item__id._const_tab_id = 'id'
     ___LAI_iE_Extensions__item__criticality = ENUM(name='criticality', mode=MODE_TYPE, tag=(1, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION'), ['criticality']))
     ____LAI_iE_Extensions__item__criticality_tab = CLASS(name='_tab_RANAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION')))
-    ____LAI_iE_Extensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____LAI_iE_Extensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___LAI_iE_Extensions__item__criticality._const_tab = ____LAI_iE_Extensions__item__criticality_tab
     ___LAI_iE_Extensions__item__criticality._const_tab_at = ('..', 'id')
     ___LAI_iE_Extensions__item__criticality._const_tab_id = 'criticality'
     ___LAI_iE_Extensions__item__extensionValue = OPEN(name='extensionValue', mode=MODE_TYPE, tag=(2, TAG_CONTEXT_SPEC, TAG_EXPLICIT), typeref=ASN1RefClassField(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION'), ['Extension']))
     ____LAI_iE_Extensions__item__extensionValue_tab = CLASS(name='_tab_RANAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION')))
-    ____LAI_iE_Extensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____LAI_iE_Extensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___LAI_iE_Extensions__item__extensionValue._const_tab = ____LAI_iE_Extensions__item__extensionValue_tab
     ___LAI_iE_Extensions__item__extensionValue._const_tab_at = ('..', 'id')
     ___LAI_iE_Extensions__item__extensionValue._const_tab_id = 'Extension'
@@ -6301,19 +6301,19 @@ class RANAP_IEs:
     __LastKnownServiceArea_iE_Extensions__item_ = SEQ(name='_item_', mode=MODE_TYPE, typeref=ASN1RefType(('RANAP-Containers', 'ProtocolExtensionField')))
     ___LastKnownServiceArea_iE_Extensions__item__id = INT(name='id', mode=MODE_TYPE, tag=(0, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION'), ['id']))
     ____LastKnownServiceArea_iE_Extensions__item__id_tab = CLASS(name='_tab_RANAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION')))
-    ____LastKnownServiceArea_iE_Extensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____LastKnownServiceArea_iE_Extensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___LastKnownServiceArea_iE_Extensions__item__id._const_tab = ____LastKnownServiceArea_iE_Extensions__item__id_tab
     ___LastKnownServiceArea_iE_Extensions__item__id._const_tab_at = None
     ___LastKnownServiceArea_iE_Extensions__item__id._const_tab_id = 'id'
     ___LastKnownServiceArea_iE_Extensions__item__criticality = ENUM(name='criticality', mode=MODE_TYPE, tag=(1, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION'), ['criticality']))
     ____LastKnownServiceArea_iE_Extensions__item__criticality_tab = CLASS(name='_tab_RANAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION')))
-    ____LastKnownServiceArea_iE_Extensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____LastKnownServiceArea_iE_Extensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___LastKnownServiceArea_iE_Extensions__item__criticality._const_tab = ____LastKnownServiceArea_iE_Extensions__item__criticality_tab
     ___LastKnownServiceArea_iE_Extensions__item__criticality._const_tab_at = ('..', 'id')
     ___LastKnownServiceArea_iE_Extensions__item__criticality._const_tab_id = 'criticality'
     ___LastKnownServiceArea_iE_Extensions__item__extensionValue = OPEN(name='extensionValue', mode=MODE_TYPE, tag=(2, TAG_CONTEXT_SPEC, TAG_EXPLICIT), typeref=ASN1RefClassField(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION'), ['Extension']))
     ____LastKnownServiceArea_iE_Extensions__item__extensionValue_tab = CLASS(name='_tab_RANAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION')))
-    ____LastKnownServiceArea_iE_Extensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____LastKnownServiceArea_iE_Extensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___LastKnownServiceArea_iE_Extensions__item__extensionValue._const_tab = ____LastKnownServiceArea_iE_Extensions__item__extensionValue_tab
     ___LastKnownServiceArea_iE_Extensions__item__extensionValue._const_tab_at = ('..', 'id')
     ___LastKnownServiceArea_iE_Extensions__item__extensionValue._const_tab_id = 'Extension'
@@ -6347,7 +6347,7 @@ class RANAP_IEs:
     ____LastVisitedUTRANCell_Item_iE_Extensions__item__id_tab = CLASS(name='_tab_RANAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION')))
     _____LastVisitedUTRANCell_Item_iE_Extensions__item__id_tab_val_Extension_0 = INT(name='Extension', mode=MODE_TYPE, typeref=ASN1RefType(('RANAP-IEs', 'Time-UE-StayedInCell-EnhancedGranularity')))
     _____LastVisitedUTRANCell_Item_iE_Extensions__item__id_tab_val_Extension_1 = CHOICE(name='Extension', mode=MODE_TYPE, typeref=ASN1RefType(('RANAP-IEs', 'Cause')))
-    ____LastVisitedUTRANCell_Item_iE_Extensions__item__id_tab._val = ASN1Set(rv=[dict([('id', 253), ('criticality', 'ignore'), ('Extension', _____LastVisitedUTRANCell_Item_iE_Extensions__item__id_tab_val_Extension_0), ('presence', 'optional')]), dict([('id', 257), ('criticality', 'ignore'), ('Extension', _____LastVisitedUTRANCell_Item_iE_Extensions__item__id_tab_val_Extension_1), ('presence', 'optional')])], rr=[], ev=None, er=[])
+    ____LastVisitedUTRANCell_Item_iE_Extensions__item__id_tab._val = ASN1Set(rv=[dict([('id', 253), ('criticality', 'ignore'), ('Extension', _____LastVisitedUTRANCell_Item_iE_Extensions__item__id_tab_val_Extension_0), ('presence', 'optional')]), dict([('id', 257), ('criticality', 'ignore'), ('Extension', _____LastVisitedUTRANCell_Item_iE_Extensions__item__id_tab_val_Extension_1), ('presence', 'optional')])], rr=[], ev=[], er=[])
     ___LastVisitedUTRANCell_Item_iE_Extensions__item__id._const_tab = ____LastVisitedUTRANCell_Item_iE_Extensions__item__id_tab
     ___LastVisitedUTRANCell_Item_iE_Extensions__item__id._const_tab_at = None
     ___LastVisitedUTRANCell_Item_iE_Extensions__item__id._const_tab_id = 'id'
@@ -6411,19 +6411,19 @@ class RANAP_IEs:
     __InterfacesToTraceItem_iE_Extensions__item_ = SEQ(name='_item_', mode=MODE_TYPE, typeref=ASN1RefType(('RANAP-Containers', 'ProtocolExtensionField')))
     ___InterfacesToTraceItem_iE_Extensions__item__id = INT(name='id', mode=MODE_TYPE, tag=(0, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION'), ['id']))
     ____InterfacesToTraceItem_iE_Extensions__item__id_tab = CLASS(name='_tab_RANAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION')))
-    ____InterfacesToTraceItem_iE_Extensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____InterfacesToTraceItem_iE_Extensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___InterfacesToTraceItem_iE_Extensions__item__id._const_tab = ____InterfacesToTraceItem_iE_Extensions__item__id_tab
     ___InterfacesToTraceItem_iE_Extensions__item__id._const_tab_at = None
     ___InterfacesToTraceItem_iE_Extensions__item__id._const_tab_id = 'id'
     ___InterfacesToTraceItem_iE_Extensions__item__criticality = ENUM(name='criticality', mode=MODE_TYPE, tag=(1, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION'), ['criticality']))
     ____InterfacesToTraceItem_iE_Extensions__item__criticality_tab = CLASS(name='_tab_RANAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION')))
-    ____InterfacesToTraceItem_iE_Extensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____InterfacesToTraceItem_iE_Extensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___InterfacesToTraceItem_iE_Extensions__item__criticality._const_tab = ____InterfacesToTraceItem_iE_Extensions__item__criticality_tab
     ___InterfacesToTraceItem_iE_Extensions__item__criticality._const_tab_at = ('..', 'id')
     ___InterfacesToTraceItem_iE_Extensions__item__criticality._const_tab_id = 'criticality'
     ___InterfacesToTraceItem_iE_Extensions__item__extensionValue = OPEN(name='extensionValue', mode=MODE_TYPE, tag=(2, TAG_CONTEXT_SPEC, TAG_EXPLICIT), typeref=ASN1RefClassField(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION'), ['Extension']))
     ____InterfacesToTraceItem_iE_Extensions__item__extensionValue_tab = CLASS(name='_tab_RANAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION')))
-    ____InterfacesToTraceItem_iE_Extensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____InterfacesToTraceItem_iE_Extensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___InterfacesToTraceItem_iE_Extensions__item__extensionValue._const_tab = ____InterfacesToTraceItem_iE_Extensions__item__extensionValue_tab
     ___InterfacesToTraceItem_iE_Extensions__item__extensionValue._const_tab_at = ('..', 'id')
     ___InterfacesToTraceItem_iE_Extensions__item__extensionValue._const_tab_id = 'Extension'
@@ -6481,19 +6481,19 @@ class RANAP_IEs:
     __LocationReportingTransferInformation_iE_Extensions__item_ = SEQ(name='_item_', mode=MODE_TYPE, typeref=ASN1RefType(('RANAP-Containers', 'ProtocolExtensionField')))
     ___LocationReportingTransferInformation_iE_Extensions__item__id = INT(name='id', mode=MODE_TYPE, tag=(0, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION'), ['id']))
     ____LocationReportingTransferInformation_iE_Extensions__item__id_tab = CLASS(name='_tab_RANAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION')))
-    ____LocationReportingTransferInformation_iE_Extensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____LocationReportingTransferInformation_iE_Extensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___LocationReportingTransferInformation_iE_Extensions__item__id._const_tab = ____LocationReportingTransferInformation_iE_Extensions__item__id_tab
     ___LocationReportingTransferInformation_iE_Extensions__item__id._const_tab_at = None
     ___LocationReportingTransferInformation_iE_Extensions__item__id._const_tab_id = 'id'
     ___LocationReportingTransferInformation_iE_Extensions__item__criticality = ENUM(name='criticality', mode=MODE_TYPE, tag=(1, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION'), ['criticality']))
     ____LocationReportingTransferInformation_iE_Extensions__item__criticality_tab = CLASS(name='_tab_RANAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION')))
-    ____LocationReportingTransferInformation_iE_Extensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____LocationReportingTransferInformation_iE_Extensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___LocationReportingTransferInformation_iE_Extensions__item__criticality._const_tab = ____LocationReportingTransferInformation_iE_Extensions__item__criticality_tab
     ___LocationReportingTransferInformation_iE_Extensions__item__criticality._const_tab_at = ('..', 'id')
     ___LocationReportingTransferInformation_iE_Extensions__item__criticality._const_tab_id = 'criticality'
     ___LocationReportingTransferInformation_iE_Extensions__item__extensionValue = OPEN(name='extensionValue', mode=MODE_TYPE, tag=(2, TAG_CONTEXT_SPEC, TAG_EXPLICIT), typeref=ASN1RefClassField(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION'), ['Extension']))
     ____LocationReportingTransferInformation_iE_Extensions__item__extensionValue_tab = CLASS(name='_tab_RANAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION')))
-    ____LocationReportingTransferInformation_iE_Extensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____LocationReportingTransferInformation_iE_Extensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___LocationReportingTransferInformation_iE_Extensions__item__extensionValue._const_tab = ____LocationReportingTransferInformation_iE_Extensions__item__extensionValue_tab
     ___LocationReportingTransferInformation_iE_Extensions__item__extensionValue._const_tab_at = ('..', 'id')
     ___LocationReportingTransferInformation_iE_Extensions__item__extensionValue._const_tab_id = 'Extension'
@@ -6581,19 +6581,19 @@ class RANAP_IEs:
     __M4_Collection_Parameters_iE_Extensions__item_ = SEQ(name='_item_', mode=MODE_TYPE, typeref=ASN1RefType(('RANAP-Containers', 'ProtocolExtensionField')))
     ___M4_Collection_Parameters_iE_Extensions__item__id = INT(name='id', mode=MODE_TYPE, tag=(0, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION'), ['id']))
     ____M4_Collection_Parameters_iE_Extensions__item__id_tab = CLASS(name='_tab_RANAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION')))
-    ____M4_Collection_Parameters_iE_Extensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____M4_Collection_Parameters_iE_Extensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___M4_Collection_Parameters_iE_Extensions__item__id._const_tab = ____M4_Collection_Parameters_iE_Extensions__item__id_tab
     ___M4_Collection_Parameters_iE_Extensions__item__id._const_tab_at = None
     ___M4_Collection_Parameters_iE_Extensions__item__id._const_tab_id = 'id'
     ___M4_Collection_Parameters_iE_Extensions__item__criticality = ENUM(name='criticality', mode=MODE_TYPE, tag=(1, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION'), ['criticality']))
     ____M4_Collection_Parameters_iE_Extensions__item__criticality_tab = CLASS(name='_tab_RANAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION')))
-    ____M4_Collection_Parameters_iE_Extensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____M4_Collection_Parameters_iE_Extensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___M4_Collection_Parameters_iE_Extensions__item__criticality._const_tab = ____M4_Collection_Parameters_iE_Extensions__item__criticality_tab
     ___M4_Collection_Parameters_iE_Extensions__item__criticality._const_tab_at = ('..', 'id')
     ___M4_Collection_Parameters_iE_Extensions__item__criticality._const_tab_id = 'criticality'
     ___M4_Collection_Parameters_iE_Extensions__item__extensionValue = OPEN(name='extensionValue', mode=MODE_TYPE, tag=(2, TAG_CONTEXT_SPEC, TAG_EXPLICIT), typeref=ASN1RefClassField(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION'), ['Extension']))
     ____M4_Collection_Parameters_iE_Extensions__item__extensionValue_tab = CLASS(name='_tab_RANAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION')))
-    ____M4_Collection_Parameters_iE_Extensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____M4_Collection_Parameters_iE_Extensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___M4_Collection_Parameters_iE_Extensions__item__extensionValue._const_tab = ____M4_Collection_Parameters_iE_Extensions__item__extensionValue_tab
     ___M4_Collection_Parameters_iE_Extensions__item__extensionValue._const_tab_at = ('..', 'id')
     ___M4_Collection_Parameters_iE_Extensions__item__extensionValue._const_tab_id = 'Extension'
@@ -6648,19 +6648,19 @@ class RANAP_IEs:
     __M6Report_iE_Extensions__item_ = SEQ(name='_item_', mode=MODE_TYPE, typeref=ASN1RefType(('RANAP-Containers', 'ProtocolExtensionField')))
     ___M6Report_iE_Extensions__item__id = INT(name='id', mode=MODE_TYPE, tag=(0, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION'), ['id']))
     ____M6Report_iE_Extensions__item__id_tab = CLASS(name='_tab_RANAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION')))
-    ____M6Report_iE_Extensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____M6Report_iE_Extensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___M6Report_iE_Extensions__item__id._const_tab = ____M6Report_iE_Extensions__item__id_tab
     ___M6Report_iE_Extensions__item__id._const_tab_at = None
     ___M6Report_iE_Extensions__item__id._const_tab_id = 'id'
     ___M6Report_iE_Extensions__item__criticality = ENUM(name='criticality', mode=MODE_TYPE, tag=(1, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION'), ['criticality']))
     ____M6Report_iE_Extensions__item__criticality_tab = CLASS(name='_tab_RANAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION')))
-    ____M6Report_iE_Extensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____M6Report_iE_Extensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___M6Report_iE_Extensions__item__criticality._const_tab = ____M6Report_iE_Extensions__item__criticality_tab
     ___M6Report_iE_Extensions__item__criticality._const_tab_at = ('..', 'id')
     ___M6Report_iE_Extensions__item__criticality._const_tab_id = 'criticality'
     ___M6Report_iE_Extensions__item__extensionValue = OPEN(name='extensionValue', mode=MODE_TYPE, tag=(2, TAG_CONTEXT_SPEC, TAG_EXPLICIT), typeref=ASN1RefClassField(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION'), ['Extension']))
     ____M6Report_iE_Extensions__item__extensionValue_tab = CLASS(name='_tab_RANAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION')))
-    ____M6Report_iE_Extensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____M6Report_iE_Extensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___M6Report_iE_Extensions__item__extensionValue._const_tab = ____M6Report_iE_Extensions__item__extensionValue_tab
     ___M6Report_iE_Extensions__item__extensionValue._const_tab_at = ('..', 'id')
     ___M6Report_iE_Extensions__item__extensionValue._const_tab_id = 'Extension'
@@ -6696,19 +6696,19 @@ class RANAP_IEs:
     __M7Report_iE_Extensions__item_ = SEQ(name='_item_', mode=MODE_TYPE, typeref=ASN1RefType(('RANAP-Containers', 'ProtocolExtensionField')))
     ___M7Report_iE_Extensions__item__id = INT(name='id', mode=MODE_TYPE, tag=(0, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION'), ['id']))
     ____M7Report_iE_Extensions__item__id_tab = CLASS(name='_tab_RANAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION')))
-    ____M7Report_iE_Extensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____M7Report_iE_Extensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___M7Report_iE_Extensions__item__id._const_tab = ____M7Report_iE_Extensions__item__id_tab
     ___M7Report_iE_Extensions__item__id._const_tab_at = None
     ___M7Report_iE_Extensions__item__id._const_tab_id = 'id'
     ___M7Report_iE_Extensions__item__criticality = ENUM(name='criticality', mode=MODE_TYPE, tag=(1, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION'), ['criticality']))
     ____M7Report_iE_Extensions__item__criticality_tab = CLASS(name='_tab_RANAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION')))
-    ____M7Report_iE_Extensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____M7Report_iE_Extensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___M7Report_iE_Extensions__item__criticality._const_tab = ____M7Report_iE_Extensions__item__criticality_tab
     ___M7Report_iE_Extensions__item__criticality._const_tab_at = ('..', 'id')
     ___M7Report_iE_Extensions__item__criticality._const_tab_id = 'criticality'
     ___M7Report_iE_Extensions__item__extensionValue = OPEN(name='extensionValue', mode=MODE_TYPE, tag=(2, TAG_CONTEXT_SPEC, TAG_EXPLICIT), typeref=ASN1RefClassField(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION'), ['Extension']))
     ____M7Report_iE_Extensions__item__extensionValue_tab = CLASS(name='_tab_RANAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION')))
-    ____M7Report_iE_Extensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____M7Report_iE_Extensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___M7Report_iE_Extensions__item__extensionValue._const_tab = ____M7Report_iE_Extensions__item__extensionValue_tab
     ___M7Report_iE_Extensions__item__extensionValue._const_tab_at = ('..', 'id')
     ___M7Report_iE_Extensions__item__extensionValue._const_tab_id = 'Extension'
@@ -6833,7 +6833,7 @@ class RANAP_IEs:
     ___MDT_Configuration_iE_Extensions__item__id = INT(name='id', mode=MODE_TYPE, tag=(0, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION'), ['id']))
     ____MDT_Configuration_iE_Extensions__item__id_tab = CLASS(name='_tab_RANAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION')))
     _____MDT_Configuration_iE_Extensions__item__id_tab_val_Extension_0 = SEQ_OF(name='Extension', mode=MODE_TYPE, typeref=ASN1RefType(('RANAP-IEs', 'MDT-PLMN-List')))
-    ____MDT_Configuration_iE_Extensions__item__id_tab._val = ASN1Set(rv=[dict([('id', 264), ('criticality', 'ignore'), ('Extension', _____MDT_Configuration_iE_Extensions__item__id_tab_val_Extension_0), ('presence', 'optional')])], rr=[], ev=None, er=[])
+    ____MDT_Configuration_iE_Extensions__item__id_tab._val = ASN1Set(rv=[dict([('id', 264), ('criticality', 'ignore'), ('Extension', _____MDT_Configuration_iE_Extensions__item__id_tab_val_Extension_0), ('presence', 'optional')])], rr=[], ev=[], er=[])
     ___MDT_Configuration_iE_Extensions__item__id._const_tab = ____MDT_Configuration_iE_Extensions__item__id_tab
     ___MDT_Configuration_iE_Extensions__item__id._const_tab_at = None
     ___MDT_Configuration_iE_Extensions__item__id._const_tab_id = 'id'
@@ -6948,19 +6948,19 @@ class RANAP_IEs:
     __Offload_RAB_Parameters_iE_Extensions__item_ = SEQ(name='_item_', mode=MODE_TYPE, typeref=ASN1RefType(('RANAP-Containers', 'ProtocolExtensionField')))
     ___Offload_RAB_Parameters_iE_Extensions__item__id = INT(name='id', mode=MODE_TYPE, tag=(0, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION'), ['id']))
     ____Offload_RAB_Parameters_iE_Extensions__item__id_tab = CLASS(name='_tab_RANAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION')))
-    ____Offload_RAB_Parameters_iE_Extensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____Offload_RAB_Parameters_iE_Extensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___Offload_RAB_Parameters_iE_Extensions__item__id._const_tab = ____Offload_RAB_Parameters_iE_Extensions__item__id_tab
     ___Offload_RAB_Parameters_iE_Extensions__item__id._const_tab_at = None
     ___Offload_RAB_Parameters_iE_Extensions__item__id._const_tab_id = 'id'
     ___Offload_RAB_Parameters_iE_Extensions__item__criticality = ENUM(name='criticality', mode=MODE_TYPE, tag=(1, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION'), ['criticality']))
     ____Offload_RAB_Parameters_iE_Extensions__item__criticality_tab = CLASS(name='_tab_RANAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION')))
-    ____Offload_RAB_Parameters_iE_Extensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____Offload_RAB_Parameters_iE_Extensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___Offload_RAB_Parameters_iE_Extensions__item__criticality._const_tab = ____Offload_RAB_Parameters_iE_Extensions__item__criticality_tab
     ___Offload_RAB_Parameters_iE_Extensions__item__criticality._const_tab_at = ('..', 'id')
     ___Offload_RAB_Parameters_iE_Extensions__item__criticality._const_tab_id = 'criticality'
     ___Offload_RAB_Parameters_iE_Extensions__item__extensionValue = OPEN(name='extensionValue', mode=MODE_TYPE, tag=(2, TAG_CONTEXT_SPEC, TAG_EXPLICIT), typeref=ASN1RefClassField(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION'), ['Extension']))
     ____Offload_RAB_Parameters_iE_Extensions__item__extensionValue_tab = CLASS(name='_tab_RANAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION')))
-    ____Offload_RAB_Parameters_iE_Extensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____Offload_RAB_Parameters_iE_Extensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___Offload_RAB_Parameters_iE_Extensions__item__extensionValue._const_tab = ____Offload_RAB_Parameters_iE_Extensions__item__extensionValue_tab
     ___Offload_RAB_Parameters_iE_Extensions__item__extensionValue._const_tab_at = ('..', 'id')
     ___Offload_RAB_Parameters_iE_Extensions__item__extensionValue._const_tab_id = 'Extension'
@@ -7054,19 +7054,19 @@ class RANAP_IEs:
     __PeriodicLocationInfo_iE_Extensions__item_ = SEQ(name='_item_', mode=MODE_TYPE, typeref=ASN1RefType(('RANAP-Containers', 'ProtocolExtensionField')))
     ___PeriodicLocationInfo_iE_Extensions__item__id = INT(name='id', mode=MODE_TYPE, tag=(0, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION'), ['id']))
     ____PeriodicLocationInfo_iE_Extensions__item__id_tab = CLASS(name='_tab_RANAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION')))
-    ____PeriodicLocationInfo_iE_Extensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____PeriodicLocationInfo_iE_Extensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___PeriodicLocationInfo_iE_Extensions__item__id._const_tab = ____PeriodicLocationInfo_iE_Extensions__item__id_tab
     ___PeriodicLocationInfo_iE_Extensions__item__id._const_tab_at = None
     ___PeriodicLocationInfo_iE_Extensions__item__id._const_tab_id = 'id'
     ___PeriodicLocationInfo_iE_Extensions__item__criticality = ENUM(name='criticality', mode=MODE_TYPE, tag=(1, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION'), ['criticality']))
     ____PeriodicLocationInfo_iE_Extensions__item__criticality_tab = CLASS(name='_tab_RANAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION')))
-    ____PeriodicLocationInfo_iE_Extensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____PeriodicLocationInfo_iE_Extensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___PeriodicLocationInfo_iE_Extensions__item__criticality._const_tab = ____PeriodicLocationInfo_iE_Extensions__item__criticality_tab
     ___PeriodicLocationInfo_iE_Extensions__item__criticality._const_tab_at = ('..', 'id')
     ___PeriodicLocationInfo_iE_Extensions__item__criticality._const_tab_id = 'criticality'
     ___PeriodicLocationInfo_iE_Extensions__item__extensionValue = OPEN(name='extensionValue', mode=MODE_TYPE, tag=(2, TAG_CONTEXT_SPEC, TAG_EXPLICIT), typeref=ASN1RefClassField(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION'), ['Extension']))
     ____PeriodicLocationInfo_iE_Extensions__item__extensionValue_tab = CLASS(name='_tab_RANAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION')))
-    ____PeriodicLocationInfo_iE_Extensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____PeriodicLocationInfo_iE_Extensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___PeriodicLocationInfo_iE_Extensions__item__extensionValue._const_tab = ____PeriodicLocationInfo_iE_Extensions__item__extensionValue_tab
     ___PeriodicLocationInfo_iE_Extensions__item__extensionValue._const_tab_at = ('..', 'id')
     ___PeriodicLocationInfo_iE_Extensions__item__extensionValue._const_tab_id = 'Extension'
@@ -7116,19 +7116,19 @@ class RANAP_IEs:
     __LABased_iE_Extensions__item_ = SEQ(name='_item_', mode=MODE_TYPE, typeref=ASN1RefType(('RANAP-Containers', 'ProtocolExtensionField')))
     ___LABased_iE_Extensions__item__id = INT(name='id', mode=MODE_TYPE, tag=(0, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION'), ['id']))
     ____LABased_iE_Extensions__item__id_tab = CLASS(name='_tab_RANAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION')))
-    ____LABased_iE_Extensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____LABased_iE_Extensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___LABased_iE_Extensions__item__id._const_tab = ____LABased_iE_Extensions__item__id_tab
     ___LABased_iE_Extensions__item__id._const_tab_at = None
     ___LABased_iE_Extensions__item__id._const_tab_id = 'id'
     ___LABased_iE_Extensions__item__criticality = ENUM(name='criticality', mode=MODE_TYPE, tag=(1, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION'), ['criticality']))
     ____LABased_iE_Extensions__item__criticality_tab = CLASS(name='_tab_RANAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION')))
-    ____LABased_iE_Extensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____LABased_iE_Extensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___LABased_iE_Extensions__item__criticality._const_tab = ____LABased_iE_Extensions__item__criticality_tab
     ___LABased_iE_Extensions__item__criticality._const_tab_at = ('..', 'id')
     ___LABased_iE_Extensions__item__criticality._const_tab_id = 'criticality'
     ___LABased_iE_Extensions__item__extensionValue = OPEN(name='extensionValue', mode=MODE_TYPE, tag=(2, TAG_CONTEXT_SPEC, TAG_EXPLICIT), typeref=ASN1RefClassField(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION'), ['Extension']))
     ____LABased_iE_Extensions__item__extensionValue_tab = CLASS(name='_tab_RANAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION')))
-    ____LABased_iE_Extensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____LABased_iE_Extensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___LABased_iE_Extensions__item__extensionValue._const_tab = ____LABased_iE_Extensions__item__extensionValue_tab
     ___LABased_iE_Extensions__item__extensionValue._const_tab_at = ('..', 'id')
     ___LABased_iE_Extensions__item__extensionValue._const_tab_id = 'Extension'
@@ -7164,19 +7164,19 @@ class RANAP_IEs:
     __LoggedMDT_iE_Extensions__item_ = SEQ(name='_item_', mode=MODE_TYPE, typeref=ASN1RefType(('RANAP-Containers', 'ProtocolExtensionField')))
     ___LoggedMDT_iE_Extensions__item__id = INT(name='id', mode=MODE_TYPE, tag=(0, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION'), ['id']))
     ____LoggedMDT_iE_Extensions__item__id_tab = CLASS(name='_tab_RANAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION')))
-    ____LoggedMDT_iE_Extensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____LoggedMDT_iE_Extensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___LoggedMDT_iE_Extensions__item__id._const_tab = ____LoggedMDT_iE_Extensions__item__id_tab
     ___LoggedMDT_iE_Extensions__item__id._const_tab_at = None
     ___LoggedMDT_iE_Extensions__item__id._const_tab_id = 'id'
     ___LoggedMDT_iE_Extensions__item__criticality = ENUM(name='criticality', mode=MODE_TYPE, tag=(1, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION'), ['criticality']))
     ____LoggedMDT_iE_Extensions__item__criticality_tab = CLASS(name='_tab_RANAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION')))
-    ____LoggedMDT_iE_Extensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____LoggedMDT_iE_Extensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___LoggedMDT_iE_Extensions__item__criticality._const_tab = ____LoggedMDT_iE_Extensions__item__criticality_tab
     ___LoggedMDT_iE_Extensions__item__criticality._const_tab_at = ('..', 'id')
     ___LoggedMDT_iE_Extensions__item__criticality._const_tab_id = 'criticality'
     ___LoggedMDT_iE_Extensions__item__extensionValue = OPEN(name='extensionValue', mode=MODE_TYPE, tag=(2, TAG_CONTEXT_SPEC, TAG_EXPLICIT), typeref=ASN1RefClassField(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION'), ['Extension']))
     ____LoggedMDT_iE_Extensions__item__extensionValue_tab = CLASS(name='_tab_RANAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION')))
-    ____LoggedMDT_iE_Extensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____LoggedMDT_iE_Extensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___LoggedMDT_iE_Extensions__item__extensionValue._const_tab = ____LoggedMDT_iE_Extensions__item__extensionValue_tab
     ___LoggedMDT_iE_Extensions__item__extensionValue._const_tab_at = ('..', 'id')
     ___LoggedMDT_iE_Extensions__item__extensionValue._const_tab_id = 'Extension'
@@ -7216,19 +7216,19 @@ class RANAP_IEs:
     __PLMNBased_iE_Extensions__item_ = SEQ(name='_item_', mode=MODE_TYPE, typeref=ASN1RefType(('RANAP-Containers', 'ProtocolExtensionField')))
     ___PLMNBased_iE_Extensions__item__id = INT(name='id', mode=MODE_TYPE, tag=(0, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION'), ['id']))
     ____PLMNBased_iE_Extensions__item__id_tab = CLASS(name='_tab_RANAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION')))
-    ____PLMNBased_iE_Extensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____PLMNBased_iE_Extensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___PLMNBased_iE_Extensions__item__id._const_tab = ____PLMNBased_iE_Extensions__item__id_tab
     ___PLMNBased_iE_Extensions__item__id._const_tab_at = None
     ___PLMNBased_iE_Extensions__item__id._const_tab_id = 'id'
     ___PLMNBased_iE_Extensions__item__criticality = ENUM(name='criticality', mode=MODE_TYPE, tag=(1, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION'), ['criticality']))
     ____PLMNBased_iE_Extensions__item__criticality_tab = CLASS(name='_tab_RANAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION')))
-    ____PLMNBased_iE_Extensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____PLMNBased_iE_Extensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___PLMNBased_iE_Extensions__item__criticality._const_tab = ____PLMNBased_iE_Extensions__item__criticality_tab
     ___PLMNBased_iE_Extensions__item__criticality._const_tab_at = ('..', 'id')
     ___PLMNBased_iE_Extensions__item__criticality._const_tab_id = 'criticality'
     ___PLMNBased_iE_Extensions__item__extensionValue = OPEN(name='extensionValue', mode=MODE_TYPE, tag=(2, TAG_CONTEXT_SPEC, TAG_EXPLICIT), typeref=ASN1RefClassField(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION'), ['Extension']))
     ____PLMNBased_iE_Extensions__item__extensionValue_tab = CLASS(name='_tab_RANAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION')))
-    ____PLMNBased_iE_Extensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____PLMNBased_iE_Extensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___PLMNBased_iE_Extensions__item__extensionValue._const_tab = ____PLMNBased_iE_Extensions__item__extensionValue_tab
     ___PLMNBased_iE_Extensions__item__extensionValue._const_tab_at = ('..', 'id')
     ___PLMNBased_iE_Extensions__item__extensionValue._const_tab_id = 'Extension'
@@ -7269,19 +7269,19 @@ class RANAP_IEs:
     ___PLMNs_in_shared_network__item__iE_Extensions__item_ = SEQ(name='_item_', mode=MODE_TYPE, typeref=ASN1RefType(('RANAP-Containers', 'ProtocolExtensionField')))
     ____PLMNs_in_shared_network__item__iE_Extensions__item__id = INT(name='id', mode=MODE_TYPE, tag=(0, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION'), ['id']))
     _____PLMNs_in_shared_network__item__iE_Extensions__item__id_tab = CLASS(name='_tab_RANAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION')))
-    _____PLMNs_in_shared_network__item__iE_Extensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    _____PLMNs_in_shared_network__item__iE_Extensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ____PLMNs_in_shared_network__item__iE_Extensions__item__id._const_tab = _____PLMNs_in_shared_network__item__iE_Extensions__item__id_tab
     ____PLMNs_in_shared_network__item__iE_Extensions__item__id._const_tab_at = None
     ____PLMNs_in_shared_network__item__iE_Extensions__item__id._const_tab_id = 'id'
     ____PLMNs_in_shared_network__item__iE_Extensions__item__criticality = ENUM(name='criticality', mode=MODE_TYPE, tag=(1, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION'), ['criticality']))
     _____PLMNs_in_shared_network__item__iE_Extensions__item__criticality_tab = CLASS(name='_tab_RANAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION')))
-    _____PLMNs_in_shared_network__item__iE_Extensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    _____PLMNs_in_shared_network__item__iE_Extensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ____PLMNs_in_shared_network__item__iE_Extensions__item__criticality._const_tab = _____PLMNs_in_shared_network__item__iE_Extensions__item__criticality_tab
     ____PLMNs_in_shared_network__item__iE_Extensions__item__criticality._const_tab_at = ('..', 'id')
     ____PLMNs_in_shared_network__item__iE_Extensions__item__criticality._const_tab_id = 'criticality'
     ____PLMNs_in_shared_network__item__iE_Extensions__item__extensionValue = OPEN(name='extensionValue', mode=MODE_TYPE, tag=(2, TAG_CONTEXT_SPEC, TAG_EXPLICIT), typeref=ASN1RefClassField(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION'), ['Extension']))
     _____PLMNs_in_shared_network__item__iE_Extensions__item__extensionValue_tab = CLASS(name='_tab_RANAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION')))
-    _____PLMNs_in_shared_network__item__iE_Extensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    _____PLMNs_in_shared_network__item__iE_Extensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ____PLMNs_in_shared_network__item__iE_Extensions__item__extensionValue._const_tab = _____PLMNs_in_shared_network__item__iE_Extensions__item__extensionValue_tab
     ____PLMNs_in_shared_network__item__iE_Extensions__item__extensionValue._const_tab_at = ('..', 'id')
     ____PLMNs_in_shared_network__item__iE_Extensions__item__extensionValue._const_tab_id = 'Extension'
@@ -7339,7 +7339,7 @@ class RANAP_IEs:
     ____PositionData_iE_Extensions__item__id_tab = CLASS(name='_tab_RANAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION')))
     _____PositionData_iE_Extensions__item__id_tab_val_Extension_0 = SEQ_OF(name='Extension', mode=MODE_TYPE, typeref=ASN1RefType(('RANAP-IEs', 'GANSS-PositioningDataSet')))
     _____PositionData_iE_Extensions__item__id_tab_val_Extension_1 = SEQ_OF(name='Extension', mode=MODE_TYPE, typeref=ASN1RefType(('RANAP-IEs', 'Additional-PositioningDataSet')))
-    ____PositionData_iE_Extensions__item__id_tab._val = ASN1Set(rv=[dict([('id', 184), ('criticality', 'ignore'), ('Extension', _____PositionData_iE_Extensions__item__id_tab_val_Extension_0), ('presence', 'optional')]), dict([('id', 284), ('criticality', 'ignore'), ('Extension', _____PositionData_iE_Extensions__item__id_tab_val_Extension_1), ('presence', 'optional')])], rr=[], ev=None, er=[])
+    ____PositionData_iE_Extensions__item__id_tab._val = ASN1Set(rv=[dict([('id', 184), ('criticality', 'ignore'), ('Extension', _____PositionData_iE_Extensions__item__id_tab_val_Extension_0), ('presence', 'optional')]), dict([('id', 284), ('criticality', 'ignore'), ('Extension', _____PositionData_iE_Extensions__item__id_tab_val_Extension_1), ('presence', 'optional')])], rr=[], ev=[], er=[])
     ___PositionData_iE_Extensions__item__id._const_tab = ____PositionData_iE_Extensions__item__id_tab
     ___PositionData_iE_Extensions__item__id._const_tab_at = None
     ___PositionData_iE_Extensions__item__id._const_tab_id = 'id'
@@ -7428,19 +7428,19 @@ class RANAP_IEs:
     __RABased_iE_Extensions__item_ = SEQ(name='_item_', mode=MODE_TYPE, typeref=ASN1RefType(('RANAP-Containers', 'ProtocolExtensionField')))
     ___RABased_iE_Extensions__item__id = INT(name='id', mode=MODE_TYPE, tag=(0, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION'), ['id']))
     ____RABased_iE_Extensions__item__id_tab = CLASS(name='_tab_RANAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION')))
-    ____RABased_iE_Extensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____RABased_iE_Extensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___RABased_iE_Extensions__item__id._const_tab = ____RABased_iE_Extensions__item__id_tab
     ___RABased_iE_Extensions__item__id._const_tab_at = None
     ___RABased_iE_Extensions__item__id._const_tab_id = 'id'
     ___RABased_iE_Extensions__item__criticality = ENUM(name='criticality', mode=MODE_TYPE, tag=(1, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION'), ['criticality']))
     ____RABased_iE_Extensions__item__criticality_tab = CLASS(name='_tab_RANAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION')))
-    ____RABased_iE_Extensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____RABased_iE_Extensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___RABased_iE_Extensions__item__criticality._const_tab = ____RABased_iE_Extensions__item__criticality_tab
     ___RABased_iE_Extensions__item__criticality._const_tab_at = ('..', 'id')
     ___RABased_iE_Extensions__item__criticality._const_tab_id = 'criticality'
     ___RABased_iE_Extensions__item__extensionValue = OPEN(name='extensionValue', mode=MODE_TYPE, tag=(2, TAG_CONTEXT_SPEC, TAG_EXPLICIT), typeref=ASN1RefClassField(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION'), ['Extension']))
     ____RABased_iE_Extensions__item__extensionValue_tab = CLASS(name='_tab_RANAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION')))
-    ____RABased_iE_Extensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____RABased_iE_Extensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___RABased_iE_Extensions__item__extensionValue._const_tab = ____RABased_iE_Extensions__item__extensionValue_tab
     ___RABased_iE_Extensions__item__extensionValue._const_tab_at = ('..', 'id')
     ___RABased_iE_Extensions__item__extensionValue._const_tab_id = 'Extension'
@@ -7477,19 +7477,19 @@ class RANAP_IEs:
     ___RABDataVolumeReport__item__iE_Extensions__item_ = SEQ(name='_item_', mode=MODE_TYPE, typeref=ASN1RefType(('RANAP-Containers', 'ProtocolExtensionField')))
     ____RABDataVolumeReport__item__iE_Extensions__item__id = INT(name='id', mode=MODE_TYPE, tag=(0, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION'), ['id']))
     _____RABDataVolumeReport__item__iE_Extensions__item__id_tab = CLASS(name='_tab_RANAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION')))
-    _____RABDataVolumeReport__item__iE_Extensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    _____RABDataVolumeReport__item__iE_Extensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ____RABDataVolumeReport__item__iE_Extensions__item__id._const_tab = _____RABDataVolumeReport__item__iE_Extensions__item__id_tab
     ____RABDataVolumeReport__item__iE_Extensions__item__id._const_tab_at = None
     ____RABDataVolumeReport__item__iE_Extensions__item__id._const_tab_id = 'id'
     ____RABDataVolumeReport__item__iE_Extensions__item__criticality = ENUM(name='criticality', mode=MODE_TYPE, tag=(1, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION'), ['criticality']))
     _____RABDataVolumeReport__item__iE_Extensions__item__criticality_tab = CLASS(name='_tab_RANAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION')))
-    _____RABDataVolumeReport__item__iE_Extensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    _____RABDataVolumeReport__item__iE_Extensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ____RABDataVolumeReport__item__iE_Extensions__item__criticality._const_tab = _____RABDataVolumeReport__item__iE_Extensions__item__criticality_tab
     ____RABDataVolumeReport__item__iE_Extensions__item__criticality._const_tab_at = ('..', 'id')
     ____RABDataVolumeReport__item__iE_Extensions__item__criticality._const_tab_id = 'criticality'
     ____RABDataVolumeReport__item__iE_Extensions__item__extensionValue = OPEN(name='extensionValue', mode=MODE_TYPE, tag=(2, TAG_CONTEXT_SPEC, TAG_EXPLICIT), typeref=ASN1RefClassField(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION'), ['Extension']))
     _____RABDataVolumeReport__item__iE_Extensions__item__extensionValue_tab = CLASS(name='_tab_RANAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION')))
-    _____RABDataVolumeReport__item__iE_Extensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    _____RABDataVolumeReport__item__iE_Extensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ____RABDataVolumeReport__item__iE_Extensions__item__extensionValue._const_tab = _____RABDataVolumeReport__item__iE_Extensions__item__extensionValue_tab
     ____RABDataVolumeReport__item__iE_Extensions__item__extensionValue._const_tab_at = ('..', 'id')
     ____RABDataVolumeReport__item__iE_Extensions__item__extensionValue._const_tab_id = 'Extension'
@@ -7565,7 +7565,7 @@ class RANAP_IEs:
     _____RAB_Parameters_iE_Extensions__item__id_tab_val_Extension_2 = SEQ_OF(name='Extension', mode=MODE_TYPE, typeref=ASN1RefType(('RANAP-IEs', 'RAB-Parameter-ExtendedMaxBitrateList')))
     _____RAB_Parameters_iE_Extensions__item__id_tab_val_Extension_3 = SEQ_OF(name='Extension', mode=MODE_TYPE, typeref=ASN1RefType(('RANAP-IEs', 'SupportedRAB-ParameterBitrateList')))
     _____RAB_Parameters_iE_Extensions__item__id_tab_val_Extension_4 = SEQ_OF(name='Extension', mode=MODE_TYPE, typeref=ASN1RefType(('RANAP-IEs', 'SupportedRAB-ParameterBitrateList')))
-    ____RAB_Parameters_iE_Extensions__item__id_tab._val = ASN1Set(rv=[dict([('id', 116), ('criticality', 'ignore'), ('Extension', _____RAB_Parameters_iE_Extensions__item__id_tab_val_Extension_0), ('presence', 'optional')]), dict([('id', 176), ('criticality', 'reject'), ('Extension', _____RAB_Parameters_iE_Extensions__item__id_tab_val_Extension_1), ('presence', 'optional')]), dict([('id', 177), ('criticality', 'reject'), ('Extension', _____RAB_Parameters_iE_Extensions__item__id_tab_val_Extension_2), ('presence', 'optional')]), dict([('id', 219), ('criticality', 'reject'), ('Extension', _____RAB_Parameters_iE_Extensions__item__id_tab_val_Extension_3), ('presence', 'optional')]), dict([('id', 218), ('criticality', 'reject'), ('Extension', _____RAB_Parameters_iE_Extensions__item__id_tab_val_Extension_4), ('presence', 'optional')])], rr=[], ev=None, er=[])
+    ____RAB_Parameters_iE_Extensions__item__id_tab._val = ASN1Set(rv=[dict([('id', 116), ('criticality', 'ignore'), ('Extension', _____RAB_Parameters_iE_Extensions__item__id_tab_val_Extension_0), ('presence', 'optional')]), dict([('id', 176), ('criticality', 'reject'), ('Extension', _____RAB_Parameters_iE_Extensions__item__id_tab_val_Extension_1), ('presence', 'optional')]), dict([('id', 177), ('criticality', 'reject'), ('Extension', _____RAB_Parameters_iE_Extensions__item__id_tab_val_Extension_2), ('presence', 'optional')]), dict([('id', 219), ('criticality', 'reject'), ('Extension', _____RAB_Parameters_iE_Extensions__item__id_tab_val_Extension_3), ('presence', 'optional')]), dict([('id', 218), ('criticality', 'reject'), ('Extension', _____RAB_Parameters_iE_Extensions__item__id_tab_val_Extension_4), ('presence', 'optional')])], rr=[], ev=[], er=[])
     ___RAB_Parameters_iE_Extensions__item__id._const_tab = ____RAB_Parameters_iE_Extensions__item__id_tab
     ___RAB_Parameters_iE_Extensions__item__id._const_tab_at = None
     ___RAB_Parameters_iE_Extensions__item__id._const_tab_id = 'id'
@@ -7622,19 +7622,19 @@ class RANAP_IEs:
     ___RABParametersList__item__iE_Extensions__item_ = SEQ(name='_item_', mode=MODE_TYPE, typeref=ASN1RefType(('RANAP-Containers', 'ProtocolExtensionField')))
     ____RABParametersList__item__iE_Extensions__item__id = INT(name='id', mode=MODE_TYPE, tag=(0, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION'), ['id']))
     _____RABParametersList__item__iE_Extensions__item__id_tab = CLASS(name='_tab_RANAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION')))
-    _____RABParametersList__item__iE_Extensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    _____RABParametersList__item__iE_Extensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ____RABParametersList__item__iE_Extensions__item__id._const_tab = _____RABParametersList__item__iE_Extensions__item__id_tab
     ____RABParametersList__item__iE_Extensions__item__id._const_tab_at = None
     ____RABParametersList__item__iE_Extensions__item__id._const_tab_id = 'id'
     ____RABParametersList__item__iE_Extensions__item__criticality = ENUM(name='criticality', mode=MODE_TYPE, tag=(1, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION'), ['criticality']))
     _____RABParametersList__item__iE_Extensions__item__criticality_tab = CLASS(name='_tab_RANAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION')))
-    _____RABParametersList__item__iE_Extensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    _____RABParametersList__item__iE_Extensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ____RABParametersList__item__iE_Extensions__item__criticality._const_tab = _____RABParametersList__item__iE_Extensions__item__criticality_tab
     ____RABParametersList__item__iE_Extensions__item__criticality._const_tab_at = ('..', 'id')
     ____RABParametersList__item__iE_Extensions__item__criticality._const_tab_id = 'criticality'
     ____RABParametersList__item__iE_Extensions__item__extensionValue = OPEN(name='extensionValue', mode=MODE_TYPE, tag=(2, TAG_CONTEXT_SPEC, TAG_EXPLICIT), typeref=ASN1RefClassField(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION'), ['Extension']))
     _____RABParametersList__item__iE_Extensions__item__extensionValue_tab = CLASS(name='_tab_RANAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION')))
-    _____RABParametersList__item__iE_Extensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    _____RABParametersList__item__iE_Extensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ____RABParametersList__item__iE_Extensions__item__extensionValue._const_tab = _____RABParametersList__item__iE_Extensions__item__extensionValue_tab
     ____RABParametersList__item__iE_Extensions__item__extensionValue._const_tab_at = ('..', 'id')
     ____RABParametersList__item__iE_Extensions__item__extensionValue._const_tab_id = 'Extension'
@@ -7680,7 +7680,7 @@ class RANAP_IEs:
     ___RAB_TrCH_MappingItem_iE_Extensions__item__id = INT(name='id', mode=MODE_TYPE, tag=(0, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION'), ['id']))
     ____RAB_TrCH_MappingItem_iE_Extensions__item__id_tab = CLASS(name='_tab_RANAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION')))
     _____RAB_TrCH_MappingItem_iE_Extensions__item__id_tab_val_Extension_0 = ENUM(name='Extension', mode=MODE_TYPE, typeref=ASN1RefType(('RANAP-IEs', 'CN-DomainIndicator')))
-    ____RAB_TrCH_MappingItem_iE_Extensions__item__id_tab._val = ASN1Set(rv=[dict([('id', 3), ('criticality', 'ignore'), ('Extension', _____RAB_TrCH_MappingItem_iE_Extensions__item__id_tab_val_Extension_0), ('presence', 'optional')])], rr=[], ev=None, er=[])
+    ____RAB_TrCH_MappingItem_iE_Extensions__item__id_tab._val = ASN1Set(rv=[dict([('id', 3), ('criticality', 'ignore'), ('Extension', _____RAB_TrCH_MappingItem_iE_Extensions__item__id_tab_val_Extension_0), ('presence', 'optional')])], rr=[], ev=[], er=[])
     ___RAB_TrCH_MappingItem_iE_Extensions__item__id._const_tab = ____RAB_TrCH_MappingItem_iE_Extensions__item__id_tab
     ___RAB_TrCH_MappingItem_iE_Extensions__item__id._const_tab_at = None
     ___RAB_TrCH_MappingItem_iE_Extensions__item__id._const_tab_id = 'id'
@@ -7724,19 +7724,19 @@ class RANAP_IEs:
     __RAI_iE_Extensions__item_ = SEQ(name='_item_', mode=MODE_TYPE, typeref=ASN1RefType(('RANAP-Containers', 'ProtocolExtensionField')))
     ___RAI_iE_Extensions__item__id = INT(name='id', mode=MODE_TYPE, tag=(0, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION'), ['id']))
     ____RAI_iE_Extensions__item__id_tab = CLASS(name='_tab_RANAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION')))
-    ____RAI_iE_Extensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____RAI_iE_Extensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___RAI_iE_Extensions__item__id._const_tab = ____RAI_iE_Extensions__item__id_tab
     ___RAI_iE_Extensions__item__id._const_tab_at = None
     ___RAI_iE_Extensions__item__id._const_tab_id = 'id'
     ___RAI_iE_Extensions__item__criticality = ENUM(name='criticality', mode=MODE_TYPE, tag=(1, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION'), ['criticality']))
     ____RAI_iE_Extensions__item__criticality_tab = CLASS(name='_tab_RANAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION')))
-    ____RAI_iE_Extensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____RAI_iE_Extensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___RAI_iE_Extensions__item__criticality._const_tab = ____RAI_iE_Extensions__item__criticality_tab
     ___RAI_iE_Extensions__item__criticality._const_tab_at = ('..', 'id')
     ___RAI_iE_Extensions__item__criticality._const_tab_id = 'criticality'
     ___RAI_iE_Extensions__item__extensionValue = OPEN(name='extensionValue', mode=MODE_TYPE, tag=(2, TAG_CONTEXT_SPEC, TAG_EXPLICIT), typeref=ASN1RefClassField(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION'), ['Extension']))
     ____RAI_iE_Extensions__item__extensionValue_tab = CLASS(name='_tab_RANAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION')))
-    ____RAI_iE_Extensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____RAI_iE_Extensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___RAI_iE_Extensions__item__extensionValue._const_tab = ____RAI_iE_Extensions__item__extensionValue_tab
     ___RAI_iE_Extensions__item__extensionValue._const_tab_at = ('..', 'id')
     ___RAI_iE_Extensions__item__extensionValue._const_tab_id = 'Extension'
@@ -7779,7 +7779,7 @@ class RANAP_IEs:
     ___NotEmptyRAListofIdleModeUEs_iE_Extensions__item__id = INT(name='id', mode=MODE_TYPE, tag=(0, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION'), ['id']))
     ____NotEmptyRAListofIdleModeUEs_iE_Extensions__item__id_tab = CLASS(name='_tab_RANAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION')))
     _____NotEmptyRAListofIdleModeUEs_iE_Extensions__item__id_tab_val_Extension_0 = SEQ_OF(name='Extension', mode=MODE_TYPE, typeref=ASN1RefType(('RANAP-IEs', 'LAListofIdleModeUEs')))
-    ____NotEmptyRAListofIdleModeUEs_iE_Extensions__item__id_tab._val = ASN1Set(rv=[dict([('id', 180), ('criticality', 'reject'), ('Extension', _____NotEmptyRAListofIdleModeUEs_iE_Extensions__item__id_tab_val_Extension_0), ('presence', 'conditional')])], rr=[], ev=None, er=[])
+    ____NotEmptyRAListofIdleModeUEs_iE_Extensions__item__id_tab._val = ASN1Set(rv=[dict([('id', 180), ('criticality', 'reject'), ('Extension', _____NotEmptyRAListofIdleModeUEs_iE_Extensions__item__id_tab_val_Extension_0), ('presence', 'conditional')])], rr=[], ev=[], er=[])
     ___NotEmptyRAListofIdleModeUEs_iE_Extensions__item__id._const_tab = ____NotEmptyRAListofIdleModeUEs_iE_Extensions__item__id_tab
     ___NotEmptyRAListofIdleModeUEs_iE_Extensions__item__id._const_tab_at = None
     ___NotEmptyRAListofIdleModeUEs_iE_Extensions__item__id._const_tab_id = 'id'
@@ -7906,19 +7906,19 @@ class RANAP_IEs:
     __MBMSIPMulticastAddressandAPNlist_iE_Extensions__item_ = SEQ(name='_item_', mode=MODE_TYPE, typeref=ASN1RefType(('RANAP-Containers', 'ProtocolExtensionField')))
     ___MBMSIPMulticastAddressandAPNlist_iE_Extensions__item__id = INT(name='id', mode=MODE_TYPE, tag=(0, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION'), ['id']))
     ____MBMSIPMulticastAddressandAPNlist_iE_Extensions__item__id_tab = CLASS(name='_tab_RANAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION')))
-    ____MBMSIPMulticastAddressandAPNlist_iE_Extensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____MBMSIPMulticastAddressandAPNlist_iE_Extensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___MBMSIPMulticastAddressandAPNlist_iE_Extensions__item__id._const_tab = ____MBMSIPMulticastAddressandAPNlist_iE_Extensions__item__id_tab
     ___MBMSIPMulticastAddressandAPNlist_iE_Extensions__item__id._const_tab_at = None
     ___MBMSIPMulticastAddressandAPNlist_iE_Extensions__item__id._const_tab_id = 'id'
     ___MBMSIPMulticastAddressandAPNlist_iE_Extensions__item__criticality = ENUM(name='criticality', mode=MODE_TYPE, tag=(1, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION'), ['criticality']))
     ____MBMSIPMulticastAddressandAPNlist_iE_Extensions__item__criticality_tab = CLASS(name='_tab_RANAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION')))
-    ____MBMSIPMulticastAddressandAPNlist_iE_Extensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____MBMSIPMulticastAddressandAPNlist_iE_Extensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___MBMSIPMulticastAddressandAPNlist_iE_Extensions__item__criticality._const_tab = ____MBMSIPMulticastAddressandAPNlist_iE_Extensions__item__criticality_tab
     ___MBMSIPMulticastAddressandAPNlist_iE_Extensions__item__criticality._const_tab_at = ('..', 'id')
     ___MBMSIPMulticastAddressandAPNlist_iE_Extensions__item__criticality._const_tab_id = 'criticality'
     ___MBMSIPMulticastAddressandAPNlist_iE_Extensions__item__extensionValue = OPEN(name='extensionValue', mode=MODE_TYPE, tag=(2, TAG_CONTEXT_SPEC, TAG_EXPLICIT), typeref=ASN1RefClassField(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION'), ['Extension']))
     ____MBMSIPMulticastAddressandAPNlist_iE_Extensions__item__extensionValue_tab = CLASS(name='_tab_RANAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION')))
-    ____MBMSIPMulticastAddressandAPNlist_iE_Extensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____MBMSIPMulticastAddressandAPNlist_iE_Extensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___MBMSIPMulticastAddressandAPNlist_iE_Extensions__item__extensionValue._const_tab = ____MBMSIPMulticastAddressandAPNlist_iE_Extensions__item__extensionValue_tab
     ___MBMSIPMulticastAddressandAPNlist_iE_Extensions__item__extensionValue._const_tab_at = ('..', 'id')
     ___MBMSIPMulticastAddressandAPNlist_iE_Extensions__item__extensionValue._const_tab_id = 'Extension'
@@ -7961,7 +7961,7 @@ class RANAP_IEs:
     _____Requested_RAB_Parameter_Values_iE_Extensions__item__id_tab_val_Extension_2 = SEQ_OF(name='Extension', mode=MODE_TYPE, typeref=ASN1RefType(('RANAP-IEs', 'Requested-RAB-Parameter-ExtendedGuaranteedBitrateList')))
     _____Requested_RAB_Parameter_Values_iE_Extensions__item__id_tab_val_Extension_3 = SEQ_OF(name='Extension', mode=MODE_TYPE, typeref=ASN1RefType(('RANAP-IEs', 'SupportedRAB-ParameterBitrateList')))
     _____Requested_RAB_Parameter_Values_iE_Extensions__item__id_tab_val_Extension_4 = SEQ_OF(name='Extension', mode=MODE_TYPE, typeref=ASN1RefType(('RANAP-IEs', 'SupportedRAB-ParameterBitrateList')))
-    ____Requested_RAB_Parameter_Values_iE_Extensions__item__id_tab._val = ASN1Set(rv=[dict([('id', 159), ('criticality', 'ignore'), ('Extension', _____Requested_RAB_Parameter_Values_iE_Extensions__item__id_tab_val_Extension_0), ('presence', 'optional')]), dict([('id', 178), ('criticality', 'reject'), ('Extension', _____Requested_RAB_Parameter_Values_iE_Extensions__item__id_tab_val_Extension_1), ('presence', 'optional')]), dict([('id', 179), ('criticality', 'reject'), ('Extension', _____Requested_RAB_Parameter_Values_iE_Extensions__item__id_tab_val_Extension_2), ('presence', 'optional')]), dict([('id', 220), ('criticality', 'reject'), ('Extension', _____Requested_RAB_Parameter_Values_iE_Extensions__item__id_tab_val_Extension_3), ('presence', 'optional')]), dict([('id', 221), ('criticality', 'reject'), ('Extension', _____Requested_RAB_Parameter_Values_iE_Extensions__item__id_tab_val_Extension_4), ('presence', 'optional')])], rr=[], ev=None, er=[])
+    ____Requested_RAB_Parameter_Values_iE_Extensions__item__id_tab._val = ASN1Set(rv=[dict([('id', 159), ('criticality', 'ignore'), ('Extension', _____Requested_RAB_Parameter_Values_iE_Extensions__item__id_tab_val_Extension_0), ('presence', 'optional')]), dict([('id', 178), ('criticality', 'reject'), ('Extension', _____Requested_RAB_Parameter_Values_iE_Extensions__item__id_tab_val_Extension_1), ('presence', 'optional')]), dict([('id', 179), ('criticality', 'reject'), ('Extension', _____Requested_RAB_Parameter_Values_iE_Extensions__item__id_tab_val_Extension_2), ('presence', 'optional')]), dict([('id', 220), ('criticality', 'reject'), ('Extension', _____Requested_RAB_Parameter_Values_iE_Extensions__item__id_tab_val_Extension_3), ('presence', 'optional')]), dict([('id', 221), ('criticality', 'reject'), ('Extension', _____Requested_RAB_Parameter_Values_iE_Extensions__item__id_tab_val_Extension_4), ('presence', 'optional')])], rr=[], ev=[], er=[])
     ___Requested_RAB_Parameter_Values_iE_Extensions__item__id._const_tab = ____Requested_RAB_Parameter_Values_iE_Extensions__item__id_tab
     ___Requested_RAB_Parameter_Values_iE_Extensions__item__id._const_tab_at = None
     ___Requested_RAB_Parameter_Values_iE_Extensions__item__id._const_tab_id = 'id'
@@ -8044,19 +8044,19 @@ class RANAP_IEs:
     __ResidualBitErrorRatio_iE_Extensions__item_ = SEQ(name='_item_', mode=MODE_TYPE, typeref=ASN1RefType(('RANAP-Containers', 'ProtocolExtensionField')))
     ___ResidualBitErrorRatio_iE_Extensions__item__id = INT(name='id', mode=MODE_TYPE, tag=(0, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION'), ['id']))
     ____ResidualBitErrorRatio_iE_Extensions__item__id_tab = CLASS(name='_tab_RANAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION')))
-    ____ResidualBitErrorRatio_iE_Extensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____ResidualBitErrorRatio_iE_Extensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___ResidualBitErrorRatio_iE_Extensions__item__id._const_tab = ____ResidualBitErrorRatio_iE_Extensions__item__id_tab
     ___ResidualBitErrorRatio_iE_Extensions__item__id._const_tab_at = None
     ___ResidualBitErrorRatio_iE_Extensions__item__id._const_tab_id = 'id'
     ___ResidualBitErrorRatio_iE_Extensions__item__criticality = ENUM(name='criticality', mode=MODE_TYPE, tag=(1, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION'), ['criticality']))
     ____ResidualBitErrorRatio_iE_Extensions__item__criticality_tab = CLASS(name='_tab_RANAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION')))
-    ____ResidualBitErrorRatio_iE_Extensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____ResidualBitErrorRatio_iE_Extensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___ResidualBitErrorRatio_iE_Extensions__item__criticality._const_tab = ____ResidualBitErrorRatio_iE_Extensions__item__criticality_tab
     ___ResidualBitErrorRatio_iE_Extensions__item__criticality._const_tab_at = ('..', 'id')
     ___ResidualBitErrorRatio_iE_Extensions__item__criticality._const_tab_id = 'criticality'
     ___ResidualBitErrorRatio_iE_Extensions__item__extensionValue = OPEN(name='extensionValue', mode=MODE_TYPE, tag=(2, TAG_CONTEXT_SPEC, TAG_EXPLICIT), typeref=ASN1RefClassField(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION'), ['Extension']))
     ____ResidualBitErrorRatio_iE_Extensions__item__extensionValue_tab = CLASS(name='_tab_RANAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION')))
-    ____ResidualBitErrorRatio_iE_Extensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____ResidualBitErrorRatio_iE_Extensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___ResidualBitErrorRatio_iE_Extensions__item__extensionValue._const_tab = ____ResidualBitErrorRatio_iE_Extensions__item__extensionValue_tab
     ___ResidualBitErrorRatio_iE_Extensions__item__extensionValue._const_tab_at = ('..', 'id')
     ___ResidualBitErrorRatio_iE_Extensions__item__extensionValue._const_tab_id = 'Extension'
@@ -8095,19 +8095,19 @@ class RANAP_IEs:
     __RIM_Transfer_iE_Extensions__item_ = SEQ(name='_item_', mode=MODE_TYPE, typeref=ASN1RefType(('RANAP-Containers', 'ProtocolExtensionField')))
     ___RIM_Transfer_iE_Extensions__item__id = INT(name='id', mode=MODE_TYPE, tag=(0, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION'), ['id']))
     ____RIM_Transfer_iE_Extensions__item__id_tab = CLASS(name='_tab_RANAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION')))
-    ____RIM_Transfer_iE_Extensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____RIM_Transfer_iE_Extensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___RIM_Transfer_iE_Extensions__item__id._const_tab = ____RIM_Transfer_iE_Extensions__item__id_tab
     ___RIM_Transfer_iE_Extensions__item__id._const_tab_at = None
     ___RIM_Transfer_iE_Extensions__item__id._const_tab_id = 'id'
     ___RIM_Transfer_iE_Extensions__item__criticality = ENUM(name='criticality', mode=MODE_TYPE, tag=(1, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION'), ['criticality']))
     ____RIM_Transfer_iE_Extensions__item__criticality_tab = CLASS(name='_tab_RANAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION')))
-    ____RIM_Transfer_iE_Extensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____RIM_Transfer_iE_Extensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___RIM_Transfer_iE_Extensions__item__criticality._const_tab = ____RIM_Transfer_iE_Extensions__item__criticality_tab
     ___RIM_Transfer_iE_Extensions__item__criticality._const_tab_at = ('..', 'id')
     ___RIM_Transfer_iE_Extensions__item__criticality._const_tab_id = 'criticality'
     ___RIM_Transfer_iE_Extensions__item__extensionValue = OPEN(name='extensionValue', mode=MODE_TYPE, tag=(2, TAG_CONTEXT_SPEC, TAG_EXPLICIT), typeref=ASN1RefClassField(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION'), ['Extension']))
     ____RIM_Transfer_iE_Extensions__item__extensionValue_tab = CLASS(name='_tab_RANAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION')))
-    ____RIM_Transfer_iE_Extensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____RIM_Transfer_iE_Extensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___RIM_Transfer_iE_Extensions__item__extensionValue._const_tab = ____RIM_Transfer_iE_Extensions__item__extensionValue_tab
     ___RIM_Transfer_iE_Extensions__item__extensionValue._const_tab_at = ('..', 'id')
     ___RIM_Transfer_iE_Extensions__item__extensionValue._const_tab_id = 'Extension'
@@ -8161,7 +8161,7 @@ class RANAP_IEs:
     _____RNCTraceInformation_iE_Extensions__item__id_tab_val_Extension_1 = OCT_STR(name='Extension', mode=MODE_TYPE, typeref=ASN1RefType(('RANAP-IEs', 'IMSI')))
     _____RNCTraceInformation_iE_Extensions__item__id_tab_val_Extension_2 = BIT_STR(name='Extension', mode=MODE_TYPE, typeref=ASN1RefType(('RANAP-IEs', 'TransportLayerAddress')))
     _____RNCTraceInformation_iE_Extensions__item__id_tab_val_Extension_3 = SEQ(name='Extension', mode=MODE_TYPE, typeref=ASN1RefType(('RANAP-IEs', 'UTRAN-CellID')))
-    ____RNCTraceInformation_iE_Extensions__item__id_tab._val = ASN1Set(rv=[dict([('id', 255), ('criticality', 'ignore'), ('Extension', _____RNCTraceInformation_iE_Extensions__item__id_tab_val_Extension_0), ('presence', 'optional')]), dict([('id', 256), ('criticality', 'ignore'), ('Extension', _____RNCTraceInformation_iE_Extensions__item__id_tab_val_Extension_1), ('presence', 'optional')]), dict([('id', 251), ('criticality', 'ignore'), ('Extension', _____RNCTraceInformation_iE_Extensions__item__id_tab_val_Extension_2), ('presence', 'optional')]), dict([('id', 270), ('criticality', 'ignore'), ('Extension', _____RNCTraceInformation_iE_Extensions__item__id_tab_val_Extension_3), ('presence', 'optional')])], rr=[], ev=None, er=[])
+    ____RNCTraceInformation_iE_Extensions__item__id_tab._val = ASN1Set(rv=[dict([('id', 255), ('criticality', 'ignore'), ('Extension', _____RNCTraceInformation_iE_Extensions__item__id_tab_val_Extension_0), ('presence', 'optional')]), dict([('id', 256), ('criticality', 'ignore'), ('Extension', _____RNCTraceInformation_iE_Extensions__item__id_tab_val_Extension_1), ('presence', 'optional')]), dict([('id', 251), ('criticality', 'ignore'), ('Extension', _____RNCTraceInformation_iE_Extensions__item__id_tab_val_Extension_2), ('presence', 'optional')]), dict([('id', 270), ('criticality', 'ignore'), ('Extension', _____RNCTraceInformation_iE_Extensions__item__id_tab_val_Extension_3), ('presence', 'optional')])], rr=[], ev=[], er=[])
     ___RNCTraceInformation_iE_Extensions__item__id._const_tab = ____RNCTraceInformation_iE_Extensions__item__id_tab
     ___RNCTraceInformation_iE_Extensions__item__id._const_tab_at = None
     ___RNCTraceInformation_iE_Extensions__item__id._const_tab_id = 'id'
@@ -8207,19 +8207,19 @@ class RANAP_IEs:
     __RNSAPRelocationParameters_iE_Extensions__item_ = SEQ(name='_item_', mode=MODE_TYPE, typeref=ASN1RefType(('RANAP-Containers', 'ProtocolExtensionField')))
     ___RNSAPRelocationParameters_iE_Extensions__item__id = INT(name='id', mode=MODE_TYPE, tag=(0, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION'), ['id']))
     ____RNSAPRelocationParameters_iE_Extensions__item__id_tab = CLASS(name='_tab_RANAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION')))
-    ____RNSAPRelocationParameters_iE_Extensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____RNSAPRelocationParameters_iE_Extensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___RNSAPRelocationParameters_iE_Extensions__item__id._const_tab = ____RNSAPRelocationParameters_iE_Extensions__item__id_tab
     ___RNSAPRelocationParameters_iE_Extensions__item__id._const_tab_at = None
     ___RNSAPRelocationParameters_iE_Extensions__item__id._const_tab_id = 'id'
     ___RNSAPRelocationParameters_iE_Extensions__item__criticality = ENUM(name='criticality', mode=MODE_TYPE, tag=(1, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION'), ['criticality']))
     ____RNSAPRelocationParameters_iE_Extensions__item__criticality_tab = CLASS(name='_tab_RANAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION')))
-    ____RNSAPRelocationParameters_iE_Extensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____RNSAPRelocationParameters_iE_Extensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___RNSAPRelocationParameters_iE_Extensions__item__criticality._const_tab = ____RNSAPRelocationParameters_iE_Extensions__item__criticality_tab
     ___RNSAPRelocationParameters_iE_Extensions__item__criticality._const_tab_at = ('..', 'id')
     ___RNSAPRelocationParameters_iE_Extensions__item__criticality._const_tab_id = 'criticality'
     ___RNSAPRelocationParameters_iE_Extensions__item__extensionValue = OPEN(name='extensionValue', mode=MODE_TYPE, tag=(2, TAG_CONTEXT_SPEC, TAG_EXPLICIT), typeref=ASN1RefClassField(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION'), ['Extension']))
     ____RNSAPRelocationParameters_iE_Extensions__item__extensionValue_tab = CLASS(name='_tab_RANAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION')))
-    ____RNSAPRelocationParameters_iE_Extensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____RNSAPRelocationParameters_iE_Extensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___RNSAPRelocationParameters_iE_Extensions__item__extensionValue._const_tab = ____RNSAPRelocationParameters_iE_Extensions__item__extensionValue_tab
     ___RNSAPRelocationParameters_iE_Extensions__item__extensionValue._const_tab_at = ('..', 'id')
     ___RNSAPRelocationParameters_iE_Extensions__item__extensionValue._const_tab_id = 'Extension'
@@ -8266,19 +8266,19 @@ class RANAP_IEs:
     __RSRVCC_Information_iE_Extensions__item_ = SEQ(name='_item_', mode=MODE_TYPE, typeref=ASN1RefType(('RANAP-Containers', 'ProtocolExtensionField')))
     ___RSRVCC_Information_iE_Extensions__item__id = INT(name='id', mode=MODE_TYPE, tag=(0, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION'), ['id']))
     ____RSRVCC_Information_iE_Extensions__item__id_tab = CLASS(name='_tab_RANAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION')))
-    ____RSRVCC_Information_iE_Extensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____RSRVCC_Information_iE_Extensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___RSRVCC_Information_iE_Extensions__item__id._const_tab = ____RSRVCC_Information_iE_Extensions__item__id_tab
     ___RSRVCC_Information_iE_Extensions__item__id._const_tab_at = None
     ___RSRVCC_Information_iE_Extensions__item__id._const_tab_id = 'id'
     ___RSRVCC_Information_iE_Extensions__item__criticality = ENUM(name='criticality', mode=MODE_TYPE, tag=(1, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION'), ['criticality']))
     ____RSRVCC_Information_iE_Extensions__item__criticality_tab = CLASS(name='_tab_RANAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION')))
-    ____RSRVCC_Information_iE_Extensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____RSRVCC_Information_iE_Extensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___RSRVCC_Information_iE_Extensions__item__criticality._const_tab = ____RSRVCC_Information_iE_Extensions__item__criticality_tab
     ___RSRVCC_Information_iE_Extensions__item__criticality._const_tab_at = ('..', 'id')
     ___RSRVCC_Information_iE_Extensions__item__criticality._const_tab_id = 'criticality'
     ___RSRVCC_Information_iE_Extensions__item__extensionValue = OPEN(name='extensionValue', mode=MODE_TYPE, tag=(2, TAG_CONTEXT_SPEC, TAG_EXPLICIT), typeref=ASN1RefClassField(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION'), ['Extension']))
     ____RSRVCC_Information_iE_Extensions__item__extensionValue_tab = CLASS(name='_tab_RANAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION')))
-    ____RSRVCC_Information_iE_Extensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____RSRVCC_Information_iE_Extensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___RSRVCC_Information_iE_Extensions__item__extensionValue._const_tab = ____RSRVCC_Information_iE_Extensions__item__extensionValue_tab
     ___RSRVCC_Information_iE_Extensions__item__extensionValue._const_tab_at = ('..', 'id')
     ___RSRVCC_Information_iE_Extensions__item__extensionValue._const_tab_id = 'Extension'
@@ -8319,19 +8319,19 @@ class RANAP_IEs:
     __SAI_iE_Extensions__item_ = SEQ(name='_item_', mode=MODE_TYPE, typeref=ASN1RefType(('RANAP-Containers', 'ProtocolExtensionField')))
     ___SAI_iE_Extensions__item__id = INT(name='id', mode=MODE_TYPE, tag=(0, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION'), ['id']))
     ____SAI_iE_Extensions__item__id_tab = CLASS(name='_tab_RANAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION')))
-    ____SAI_iE_Extensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____SAI_iE_Extensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___SAI_iE_Extensions__item__id._const_tab = ____SAI_iE_Extensions__item__id_tab
     ___SAI_iE_Extensions__item__id._const_tab_at = None
     ___SAI_iE_Extensions__item__id._const_tab_id = 'id'
     ___SAI_iE_Extensions__item__criticality = ENUM(name='criticality', mode=MODE_TYPE, tag=(1, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION'), ['criticality']))
     ____SAI_iE_Extensions__item__criticality_tab = CLASS(name='_tab_RANAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION')))
-    ____SAI_iE_Extensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____SAI_iE_Extensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___SAI_iE_Extensions__item__criticality._const_tab = ____SAI_iE_Extensions__item__criticality_tab
     ___SAI_iE_Extensions__item__criticality._const_tab_at = ('..', 'id')
     ___SAI_iE_Extensions__item__criticality._const_tab_id = 'criticality'
     ___SAI_iE_Extensions__item__extensionValue = OPEN(name='extensionValue', mode=MODE_TYPE, tag=(2, TAG_CONTEXT_SPEC, TAG_EXPLICIT), typeref=ASN1RefClassField(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION'), ['Extension']))
     ____SAI_iE_Extensions__item__extensionValue_tab = CLASS(name='_tab_RANAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION')))
-    ____SAI_iE_Extensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____SAI_iE_Extensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___SAI_iE_Extensions__item__extensionValue._const_tab = ____SAI_iE_Extensions__item__extensionValue_tab
     ___SAI_iE_Extensions__item__extensionValue._const_tab_at = ('..', 'id')
     ___SAI_iE_Extensions__item__extensionValue._const_tab_id = 'Extension'
@@ -8371,19 +8371,19 @@ class RANAP_IEs:
     __Shared_Network_Information_iE_Extensions__item_ = SEQ(name='_item_', mode=MODE_TYPE, typeref=ASN1RefType(('RANAP-Containers', 'ProtocolExtensionField')))
     ___Shared_Network_Information_iE_Extensions__item__id = INT(name='id', mode=MODE_TYPE, tag=(0, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION'), ['id']))
     ____Shared_Network_Information_iE_Extensions__item__id_tab = CLASS(name='_tab_RANAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION')))
-    ____Shared_Network_Information_iE_Extensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____Shared_Network_Information_iE_Extensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___Shared_Network_Information_iE_Extensions__item__id._const_tab = ____Shared_Network_Information_iE_Extensions__item__id_tab
     ___Shared_Network_Information_iE_Extensions__item__id._const_tab_at = None
     ___Shared_Network_Information_iE_Extensions__item__id._const_tab_id = 'id'
     ___Shared_Network_Information_iE_Extensions__item__criticality = ENUM(name='criticality', mode=MODE_TYPE, tag=(1, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION'), ['criticality']))
     ____Shared_Network_Information_iE_Extensions__item__criticality_tab = CLASS(name='_tab_RANAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION')))
-    ____Shared_Network_Information_iE_Extensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____Shared_Network_Information_iE_Extensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___Shared_Network_Information_iE_Extensions__item__criticality._const_tab = ____Shared_Network_Information_iE_Extensions__item__criticality_tab
     ___Shared_Network_Information_iE_Extensions__item__criticality._const_tab_at = ('..', 'id')
     ___Shared_Network_Information_iE_Extensions__item__criticality._const_tab_id = 'criticality'
     ___Shared_Network_Information_iE_Extensions__item__extensionValue = OPEN(name='extensionValue', mode=MODE_TYPE, tag=(2, TAG_CONTEXT_SPEC, TAG_EXPLICIT), typeref=ASN1RefClassField(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION'), ['Extension']))
     ____Shared_Network_Information_iE_Extensions__item__extensionValue_tab = CLASS(name='_tab_RANAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION')))
-    ____Shared_Network_Information_iE_Extensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____Shared_Network_Information_iE_Extensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___Shared_Network_Information_iE_Extensions__item__extensionValue._const_tab = ____Shared_Network_Information_iE_Extensions__item__extensionValue_tab
     ___Shared_Network_Information_iE_Extensions__item__extensionValue._const_tab_at = ('..', 'id')
     ___Shared_Network_Information_iE_Extensions__item__extensionValue._const_tab_id = 'Extension'
@@ -8425,19 +8425,19 @@ class RANAP_IEs:
     __SDU_ErrorRatio_iE_Extensions__item_ = SEQ(name='_item_', mode=MODE_TYPE, typeref=ASN1RefType(('RANAP-Containers', 'ProtocolExtensionField')))
     ___SDU_ErrorRatio_iE_Extensions__item__id = INT(name='id', mode=MODE_TYPE, tag=(0, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION'), ['id']))
     ____SDU_ErrorRatio_iE_Extensions__item__id_tab = CLASS(name='_tab_RANAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION')))
-    ____SDU_ErrorRatio_iE_Extensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____SDU_ErrorRatio_iE_Extensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___SDU_ErrorRatio_iE_Extensions__item__id._const_tab = ____SDU_ErrorRatio_iE_Extensions__item__id_tab
     ___SDU_ErrorRatio_iE_Extensions__item__id._const_tab_at = None
     ___SDU_ErrorRatio_iE_Extensions__item__id._const_tab_id = 'id'
     ___SDU_ErrorRatio_iE_Extensions__item__criticality = ENUM(name='criticality', mode=MODE_TYPE, tag=(1, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION'), ['criticality']))
     ____SDU_ErrorRatio_iE_Extensions__item__criticality_tab = CLASS(name='_tab_RANAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION')))
-    ____SDU_ErrorRatio_iE_Extensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____SDU_ErrorRatio_iE_Extensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___SDU_ErrorRatio_iE_Extensions__item__criticality._const_tab = ____SDU_ErrorRatio_iE_Extensions__item__criticality_tab
     ___SDU_ErrorRatio_iE_Extensions__item__criticality._const_tab_at = ('..', 'id')
     ___SDU_ErrorRatio_iE_Extensions__item__criticality._const_tab_id = 'criticality'
     ___SDU_ErrorRatio_iE_Extensions__item__extensionValue = OPEN(name='extensionValue', mode=MODE_TYPE, tag=(2, TAG_CONTEXT_SPEC, TAG_EXPLICIT), typeref=ASN1RefClassField(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION'), ['Extension']))
     ____SDU_ErrorRatio_iE_Extensions__item__extensionValue_tab = CLASS(name='_tab_RANAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION')))
-    ____SDU_ErrorRatio_iE_Extensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____SDU_ErrorRatio_iE_Extensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___SDU_ErrorRatio_iE_Extensions__item__extensionValue._const_tab = ____SDU_ErrorRatio_iE_Extensions__item__extensionValue_tab
     ___SDU_ErrorRatio_iE_Extensions__item__extensionValue._const_tab_at = ('..', 'id')
     ___SDU_ErrorRatio_iE_Extensions__item__extensionValue._const_tab_id = 'Extension'
@@ -8469,19 +8469,19 @@ class RANAP_IEs:
     ___SDU_FormatInformationParameters__item__iE_Extensions__item_ = SEQ(name='_item_', mode=MODE_TYPE, typeref=ASN1RefType(('RANAP-Containers', 'ProtocolExtensionField')))
     ____SDU_FormatInformationParameters__item__iE_Extensions__item__id = INT(name='id', mode=MODE_TYPE, tag=(0, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION'), ['id']))
     _____SDU_FormatInformationParameters__item__iE_Extensions__item__id_tab = CLASS(name='_tab_RANAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION')))
-    _____SDU_FormatInformationParameters__item__iE_Extensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    _____SDU_FormatInformationParameters__item__iE_Extensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ____SDU_FormatInformationParameters__item__iE_Extensions__item__id._const_tab = _____SDU_FormatInformationParameters__item__iE_Extensions__item__id_tab
     ____SDU_FormatInformationParameters__item__iE_Extensions__item__id._const_tab_at = None
     ____SDU_FormatInformationParameters__item__iE_Extensions__item__id._const_tab_id = 'id'
     ____SDU_FormatInformationParameters__item__iE_Extensions__item__criticality = ENUM(name='criticality', mode=MODE_TYPE, tag=(1, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION'), ['criticality']))
     _____SDU_FormatInformationParameters__item__iE_Extensions__item__criticality_tab = CLASS(name='_tab_RANAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION')))
-    _____SDU_FormatInformationParameters__item__iE_Extensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    _____SDU_FormatInformationParameters__item__iE_Extensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ____SDU_FormatInformationParameters__item__iE_Extensions__item__criticality._const_tab = _____SDU_FormatInformationParameters__item__iE_Extensions__item__criticality_tab
     ____SDU_FormatInformationParameters__item__iE_Extensions__item__criticality._const_tab_at = ('..', 'id')
     ____SDU_FormatInformationParameters__item__iE_Extensions__item__criticality._const_tab_id = 'criticality'
     ____SDU_FormatInformationParameters__item__iE_Extensions__item__extensionValue = OPEN(name='extensionValue', mode=MODE_TYPE, tag=(2, TAG_CONTEXT_SPEC, TAG_EXPLICIT), typeref=ASN1RefClassField(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION'), ['Extension']))
     _____SDU_FormatInformationParameters__item__iE_Extensions__item__extensionValue_tab = CLASS(name='_tab_RANAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION')))
-    _____SDU_FormatInformationParameters__item__iE_Extensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    _____SDU_FormatInformationParameters__item__iE_Extensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ____SDU_FormatInformationParameters__item__iE_Extensions__item__extensionValue._const_tab = _____SDU_FormatInformationParameters__item__iE_Extensions__item__extensionValue_tab
     ____SDU_FormatInformationParameters__item__iE_Extensions__item__extensionValue._const_tab_at = ('..', 'id')
     ____SDU_FormatInformationParameters__item__iE_Extensions__item__extensionValue._const_tab_id = 'Extension'
@@ -8517,19 +8517,19 @@ class RANAP_IEs:
     ___SDU_Parameters__item__iE_Extensions__item_ = SEQ(name='_item_', mode=MODE_TYPE, typeref=ASN1RefType(('RANAP-Containers', 'ProtocolExtensionField')))
     ____SDU_Parameters__item__iE_Extensions__item__id = INT(name='id', mode=MODE_TYPE, tag=(0, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION'), ['id']))
     _____SDU_Parameters__item__iE_Extensions__item__id_tab = CLASS(name='_tab_RANAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION')))
-    _____SDU_Parameters__item__iE_Extensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    _____SDU_Parameters__item__iE_Extensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ____SDU_Parameters__item__iE_Extensions__item__id._const_tab = _____SDU_Parameters__item__iE_Extensions__item__id_tab
     ____SDU_Parameters__item__iE_Extensions__item__id._const_tab_at = None
     ____SDU_Parameters__item__iE_Extensions__item__id._const_tab_id = 'id'
     ____SDU_Parameters__item__iE_Extensions__item__criticality = ENUM(name='criticality', mode=MODE_TYPE, tag=(1, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION'), ['criticality']))
     _____SDU_Parameters__item__iE_Extensions__item__criticality_tab = CLASS(name='_tab_RANAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION')))
-    _____SDU_Parameters__item__iE_Extensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    _____SDU_Parameters__item__iE_Extensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ____SDU_Parameters__item__iE_Extensions__item__criticality._const_tab = _____SDU_Parameters__item__iE_Extensions__item__criticality_tab
     ____SDU_Parameters__item__iE_Extensions__item__criticality._const_tab_at = ('..', 'id')
     ____SDU_Parameters__item__iE_Extensions__item__criticality._const_tab_id = 'criticality'
     ____SDU_Parameters__item__iE_Extensions__item__extensionValue = OPEN(name='extensionValue', mode=MODE_TYPE, tag=(2, TAG_CONTEXT_SPEC, TAG_EXPLICIT), typeref=ASN1RefClassField(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION'), ['Extension']))
     _____SDU_Parameters__item__iE_Extensions__item__extensionValue_tab = CLASS(name='_tab_RANAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION')))
-    _____SDU_Parameters__item__iE_Extensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    _____SDU_Parameters__item__iE_Extensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ____SDU_Parameters__item__iE_Extensions__item__extensionValue._const_tab = _____SDU_Parameters__item__iE_Extensions__item__extensionValue_tab
     ____SDU_Parameters__item__iE_Extensions__item__extensionValue._const_tab_at = ('..', 'id')
     ____SDU_Parameters__item__iE_Extensions__item__extensionValue._const_tab_id = 'Extension'
@@ -8577,19 +8577,19 @@ class RANAP_IEs:
     __SNA_Access_Information_iE_Extensions__item_ = SEQ(name='_item_', mode=MODE_TYPE, typeref=ASN1RefType(('RANAP-Containers', 'ProtocolExtensionField')))
     ___SNA_Access_Information_iE_Extensions__item__id = INT(name='id', mode=MODE_TYPE, tag=(0, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION'), ['id']))
     ____SNA_Access_Information_iE_Extensions__item__id_tab = CLASS(name='_tab_RANAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION')))
-    ____SNA_Access_Information_iE_Extensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____SNA_Access_Information_iE_Extensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___SNA_Access_Information_iE_Extensions__item__id._const_tab = ____SNA_Access_Information_iE_Extensions__item__id_tab
     ___SNA_Access_Information_iE_Extensions__item__id._const_tab_at = None
     ___SNA_Access_Information_iE_Extensions__item__id._const_tab_id = 'id'
     ___SNA_Access_Information_iE_Extensions__item__criticality = ENUM(name='criticality', mode=MODE_TYPE, tag=(1, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION'), ['criticality']))
     ____SNA_Access_Information_iE_Extensions__item__criticality_tab = CLASS(name='_tab_RANAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION')))
-    ____SNA_Access_Information_iE_Extensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____SNA_Access_Information_iE_Extensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___SNA_Access_Information_iE_Extensions__item__criticality._const_tab = ____SNA_Access_Information_iE_Extensions__item__criticality_tab
     ___SNA_Access_Information_iE_Extensions__item__criticality._const_tab_at = ('..', 'id')
     ___SNA_Access_Information_iE_Extensions__item__criticality._const_tab_id = 'criticality'
     ___SNA_Access_Information_iE_Extensions__item__extensionValue = OPEN(name='extensionValue', mode=MODE_TYPE, tag=(2, TAG_CONTEXT_SPEC, TAG_EXPLICIT), typeref=ASN1RefClassField(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION'), ['Extension']))
     ____SNA_Access_Information_iE_Extensions__item__extensionValue_tab = CLASS(name='_tab_RANAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION')))
-    ____SNA_Access_Information_iE_Extensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____SNA_Access_Information_iE_Extensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___SNA_Access_Information_iE_Extensions__item__extensionValue._const_tab = ____SNA_Access_Information_iE_Extensions__item__extensionValue_tab
     ___SNA_Access_Information_iE_Extensions__item__extensionValue._const_tab_at = ('..', 'id')
     ___SNA_Access_Information_iE_Extensions__item__extensionValue._const_tab_id = 'Extension'
@@ -8658,7 +8658,7 @@ class RANAP_IEs:
     ___SourceRNC_ID_iE_Extensions__item__id = INT(name='id', mode=MODE_TYPE, tag=(0, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION'), ['id']))
     ____SourceRNC_ID_iE_Extensions__item__id_tab = CLASS(name='_tab_RANAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION')))
     _____SourceRNC_ID_iE_Extensions__item__id_tab_val_Extension_0 = INT(name='Extension', mode=MODE_TYPE, typeref=ASN1RefType(('RANAP-IEs', 'ExtendedRNC-ID')))
-    ____SourceRNC_ID_iE_Extensions__item__id_tab._val = ASN1Set(rv=[dict([('id', 171), ('criticality', 'reject'), ('Extension', _____SourceRNC_ID_iE_Extensions__item__id_tab_val_Extension_0), ('presence', 'optional')])], rr=[], ev=None, er=[])
+    ____SourceRNC_ID_iE_Extensions__item__id_tab._val = ASN1Set(rv=[dict([('id', 171), ('criticality', 'reject'), ('Extension', _____SourceRNC_ID_iE_Extensions__item__id_tab_val_Extension_0), ('presence', 'optional')])], rr=[], ev=[], er=[])
     ___SourceRNC_ID_iE_Extensions__item__id._const_tab = ____SourceRNC_ID_iE_Extensions__item__id_tab
     ___SourceRNC_ID_iE_Extensions__item__id._const_tab_at = None
     ___SourceRNC_ID_iE_Extensions__item__id._const_tab_id = 'id'
@@ -8723,7 +8723,7 @@ class RANAP_IEs:
     _____SourceRNC_ToTargetRNC_TransparentContainer_iE_Extensions__item__id_tab_val_Extension_12 = SEQ_OF(name='Extension', mode=MODE_TYPE, typeref=ASN1RefType(('RANAP-IEs', 'MDT-PLMN-List')))
     _____SourceRNC_ToTargetRNC_TransparentContainer_iE_Extensions__item__id_tab_val_Extension_13 = OCT_STR(name='Extension', mode=MODE_TYPE, typeref=ASN1RefType(('RANAP-IEs', 'PLMNidentity')))
     _____SourceRNC_ToTargetRNC_TransparentContainer_iE_Extensions__item__id_tab_val_Extension_14 = ENUM(name='Extension', mode=MODE_TYPE, typeref=ASN1RefType(('RANAP-IEs', 'SRVCCSource')))
-    ____SourceRNC_ToTargetRNC_TransparentContainer_iE_Extensions__item__id_tab._val = ASN1Set(rv=[dict([('id', 98), ('criticality', 'reject'), ('Extension', _____SourceRNC_ToTargetRNC_TransparentContainer_iE_Extensions__item__id_tab_val_Extension_0), ('presence', 'optional')]), dict([('id', 121), ('criticality', 'ignore'), ('Extension', _____SourceRNC_ToTargetRNC_TransparentContainer_iE_Extensions__item__id_tab_val_Extension_1), ('presence', 'optional')]), dict([('id', 124), ('criticality', 'ignore'), ('Extension', _____SourceRNC_ToTargetRNC_TransparentContainer_iE_Extensions__item__id_tab_val_Extension_2), ('presence', 'optional')]), dict([('id', 156), ('criticality', 'ignore'), ('Extension', _____SourceRNC_ToTargetRNC_TransparentContainer_iE_Extensions__item__id_tab_val_Extension_3), ('presence', 'optional')]), dict([('id', 187), ('criticality', 'reject'), ('Extension', _____SourceRNC_ToTargetRNC_TransparentContainer_iE_Extensions__item__id_tab_val_Extension_4), ('presence', 'optional')]), dict([('id', 200), ('criticality', 'ignore'), ('Extension', _____SourceRNC_ToTargetRNC_TransparentContainer_iE_Extensions__item__id_tab_val_Extension_5), ('presence', 'optional')]), dict([('id', 202), ('criticality', 'ignore'), ('Extension', _____SourceRNC_ToTargetRNC_TransparentContainer_iE_Extensions__item__id_tab_val_Extension_6), ('presence', 'optional')]), dict([('id', 227), ('criticality', 'reject'), ('Extension', _____SourceRNC_ToTargetRNC_TransparentContainer_iE_Extensions__item__id_tab_val_Extension_7), ('presence', 'optional')]), dict([('id', 230), ('criticality', 'reject'), ('Extension', _____SourceRNC_ToTargetRNC_TransparentContainer_iE_Extensions__item__id_tab_val_Extension_8), ('presence', 'optional')]), dict([('id', 237), ('criticality', 'ignore'), ('Extension', _____SourceRNC_ToTargetRNC_TransparentContainer_iE_Extensions__item__id_tab_val_Extension_9), ('presence', 'optional')]), dict([('id', 243), ('criticality', 'ignore'), ('Extension', _____SourceRNC_ToTargetRNC_TransparentContainer_iE_Extensions__item__id_tab_val_Extension_10), ('presence', 'optional')]), dict([('id', 249), ('criticality', 'ignore'), ('Extension', _____SourceRNC_ToTargetRNC_TransparentContainer_iE_Extensions__item__id_tab_val_Extension_11), ('presence', 'optional')]), dict([('id', 263), ('criticality', 'ignore'), ('Extension', _____SourceRNC_ToTargetRNC_TransparentContainer_iE_Extensions__item__id_tab_val_Extension_12), ('presence', 'optional')]), dict([('id', 277), ('criticality', 'ignore'), ('Extension', _____SourceRNC_ToTargetRNC_TransparentContainer_iE_Extensions__item__id_tab_val_Extension_13), ('presence', 'optional')]), dict([('id', 296), ('criticality', 'ignore'), ('Extension', _____SourceRNC_ToTargetRNC_TransparentContainer_iE_Extensions__item__id_tab_val_Extension_14), ('presence', 'optional')])], rr=[], ev=None, er=[])
+    ____SourceRNC_ToTargetRNC_TransparentContainer_iE_Extensions__item__id_tab._val = ASN1Set(rv=[dict([('id', 98), ('criticality', 'reject'), ('Extension', _____SourceRNC_ToTargetRNC_TransparentContainer_iE_Extensions__item__id_tab_val_Extension_0), ('presence', 'optional')]), dict([('id', 121), ('criticality', 'ignore'), ('Extension', _____SourceRNC_ToTargetRNC_TransparentContainer_iE_Extensions__item__id_tab_val_Extension_1), ('presence', 'optional')]), dict([('id', 124), ('criticality', 'ignore'), ('Extension', _____SourceRNC_ToTargetRNC_TransparentContainer_iE_Extensions__item__id_tab_val_Extension_2), ('presence', 'optional')]), dict([('id', 156), ('criticality', 'ignore'), ('Extension', _____SourceRNC_ToTargetRNC_TransparentContainer_iE_Extensions__item__id_tab_val_Extension_3), ('presence', 'optional')]), dict([('id', 187), ('criticality', 'reject'), ('Extension', _____SourceRNC_ToTargetRNC_TransparentContainer_iE_Extensions__item__id_tab_val_Extension_4), ('presence', 'optional')]), dict([('id', 200), ('criticality', 'ignore'), ('Extension', _____SourceRNC_ToTargetRNC_TransparentContainer_iE_Extensions__item__id_tab_val_Extension_5), ('presence', 'optional')]), dict([('id', 202), ('criticality', 'ignore'), ('Extension', _____SourceRNC_ToTargetRNC_TransparentContainer_iE_Extensions__item__id_tab_val_Extension_6), ('presence', 'optional')]), dict([('id', 227), ('criticality', 'reject'), ('Extension', _____SourceRNC_ToTargetRNC_TransparentContainer_iE_Extensions__item__id_tab_val_Extension_7), ('presence', 'optional')]), dict([('id', 230), ('criticality', 'reject'), ('Extension', _____SourceRNC_ToTargetRNC_TransparentContainer_iE_Extensions__item__id_tab_val_Extension_8), ('presence', 'optional')]), dict([('id', 237), ('criticality', 'ignore'), ('Extension', _____SourceRNC_ToTargetRNC_TransparentContainer_iE_Extensions__item__id_tab_val_Extension_9), ('presence', 'optional')]), dict([('id', 243), ('criticality', 'ignore'), ('Extension', _____SourceRNC_ToTargetRNC_TransparentContainer_iE_Extensions__item__id_tab_val_Extension_10), ('presence', 'optional')]), dict([('id', 249), ('criticality', 'ignore'), ('Extension', _____SourceRNC_ToTargetRNC_TransparentContainer_iE_Extensions__item__id_tab_val_Extension_11), ('presence', 'optional')]), dict([('id', 263), ('criticality', 'ignore'), ('Extension', _____SourceRNC_ToTargetRNC_TransparentContainer_iE_Extensions__item__id_tab_val_Extension_12), ('presence', 'optional')]), dict([('id', 277), ('criticality', 'ignore'), ('Extension', _____SourceRNC_ToTargetRNC_TransparentContainer_iE_Extensions__item__id_tab_val_Extension_13), ('presence', 'optional')]), dict([('id', 296), ('criticality', 'ignore'), ('Extension', _____SourceRNC_ToTargetRNC_TransparentContainer_iE_Extensions__item__id_tab_val_Extension_14), ('presence', 'optional')])], rr=[], ev=[], er=[])
     ___SourceRNC_ToTargetRNC_TransparentContainer_iE_Extensions__item__id._const_tab = ____SourceRNC_ToTargetRNC_TransparentContainer_iE_Extensions__item__id_tab
     ___SourceRNC_ToTargetRNC_TransparentContainer_iE_Extensions__item__id._const_tab_at = None
     ___SourceRNC_ToTargetRNC_TransparentContainer_iE_Extensions__item__id._const_tab_id = 'id'
@@ -8797,7 +8797,7 @@ class RANAP_IEs:
     ____IRAT_Measurement_Configuration_iE_Extensions__item__id_tab = CLASS(name='_tab_RANAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION')))
     _____IRAT_Measurement_Configuration_iE_Extensions__item__id_tab_val_Extension_0 = SEQ(name='Extension', mode=MODE_TYPE, typeref=ASN1RefType(('RANAP-IEs', 'RSRQ-Type')))
     _____IRAT_Measurement_Configuration_iE_Extensions__item__id_tab_val_Extension_1 = INT(name='Extension', mode=MODE_TYPE, typeref=ASN1RefType(('RANAP-IEs', 'RSRQ-Extension')))
-    ____IRAT_Measurement_Configuration_iE_Extensions__item__id_tab._val = ASN1Set(rv=[dict([('id', 278), ('criticality', 'ignore'), ('Extension', _____IRAT_Measurement_Configuration_iE_Extensions__item__id_tab_val_Extension_0), ('presence', 'optional')]), dict([('id', 279), ('criticality', 'ignore'), ('Extension', _____IRAT_Measurement_Configuration_iE_Extensions__item__id_tab_val_Extension_1), ('presence', 'optional')])], rr=[], ev=None, er=[])
+    ____IRAT_Measurement_Configuration_iE_Extensions__item__id_tab._val = ASN1Set(rv=[dict([('id', 278), ('criticality', 'ignore'), ('Extension', _____IRAT_Measurement_Configuration_iE_Extensions__item__id_tab_val_Extension_0), ('presence', 'optional')]), dict([('id', 279), ('criticality', 'ignore'), ('Extension', _____IRAT_Measurement_Configuration_iE_Extensions__item__id_tab_val_Extension_1), ('presence', 'optional')])], rr=[], ev=[], er=[])
     ___IRAT_Measurement_Configuration_iE_Extensions__item__id._const_tab = ____IRAT_Measurement_Configuration_iE_Extensions__item__id_tab
     ___IRAT_Measurement_Configuration_iE_Extensions__item__id._const_tab_at = None
     ___IRAT_Measurement_Configuration_iE_Extensions__item__id._const_tab_id = 'id'
@@ -8840,19 +8840,19 @@ class RANAP_IEs:
     __IRATmeasurementParameters_iE_Extensions__item_ = SEQ(name='_item_', mode=MODE_TYPE, typeref=ASN1RefType(('RANAP-Containers', 'ProtocolExtensionField')))
     ___IRATmeasurementParameters_iE_Extensions__item__id = INT(name='id', mode=MODE_TYPE, tag=(0, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION'), ['id']))
     ____IRATmeasurementParameters_iE_Extensions__item__id_tab = CLASS(name='_tab_RANAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION')))
-    ____IRATmeasurementParameters_iE_Extensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____IRATmeasurementParameters_iE_Extensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___IRATmeasurementParameters_iE_Extensions__item__id._const_tab = ____IRATmeasurementParameters_iE_Extensions__item__id_tab
     ___IRATmeasurementParameters_iE_Extensions__item__id._const_tab_at = None
     ___IRATmeasurementParameters_iE_Extensions__item__id._const_tab_id = 'id'
     ___IRATmeasurementParameters_iE_Extensions__item__criticality = ENUM(name='criticality', mode=MODE_TYPE, tag=(1, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION'), ['criticality']))
     ____IRATmeasurementParameters_iE_Extensions__item__criticality_tab = CLASS(name='_tab_RANAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION')))
-    ____IRATmeasurementParameters_iE_Extensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____IRATmeasurementParameters_iE_Extensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___IRATmeasurementParameters_iE_Extensions__item__criticality._const_tab = ____IRATmeasurementParameters_iE_Extensions__item__criticality_tab
     ___IRATmeasurementParameters_iE_Extensions__item__criticality._const_tab_at = ('..', 'id')
     ___IRATmeasurementParameters_iE_Extensions__item__criticality._const_tab_id = 'criticality'
     ___IRATmeasurementParameters_iE_Extensions__item__extensionValue = OPEN(name='extensionValue', mode=MODE_TYPE, tag=(2, TAG_CONTEXT_SPEC, TAG_EXPLICIT), typeref=ASN1RefClassField(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION'), ['Extension']))
     ____IRATmeasurementParameters_iE_Extensions__item__extensionValue_tab = CLASS(name='_tab_RANAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION')))
-    ____IRATmeasurementParameters_iE_Extensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____IRATmeasurementParameters_iE_Extensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___IRATmeasurementParameters_iE_Extensions__item__extensionValue._const_tab = ____IRATmeasurementParameters_iE_Extensions__item__extensionValue_tab
     ___IRATmeasurementParameters_iE_Extensions__item__extensionValue._const_tab_at = ('..', 'id')
     ___IRATmeasurementParameters_iE_Extensions__item__extensionValue._const_tab_id = 'Extension'
@@ -8900,7 +8900,7 @@ class RANAP_IEs:
     ____EUTRANFrequencies__item__iE_Extensions__item__id = INT(name='id', mode=MODE_TYPE, tag=(0, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION'), ['id']))
     _____EUTRANFrequencies__item__iE_Extensions__item__id_tab = CLASS(name='_tab_RANAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION')))
     ______EUTRANFrequencies__item__iE_Extensions__item__id_tab_val_Extension_0 = INT(name='Extension', mode=MODE_TYPE, typeref=ASN1RefType(('RANAP-IEs', 'EARFCN-Extended')))
-    _____EUTRANFrequencies__item__iE_Extensions__item__id_tab._val = ASN1Set(rv=[dict([('id', 271), ('criticality', 'reject'), ('Extension', ______EUTRANFrequencies__item__iE_Extensions__item__id_tab_val_Extension_0), ('presence', 'optional')])], rr=[], ev=None, er=[])
+    _____EUTRANFrequencies__item__iE_Extensions__item__id_tab._val = ASN1Set(rv=[dict([('id', 271), ('criticality', 'reject'), ('Extension', ______EUTRANFrequencies__item__iE_Extensions__item__id_tab_val_Extension_0), ('presence', 'optional')])], rr=[], ev=[], er=[])
     ____EUTRANFrequencies__item__iE_Extensions__item__id._const_tab = _____EUTRANFrequencies__item__iE_Extensions__item__id_tab
     ____EUTRANFrequencies__item__iE_Extensions__item__id._const_tab_at = None
     ____EUTRANFrequencies__item__iE_Extensions__item__id._const_tab_id = 'id'
@@ -8966,19 +8966,19 @@ class RANAP_IEs:
     __SourceUTRANCellID_iE_Extensions__item_ = SEQ(name='_item_', mode=MODE_TYPE, typeref=ASN1RefType(('RANAP-Containers', 'ProtocolExtensionField')))
     ___SourceUTRANCellID_iE_Extensions__item__id = INT(name='id', mode=MODE_TYPE, tag=(0, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION'), ['id']))
     ____SourceUTRANCellID_iE_Extensions__item__id_tab = CLASS(name='_tab_RANAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION')))
-    ____SourceUTRANCellID_iE_Extensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____SourceUTRANCellID_iE_Extensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___SourceUTRANCellID_iE_Extensions__item__id._const_tab = ____SourceUTRANCellID_iE_Extensions__item__id_tab
     ___SourceUTRANCellID_iE_Extensions__item__id._const_tab_at = None
     ___SourceUTRANCellID_iE_Extensions__item__id._const_tab_id = 'id'
     ___SourceUTRANCellID_iE_Extensions__item__criticality = ENUM(name='criticality', mode=MODE_TYPE, tag=(1, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION'), ['criticality']))
     ____SourceUTRANCellID_iE_Extensions__item__criticality_tab = CLASS(name='_tab_RANAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION')))
-    ____SourceUTRANCellID_iE_Extensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____SourceUTRANCellID_iE_Extensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___SourceUTRANCellID_iE_Extensions__item__criticality._const_tab = ____SourceUTRANCellID_iE_Extensions__item__criticality_tab
     ___SourceUTRANCellID_iE_Extensions__item__criticality._const_tab_at = ('..', 'id')
     ___SourceUTRANCellID_iE_Extensions__item__criticality._const_tab_id = 'criticality'
     ___SourceUTRANCellID_iE_Extensions__item__extensionValue = OPEN(name='extensionValue', mode=MODE_TYPE, tag=(2, TAG_CONTEXT_SPEC, TAG_EXPLICIT), typeref=ASN1RefClassField(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION'), ['Extension']))
     ____SourceUTRANCellID_iE_Extensions__item__extensionValue_tab = CLASS(name='_tab_RANAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION')))
-    ____SourceUTRANCellID_iE_Extensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____SourceUTRANCellID_iE_Extensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___SourceUTRANCellID_iE_Extensions__item__extensionValue._const_tab = ____SourceUTRANCellID_iE_Extensions__item__extensionValue_tab
     ___SourceUTRANCellID_iE_Extensions__item__extensionValue._const_tab_at = ('..', 'id')
     ___SourceUTRANCellID_iE_Extensions__item__extensionValue._const_tab_id = 'Extension'
@@ -9019,19 +9019,19 @@ class RANAP_IEs:
     __SRB_TrCH_MappingItem_iE_Extensions__item_ = SEQ(name='_item_', mode=MODE_TYPE, typeref=ASN1RefType(('RANAP-Containers', 'ProtocolExtensionField')))
     ___SRB_TrCH_MappingItem_iE_Extensions__item__id = INT(name='id', mode=MODE_TYPE, tag=(0, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION'), ['id']))
     ____SRB_TrCH_MappingItem_iE_Extensions__item__id_tab = CLASS(name='_tab_RANAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION')))
-    ____SRB_TrCH_MappingItem_iE_Extensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____SRB_TrCH_MappingItem_iE_Extensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___SRB_TrCH_MappingItem_iE_Extensions__item__id._const_tab = ____SRB_TrCH_MappingItem_iE_Extensions__item__id_tab
     ___SRB_TrCH_MappingItem_iE_Extensions__item__id._const_tab_at = None
     ___SRB_TrCH_MappingItem_iE_Extensions__item__id._const_tab_id = 'id'
     ___SRB_TrCH_MappingItem_iE_Extensions__item__criticality = ENUM(name='criticality', mode=MODE_TYPE, tag=(1, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION'), ['criticality']))
     ____SRB_TrCH_MappingItem_iE_Extensions__item__criticality_tab = CLASS(name='_tab_RANAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION')))
-    ____SRB_TrCH_MappingItem_iE_Extensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____SRB_TrCH_MappingItem_iE_Extensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___SRB_TrCH_MappingItem_iE_Extensions__item__criticality._const_tab = ____SRB_TrCH_MappingItem_iE_Extensions__item__criticality_tab
     ___SRB_TrCH_MappingItem_iE_Extensions__item__criticality._const_tab_at = ('..', 'id')
     ___SRB_TrCH_MappingItem_iE_Extensions__item__criticality._const_tab_id = 'criticality'
     ___SRB_TrCH_MappingItem_iE_Extensions__item__extensionValue = OPEN(name='extensionValue', mode=MODE_TYPE, tag=(2, TAG_CONTEXT_SPEC, TAG_EXPLICIT), typeref=ASN1RefClassField(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION'), ['Extension']))
     ____SRB_TrCH_MappingItem_iE_Extensions__item__extensionValue_tab = CLASS(name='_tab_RANAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION')))
-    ____SRB_TrCH_MappingItem_iE_Extensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____SRB_TrCH_MappingItem_iE_Extensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___SRB_TrCH_MappingItem_iE_Extensions__item__extensionValue._const_tab = ____SRB_TrCH_MappingItem_iE_Extensions__item__extensionValue_tab
     ___SRB_TrCH_MappingItem_iE_Extensions__item__extensionValue._const_tab_at = ('..', 'id')
     ___SRB_TrCH_MappingItem_iE_Extensions__item__extensionValue._const_tab_id = 'Extension'
@@ -9067,19 +9067,19 @@ class RANAP_IEs:
     __SRVCC_Information_iE_Extensions__item_ = SEQ(name='_item_', mode=MODE_TYPE, typeref=ASN1RefType(('RANAP-Containers', 'ProtocolExtensionField')))
     ___SRVCC_Information_iE_Extensions__item__id = INT(name='id', mode=MODE_TYPE, tag=(0, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION'), ['id']))
     ____SRVCC_Information_iE_Extensions__item__id_tab = CLASS(name='_tab_RANAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION')))
-    ____SRVCC_Information_iE_Extensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____SRVCC_Information_iE_Extensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___SRVCC_Information_iE_Extensions__item__id._const_tab = ____SRVCC_Information_iE_Extensions__item__id_tab
     ___SRVCC_Information_iE_Extensions__item__id._const_tab_at = None
     ___SRVCC_Information_iE_Extensions__item__id._const_tab_id = 'id'
     ___SRVCC_Information_iE_Extensions__item__criticality = ENUM(name='criticality', mode=MODE_TYPE, tag=(1, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION'), ['criticality']))
     ____SRVCC_Information_iE_Extensions__item__criticality_tab = CLASS(name='_tab_RANAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION')))
-    ____SRVCC_Information_iE_Extensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____SRVCC_Information_iE_Extensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___SRVCC_Information_iE_Extensions__item__criticality._const_tab = ____SRVCC_Information_iE_Extensions__item__criticality_tab
     ___SRVCC_Information_iE_Extensions__item__criticality._const_tab_at = ('..', 'id')
     ___SRVCC_Information_iE_Extensions__item__criticality._const_tab_id = 'criticality'
     ___SRVCC_Information_iE_Extensions__item__extensionValue = OPEN(name='extensionValue', mode=MODE_TYPE, tag=(2, TAG_CONTEXT_SPEC, TAG_EXPLICIT), typeref=ASN1RefClassField(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION'), ['Extension']))
     ____SRVCC_Information_iE_Extensions__item__extensionValue_tab = CLASS(name='_tab_RANAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION')))
-    ____SRVCC_Information_iE_Extensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____SRVCC_Information_iE_Extensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___SRVCC_Information_iE_Extensions__item__extensionValue._const_tab = ____SRVCC_Information_iE_Extensions__item__extensionValue_tab
     ___SRVCC_Information_iE_Extensions__item__extensionValue._const_tab_at = ('..', 'id')
     ___SRVCC_Information_iE_Extensions__item__extensionValue._const_tab_id = 'Extension'
@@ -9122,19 +9122,19 @@ class RANAP_IEs:
     __TAI_iE_Extensions__item_ = SEQ(name='_item_', mode=MODE_TYPE, typeref=ASN1RefType(('RANAP-Containers', 'ProtocolExtensionField')))
     ___TAI_iE_Extensions__item__id = INT(name='id', mode=MODE_TYPE, tag=(0, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION'), ['id']))
     ____TAI_iE_Extensions__item__id_tab = CLASS(name='_tab_RANAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION')))
-    ____TAI_iE_Extensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____TAI_iE_Extensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___TAI_iE_Extensions__item__id._const_tab = ____TAI_iE_Extensions__item__id_tab
     ___TAI_iE_Extensions__item__id._const_tab_at = None
     ___TAI_iE_Extensions__item__id._const_tab_id = 'id'
     ___TAI_iE_Extensions__item__criticality = ENUM(name='criticality', mode=MODE_TYPE, tag=(1, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION'), ['criticality']))
     ____TAI_iE_Extensions__item__criticality_tab = CLASS(name='_tab_RANAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION')))
-    ____TAI_iE_Extensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____TAI_iE_Extensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___TAI_iE_Extensions__item__criticality._const_tab = ____TAI_iE_Extensions__item__criticality_tab
     ___TAI_iE_Extensions__item__criticality._const_tab_at = ('..', 'id')
     ___TAI_iE_Extensions__item__criticality._const_tab_id = 'criticality'
     ___TAI_iE_Extensions__item__extensionValue = OPEN(name='extensionValue', mode=MODE_TYPE, tag=(2, TAG_CONTEXT_SPEC, TAG_EXPLICIT), typeref=ASN1RefClassField(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION'), ['Extension']))
     ____TAI_iE_Extensions__item__extensionValue_tab = CLASS(name='_tab_RANAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION')))
-    ____TAI_iE_Extensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____TAI_iE_Extensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___TAI_iE_Extensions__item__extensionValue._const_tab = ____TAI_iE_Extensions__item__extensionValue_tab
     ___TAI_iE_Extensions__item__extensionValue._const_tab_at = ('..', 'id')
     ___TAI_iE_Extensions__item__extensionValue._const_tab_id = 'Extension'
@@ -9190,19 +9190,19 @@ class RANAP_IEs:
     __TargetENB_ID_iE_Extensions__item_ = SEQ(name='_item_', mode=MODE_TYPE, typeref=ASN1RefType(('RANAP-Containers', 'ProtocolExtensionField')))
     ___TargetENB_ID_iE_Extensions__item__id = INT(name='id', mode=MODE_TYPE, tag=(0, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION'), ['id']))
     ____TargetENB_ID_iE_Extensions__item__id_tab = CLASS(name='_tab_RANAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION')))
-    ____TargetENB_ID_iE_Extensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____TargetENB_ID_iE_Extensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___TargetENB_ID_iE_Extensions__item__id._const_tab = ____TargetENB_ID_iE_Extensions__item__id_tab
     ___TargetENB_ID_iE_Extensions__item__id._const_tab_at = None
     ___TargetENB_ID_iE_Extensions__item__id._const_tab_id = 'id'
     ___TargetENB_ID_iE_Extensions__item__criticality = ENUM(name='criticality', mode=MODE_TYPE, tag=(1, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION'), ['criticality']))
     ____TargetENB_ID_iE_Extensions__item__criticality_tab = CLASS(name='_tab_RANAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION')))
-    ____TargetENB_ID_iE_Extensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____TargetENB_ID_iE_Extensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___TargetENB_ID_iE_Extensions__item__criticality._const_tab = ____TargetENB_ID_iE_Extensions__item__criticality_tab
     ___TargetENB_ID_iE_Extensions__item__criticality._const_tab_at = ('..', 'id')
     ___TargetENB_ID_iE_Extensions__item__criticality._const_tab_id = 'criticality'
     ___TargetENB_ID_iE_Extensions__item__extensionValue = OPEN(name='extensionValue', mode=MODE_TYPE, tag=(2, TAG_CONTEXT_SPEC, TAG_EXPLICIT), typeref=ASN1RefClassField(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION'), ['Extension']))
     ____TargetENB_ID_iE_Extensions__item__extensionValue_tab = CLASS(name='_tab_RANAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION')))
-    ____TargetENB_ID_iE_Extensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____TargetENB_ID_iE_Extensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___TargetENB_ID_iE_Extensions__item__extensionValue._const_tab = ____TargetENB_ID_iE_Extensions__item__extensionValue_tab
     ___TargetENB_ID_iE_Extensions__item__extensionValue._const_tab_at = ('..', 'id')
     ___TargetENB_ID_iE_Extensions__item__extensionValue._const_tab_id = 'Extension'
@@ -9237,7 +9237,7 @@ class RANAP_IEs:
     ___TargetRNC_ID_iE_Extensions__item__id = INT(name='id', mode=MODE_TYPE, tag=(0, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION'), ['id']))
     ____TargetRNC_ID_iE_Extensions__item__id_tab = CLASS(name='_tab_RANAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION')))
     _____TargetRNC_ID_iE_Extensions__item__id_tab_val_Extension_0 = INT(name='Extension', mode=MODE_TYPE, typeref=ASN1RefType(('RANAP-IEs', 'ExtendedRNC-ID')))
-    ____TargetRNC_ID_iE_Extensions__item__id_tab._val = ASN1Set(rv=[dict([('id', 171), ('criticality', 'reject'), ('Extension', _____TargetRNC_ID_iE_Extensions__item__id_tab_val_Extension_0), ('presence', 'optional')])], rr=[], ev=None, er=[])
+    ____TargetRNC_ID_iE_Extensions__item__id_tab._val = ASN1Set(rv=[dict([('id', 171), ('criticality', 'reject'), ('Extension', _____TargetRNC_ID_iE_Extensions__item__id_tab_val_Extension_0), ('presence', 'optional')])], rr=[], ev=[], er=[])
     ___TargetRNC_ID_iE_Extensions__item__id._const_tab = ____TargetRNC_ID_iE_Extensions__item__id_tab
     ___TargetRNC_ID_iE_Extensions__item__id._const_tab_at = None
     ___TargetRNC_ID_iE_Extensions__item__id._const_tab_id = 'id'
@@ -9279,7 +9279,7 @@ class RANAP_IEs:
     ___TargetRNC_ToSourceRNC_TransparentContainer_iE_Extensions__item__id = INT(name='id', mode=MODE_TYPE, tag=(0, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION'), ['id']))
     ____TargetRNC_ToSourceRNC_TransparentContainer_iE_Extensions__item__id_tab = CLASS(name='_tab_RANAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION')))
     _____TargetRNC_ToSourceRNC_TransparentContainer_iE_Extensions__item__id_tab_val_Extension_0 = BIT_STR(name='Extension', mode=MODE_TYPE, typeref=ASN1RefType(('RANAP-IEs', 'UeApplicationLayerMeasurementSupportIndication')))
-    ____TargetRNC_ToSourceRNC_TransparentContainer_iE_Extensions__item__id_tab._val = ASN1Set(rv=[dict([('id', 295), ('criticality', 'ignore'), ('Extension', _____TargetRNC_ToSourceRNC_TransparentContainer_iE_Extensions__item__id_tab_val_Extension_0), ('presence', 'optional')])], rr=[], ev=None, er=[])
+    ____TargetRNC_ToSourceRNC_TransparentContainer_iE_Extensions__item__id_tab._val = ASN1Set(rv=[dict([('id', 295), ('criticality', 'ignore'), ('Extension', _____TargetRNC_ToSourceRNC_TransparentContainer_iE_Extensions__item__id_tab_val_Extension_0), ('presence', 'optional')])], rr=[], ev=[], er=[])
     ___TargetRNC_ToSourceRNC_TransparentContainer_iE_Extensions__item__id._const_tab = ____TargetRNC_ToSourceRNC_TransparentContainer_iE_Extensions__item__id_tab
     ___TargetRNC_ToSourceRNC_TransparentContainer_iE_Extensions__item__id._const_tab_at = None
     ___TargetRNC_ToSourceRNC_TransparentContainer_iE_Extensions__item__id._const_tab_id = 'id'
@@ -9353,19 +9353,19 @@ class RANAP_IEs:
     __TMGI_iE_Extensions__item_ = SEQ(name='_item_', mode=MODE_TYPE, typeref=ASN1RefType(('RANAP-Containers', 'ProtocolExtensionField')))
     ___TMGI_iE_Extensions__item__id = INT(name='id', mode=MODE_TYPE, tag=(0, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION'), ['id']))
     ____TMGI_iE_Extensions__item__id_tab = CLASS(name='_tab_RANAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION')))
-    ____TMGI_iE_Extensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____TMGI_iE_Extensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___TMGI_iE_Extensions__item__id._const_tab = ____TMGI_iE_Extensions__item__id_tab
     ___TMGI_iE_Extensions__item__id._const_tab_at = None
     ___TMGI_iE_Extensions__item__id._const_tab_id = 'id'
     ___TMGI_iE_Extensions__item__criticality = ENUM(name='criticality', mode=MODE_TYPE, tag=(1, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION'), ['criticality']))
     ____TMGI_iE_Extensions__item__criticality_tab = CLASS(name='_tab_RANAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION')))
-    ____TMGI_iE_Extensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____TMGI_iE_Extensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___TMGI_iE_Extensions__item__criticality._const_tab = ____TMGI_iE_Extensions__item__criticality_tab
     ___TMGI_iE_Extensions__item__criticality._const_tab_at = ('..', 'id')
     ___TMGI_iE_Extensions__item__criticality._const_tab_id = 'criticality'
     ___TMGI_iE_Extensions__item__extensionValue = OPEN(name='extensionValue', mode=MODE_TYPE, tag=(2, TAG_CONTEXT_SPEC, TAG_EXPLICIT), typeref=ASN1RefClassField(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION'), ['Extension']))
     ____TMGI_iE_Extensions__item__extensionValue_tab = CLASS(name='_tab_RANAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION')))
-    ____TMGI_iE_Extensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____TMGI_iE_Extensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___TMGI_iE_Extensions__item__extensionValue._const_tab = ____TMGI_iE_Extensions__item__extensionValue_tab
     ___TMGI_iE_Extensions__item__extensionValue._const_tab_at = ('..', 'id')
     ___TMGI_iE_Extensions__item__extensionValue._const_tab_id = 'Extension'
@@ -9406,19 +9406,19 @@ class RANAP_IEs:
     __TraceInformation_iE_Extensions__item_ = SEQ(name='_item_', mode=MODE_TYPE, typeref=ASN1RefType(('RANAP-Containers', 'ProtocolExtensionField')))
     ___TraceInformation_iE_Extensions__item__id = INT(name='id', mode=MODE_TYPE, tag=(0, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION'), ['id']))
     ____TraceInformation_iE_Extensions__item__id_tab = CLASS(name='_tab_RANAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION')))
-    ____TraceInformation_iE_Extensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____TraceInformation_iE_Extensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___TraceInformation_iE_Extensions__item__id._const_tab = ____TraceInformation_iE_Extensions__item__id_tab
     ___TraceInformation_iE_Extensions__item__id._const_tab_at = None
     ___TraceInformation_iE_Extensions__item__id._const_tab_id = 'id'
     ___TraceInformation_iE_Extensions__item__criticality = ENUM(name='criticality', mode=MODE_TYPE, tag=(1, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION'), ['criticality']))
     ____TraceInformation_iE_Extensions__item__criticality_tab = CLASS(name='_tab_RANAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION')))
-    ____TraceInformation_iE_Extensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____TraceInformation_iE_Extensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___TraceInformation_iE_Extensions__item__criticality._const_tab = ____TraceInformation_iE_Extensions__item__criticality_tab
     ___TraceInformation_iE_Extensions__item__criticality._const_tab_at = ('..', 'id')
     ___TraceInformation_iE_Extensions__item__criticality._const_tab_id = 'criticality'
     ___TraceInformation_iE_Extensions__item__extensionValue = OPEN(name='extensionValue', mode=MODE_TYPE, tag=(2, TAG_CONTEXT_SPEC, TAG_EXPLICIT), typeref=ASN1RefClassField(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION'), ['Extension']))
     ____TraceInformation_iE_Extensions__item__extensionValue_tab = CLASS(name='_tab_RANAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION')))
-    ____TraceInformation_iE_Extensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____TraceInformation_iE_Extensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___TraceInformation_iE_Extensions__item__extensionValue._const_tab = ____TraceInformation_iE_Extensions__item__extensionValue_tab
     ___TraceInformation_iE_Extensions__item__extensionValue._const_tab_at = ('..', 'id')
     ___TraceInformation_iE_Extensions__item__extensionValue._const_tab_id = 'Extension'
@@ -9451,19 +9451,19 @@ class RANAP_IEs:
     __TracePropagationParameters_iE_Extensions__item_ = SEQ(name='_item_', mode=MODE_TYPE, typeref=ASN1RefType(('RANAP-Containers', 'ProtocolExtensionField')))
     ___TracePropagationParameters_iE_Extensions__item__id = INT(name='id', mode=MODE_TYPE, tag=(0, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION'), ['id']))
     ____TracePropagationParameters_iE_Extensions__item__id_tab = CLASS(name='_tab_RANAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION')))
-    ____TracePropagationParameters_iE_Extensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____TracePropagationParameters_iE_Extensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___TracePropagationParameters_iE_Extensions__item__id._const_tab = ____TracePropagationParameters_iE_Extensions__item__id_tab
     ___TracePropagationParameters_iE_Extensions__item__id._const_tab_at = None
     ___TracePropagationParameters_iE_Extensions__item__id._const_tab_id = 'id'
     ___TracePropagationParameters_iE_Extensions__item__criticality = ENUM(name='criticality', mode=MODE_TYPE, tag=(1, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION'), ['criticality']))
     ____TracePropagationParameters_iE_Extensions__item__criticality_tab = CLASS(name='_tab_RANAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION')))
-    ____TracePropagationParameters_iE_Extensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____TracePropagationParameters_iE_Extensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___TracePropagationParameters_iE_Extensions__item__criticality._const_tab = ____TracePropagationParameters_iE_Extensions__item__criticality_tab
     ___TracePropagationParameters_iE_Extensions__item__criticality._const_tab_at = ('..', 'id')
     ___TracePropagationParameters_iE_Extensions__item__criticality._const_tab_id = 'criticality'
     ___TracePropagationParameters_iE_Extensions__item__extensionValue = OPEN(name='extensionValue', mode=MODE_TYPE, tag=(2, TAG_CONTEXT_SPEC, TAG_EXPLICIT), typeref=ASN1RefClassField(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION'), ['Extension']))
     ____TracePropagationParameters_iE_Extensions__item__extensionValue_tab = CLASS(name='_tab_RANAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION')))
-    ____TracePropagationParameters_iE_Extensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____TracePropagationParameters_iE_Extensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___TracePropagationParameters_iE_Extensions__item__extensionValue._const_tab = ____TracePropagationParameters_iE_Extensions__item__extensionValue_tab
     ___TracePropagationParameters_iE_Extensions__item__extensionValue._const_tab_at = ('..', 'id')
     ___TracePropagationParameters_iE_Extensions__item__extensionValue._const_tab_id = 'Extension'
@@ -9495,19 +9495,19 @@ class RANAP_IEs:
     __TraceRecordingSessionInformation_iE_Extensions__item_ = SEQ(name='_item_', mode=MODE_TYPE, typeref=ASN1RefType(('RANAP-Containers', 'ProtocolExtensionField')))
     ___TraceRecordingSessionInformation_iE_Extensions__item__id = INT(name='id', mode=MODE_TYPE, tag=(0, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION'), ['id']))
     ____TraceRecordingSessionInformation_iE_Extensions__item__id_tab = CLASS(name='_tab_RANAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION')))
-    ____TraceRecordingSessionInformation_iE_Extensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____TraceRecordingSessionInformation_iE_Extensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___TraceRecordingSessionInformation_iE_Extensions__item__id._const_tab = ____TraceRecordingSessionInformation_iE_Extensions__item__id_tab
     ___TraceRecordingSessionInformation_iE_Extensions__item__id._const_tab_at = None
     ___TraceRecordingSessionInformation_iE_Extensions__item__id._const_tab_id = 'id'
     ___TraceRecordingSessionInformation_iE_Extensions__item__criticality = ENUM(name='criticality', mode=MODE_TYPE, tag=(1, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION'), ['criticality']))
     ____TraceRecordingSessionInformation_iE_Extensions__item__criticality_tab = CLASS(name='_tab_RANAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION')))
-    ____TraceRecordingSessionInformation_iE_Extensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____TraceRecordingSessionInformation_iE_Extensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___TraceRecordingSessionInformation_iE_Extensions__item__criticality._const_tab = ____TraceRecordingSessionInformation_iE_Extensions__item__criticality_tab
     ___TraceRecordingSessionInformation_iE_Extensions__item__criticality._const_tab_at = ('..', 'id')
     ___TraceRecordingSessionInformation_iE_Extensions__item__criticality._const_tab_id = 'criticality'
     ___TraceRecordingSessionInformation_iE_Extensions__item__extensionValue = OPEN(name='extensionValue', mode=MODE_TYPE, tag=(2, TAG_CONTEXT_SPEC, TAG_EXPLICIT), typeref=ASN1RefClassField(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION'), ['Extension']))
     ____TraceRecordingSessionInformation_iE_Extensions__item__extensionValue_tab = CLASS(name='_tab_RANAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION')))
-    ____TraceRecordingSessionInformation_iE_Extensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____TraceRecordingSessionInformation_iE_Extensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___TraceRecordingSessionInformation_iE_Extensions__item__extensionValue._const_tab = ____TraceRecordingSessionInformation_iE_Extensions__item__extensionValue_tab
     ___TraceRecordingSessionInformation_iE_Extensions__item__extensionValue._const_tab_at = ('..', 'id')
     ___TraceRecordingSessionInformation_iE_Extensions__item__extensionValue._const_tab_id = 'Extension'
@@ -9575,7 +9575,7 @@ class RANAP_IEs:
     ____TrCH_ID_iE_Extensions__item__id_tab = CLASS(name='_tab_RANAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION')))
     _____TrCH_ID_iE_Extensions__item__id_tab_val_Extension_0 = INT(name='Extension', mode=MODE_TYPE, typeref=ASN1RefType(('RANAP-IEs', 'HS-DSCH-MAC-d-Flow-ID')))
     _____TrCH_ID_iE_Extensions__item__id_tab_val_Extension_1 = INT(name='Extension', mode=MODE_TYPE, typeref=ASN1RefType(('RANAP-IEs', 'E-DCH-MAC-d-Flow-ID')))
-    ____TrCH_ID_iE_Extensions__item__id_tab._val = ASN1Set(rv=[dict([('id', 117), ('criticality', 'ignore'), ('Extension', _____TrCH_ID_iE_Extensions__item__id_tab_val_Extension_0), ('presence', 'optional')]), dict([('id', 160), ('criticality', 'ignore'), ('Extension', _____TrCH_ID_iE_Extensions__item__id_tab_val_Extension_1), ('presence', 'optional')])], rr=[], ev=None, er=[])
+    ____TrCH_ID_iE_Extensions__item__id_tab._val = ASN1Set(rv=[dict([('id', 117), ('criticality', 'ignore'), ('Extension', _____TrCH_ID_iE_Extensions__item__id_tab_val_Extension_0), ('presence', 'optional')]), dict([('id', 160), ('criticality', 'ignore'), ('Extension', _____TrCH_ID_iE_Extensions__item__id_tab_val_Extension_1), ('presence', 'optional')])], rr=[], ev=[], er=[])
     ___TrCH_ID_iE_Extensions__item__id._const_tab = ____TrCH_ID_iE_Extensions__item__id_tab
     ___TrCH_ID_iE_Extensions__item__id._const_tab_at = None
     ___TrCH_ID_iE_Extensions__item__id._const_tab_id = 'id'
@@ -9627,19 +9627,19 @@ class RANAP_IEs:
     __TunnelInformation_iE_Extensions__item_ = SEQ(name='_item_', mode=MODE_TYPE, typeref=ASN1RefType(('RANAP-Containers', 'ProtocolExtensionField')))
     ___TunnelInformation_iE_Extensions__item__id = INT(name='id', mode=MODE_TYPE, tag=(0, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION'), ['id']))
     ____TunnelInformation_iE_Extensions__item__id_tab = CLASS(name='_tab_RANAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION')))
-    ____TunnelInformation_iE_Extensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____TunnelInformation_iE_Extensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___TunnelInformation_iE_Extensions__item__id._const_tab = ____TunnelInformation_iE_Extensions__item__id_tab
     ___TunnelInformation_iE_Extensions__item__id._const_tab_at = None
     ___TunnelInformation_iE_Extensions__item__id._const_tab_id = 'id'
     ___TunnelInformation_iE_Extensions__item__criticality = ENUM(name='criticality', mode=MODE_TYPE, tag=(1, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION'), ['criticality']))
     ____TunnelInformation_iE_Extensions__item__criticality_tab = CLASS(name='_tab_RANAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION')))
-    ____TunnelInformation_iE_Extensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____TunnelInformation_iE_Extensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___TunnelInformation_iE_Extensions__item__criticality._const_tab = ____TunnelInformation_iE_Extensions__item__criticality_tab
     ___TunnelInformation_iE_Extensions__item__criticality._const_tab_at = ('..', 'id')
     ___TunnelInformation_iE_Extensions__item__criticality._const_tab_id = 'criticality'
     ___TunnelInformation_iE_Extensions__item__extensionValue = OPEN(name='extensionValue', mode=MODE_TYPE, tag=(2, TAG_CONTEXT_SPEC, TAG_EXPLICIT), typeref=ASN1RefClassField(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION'), ['Extension']))
     ____TunnelInformation_iE_Extensions__item__extensionValue_tab = CLASS(name='_tab_RANAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION')))
-    ____TunnelInformation_iE_Extensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____TunnelInformation_iE_Extensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___TunnelInformation_iE_Extensions__item__extensionValue._const_tab = ____TunnelInformation_iE_Extensions__item__extensionValue_tab
     ___TunnelInformation_iE_Extensions__item__extensionValue._const_tab_at = ('..', 'id')
     ___TunnelInformation_iE_Extensions__item__extensionValue._const_tab_id = 'Extension'
@@ -9711,19 +9711,19 @@ class RANAP_IEs:
     __UE_IsNotServed_iE_Extensions__item_ = SEQ(name='_item_', mode=MODE_TYPE, typeref=ASN1RefType(('RANAP-Containers', 'ProtocolExtensionField')))
     ___UE_IsNotServed_iE_Extensions__item__id = INT(name='id', mode=MODE_TYPE, tag=(0, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION'), ['id']))
     ____UE_IsNotServed_iE_Extensions__item__id_tab = CLASS(name='_tab_RANAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION')))
-    ____UE_IsNotServed_iE_Extensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____UE_IsNotServed_iE_Extensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___UE_IsNotServed_iE_Extensions__item__id._const_tab = ____UE_IsNotServed_iE_Extensions__item__id_tab
     ___UE_IsNotServed_iE_Extensions__item__id._const_tab_at = None
     ___UE_IsNotServed_iE_Extensions__item__id._const_tab_id = 'id'
     ___UE_IsNotServed_iE_Extensions__item__criticality = ENUM(name='criticality', mode=MODE_TYPE, tag=(1, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION'), ['criticality']))
     ____UE_IsNotServed_iE_Extensions__item__criticality_tab = CLASS(name='_tab_RANAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION')))
-    ____UE_IsNotServed_iE_Extensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____UE_IsNotServed_iE_Extensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___UE_IsNotServed_iE_Extensions__item__criticality._const_tab = ____UE_IsNotServed_iE_Extensions__item__criticality_tab
     ___UE_IsNotServed_iE_Extensions__item__criticality._const_tab_at = ('..', 'id')
     ___UE_IsNotServed_iE_Extensions__item__criticality._const_tab_id = 'criticality'
     ___UE_IsNotServed_iE_Extensions__item__extensionValue = OPEN(name='extensionValue', mode=MODE_TYPE, tag=(2, TAG_CONTEXT_SPEC, TAG_EXPLICIT), typeref=ASN1RefClassField(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION'), ['Extension']))
     ____UE_IsNotServed_iE_Extensions__item__extensionValue_tab = CLASS(name='_tab_RANAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION')))
-    ____UE_IsNotServed_iE_Extensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____UE_IsNotServed_iE_Extensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___UE_IsNotServed_iE_Extensions__item__extensionValue._const_tab = ____UE_IsNotServed_iE_Extensions__item__extensionValue_tab
     ___UE_IsNotServed_iE_Extensions__item__extensionValue._const_tab_at = ('..', 'id')
     ___UE_IsNotServed_iE_Extensions__item__extensionValue._const_tab_id = 'Extension'
@@ -9753,19 +9753,19 @@ class RANAP_IEs:
     __UE_IsServed_iE_Extensions__item_ = SEQ(name='_item_', mode=MODE_TYPE, typeref=ASN1RefType(('RANAP-Containers', 'ProtocolExtensionField')))
     ___UE_IsServed_iE_Extensions__item__id = INT(name='id', mode=MODE_TYPE, tag=(0, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION'), ['id']))
     ____UE_IsServed_iE_Extensions__item__id_tab = CLASS(name='_tab_RANAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION')))
-    ____UE_IsServed_iE_Extensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____UE_IsServed_iE_Extensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___UE_IsServed_iE_Extensions__item__id._const_tab = ____UE_IsServed_iE_Extensions__item__id_tab
     ___UE_IsServed_iE_Extensions__item__id._const_tab_at = None
     ___UE_IsServed_iE_Extensions__item__id._const_tab_id = 'id'
     ___UE_IsServed_iE_Extensions__item__criticality = ENUM(name='criticality', mode=MODE_TYPE, tag=(1, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION'), ['criticality']))
     ____UE_IsServed_iE_Extensions__item__criticality_tab = CLASS(name='_tab_RANAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION')))
-    ____UE_IsServed_iE_Extensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____UE_IsServed_iE_Extensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___UE_IsServed_iE_Extensions__item__criticality._const_tab = ____UE_IsServed_iE_Extensions__item__criticality_tab
     ___UE_IsServed_iE_Extensions__item__criticality._const_tab_at = ('..', 'id')
     ___UE_IsServed_iE_Extensions__item__criticality._const_tab_id = 'criticality'
     ___UE_IsServed_iE_Extensions__item__extensionValue = OPEN(name='extensionValue', mode=MODE_TYPE, tag=(2, TAG_CONTEXT_SPEC, TAG_EXPLICIT), typeref=ASN1RefClassField(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION'), ['Extension']))
     ____UE_IsServed_iE_Extensions__item__extensionValue_tab = CLASS(name='_tab_RANAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION')))
-    ____UE_IsServed_iE_Extensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____UE_IsServed_iE_Extensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___UE_IsServed_iE_Extensions__item__extensionValue._const_tab = ____UE_IsServed_iE_Extensions__item__extensionValue_tab
     ___UE_IsServed_iE_Extensions__item__extensionValue._const_tab_at = ('..', 'id')
     ___UE_IsServed_iE_Extensions__item__extensionValue._const_tab_id = 'Extension'
@@ -9810,19 +9810,19 @@ class RANAP_IEs:
     __UESBI_Iu_iE_Extensions__item_ = SEQ(name='_item_', mode=MODE_TYPE, typeref=ASN1RefType(('RANAP-Containers', 'ProtocolExtensionField')))
     ___UESBI_Iu_iE_Extensions__item__id = INT(name='id', mode=MODE_TYPE, tag=(0, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION'), ['id']))
     ____UESBI_Iu_iE_Extensions__item__id_tab = CLASS(name='_tab_RANAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION')))
-    ____UESBI_Iu_iE_Extensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____UESBI_Iu_iE_Extensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___UESBI_Iu_iE_Extensions__item__id._const_tab = ____UESBI_Iu_iE_Extensions__item__id_tab
     ___UESBI_Iu_iE_Extensions__item__id._const_tab_at = None
     ___UESBI_Iu_iE_Extensions__item__id._const_tab_id = 'id'
     ___UESBI_Iu_iE_Extensions__item__criticality = ENUM(name='criticality', mode=MODE_TYPE, tag=(1, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION'), ['criticality']))
     ____UESBI_Iu_iE_Extensions__item__criticality_tab = CLASS(name='_tab_RANAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION')))
-    ____UESBI_Iu_iE_Extensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____UESBI_Iu_iE_Extensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___UESBI_Iu_iE_Extensions__item__criticality._const_tab = ____UESBI_Iu_iE_Extensions__item__criticality_tab
     ___UESBI_Iu_iE_Extensions__item__criticality._const_tab_at = ('..', 'id')
     ___UESBI_Iu_iE_Extensions__item__criticality._const_tab_id = 'criticality'
     ___UESBI_Iu_iE_Extensions__item__extensionValue = OPEN(name='extensionValue', mode=MODE_TYPE, tag=(2, TAG_CONTEXT_SPEC, TAG_EXPLICIT), typeref=ASN1RefClassField(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION'), ['Extension']))
     ____UESBI_Iu_iE_Extensions__item__extensionValue_tab = CLASS(name='_tab_RANAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION')))
-    ____UESBI_Iu_iE_Extensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____UESBI_Iu_iE_Extensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___UESBI_Iu_iE_Extensions__item__extensionValue._const_tab = ____UESBI_Iu_iE_Extensions__item__extensionValue_tab
     ___UESBI_Iu_iE_Extensions__item__extensionValue._const_tab_at = ('..', 'id')
     ___UESBI_Iu_iE_Extensions__item__extensionValue._const_tab_id = 'Extension'
@@ -9874,7 +9874,7 @@ class RANAP_IEs:
     ___UPInformation_iE_Extensions__item__id = INT(name='id', mode=MODE_TYPE, tag=(0, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION'), ['id']))
     ____UPInformation_iE_Extensions__item__id_tab = CLASS(name='_tab_RANAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION')))
     _____UPInformation_iE_Extensions__item__id_tab_val_Extension_0 = OCT_STR(name='Extension', mode=MODE_TYPE, typeref=ASN1RefType(('RANAP-IEs', 'TimingDifferenceULDL')))
-    ____UPInformation_iE_Extensions__item__id_tab._val = ASN1Set(rv=[dict([('id', 269), ('criticality', 'ignore'), ('Extension', _____UPInformation_iE_Extensions__item__id_tab_val_Extension_0), ('presence', 'optional')])], rr=[], ev=None, er=[])
+    ____UPInformation_iE_Extensions__item__id_tab._val = ASN1Set(rv=[dict([('id', 269), ('criticality', 'ignore'), ('Extension', _____UPInformation_iE_Extensions__item__id_tab_val_Extension_0), ('presence', 'optional')])], rr=[], ev=[], er=[])
     ___UPInformation_iE_Extensions__item__id._const_tab = ____UPInformation_iE_Extensions__item__id_tab
     ___UPInformation_iE_Extensions__item__id._const_tab_at = None
     ___UPInformation_iE_Extensions__item__id._const_tab_id = 'id'
@@ -9934,19 +9934,19 @@ class RANAP_IEs:
     __UTRAN_CellID_iE_Extensions__item_ = SEQ(name='_item_', mode=MODE_TYPE, typeref=ASN1RefType(('RANAP-Containers', 'ProtocolExtensionField')))
     ___UTRAN_CellID_iE_Extensions__item__id = INT(name='id', mode=MODE_TYPE, tag=(0, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION'), ['id']))
     ____UTRAN_CellID_iE_Extensions__item__id_tab = CLASS(name='_tab_RANAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION')))
-    ____UTRAN_CellID_iE_Extensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____UTRAN_CellID_iE_Extensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___UTRAN_CellID_iE_Extensions__item__id._const_tab = ____UTRAN_CellID_iE_Extensions__item__id_tab
     ___UTRAN_CellID_iE_Extensions__item__id._const_tab_at = None
     ___UTRAN_CellID_iE_Extensions__item__id._const_tab_id = 'id'
     ___UTRAN_CellID_iE_Extensions__item__criticality = ENUM(name='criticality', mode=MODE_TYPE, tag=(1, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION'), ['criticality']))
     ____UTRAN_CellID_iE_Extensions__item__criticality_tab = CLASS(name='_tab_RANAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION')))
-    ____UTRAN_CellID_iE_Extensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____UTRAN_CellID_iE_Extensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___UTRAN_CellID_iE_Extensions__item__criticality._const_tab = ____UTRAN_CellID_iE_Extensions__item__criticality_tab
     ___UTRAN_CellID_iE_Extensions__item__criticality._const_tab_at = ('..', 'id')
     ___UTRAN_CellID_iE_Extensions__item__criticality._const_tab_id = 'criticality'
     ___UTRAN_CellID_iE_Extensions__item__extensionValue = OPEN(name='extensionValue', mode=MODE_TYPE, tag=(2, TAG_CONTEXT_SPEC, TAG_EXPLICIT), typeref=ASN1RefClassField(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION'), ['Extension']))
     ____UTRAN_CellID_iE_Extensions__item__extensionValue_tab = CLASS(name='_tab_RANAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION')))
-    ____UTRAN_CellID_iE_Extensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____UTRAN_CellID_iE_Extensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___UTRAN_CellID_iE_Extensions__item__extensionValue._const_tab = ____UTRAN_CellID_iE_Extensions__item__extensionValue_tab
     ___UTRAN_CellID_iE_Extensions__item__extensionValue._const_tab_at = ('..', 'id')
     ___UTRAN_CellID_iE_Extensions__item__extensionValue._const_tab_id = 'Extension'
@@ -9990,19 +9990,19 @@ class RANAP_IEs:
     __HorizontalVelocity_iE_Extensions__item_ = SEQ(name='_item_', mode=MODE_TYPE, typeref=ASN1RefType(('RANAP-Containers', 'ProtocolExtensionField')))
     ___HorizontalVelocity_iE_Extensions__item__id = INT(name='id', mode=MODE_TYPE, tag=(0, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION'), ['id']))
     ____HorizontalVelocity_iE_Extensions__item__id_tab = CLASS(name='_tab_RANAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION')))
-    ____HorizontalVelocity_iE_Extensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____HorizontalVelocity_iE_Extensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___HorizontalVelocity_iE_Extensions__item__id._const_tab = ____HorizontalVelocity_iE_Extensions__item__id_tab
     ___HorizontalVelocity_iE_Extensions__item__id._const_tab_at = None
     ___HorizontalVelocity_iE_Extensions__item__id._const_tab_id = 'id'
     ___HorizontalVelocity_iE_Extensions__item__criticality = ENUM(name='criticality', mode=MODE_TYPE, tag=(1, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION'), ['criticality']))
     ____HorizontalVelocity_iE_Extensions__item__criticality_tab = CLASS(name='_tab_RANAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION')))
-    ____HorizontalVelocity_iE_Extensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____HorizontalVelocity_iE_Extensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___HorizontalVelocity_iE_Extensions__item__criticality._const_tab = ____HorizontalVelocity_iE_Extensions__item__criticality_tab
     ___HorizontalVelocity_iE_Extensions__item__criticality._const_tab_at = ('..', 'id')
     ___HorizontalVelocity_iE_Extensions__item__criticality._const_tab_id = 'criticality'
     ___HorizontalVelocity_iE_Extensions__item__extensionValue = OPEN(name='extensionValue', mode=MODE_TYPE, tag=(2, TAG_CONTEXT_SPEC, TAG_EXPLICIT), typeref=ASN1RefClassField(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION'), ['Extension']))
     ____HorizontalVelocity_iE_Extensions__item__extensionValue_tab = CLASS(name='_tab_RANAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION')))
-    ____HorizontalVelocity_iE_Extensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____HorizontalVelocity_iE_Extensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___HorizontalVelocity_iE_Extensions__item__extensionValue._const_tab = ____HorizontalVelocity_iE_Extensions__item__extensionValue_tab
     ___HorizontalVelocity_iE_Extensions__item__extensionValue._const_tab_at = ('..', 'id')
     ___HorizontalVelocity_iE_Extensions__item__extensionValue._const_tab_id = 'Extension'
@@ -10032,19 +10032,19 @@ class RANAP_IEs:
     __HorizontalWithVerticalVelocity_iE_Extensions__item_ = SEQ(name='_item_', mode=MODE_TYPE, typeref=ASN1RefType(('RANAP-Containers', 'ProtocolExtensionField')))
     ___HorizontalWithVerticalVelocity_iE_Extensions__item__id = INT(name='id', mode=MODE_TYPE, tag=(0, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION'), ['id']))
     ____HorizontalWithVerticalVelocity_iE_Extensions__item__id_tab = CLASS(name='_tab_RANAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION')))
-    ____HorizontalWithVerticalVelocity_iE_Extensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____HorizontalWithVerticalVelocity_iE_Extensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___HorizontalWithVerticalVelocity_iE_Extensions__item__id._const_tab = ____HorizontalWithVerticalVelocity_iE_Extensions__item__id_tab
     ___HorizontalWithVerticalVelocity_iE_Extensions__item__id._const_tab_at = None
     ___HorizontalWithVerticalVelocity_iE_Extensions__item__id._const_tab_id = 'id'
     ___HorizontalWithVerticalVelocity_iE_Extensions__item__criticality = ENUM(name='criticality', mode=MODE_TYPE, tag=(1, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION'), ['criticality']))
     ____HorizontalWithVerticalVelocity_iE_Extensions__item__criticality_tab = CLASS(name='_tab_RANAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION')))
-    ____HorizontalWithVerticalVelocity_iE_Extensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____HorizontalWithVerticalVelocity_iE_Extensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___HorizontalWithVerticalVelocity_iE_Extensions__item__criticality._const_tab = ____HorizontalWithVerticalVelocity_iE_Extensions__item__criticality_tab
     ___HorizontalWithVerticalVelocity_iE_Extensions__item__criticality._const_tab_at = ('..', 'id')
     ___HorizontalWithVerticalVelocity_iE_Extensions__item__criticality._const_tab_id = 'criticality'
     ___HorizontalWithVerticalVelocity_iE_Extensions__item__extensionValue = OPEN(name='extensionValue', mode=MODE_TYPE, tag=(2, TAG_CONTEXT_SPEC, TAG_EXPLICIT), typeref=ASN1RefClassField(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION'), ['Extension']))
     ____HorizontalWithVerticalVelocity_iE_Extensions__item__extensionValue_tab = CLASS(name='_tab_RANAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION')))
-    ____HorizontalWithVerticalVelocity_iE_Extensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____HorizontalWithVerticalVelocity_iE_Extensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___HorizontalWithVerticalVelocity_iE_Extensions__item__extensionValue._const_tab = ____HorizontalWithVerticalVelocity_iE_Extensions__item__extensionValue_tab
     ___HorizontalWithVerticalVelocity_iE_Extensions__item__extensionValue._const_tab_at = ('..', 'id')
     ___HorizontalWithVerticalVelocity_iE_Extensions__item__extensionValue._const_tab_id = 'Extension'
@@ -10076,19 +10076,19 @@ class RANAP_IEs:
     __HorizontalVelocityWithUncertainty_iE_Extensions__item_ = SEQ(name='_item_', mode=MODE_TYPE, typeref=ASN1RefType(('RANAP-Containers', 'ProtocolExtensionField')))
     ___HorizontalVelocityWithUncertainty_iE_Extensions__item__id = INT(name='id', mode=MODE_TYPE, tag=(0, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION'), ['id']))
     ____HorizontalVelocityWithUncertainty_iE_Extensions__item__id_tab = CLASS(name='_tab_RANAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION')))
-    ____HorizontalVelocityWithUncertainty_iE_Extensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____HorizontalVelocityWithUncertainty_iE_Extensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___HorizontalVelocityWithUncertainty_iE_Extensions__item__id._const_tab = ____HorizontalVelocityWithUncertainty_iE_Extensions__item__id_tab
     ___HorizontalVelocityWithUncertainty_iE_Extensions__item__id._const_tab_at = None
     ___HorizontalVelocityWithUncertainty_iE_Extensions__item__id._const_tab_id = 'id'
     ___HorizontalVelocityWithUncertainty_iE_Extensions__item__criticality = ENUM(name='criticality', mode=MODE_TYPE, tag=(1, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION'), ['criticality']))
     ____HorizontalVelocityWithUncertainty_iE_Extensions__item__criticality_tab = CLASS(name='_tab_RANAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION')))
-    ____HorizontalVelocityWithUncertainty_iE_Extensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____HorizontalVelocityWithUncertainty_iE_Extensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___HorizontalVelocityWithUncertainty_iE_Extensions__item__criticality._const_tab = ____HorizontalVelocityWithUncertainty_iE_Extensions__item__criticality_tab
     ___HorizontalVelocityWithUncertainty_iE_Extensions__item__criticality._const_tab_at = ('..', 'id')
     ___HorizontalVelocityWithUncertainty_iE_Extensions__item__criticality._const_tab_id = 'criticality'
     ___HorizontalVelocityWithUncertainty_iE_Extensions__item__extensionValue = OPEN(name='extensionValue', mode=MODE_TYPE, tag=(2, TAG_CONTEXT_SPEC, TAG_EXPLICIT), typeref=ASN1RefClassField(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION'), ['Extension']))
     ____HorizontalVelocityWithUncertainty_iE_Extensions__item__extensionValue_tab = CLASS(name='_tab_RANAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION')))
-    ____HorizontalVelocityWithUncertainty_iE_Extensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____HorizontalVelocityWithUncertainty_iE_Extensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___HorizontalVelocityWithUncertainty_iE_Extensions__item__extensionValue._const_tab = ____HorizontalVelocityWithUncertainty_iE_Extensions__item__extensionValue_tab
     ___HorizontalVelocityWithUncertainty_iE_Extensions__item__extensionValue._const_tab_at = ('..', 'id')
     ___HorizontalVelocityWithUncertainty_iE_Extensions__item__extensionValue._const_tab_id = 'Extension'
@@ -10123,19 +10123,19 @@ class RANAP_IEs:
     __HorizontalWithVerticalVelocityAndUncertainty_iE_Extensions__item_ = SEQ(name='_item_', mode=MODE_TYPE, typeref=ASN1RefType(('RANAP-Containers', 'ProtocolExtensionField')))
     ___HorizontalWithVerticalVelocityAndUncertainty_iE_Extensions__item__id = INT(name='id', mode=MODE_TYPE, tag=(0, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION'), ['id']))
     ____HorizontalWithVerticalVelocityAndUncertainty_iE_Extensions__item__id_tab = CLASS(name='_tab_RANAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION')))
-    ____HorizontalWithVerticalVelocityAndUncertainty_iE_Extensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____HorizontalWithVerticalVelocityAndUncertainty_iE_Extensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___HorizontalWithVerticalVelocityAndUncertainty_iE_Extensions__item__id._const_tab = ____HorizontalWithVerticalVelocityAndUncertainty_iE_Extensions__item__id_tab
     ___HorizontalWithVerticalVelocityAndUncertainty_iE_Extensions__item__id._const_tab_at = None
     ___HorizontalWithVerticalVelocityAndUncertainty_iE_Extensions__item__id._const_tab_id = 'id'
     ___HorizontalWithVerticalVelocityAndUncertainty_iE_Extensions__item__criticality = ENUM(name='criticality', mode=MODE_TYPE, tag=(1, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION'), ['criticality']))
     ____HorizontalWithVerticalVelocityAndUncertainty_iE_Extensions__item__criticality_tab = CLASS(name='_tab_RANAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION')))
-    ____HorizontalWithVerticalVelocityAndUncertainty_iE_Extensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____HorizontalWithVerticalVelocityAndUncertainty_iE_Extensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___HorizontalWithVerticalVelocityAndUncertainty_iE_Extensions__item__criticality._const_tab = ____HorizontalWithVerticalVelocityAndUncertainty_iE_Extensions__item__criticality_tab
     ___HorizontalWithVerticalVelocityAndUncertainty_iE_Extensions__item__criticality._const_tab_at = ('..', 'id')
     ___HorizontalWithVerticalVelocityAndUncertainty_iE_Extensions__item__criticality._const_tab_id = 'criticality'
     ___HorizontalWithVerticalVelocityAndUncertainty_iE_Extensions__item__extensionValue = OPEN(name='extensionValue', mode=MODE_TYPE, tag=(2, TAG_CONTEXT_SPEC, TAG_EXPLICIT), typeref=ASN1RefClassField(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION'), ['Extension']))
     ____HorizontalWithVerticalVelocityAndUncertainty_iE_Extensions__item__extensionValue_tab = CLASS(name='_tab_RANAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION')))
-    ____HorizontalWithVerticalVelocityAndUncertainty_iE_Extensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____HorizontalWithVerticalVelocityAndUncertainty_iE_Extensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___HorizontalWithVerticalVelocityAndUncertainty_iE_Extensions__item__extensionValue._const_tab = ____HorizontalWithVerticalVelocityAndUncertainty_iE_Extensions__item__extensionValue_tab
     ___HorizontalWithVerticalVelocityAndUncertainty_iE_Extensions__item__extensionValue._const_tab_at = ('..', 'id')
     ___HorizontalWithVerticalVelocityAndUncertainty_iE_Extensions__item__extensionValue._const_tab_id = 'Extension'
@@ -13071,7 +13071,7 @@ class RANAP_PDU_Contents:
     ___Iu_ReleaseCommand_protocolIEs__item__id = INT(name='id', mode=MODE_TYPE, tag=(0, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('RANAP-Containers', 'RANAP-PROTOCOL-IES'), ['id']))
     ____Iu_ReleaseCommand_protocolIEs__item__id_tab = CLASS(name='_tab_RANAP-PROTOCOL-IES', mode=MODE_SET, typeref=ASN1RefType(('RANAP-Containers', 'RANAP-PROTOCOL-IES')))
     _____Iu_ReleaseCommand_protocolIEs__item__id_tab_val_Value_0 = CHOICE(name='Value', mode=MODE_TYPE, typeref=ASN1RefType(('RANAP-IEs', 'Cause')))
-    ____Iu_ReleaseCommand_protocolIEs__item__id_tab._val = ASN1Set(rv=[dict([('id', 4), ('criticality', 'ignore'), ('Value', _____Iu_ReleaseCommand_protocolIEs__item__id_tab_val_Value_0), ('presence', 'mandatory')])], rr=[], ev=None, er=[])
+    ____Iu_ReleaseCommand_protocolIEs__item__id_tab._val = ASN1Set(rv=[dict([('id', 4), ('criticality', 'ignore'), ('Value', _____Iu_ReleaseCommand_protocolIEs__item__id_tab_val_Value_0), ('presence', 'mandatory')])], rr=[], ev=[], er=[])
     ___Iu_ReleaseCommand_protocolIEs__item__id._const_tab = ____Iu_ReleaseCommand_protocolIEs__item__id_tab
     ___Iu_ReleaseCommand_protocolIEs__item__id._const_tab_at = None
     ___Iu_ReleaseCommand_protocolIEs__item__id._const_tab_id = 'id'
@@ -13098,7 +13098,7 @@ class RANAP_PDU_Contents:
     _____Iu_ReleaseCommand_protocolExtensions__item__id_tab_val_Extension_0 = ENUM(name='Extension', mode=MODE_TYPE, typeref=ASN1RefType(('RANAP-IEs', 'End-Of-CSFB')))
     _____Iu_ReleaseCommand_protocolExtensions__item__id_tab_val_Extension_1 = ENUM(name='Extension', mode=MODE_TYPE, typeref=ASN1RefType(('RANAP-IEs', 'Out-Of-UTRAN')))
     _____Iu_ReleaseCommand_protocolExtensions__item__id_tab_val_Extension_2 = OCT_STR(name='Extension', mode=MODE_TYPE, typeref=ASN1RefType(('RANAP-IEs', 'PLMNidentity')))
-    ____Iu_ReleaseCommand_protocolExtensions__item__id_tab._val = ASN1Set(rv=[dict([('id', 252), ('criticality', 'ignore'), ('Extension', _____Iu_ReleaseCommand_protocolExtensions__item__id_tab_val_Extension_0), ('presence', 'optional')]), dict([('id', 254), ('criticality', 'ignore'), ('Extension', _____Iu_ReleaseCommand_protocolExtensions__item__id_tab_val_Extension_1), ('presence', 'optional')]), dict([('id', 277), ('criticality', 'ignore'), ('Extension', _____Iu_ReleaseCommand_protocolExtensions__item__id_tab_val_Extension_2), ('presence', 'optional')])], rr=[], ev=None, er=[])
+    ____Iu_ReleaseCommand_protocolExtensions__item__id_tab._val = ASN1Set(rv=[dict([('id', 252), ('criticality', 'ignore'), ('Extension', _____Iu_ReleaseCommand_protocolExtensions__item__id_tab_val_Extension_0), ('presence', 'optional')]), dict([('id', 254), ('criticality', 'ignore'), ('Extension', _____Iu_ReleaseCommand_protocolExtensions__item__id_tab_val_Extension_1), ('presence', 'optional')]), dict([('id', 277), ('criticality', 'ignore'), ('Extension', _____Iu_ReleaseCommand_protocolExtensions__item__id_tab_val_Extension_2), ('presence', 'optional')])], rr=[], ev=[], er=[])
     ___Iu_ReleaseCommand_protocolExtensions__item__id._const_tab = ____Iu_ReleaseCommand_protocolExtensions__item__id_tab
     ___Iu_ReleaseCommand_protocolExtensions__item__id._const_tab_at = None
     ___Iu_ReleaseCommand_protocolExtensions__item__id._const_tab_id = 'id'
@@ -13145,7 +13145,7 @@ class RANAP_PDU_Contents:
     _____Iu_ReleaseComplete_protocolIEs__item__id_tab_val_Value_0 = SEQ_OF(name='Value', mode=MODE_TYPE, typeref=ASN1RefType(('RANAP-PDU-Contents', 'RAB-DataVolumeReportList')))
     _____Iu_ReleaseComplete_protocolIEs__item__id_tab_val_Value_1 = SEQ_OF(name='Value', mode=MODE_TYPE, typeref=ASN1RefType(('RANAP-PDU-Contents', 'RAB-ReleasedList-IuRelComp')))
     _____Iu_ReleaseComplete_protocolIEs__item__id_tab_val_Value_2 = SEQ(name='Value', mode=MODE_TYPE, typeref=ASN1RefType(('RANAP-IEs', 'CriticalityDiagnostics')))
-    ____Iu_ReleaseComplete_protocolIEs__item__id_tab._val = ASN1Set(rv=[dict([('id', 31), ('criticality', 'ignore'), ('Value', _____Iu_ReleaseComplete_protocolIEs__item__id_tab_val_Value_0), ('presence', 'optional')]), dict([('id', 44), ('criticality', 'ignore'), ('Value', _____Iu_ReleaseComplete_protocolIEs__item__id_tab_val_Value_1), ('presence', 'optional')]), dict([('id', 9), ('criticality', 'ignore'), ('Value', _____Iu_ReleaseComplete_protocolIEs__item__id_tab_val_Value_2), ('presence', 'optional')])], rr=[], ev=None, er=[])
+    ____Iu_ReleaseComplete_protocolIEs__item__id_tab._val = ASN1Set(rv=[dict([('id', 31), ('criticality', 'ignore'), ('Value', _____Iu_ReleaseComplete_protocolIEs__item__id_tab_val_Value_0), ('presence', 'optional')]), dict([('id', 44), ('criticality', 'ignore'), ('Value', _____Iu_ReleaseComplete_protocolIEs__item__id_tab_val_Value_1), ('presence', 'optional')]), dict([('id', 9), ('criticality', 'ignore'), ('Value', _____Iu_ReleaseComplete_protocolIEs__item__id_tab_val_Value_2), ('presence', 'optional')])], rr=[], ev=[], er=[])
     ___Iu_ReleaseComplete_protocolIEs__item__id._const_tab = ____Iu_ReleaseComplete_protocolIEs__item__id_tab
     ___Iu_ReleaseComplete_protocolIEs__item__id._const_tab_at = None
     ___Iu_ReleaseComplete_protocolIEs__item__id._const_tab_id = 'id'
@@ -13169,19 +13169,19 @@ class RANAP_PDU_Contents:
     __Iu_ReleaseComplete_protocolExtensions__item_ = SEQ(name='_item_', mode=MODE_TYPE, typeref=ASN1RefType(('RANAP-Containers', 'ProtocolExtensionField')))
     ___Iu_ReleaseComplete_protocolExtensions__item__id = INT(name='id', mode=MODE_TYPE, tag=(0, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION'), ['id']))
     ____Iu_ReleaseComplete_protocolExtensions__item__id_tab = CLASS(name='_tab_RANAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION')))
-    ____Iu_ReleaseComplete_protocolExtensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____Iu_ReleaseComplete_protocolExtensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___Iu_ReleaseComplete_protocolExtensions__item__id._const_tab = ____Iu_ReleaseComplete_protocolExtensions__item__id_tab
     ___Iu_ReleaseComplete_protocolExtensions__item__id._const_tab_at = None
     ___Iu_ReleaseComplete_protocolExtensions__item__id._const_tab_id = 'id'
     ___Iu_ReleaseComplete_protocolExtensions__item__criticality = ENUM(name='criticality', mode=MODE_TYPE, tag=(1, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION'), ['criticality']))
     ____Iu_ReleaseComplete_protocolExtensions__item__criticality_tab = CLASS(name='_tab_RANAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION')))
-    ____Iu_ReleaseComplete_protocolExtensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____Iu_ReleaseComplete_protocolExtensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___Iu_ReleaseComplete_protocolExtensions__item__criticality._const_tab = ____Iu_ReleaseComplete_protocolExtensions__item__criticality_tab
     ___Iu_ReleaseComplete_protocolExtensions__item__criticality._const_tab_at = ('..', 'id')
     ___Iu_ReleaseComplete_protocolExtensions__item__criticality._const_tab_id = 'criticality'
     ___Iu_ReleaseComplete_protocolExtensions__item__extensionValue = OPEN(name='extensionValue', mode=MODE_TYPE, tag=(2, TAG_CONTEXT_SPEC, TAG_EXPLICIT), typeref=ASN1RefClassField(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION'), ['Extension']))
     ____Iu_ReleaseComplete_protocolExtensions__item__extensionValue_tab = CLASS(name='_tab_RANAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION')))
-    ____Iu_ReleaseComplete_protocolExtensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____Iu_ReleaseComplete_protocolExtensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___Iu_ReleaseComplete_protocolExtensions__item__extensionValue._const_tab = ____Iu_ReleaseComplete_protocolExtensions__item__extensionValue_tab
     ___Iu_ReleaseComplete_protocolExtensions__item__extensionValue._const_tab_at = ('..', 'id')
     ___Iu_ReleaseComplete_protocolExtensions__item__extensionValue._const_tab_id = 'Extension'
@@ -13213,7 +13213,7 @@ class RANAP_PDU_Contents:
     ___RAB_DataVolumeReportList__item___item__id = INT(name='id', mode=MODE_TYPE, tag=(0, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('RANAP-Containers', 'RANAP-PROTOCOL-IES'), ['id']))
     ____RAB_DataVolumeReportList__item___item__id_tab = CLASS(name='_tab_RANAP-PROTOCOL-IES', mode=MODE_SET, typeref=ASN1RefType(('RANAP-Containers', 'RANAP-PROTOCOL-IES')))
     _____RAB_DataVolumeReportList__item___item__id_tab_val_Value_0 = SEQ(name='Value', mode=MODE_TYPE, typeref=ASN1RefType(('RANAP-PDU-Contents', 'RAB-DataVolumeReportItem')))
-    ____RAB_DataVolumeReportList__item___item__id_tab._val = ASN1Set(rv=[dict([('id', 30), ('criticality', 'ignore'), ('Value', _____RAB_DataVolumeReportList__item___item__id_tab_val_Value_0), ('presence', 'mandatory')])], rr=[], ev=None, er=[])
+    ____RAB_DataVolumeReportList__item___item__id_tab._val = ASN1Set(rv=[dict([('id', 30), ('criticality', 'ignore'), ('Value', _____RAB_DataVolumeReportList__item___item__id_tab_val_Value_0), ('presence', 'mandatory')])], rr=[], ev=[], er=[])
     ___RAB_DataVolumeReportList__item___item__id._const_tab = ____RAB_DataVolumeReportList__item___item__id_tab
     ___RAB_DataVolumeReportList__item___item__id._const_tab_at = None
     ___RAB_DataVolumeReportList__item___item__id._const_tab_id = 'id'
@@ -13249,19 +13249,19 @@ class RANAP_PDU_Contents:
     __RAB_DataVolumeReportItem_iE_Extensions__item_ = SEQ(name='_item_', mode=MODE_TYPE, typeref=ASN1RefType(('RANAP-Containers', 'ProtocolExtensionField')))
     ___RAB_DataVolumeReportItem_iE_Extensions__item__id = INT(name='id', mode=MODE_TYPE, tag=(0, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION'), ['id']))
     ____RAB_DataVolumeReportItem_iE_Extensions__item__id_tab = CLASS(name='_tab_RANAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION')))
-    ____RAB_DataVolumeReportItem_iE_Extensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____RAB_DataVolumeReportItem_iE_Extensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___RAB_DataVolumeReportItem_iE_Extensions__item__id._const_tab = ____RAB_DataVolumeReportItem_iE_Extensions__item__id_tab
     ___RAB_DataVolumeReportItem_iE_Extensions__item__id._const_tab_at = None
     ___RAB_DataVolumeReportItem_iE_Extensions__item__id._const_tab_id = 'id'
     ___RAB_DataVolumeReportItem_iE_Extensions__item__criticality = ENUM(name='criticality', mode=MODE_TYPE, tag=(1, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION'), ['criticality']))
     ____RAB_DataVolumeReportItem_iE_Extensions__item__criticality_tab = CLASS(name='_tab_RANAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION')))
-    ____RAB_DataVolumeReportItem_iE_Extensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____RAB_DataVolumeReportItem_iE_Extensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___RAB_DataVolumeReportItem_iE_Extensions__item__criticality._const_tab = ____RAB_DataVolumeReportItem_iE_Extensions__item__criticality_tab
     ___RAB_DataVolumeReportItem_iE_Extensions__item__criticality._const_tab_at = ('..', 'id')
     ___RAB_DataVolumeReportItem_iE_Extensions__item__criticality._const_tab_id = 'criticality'
     ___RAB_DataVolumeReportItem_iE_Extensions__item__extensionValue = OPEN(name='extensionValue', mode=MODE_TYPE, tag=(2, TAG_CONTEXT_SPEC, TAG_EXPLICIT), typeref=ASN1RefClassField(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION'), ['Extension']))
     ____RAB_DataVolumeReportItem_iE_Extensions__item__extensionValue_tab = CLASS(name='_tab_RANAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION')))
-    ____RAB_DataVolumeReportItem_iE_Extensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____RAB_DataVolumeReportItem_iE_Extensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___RAB_DataVolumeReportItem_iE_Extensions__item__extensionValue._const_tab = ____RAB_DataVolumeReportItem_iE_Extensions__item__extensionValue_tab
     ___RAB_DataVolumeReportItem_iE_Extensions__item__extensionValue._const_tab_at = ('..', 'id')
     ___RAB_DataVolumeReportItem_iE_Extensions__item__extensionValue._const_tab_id = 'Extension'
@@ -13291,7 +13291,7 @@ class RANAP_PDU_Contents:
     ___RAB_ReleasedList_IuRelComp__item___item__id = INT(name='id', mode=MODE_TYPE, tag=(0, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('RANAP-Containers', 'RANAP-PROTOCOL-IES'), ['id']))
     ____RAB_ReleasedList_IuRelComp__item___item__id_tab = CLASS(name='_tab_RANAP-PROTOCOL-IES', mode=MODE_SET, typeref=ASN1RefType(('RANAP-Containers', 'RANAP-PROTOCOL-IES')))
     _____RAB_ReleasedList_IuRelComp__item___item__id_tab_val_Value_0 = SEQ(name='Value', mode=MODE_TYPE, typeref=ASN1RefType(('RANAP-PDU-Contents', 'RAB-ReleasedItem-IuRelComp')))
-    ____RAB_ReleasedList_IuRelComp__item___item__id_tab._val = ASN1Set(rv=[dict([('id', 87), ('criticality', 'ignore'), ('Value', _____RAB_ReleasedList_IuRelComp__item___item__id_tab_val_Value_0), ('presence', 'mandatory')])], rr=[], ev=None, er=[])
+    ____RAB_ReleasedList_IuRelComp__item___item__id_tab._val = ASN1Set(rv=[dict([('id', 87), ('criticality', 'ignore'), ('Value', _____RAB_ReleasedList_IuRelComp__item___item__id_tab_val_Value_0), ('presence', 'mandatory')])], rr=[], ev=[], er=[])
     ___RAB_ReleasedList_IuRelComp__item___item__id._const_tab = ____RAB_ReleasedList_IuRelComp__item___item__id_tab
     ___RAB_ReleasedList_IuRelComp__item___item__id._const_tab_at = None
     ___RAB_ReleasedList_IuRelComp__item___item__id._const_tab_id = 'id'
@@ -13328,19 +13328,19 @@ class RANAP_PDU_Contents:
     __RAB_ReleasedItem_IuRelComp_iE_Extensions__item_ = SEQ(name='_item_', mode=MODE_TYPE, typeref=ASN1RefType(('RANAP-Containers', 'ProtocolExtensionField')))
     ___RAB_ReleasedItem_IuRelComp_iE_Extensions__item__id = INT(name='id', mode=MODE_TYPE, tag=(0, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION'), ['id']))
     ____RAB_ReleasedItem_IuRelComp_iE_Extensions__item__id_tab = CLASS(name='_tab_RANAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION')))
-    ____RAB_ReleasedItem_IuRelComp_iE_Extensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____RAB_ReleasedItem_IuRelComp_iE_Extensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___RAB_ReleasedItem_IuRelComp_iE_Extensions__item__id._const_tab = ____RAB_ReleasedItem_IuRelComp_iE_Extensions__item__id_tab
     ___RAB_ReleasedItem_IuRelComp_iE_Extensions__item__id._const_tab_at = None
     ___RAB_ReleasedItem_IuRelComp_iE_Extensions__item__id._const_tab_id = 'id'
     ___RAB_ReleasedItem_IuRelComp_iE_Extensions__item__criticality = ENUM(name='criticality', mode=MODE_TYPE, tag=(1, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION'), ['criticality']))
     ____RAB_ReleasedItem_IuRelComp_iE_Extensions__item__criticality_tab = CLASS(name='_tab_RANAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION')))
-    ____RAB_ReleasedItem_IuRelComp_iE_Extensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____RAB_ReleasedItem_IuRelComp_iE_Extensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___RAB_ReleasedItem_IuRelComp_iE_Extensions__item__criticality._const_tab = ____RAB_ReleasedItem_IuRelComp_iE_Extensions__item__criticality_tab
     ___RAB_ReleasedItem_IuRelComp_iE_Extensions__item__criticality._const_tab_at = ('..', 'id')
     ___RAB_ReleasedItem_IuRelComp_iE_Extensions__item__criticality._const_tab_id = 'criticality'
     ___RAB_ReleasedItem_IuRelComp_iE_Extensions__item__extensionValue = OPEN(name='extensionValue', mode=MODE_TYPE, tag=(2, TAG_CONTEXT_SPEC, TAG_EXPLICIT), typeref=ASN1RefClassField(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION'), ['Extension']))
     ____RAB_ReleasedItem_IuRelComp_iE_Extensions__item__extensionValue_tab = CLASS(name='_tab_RANAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION')))
-    ____RAB_ReleasedItem_IuRelComp_iE_Extensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____RAB_ReleasedItem_IuRelComp_iE_Extensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___RAB_ReleasedItem_IuRelComp_iE_Extensions__item__extensionValue._const_tab = ____RAB_ReleasedItem_IuRelComp_iE_Extensions__item__extensionValue_tab
     ___RAB_ReleasedItem_IuRelComp_iE_Extensions__item__extensionValue._const_tab_at = ('..', 'id')
     ___RAB_ReleasedItem_IuRelComp_iE_Extensions__item__extensionValue._const_tab_id = 'Extension'
@@ -13382,7 +13382,7 @@ class RANAP_PDU_Contents:
     _____RelocationRequired_protocolIEs__item__id_tab_val_Value_5 = OCT_STR(name='Value', mode=MODE_TYPE, typeref=ASN1RefType(('RANAP-IEs', 'ClassmarkInformation3')))
     _____RelocationRequired_protocolIEs__item__id_tab_val_Value_6 = OCT_STR(name='Value', mode=MODE_TYPE, typeref=ASN1RefType(('RANAP-IEs', 'Source-ToTarget-TransparentContainer')))
     _____RelocationRequired_protocolIEs__item__id_tab_val_Value_7 = OCT_STR(name='Value', mode=MODE_TYPE, typeref=ASN1RefType(('RANAP-IEs', 'OldBSS-ToNewBSS-Information')))
-    ____RelocationRequired_protocolIEs__item__id_tab._val = ASN1Set(rv=[dict([('id', 56), ('criticality', 'reject'), ('Value', _____RelocationRequired_protocolIEs__item__id_tab_val_Value_0), ('presence', 'mandatory')]), dict([('id', 4), ('criticality', 'ignore'), ('Value', _____RelocationRequired_protocolIEs__item__id_tab_val_Value_1), ('presence', 'mandatory')]), dict([('id', 60), ('criticality', 'ignore'), ('Value', _____RelocationRequired_protocolIEs__item__id_tab_val_Value_2), ('presence', 'mandatory')]), dict([('id', 62), ('criticality', 'reject'), ('Value', _____RelocationRequired_protocolIEs__item__id_tab_val_Value_3), ('presence', 'mandatory')]), dict([('id', 7), ('criticality', 'reject'), ('Value', _____RelocationRequired_protocolIEs__item__id_tab_val_Value_4), ('presence', 'conditional')]), dict([('id', 8), ('criticality', 'ignore'), ('Value', _____RelocationRequired_protocolIEs__item__id_tab_val_Value_5), ('presence', 'conditional')]), dict([('id', 61), ('criticality', 'reject'), ('Value', _____RelocationRequired_protocolIEs__item__id_tab_val_Value_6), ('presence', 'conditional')]), dict([('id', 20), ('criticality', 'ignore'), ('Value', _____RelocationRequired_protocolIEs__item__id_tab_val_Value_7), ('presence', 'optional')])], rr=[], ev=None, er=[])
+    ____RelocationRequired_protocolIEs__item__id_tab._val = ASN1Set(rv=[dict([('id', 56), ('criticality', 'reject'), ('Value', _____RelocationRequired_protocolIEs__item__id_tab_val_Value_0), ('presence', 'mandatory')]), dict([('id', 4), ('criticality', 'ignore'), ('Value', _____RelocationRequired_protocolIEs__item__id_tab_val_Value_1), ('presence', 'mandatory')]), dict([('id', 60), ('criticality', 'ignore'), ('Value', _____RelocationRequired_protocolIEs__item__id_tab_val_Value_2), ('presence', 'mandatory')]), dict([('id', 62), ('criticality', 'reject'), ('Value', _____RelocationRequired_protocolIEs__item__id_tab_val_Value_3), ('presence', 'mandatory')]), dict([('id', 7), ('criticality', 'reject'), ('Value', _____RelocationRequired_protocolIEs__item__id_tab_val_Value_4), ('presence', 'conditional')]), dict([('id', 8), ('criticality', 'ignore'), ('Value', _____RelocationRequired_protocolIEs__item__id_tab_val_Value_5), ('presence', 'conditional')]), dict([('id', 61), ('criticality', 'reject'), ('Value', _____RelocationRequired_protocolIEs__item__id_tab_val_Value_6), ('presence', 'conditional')]), dict([('id', 20), ('criticality', 'ignore'), ('Value', _____RelocationRequired_protocolIEs__item__id_tab_val_Value_7), ('presence', 'optional')])], rr=[], ev=[], er=[])
     ___RelocationRequired_protocolIEs__item__id._const_tab = ____RelocationRequired_protocolIEs__item__id_tab
     ___RelocationRequired_protocolIEs__item__id._const_tab_at = None
     ___RelocationRequired_protocolIEs__item__id._const_tab_id = 'id'
@@ -13413,7 +13413,7 @@ class RANAP_PDU_Contents:
     _____RelocationRequired_protocolExtensions__item__id_tab_val_Extension_4 = ENUM(name='Extension', mode=MODE_TYPE, typeref=ASN1RefType(('RANAP-IEs', 'Cell-Access-Mode')))
     _____RelocationRequired_protocolExtensions__item__id_tab_val_Extension_5 = ENUM(name='Extension', mode=MODE_TYPE, typeref=ASN1RefType(('RANAP-IEs', 'RSRVCC-HO-Indication')))
     _____RelocationRequired_protocolExtensions__item__id_tab_val_Extension_6 = SEQ(name='Extension', mode=MODE_TYPE, typeref=ASN1RefType(('RANAP-IEs', 'UE-Application-Layer-Measurement-Configuration-For-Relocation')))
-    ____RelocationRequired_protocolExtensions__item__id_tab._val = ASN1Set(rv=[dict([('id', 108), ('criticality', 'ignore'), ('Extension', _____RelocationRequired_protocolExtensions__item__id_tab_val_Extension_0), ('presence', 'optional')]), dict([('id', 161), ('criticality', 'ignore'), ('Extension', _____RelocationRequired_protocolExtensions__item__id_tab_val_Extension_1), ('presence', 'optional')]), dict([('id', 226), ('criticality', 'reject'), ('Extension', _____RelocationRequired_protocolExtensions__item__id_tab_val_Extension_2), ('presence', 'optional')]), dict([('id', 203), ('criticality', 'reject'), ('Extension', _____RelocationRequired_protocolExtensions__item__id_tab_val_Extension_3), ('presence', 'optional')]), dict([('id', 235), ('criticality', 'reject'), ('Extension', _____RelocationRequired_protocolExtensions__item__id_tab_val_Extension_4), ('presence', 'optional')]), dict([('id', 259), ('criticality', 'reject'), ('Extension', _____RelocationRequired_protocolExtensions__item__id_tab_val_Extension_5), ('presence', 'optional')]), dict([('id', 293), ('criticality', 'ignore'), ('Extension', _____RelocationRequired_protocolExtensions__item__id_tab_val_Extension_6), ('presence', 'optional')])], rr=[], ev=None, er=[])
+    ____RelocationRequired_protocolExtensions__item__id_tab._val = ASN1Set(rv=[dict([('id', 108), ('criticality', 'ignore'), ('Extension', _____RelocationRequired_protocolExtensions__item__id_tab_val_Extension_0), ('presence', 'optional')]), dict([('id', 161), ('criticality', 'ignore'), ('Extension', _____RelocationRequired_protocolExtensions__item__id_tab_val_Extension_1), ('presence', 'optional')]), dict([('id', 226), ('criticality', 'reject'), ('Extension', _____RelocationRequired_protocolExtensions__item__id_tab_val_Extension_2), ('presence', 'optional')]), dict([('id', 203), ('criticality', 'reject'), ('Extension', _____RelocationRequired_protocolExtensions__item__id_tab_val_Extension_3), ('presence', 'optional')]), dict([('id', 235), ('criticality', 'reject'), ('Extension', _____RelocationRequired_protocolExtensions__item__id_tab_val_Extension_4), ('presence', 'optional')]), dict([('id', 259), ('criticality', 'reject'), ('Extension', _____RelocationRequired_protocolExtensions__item__id_tab_val_Extension_5), ('presence', 'optional')]), dict([('id', 293), ('criticality', 'ignore'), ('Extension', _____RelocationRequired_protocolExtensions__item__id_tab_val_Extension_6), ('presence', 'optional')])], rr=[], ev=[], er=[])
     ___RelocationRequired_protocolExtensions__item__id._const_tab = ____RelocationRequired_protocolExtensions__item__id_tab
     ___RelocationRequired_protocolExtensions__item__id._const_tab_at = None
     ___RelocationRequired_protocolExtensions__item__id._const_tab_id = 'id'
@@ -13473,7 +13473,7 @@ class RANAP_PDU_Contents:
     _____RelocationCommand_protocolIEs__item__id_tab_val_Value_2 = SEQ_OF(name='Value', mode=MODE_TYPE, typeref=ASN1RefType(('RANAP-PDU-Contents', 'RAB-RelocationReleaseList')))
     _____RelocationCommand_protocolIEs__item__id_tab_val_Value_3 = SEQ_OF(name='Value', mode=MODE_TYPE, typeref=ASN1RefType(('RANAP-PDU-Contents', 'RAB-DataForwardingList')))
     _____RelocationCommand_protocolIEs__item__id_tab_val_Value_4 = SEQ(name='Value', mode=MODE_TYPE, typeref=ASN1RefType(('RANAP-IEs', 'CriticalityDiagnostics')))
-    ____RelocationCommand_protocolIEs__item__id_tab._val = ASN1Set(rv=[dict([('id', 63), ('criticality', 'reject'), ('Value', _____RelocationCommand_protocolIEs__item__id_tab_val_Value_0), ('presence', 'optional')]), dict([('id', 14), ('criticality', 'ignore'), ('Value', _____RelocationCommand_protocolIEs__item__id_tab_val_Value_1), ('presence', 'optional')]), dict([('id', 46), ('criticality', 'ignore'), ('Value', _____RelocationCommand_protocolIEs__item__id_tab_val_Value_2), ('presence', 'optional')]), dict([('id', 28), ('criticality', 'ignore'), ('Value', _____RelocationCommand_protocolIEs__item__id_tab_val_Value_3), ('presence', 'optional')]), dict([('id', 9), ('criticality', 'ignore'), ('Value', _____RelocationCommand_protocolIEs__item__id_tab_val_Value_4), ('presence', 'optional')])], rr=[], ev=None, er=[])
+    ____RelocationCommand_protocolIEs__item__id_tab._val = ASN1Set(rv=[dict([('id', 63), ('criticality', 'reject'), ('Value', _____RelocationCommand_protocolIEs__item__id_tab_val_Value_0), ('presence', 'optional')]), dict([('id', 14), ('criticality', 'ignore'), ('Value', _____RelocationCommand_protocolIEs__item__id_tab_val_Value_1), ('presence', 'optional')]), dict([('id', 46), ('criticality', 'ignore'), ('Value', _____RelocationCommand_protocolIEs__item__id_tab_val_Value_2), ('presence', 'optional')]), dict([('id', 28), ('criticality', 'ignore'), ('Value', _____RelocationCommand_protocolIEs__item__id_tab_val_Value_3), ('presence', 'optional')]), dict([('id', 9), ('criticality', 'ignore'), ('Value', _____RelocationCommand_protocolIEs__item__id_tab_val_Value_4), ('presence', 'optional')])], rr=[], ev=[], er=[])
     ___RelocationCommand_protocolIEs__item__id._const_tab = ____RelocationCommand_protocolIEs__item__id_tab
     ___RelocationCommand_protocolIEs__item__id._const_tab_at = None
     ___RelocationCommand_protocolIEs__item__id._const_tab_id = 'id'
@@ -13501,7 +13501,7 @@ class RANAP_PDU_Contents:
     _____RelocationCommand_protocolExtensions__item__id_tab_val_Extension_1 = OCT_STR(name='Extension', mode=MODE_TYPE, typeref=ASN1RefType(('RANAP-IEs', 'TargetBSS-ToSourceBSS-TransparentContainer')))
     _____RelocationCommand_protocolExtensions__item__id_tab_val_Extension_2 = SEQ(name='Extension', mode=MODE_TYPE, typeref=ASN1RefType(('RANAP-IEs', 'SRVCC-Information')))
     _____RelocationCommand_protocolExtensions__item__id_tab_val_Extension_3 = SEQ(name='Extension', mode=MODE_TYPE, typeref=ASN1RefType(('RANAP-IEs', 'RSRVCC-Information')))
-    ____RelocationCommand_protocolExtensions__item__id_tab._val = ASN1Set(rv=[dict([('id', 99), ('criticality', 'ignore'), ('Extension', _____RelocationCommand_protocolExtensions__item__id_tab_val_Extension_0), ('presence', 'optional')]), dict([('id', 162), ('criticality', 'ignore'), ('Extension', _____RelocationCommand_protocolExtensions__item__id_tab_val_Extension_1), ('presence', 'optional')]), dict([('id', 227), ('criticality', 'reject'), ('Extension', _____RelocationCommand_protocolExtensions__item__id_tab_val_Extension_2), ('presence', 'optional')]), dict([('id', 260), ('criticality', 'reject'), ('Extension', _____RelocationCommand_protocolExtensions__item__id_tab_val_Extension_3), ('presence', 'optional')])], rr=[], ev=None, er=[])
+    ____RelocationCommand_protocolExtensions__item__id_tab._val = ASN1Set(rv=[dict([('id', 99), ('criticality', 'ignore'), ('Extension', _____RelocationCommand_protocolExtensions__item__id_tab_val_Extension_0), ('presence', 'optional')]), dict([('id', 162), ('criticality', 'ignore'), ('Extension', _____RelocationCommand_protocolExtensions__item__id_tab_val_Extension_1), ('presence', 'optional')]), dict([('id', 227), ('criticality', 'reject'), ('Extension', _____RelocationCommand_protocolExtensions__item__id_tab_val_Extension_2), ('presence', 'optional')]), dict([('id', 260), ('criticality', 'reject'), ('Extension', _____RelocationCommand_protocolExtensions__item__id_tab_val_Extension_3), ('presence', 'optional')])], rr=[], ev=[], er=[])
     ___RelocationCommand_protocolExtensions__item__id._const_tab = ____RelocationCommand_protocolExtensions__item__id_tab
     ___RelocationCommand_protocolExtensions__item__id._const_tab_at = None
     ___RelocationCommand_protocolExtensions__item__id._const_tab_id = 'id'
@@ -13543,7 +13543,7 @@ class RANAP_PDU_Contents:
     ___RAB_RelocationReleaseList__item___item__id = INT(name='id', mode=MODE_TYPE, tag=(0, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('RANAP-Containers', 'RANAP-PROTOCOL-IES'), ['id']))
     ____RAB_RelocationReleaseList__item___item__id_tab = CLASS(name='_tab_RANAP-PROTOCOL-IES', mode=MODE_SET, typeref=ASN1RefType(('RANAP-Containers', 'RANAP-PROTOCOL-IES')))
     _____RAB_RelocationReleaseList__item___item__id_tab_val_Value_0 = SEQ(name='Value', mode=MODE_TYPE, typeref=ASN1RefType(('RANAP-PDU-Contents', 'RAB-RelocationReleaseItem')))
-    ____RAB_RelocationReleaseList__item___item__id_tab._val = ASN1Set(rv=[dict([('id', 45), ('criticality', 'ignore'), ('Value', _____RAB_RelocationReleaseList__item___item__id_tab_val_Value_0), ('presence', 'mandatory')])], rr=[], ev=None, er=[])
+    ____RAB_RelocationReleaseList__item___item__id_tab._val = ASN1Set(rv=[dict([('id', 45), ('criticality', 'ignore'), ('Value', _____RAB_RelocationReleaseList__item___item__id_tab_val_Value_0), ('presence', 'mandatory')])], rr=[], ev=[], er=[])
     ___RAB_RelocationReleaseList__item___item__id._const_tab = ____RAB_RelocationReleaseList__item___item__id_tab
     ___RAB_RelocationReleaseList__item___item__id._const_tab_at = None
     ___RAB_RelocationReleaseList__item___item__id._const_tab_id = 'id'
@@ -13578,19 +13578,19 @@ class RANAP_PDU_Contents:
     __RAB_RelocationReleaseItem_iE_Extensions__item_ = SEQ(name='_item_', mode=MODE_TYPE, typeref=ASN1RefType(('RANAP-Containers', 'ProtocolExtensionField')))
     ___RAB_RelocationReleaseItem_iE_Extensions__item__id = INT(name='id', mode=MODE_TYPE, tag=(0, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION'), ['id']))
     ____RAB_RelocationReleaseItem_iE_Extensions__item__id_tab = CLASS(name='_tab_RANAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION')))
-    ____RAB_RelocationReleaseItem_iE_Extensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____RAB_RelocationReleaseItem_iE_Extensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___RAB_RelocationReleaseItem_iE_Extensions__item__id._const_tab = ____RAB_RelocationReleaseItem_iE_Extensions__item__id_tab
     ___RAB_RelocationReleaseItem_iE_Extensions__item__id._const_tab_at = None
     ___RAB_RelocationReleaseItem_iE_Extensions__item__id._const_tab_id = 'id'
     ___RAB_RelocationReleaseItem_iE_Extensions__item__criticality = ENUM(name='criticality', mode=MODE_TYPE, tag=(1, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION'), ['criticality']))
     ____RAB_RelocationReleaseItem_iE_Extensions__item__criticality_tab = CLASS(name='_tab_RANAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION')))
-    ____RAB_RelocationReleaseItem_iE_Extensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____RAB_RelocationReleaseItem_iE_Extensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___RAB_RelocationReleaseItem_iE_Extensions__item__criticality._const_tab = ____RAB_RelocationReleaseItem_iE_Extensions__item__criticality_tab
     ___RAB_RelocationReleaseItem_iE_Extensions__item__criticality._const_tab_at = ('..', 'id')
     ___RAB_RelocationReleaseItem_iE_Extensions__item__criticality._const_tab_id = 'criticality'
     ___RAB_RelocationReleaseItem_iE_Extensions__item__extensionValue = OPEN(name='extensionValue', mode=MODE_TYPE, tag=(2, TAG_CONTEXT_SPEC, TAG_EXPLICIT), typeref=ASN1RefClassField(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION'), ['Extension']))
     ____RAB_RelocationReleaseItem_iE_Extensions__item__extensionValue_tab = CLASS(name='_tab_RANAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION')))
-    ____RAB_RelocationReleaseItem_iE_Extensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____RAB_RelocationReleaseItem_iE_Extensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___RAB_RelocationReleaseItem_iE_Extensions__item__extensionValue._const_tab = ____RAB_RelocationReleaseItem_iE_Extensions__item__extensionValue_tab
     ___RAB_RelocationReleaseItem_iE_Extensions__item__extensionValue._const_tab_at = ('..', 'id')
     ___RAB_RelocationReleaseItem_iE_Extensions__item__extensionValue._const_tab_id = 'Extension'
@@ -13619,7 +13619,7 @@ class RANAP_PDU_Contents:
     ___RAB_DataForwardingList__item___item__id = INT(name='id', mode=MODE_TYPE, tag=(0, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('RANAP-Containers', 'RANAP-PROTOCOL-IES'), ['id']))
     ____RAB_DataForwardingList__item___item__id_tab = CLASS(name='_tab_RANAP-PROTOCOL-IES', mode=MODE_SET, typeref=ASN1RefType(('RANAP-Containers', 'RANAP-PROTOCOL-IES')))
     _____RAB_DataForwardingList__item___item__id_tab_val_Value_0 = SEQ(name='Value', mode=MODE_TYPE, typeref=ASN1RefType(('RANAP-PDU-Contents', 'RAB-DataForwardingItem')))
-    ____RAB_DataForwardingList__item___item__id_tab._val = ASN1Set(rv=[dict([('id', 26), ('criticality', 'ignore'), ('Value', _____RAB_DataForwardingList__item___item__id_tab_val_Value_0), ('presence', 'mandatory')])], rr=[], ev=None, er=[])
+    ____RAB_DataForwardingList__item___item__id_tab._val = ASN1Set(rv=[dict([('id', 26), ('criticality', 'ignore'), ('Value', _____RAB_DataForwardingList__item___item__id_tab_val_Value_0), ('presence', 'mandatory')])], rr=[], ev=[], er=[])
     ___RAB_DataForwardingList__item___item__id._const_tab = ____RAB_DataForwardingList__item___item__id_tab
     ___RAB_DataForwardingList__item___item__id._const_tab_at = None
     ___RAB_DataForwardingList__item___item__id._const_tab_id = 'id'
@@ -13658,7 +13658,7 @@ class RANAP_PDU_Contents:
     ____RAB_DataForwardingItem_iE_Extensions__item__id_tab = CLASS(name='_tab_RANAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION')))
     _____RAB_DataForwardingItem_iE_Extensions__item__id_tab_val_Extension_0 = BIT_STR(name='Extension', mode=MODE_TYPE, typeref=ASN1RefType(('RANAP-IEs', 'TransportLayerAddress')))
     _____RAB_DataForwardingItem_iE_Extensions__item__id_tab_val_Extension_1 = CHOICE(name='Extension', mode=MODE_TYPE, typeref=ASN1RefType(('RANAP-IEs', 'IuTransportAssociation')))
-    ____RAB_DataForwardingItem_iE_Extensions__item__id_tab._val = ASN1Set(rv=[dict([('id', 67), ('criticality', 'ignore'), ('Extension', _____RAB_DataForwardingItem_iE_Extensions__item__id_tab_val_Extension_0), ('presence', 'optional')]), dict([('id', 13), ('criticality', 'ignore'), ('Extension', _____RAB_DataForwardingItem_iE_Extensions__item__id_tab_val_Extension_1), ('presence', 'optional')])], rr=[], ev=None, er=[])
+    ____RAB_DataForwardingItem_iE_Extensions__item__id_tab._val = ASN1Set(rv=[dict([('id', 67), ('criticality', 'ignore'), ('Extension', _____RAB_DataForwardingItem_iE_Extensions__item__id_tab_val_Extension_0), ('presence', 'optional')]), dict([('id', 13), ('criticality', 'ignore'), ('Extension', _____RAB_DataForwardingItem_iE_Extensions__item__id_tab_val_Extension_1), ('presence', 'optional')])], rr=[], ev=[], er=[])
     ___RAB_DataForwardingItem_iE_Extensions__item__id._const_tab = ____RAB_DataForwardingItem_iE_Extensions__item__id_tab
     ___RAB_DataForwardingItem_iE_Extensions__item__id._const_tab_at = None
     ___RAB_DataForwardingItem_iE_Extensions__item__id._const_tab_id = 'id'
@@ -13708,7 +13708,7 @@ class RANAP_PDU_Contents:
     ____RelocationPreparationFailure_protocolIEs__item__id_tab = CLASS(name='_tab_RANAP-PROTOCOL-IES', mode=MODE_SET, typeref=ASN1RefType(('RANAP-Containers', 'RANAP-PROTOCOL-IES')))
     _____RelocationPreparationFailure_protocolIEs__item__id_tab_val_Value_0 = CHOICE(name='Value', mode=MODE_TYPE, typeref=ASN1RefType(('RANAP-IEs', 'Cause')))
     _____RelocationPreparationFailure_protocolIEs__item__id_tab_val_Value_1 = SEQ(name='Value', mode=MODE_TYPE, typeref=ASN1RefType(('RANAP-IEs', 'CriticalityDiagnostics')))
-    ____RelocationPreparationFailure_protocolIEs__item__id_tab._val = ASN1Set(rv=[dict([('id', 4), ('criticality', 'ignore'), ('Value', _____RelocationPreparationFailure_protocolIEs__item__id_tab_val_Value_0), ('presence', 'mandatory')]), dict([('id', 9), ('criticality', 'ignore'), ('Value', _____RelocationPreparationFailure_protocolIEs__item__id_tab_val_Value_1), ('presence', 'optional')])], rr=[], ev=None, er=[])
+    ____RelocationPreparationFailure_protocolIEs__item__id_tab._val = ASN1Set(rv=[dict([('id', 4), ('criticality', 'ignore'), ('Value', _____RelocationPreparationFailure_protocolIEs__item__id_tab_val_Value_0), ('presence', 'mandatory')]), dict([('id', 9), ('criticality', 'ignore'), ('Value', _____RelocationPreparationFailure_protocolIEs__item__id_tab_val_Value_1), ('presence', 'optional')])], rr=[], ev=[], er=[])
     ___RelocationPreparationFailure_protocolIEs__item__id._const_tab = ____RelocationPreparationFailure_protocolIEs__item__id_tab
     ___RelocationPreparationFailure_protocolIEs__item__id._const_tab_at = None
     ___RelocationPreparationFailure_protocolIEs__item__id._const_tab_id = 'id'
@@ -13733,7 +13733,7 @@ class RANAP_PDU_Contents:
     ___RelocationPreparationFailure_protocolExtensions__item__id = INT(name='id', mode=MODE_TYPE, tag=(0, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION'), ['id']))
     ____RelocationPreparationFailure_protocolExtensions__item__id_tab = CLASS(name='_tab_RANAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION')))
     _____RelocationPreparationFailure_protocolExtensions__item__id_tab_val_Extension_0 = SEQ(name='Extension', mode=MODE_TYPE, typeref=ASN1RefType(('RANAP-IEs', 'InterSystemInformation-TransparentContainer')))
-    ____RelocationPreparationFailure_protocolExtensions__item__id_tab._val = ASN1Set(rv=[dict([('id', 99), ('criticality', 'ignore'), ('Extension', _____RelocationPreparationFailure_protocolExtensions__item__id_tab_val_Extension_0), ('presence', 'optional')])], rr=[], ev=None, er=[])
+    ____RelocationPreparationFailure_protocolExtensions__item__id_tab._val = ASN1Set(rv=[dict([('id', 99), ('criticality', 'ignore'), ('Extension', _____RelocationPreparationFailure_protocolExtensions__item__id_tab_val_Extension_0), ('presence', 'optional')])], rr=[], ev=[], er=[])
     ___RelocationPreparationFailure_protocolExtensions__item__id._const_tab = ____RelocationPreparationFailure_protocolExtensions__item__id_tab
     ___RelocationPreparationFailure_protocolExtensions__item__id._const_tab_at = None
     ___RelocationPreparationFailure_protocolExtensions__item__id._const_tab_id = 'id'
@@ -13784,7 +13784,7 @@ class RANAP_PDU_Contents:
     _____RelocationRequest_protocolIEs__item__id_tab_val_Value_5 = SEQ(name='Value', mode=MODE_TYPE, typeref=ASN1RefType(('RANAP-IEs', 'IntegrityProtectionInformation')))
     _____RelocationRequest_protocolIEs__item__id_tab_val_Value_6 = SEQ(name='Value', mode=MODE_TYPE, typeref=ASN1RefType(('RANAP-IEs', 'EncryptionInformation')))
     _____RelocationRequest_protocolIEs__item__id_tab_val_Value_7 = BIT_STR(name='Value', mode=MODE_TYPE, typeref=ASN1RefType(('RANAP-IEs', 'IuSignallingConnectionIdentifier')))
-    ____RelocationRequest_protocolIEs__item__id_tab._val = ASN1Set(rv=[dict([('id', 23), ('criticality', 'ignore'), ('Value', _____RelocationRequest_protocolIEs__item__id_tab_val_Value_0), ('presence', 'optional')]), dict([('id', 4), ('criticality', 'ignore'), ('Value', _____RelocationRequest_protocolIEs__item__id_tab_val_Value_1), ('presence', 'mandatory')]), dict([('id', 3), ('criticality', 'reject'), ('Value', _____RelocationRequest_protocolIEs__item__id_tab_val_Value_2), ('presence', 'mandatory')]), dict([('id', 61), ('criticality', 'reject'), ('Value', _____RelocationRequest_protocolIEs__item__id_tab_val_Value_3), ('presence', 'mandatory')]), dict([('id', 49), ('criticality', 'reject'), ('Value', _____RelocationRequest_protocolIEs__item__id_tab_val_Value_4), ('presence', 'optional')]), dict([('id', 12), ('criticality', 'ignore'), ('Value', _____RelocationRequest_protocolIEs__item__id_tab_val_Value_5), ('presence', 'optional')]), dict([('id', 11), ('criticality', 'ignore'), ('Value', _____RelocationRequest_protocolIEs__item__id_tab_val_Value_6), ('presence', 'optional')]), dict([('id', 79), ('criticality', 'ignore'), ('Value', _____RelocationRequest_protocolIEs__item__id_tab_val_Value_7), ('presence', 'mandatory')])], rr=[], ev=None, er=[])
+    ____RelocationRequest_protocolIEs__item__id_tab._val = ASN1Set(rv=[dict([('id', 23), ('criticality', 'ignore'), ('Value', _____RelocationRequest_protocolIEs__item__id_tab_val_Value_0), ('presence', 'optional')]), dict([('id', 4), ('criticality', 'ignore'), ('Value', _____RelocationRequest_protocolIEs__item__id_tab_val_Value_1), ('presence', 'mandatory')]), dict([('id', 3), ('criticality', 'reject'), ('Value', _____RelocationRequest_protocolIEs__item__id_tab_val_Value_2), ('presence', 'mandatory')]), dict([('id', 61), ('criticality', 'reject'), ('Value', _____RelocationRequest_protocolIEs__item__id_tab_val_Value_3), ('presence', 'mandatory')]), dict([('id', 49), ('criticality', 'reject'), ('Value', _____RelocationRequest_protocolIEs__item__id_tab_val_Value_4), ('presence', 'optional')]), dict([('id', 12), ('criticality', 'ignore'), ('Value', _____RelocationRequest_protocolIEs__item__id_tab_val_Value_5), ('presence', 'optional')]), dict([('id', 11), ('criticality', 'ignore'), ('Value', _____RelocationRequest_protocolIEs__item__id_tab_val_Value_6), ('presence', 'optional')]), dict([('id', 79), ('criticality', 'ignore'), ('Value', _____RelocationRequest_protocolIEs__item__id_tab_val_Value_7), ('presence', 'mandatory')])], rr=[], ev=[], er=[])
     ___RelocationRequest_protocolIEs__item__id._const_tab = ____RelocationRequest_protocolIEs__item__id_tab
     ___RelocationRequest_protocolIEs__item__id._const_tab_at = None
     ___RelocationRequest_protocolIEs__item__id._const_tab_id = 'id'
@@ -13820,7 +13820,7 @@ class RANAP_PDU_Contents:
     _____RelocationRequest_protocolExtensions__item__id_tab_val_Extension_9 = OCT_STR(name='Extension', mode=MODE_TYPE, typeref=ASN1RefType(('RANAP-IEs', 'PLMNidentity')))
     _____RelocationRequest_protocolExtensions__item__id_tab_val_Extension_10 = ENUM(name='Extension', mode=MODE_TYPE, typeref=ASN1RefType(('RANAP-IEs', 'PowerSavingIndicator')))
     _____RelocationRequest_protocolExtensions__item__id_tab_val_Extension_11 = SEQ(name='Extension', mode=MODE_TYPE, typeref=ASN1RefType(('RANAP-IEs', 'UE-Application-Layer-Measurement-Configuration-For-Relocation')))
-    ____RelocationRequest_protocolExtensions__item__id_tab._val = ASN1Set(rv=[dict([('id', 96), ('criticality', 'reject'), ('Extension', _____RelocationRequest_protocolExtensions__item__id_tab_val_Extension_0), ('presence', 'optional')]), dict([('id', 105), ('criticality', 'ignore'), ('Extension', _____RelocationRequest_protocolExtensions__item__id_tab_val_Extension_1), ('presence', 'optional')]), dict([('id', 118), ('criticality', 'ignore'), ('Extension', _____RelocationRequest_protocolExtensions__item__id_tab_val_Extension_2), ('presence', 'optional')]), dict([('id', 127), ('criticality', 'ignore'), ('Extension', _____RelocationRequest_protocolExtensions__item__id_tab_val_Extension_3), ('presence', 'optional')]), dict([('id', 133), ('criticality', 'ignore'), ('Extension', _____RelocationRequest_protocolExtensions__item__id_tab_val_Extension_4), ('presence', 'optional')]), dict([('id', 233), ('criticality', 'ignore'), ('Extension', _____RelocationRequest_protocolExtensions__item__id_tab_val_Extension_5), ('presence', 'optional')]), dict([('id', 203), ('criticality', 'reject'), ('Extension', _____RelocationRequest_protocolExtensions__item__id_tab_val_Extension_6), ('presence', 'optional')]), dict([('id', 234), ('criticality', 'ignore'), ('Extension', _____RelocationRequest_protocolExtensions__item__id_tab_val_Extension_7), ('presence', 'optional')]), dict([('id', 239), ('criticality', 'ignore'), ('Extension', _____RelocationRequest_protocolExtensions__item__id_tab_val_Extension_8), ('presence', 'optional')]), dict([('id', 261), ('criticality', 'ignore'), ('Extension', _____RelocationRequest_protocolExtensions__item__id_tab_val_Extension_9), ('presence', 'optional')]), dict([('id', 289), ('criticality', 'ignore'), ('Extension', _____RelocationRequest_protocolExtensions__item__id_tab_val_Extension_10), ('presence', 'optional')]), dict([('id', 293), ('criticality', 'ignore'), ('Extension', _____RelocationRequest_protocolExtensions__item__id_tab_val_Extension_11), ('presence', 'optional')])], rr=[], ev=None, er=[])
+    ____RelocationRequest_protocolExtensions__item__id_tab._val = ASN1Set(rv=[dict([('id', 96), ('criticality', 'reject'), ('Extension', _____RelocationRequest_protocolExtensions__item__id_tab_val_Extension_0), ('presence', 'optional')]), dict([('id', 105), ('criticality', 'ignore'), ('Extension', _____RelocationRequest_protocolExtensions__item__id_tab_val_Extension_1), ('presence', 'optional')]), dict([('id', 118), ('criticality', 'ignore'), ('Extension', _____RelocationRequest_protocolExtensions__item__id_tab_val_Extension_2), ('presence', 'optional')]), dict([('id', 127), ('criticality', 'ignore'), ('Extension', _____RelocationRequest_protocolExtensions__item__id_tab_val_Extension_3), ('presence', 'optional')]), dict([('id', 133), ('criticality', 'ignore'), ('Extension', _____RelocationRequest_protocolExtensions__item__id_tab_val_Extension_4), ('presence', 'optional')]), dict([('id', 233), ('criticality', 'ignore'), ('Extension', _____RelocationRequest_protocolExtensions__item__id_tab_val_Extension_5), ('presence', 'optional')]), dict([('id', 203), ('criticality', 'reject'), ('Extension', _____RelocationRequest_protocolExtensions__item__id_tab_val_Extension_6), ('presence', 'optional')]), dict([('id', 234), ('criticality', 'ignore'), ('Extension', _____RelocationRequest_protocolExtensions__item__id_tab_val_Extension_7), ('presence', 'optional')]), dict([('id', 239), ('criticality', 'ignore'), ('Extension', _____RelocationRequest_protocolExtensions__item__id_tab_val_Extension_8), ('presence', 'optional')]), dict([('id', 261), ('criticality', 'ignore'), ('Extension', _____RelocationRequest_protocolExtensions__item__id_tab_val_Extension_9), ('presence', 'optional')]), dict([('id', 289), ('criticality', 'ignore'), ('Extension', _____RelocationRequest_protocolExtensions__item__id_tab_val_Extension_10), ('presence', 'optional')]), dict([('id', 293), ('criticality', 'ignore'), ('Extension', _____RelocationRequest_protocolExtensions__item__id_tab_val_Extension_11), ('presence', 'optional')])], rr=[], ev=[], er=[])
     ___RelocationRequest_protocolExtensions__item__id._const_tab = ____RelocationRequest_protocolExtensions__item__id_tab
     ___RelocationRequest_protocolExtensions__item__id._const_tab_at = None
     ___RelocationRequest_protocolExtensions__item__id._const_tab_id = 'id'
@@ -13865,7 +13865,7 @@ class RANAP_PDU_Contents:
     ___RAB_SetupList_RelocReq__item___item__id = INT(name='id', mode=MODE_TYPE, tag=(0, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('RANAP-Containers', 'RANAP-PROTOCOL-IES'), ['id']))
     ____RAB_SetupList_RelocReq__item___item__id_tab = CLASS(name='_tab_RANAP-PROTOCOL-IES', mode=MODE_SET, typeref=ASN1RefType(('RANAP-Containers', 'RANAP-PROTOCOL-IES')))
     _____RAB_SetupList_RelocReq__item___item__id_tab_val_Value_0 = SEQ(name='Value', mode=MODE_TYPE, typeref=ASN1RefType(('RANAP-PDU-Contents', 'RAB-SetupItem-RelocReq')))
-    ____RAB_SetupList_RelocReq__item___item__id_tab._val = ASN1Set(rv=[dict([('id', 47), ('criticality', 'reject'), ('Value', _____RAB_SetupList_RelocReq__item___item__id_tab_val_Value_0), ('presence', 'mandatory')])], rr=[], ev=None, er=[])
+    ____RAB_SetupList_RelocReq__item___item__id_tab._val = ASN1Set(rv=[dict([('id', 47), ('criticality', 'reject'), ('Value', _____RAB_SetupList_RelocReq__item___item__id_tab_val_Value_0), ('presence', 'mandatory')])], rr=[], ev=[], er=[])
     ___RAB_SetupList_RelocReq__item___item__id._const_tab = ____RAB_SetupList_RelocReq__item___item__id_tab
     ___RAB_SetupList_RelocReq__item___item__id._const_tab_at = None
     ___RAB_SetupList_RelocReq__item___item__id._const_tab_id = 'id'
@@ -13913,7 +13913,7 @@ class RANAP_PDU_Contents:
     _____RAB_SetupItem_RelocReq_iE_Extensions__item__id_tab_val_Extension_2 = ENUM(name='Extension', mode=MODE_TYPE, typeref=ASN1RefType(('RANAP-IEs', 'E-UTRAN-Service-Handover')))
     _____RAB_SetupItem_RelocReq_iE_Extensions__item__id_tab_val_Extension_3 = SEQ_OF(name='Extension', mode=MODE_TYPE, typeref=ASN1RefType(('RANAP-IEs', 'PDP-TypeInformation-extension')))
     _____RAB_SetupItem_RelocReq_iE_Extensions__item__id_tab_val_Extension_4 = SEQ(name='Extension', mode=MODE_TYPE, typeref=ASN1RefType(('RANAP-IEs', 'Offload-RAB-Parameters')))
-    ____RAB_SetupItem_RelocReq_iE_Extensions__item__id_tab._val = ASN1Set(rv=[dict([('id', 89), ('criticality', 'ignore'), ('Extension', _____RAB_SetupItem_RelocReq_iE_Extensions__item__id_tab_val_Extension_0), ('presence', 'optional')]), dict([('id', 107), ('criticality', 'ignore'), ('Extension', _____RAB_SetupItem_RelocReq_iE_Extensions__item__id_tab_val_Extension_1), ('presence', 'optional')]), dict([('id', 231), ('criticality', 'ignore'), ('Extension', _____RAB_SetupItem_RelocReq_iE_Extensions__item__id_tab_val_Extension_2), ('presence', 'optional')]), dict([('id', 238), ('criticality', 'ignore'), ('Extension', _____RAB_SetupItem_RelocReq_iE_Extensions__item__id_tab_val_Extension_3), ('presence', 'optional')]), dict([('id', 240), ('criticality', 'ignore'), ('Extension', _____RAB_SetupItem_RelocReq_iE_Extensions__item__id_tab_val_Extension_4), ('presence', 'optional')])], rr=[], ev=None, er=[])
+    ____RAB_SetupItem_RelocReq_iE_Extensions__item__id_tab._val = ASN1Set(rv=[dict([('id', 89), ('criticality', 'ignore'), ('Extension', _____RAB_SetupItem_RelocReq_iE_Extensions__item__id_tab_val_Extension_0), ('presence', 'optional')]), dict([('id', 107), ('criticality', 'ignore'), ('Extension', _____RAB_SetupItem_RelocReq_iE_Extensions__item__id_tab_val_Extension_1), ('presence', 'optional')]), dict([('id', 231), ('criticality', 'ignore'), ('Extension', _____RAB_SetupItem_RelocReq_iE_Extensions__item__id_tab_val_Extension_2), ('presence', 'optional')]), dict([('id', 238), ('criticality', 'ignore'), ('Extension', _____RAB_SetupItem_RelocReq_iE_Extensions__item__id_tab_val_Extension_3), ('presence', 'optional')]), dict([('id', 240), ('criticality', 'ignore'), ('Extension', _____RAB_SetupItem_RelocReq_iE_Extensions__item__id_tab_val_Extension_4), ('presence', 'optional')])], rr=[], ev=[], er=[])
     ___RAB_SetupItem_RelocReq_iE_Extensions__item__id._const_tab = ____RAB_SetupItem_RelocReq_iE_Extensions__item__id_tab
     ___RAB_SetupItem_RelocReq_iE_Extensions__item__id._const_tab_at = None
     ___RAB_SetupItem_RelocReq_iE_Extensions__item__id._const_tab_id = 'id'
@@ -13964,19 +13964,19 @@ class RANAP_PDU_Contents:
     __UserPlaneInformation_iE_Extensions__item_ = SEQ(name='_item_', mode=MODE_TYPE, typeref=ASN1RefType(('RANAP-Containers', 'ProtocolExtensionField')))
     ___UserPlaneInformation_iE_Extensions__item__id = INT(name='id', mode=MODE_TYPE, tag=(0, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION'), ['id']))
     ____UserPlaneInformation_iE_Extensions__item__id_tab = CLASS(name='_tab_RANAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION')))
-    ____UserPlaneInformation_iE_Extensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____UserPlaneInformation_iE_Extensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___UserPlaneInformation_iE_Extensions__item__id._const_tab = ____UserPlaneInformation_iE_Extensions__item__id_tab
     ___UserPlaneInformation_iE_Extensions__item__id._const_tab_at = None
     ___UserPlaneInformation_iE_Extensions__item__id._const_tab_id = 'id'
     ___UserPlaneInformation_iE_Extensions__item__criticality = ENUM(name='criticality', mode=MODE_TYPE, tag=(1, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION'), ['criticality']))
     ____UserPlaneInformation_iE_Extensions__item__criticality_tab = CLASS(name='_tab_RANAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION')))
-    ____UserPlaneInformation_iE_Extensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____UserPlaneInformation_iE_Extensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___UserPlaneInformation_iE_Extensions__item__criticality._const_tab = ____UserPlaneInformation_iE_Extensions__item__criticality_tab
     ___UserPlaneInformation_iE_Extensions__item__criticality._const_tab_at = ('..', 'id')
     ___UserPlaneInformation_iE_Extensions__item__criticality._const_tab_id = 'criticality'
     ___UserPlaneInformation_iE_Extensions__item__extensionValue = OPEN(name='extensionValue', mode=MODE_TYPE, tag=(2, TAG_CONTEXT_SPEC, TAG_EXPLICIT), typeref=ASN1RefClassField(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION'), ['Extension']))
     ____UserPlaneInformation_iE_Extensions__item__extensionValue_tab = CLASS(name='_tab_RANAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION')))
-    ____UserPlaneInformation_iE_Extensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____UserPlaneInformation_iE_Extensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___UserPlaneInformation_iE_Extensions__item__extensionValue._const_tab = ____UserPlaneInformation_iE_Extensions__item__extensionValue_tab
     ___UserPlaneInformation_iE_Extensions__item__extensionValue._const_tab_at = ('..', 'id')
     ___UserPlaneInformation_iE_Extensions__item__extensionValue._const_tab_id = 'Extension'
@@ -14022,19 +14022,19 @@ class RANAP_PDU_Contents:
     __CNMBMSLinkingInformation_iE_Extensions__item_ = SEQ(name='_item_', mode=MODE_TYPE, typeref=ASN1RefType(('RANAP-Containers', 'ProtocolExtensionField')))
     ___CNMBMSLinkingInformation_iE_Extensions__item__id = INT(name='id', mode=MODE_TYPE, tag=(0, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION'), ['id']))
     ____CNMBMSLinkingInformation_iE_Extensions__item__id_tab = CLASS(name='_tab_RANAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION')))
-    ____CNMBMSLinkingInformation_iE_Extensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____CNMBMSLinkingInformation_iE_Extensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___CNMBMSLinkingInformation_iE_Extensions__item__id._const_tab = ____CNMBMSLinkingInformation_iE_Extensions__item__id_tab
     ___CNMBMSLinkingInformation_iE_Extensions__item__id._const_tab_at = None
     ___CNMBMSLinkingInformation_iE_Extensions__item__id._const_tab_id = 'id'
     ___CNMBMSLinkingInformation_iE_Extensions__item__criticality = ENUM(name='criticality', mode=MODE_TYPE, tag=(1, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION'), ['criticality']))
     ____CNMBMSLinkingInformation_iE_Extensions__item__criticality_tab = CLASS(name='_tab_RANAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION')))
-    ____CNMBMSLinkingInformation_iE_Extensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____CNMBMSLinkingInformation_iE_Extensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___CNMBMSLinkingInformation_iE_Extensions__item__criticality._const_tab = ____CNMBMSLinkingInformation_iE_Extensions__item__criticality_tab
     ___CNMBMSLinkingInformation_iE_Extensions__item__criticality._const_tab_at = ('..', 'id')
     ___CNMBMSLinkingInformation_iE_Extensions__item__criticality._const_tab_id = 'criticality'
     ___CNMBMSLinkingInformation_iE_Extensions__item__extensionValue = OPEN(name='extensionValue', mode=MODE_TYPE, tag=(2, TAG_CONTEXT_SPEC, TAG_EXPLICIT), typeref=ASN1RefClassField(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION'), ['Extension']))
     ____CNMBMSLinkingInformation_iE_Extensions__item__extensionValue_tab = CLASS(name='_tab_RANAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION')))
-    ____CNMBMSLinkingInformation_iE_Extensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____CNMBMSLinkingInformation_iE_Extensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___CNMBMSLinkingInformation_iE_Extensions__item__extensionValue._const_tab = ____CNMBMSLinkingInformation_iE_Extensions__item__extensionValue_tab
     ___CNMBMSLinkingInformation_iE_Extensions__item__extensionValue._const_tab_at = ('..', 'id')
     ___CNMBMSLinkingInformation_iE_Extensions__item__extensionValue._const_tab_id = 'Extension'
@@ -14065,19 +14065,19 @@ class RANAP_PDU_Contents:
     ___JoinedMBMSBearerService_IEs__item__iE_Extensions__item_ = SEQ(name='_item_', mode=MODE_TYPE, typeref=ASN1RefType(('RANAP-Containers', 'ProtocolExtensionField')))
     ____JoinedMBMSBearerService_IEs__item__iE_Extensions__item__id = INT(name='id', mode=MODE_TYPE, tag=(0, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION'), ['id']))
     _____JoinedMBMSBearerService_IEs__item__iE_Extensions__item__id_tab = CLASS(name='_tab_RANAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION')))
-    _____JoinedMBMSBearerService_IEs__item__iE_Extensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    _____JoinedMBMSBearerService_IEs__item__iE_Extensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ____JoinedMBMSBearerService_IEs__item__iE_Extensions__item__id._const_tab = _____JoinedMBMSBearerService_IEs__item__iE_Extensions__item__id_tab
     ____JoinedMBMSBearerService_IEs__item__iE_Extensions__item__id._const_tab_at = None
     ____JoinedMBMSBearerService_IEs__item__iE_Extensions__item__id._const_tab_id = 'id'
     ____JoinedMBMSBearerService_IEs__item__iE_Extensions__item__criticality = ENUM(name='criticality', mode=MODE_TYPE, tag=(1, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION'), ['criticality']))
     _____JoinedMBMSBearerService_IEs__item__iE_Extensions__item__criticality_tab = CLASS(name='_tab_RANAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION')))
-    _____JoinedMBMSBearerService_IEs__item__iE_Extensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    _____JoinedMBMSBearerService_IEs__item__iE_Extensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ____JoinedMBMSBearerService_IEs__item__iE_Extensions__item__criticality._const_tab = _____JoinedMBMSBearerService_IEs__item__iE_Extensions__item__criticality_tab
     ____JoinedMBMSBearerService_IEs__item__iE_Extensions__item__criticality._const_tab_at = ('..', 'id')
     ____JoinedMBMSBearerService_IEs__item__iE_Extensions__item__criticality._const_tab_id = 'criticality'
     ____JoinedMBMSBearerService_IEs__item__iE_Extensions__item__extensionValue = OPEN(name='extensionValue', mode=MODE_TYPE, tag=(2, TAG_CONTEXT_SPEC, TAG_EXPLICIT), typeref=ASN1RefClassField(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION'), ['Extension']))
     _____JoinedMBMSBearerService_IEs__item__iE_Extensions__item__extensionValue_tab = CLASS(name='_tab_RANAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION')))
-    _____JoinedMBMSBearerService_IEs__item__iE_Extensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    _____JoinedMBMSBearerService_IEs__item__iE_Extensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ____JoinedMBMSBearerService_IEs__item__iE_Extensions__item__extensionValue._const_tab = _____JoinedMBMSBearerService_IEs__item__iE_Extensions__item__extensionValue_tab
     ____JoinedMBMSBearerService_IEs__item__iE_Extensions__item__extensionValue._const_tab_at = ('..', 'id')
     ____JoinedMBMSBearerService_IEs__item__iE_Extensions__item__extensionValue._const_tab_id = 'Extension'
@@ -14114,7 +14114,7 @@ class RANAP_PDU_Contents:
     _____RelocationRequestAcknowledge_protocolIEs__item__id_tab_val_Value_3 = INT(name='Value', mode=MODE_TYPE, typeref=ASN1RefType(('RANAP-IEs', 'ChosenIntegrityProtectionAlgorithm')))
     _____RelocationRequestAcknowledge_protocolIEs__item__id_tab_val_Value_4 = INT(name='Value', mode=MODE_TYPE, typeref=ASN1RefType(('RANAP-IEs', 'ChosenEncryptionAlgorithm')))
     _____RelocationRequestAcknowledge_protocolIEs__item__id_tab_val_Value_5 = SEQ(name='Value', mode=MODE_TYPE, typeref=ASN1RefType(('RANAP-IEs', 'CriticalityDiagnostics')))
-    ____RelocationRequestAcknowledge_protocolIEs__item__id_tab._val = ASN1Set(rv=[dict([('id', 63), ('criticality', 'ignore'), ('Value', _____RelocationRequestAcknowledge_protocolIEs__item__id_tab_val_Value_0), ('presence', 'optional')]), dict([('id', 50), ('criticality', 'ignore'), ('Value', _____RelocationRequestAcknowledge_protocolIEs__item__id_tab_val_Value_1), ('presence', 'optional')]), dict([('id', 35), ('criticality', 'ignore'), ('Value', _____RelocationRequestAcknowledge_protocolIEs__item__id_tab_val_Value_2), ('presence', 'optional')]), dict([('id', 6), ('criticality', 'ignore'), ('Value', _____RelocationRequestAcknowledge_protocolIEs__item__id_tab_val_Value_3), ('presence', 'optional')]), dict([('id', 5), ('criticality', 'ignore'), ('Value', _____RelocationRequestAcknowledge_protocolIEs__item__id_tab_val_Value_4), ('presence', 'optional')]), dict([('id', 9), ('criticality', 'ignore'), ('Value', _____RelocationRequestAcknowledge_protocolIEs__item__id_tab_val_Value_5), ('presence', 'optional')])], rr=[], ev=None, er=[])
+    ____RelocationRequestAcknowledge_protocolIEs__item__id_tab._val = ASN1Set(rv=[dict([('id', 63), ('criticality', 'ignore'), ('Value', _____RelocationRequestAcknowledge_protocolIEs__item__id_tab_val_Value_0), ('presence', 'optional')]), dict([('id', 50), ('criticality', 'ignore'), ('Value', _____RelocationRequestAcknowledge_protocolIEs__item__id_tab_val_Value_1), ('presence', 'optional')]), dict([('id', 35), ('criticality', 'ignore'), ('Value', _____RelocationRequestAcknowledge_protocolIEs__item__id_tab_val_Value_2), ('presence', 'optional')]), dict([('id', 6), ('criticality', 'ignore'), ('Value', _____RelocationRequestAcknowledge_protocolIEs__item__id_tab_val_Value_3), ('presence', 'optional')]), dict([('id', 5), ('criticality', 'ignore'), ('Value', _____RelocationRequestAcknowledge_protocolIEs__item__id_tab_val_Value_4), ('presence', 'optional')]), dict([('id', 9), ('criticality', 'ignore'), ('Value', _____RelocationRequestAcknowledge_protocolIEs__item__id_tab_val_Value_5), ('presence', 'optional')])], rr=[], ev=[], er=[])
     ___RelocationRequestAcknowledge_protocolIEs__item__id._const_tab = ____RelocationRequestAcknowledge_protocolIEs__item__id_tab
     ___RelocationRequestAcknowledge_protocolIEs__item__id._const_tab_at = None
     ___RelocationRequestAcknowledge_protocolIEs__item__id._const_tab_id = 'id'
@@ -14140,7 +14140,7 @@ class RANAP_PDU_Contents:
     ____RelocationRequestAcknowledge_protocolExtensions__item__id_tab = CLASS(name='_tab_RANAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION')))
     _____RelocationRequestAcknowledge_protocolExtensions__item__id_tab_val_Extension_0 = OCT_STR(name='Extension', mode=MODE_TYPE, typeref=ASN1RefType(('RANAP-IEs', 'NewBSS-To-OldBSS-Information')))
     _____RelocationRequestAcknowledge_protocolExtensions__item__id_tab_val_Extension_1 = BIT_STR(name='Extension', mode=MODE_TYPE, typeref=ASN1RefType(('RANAP-IEs', 'CSG-Id')))
-    ____RelocationRequestAcknowledge_protocolExtensions__item__id_tab._val = ASN1Set(rv=[dict([('id', 100), ('criticality', 'ignore'), ('Extension', _____RelocationRequestAcknowledge_protocolExtensions__item__id_tab_val_Extension_0), ('presence', 'optional')]), dict([('id', 203), ('criticality', 'ignore'), ('Extension', _____RelocationRequestAcknowledge_protocolExtensions__item__id_tab_val_Extension_1), ('presence', 'optional')])], rr=[], ev=None, er=[])
+    ____RelocationRequestAcknowledge_protocolExtensions__item__id_tab._val = ASN1Set(rv=[dict([('id', 100), ('criticality', 'ignore'), ('Extension', _____RelocationRequestAcknowledge_protocolExtensions__item__id_tab_val_Extension_0), ('presence', 'optional')]), dict([('id', 203), ('criticality', 'ignore'), ('Extension', _____RelocationRequestAcknowledge_protocolExtensions__item__id_tab_val_Extension_1), ('presence', 'optional')])], rr=[], ev=[], er=[])
     ___RelocationRequestAcknowledge_protocolExtensions__item__id._const_tab = ____RelocationRequestAcknowledge_protocolExtensions__item__id_tab
     ___RelocationRequestAcknowledge_protocolExtensions__item__id._const_tab_at = None
     ___RelocationRequestAcknowledge_protocolExtensions__item__id._const_tab_id = 'id'
@@ -14183,7 +14183,7 @@ class RANAP_PDU_Contents:
     ___RAB_SetupList_RelocReqAck__item___item__id = INT(name='id', mode=MODE_TYPE, tag=(0, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('RANAP-Containers', 'RANAP-PROTOCOL-IES'), ['id']))
     ____RAB_SetupList_RelocReqAck__item___item__id_tab = CLASS(name='_tab_RANAP-PROTOCOL-IES', mode=MODE_SET, typeref=ASN1RefType(('RANAP-Containers', 'RANAP-PROTOCOL-IES')))
     _____RAB_SetupList_RelocReqAck__item___item__id_tab_val_Value_0 = SEQ(name='Value', mode=MODE_TYPE, typeref=ASN1RefType(('RANAP-PDU-Contents', 'RAB-SetupItem-RelocReqAck')))
-    ____RAB_SetupList_RelocReqAck__item___item__id_tab._val = ASN1Set(rv=[dict([('id', 48), ('criticality', 'reject'), ('Value', _____RAB_SetupList_RelocReqAck__item___item__id_tab_val_Value_0), ('presence', 'mandatory')])], rr=[], ev=None, er=[])
+    ____RAB_SetupList_RelocReqAck__item___item__id_tab._val = ASN1Set(rv=[dict([('id', 48), ('criticality', 'reject'), ('Value', _____RAB_SetupList_RelocReqAck__item___item__id_tab_val_Value_0), ('presence', 'mandatory')])], rr=[], ev=[], er=[])
     ___RAB_SetupList_RelocReqAck__item___item__id._const_tab = ____RAB_SetupList_RelocReqAck__item___item__id_tab
     ___RAB_SetupList_RelocReqAck__item___item__id._const_tab_at = None
     ___RAB_SetupList_RelocReqAck__item___item__id._const_tab_id = 'id'
@@ -14223,7 +14223,7 @@ class RANAP_PDU_Contents:
     _____RAB_SetupItem_RelocReqAck_iE_Extensions__item__id_tab_val_Extension_0 = SEQ(name='Extension', mode=MODE_TYPE, typeref=ASN1RefType(('RANAP-IEs', 'Ass-RAB-Parameters')))
     _____RAB_SetupItem_RelocReqAck_iE_Extensions__item__id_tab_val_Extension_1 = BIT_STR(name='Extension', mode=MODE_TYPE, typeref=ASN1RefType(('RANAP-IEs', 'TransportLayerAddress')))
     _____RAB_SetupItem_RelocReqAck_iE_Extensions__item__id_tab_val_Extension_2 = CHOICE(name='Extension', mode=MODE_TYPE, typeref=ASN1RefType(('RANAP-IEs', 'IuTransportAssociation')))
-    ____RAB_SetupItem_RelocReqAck_iE_Extensions__item__id_tab._val = ASN1Set(rv=[dict([('id', 90), ('criticality', 'ignore'), ('Extension', _____RAB_SetupItem_RelocReqAck_iE_Extensions__item__id_tab_val_Extension_0), ('presence', 'optional')]), dict([('id', 67), ('criticality', 'ignore'), ('Extension', _____RAB_SetupItem_RelocReqAck_iE_Extensions__item__id_tab_val_Extension_1), ('presence', 'optional')]), dict([('id', 13), ('criticality', 'ignore'), ('Extension', _____RAB_SetupItem_RelocReqAck_iE_Extensions__item__id_tab_val_Extension_2), ('presence', 'optional')])], rr=[], ev=None, er=[])
+    ____RAB_SetupItem_RelocReqAck_iE_Extensions__item__id_tab._val = ASN1Set(rv=[dict([('id', 90), ('criticality', 'ignore'), ('Extension', _____RAB_SetupItem_RelocReqAck_iE_Extensions__item__id_tab_val_Extension_0), ('presence', 'optional')]), dict([('id', 67), ('criticality', 'ignore'), ('Extension', _____RAB_SetupItem_RelocReqAck_iE_Extensions__item__id_tab_val_Extension_1), ('presence', 'optional')]), dict([('id', 13), ('criticality', 'ignore'), ('Extension', _____RAB_SetupItem_RelocReqAck_iE_Extensions__item__id_tab_val_Extension_2), ('presence', 'optional')])], rr=[], ev=[], er=[])
     ___RAB_SetupItem_RelocReqAck_iE_Extensions__item__id._const_tab = ____RAB_SetupItem_RelocReqAck_iE_Extensions__item__id_tab
     ___RAB_SetupItem_RelocReqAck_iE_Extensions__item__id._const_tab_at = None
     ___RAB_SetupItem_RelocReqAck_iE_Extensions__item__id._const_tab_id = 'id'
@@ -14265,7 +14265,7 @@ class RANAP_PDU_Contents:
     ___RAB_FailedList__item___item__id = INT(name='id', mode=MODE_TYPE, tag=(0, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('RANAP-Containers', 'RANAP-PROTOCOL-IES'), ['id']))
     ____RAB_FailedList__item___item__id_tab = CLASS(name='_tab_RANAP-PROTOCOL-IES', mode=MODE_SET, typeref=ASN1RefType(('RANAP-Containers', 'RANAP-PROTOCOL-IES')))
     _____RAB_FailedList__item___item__id_tab_val_Value_0 = SEQ(name='Value', mode=MODE_TYPE, typeref=ASN1RefType(('RANAP-PDU-Contents', 'RAB-FailedItem')))
-    ____RAB_FailedList__item___item__id_tab._val = ASN1Set(rv=[dict([('id', 34), ('criticality', 'ignore'), ('Value', _____RAB_FailedList__item___item__id_tab_val_Value_0), ('presence', 'mandatory')])], rr=[], ev=None, er=[])
+    ____RAB_FailedList__item___item__id_tab._val = ASN1Set(rv=[dict([('id', 34), ('criticality', 'ignore'), ('Value', _____RAB_FailedList__item___item__id_tab_val_Value_0), ('presence', 'mandatory')])], rr=[], ev=[], er=[])
     ___RAB_FailedList__item___item__id._const_tab = ____RAB_FailedList__item___item__id_tab
     ___RAB_FailedList__item___item__id._const_tab_at = None
     ___RAB_FailedList__item___item__id._const_tab_id = 'id'
@@ -14301,19 +14301,19 @@ class RANAP_PDU_Contents:
     __RAB_FailedItem_iE_Extensions__item_ = SEQ(name='_item_', mode=MODE_TYPE, typeref=ASN1RefType(('RANAP-Containers', 'ProtocolExtensionField')))
     ___RAB_FailedItem_iE_Extensions__item__id = INT(name='id', mode=MODE_TYPE, tag=(0, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION'), ['id']))
     ____RAB_FailedItem_iE_Extensions__item__id_tab = CLASS(name='_tab_RANAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION')))
-    ____RAB_FailedItem_iE_Extensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____RAB_FailedItem_iE_Extensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___RAB_FailedItem_iE_Extensions__item__id._const_tab = ____RAB_FailedItem_iE_Extensions__item__id_tab
     ___RAB_FailedItem_iE_Extensions__item__id._const_tab_at = None
     ___RAB_FailedItem_iE_Extensions__item__id._const_tab_id = 'id'
     ___RAB_FailedItem_iE_Extensions__item__criticality = ENUM(name='criticality', mode=MODE_TYPE, tag=(1, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION'), ['criticality']))
     ____RAB_FailedItem_iE_Extensions__item__criticality_tab = CLASS(name='_tab_RANAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION')))
-    ____RAB_FailedItem_iE_Extensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____RAB_FailedItem_iE_Extensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___RAB_FailedItem_iE_Extensions__item__criticality._const_tab = ____RAB_FailedItem_iE_Extensions__item__criticality_tab
     ___RAB_FailedItem_iE_Extensions__item__criticality._const_tab_at = ('..', 'id')
     ___RAB_FailedItem_iE_Extensions__item__criticality._const_tab_id = 'criticality'
     ___RAB_FailedItem_iE_Extensions__item__extensionValue = OPEN(name='extensionValue', mode=MODE_TYPE, tag=(2, TAG_CONTEXT_SPEC, TAG_EXPLICIT), typeref=ASN1RefClassField(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION'), ['Extension']))
     ____RAB_FailedItem_iE_Extensions__item__extensionValue_tab = CLASS(name='_tab_RANAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION')))
-    ____RAB_FailedItem_iE_Extensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____RAB_FailedItem_iE_Extensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___RAB_FailedItem_iE_Extensions__item__extensionValue._const_tab = ____RAB_FailedItem_iE_Extensions__item__extensionValue_tab
     ___RAB_FailedItem_iE_Extensions__item__extensionValue._const_tab_at = ('..', 'id')
     ___RAB_FailedItem_iE_Extensions__item__extensionValue._const_tab_id = 'Extension'
@@ -14350,7 +14350,7 @@ class RANAP_PDU_Contents:
     ____RelocationFailure_protocolIEs__item__id_tab = CLASS(name='_tab_RANAP-PROTOCOL-IES', mode=MODE_SET, typeref=ASN1RefType(('RANAP-Containers', 'RANAP-PROTOCOL-IES')))
     _____RelocationFailure_protocolIEs__item__id_tab_val_Value_0 = CHOICE(name='Value', mode=MODE_TYPE, typeref=ASN1RefType(('RANAP-IEs', 'Cause')))
     _____RelocationFailure_protocolIEs__item__id_tab_val_Value_1 = SEQ(name='Value', mode=MODE_TYPE, typeref=ASN1RefType(('RANAP-IEs', 'CriticalityDiagnostics')))
-    ____RelocationFailure_protocolIEs__item__id_tab._val = ASN1Set(rv=[dict([('id', 4), ('criticality', 'ignore'), ('Value', _____RelocationFailure_protocolIEs__item__id_tab_val_Value_0), ('presence', 'mandatory')]), dict([('id', 9), ('criticality', 'ignore'), ('Value', _____RelocationFailure_protocolIEs__item__id_tab_val_Value_1), ('presence', 'optional')])], rr=[], ev=None, er=[])
+    ____RelocationFailure_protocolIEs__item__id_tab._val = ASN1Set(rv=[dict([('id', 4), ('criticality', 'ignore'), ('Value', _____RelocationFailure_protocolIEs__item__id_tab_val_Value_0), ('presence', 'mandatory')]), dict([('id', 9), ('criticality', 'ignore'), ('Value', _____RelocationFailure_protocolIEs__item__id_tab_val_Value_1), ('presence', 'optional')])], rr=[], ev=[], er=[])
     ___RelocationFailure_protocolIEs__item__id._const_tab = ____RelocationFailure_protocolIEs__item__id_tab
     ___RelocationFailure_protocolIEs__item__id._const_tab_at = None
     ___RelocationFailure_protocolIEs__item__id._const_tab_id = 'id'
@@ -14376,7 +14376,7 @@ class RANAP_PDU_Contents:
     ____RelocationFailure_protocolExtensions__item__id_tab = CLASS(name='_tab_RANAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION')))
     _____RelocationFailure_protocolExtensions__item__id_tab_val_Extension_0 = OCT_STR(name='Extension', mode=MODE_TYPE, typeref=ASN1RefType(('RANAP-IEs', 'NewBSS-To-OldBSS-Information')))
     _____RelocationFailure_protocolExtensions__item__id_tab_val_Extension_1 = OCT_STR(name='Extension', mode=MODE_TYPE, typeref=ASN1RefType(('RANAP-IEs', 'GERAN-Classmark')))
-    ____RelocationFailure_protocolExtensions__item__id_tab._val = ASN1Set(rv=[dict([('id', 100), ('criticality', 'ignore'), ('Extension', _____RelocationFailure_protocolExtensions__item__id_tab_val_Extension_0), ('presence', 'optional')]), dict([('id', 108), ('criticality', 'ignore'), ('Extension', _____RelocationFailure_protocolExtensions__item__id_tab_val_Extension_1), ('presence', 'optional')])], rr=[], ev=None, er=[])
+    ____RelocationFailure_protocolExtensions__item__id_tab._val = ASN1Set(rv=[dict([('id', 100), ('criticality', 'ignore'), ('Extension', _____RelocationFailure_protocolExtensions__item__id_tab_val_Extension_0), ('presence', 'optional')]), dict([('id', 108), ('criticality', 'ignore'), ('Extension', _____RelocationFailure_protocolExtensions__item__id_tab_val_Extension_1), ('presence', 'optional')])], rr=[], ev=[], er=[])
     ___RelocationFailure_protocolExtensions__item__id._const_tab = ____RelocationFailure_protocolExtensions__item__id_tab
     ___RelocationFailure_protocolExtensions__item__id._const_tab_at = None
     ___RelocationFailure_protocolExtensions__item__id._const_tab_id = 'id'
@@ -14421,7 +14421,7 @@ class RANAP_PDU_Contents:
     ___RelocationCancel_protocolIEs__item__id = INT(name='id', mode=MODE_TYPE, tag=(0, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('RANAP-Containers', 'RANAP-PROTOCOL-IES'), ['id']))
     ____RelocationCancel_protocolIEs__item__id_tab = CLASS(name='_tab_RANAP-PROTOCOL-IES', mode=MODE_SET, typeref=ASN1RefType(('RANAP-Containers', 'RANAP-PROTOCOL-IES')))
     _____RelocationCancel_protocolIEs__item__id_tab_val_Value_0 = CHOICE(name='Value', mode=MODE_TYPE, typeref=ASN1RefType(('RANAP-IEs', 'Cause')))
-    ____RelocationCancel_protocolIEs__item__id_tab._val = ASN1Set(rv=[dict([('id', 4), ('criticality', 'ignore'), ('Value', _____RelocationCancel_protocolIEs__item__id_tab_val_Value_0), ('presence', 'mandatory')])], rr=[], ev=None, er=[])
+    ____RelocationCancel_protocolIEs__item__id_tab._val = ASN1Set(rv=[dict([('id', 4), ('criticality', 'ignore'), ('Value', _____RelocationCancel_protocolIEs__item__id_tab_val_Value_0), ('presence', 'mandatory')])], rr=[], ev=[], er=[])
     ___RelocationCancel_protocolIEs__item__id._const_tab = ____RelocationCancel_protocolIEs__item__id_tab
     ___RelocationCancel_protocolIEs__item__id._const_tab_at = None
     ___RelocationCancel_protocolIEs__item__id._const_tab_id = 'id'
@@ -14445,19 +14445,19 @@ class RANAP_PDU_Contents:
     __RelocationCancel_protocolExtensions__item_ = SEQ(name='_item_', mode=MODE_TYPE, typeref=ASN1RefType(('RANAP-Containers', 'ProtocolExtensionField')))
     ___RelocationCancel_protocolExtensions__item__id = INT(name='id', mode=MODE_TYPE, tag=(0, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION'), ['id']))
     ____RelocationCancel_protocolExtensions__item__id_tab = CLASS(name='_tab_RANAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION')))
-    ____RelocationCancel_protocolExtensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____RelocationCancel_protocolExtensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___RelocationCancel_protocolExtensions__item__id._const_tab = ____RelocationCancel_protocolExtensions__item__id_tab
     ___RelocationCancel_protocolExtensions__item__id._const_tab_at = None
     ___RelocationCancel_protocolExtensions__item__id._const_tab_id = 'id'
     ___RelocationCancel_protocolExtensions__item__criticality = ENUM(name='criticality', mode=MODE_TYPE, tag=(1, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION'), ['criticality']))
     ____RelocationCancel_protocolExtensions__item__criticality_tab = CLASS(name='_tab_RANAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION')))
-    ____RelocationCancel_protocolExtensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____RelocationCancel_protocolExtensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___RelocationCancel_protocolExtensions__item__criticality._const_tab = ____RelocationCancel_protocolExtensions__item__criticality_tab
     ___RelocationCancel_protocolExtensions__item__criticality._const_tab_at = ('..', 'id')
     ___RelocationCancel_protocolExtensions__item__criticality._const_tab_id = 'criticality'
     ___RelocationCancel_protocolExtensions__item__extensionValue = OPEN(name='extensionValue', mode=MODE_TYPE, tag=(2, TAG_CONTEXT_SPEC, TAG_EXPLICIT), typeref=ASN1RefClassField(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION'), ['Extension']))
     ____RelocationCancel_protocolExtensions__item__extensionValue_tab = CLASS(name='_tab_RANAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION')))
-    ____RelocationCancel_protocolExtensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____RelocationCancel_protocolExtensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___RelocationCancel_protocolExtensions__item__extensionValue._const_tab = ____RelocationCancel_protocolExtensions__item__extensionValue_tab
     ___RelocationCancel_protocolExtensions__item__extensionValue._const_tab_at = ('..', 'id')
     ___RelocationCancel_protocolExtensions__item__extensionValue._const_tab_id = 'Extension'
@@ -14491,7 +14491,7 @@ class RANAP_PDU_Contents:
     ___RelocationCancelAcknowledge_protocolIEs__item__id = INT(name='id', mode=MODE_TYPE, tag=(0, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('RANAP-Containers', 'RANAP-PROTOCOL-IES'), ['id']))
     ____RelocationCancelAcknowledge_protocolIEs__item__id_tab = CLASS(name='_tab_RANAP-PROTOCOL-IES', mode=MODE_SET, typeref=ASN1RefType(('RANAP-Containers', 'RANAP-PROTOCOL-IES')))
     _____RelocationCancelAcknowledge_protocolIEs__item__id_tab_val_Value_0 = SEQ(name='Value', mode=MODE_TYPE, typeref=ASN1RefType(('RANAP-IEs', 'CriticalityDiagnostics')))
-    ____RelocationCancelAcknowledge_protocolIEs__item__id_tab._val = ASN1Set(rv=[dict([('id', 9), ('criticality', 'ignore'), ('Value', _____RelocationCancelAcknowledge_protocolIEs__item__id_tab_val_Value_0), ('presence', 'optional')])], rr=[], ev=None, er=[])
+    ____RelocationCancelAcknowledge_protocolIEs__item__id_tab._val = ASN1Set(rv=[dict([('id', 9), ('criticality', 'ignore'), ('Value', _____RelocationCancelAcknowledge_protocolIEs__item__id_tab_val_Value_0), ('presence', 'optional')])], rr=[], ev=[], er=[])
     ___RelocationCancelAcknowledge_protocolIEs__item__id._const_tab = ____RelocationCancelAcknowledge_protocolIEs__item__id_tab
     ___RelocationCancelAcknowledge_protocolIEs__item__id._const_tab_at = None
     ___RelocationCancelAcknowledge_protocolIEs__item__id._const_tab_id = 'id'
@@ -14515,19 +14515,19 @@ class RANAP_PDU_Contents:
     __RelocationCancelAcknowledge_protocolExtensions__item_ = SEQ(name='_item_', mode=MODE_TYPE, typeref=ASN1RefType(('RANAP-Containers', 'ProtocolExtensionField')))
     ___RelocationCancelAcknowledge_protocolExtensions__item__id = INT(name='id', mode=MODE_TYPE, tag=(0, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION'), ['id']))
     ____RelocationCancelAcknowledge_protocolExtensions__item__id_tab = CLASS(name='_tab_RANAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION')))
-    ____RelocationCancelAcknowledge_protocolExtensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____RelocationCancelAcknowledge_protocolExtensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___RelocationCancelAcknowledge_protocolExtensions__item__id._const_tab = ____RelocationCancelAcknowledge_protocolExtensions__item__id_tab
     ___RelocationCancelAcknowledge_protocolExtensions__item__id._const_tab_at = None
     ___RelocationCancelAcknowledge_protocolExtensions__item__id._const_tab_id = 'id'
     ___RelocationCancelAcknowledge_protocolExtensions__item__criticality = ENUM(name='criticality', mode=MODE_TYPE, tag=(1, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION'), ['criticality']))
     ____RelocationCancelAcknowledge_protocolExtensions__item__criticality_tab = CLASS(name='_tab_RANAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION')))
-    ____RelocationCancelAcknowledge_protocolExtensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____RelocationCancelAcknowledge_protocolExtensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___RelocationCancelAcknowledge_protocolExtensions__item__criticality._const_tab = ____RelocationCancelAcknowledge_protocolExtensions__item__criticality_tab
     ___RelocationCancelAcknowledge_protocolExtensions__item__criticality._const_tab_at = ('..', 'id')
     ___RelocationCancelAcknowledge_protocolExtensions__item__criticality._const_tab_id = 'criticality'
     ___RelocationCancelAcknowledge_protocolExtensions__item__extensionValue = OPEN(name='extensionValue', mode=MODE_TYPE, tag=(2, TAG_CONTEXT_SPEC, TAG_EXPLICIT), typeref=ASN1RefClassField(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION'), ['Extension']))
     ____RelocationCancelAcknowledge_protocolExtensions__item__extensionValue_tab = CLASS(name='_tab_RANAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION')))
-    ____RelocationCancelAcknowledge_protocolExtensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____RelocationCancelAcknowledge_protocolExtensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___RelocationCancelAcknowledge_protocolExtensions__item__extensionValue._const_tab = ____RelocationCancelAcknowledge_protocolExtensions__item__extensionValue_tab
     ___RelocationCancelAcknowledge_protocolExtensions__item__extensionValue._const_tab_at = ('..', 'id')
     ___RelocationCancelAcknowledge_protocolExtensions__item__extensionValue._const_tab_id = 'Extension'
@@ -14561,7 +14561,7 @@ class RANAP_PDU_Contents:
     ___SRNS_ContextRequest_protocolIEs__item__id = INT(name='id', mode=MODE_TYPE, tag=(0, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('RANAP-Containers', 'RANAP-PROTOCOL-IES'), ['id']))
     ____SRNS_ContextRequest_protocolIEs__item__id_tab = CLASS(name='_tab_RANAP-PROTOCOL-IES', mode=MODE_SET, typeref=ASN1RefType(('RANAP-Containers', 'RANAP-PROTOCOL-IES')))
     _____SRNS_ContextRequest_protocolIEs__item__id_tab_val_Value_0 = SEQ_OF(name='Value', mode=MODE_TYPE, typeref=ASN1RefType(('RANAP-PDU-Contents', 'RAB-DataForwardingList-SRNS-CtxReq')))
-    ____SRNS_ContextRequest_protocolIEs__item__id_tab._val = ASN1Set(rv=[dict([('id', 29), ('criticality', 'ignore'), ('Value', _____SRNS_ContextRequest_protocolIEs__item__id_tab_val_Value_0), ('presence', 'mandatory')])], rr=[], ev=None, er=[])
+    ____SRNS_ContextRequest_protocolIEs__item__id_tab._val = ASN1Set(rv=[dict([('id', 29), ('criticality', 'ignore'), ('Value', _____SRNS_ContextRequest_protocolIEs__item__id_tab_val_Value_0), ('presence', 'mandatory')])], rr=[], ev=[], er=[])
     ___SRNS_ContextRequest_protocolIEs__item__id._const_tab = ____SRNS_ContextRequest_protocolIEs__item__id_tab
     ___SRNS_ContextRequest_protocolIEs__item__id._const_tab_at = None
     ___SRNS_ContextRequest_protocolIEs__item__id._const_tab_id = 'id'
@@ -14586,7 +14586,7 @@ class RANAP_PDU_Contents:
     ___SRNS_ContextRequest_protocolExtensions__item__id = INT(name='id', mode=MODE_TYPE, tag=(0, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION'), ['id']))
     ____SRNS_ContextRequest_protocolExtensions__item__id_tab = CLASS(name='_tab_RANAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION')))
     _____SRNS_ContextRequest_protocolExtensions__item__id_tab_val_Extension_0 = ENUM(name='Extension', mode=MODE_TYPE, typeref=ASN1RefType(('RANAP-IEs', 'RAT-Type')))
-    ____SRNS_ContextRequest_protocolExtensions__item__id_tab._val = ASN1Set(rv=[dict([('id', 167), ('criticality', 'ignore'), ('Extension', _____SRNS_ContextRequest_protocolExtensions__item__id_tab_val_Extension_0), ('presence', 'optional')])], rr=[], ev=None, er=[])
+    ____SRNS_ContextRequest_protocolExtensions__item__id_tab._val = ASN1Set(rv=[dict([('id', 167), ('criticality', 'ignore'), ('Extension', _____SRNS_ContextRequest_protocolExtensions__item__id_tab_val_Extension_0), ('presence', 'optional')])], rr=[], ev=[], er=[])
     ___SRNS_ContextRequest_protocolExtensions__item__id._const_tab = ____SRNS_ContextRequest_protocolExtensions__item__id_tab
     ___SRNS_ContextRequest_protocolExtensions__item__id._const_tab_at = None
     ___SRNS_ContextRequest_protocolExtensions__item__id._const_tab_id = 'id'
@@ -14624,7 +14624,7 @@ class RANAP_PDU_Contents:
     ___RAB_DataForwardingList_SRNS_CtxReq__item___item__id = INT(name='id', mode=MODE_TYPE, tag=(0, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('RANAP-Containers', 'RANAP-PROTOCOL-IES'), ['id']))
     ____RAB_DataForwardingList_SRNS_CtxReq__item___item__id_tab = CLASS(name='_tab_RANAP-PROTOCOL-IES', mode=MODE_SET, typeref=ASN1RefType(('RANAP-Containers', 'RANAP-PROTOCOL-IES')))
     _____RAB_DataForwardingList_SRNS_CtxReq__item___item__id_tab_val_Value_0 = SEQ(name='Value', mode=MODE_TYPE, typeref=ASN1RefType(('RANAP-PDU-Contents', 'RAB-DataForwardingItem-SRNS-CtxReq')))
-    ____RAB_DataForwardingList_SRNS_CtxReq__item___item__id_tab._val = ASN1Set(rv=[dict([('id', 27), ('criticality', 'reject'), ('Value', _____RAB_DataForwardingList_SRNS_CtxReq__item___item__id_tab_val_Value_0), ('presence', 'mandatory')])], rr=[], ev=None, er=[])
+    ____RAB_DataForwardingList_SRNS_CtxReq__item___item__id_tab._val = ASN1Set(rv=[dict([('id', 27), ('criticality', 'reject'), ('Value', _____RAB_DataForwardingList_SRNS_CtxReq__item___item__id_tab_val_Value_0), ('presence', 'mandatory')])], rr=[], ev=[], er=[])
     ___RAB_DataForwardingList_SRNS_CtxReq__item___item__id._const_tab = ____RAB_DataForwardingList_SRNS_CtxReq__item___item__id_tab
     ___RAB_DataForwardingList_SRNS_CtxReq__item___item__id._const_tab_at = None
     ___RAB_DataForwardingList_SRNS_CtxReq__item___item__id._const_tab_id = 'id'
@@ -14659,19 +14659,19 @@ class RANAP_PDU_Contents:
     __RAB_DataForwardingItem_SRNS_CtxReq_iE_Extensions__item_ = SEQ(name='_item_', mode=MODE_TYPE, typeref=ASN1RefType(('RANAP-Containers', 'ProtocolExtensionField')))
     ___RAB_DataForwardingItem_SRNS_CtxReq_iE_Extensions__item__id = INT(name='id', mode=MODE_TYPE, tag=(0, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION'), ['id']))
     ____RAB_DataForwardingItem_SRNS_CtxReq_iE_Extensions__item__id_tab = CLASS(name='_tab_RANAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION')))
-    ____RAB_DataForwardingItem_SRNS_CtxReq_iE_Extensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____RAB_DataForwardingItem_SRNS_CtxReq_iE_Extensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___RAB_DataForwardingItem_SRNS_CtxReq_iE_Extensions__item__id._const_tab = ____RAB_DataForwardingItem_SRNS_CtxReq_iE_Extensions__item__id_tab
     ___RAB_DataForwardingItem_SRNS_CtxReq_iE_Extensions__item__id._const_tab_at = None
     ___RAB_DataForwardingItem_SRNS_CtxReq_iE_Extensions__item__id._const_tab_id = 'id'
     ___RAB_DataForwardingItem_SRNS_CtxReq_iE_Extensions__item__criticality = ENUM(name='criticality', mode=MODE_TYPE, tag=(1, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION'), ['criticality']))
     ____RAB_DataForwardingItem_SRNS_CtxReq_iE_Extensions__item__criticality_tab = CLASS(name='_tab_RANAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION')))
-    ____RAB_DataForwardingItem_SRNS_CtxReq_iE_Extensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____RAB_DataForwardingItem_SRNS_CtxReq_iE_Extensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___RAB_DataForwardingItem_SRNS_CtxReq_iE_Extensions__item__criticality._const_tab = ____RAB_DataForwardingItem_SRNS_CtxReq_iE_Extensions__item__criticality_tab
     ___RAB_DataForwardingItem_SRNS_CtxReq_iE_Extensions__item__criticality._const_tab_at = ('..', 'id')
     ___RAB_DataForwardingItem_SRNS_CtxReq_iE_Extensions__item__criticality._const_tab_id = 'criticality'
     ___RAB_DataForwardingItem_SRNS_CtxReq_iE_Extensions__item__extensionValue = OPEN(name='extensionValue', mode=MODE_TYPE, tag=(2, TAG_CONTEXT_SPEC, TAG_EXPLICIT), typeref=ASN1RefClassField(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION'), ['Extension']))
     ____RAB_DataForwardingItem_SRNS_CtxReq_iE_Extensions__item__extensionValue_tab = CLASS(name='_tab_RANAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION')))
-    ____RAB_DataForwardingItem_SRNS_CtxReq_iE_Extensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____RAB_DataForwardingItem_SRNS_CtxReq_iE_Extensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___RAB_DataForwardingItem_SRNS_CtxReq_iE_Extensions__item__extensionValue._const_tab = ____RAB_DataForwardingItem_SRNS_CtxReq_iE_Extensions__item__extensionValue_tab
     ___RAB_DataForwardingItem_SRNS_CtxReq_iE_Extensions__item__extensionValue._const_tab_at = ('..', 'id')
     ___RAB_DataForwardingItem_SRNS_CtxReq_iE_Extensions__item__extensionValue._const_tab_id = 'Extension'
@@ -14707,7 +14707,7 @@ class RANAP_PDU_Contents:
     _____SRNS_ContextResponse_protocolIEs__item__id_tab_val_Value_0 = SEQ_OF(name='Value', mode=MODE_TYPE, typeref=ASN1RefType(('RANAP-PDU-Contents', 'RAB-ContextList')))
     _____SRNS_ContextResponse_protocolIEs__item__id_tab_val_Value_1 = SEQ_OF(name='Value', mode=MODE_TYPE, typeref=ASN1RefType(('RANAP-PDU-Contents', 'RAB-ContextFailedtoTransferList')))
     _____SRNS_ContextResponse_protocolIEs__item__id_tab_val_Value_2 = SEQ(name='Value', mode=MODE_TYPE, typeref=ASN1RefType(('RANAP-IEs', 'CriticalityDiagnostics')))
-    ____SRNS_ContextResponse_protocolIEs__item__id_tab._val = ASN1Set(rv=[dict([('id', 25), ('criticality', 'ignore'), ('Value', _____SRNS_ContextResponse_protocolIEs__item__id_tab_val_Value_0), ('presence', 'optional')]), dict([('id', 85), ('criticality', 'ignore'), ('Value', _____SRNS_ContextResponse_protocolIEs__item__id_tab_val_Value_1), ('presence', 'optional')]), dict([('id', 9), ('criticality', 'ignore'), ('Value', _____SRNS_ContextResponse_protocolIEs__item__id_tab_val_Value_2), ('presence', 'optional')])], rr=[], ev=None, er=[])
+    ____SRNS_ContextResponse_protocolIEs__item__id_tab._val = ASN1Set(rv=[dict([('id', 25), ('criticality', 'ignore'), ('Value', _____SRNS_ContextResponse_protocolIEs__item__id_tab_val_Value_0), ('presence', 'optional')]), dict([('id', 85), ('criticality', 'ignore'), ('Value', _____SRNS_ContextResponse_protocolIEs__item__id_tab_val_Value_1), ('presence', 'optional')]), dict([('id', 9), ('criticality', 'ignore'), ('Value', _____SRNS_ContextResponse_protocolIEs__item__id_tab_val_Value_2), ('presence', 'optional')])], rr=[], ev=[], er=[])
     ___SRNS_ContextResponse_protocolIEs__item__id._const_tab = ____SRNS_ContextResponse_protocolIEs__item__id_tab
     ___SRNS_ContextResponse_protocolIEs__item__id._const_tab_at = None
     ___SRNS_ContextResponse_protocolIEs__item__id._const_tab_id = 'id'
@@ -14731,19 +14731,19 @@ class RANAP_PDU_Contents:
     __SRNS_ContextResponse_protocolExtensions__item_ = SEQ(name='_item_', mode=MODE_TYPE, typeref=ASN1RefType(('RANAP-Containers', 'ProtocolExtensionField')))
     ___SRNS_ContextResponse_protocolExtensions__item__id = INT(name='id', mode=MODE_TYPE, tag=(0, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION'), ['id']))
     ____SRNS_ContextResponse_protocolExtensions__item__id_tab = CLASS(name='_tab_RANAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION')))
-    ____SRNS_ContextResponse_protocolExtensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____SRNS_ContextResponse_protocolExtensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___SRNS_ContextResponse_protocolExtensions__item__id._const_tab = ____SRNS_ContextResponse_protocolExtensions__item__id_tab
     ___SRNS_ContextResponse_protocolExtensions__item__id._const_tab_at = None
     ___SRNS_ContextResponse_protocolExtensions__item__id._const_tab_id = 'id'
     ___SRNS_ContextResponse_protocolExtensions__item__criticality = ENUM(name='criticality', mode=MODE_TYPE, tag=(1, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION'), ['criticality']))
     ____SRNS_ContextResponse_protocolExtensions__item__criticality_tab = CLASS(name='_tab_RANAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION')))
-    ____SRNS_ContextResponse_protocolExtensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____SRNS_ContextResponse_protocolExtensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___SRNS_ContextResponse_protocolExtensions__item__criticality._const_tab = ____SRNS_ContextResponse_protocolExtensions__item__criticality_tab
     ___SRNS_ContextResponse_protocolExtensions__item__criticality._const_tab_at = ('..', 'id')
     ___SRNS_ContextResponse_protocolExtensions__item__criticality._const_tab_id = 'criticality'
     ___SRNS_ContextResponse_protocolExtensions__item__extensionValue = OPEN(name='extensionValue', mode=MODE_TYPE, tag=(2, TAG_CONTEXT_SPEC, TAG_EXPLICIT), typeref=ASN1RefClassField(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION'), ['Extension']))
     ____SRNS_ContextResponse_protocolExtensions__item__extensionValue_tab = CLASS(name='_tab_RANAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION')))
-    ____SRNS_ContextResponse_protocolExtensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____SRNS_ContextResponse_protocolExtensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___SRNS_ContextResponse_protocolExtensions__item__extensionValue._const_tab = ____SRNS_ContextResponse_protocolExtensions__item__extensionValue_tab
     ___SRNS_ContextResponse_protocolExtensions__item__extensionValue._const_tab_at = ('..', 'id')
     ___SRNS_ContextResponse_protocolExtensions__item__extensionValue._const_tab_id = 'Extension'
@@ -14775,7 +14775,7 @@ class RANAP_PDU_Contents:
     ___RAB_ContextList__item___item__id = INT(name='id', mode=MODE_TYPE, tag=(0, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('RANAP-Containers', 'RANAP-PROTOCOL-IES'), ['id']))
     ____RAB_ContextList__item___item__id_tab = CLASS(name='_tab_RANAP-PROTOCOL-IES', mode=MODE_SET, typeref=ASN1RefType(('RANAP-Containers', 'RANAP-PROTOCOL-IES')))
     _____RAB_ContextList__item___item__id_tab_val_Value_0 = SEQ(name='Value', mode=MODE_TYPE, typeref=ASN1RefType(('RANAP-PDU-Contents', 'RAB-ContextItem')))
-    ____RAB_ContextList__item___item__id_tab._val = ASN1Set(rv=[dict([('id', 24), ('criticality', 'ignore'), ('Value', _____RAB_ContextList__item___item__id_tab_val_Value_0), ('presence', 'mandatory')])], rr=[], ev=None, er=[])
+    ____RAB_ContextList__item___item__id_tab._val = ASN1Set(rv=[dict([('id', 24), ('criticality', 'ignore'), ('Value', _____RAB_ContextList__item___item__id_tab_val_Value_0), ('presence', 'mandatory')])], rr=[], ev=[], er=[])
     ___RAB_ContextList__item___item__id._const_tab = ____RAB_ContextList__item___item__id_tab
     ___RAB_ContextList__item___item__id._const_tab_at = None
     ___RAB_ContextList__item___item__id._const_tab_id = 'id'
@@ -14814,19 +14814,19 @@ class RANAP_PDU_Contents:
     __RAB_ContextItem_iE_Extensions__item_ = SEQ(name='_item_', mode=MODE_TYPE, typeref=ASN1RefType(('RANAP-Containers', 'ProtocolExtensionField')))
     ___RAB_ContextItem_iE_Extensions__item__id = INT(name='id', mode=MODE_TYPE, tag=(0, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION'), ['id']))
     ____RAB_ContextItem_iE_Extensions__item__id_tab = CLASS(name='_tab_RANAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION')))
-    ____RAB_ContextItem_iE_Extensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____RAB_ContextItem_iE_Extensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___RAB_ContextItem_iE_Extensions__item__id._const_tab = ____RAB_ContextItem_iE_Extensions__item__id_tab
     ___RAB_ContextItem_iE_Extensions__item__id._const_tab_at = None
     ___RAB_ContextItem_iE_Extensions__item__id._const_tab_id = 'id'
     ___RAB_ContextItem_iE_Extensions__item__criticality = ENUM(name='criticality', mode=MODE_TYPE, tag=(1, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION'), ['criticality']))
     ____RAB_ContextItem_iE_Extensions__item__criticality_tab = CLASS(name='_tab_RANAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION')))
-    ____RAB_ContextItem_iE_Extensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____RAB_ContextItem_iE_Extensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___RAB_ContextItem_iE_Extensions__item__criticality._const_tab = ____RAB_ContextItem_iE_Extensions__item__criticality_tab
     ___RAB_ContextItem_iE_Extensions__item__criticality._const_tab_at = ('..', 'id')
     ___RAB_ContextItem_iE_Extensions__item__criticality._const_tab_id = 'criticality'
     ___RAB_ContextItem_iE_Extensions__item__extensionValue = OPEN(name='extensionValue', mode=MODE_TYPE, tag=(2, TAG_CONTEXT_SPEC, TAG_EXPLICIT), typeref=ASN1RefClassField(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION'), ['Extension']))
     ____RAB_ContextItem_iE_Extensions__item__extensionValue_tab = CLASS(name='_tab_RANAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION')))
-    ____RAB_ContextItem_iE_Extensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____RAB_ContextItem_iE_Extensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___RAB_ContextItem_iE_Extensions__item__extensionValue._const_tab = ____RAB_ContextItem_iE_Extensions__item__extensionValue_tab
     ___RAB_ContextItem_iE_Extensions__item__extensionValue._const_tab_at = ('..', 'id')
     ___RAB_ContextItem_iE_Extensions__item__extensionValue._const_tab_id = 'Extension'
@@ -14859,7 +14859,7 @@ class RANAP_PDU_Contents:
     ___RAB_ContextFailedtoTransferList__item___item__id = INT(name='id', mode=MODE_TYPE, tag=(0, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('RANAP-Containers', 'RANAP-PROTOCOL-IES'), ['id']))
     ____RAB_ContextFailedtoTransferList__item___item__id_tab = CLASS(name='_tab_RANAP-PROTOCOL-IES', mode=MODE_SET, typeref=ASN1RefType(('RANAP-Containers', 'RANAP-PROTOCOL-IES')))
     _____RAB_ContextFailedtoTransferList__item___item__id_tab_val_Value_0 = SEQ(name='Value', mode=MODE_TYPE, typeref=ASN1RefType(('RANAP-PDU-Contents', 'RABs-ContextFailedtoTransferItem')))
-    ____RAB_ContextFailedtoTransferList__item___item__id_tab._val = ASN1Set(rv=[dict([('id', 84), ('criticality', 'ignore'), ('Value', _____RAB_ContextFailedtoTransferList__item___item__id_tab_val_Value_0), ('presence', 'mandatory')])], rr=[], ev=None, er=[])
+    ____RAB_ContextFailedtoTransferList__item___item__id_tab._val = ASN1Set(rv=[dict([('id', 84), ('criticality', 'ignore'), ('Value', _____RAB_ContextFailedtoTransferList__item___item__id_tab_val_Value_0), ('presence', 'mandatory')])], rr=[], ev=[], er=[])
     ___RAB_ContextFailedtoTransferList__item___item__id._const_tab = ____RAB_ContextFailedtoTransferList__item___item__id_tab
     ___RAB_ContextFailedtoTransferList__item___item__id._const_tab_at = None
     ___RAB_ContextFailedtoTransferList__item___item__id._const_tab_id = 'id'
@@ -14895,19 +14895,19 @@ class RANAP_PDU_Contents:
     __RABs_ContextFailedtoTransferItem_iE_Extensions__item_ = SEQ(name='_item_', mode=MODE_TYPE, typeref=ASN1RefType(('RANAP-Containers', 'ProtocolExtensionField')))
     ___RABs_ContextFailedtoTransferItem_iE_Extensions__item__id = INT(name='id', mode=MODE_TYPE, tag=(0, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION'), ['id']))
     ____RABs_ContextFailedtoTransferItem_iE_Extensions__item__id_tab = CLASS(name='_tab_RANAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION')))
-    ____RABs_ContextFailedtoTransferItem_iE_Extensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____RABs_ContextFailedtoTransferItem_iE_Extensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___RABs_ContextFailedtoTransferItem_iE_Extensions__item__id._const_tab = ____RABs_ContextFailedtoTransferItem_iE_Extensions__item__id_tab
     ___RABs_ContextFailedtoTransferItem_iE_Extensions__item__id._const_tab_at = None
     ___RABs_ContextFailedtoTransferItem_iE_Extensions__item__id._const_tab_id = 'id'
     ___RABs_ContextFailedtoTransferItem_iE_Extensions__item__criticality = ENUM(name='criticality', mode=MODE_TYPE, tag=(1, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION'), ['criticality']))
     ____RABs_ContextFailedtoTransferItem_iE_Extensions__item__criticality_tab = CLASS(name='_tab_RANAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION')))
-    ____RABs_ContextFailedtoTransferItem_iE_Extensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____RABs_ContextFailedtoTransferItem_iE_Extensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___RABs_ContextFailedtoTransferItem_iE_Extensions__item__criticality._const_tab = ____RABs_ContextFailedtoTransferItem_iE_Extensions__item__criticality_tab
     ___RABs_ContextFailedtoTransferItem_iE_Extensions__item__criticality._const_tab_at = ('..', 'id')
     ___RABs_ContextFailedtoTransferItem_iE_Extensions__item__criticality._const_tab_id = 'criticality'
     ___RABs_ContextFailedtoTransferItem_iE_Extensions__item__extensionValue = OPEN(name='extensionValue', mode=MODE_TYPE, tag=(2, TAG_CONTEXT_SPEC, TAG_EXPLICIT), typeref=ASN1RefClassField(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION'), ['Extension']))
     ____RABs_ContextFailedtoTransferItem_iE_Extensions__item__extensionValue_tab = CLASS(name='_tab_RANAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION')))
-    ____RABs_ContextFailedtoTransferItem_iE_Extensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____RABs_ContextFailedtoTransferItem_iE_Extensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___RABs_ContextFailedtoTransferItem_iE_Extensions__item__extensionValue._const_tab = ____RABs_ContextFailedtoTransferItem_iE_Extensions__item__extensionValue_tab
     ___RABs_ContextFailedtoTransferItem_iE_Extensions__item__extensionValue._const_tab_at = ('..', 'id')
     ___RABs_ContextFailedtoTransferItem_iE_Extensions__item__extensionValue._const_tab_id = 'Extension'
@@ -14943,7 +14943,7 @@ class RANAP_PDU_Contents:
     _____SecurityModeCommand_protocolIEs__item__id_tab_val_Value_0 = SEQ(name='Value', mode=MODE_TYPE, typeref=ASN1RefType(('RANAP-IEs', 'IntegrityProtectionInformation')))
     _____SecurityModeCommand_protocolIEs__item__id_tab_val_Value_1 = SEQ(name='Value', mode=MODE_TYPE, typeref=ASN1RefType(('RANAP-IEs', 'EncryptionInformation')))
     _____SecurityModeCommand_protocolIEs__item__id_tab_val_Value_2 = ENUM(name='Value', mode=MODE_TYPE, typeref=ASN1RefType(('RANAP-IEs', 'KeyStatus')))
-    ____SecurityModeCommand_protocolIEs__item__id_tab._val = ASN1Set(rv=[dict([('id', 12), ('criticality', 'reject'), ('Value', _____SecurityModeCommand_protocolIEs__item__id_tab_val_Value_0), ('presence', 'mandatory')]), dict([('id', 11), ('criticality', 'ignore'), ('Value', _____SecurityModeCommand_protocolIEs__item__id_tab_val_Value_1), ('presence', 'optional')]), dict([('id', 75), ('criticality', 'reject'), ('Value', _____SecurityModeCommand_protocolIEs__item__id_tab_val_Value_2), ('presence', 'mandatory')])], rr=[], ev=None, er=[])
+    ____SecurityModeCommand_protocolIEs__item__id_tab._val = ASN1Set(rv=[dict([('id', 12), ('criticality', 'reject'), ('Value', _____SecurityModeCommand_protocolIEs__item__id_tab_val_Value_0), ('presence', 'mandatory')]), dict([('id', 11), ('criticality', 'ignore'), ('Value', _____SecurityModeCommand_protocolIEs__item__id_tab_val_Value_1), ('presence', 'optional')]), dict([('id', 75), ('criticality', 'reject'), ('Value', _____SecurityModeCommand_protocolIEs__item__id_tab_val_Value_2), ('presence', 'mandatory')])], rr=[], ev=[], er=[])
     ___SecurityModeCommand_protocolIEs__item__id._const_tab = ____SecurityModeCommand_protocolIEs__item__id_tab
     ___SecurityModeCommand_protocolIEs__item__id._const_tab_at = None
     ___SecurityModeCommand_protocolIEs__item__id._const_tab_id = 'id'
@@ -14967,19 +14967,19 @@ class RANAP_PDU_Contents:
     __SecurityModeCommand_protocolExtensions__item_ = SEQ(name='_item_', mode=MODE_TYPE, typeref=ASN1RefType(('RANAP-Containers', 'ProtocolExtensionField')))
     ___SecurityModeCommand_protocolExtensions__item__id = INT(name='id', mode=MODE_TYPE, tag=(0, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION'), ['id']))
     ____SecurityModeCommand_protocolExtensions__item__id_tab = CLASS(name='_tab_RANAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION')))
-    ____SecurityModeCommand_protocolExtensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____SecurityModeCommand_protocolExtensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___SecurityModeCommand_protocolExtensions__item__id._const_tab = ____SecurityModeCommand_protocolExtensions__item__id_tab
     ___SecurityModeCommand_protocolExtensions__item__id._const_tab_at = None
     ___SecurityModeCommand_protocolExtensions__item__id._const_tab_id = 'id'
     ___SecurityModeCommand_protocolExtensions__item__criticality = ENUM(name='criticality', mode=MODE_TYPE, tag=(1, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION'), ['criticality']))
     ____SecurityModeCommand_protocolExtensions__item__criticality_tab = CLASS(name='_tab_RANAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION')))
-    ____SecurityModeCommand_protocolExtensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____SecurityModeCommand_protocolExtensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___SecurityModeCommand_protocolExtensions__item__criticality._const_tab = ____SecurityModeCommand_protocolExtensions__item__criticality_tab
     ___SecurityModeCommand_protocolExtensions__item__criticality._const_tab_at = ('..', 'id')
     ___SecurityModeCommand_protocolExtensions__item__criticality._const_tab_id = 'criticality'
     ___SecurityModeCommand_protocolExtensions__item__extensionValue = OPEN(name='extensionValue', mode=MODE_TYPE, tag=(2, TAG_CONTEXT_SPEC, TAG_EXPLICIT), typeref=ASN1RefClassField(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION'), ['Extension']))
     ____SecurityModeCommand_protocolExtensions__item__extensionValue_tab = CLASS(name='_tab_RANAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION')))
-    ____SecurityModeCommand_protocolExtensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____SecurityModeCommand_protocolExtensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___SecurityModeCommand_protocolExtensions__item__extensionValue._const_tab = ____SecurityModeCommand_protocolExtensions__item__extensionValue_tab
     ___SecurityModeCommand_protocolExtensions__item__extensionValue._const_tab_at = ('..', 'id')
     ___SecurityModeCommand_protocolExtensions__item__extensionValue._const_tab_id = 'Extension'
@@ -15017,7 +15017,7 @@ class RANAP_PDU_Contents:
     _____SecurityModeComplete_protocolIEs__item__id_tab_val_Value_0 = INT(name='Value', mode=MODE_TYPE, typeref=ASN1RefType(('RANAP-IEs', 'ChosenIntegrityProtectionAlgorithm')))
     _____SecurityModeComplete_protocolIEs__item__id_tab_val_Value_1 = INT(name='Value', mode=MODE_TYPE, typeref=ASN1RefType(('RANAP-IEs', 'ChosenEncryptionAlgorithm')))
     _____SecurityModeComplete_protocolIEs__item__id_tab_val_Value_2 = SEQ(name='Value', mode=MODE_TYPE, typeref=ASN1RefType(('RANAP-IEs', 'CriticalityDiagnostics')))
-    ____SecurityModeComplete_protocolIEs__item__id_tab._val = ASN1Set(rv=[dict([('id', 6), ('criticality', 'reject'), ('Value', _____SecurityModeComplete_protocolIEs__item__id_tab_val_Value_0), ('presence', 'mandatory')]), dict([('id', 5), ('criticality', 'ignore'), ('Value', _____SecurityModeComplete_protocolIEs__item__id_tab_val_Value_1), ('presence', 'optional')]), dict([('id', 9), ('criticality', 'ignore'), ('Value', _____SecurityModeComplete_protocolIEs__item__id_tab_val_Value_2), ('presence', 'optional')])], rr=[], ev=None, er=[])
+    ____SecurityModeComplete_protocolIEs__item__id_tab._val = ASN1Set(rv=[dict([('id', 6), ('criticality', 'reject'), ('Value', _____SecurityModeComplete_protocolIEs__item__id_tab_val_Value_0), ('presence', 'mandatory')]), dict([('id', 5), ('criticality', 'ignore'), ('Value', _____SecurityModeComplete_protocolIEs__item__id_tab_val_Value_1), ('presence', 'optional')]), dict([('id', 9), ('criticality', 'ignore'), ('Value', _____SecurityModeComplete_protocolIEs__item__id_tab_val_Value_2), ('presence', 'optional')])], rr=[], ev=[], er=[])
     ___SecurityModeComplete_protocolIEs__item__id._const_tab = ____SecurityModeComplete_protocolIEs__item__id_tab
     ___SecurityModeComplete_protocolIEs__item__id._const_tab_at = None
     ___SecurityModeComplete_protocolIEs__item__id._const_tab_id = 'id'
@@ -15041,19 +15041,19 @@ class RANAP_PDU_Contents:
     __SecurityModeComplete_protocolExtensions__item_ = SEQ(name='_item_', mode=MODE_TYPE, typeref=ASN1RefType(('RANAP-Containers', 'ProtocolExtensionField')))
     ___SecurityModeComplete_protocolExtensions__item__id = INT(name='id', mode=MODE_TYPE, tag=(0, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION'), ['id']))
     ____SecurityModeComplete_protocolExtensions__item__id_tab = CLASS(name='_tab_RANAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION')))
-    ____SecurityModeComplete_protocolExtensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____SecurityModeComplete_protocolExtensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___SecurityModeComplete_protocolExtensions__item__id._const_tab = ____SecurityModeComplete_protocolExtensions__item__id_tab
     ___SecurityModeComplete_protocolExtensions__item__id._const_tab_at = None
     ___SecurityModeComplete_protocolExtensions__item__id._const_tab_id = 'id'
     ___SecurityModeComplete_protocolExtensions__item__criticality = ENUM(name='criticality', mode=MODE_TYPE, tag=(1, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION'), ['criticality']))
     ____SecurityModeComplete_protocolExtensions__item__criticality_tab = CLASS(name='_tab_RANAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION')))
-    ____SecurityModeComplete_protocolExtensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____SecurityModeComplete_protocolExtensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___SecurityModeComplete_protocolExtensions__item__criticality._const_tab = ____SecurityModeComplete_protocolExtensions__item__criticality_tab
     ___SecurityModeComplete_protocolExtensions__item__criticality._const_tab_at = ('..', 'id')
     ___SecurityModeComplete_protocolExtensions__item__criticality._const_tab_id = 'criticality'
     ___SecurityModeComplete_protocolExtensions__item__extensionValue = OPEN(name='extensionValue', mode=MODE_TYPE, tag=(2, TAG_CONTEXT_SPEC, TAG_EXPLICIT), typeref=ASN1RefClassField(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION'), ['Extension']))
     ____SecurityModeComplete_protocolExtensions__item__extensionValue_tab = CLASS(name='_tab_RANAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION')))
-    ____SecurityModeComplete_protocolExtensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____SecurityModeComplete_protocolExtensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___SecurityModeComplete_protocolExtensions__item__extensionValue._const_tab = ____SecurityModeComplete_protocolExtensions__item__extensionValue_tab
     ___SecurityModeComplete_protocolExtensions__item__extensionValue._const_tab_at = ('..', 'id')
     ___SecurityModeComplete_protocolExtensions__item__extensionValue._const_tab_id = 'Extension'
@@ -15090,7 +15090,7 @@ class RANAP_PDU_Contents:
     ____SecurityModeReject_protocolIEs__item__id_tab = CLASS(name='_tab_RANAP-PROTOCOL-IES', mode=MODE_SET, typeref=ASN1RefType(('RANAP-Containers', 'RANAP-PROTOCOL-IES')))
     _____SecurityModeReject_protocolIEs__item__id_tab_val_Value_0 = CHOICE(name='Value', mode=MODE_TYPE, typeref=ASN1RefType(('RANAP-IEs', 'Cause')))
     _____SecurityModeReject_protocolIEs__item__id_tab_val_Value_1 = SEQ(name='Value', mode=MODE_TYPE, typeref=ASN1RefType(('RANAP-IEs', 'CriticalityDiagnostics')))
-    ____SecurityModeReject_protocolIEs__item__id_tab._val = ASN1Set(rv=[dict([('id', 4), ('criticality', 'ignore'), ('Value', _____SecurityModeReject_protocolIEs__item__id_tab_val_Value_0), ('presence', 'mandatory')]), dict([('id', 9), ('criticality', 'ignore'), ('Value', _____SecurityModeReject_protocolIEs__item__id_tab_val_Value_1), ('presence', 'optional')])], rr=[], ev=None, er=[])
+    ____SecurityModeReject_protocolIEs__item__id_tab._val = ASN1Set(rv=[dict([('id', 4), ('criticality', 'ignore'), ('Value', _____SecurityModeReject_protocolIEs__item__id_tab_val_Value_0), ('presence', 'mandatory')]), dict([('id', 9), ('criticality', 'ignore'), ('Value', _____SecurityModeReject_protocolIEs__item__id_tab_val_Value_1), ('presence', 'optional')])], rr=[], ev=[], er=[])
     ___SecurityModeReject_protocolIEs__item__id._const_tab = ____SecurityModeReject_protocolIEs__item__id_tab
     ___SecurityModeReject_protocolIEs__item__id._const_tab_at = None
     ___SecurityModeReject_protocolIEs__item__id._const_tab_id = 'id'
@@ -15114,19 +15114,19 @@ class RANAP_PDU_Contents:
     __SecurityModeReject_protocolExtensions__item_ = SEQ(name='_item_', mode=MODE_TYPE, typeref=ASN1RefType(('RANAP-Containers', 'ProtocolExtensionField')))
     ___SecurityModeReject_protocolExtensions__item__id = INT(name='id', mode=MODE_TYPE, tag=(0, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION'), ['id']))
     ____SecurityModeReject_protocolExtensions__item__id_tab = CLASS(name='_tab_RANAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION')))
-    ____SecurityModeReject_protocolExtensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____SecurityModeReject_protocolExtensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___SecurityModeReject_protocolExtensions__item__id._const_tab = ____SecurityModeReject_protocolExtensions__item__id_tab
     ___SecurityModeReject_protocolExtensions__item__id._const_tab_at = None
     ___SecurityModeReject_protocolExtensions__item__id._const_tab_id = 'id'
     ___SecurityModeReject_protocolExtensions__item__criticality = ENUM(name='criticality', mode=MODE_TYPE, tag=(1, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION'), ['criticality']))
     ____SecurityModeReject_protocolExtensions__item__criticality_tab = CLASS(name='_tab_RANAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION')))
-    ____SecurityModeReject_protocolExtensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____SecurityModeReject_protocolExtensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___SecurityModeReject_protocolExtensions__item__criticality._const_tab = ____SecurityModeReject_protocolExtensions__item__criticality_tab
     ___SecurityModeReject_protocolExtensions__item__criticality._const_tab_at = ('..', 'id')
     ___SecurityModeReject_protocolExtensions__item__criticality._const_tab_id = 'criticality'
     ___SecurityModeReject_protocolExtensions__item__extensionValue = OPEN(name='extensionValue', mode=MODE_TYPE, tag=(2, TAG_CONTEXT_SPEC, TAG_EXPLICIT), typeref=ASN1RefClassField(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION'), ['Extension']))
     ____SecurityModeReject_protocolExtensions__item__extensionValue_tab = CLASS(name='_tab_RANAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION')))
-    ____SecurityModeReject_protocolExtensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____SecurityModeReject_protocolExtensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___SecurityModeReject_protocolExtensions__item__extensionValue._const_tab = ____SecurityModeReject_protocolExtensions__item__extensionValue_tab
     ___SecurityModeReject_protocolExtensions__item__extensionValue._const_tab_at = ('..', 'id')
     ___SecurityModeReject_protocolExtensions__item__extensionValue._const_tab_id = 'Extension'
@@ -15161,7 +15161,7 @@ class RANAP_PDU_Contents:
     ___DataVolumeReportRequest_protocolIEs__item__id = INT(name='id', mode=MODE_TYPE, tag=(0, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('RANAP-Containers', 'RANAP-PROTOCOL-IES'), ['id']))
     ____DataVolumeReportRequest_protocolIEs__item__id_tab = CLASS(name='_tab_RANAP-PROTOCOL-IES', mode=MODE_SET, typeref=ASN1RefType(('RANAP-Containers', 'RANAP-PROTOCOL-IES')))
     _____DataVolumeReportRequest_protocolIEs__item__id_tab_val_Value_0 = SEQ_OF(name='Value', mode=MODE_TYPE, typeref=ASN1RefType(('RANAP-PDU-Contents', 'RAB-DataVolumeReportRequestList')))
-    ____DataVolumeReportRequest_protocolIEs__item__id_tab._val = ASN1Set(rv=[dict([('id', 33), ('criticality', 'ignore'), ('Value', _____DataVolumeReportRequest_protocolIEs__item__id_tab_val_Value_0), ('presence', 'mandatory')])], rr=[], ev=None, er=[])
+    ____DataVolumeReportRequest_protocolIEs__item__id_tab._val = ASN1Set(rv=[dict([('id', 33), ('criticality', 'ignore'), ('Value', _____DataVolumeReportRequest_protocolIEs__item__id_tab_val_Value_0), ('presence', 'mandatory')])], rr=[], ev=[], er=[])
     ___DataVolumeReportRequest_protocolIEs__item__id._const_tab = ____DataVolumeReportRequest_protocolIEs__item__id_tab
     ___DataVolumeReportRequest_protocolIEs__item__id._const_tab_at = None
     ___DataVolumeReportRequest_protocolIEs__item__id._const_tab_id = 'id'
@@ -15185,19 +15185,19 @@ class RANAP_PDU_Contents:
     __DataVolumeReportRequest_protocolExtensions__item_ = SEQ(name='_item_', mode=MODE_TYPE, typeref=ASN1RefType(('RANAP-Containers', 'ProtocolExtensionField')))
     ___DataVolumeReportRequest_protocolExtensions__item__id = INT(name='id', mode=MODE_TYPE, tag=(0, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION'), ['id']))
     ____DataVolumeReportRequest_protocolExtensions__item__id_tab = CLASS(name='_tab_RANAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION')))
-    ____DataVolumeReportRequest_protocolExtensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____DataVolumeReportRequest_protocolExtensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___DataVolumeReportRequest_protocolExtensions__item__id._const_tab = ____DataVolumeReportRequest_protocolExtensions__item__id_tab
     ___DataVolumeReportRequest_protocolExtensions__item__id._const_tab_at = None
     ___DataVolumeReportRequest_protocolExtensions__item__id._const_tab_id = 'id'
     ___DataVolumeReportRequest_protocolExtensions__item__criticality = ENUM(name='criticality', mode=MODE_TYPE, tag=(1, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION'), ['criticality']))
     ____DataVolumeReportRequest_protocolExtensions__item__criticality_tab = CLASS(name='_tab_RANAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION')))
-    ____DataVolumeReportRequest_protocolExtensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____DataVolumeReportRequest_protocolExtensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___DataVolumeReportRequest_protocolExtensions__item__criticality._const_tab = ____DataVolumeReportRequest_protocolExtensions__item__criticality_tab
     ___DataVolumeReportRequest_protocolExtensions__item__criticality._const_tab_at = ('..', 'id')
     ___DataVolumeReportRequest_protocolExtensions__item__criticality._const_tab_id = 'criticality'
     ___DataVolumeReportRequest_protocolExtensions__item__extensionValue = OPEN(name='extensionValue', mode=MODE_TYPE, tag=(2, TAG_CONTEXT_SPEC, TAG_EXPLICIT), typeref=ASN1RefClassField(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION'), ['Extension']))
     ____DataVolumeReportRequest_protocolExtensions__item__extensionValue_tab = CLASS(name='_tab_RANAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION')))
-    ____DataVolumeReportRequest_protocolExtensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____DataVolumeReportRequest_protocolExtensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___DataVolumeReportRequest_protocolExtensions__item__extensionValue._const_tab = ____DataVolumeReportRequest_protocolExtensions__item__extensionValue_tab
     ___DataVolumeReportRequest_protocolExtensions__item__extensionValue._const_tab_at = ('..', 'id')
     ___DataVolumeReportRequest_protocolExtensions__item__extensionValue._const_tab_id = 'Extension'
@@ -15227,7 +15227,7 @@ class RANAP_PDU_Contents:
     ___RAB_DataVolumeReportRequestList__item___item__id = INT(name='id', mode=MODE_TYPE, tag=(0, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('RANAP-Containers', 'RANAP-PROTOCOL-IES'), ['id']))
     ____RAB_DataVolumeReportRequestList__item___item__id_tab = CLASS(name='_tab_RANAP-PROTOCOL-IES', mode=MODE_SET, typeref=ASN1RefType(('RANAP-Containers', 'RANAP-PROTOCOL-IES')))
     _____RAB_DataVolumeReportRequestList__item___item__id_tab_val_Value_0 = SEQ(name='Value', mode=MODE_TYPE, typeref=ASN1RefType(('RANAP-PDU-Contents', 'RAB-DataVolumeReportRequestItem')))
-    ____RAB_DataVolumeReportRequestList__item___item__id_tab._val = ASN1Set(rv=[dict([('id', 32), ('criticality', 'reject'), ('Value', _____RAB_DataVolumeReportRequestList__item___item__id_tab_val_Value_0), ('presence', 'mandatory')])], rr=[], ev=None, er=[])
+    ____RAB_DataVolumeReportRequestList__item___item__id_tab._val = ASN1Set(rv=[dict([('id', 32), ('criticality', 'reject'), ('Value', _____RAB_DataVolumeReportRequestList__item___item__id_tab_val_Value_0), ('presence', 'mandatory')])], rr=[], ev=[], er=[])
     ___RAB_DataVolumeReportRequestList__item___item__id._const_tab = ____RAB_DataVolumeReportRequestList__item___item__id_tab
     ___RAB_DataVolumeReportRequestList__item___item__id._const_tab_at = None
     ___RAB_DataVolumeReportRequestList__item___item__id._const_tab_id = 'id'
@@ -15262,19 +15262,19 @@ class RANAP_PDU_Contents:
     __RAB_DataVolumeReportRequestItem_iE_Extensions__item_ = SEQ(name='_item_', mode=MODE_TYPE, typeref=ASN1RefType(('RANAP-Containers', 'ProtocolExtensionField')))
     ___RAB_DataVolumeReportRequestItem_iE_Extensions__item__id = INT(name='id', mode=MODE_TYPE, tag=(0, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION'), ['id']))
     ____RAB_DataVolumeReportRequestItem_iE_Extensions__item__id_tab = CLASS(name='_tab_RANAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION')))
-    ____RAB_DataVolumeReportRequestItem_iE_Extensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____RAB_DataVolumeReportRequestItem_iE_Extensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___RAB_DataVolumeReportRequestItem_iE_Extensions__item__id._const_tab = ____RAB_DataVolumeReportRequestItem_iE_Extensions__item__id_tab
     ___RAB_DataVolumeReportRequestItem_iE_Extensions__item__id._const_tab_at = None
     ___RAB_DataVolumeReportRequestItem_iE_Extensions__item__id._const_tab_id = 'id'
     ___RAB_DataVolumeReportRequestItem_iE_Extensions__item__criticality = ENUM(name='criticality', mode=MODE_TYPE, tag=(1, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION'), ['criticality']))
     ____RAB_DataVolumeReportRequestItem_iE_Extensions__item__criticality_tab = CLASS(name='_tab_RANAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION')))
-    ____RAB_DataVolumeReportRequestItem_iE_Extensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____RAB_DataVolumeReportRequestItem_iE_Extensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___RAB_DataVolumeReportRequestItem_iE_Extensions__item__criticality._const_tab = ____RAB_DataVolumeReportRequestItem_iE_Extensions__item__criticality_tab
     ___RAB_DataVolumeReportRequestItem_iE_Extensions__item__criticality._const_tab_at = ('..', 'id')
     ___RAB_DataVolumeReportRequestItem_iE_Extensions__item__criticality._const_tab_id = 'criticality'
     ___RAB_DataVolumeReportRequestItem_iE_Extensions__item__extensionValue = OPEN(name='extensionValue', mode=MODE_TYPE, tag=(2, TAG_CONTEXT_SPEC, TAG_EXPLICIT), typeref=ASN1RefClassField(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION'), ['Extension']))
     ____RAB_DataVolumeReportRequestItem_iE_Extensions__item__extensionValue_tab = CLASS(name='_tab_RANAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION')))
-    ____RAB_DataVolumeReportRequestItem_iE_Extensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____RAB_DataVolumeReportRequestItem_iE_Extensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___RAB_DataVolumeReportRequestItem_iE_Extensions__item__extensionValue._const_tab = ____RAB_DataVolumeReportRequestItem_iE_Extensions__item__extensionValue_tab
     ___RAB_DataVolumeReportRequestItem_iE_Extensions__item__extensionValue._const_tab_at = ('..', 'id')
     ___RAB_DataVolumeReportRequestItem_iE_Extensions__item__extensionValue._const_tab_id = 'Extension'
@@ -15309,7 +15309,7 @@ class RANAP_PDU_Contents:
     _____DataVolumeReport_protocolIEs__item__id_tab_val_Value_0 = SEQ_OF(name='Value', mode=MODE_TYPE, typeref=ASN1RefType(('RANAP-PDU-Contents', 'RAB-DataVolumeReportList')))
     _____DataVolumeReport_protocolIEs__item__id_tab_val_Value_1 = SEQ_OF(name='Value', mode=MODE_TYPE, typeref=ASN1RefType(('RANAP-PDU-Contents', 'RAB-FailedtoReportList')))
     _____DataVolumeReport_protocolIEs__item__id_tab_val_Value_2 = SEQ(name='Value', mode=MODE_TYPE, typeref=ASN1RefType(('RANAP-IEs', 'CriticalityDiagnostics')))
-    ____DataVolumeReport_protocolIEs__item__id_tab._val = ASN1Set(rv=[dict([('id', 31), ('criticality', 'ignore'), ('Value', _____DataVolumeReport_protocolIEs__item__id_tab_val_Value_0), ('presence', 'optional')]), dict([('id', 72), ('criticality', 'ignore'), ('Value', _____DataVolumeReport_protocolIEs__item__id_tab_val_Value_1), ('presence', 'optional')]), dict([('id', 9), ('criticality', 'ignore'), ('Value', _____DataVolumeReport_protocolIEs__item__id_tab_val_Value_2), ('presence', 'optional')])], rr=[], ev=None, er=[])
+    ____DataVolumeReport_protocolIEs__item__id_tab._val = ASN1Set(rv=[dict([('id', 31), ('criticality', 'ignore'), ('Value', _____DataVolumeReport_protocolIEs__item__id_tab_val_Value_0), ('presence', 'optional')]), dict([('id', 72), ('criticality', 'ignore'), ('Value', _____DataVolumeReport_protocolIEs__item__id_tab_val_Value_1), ('presence', 'optional')]), dict([('id', 9), ('criticality', 'ignore'), ('Value', _____DataVolumeReport_protocolIEs__item__id_tab_val_Value_2), ('presence', 'optional')])], rr=[], ev=[], er=[])
     ___DataVolumeReport_protocolIEs__item__id._const_tab = ____DataVolumeReport_protocolIEs__item__id_tab
     ___DataVolumeReport_protocolIEs__item__id._const_tab_at = None
     ___DataVolumeReport_protocolIEs__item__id._const_tab_id = 'id'
@@ -15333,19 +15333,19 @@ class RANAP_PDU_Contents:
     __DataVolumeReport_protocolExtensions__item_ = SEQ(name='_item_', mode=MODE_TYPE, typeref=ASN1RefType(('RANAP-Containers', 'ProtocolExtensionField')))
     ___DataVolumeReport_protocolExtensions__item__id = INT(name='id', mode=MODE_TYPE, tag=(0, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION'), ['id']))
     ____DataVolumeReport_protocolExtensions__item__id_tab = CLASS(name='_tab_RANAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION')))
-    ____DataVolumeReport_protocolExtensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____DataVolumeReport_protocolExtensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___DataVolumeReport_protocolExtensions__item__id._const_tab = ____DataVolumeReport_protocolExtensions__item__id_tab
     ___DataVolumeReport_protocolExtensions__item__id._const_tab_at = None
     ___DataVolumeReport_protocolExtensions__item__id._const_tab_id = 'id'
     ___DataVolumeReport_protocolExtensions__item__criticality = ENUM(name='criticality', mode=MODE_TYPE, tag=(1, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION'), ['criticality']))
     ____DataVolumeReport_protocolExtensions__item__criticality_tab = CLASS(name='_tab_RANAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION')))
-    ____DataVolumeReport_protocolExtensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____DataVolumeReport_protocolExtensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___DataVolumeReport_protocolExtensions__item__criticality._const_tab = ____DataVolumeReport_protocolExtensions__item__criticality_tab
     ___DataVolumeReport_protocolExtensions__item__criticality._const_tab_at = ('..', 'id')
     ___DataVolumeReport_protocolExtensions__item__criticality._const_tab_id = 'criticality'
     ___DataVolumeReport_protocolExtensions__item__extensionValue = OPEN(name='extensionValue', mode=MODE_TYPE, tag=(2, TAG_CONTEXT_SPEC, TAG_EXPLICIT), typeref=ASN1RefClassField(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION'), ['Extension']))
     ____DataVolumeReport_protocolExtensions__item__extensionValue_tab = CLASS(name='_tab_RANAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION')))
-    ____DataVolumeReport_protocolExtensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____DataVolumeReport_protocolExtensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___DataVolumeReport_protocolExtensions__item__extensionValue._const_tab = ____DataVolumeReport_protocolExtensions__item__extensionValue_tab
     ___DataVolumeReport_protocolExtensions__item__extensionValue._const_tab_at = ('..', 'id')
     ___DataVolumeReport_protocolExtensions__item__extensionValue._const_tab_id = 'Extension'
@@ -15381,7 +15381,7 @@ class RANAP_PDU_Contents:
     ___RAB_FailedtoReportList__item___item__id = INT(name='id', mode=MODE_TYPE, tag=(0, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('RANAP-Containers', 'RANAP-PROTOCOL-IES'), ['id']))
     ____RAB_FailedtoReportList__item___item__id_tab = CLASS(name='_tab_RANAP-PROTOCOL-IES', mode=MODE_SET, typeref=ASN1RefType(('RANAP-Containers', 'RANAP-PROTOCOL-IES')))
     _____RAB_FailedtoReportList__item___item__id_tab_val_Value_0 = SEQ(name='Value', mode=MODE_TYPE, typeref=ASN1RefType(('RANAP-PDU-Contents', 'RABs-failed-to-reportItem')))
-    ____RAB_FailedtoReportList__item___item__id_tab._val = ASN1Set(rv=[dict([('id', 71), ('criticality', 'ignore'), ('Value', _____RAB_FailedtoReportList__item___item__id_tab_val_Value_0), ('presence', 'mandatory')])], rr=[], ev=None, er=[])
+    ____RAB_FailedtoReportList__item___item__id_tab._val = ASN1Set(rv=[dict([('id', 71), ('criticality', 'ignore'), ('Value', _____RAB_FailedtoReportList__item___item__id_tab_val_Value_0), ('presence', 'mandatory')])], rr=[], ev=[], er=[])
     ___RAB_FailedtoReportList__item___item__id._const_tab = ____RAB_FailedtoReportList__item___item__id_tab
     ___RAB_FailedtoReportList__item___item__id._const_tab_at = None
     ___RAB_FailedtoReportList__item___item__id._const_tab_id = 'id'
@@ -15417,19 +15417,19 @@ class RANAP_PDU_Contents:
     __RABs_failed_to_reportItem_iE_Extensions__item_ = SEQ(name='_item_', mode=MODE_TYPE, typeref=ASN1RefType(('RANAP-Containers', 'ProtocolExtensionField')))
     ___RABs_failed_to_reportItem_iE_Extensions__item__id = INT(name='id', mode=MODE_TYPE, tag=(0, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION'), ['id']))
     ____RABs_failed_to_reportItem_iE_Extensions__item__id_tab = CLASS(name='_tab_RANAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION')))
-    ____RABs_failed_to_reportItem_iE_Extensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____RABs_failed_to_reportItem_iE_Extensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___RABs_failed_to_reportItem_iE_Extensions__item__id._const_tab = ____RABs_failed_to_reportItem_iE_Extensions__item__id_tab
     ___RABs_failed_to_reportItem_iE_Extensions__item__id._const_tab_at = None
     ___RABs_failed_to_reportItem_iE_Extensions__item__id._const_tab_id = 'id'
     ___RABs_failed_to_reportItem_iE_Extensions__item__criticality = ENUM(name='criticality', mode=MODE_TYPE, tag=(1, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION'), ['criticality']))
     ____RABs_failed_to_reportItem_iE_Extensions__item__criticality_tab = CLASS(name='_tab_RANAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION')))
-    ____RABs_failed_to_reportItem_iE_Extensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____RABs_failed_to_reportItem_iE_Extensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___RABs_failed_to_reportItem_iE_Extensions__item__criticality._const_tab = ____RABs_failed_to_reportItem_iE_Extensions__item__criticality_tab
     ___RABs_failed_to_reportItem_iE_Extensions__item__criticality._const_tab_at = ('..', 'id')
     ___RABs_failed_to_reportItem_iE_Extensions__item__criticality._const_tab_id = 'criticality'
     ___RABs_failed_to_reportItem_iE_Extensions__item__extensionValue = OPEN(name='extensionValue', mode=MODE_TYPE, tag=(2, TAG_CONTEXT_SPEC, TAG_EXPLICIT), typeref=ASN1RefClassField(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION'), ['Extension']))
     ____RABs_failed_to_reportItem_iE_Extensions__item__extensionValue_tab = CLASS(name='_tab_RANAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION')))
-    ____RABs_failed_to_reportItem_iE_Extensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____RABs_failed_to_reportItem_iE_Extensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___RABs_failed_to_reportItem_iE_Extensions__item__extensionValue._const_tab = ____RABs_failed_to_reportItem_iE_Extensions__item__extensionValue_tab
     ___RABs_failed_to_reportItem_iE_Extensions__item__extensionValue._const_tab_at = ('..', 'id')
     ___RABs_failed_to_reportItem_iE_Extensions__item__extensionValue._const_tab_id = 'Extension'
@@ -15461,7 +15461,7 @@ class RANAP_PDU_Contents:
     _____Reset_protocolIEs__item__id_tab_val_Value_0 = CHOICE(name='Value', mode=MODE_TYPE, typeref=ASN1RefType(('RANAP-IEs', 'Cause')))
     _____Reset_protocolIEs__item__id_tab_val_Value_1 = ENUM(name='Value', mode=MODE_TYPE, typeref=ASN1RefType(('RANAP-IEs', 'CN-DomainIndicator')))
     _____Reset_protocolIEs__item__id_tab_val_Value_2 = SEQ(name='Value', mode=MODE_TYPE, typeref=ASN1RefType(('RANAP-IEs', 'GlobalRNC-ID')))
-    ____Reset_protocolIEs__item__id_tab._val = ASN1Set(rv=[dict([('id', 4), ('criticality', 'ignore'), ('Value', _____Reset_protocolIEs__item__id_tab_val_Value_0), ('presence', 'mandatory')]), dict([('id', 3), ('criticality', 'reject'), ('Value', _____Reset_protocolIEs__item__id_tab_val_Value_1), ('presence', 'mandatory')]), dict([('id', 86), ('criticality', 'ignore'), ('Value', _____Reset_protocolIEs__item__id_tab_val_Value_2), ('presence', 'optional')])], rr=[], ev=None, er=[])
+    ____Reset_protocolIEs__item__id_tab._val = ASN1Set(rv=[dict([('id', 4), ('criticality', 'ignore'), ('Value', _____Reset_protocolIEs__item__id_tab_val_Value_0), ('presence', 'mandatory')]), dict([('id', 3), ('criticality', 'reject'), ('Value', _____Reset_protocolIEs__item__id_tab_val_Value_1), ('presence', 'mandatory')]), dict([('id', 86), ('criticality', 'ignore'), ('Value', _____Reset_protocolIEs__item__id_tab_val_Value_2), ('presence', 'optional')])], rr=[], ev=[], er=[])
     ___Reset_protocolIEs__item__id._const_tab = ____Reset_protocolIEs__item__id_tab
     ___Reset_protocolIEs__item__id._const_tab_at = None
     ___Reset_protocolIEs__item__id._const_tab_id = 'id'
@@ -15487,7 +15487,7 @@ class RANAP_PDU_Contents:
     ____Reset_protocolExtensions__item__id_tab = CLASS(name='_tab_RANAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION')))
     _____Reset_protocolExtensions__item__id_tab_val_Extension_0 = SEQ(name='Extension', mode=MODE_TYPE, typeref=ASN1RefType(('RANAP-IEs', 'GlobalCN-ID')))
     _____Reset_protocolExtensions__item__id_tab_val_Extension_1 = INT(name='Extension', mode=MODE_TYPE, typeref=ASN1RefType(('RANAP-IEs', 'ExtendedRNC-ID')))
-    ____Reset_protocolExtensions__item__id_tab._val = ASN1Set(rv=[dict([('id', 96), ('criticality', 'ignore'), ('Extension', _____Reset_protocolExtensions__item__id_tab_val_Extension_0), ('presence', 'optional')]), dict([('id', 171), ('criticality', 'reject'), ('Extension', _____Reset_protocolExtensions__item__id_tab_val_Extension_1), ('presence', 'optional')])], rr=[], ev=None, er=[])
+    ____Reset_protocolExtensions__item__id_tab._val = ASN1Set(rv=[dict([('id', 96), ('criticality', 'ignore'), ('Extension', _____Reset_protocolExtensions__item__id_tab_val_Extension_0), ('presence', 'optional')]), dict([('id', 171), ('criticality', 'reject'), ('Extension', _____Reset_protocolExtensions__item__id_tab_val_Extension_1), ('presence', 'optional')])], rr=[], ev=[], er=[])
     ___Reset_protocolExtensions__item__id._const_tab = ____Reset_protocolExtensions__item__id_tab
     ___Reset_protocolExtensions__item__id._const_tab_at = None
     ___Reset_protocolExtensions__item__id._const_tab_id = 'id'
@@ -15535,7 +15535,7 @@ class RANAP_PDU_Contents:
     _____ResetAcknowledge_protocolIEs__item__id_tab_val_Value_0 = ENUM(name='Value', mode=MODE_TYPE, typeref=ASN1RefType(('RANAP-IEs', 'CN-DomainIndicator')))
     _____ResetAcknowledge_protocolIEs__item__id_tab_val_Value_1 = SEQ(name='Value', mode=MODE_TYPE, typeref=ASN1RefType(('RANAP-IEs', 'CriticalityDiagnostics')))
     _____ResetAcknowledge_protocolIEs__item__id_tab_val_Value_2 = SEQ(name='Value', mode=MODE_TYPE, typeref=ASN1RefType(('RANAP-IEs', 'GlobalRNC-ID')))
-    ____ResetAcknowledge_protocolIEs__item__id_tab._val = ASN1Set(rv=[dict([('id', 3), ('criticality', 'reject'), ('Value', _____ResetAcknowledge_protocolIEs__item__id_tab_val_Value_0), ('presence', 'mandatory')]), dict([('id', 9), ('criticality', 'ignore'), ('Value', _____ResetAcknowledge_protocolIEs__item__id_tab_val_Value_1), ('presence', 'optional')]), dict([('id', 86), ('criticality', 'ignore'), ('Value', _____ResetAcknowledge_protocolIEs__item__id_tab_val_Value_2), ('presence', 'optional')])], rr=[], ev=None, er=[])
+    ____ResetAcknowledge_protocolIEs__item__id_tab._val = ASN1Set(rv=[dict([('id', 3), ('criticality', 'reject'), ('Value', _____ResetAcknowledge_protocolIEs__item__id_tab_val_Value_0), ('presence', 'mandatory')]), dict([('id', 9), ('criticality', 'ignore'), ('Value', _____ResetAcknowledge_protocolIEs__item__id_tab_val_Value_1), ('presence', 'optional')]), dict([('id', 86), ('criticality', 'ignore'), ('Value', _____ResetAcknowledge_protocolIEs__item__id_tab_val_Value_2), ('presence', 'optional')])], rr=[], ev=[], er=[])
     ___ResetAcknowledge_protocolIEs__item__id._const_tab = ____ResetAcknowledge_protocolIEs__item__id_tab
     ___ResetAcknowledge_protocolIEs__item__id._const_tab_at = None
     ___ResetAcknowledge_protocolIEs__item__id._const_tab_id = 'id'
@@ -15561,7 +15561,7 @@ class RANAP_PDU_Contents:
     ____ResetAcknowledge_protocolExtensions__item__id_tab = CLASS(name='_tab_RANAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION')))
     _____ResetAcknowledge_protocolExtensions__item__id_tab_val_Extension_0 = SEQ(name='Extension', mode=MODE_TYPE, typeref=ASN1RefType(('RANAP-IEs', 'GlobalCN-ID')))
     _____ResetAcknowledge_protocolExtensions__item__id_tab_val_Extension_1 = INT(name='Extension', mode=MODE_TYPE, typeref=ASN1RefType(('RANAP-IEs', 'ExtendedRNC-ID')))
-    ____ResetAcknowledge_protocolExtensions__item__id_tab._val = ASN1Set(rv=[dict([('id', 96), ('criticality', 'ignore'), ('Extension', _____ResetAcknowledge_protocolExtensions__item__id_tab_val_Extension_0), ('presence', 'optional')]), dict([('id', 171), ('criticality', 'reject'), ('Extension', _____ResetAcknowledge_protocolExtensions__item__id_tab_val_Extension_1), ('presence', 'optional')])], rr=[], ev=None, er=[])
+    ____ResetAcknowledge_protocolExtensions__item__id_tab._val = ASN1Set(rv=[dict([('id', 96), ('criticality', 'ignore'), ('Extension', _____ResetAcknowledge_protocolExtensions__item__id_tab_val_Extension_0), ('presence', 'optional')]), dict([('id', 171), ('criticality', 'reject'), ('Extension', _____ResetAcknowledge_protocolExtensions__item__id_tab_val_Extension_1), ('presence', 'optional')])], rr=[], ev=[], er=[])
     ___ResetAcknowledge_protocolExtensions__item__id._const_tab = ____ResetAcknowledge_protocolExtensions__item__id_tab
     ___ResetAcknowledge_protocolExtensions__item__id._const_tab_at = None
     ___ResetAcknowledge_protocolExtensions__item__id._const_tab_id = 'id'
@@ -15610,7 +15610,7 @@ class RANAP_PDU_Contents:
     _____ResetResource_protocolIEs__item__id_tab_val_Value_1 = CHOICE(name='Value', mode=MODE_TYPE, typeref=ASN1RefType(('RANAP-IEs', 'Cause')))
     _____ResetResource_protocolIEs__item__id_tab_val_Value_2 = SEQ_OF(name='Value', mode=MODE_TYPE, typeref=ASN1RefType(('RANAP-PDU-Contents', 'ResetResourceList')))
     _____ResetResource_protocolIEs__item__id_tab_val_Value_3 = SEQ(name='Value', mode=MODE_TYPE, typeref=ASN1RefType(('RANAP-IEs', 'GlobalRNC-ID')))
-    ____ResetResource_protocolIEs__item__id_tab._val = ASN1Set(rv=[dict([('id', 3), ('criticality', 'reject'), ('Value', _____ResetResource_protocolIEs__item__id_tab_val_Value_0), ('presence', 'mandatory')]), dict([('id', 4), ('criticality', 'ignore'), ('Value', _____ResetResource_protocolIEs__item__id_tab_val_Value_1), ('presence', 'mandatory')]), dict([('id', 77), ('criticality', 'ignore'), ('Value', _____ResetResource_protocolIEs__item__id_tab_val_Value_2), ('presence', 'mandatory')]), dict([('id', 86), ('criticality', 'ignore'), ('Value', _____ResetResource_protocolIEs__item__id_tab_val_Value_3), ('presence', 'optional')])], rr=[], ev=None, er=[])
+    ____ResetResource_protocolIEs__item__id_tab._val = ASN1Set(rv=[dict([('id', 3), ('criticality', 'reject'), ('Value', _____ResetResource_protocolIEs__item__id_tab_val_Value_0), ('presence', 'mandatory')]), dict([('id', 4), ('criticality', 'ignore'), ('Value', _____ResetResource_protocolIEs__item__id_tab_val_Value_1), ('presence', 'mandatory')]), dict([('id', 77), ('criticality', 'ignore'), ('Value', _____ResetResource_protocolIEs__item__id_tab_val_Value_2), ('presence', 'mandatory')]), dict([('id', 86), ('criticality', 'ignore'), ('Value', _____ResetResource_protocolIEs__item__id_tab_val_Value_3), ('presence', 'optional')])], rr=[], ev=[], er=[])
     ___ResetResource_protocolIEs__item__id._const_tab = ____ResetResource_protocolIEs__item__id_tab
     ___ResetResource_protocolIEs__item__id._const_tab_at = None
     ___ResetResource_protocolIEs__item__id._const_tab_id = 'id'
@@ -15636,7 +15636,7 @@ class RANAP_PDU_Contents:
     ____ResetResource_protocolExtensions__item__id_tab = CLASS(name='_tab_RANAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION')))
     _____ResetResource_protocolExtensions__item__id_tab_val_Extension_0 = SEQ(name='Extension', mode=MODE_TYPE, typeref=ASN1RefType(('RANAP-IEs', 'GlobalCN-ID')))
     _____ResetResource_protocolExtensions__item__id_tab_val_Extension_1 = INT(name='Extension', mode=MODE_TYPE, typeref=ASN1RefType(('RANAP-IEs', 'ExtendedRNC-ID')))
-    ____ResetResource_protocolExtensions__item__id_tab._val = ASN1Set(rv=[dict([('id', 96), ('criticality', 'ignore'), ('Extension', _____ResetResource_protocolExtensions__item__id_tab_val_Extension_0), ('presence', 'optional')]), dict([('id', 171), ('criticality', 'reject'), ('Extension', _____ResetResource_protocolExtensions__item__id_tab_val_Extension_1), ('presence', 'optional')])], rr=[], ev=None, er=[])
+    ____ResetResource_protocolExtensions__item__id_tab._val = ASN1Set(rv=[dict([('id', 96), ('criticality', 'ignore'), ('Extension', _____ResetResource_protocolExtensions__item__id_tab_val_Extension_0), ('presence', 'optional')]), dict([('id', 171), ('criticality', 'reject'), ('Extension', _____ResetResource_protocolExtensions__item__id_tab_val_Extension_1), ('presence', 'optional')])], rr=[], ev=[], er=[])
     ___ResetResource_protocolExtensions__item__id._const_tab = ____ResetResource_protocolExtensions__item__id_tab
     ___ResetResource_protocolExtensions__item__id._const_tab_at = None
     ___ResetResource_protocolExtensions__item__id._const_tab_id = 'id'
@@ -15677,7 +15677,7 @@ class RANAP_PDU_Contents:
     ___ResetResourceList__item___item__id = INT(name='id', mode=MODE_TYPE, tag=(0, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('RANAP-Containers', 'RANAP-PROTOCOL-IES'), ['id']))
     ____ResetResourceList__item___item__id_tab = CLASS(name='_tab_RANAP-PROTOCOL-IES', mode=MODE_SET, typeref=ASN1RefType(('RANAP-Containers', 'RANAP-PROTOCOL-IES')))
     _____ResetResourceList__item___item__id_tab_val_Value_0 = SEQ(name='Value', mode=MODE_TYPE, typeref=ASN1RefType(('RANAP-PDU-Contents', 'ResetResourceItem')))
-    ____ResetResourceList__item___item__id_tab._val = ASN1Set(rv=[dict([('id', 78), ('criticality', 'reject'), ('Value', _____ResetResourceList__item___item__id_tab_val_Value_0), ('presence', 'mandatory')])], rr=[], ev=None, er=[])
+    ____ResetResourceList__item___item__id_tab._val = ASN1Set(rv=[dict([('id', 78), ('criticality', 'reject'), ('Value', _____ResetResourceList__item___item__id_tab_val_Value_0), ('presence', 'mandatory')])], rr=[], ev=[], er=[])
     ___ResetResourceList__item___item__id._const_tab = ____ResetResourceList__item___item__id_tab
     ___ResetResourceList__item___item__id._const_tab_at = None
     ___ResetResourceList__item___item__id._const_tab_id = 'id'
@@ -15713,7 +15713,7 @@ class RANAP_PDU_Contents:
     ___ResetResourceItem_iE_Extensions__item__id = INT(name='id', mode=MODE_TYPE, tag=(0, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION'), ['id']))
     ____ResetResourceItem_iE_Extensions__item__id_tab = CLASS(name='_tab_RANAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION')))
     _____ResetResourceItem_iE_Extensions__item__id_tab_val_Extension_0 = BIT_STR(name='Extension', mode=MODE_TYPE, typeref=ASN1RefType(('RANAP-IEs', 'IuSignallingConnectionIdentifier')))
-    ____ResetResourceItem_iE_Extensions__item__id_tab._val = ASN1Set(rv=[dict([('id', 282), ('criticality', 'reject'), ('Extension', _____ResetResourceItem_iE_Extensions__item__id_tab_val_Extension_0), ('presence', 'optional')])], rr=[], ev=None, er=[])
+    ____ResetResourceItem_iE_Extensions__item__id_tab._val = ASN1Set(rv=[dict([('id', 282), ('criticality', 'reject'), ('Extension', _____ResetResourceItem_iE_Extensions__item__id_tab_val_Extension_0), ('presence', 'optional')])], rr=[], ev=[], er=[])
     ___ResetResourceItem_iE_Extensions__item__id._const_tab = ____ResetResourceItem_iE_Extensions__item__id_tab
     ___ResetResourceItem_iE_Extensions__item__id._const_tab_at = None
     ___ResetResourceItem_iE_Extensions__item__id._const_tab_id = 'id'
@@ -15760,7 +15760,7 @@ class RANAP_PDU_Contents:
     _____ResetResourceAcknowledge_protocolIEs__item__id_tab_val_Value_1 = SEQ_OF(name='Value', mode=MODE_TYPE, typeref=ASN1RefType(('RANAP-PDU-Contents', 'ResetResourceAckList')))
     _____ResetResourceAcknowledge_protocolIEs__item__id_tab_val_Value_2 = SEQ(name='Value', mode=MODE_TYPE, typeref=ASN1RefType(('RANAP-IEs', 'GlobalRNC-ID')))
     _____ResetResourceAcknowledge_protocolIEs__item__id_tab_val_Value_3 = SEQ(name='Value', mode=MODE_TYPE, typeref=ASN1RefType(('RANAP-IEs', 'CriticalityDiagnostics')))
-    ____ResetResourceAcknowledge_protocolIEs__item__id_tab._val = ASN1Set(rv=[dict([('id', 3), ('criticality', 'reject'), ('Value', _____ResetResourceAcknowledge_protocolIEs__item__id_tab_val_Value_0), ('presence', 'mandatory')]), dict([('id', 77), ('criticality', 'ignore'), ('Value', _____ResetResourceAcknowledge_protocolIEs__item__id_tab_val_Value_1), ('presence', 'mandatory')]), dict([('id', 86), ('criticality', 'ignore'), ('Value', _____ResetResourceAcknowledge_protocolIEs__item__id_tab_val_Value_2), ('presence', 'optional')]), dict([('id', 9), ('criticality', 'ignore'), ('Value', _____ResetResourceAcknowledge_protocolIEs__item__id_tab_val_Value_3), ('presence', 'optional')])], rr=[], ev=None, er=[])
+    ____ResetResourceAcknowledge_protocolIEs__item__id_tab._val = ASN1Set(rv=[dict([('id', 3), ('criticality', 'reject'), ('Value', _____ResetResourceAcknowledge_protocolIEs__item__id_tab_val_Value_0), ('presence', 'mandatory')]), dict([('id', 77), ('criticality', 'ignore'), ('Value', _____ResetResourceAcknowledge_protocolIEs__item__id_tab_val_Value_1), ('presence', 'mandatory')]), dict([('id', 86), ('criticality', 'ignore'), ('Value', _____ResetResourceAcknowledge_protocolIEs__item__id_tab_val_Value_2), ('presence', 'optional')]), dict([('id', 9), ('criticality', 'ignore'), ('Value', _____ResetResourceAcknowledge_protocolIEs__item__id_tab_val_Value_3), ('presence', 'optional')])], rr=[], ev=[], er=[])
     ___ResetResourceAcknowledge_protocolIEs__item__id._const_tab = ____ResetResourceAcknowledge_protocolIEs__item__id_tab
     ___ResetResourceAcknowledge_protocolIEs__item__id._const_tab_at = None
     ___ResetResourceAcknowledge_protocolIEs__item__id._const_tab_id = 'id'
@@ -15786,7 +15786,7 @@ class RANAP_PDU_Contents:
     ____ResetResourceAcknowledge_protocolExtensions__item__id_tab = CLASS(name='_tab_RANAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION')))
     _____ResetResourceAcknowledge_protocolExtensions__item__id_tab_val_Extension_0 = SEQ(name='Extension', mode=MODE_TYPE, typeref=ASN1RefType(('RANAP-IEs', 'GlobalCN-ID')))
     _____ResetResourceAcknowledge_protocolExtensions__item__id_tab_val_Extension_1 = INT(name='Extension', mode=MODE_TYPE, typeref=ASN1RefType(('RANAP-IEs', 'ExtendedRNC-ID')))
-    ____ResetResourceAcknowledge_protocolExtensions__item__id_tab._val = ASN1Set(rv=[dict([('id', 96), ('criticality', 'ignore'), ('Extension', _____ResetResourceAcknowledge_protocolExtensions__item__id_tab_val_Extension_0), ('presence', 'optional')]), dict([('id', 171), ('criticality', 'reject'), ('Extension', _____ResetResourceAcknowledge_protocolExtensions__item__id_tab_val_Extension_1), ('presence', 'optional')])], rr=[], ev=None, er=[])
+    ____ResetResourceAcknowledge_protocolExtensions__item__id_tab._val = ASN1Set(rv=[dict([('id', 96), ('criticality', 'ignore'), ('Extension', _____ResetResourceAcknowledge_protocolExtensions__item__id_tab_val_Extension_0), ('presence', 'optional')]), dict([('id', 171), ('criticality', 'reject'), ('Extension', _____ResetResourceAcknowledge_protocolExtensions__item__id_tab_val_Extension_1), ('presence', 'optional')])], rr=[], ev=[], er=[])
     ___ResetResourceAcknowledge_protocolExtensions__item__id._const_tab = ____ResetResourceAcknowledge_protocolExtensions__item__id_tab
     ___ResetResourceAcknowledge_protocolExtensions__item__id._const_tab_at = None
     ___ResetResourceAcknowledge_protocolExtensions__item__id._const_tab_id = 'id'
@@ -15827,7 +15827,7 @@ class RANAP_PDU_Contents:
     ___ResetResourceAckList__item___item__id = INT(name='id', mode=MODE_TYPE, tag=(0, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('RANAP-Containers', 'RANAP-PROTOCOL-IES'), ['id']))
     ____ResetResourceAckList__item___item__id_tab = CLASS(name='_tab_RANAP-PROTOCOL-IES', mode=MODE_SET, typeref=ASN1RefType(('RANAP-Containers', 'RANAP-PROTOCOL-IES')))
     _____ResetResourceAckList__item___item__id_tab_val_Value_0 = SEQ(name='Value', mode=MODE_TYPE, typeref=ASN1RefType(('RANAP-PDU-Contents', 'ResetResourceAckItem')))
-    ____ResetResourceAckList__item___item__id_tab._val = ASN1Set(rv=[dict([('id', 78), ('criticality', 'reject'), ('Value', _____ResetResourceAckList__item___item__id_tab_val_Value_0), ('presence', 'mandatory')])], rr=[], ev=None, er=[])
+    ____ResetResourceAckList__item___item__id_tab._val = ASN1Set(rv=[dict([('id', 78), ('criticality', 'reject'), ('Value', _____ResetResourceAckList__item___item__id_tab_val_Value_0), ('presence', 'mandatory')])], rr=[], ev=[], er=[])
     ___ResetResourceAckList__item___item__id._const_tab = ____ResetResourceAckList__item___item__id_tab
     ___ResetResourceAckList__item___item__id._const_tab_at = None
     ___ResetResourceAckList__item___item__id._const_tab_id = 'id'
@@ -15863,7 +15863,7 @@ class RANAP_PDU_Contents:
     ___ResetResourceAckItem_iE_Extensions__item__id = INT(name='id', mode=MODE_TYPE, tag=(0, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION'), ['id']))
     ____ResetResourceAckItem_iE_Extensions__item__id_tab = CLASS(name='_tab_RANAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION')))
     _____ResetResourceAckItem_iE_Extensions__item__id_tab_val_Extension_0 = BIT_STR(name='Extension', mode=MODE_TYPE, typeref=ASN1RefType(('RANAP-IEs', 'IuSignallingConnectionIdentifier')))
-    ____ResetResourceAckItem_iE_Extensions__item__id_tab._val = ASN1Set(rv=[dict([('id', 282), ('criticality', 'ignore'), ('Extension', _____ResetResourceAckItem_iE_Extensions__item__id_tab_val_Extension_0), ('presence', 'optional')])], rr=[], ev=None, er=[])
+    ____ResetResourceAckItem_iE_Extensions__item__id_tab._val = ASN1Set(rv=[dict([('id', 282), ('criticality', 'ignore'), ('Extension', _____ResetResourceAckItem_iE_Extensions__item__id_tab_val_Extension_0), ('presence', 'optional')])], rr=[], ev=[], er=[])
     ___ResetResourceAckItem_iE_Extensions__item__id._const_tab = ____ResetResourceAckItem_iE_Extensions__item__id_tab
     ___ResetResourceAckItem_iE_Extensions__item__id._const_tab_at = None
     ___ResetResourceAckItem_iE_Extensions__item__id._const_tab_id = 'id'
@@ -15907,7 +15907,7 @@ class RANAP_PDU_Contents:
     ___RAB_ReleaseRequest_protocolIEs__item__id = INT(name='id', mode=MODE_TYPE, tag=(0, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('RANAP-Containers', 'RANAP-PROTOCOL-IES'), ['id']))
     ____RAB_ReleaseRequest_protocolIEs__item__id_tab = CLASS(name='_tab_RANAP-PROTOCOL-IES', mode=MODE_SET, typeref=ASN1RefType(('RANAP-Containers', 'RANAP-PROTOCOL-IES')))
     _____RAB_ReleaseRequest_protocolIEs__item__id_tab_val_Value_0 = SEQ_OF(name='Value', mode=MODE_TYPE, typeref=ASN1RefType(('RANAP-PDU-Contents', 'RAB-ReleaseList')))
-    ____RAB_ReleaseRequest_protocolIEs__item__id_tab._val = ASN1Set(rv=[dict([('id', 41), ('criticality', 'ignore'), ('Value', _____RAB_ReleaseRequest_protocolIEs__item__id_tab_val_Value_0), ('presence', 'mandatory')])], rr=[], ev=None, er=[])
+    ____RAB_ReleaseRequest_protocolIEs__item__id_tab._val = ASN1Set(rv=[dict([('id', 41), ('criticality', 'ignore'), ('Value', _____RAB_ReleaseRequest_protocolIEs__item__id_tab_val_Value_0), ('presence', 'mandatory')])], rr=[], ev=[], er=[])
     ___RAB_ReleaseRequest_protocolIEs__item__id._const_tab = ____RAB_ReleaseRequest_protocolIEs__item__id_tab
     ___RAB_ReleaseRequest_protocolIEs__item__id._const_tab_at = None
     ___RAB_ReleaseRequest_protocolIEs__item__id._const_tab_id = 'id'
@@ -15931,19 +15931,19 @@ class RANAP_PDU_Contents:
     __RAB_ReleaseRequest_protocolExtensions__item_ = SEQ(name='_item_', mode=MODE_TYPE, typeref=ASN1RefType(('RANAP-Containers', 'ProtocolExtensionField')))
     ___RAB_ReleaseRequest_protocolExtensions__item__id = INT(name='id', mode=MODE_TYPE, tag=(0, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION'), ['id']))
     ____RAB_ReleaseRequest_protocolExtensions__item__id_tab = CLASS(name='_tab_RANAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION')))
-    ____RAB_ReleaseRequest_protocolExtensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____RAB_ReleaseRequest_protocolExtensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___RAB_ReleaseRequest_protocolExtensions__item__id._const_tab = ____RAB_ReleaseRequest_protocolExtensions__item__id_tab
     ___RAB_ReleaseRequest_protocolExtensions__item__id._const_tab_at = None
     ___RAB_ReleaseRequest_protocolExtensions__item__id._const_tab_id = 'id'
     ___RAB_ReleaseRequest_protocolExtensions__item__criticality = ENUM(name='criticality', mode=MODE_TYPE, tag=(1, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION'), ['criticality']))
     ____RAB_ReleaseRequest_protocolExtensions__item__criticality_tab = CLASS(name='_tab_RANAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION')))
-    ____RAB_ReleaseRequest_protocolExtensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____RAB_ReleaseRequest_protocolExtensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___RAB_ReleaseRequest_protocolExtensions__item__criticality._const_tab = ____RAB_ReleaseRequest_protocolExtensions__item__criticality_tab
     ___RAB_ReleaseRequest_protocolExtensions__item__criticality._const_tab_at = ('..', 'id')
     ___RAB_ReleaseRequest_protocolExtensions__item__criticality._const_tab_id = 'criticality'
     ___RAB_ReleaseRequest_protocolExtensions__item__extensionValue = OPEN(name='extensionValue', mode=MODE_TYPE, tag=(2, TAG_CONTEXT_SPEC, TAG_EXPLICIT), typeref=ASN1RefClassField(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION'), ['Extension']))
     ____RAB_ReleaseRequest_protocolExtensions__item__extensionValue_tab = CLASS(name='_tab_RANAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION')))
-    ____RAB_ReleaseRequest_protocolExtensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____RAB_ReleaseRequest_protocolExtensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___RAB_ReleaseRequest_protocolExtensions__item__extensionValue._const_tab = ____RAB_ReleaseRequest_protocolExtensions__item__extensionValue_tab
     ___RAB_ReleaseRequest_protocolExtensions__item__extensionValue._const_tab_at = ('..', 'id')
     ___RAB_ReleaseRequest_protocolExtensions__item__extensionValue._const_tab_id = 'Extension'
@@ -15973,7 +15973,7 @@ class RANAP_PDU_Contents:
     ___RAB_ReleaseList__item___item__id = INT(name='id', mode=MODE_TYPE, tag=(0, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('RANAP-Containers', 'RANAP-PROTOCOL-IES'), ['id']))
     ____RAB_ReleaseList__item___item__id_tab = CLASS(name='_tab_RANAP-PROTOCOL-IES', mode=MODE_SET, typeref=ASN1RefType(('RANAP-Containers', 'RANAP-PROTOCOL-IES')))
     _____RAB_ReleaseList__item___item__id_tab_val_Value_0 = SEQ(name='Value', mode=MODE_TYPE, typeref=ASN1RefType(('RANAP-PDU-Contents', 'RAB-ReleaseItem')))
-    ____RAB_ReleaseList__item___item__id_tab._val = ASN1Set(rv=[dict([('id', 40), ('criticality', 'ignore'), ('Value', _____RAB_ReleaseList__item___item__id_tab_val_Value_0), ('presence', 'mandatory')])], rr=[], ev=None, er=[])
+    ____RAB_ReleaseList__item___item__id_tab._val = ASN1Set(rv=[dict([('id', 40), ('criticality', 'ignore'), ('Value', _____RAB_ReleaseList__item___item__id_tab_val_Value_0), ('presence', 'mandatory')])], rr=[], ev=[], er=[])
     ___RAB_ReleaseList__item___item__id._const_tab = ____RAB_ReleaseList__item___item__id_tab
     ___RAB_ReleaseList__item___item__id._const_tab_at = None
     ___RAB_ReleaseList__item___item__id._const_tab_id = 'id'
@@ -16009,19 +16009,19 @@ class RANAP_PDU_Contents:
     __RAB_ReleaseItem_iE_Extensions__item_ = SEQ(name='_item_', mode=MODE_TYPE, typeref=ASN1RefType(('RANAP-Containers', 'ProtocolExtensionField')))
     ___RAB_ReleaseItem_iE_Extensions__item__id = INT(name='id', mode=MODE_TYPE, tag=(0, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION'), ['id']))
     ____RAB_ReleaseItem_iE_Extensions__item__id_tab = CLASS(name='_tab_RANAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION')))
-    ____RAB_ReleaseItem_iE_Extensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____RAB_ReleaseItem_iE_Extensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___RAB_ReleaseItem_iE_Extensions__item__id._const_tab = ____RAB_ReleaseItem_iE_Extensions__item__id_tab
     ___RAB_ReleaseItem_iE_Extensions__item__id._const_tab_at = None
     ___RAB_ReleaseItem_iE_Extensions__item__id._const_tab_id = 'id'
     ___RAB_ReleaseItem_iE_Extensions__item__criticality = ENUM(name='criticality', mode=MODE_TYPE, tag=(1, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION'), ['criticality']))
     ____RAB_ReleaseItem_iE_Extensions__item__criticality_tab = CLASS(name='_tab_RANAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION')))
-    ____RAB_ReleaseItem_iE_Extensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____RAB_ReleaseItem_iE_Extensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___RAB_ReleaseItem_iE_Extensions__item__criticality._const_tab = ____RAB_ReleaseItem_iE_Extensions__item__criticality_tab
     ___RAB_ReleaseItem_iE_Extensions__item__criticality._const_tab_at = ('..', 'id')
     ___RAB_ReleaseItem_iE_Extensions__item__criticality._const_tab_id = 'criticality'
     ___RAB_ReleaseItem_iE_Extensions__item__extensionValue = OPEN(name='extensionValue', mode=MODE_TYPE, tag=(2, TAG_CONTEXT_SPEC, TAG_EXPLICIT), typeref=ASN1RefClassField(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION'), ['Extension']))
     ____RAB_ReleaseItem_iE_Extensions__item__extensionValue_tab = CLASS(name='_tab_RANAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION')))
-    ____RAB_ReleaseItem_iE_Extensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____RAB_ReleaseItem_iE_Extensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___RAB_ReleaseItem_iE_Extensions__item__extensionValue._const_tab = ____RAB_ReleaseItem_iE_Extensions__item__extensionValue_tab
     ___RAB_ReleaseItem_iE_Extensions__item__extensionValue._const_tab_at = ('..', 'id')
     ___RAB_ReleaseItem_iE_Extensions__item__extensionValue._const_tab_id = 'Extension'
@@ -16055,7 +16055,7 @@ class RANAP_PDU_Contents:
     ___Iu_ReleaseRequest_protocolIEs__item__id = INT(name='id', mode=MODE_TYPE, tag=(0, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('RANAP-Containers', 'RANAP-PROTOCOL-IES'), ['id']))
     ____Iu_ReleaseRequest_protocolIEs__item__id_tab = CLASS(name='_tab_RANAP-PROTOCOL-IES', mode=MODE_SET, typeref=ASN1RefType(('RANAP-Containers', 'RANAP-PROTOCOL-IES')))
     _____Iu_ReleaseRequest_protocolIEs__item__id_tab_val_Value_0 = CHOICE(name='Value', mode=MODE_TYPE, typeref=ASN1RefType(('RANAP-IEs', 'Cause')))
-    ____Iu_ReleaseRequest_protocolIEs__item__id_tab._val = ASN1Set(rv=[dict([('id', 4), ('criticality', 'ignore'), ('Value', _____Iu_ReleaseRequest_protocolIEs__item__id_tab_val_Value_0), ('presence', 'mandatory')])], rr=[], ev=None, er=[])
+    ____Iu_ReleaseRequest_protocolIEs__item__id_tab._val = ASN1Set(rv=[dict([('id', 4), ('criticality', 'ignore'), ('Value', _____Iu_ReleaseRequest_protocolIEs__item__id_tab_val_Value_0), ('presence', 'mandatory')])], rr=[], ev=[], er=[])
     ___Iu_ReleaseRequest_protocolIEs__item__id._const_tab = ____Iu_ReleaseRequest_protocolIEs__item__id_tab
     ___Iu_ReleaseRequest_protocolIEs__item__id._const_tab_at = None
     ___Iu_ReleaseRequest_protocolIEs__item__id._const_tab_id = 'id'
@@ -16079,19 +16079,19 @@ class RANAP_PDU_Contents:
     __Iu_ReleaseRequest_protocolExtensions__item_ = SEQ(name='_item_', mode=MODE_TYPE, typeref=ASN1RefType(('RANAP-Containers', 'ProtocolExtensionField')))
     ___Iu_ReleaseRequest_protocolExtensions__item__id = INT(name='id', mode=MODE_TYPE, tag=(0, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION'), ['id']))
     ____Iu_ReleaseRequest_protocolExtensions__item__id_tab = CLASS(name='_tab_RANAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION')))
-    ____Iu_ReleaseRequest_protocolExtensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____Iu_ReleaseRequest_protocolExtensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___Iu_ReleaseRequest_protocolExtensions__item__id._const_tab = ____Iu_ReleaseRequest_protocolExtensions__item__id_tab
     ___Iu_ReleaseRequest_protocolExtensions__item__id._const_tab_at = None
     ___Iu_ReleaseRequest_protocolExtensions__item__id._const_tab_id = 'id'
     ___Iu_ReleaseRequest_protocolExtensions__item__criticality = ENUM(name='criticality', mode=MODE_TYPE, tag=(1, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION'), ['criticality']))
     ____Iu_ReleaseRequest_protocolExtensions__item__criticality_tab = CLASS(name='_tab_RANAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION')))
-    ____Iu_ReleaseRequest_protocolExtensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____Iu_ReleaseRequest_protocolExtensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___Iu_ReleaseRequest_protocolExtensions__item__criticality._const_tab = ____Iu_ReleaseRequest_protocolExtensions__item__criticality_tab
     ___Iu_ReleaseRequest_protocolExtensions__item__criticality._const_tab_at = ('..', 'id')
     ___Iu_ReleaseRequest_protocolExtensions__item__criticality._const_tab_id = 'criticality'
     ___Iu_ReleaseRequest_protocolExtensions__item__extensionValue = OPEN(name='extensionValue', mode=MODE_TYPE, tag=(2, TAG_CONTEXT_SPEC, TAG_EXPLICIT), typeref=ASN1RefClassField(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION'), ['Extension']))
     ____Iu_ReleaseRequest_protocolExtensions__item__extensionValue_tab = CLASS(name='_tab_RANAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION')))
-    ____Iu_ReleaseRequest_protocolExtensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____Iu_ReleaseRequest_protocolExtensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___Iu_ReleaseRequest_protocolExtensions__item__extensionValue._const_tab = ____Iu_ReleaseRequest_protocolExtensions__item__extensionValue_tab
     ___Iu_ReleaseRequest_protocolExtensions__item__extensionValue._const_tab_at = ('..', 'id')
     ___Iu_ReleaseRequest_protocolExtensions__item__extensionValue._const_tab_id = 'Extension'
@@ -16124,19 +16124,19 @@ class RANAP_PDU_Contents:
     __RelocationDetect_protocolIEs__item_ = SEQ(name='_item_', mode=MODE_TYPE, typeref=ASN1RefType(('RANAP-Containers', 'ProtocolIE-Field')))
     ___RelocationDetect_protocolIEs__item__id = INT(name='id', mode=MODE_TYPE, tag=(0, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('RANAP-Containers', 'RANAP-PROTOCOL-IES'), ['id']))
     ____RelocationDetect_protocolIEs__item__id_tab = CLASS(name='_tab_RANAP-PROTOCOL-IES', mode=MODE_SET, typeref=ASN1RefType(('RANAP-Containers', 'RANAP-PROTOCOL-IES')))
-    ____RelocationDetect_protocolIEs__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____RelocationDetect_protocolIEs__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___RelocationDetect_protocolIEs__item__id._const_tab = ____RelocationDetect_protocolIEs__item__id_tab
     ___RelocationDetect_protocolIEs__item__id._const_tab_at = None
     ___RelocationDetect_protocolIEs__item__id._const_tab_id = 'id'
     ___RelocationDetect_protocolIEs__item__criticality = ENUM(name='criticality', mode=MODE_TYPE, tag=(1, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('RANAP-Containers', 'RANAP-PROTOCOL-IES'), ['criticality']))
     ____RelocationDetect_protocolIEs__item__criticality_tab = CLASS(name='_tab_RANAP-PROTOCOL-IES', mode=MODE_SET, typeref=ASN1RefType(('RANAP-Containers', 'RANAP-PROTOCOL-IES')))
-    ____RelocationDetect_protocolIEs__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____RelocationDetect_protocolIEs__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___RelocationDetect_protocolIEs__item__criticality._const_tab = ____RelocationDetect_protocolIEs__item__criticality_tab
     ___RelocationDetect_protocolIEs__item__criticality._const_tab_at = ('..', 'id')
     ___RelocationDetect_protocolIEs__item__criticality._const_tab_id = 'criticality'
     ___RelocationDetect_protocolIEs__item__value = OPEN(name='value', mode=MODE_TYPE, tag=(2, TAG_CONTEXT_SPEC, TAG_EXPLICIT), typeref=ASN1RefClassField(('RANAP-Containers', 'RANAP-PROTOCOL-IES'), ['Value']))
     ____RelocationDetect_protocolIEs__item__value_tab = CLASS(name='_tab_RANAP-PROTOCOL-IES', mode=MODE_SET, typeref=ASN1RefType(('RANAP-Containers', 'RANAP-PROTOCOL-IES')))
-    ____RelocationDetect_protocolIEs__item__value_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____RelocationDetect_protocolIEs__item__value_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___RelocationDetect_protocolIEs__item__value._const_tab = ____RelocationDetect_protocolIEs__item__value_tab
     ___RelocationDetect_protocolIEs__item__value._const_tab_at = ('..', 'id')
     ___RelocationDetect_protocolIEs__item__value._const_tab_id = 'Value'
@@ -16152,19 +16152,19 @@ class RANAP_PDU_Contents:
     __RelocationDetect_protocolExtensions__item_ = SEQ(name='_item_', mode=MODE_TYPE, typeref=ASN1RefType(('RANAP-Containers', 'ProtocolExtensionField')))
     ___RelocationDetect_protocolExtensions__item__id = INT(name='id', mode=MODE_TYPE, tag=(0, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION'), ['id']))
     ____RelocationDetect_protocolExtensions__item__id_tab = CLASS(name='_tab_RANAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION')))
-    ____RelocationDetect_protocolExtensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____RelocationDetect_protocolExtensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___RelocationDetect_protocolExtensions__item__id._const_tab = ____RelocationDetect_protocolExtensions__item__id_tab
     ___RelocationDetect_protocolExtensions__item__id._const_tab_at = None
     ___RelocationDetect_protocolExtensions__item__id._const_tab_id = 'id'
     ___RelocationDetect_protocolExtensions__item__criticality = ENUM(name='criticality', mode=MODE_TYPE, tag=(1, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION'), ['criticality']))
     ____RelocationDetect_protocolExtensions__item__criticality_tab = CLASS(name='_tab_RANAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION')))
-    ____RelocationDetect_protocolExtensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____RelocationDetect_protocolExtensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___RelocationDetect_protocolExtensions__item__criticality._const_tab = ____RelocationDetect_protocolExtensions__item__criticality_tab
     ___RelocationDetect_protocolExtensions__item__criticality._const_tab_at = ('..', 'id')
     ___RelocationDetect_protocolExtensions__item__criticality._const_tab_id = 'criticality'
     ___RelocationDetect_protocolExtensions__item__extensionValue = OPEN(name='extensionValue', mode=MODE_TYPE, tag=(2, TAG_CONTEXT_SPEC, TAG_EXPLICIT), typeref=ASN1RefClassField(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION'), ['Extension']))
     ____RelocationDetect_protocolExtensions__item__extensionValue_tab = CLASS(name='_tab_RANAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION')))
-    ____RelocationDetect_protocolExtensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____RelocationDetect_protocolExtensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___RelocationDetect_protocolExtensions__item__extensionValue._const_tab = ____RelocationDetect_protocolExtensions__item__extensionValue_tab
     ___RelocationDetect_protocolExtensions__item__extensionValue._const_tab_at = ('..', 'id')
     ___RelocationDetect_protocolExtensions__item__extensionValue._const_tab_id = 'Extension'
@@ -16196,19 +16196,19 @@ class RANAP_PDU_Contents:
     __RelocationComplete_protocolIEs__item_ = SEQ(name='_item_', mode=MODE_TYPE, typeref=ASN1RefType(('RANAP-Containers', 'ProtocolIE-Field')))
     ___RelocationComplete_protocolIEs__item__id = INT(name='id', mode=MODE_TYPE, tag=(0, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('RANAP-Containers', 'RANAP-PROTOCOL-IES'), ['id']))
     ____RelocationComplete_protocolIEs__item__id_tab = CLASS(name='_tab_RANAP-PROTOCOL-IES', mode=MODE_SET, typeref=ASN1RefType(('RANAP-Containers', 'RANAP-PROTOCOL-IES')))
-    ____RelocationComplete_protocolIEs__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____RelocationComplete_protocolIEs__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___RelocationComplete_protocolIEs__item__id._const_tab = ____RelocationComplete_protocolIEs__item__id_tab
     ___RelocationComplete_protocolIEs__item__id._const_tab_at = None
     ___RelocationComplete_protocolIEs__item__id._const_tab_id = 'id'
     ___RelocationComplete_protocolIEs__item__criticality = ENUM(name='criticality', mode=MODE_TYPE, tag=(1, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('RANAP-Containers', 'RANAP-PROTOCOL-IES'), ['criticality']))
     ____RelocationComplete_protocolIEs__item__criticality_tab = CLASS(name='_tab_RANAP-PROTOCOL-IES', mode=MODE_SET, typeref=ASN1RefType(('RANAP-Containers', 'RANAP-PROTOCOL-IES')))
-    ____RelocationComplete_protocolIEs__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____RelocationComplete_protocolIEs__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___RelocationComplete_protocolIEs__item__criticality._const_tab = ____RelocationComplete_protocolIEs__item__criticality_tab
     ___RelocationComplete_protocolIEs__item__criticality._const_tab_at = ('..', 'id')
     ___RelocationComplete_protocolIEs__item__criticality._const_tab_id = 'criticality'
     ___RelocationComplete_protocolIEs__item__value = OPEN(name='value', mode=MODE_TYPE, tag=(2, TAG_CONTEXT_SPEC, TAG_EXPLICIT), typeref=ASN1RefClassField(('RANAP-Containers', 'RANAP-PROTOCOL-IES'), ['Value']))
     ____RelocationComplete_protocolIEs__item__value_tab = CLASS(name='_tab_RANAP-PROTOCOL-IES', mode=MODE_SET, typeref=ASN1RefType(('RANAP-Containers', 'RANAP-PROTOCOL-IES')))
-    ____RelocationComplete_protocolIEs__item__value_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____RelocationComplete_protocolIEs__item__value_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___RelocationComplete_protocolIEs__item__value._const_tab = ____RelocationComplete_protocolIEs__item__value_tab
     ___RelocationComplete_protocolIEs__item__value._const_tab_at = ('..', 'id')
     ___RelocationComplete_protocolIEs__item__value._const_tab_id = 'Value'
@@ -16227,7 +16227,7 @@ class RANAP_PDU_Contents:
     _____RelocationComplete_protocolExtensions__item__id_tab_val_Extension_0 = ENUM(name='Extension', mode=MODE_TYPE, typeref=ASN1RefType(('RANAP-IEs', 'HigherBitratesThan16MbpsFlag')))
     _____RelocationComplete_protocolExtensions__item__id_tab_val_Extension_1 = SEQ(name='Extension', mode=MODE_TYPE, typeref=ASN1RefType(('RANAP-IEs', 'TunnelInformation')))
     _____RelocationComplete_protocolExtensions__item__id_tab_val_Extension_2 = OCT_STR(name='Extension', mode=MODE_TYPE, typeref=ASN1RefType(('RANAP-IEs', 'LHN-ID')))
-    ____RelocationComplete_protocolExtensions__item__id_tab._val = ASN1Set(rv=[dict([('id', 250), ('criticality', 'ignore'), ('Extension', _____RelocationComplete_protocolExtensions__item__id_tab_val_Extension_0), ('presence', 'optional')]), dict([('id', 262), ('criticality', 'ignore'), ('Extension', _____RelocationComplete_protocolExtensions__item__id_tab_val_Extension_1), ('presence', 'optional')]), dict([('id', 275), ('criticality', 'ignore'), ('Extension', _____RelocationComplete_protocolExtensions__item__id_tab_val_Extension_2), ('presence', 'optional')])], rr=[], ev=None, er=[])
+    ____RelocationComplete_protocolExtensions__item__id_tab._val = ASN1Set(rv=[dict([('id', 250), ('criticality', 'ignore'), ('Extension', _____RelocationComplete_protocolExtensions__item__id_tab_val_Extension_0), ('presence', 'optional')]), dict([('id', 262), ('criticality', 'ignore'), ('Extension', _____RelocationComplete_protocolExtensions__item__id_tab_val_Extension_1), ('presence', 'optional')]), dict([('id', 275), ('criticality', 'ignore'), ('Extension', _____RelocationComplete_protocolExtensions__item__id_tab_val_Extension_2), ('presence', 'optional')])], rr=[], ev=[], er=[])
     ___RelocationComplete_protocolExtensions__item__id._const_tab = ____RelocationComplete_protocolExtensions__item__id_tab
     ___RelocationComplete_protocolExtensions__item__id._const_tab_at = None
     ___RelocationComplete_protocolExtensions__item__id._const_tab_id = 'id'
@@ -16277,7 +16277,7 @@ class RANAP_PDU_Contents:
     _____EnhancedRelocationCompleteRequest_protocolIEs__item__id_tab_val_Value_4 = SEQ(name='Value', mode=MODE_TYPE, typeref=ASN1RefType(('RANAP-IEs', 'GlobalRNC-ID')))
     _____EnhancedRelocationCompleteRequest_protocolIEs__item__id_tab_val_Value_5 = INT(name='Value', mode=MODE_TYPE, typeref=ASN1RefType(('RANAP-IEs', 'ExtendedRNC-ID')))
     _____EnhancedRelocationCompleteRequest_protocolIEs__item__id_tab_val_Value_6 = SEQ_OF(name='Value', mode=MODE_TYPE, typeref=ASN1RefType(('RANAP-PDU-Contents', 'RAB-SetupList-EnhancedRelocCompleteReq')))
-    ____EnhancedRelocationCompleteRequest_protocolIEs__item__id_tab._val = ASN1Set(rv=[dict([('id', 196), ('criticality', 'reject'), ('Value', _____EnhancedRelocationCompleteRequest_protocolIEs__item__id_tab_val_Value_0), ('presence', 'mandatory')]), dict([('id', 79), ('criticality', 'reject'), ('Value', _____EnhancedRelocationCompleteRequest_protocolIEs__item__id_tab_val_Value_1), ('presence', 'mandatory')]), dict([('id', 222), ('criticality', 'ignore'), ('Value', _____EnhancedRelocationCompleteRequest_protocolIEs__item__id_tab_val_Value_2), ('presence', 'mandatory')]), dict([('id', 223), ('criticality', 'ignore'), ('Value', _____EnhancedRelocationCompleteRequest_protocolIEs__item__id_tab_val_Value_3), ('presence', 'optional')]), dict([('id', 212), ('criticality', 'reject'), ('Value', _____EnhancedRelocationCompleteRequest_protocolIEs__item__id_tab_val_Value_4), ('presence', 'mandatory')]), dict([('id', 213), ('criticality', 'reject'), ('Value', _____EnhancedRelocationCompleteRequest_protocolIEs__item__id_tab_val_Value_5), ('presence', 'optional')]), dict([('id', 188), ('criticality', 'reject'), ('Value', _____EnhancedRelocationCompleteRequest_protocolIEs__item__id_tab_val_Value_6), ('presence', 'optional')])], rr=[], ev=None, er=[])
+    ____EnhancedRelocationCompleteRequest_protocolIEs__item__id_tab._val = ASN1Set(rv=[dict([('id', 196), ('criticality', 'reject'), ('Value', _____EnhancedRelocationCompleteRequest_protocolIEs__item__id_tab_val_Value_0), ('presence', 'mandatory')]), dict([('id', 79), ('criticality', 'reject'), ('Value', _____EnhancedRelocationCompleteRequest_protocolIEs__item__id_tab_val_Value_1), ('presence', 'mandatory')]), dict([('id', 222), ('criticality', 'ignore'), ('Value', _____EnhancedRelocationCompleteRequest_protocolIEs__item__id_tab_val_Value_2), ('presence', 'mandatory')]), dict([('id', 223), ('criticality', 'ignore'), ('Value', _____EnhancedRelocationCompleteRequest_protocolIEs__item__id_tab_val_Value_3), ('presence', 'optional')]), dict([('id', 212), ('criticality', 'reject'), ('Value', _____EnhancedRelocationCompleteRequest_protocolIEs__item__id_tab_val_Value_4), ('presence', 'mandatory')]), dict([('id', 213), ('criticality', 'reject'), ('Value', _____EnhancedRelocationCompleteRequest_protocolIEs__item__id_tab_val_Value_5), ('presence', 'optional')]), dict([('id', 188), ('criticality', 'reject'), ('Value', _____EnhancedRelocationCompleteRequest_protocolIEs__item__id_tab_val_Value_6), ('presence', 'optional')])], rr=[], ev=[], er=[])
     ___EnhancedRelocationCompleteRequest_protocolIEs__item__id._const_tab = ____EnhancedRelocationCompleteRequest_protocolIEs__item__id_tab
     ___EnhancedRelocationCompleteRequest_protocolIEs__item__id._const_tab_at = None
     ___EnhancedRelocationCompleteRequest_protocolIEs__item__id._const_tab_id = 'id'
@@ -16308,7 +16308,7 @@ class RANAP_PDU_Contents:
     _____EnhancedRelocationCompleteRequest_protocolExtensions__item__id_tab_val_Extension_4 = ENUM(name='Extension', mode=MODE_TYPE, typeref=ASN1RefType(('RANAP-IEs', 'Cell-Access-Mode')))
     _____EnhancedRelocationCompleteRequest_protocolExtensions__item__id_tab_val_Extension_5 = SEQ(name='Extension', mode=MODE_TYPE, typeref=ASN1RefType(('RANAP-IEs', 'TunnelInformation')))
     _____EnhancedRelocationCompleteRequest_protocolExtensions__item__id_tab_val_Extension_6 = OCT_STR(name='Extension', mode=MODE_TYPE, typeref=ASN1RefType(('RANAP-IEs', 'LHN-ID')))
-    ____EnhancedRelocationCompleteRequest_protocolExtensions__item__id_tab._val = ASN1Set(rv=[dict([('id', 6), ('criticality', 'ignore'), ('Extension', _____EnhancedRelocationCompleteRequest_protocolExtensions__item__id_tab_val_Extension_0), ('presence', 'optional')]), dict([('id', 5), ('criticality', 'ignore'), ('Extension', _____EnhancedRelocationCompleteRequest_protocolExtensions__item__id_tab_val_Extension_1), ('presence', 'optional')]), dict([('id', 250), ('criticality', 'ignore'), ('Extension', _____EnhancedRelocationCompleteRequest_protocolExtensions__item__id_tab_val_Extension_2), ('presence', 'optional')]), dict([('id', 203), ('criticality', 'reject'), ('Extension', _____EnhancedRelocationCompleteRequest_protocolExtensions__item__id_tab_val_Extension_3), ('presence', 'optional')]), dict([('id', 235), ('criticality', 'reject'), ('Extension', _____EnhancedRelocationCompleteRequest_protocolExtensions__item__id_tab_val_Extension_4), ('presence', 'optional')]), dict([('id', 262), ('criticality', 'ignore'), ('Extension', _____EnhancedRelocationCompleteRequest_protocolExtensions__item__id_tab_val_Extension_5), ('presence', 'optional')]), dict([('id', 275), ('criticality', 'ignore'), ('Extension', _____EnhancedRelocationCompleteRequest_protocolExtensions__item__id_tab_val_Extension_6), ('presence', 'optional')])], rr=[], ev=None, er=[])
+    ____EnhancedRelocationCompleteRequest_protocolExtensions__item__id_tab._val = ASN1Set(rv=[dict([('id', 6), ('criticality', 'ignore'), ('Extension', _____EnhancedRelocationCompleteRequest_protocolExtensions__item__id_tab_val_Extension_0), ('presence', 'optional')]), dict([('id', 5), ('criticality', 'ignore'), ('Extension', _____EnhancedRelocationCompleteRequest_protocolExtensions__item__id_tab_val_Extension_1), ('presence', 'optional')]), dict([('id', 250), ('criticality', 'ignore'), ('Extension', _____EnhancedRelocationCompleteRequest_protocolExtensions__item__id_tab_val_Extension_2), ('presence', 'optional')]), dict([('id', 203), ('criticality', 'reject'), ('Extension', _____EnhancedRelocationCompleteRequest_protocolExtensions__item__id_tab_val_Extension_3), ('presence', 'optional')]), dict([('id', 235), ('criticality', 'reject'), ('Extension', _____EnhancedRelocationCompleteRequest_protocolExtensions__item__id_tab_val_Extension_4), ('presence', 'optional')]), dict([('id', 262), ('criticality', 'ignore'), ('Extension', _____EnhancedRelocationCompleteRequest_protocolExtensions__item__id_tab_val_Extension_5), ('presence', 'optional')]), dict([('id', 275), ('criticality', 'ignore'), ('Extension', _____EnhancedRelocationCompleteRequest_protocolExtensions__item__id_tab_val_Extension_6), ('presence', 'optional')])], rr=[], ev=[], er=[])
     ___EnhancedRelocationCompleteRequest_protocolExtensions__item__id._const_tab = ____EnhancedRelocationCompleteRequest_protocolExtensions__item__id_tab
     ___EnhancedRelocationCompleteRequest_protocolExtensions__item__id._const_tab_at = None
     ___EnhancedRelocationCompleteRequest_protocolExtensions__item__id._const_tab_id = 'id'
@@ -16352,7 +16352,7 @@ class RANAP_PDU_Contents:
     ___RAB_SetupList_EnhancedRelocCompleteReq__item___item__id = INT(name='id', mode=MODE_TYPE, tag=(0, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('RANAP-Containers', 'RANAP-PROTOCOL-IES'), ['id']))
     ____RAB_SetupList_EnhancedRelocCompleteReq__item___item__id_tab = CLASS(name='_tab_RANAP-PROTOCOL-IES', mode=MODE_SET, typeref=ASN1RefType(('RANAP-Containers', 'RANAP-PROTOCOL-IES')))
     _____RAB_SetupList_EnhancedRelocCompleteReq__item___item__id_tab_val_Value_0 = SEQ(name='Value', mode=MODE_TYPE, typeref=ASN1RefType(('RANAP-PDU-Contents', 'RAB-SetupItem-EnhancedRelocCompleteReq')))
-    ____RAB_SetupList_EnhancedRelocCompleteReq__item___item__id_tab._val = ASN1Set(rv=[dict([('id', 189), ('criticality', 'reject'), ('Value', _____RAB_SetupList_EnhancedRelocCompleteReq__item___item__id_tab_val_Value_0), ('presence', 'mandatory')])], rr=[], ev=None, er=[])
+    ____RAB_SetupList_EnhancedRelocCompleteReq__item___item__id_tab._val = ASN1Set(rv=[dict([('id', 189), ('criticality', 'reject'), ('Value', _____RAB_SetupList_EnhancedRelocCompleteReq__item___item__id_tab_val_Value_0), ('presence', 'mandatory')])], rr=[], ev=[], er=[])
     ___RAB_SetupList_EnhancedRelocCompleteReq__item___item__id._const_tab = ____RAB_SetupList_EnhancedRelocCompleteReq__item___item__id_tab
     ___RAB_SetupList_EnhancedRelocCompleteReq__item___item__id._const_tab_at = None
     ___RAB_SetupList_EnhancedRelocCompleteReq__item___item__id._const_tab_id = 'id'
@@ -16390,19 +16390,19 @@ class RANAP_PDU_Contents:
     __RAB_SetupItem_EnhancedRelocCompleteReq_iE_Extensions__item_ = SEQ(name='_item_', mode=MODE_TYPE, typeref=ASN1RefType(('RANAP-Containers', 'ProtocolExtensionField')))
     ___RAB_SetupItem_EnhancedRelocCompleteReq_iE_Extensions__item__id = INT(name='id', mode=MODE_TYPE, tag=(0, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION'), ['id']))
     ____RAB_SetupItem_EnhancedRelocCompleteReq_iE_Extensions__item__id_tab = CLASS(name='_tab_RANAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION')))
-    ____RAB_SetupItem_EnhancedRelocCompleteReq_iE_Extensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____RAB_SetupItem_EnhancedRelocCompleteReq_iE_Extensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___RAB_SetupItem_EnhancedRelocCompleteReq_iE_Extensions__item__id._const_tab = ____RAB_SetupItem_EnhancedRelocCompleteReq_iE_Extensions__item__id_tab
     ___RAB_SetupItem_EnhancedRelocCompleteReq_iE_Extensions__item__id._const_tab_at = None
     ___RAB_SetupItem_EnhancedRelocCompleteReq_iE_Extensions__item__id._const_tab_id = 'id'
     ___RAB_SetupItem_EnhancedRelocCompleteReq_iE_Extensions__item__criticality = ENUM(name='criticality', mode=MODE_TYPE, tag=(1, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION'), ['criticality']))
     ____RAB_SetupItem_EnhancedRelocCompleteReq_iE_Extensions__item__criticality_tab = CLASS(name='_tab_RANAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION')))
-    ____RAB_SetupItem_EnhancedRelocCompleteReq_iE_Extensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____RAB_SetupItem_EnhancedRelocCompleteReq_iE_Extensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___RAB_SetupItem_EnhancedRelocCompleteReq_iE_Extensions__item__criticality._const_tab = ____RAB_SetupItem_EnhancedRelocCompleteReq_iE_Extensions__item__criticality_tab
     ___RAB_SetupItem_EnhancedRelocCompleteReq_iE_Extensions__item__criticality._const_tab_at = ('..', 'id')
     ___RAB_SetupItem_EnhancedRelocCompleteReq_iE_Extensions__item__criticality._const_tab_id = 'criticality'
     ___RAB_SetupItem_EnhancedRelocCompleteReq_iE_Extensions__item__extensionValue = OPEN(name='extensionValue', mode=MODE_TYPE, tag=(2, TAG_CONTEXT_SPEC, TAG_EXPLICIT), typeref=ASN1RefClassField(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION'), ['Extension']))
     ____RAB_SetupItem_EnhancedRelocCompleteReq_iE_Extensions__item__extensionValue_tab = CLASS(name='_tab_RANAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION')))
-    ____RAB_SetupItem_EnhancedRelocCompleteReq_iE_Extensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____RAB_SetupItem_EnhancedRelocCompleteReq_iE_Extensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___RAB_SetupItem_EnhancedRelocCompleteReq_iE_Extensions__item__extensionValue._const_tab = ____RAB_SetupItem_EnhancedRelocCompleteReq_iE_Extensions__item__extensionValue_tab
     ___RAB_SetupItem_EnhancedRelocCompleteReq_iE_Extensions__item__extensionValue._const_tab_at = ('..', 'id')
     ___RAB_SetupItem_EnhancedRelocCompleteReq_iE_Extensions__item__extensionValue._const_tab_id = 'Extension'
@@ -16447,7 +16447,7 @@ class RANAP_PDU_Contents:
     _____EnhancedRelocationCompleteResponse_protocolIEs__item__id_tab_val_Value_0 = SEQ_OF(name='Value', mode=MODE_TYPE, typeref=ASN1RefType(('RANAP-PDU-Contents', 'RAB-SetupList-EnhancedRelocCompleteRes')))
     _____EnhancedRelocationCompleteResponse_protocolIEs__item__id_tab_val_Value_1 = SEQ_OF(name='Value', mode=MODE_TYPE, typeref=ASN1RefType(('RANAP-PDU-Contents', 'RAB-ToBeReleasedList-EnhancedRelocCompleteRes')))
     _____EnhancedRelocationCompleteResponse_protocolIEs__item__id_tab_val_Value_2 = SEQ(name='Value', mode=MODE_TYPE, typeref=ASN1RefType(('RANAP-IEs', 'CriticalityDiagnostics')))
-    ____EnhancedRelocationCompleteResponse_protocolIEs__item__id_tab._val = ASN1Set(rv=[dict([('id', 190), ('criticality', 'ignore'), ('Value', _____EnhancedRelocationCompleteResponse_protocolIEs__item__id_tab_val_Value_0), ('presence', 'optional')]), dict([('id', 210), ('criticality', 'ignore'), ('Value', _____EnhancedRelocationCompleteResponse_protocolIEs__item__id_tab_val_Value_1), ('presence', 'optional')]), dict([('id', 9), ('criticality', 'ignore'), ('Value', _____EnhancedRelocationCompleteResponse_protocolIEs__item__id_tab_val_Value_2), ('presence', 'optional')])], rr=[], ev=None, er=[])
+    ____EnhancedRelocationCompleteResponse_protocolIEs__item__id_tab._val = ASN1Set(rv=[dict([('id', 190), ('criticality', 'ignore'), ('Value', _____EnhancedRelocationCompleteResponse_protocolIEs__item__id_tab_val_Value_0), ('presence', 'optional')]), dict([('id', 210), ('criticality', 'ignore'), ('Value', _____EnhancedRelocationCompleteResponse_protocolIEs__item__id_tab_val_Value_1), ('presence', 'optional')]), dict([('id', 9), ('criticality', 'ignore'), ('Value', _____EnhancedRelocationCompleteResponse_protocolIEs__item__id_tab_val_Value_2), ('presence', 'optional')])], rr=[], ev=[], er=[])
     ___EnhancedRelocationCompleteResponse_protocolIEs__item__id._const_tab = ____EnhancedRelocationCompleteResponse_protocolIEs__item__id_tab
     ___EnhancedRelocationCompleteResponse_protocolIEs__item__id._const_tab_at = None
     ___EnhancedRelocationCompleteResponse_protocolIEs__item__id._const_tab_id = 'id'
@@ -16474,7 +16474,7 @@ class RANAP_PDU_Contents:
     _____EnhancedRelocationCompleteResponse_protocolExtensions__item__id_tab_val_Extension_0 = SEQ(name='Extension', mode=MODE_TYPE, typeref=ASN1RefType(('RANAP-IEs', 'UE-AggregateMaximumBitRate')))
     _____EnhancedRelocationCompleteResponse_protocolExtensions__item__id_tab_val_Extension_1 = OCT_STR(name='Extension', mode=MODE_TYPE, typeref=ASN1RefType(('RANAP-IEs', 'MSISDN')))
     _____EnhancedRelocationCompleteResponse_protocolExtensions__item__id_tab_val_Extension_2 = ENUM(name='Extension', mode=MODE_TYPE, typeref=ASN1RefType(('RANAP-IEs', 'CSG-Membership-Status')))
-    ____EnhancedRelocationCompleteResponse_protocolExtensions__item__id_tab._val = ASN1Set(rv=[dict([('id', 233), ('criticality', 'ignore'), ('Extension', _____EnhancedRelocationCompleteResponse_protocolExtensions__item__id_tab_val_Extension_0), ('presence', 'optional')]), dict([('id', 239), ('criticality', 'ignore'), ('Extension', _____EnhancedRelocationCompleteResponse_protocolExtensions__item__id_tab_val_Extension_1), ('presence', 'optional')]), dict([('id', 234), ('criticality', 'ignore'), ('Extension', _____EnhancedRelocationCompleteResponse_protocolExtensions__item__id_tab_val_Extension_2), ('presence', 'optional')])], rr=[], ev=None, er=[])
+    ____EnhancedRelocationCompleteResponse_protocolExtensions__item__id_tab._val = ASN1Set(rv=[dict([('id', 233), ('criticality', 'ignore'), ('Extension', _____EnhancedRelocationCompleteResponse_protocolExtensions__item__id_tab_val_Extension_0), ('presence', 'optional')]), dict([('id', 239), ('criticality', 'ignore'), ('Extension', _____EnhancedRelocationCompleteResponse_protocolExtensions__item__id_tab_val_Extension_1), ('presence', 'optional')]), dict([('id', 234), ('criticality', 'ignore'), ('Extension', _____EnhancedRelocationCompleteResponse_protocolExtensions__item__id_tab_val_Extension_2), ('presence', 'optional')])], rr=[], ev=[], er=[])
     ___EnhancedRelocationCompleteResponse_protocolExtensions__item__id._const_tab = ____EnhancedRelocationCompleteResponse_protocolExtensions__item__id_tab
     ___EnhancedRelocationCompleteResponse_protocolExtensions__item__id._const_tab_at = None
     ___EnhancedRelocationCompleteResponse_protocolExtensions__item__id._const_tab_id = 'id'
@@ -16514,7 +16514,7 @@ class RANAP_PDU_Contents:
     ___RAB_SetupList_EnhancedRelocCompleteRes__item___item__id = INT(name='id', mode=MODE_TYPE, tag=(0, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('RANAP-Containers', 'RANAP-PROTOCOL-IES'), ['id']))
     ____RAB_SetupList_EnhancedRelocCompleteRes__item___item__id_tab = CLASS(name='_tab_RANAP-PROTOCOL-IES', mode=MODE_SET, typeref=ASN1RefType(('RANAP-Containers', 'RANAP-PROTOCOL-IES')))
     _____RAB_SetupList_EnhancedRelocCompleteRes__item___item__id_tab_val_Value_0 = SEQ(name='Value', mode=MODE_TYPE, typeref=ASN1RefType(('RANAP-PDU-Contents', 'RAB-SetupItem-EnhancedRelocCompleteRes')))
-    ____RAB_SetupList_EnhancedRelocCompleteRes__item___item__id_tab._val = ASN1Set(rv=[dict([('id', 191), ('criticality', 'reject'), ('Value', _____RAB_SetupList_EnhancedRelocCompleteRes__item___item__id_tab_val_Value_0), ('presence', 'mandatory')])], rr=[], ev=None, er=[])
+    ____RAB_SetupList_EnhancedRelocCompleteRes__item___item__id_tab._val = ASN1Set(rv=[dict([('id', 191), ('criticality', 'reject'), ('Value', _____RAB_SetupList_EnhancedRelocCompleteRes__item___item__id_tab_val_Value_0), ('presence', 'mandatory')])], rr=[], ev=[], er=[])
     ___RAB_SetupList_EnhancedRelocCompleteRes__item___item__id._const_tab = ____RAB_SetupList_EnhancedRelocCompleteRes__item___item__id_tab
     ___RAB_SetupList_EnhancedRelocCompleteRes__item___item__id._const_tab_at = None
     ___RAB_SetupList_EnhancedRelocCompleteRes__item___item__id._const_tab_id = 'id'
@@ -16555,7 +16555,7 @@ class RANAP_PDU_Contents:
     ___RAB_SetupItem_EnhancedRelocCompleteRes_iE_Extensions__item__id = INT(name='id', mode=MODE_TYPE, tag=(0, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION'), ['id']))
     ____RAB_SetupItem_EnhancedRelocCompleteRes_iE_Extensions__item__id_tab = CLASS(name='_tab_RANAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION')))
     _____RAB_SetupItem_EnhancedRelocCompleteRes_iE_Extensions__item__id_tab_val_Extension_0 = SEQ(name='Extension', mode=MODE_TYPE, typeref=ASN1RefType(('RANAP-IEs', 'Offload-RAB-Parameters')))
-    ____RAB_SetupItem_EnhancedRelocCompleteRes_iE_Extensions__item__id_tab._val = ASN1Set(rv=[dict([('id', 240), ('criticality', 'ignore'), ('Extension', _____RAB_SetupItem_EnhancedRelocCompleteRes_iE_Extensions__item__id_tab_val_Extension_0), ('presence', 'optional')])], rr=[], ev=None, er=[])
+    ____RAB_SetupItem_EnhancedRelocCompleteRes_iE_Extensions__item__id_tab._val = ASN1Set(rv=[dict([('id', 240), ('criticality', 'ignore'), ('Extension', _____RAB_SetupItem_EnhancedRelocCompleteRes_iE_Extensions__item__id_tab_val_Extension_0), ('presence', 'optional')])], rr=[], ev=[], er=[])
     ___RAB_SetupItem_EnhancedRelocCompleteRes_iE_Extensions__item__id._const_tab = ____RAB_SetupItem_EnhancedRelocCompleteRes_iE_Extensions__item__id_tab
     ___RAB_SetupItem_EnhancedRelocCompleteRes_iE_Extensions__item__id._const_tab_at = None
     ___RAB_SetupItem_EnhancedRelocCompleteRes_iE_Extensions__item__id._const_tab_id = 'id'
@@ -16598,7 +16598,7 @@ class RANAP_PDU_Contents:
     ___RAB_ToBeReleasedList_EnhancedRelocCompleteRes__item___item__id = INT(name='id', mode=MODE_TYPE, tag=(0, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('RANAP-Containers', 'RANAP-PROTOCOL-IES'), ['id']))
     ____RAB_ToBeReleasedList_EnhancedRelocCompleteRes__item___item__id_tab = CLASS(name='_tab_RANAP-PROTOCOL-IES', mode=MODE_SET, typeref=ASN1RefType(('RANAP-Containers', 'RANAP-PROTOCOL-IES')))
     _____RAB_ToBeReleasedList_EnhancedRelocCompleteRes__item___item__id_tab_val_Value_0 = SEQ(name='Value', mode=MODE_TYPE, typeref=ASN1RefType(('RANAP-PDU-Contents', 'RAB-ToBeReleasedItem-EnhancedRelocCompleteRes')))
-    ____RAB_ToBeReleasedList_EnhancedRelocCompleteRes__item___item__id_tab._val = ASN1Set(rv=[dict([('id', 209), ('criticality', 'ignore'), ('Value', _____RAB_ToBeReleasedList_EnhancedRelocCompleteRes__item___item__id_tab_val_Value_0), ('presence', 'mandatory')])], rr=[], ev=None, er=[])
+    ____RAB_ToBeReleasedList_EnhancedRelocCompleteRes__item___item__id_tab._val = ASN1Set(rv=[dict([('id', 209), ('criticality', 'ignore'), ('Value', _____RAB_ToBeReleasedList_EnhancedRelocCompleteRes__item___item__id_tab_val_Value_0), ('presence', 'mandatory')])], rr=[], ev=[], er=[])
     ___RAB_ToBeReleasedList_EnhancedRelocCompleteRes__item___item__id._const_tab = ____RAB_ToBeReleasedList_EnhancedRelocCompleteRes__item___item__id_tab
     ___RAB_ToBeReleasedList_EnhancedRelocCompleteRes__item___item__id._const_tab_at = None
     ___RAB_ToBeReleasedList_EnhancedRelocCompleteRes__item___item__id._const_tab_id = 'id'
@@ -16634,19 +16634,19 @@ class RANAP_PDU_Contents:
     __RAB_ToBeReleasedItem_EnhancedRelocCompleteRes_iE_Extensions__item_ = SEQ(name='_item_', mode=MODE_TYPE, typeref=ASN1RefType(('RANAP-Containers', 'ProtocolExtensionField')))
     ___RAB_ToBeReleasedItem_EnhancedRelocCompleteRes_iE_Extensions__item__id = INT(name='id', mode=MODE_TYPE, tag=(0, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION'), ['id']))
     ____RAB_ToBeReleasedItem_EnhancedRelocCompleteRes_iE_Extensions__item__id_tab = CLASS(name='_tab_RANAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION')))
-    ____RAB_ToBeReleasedItem_EnhancedRelocCompleteRes_iE_Extensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____RAB_ToBeReleasedItem_EnhancedRelocCompleteRes_iE_Extensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___RAB_ToBeReleasedItem_EnhancedRelocCompleteRes_iE_Extensions__item__id._const_tab = ____RAB_ToBeReleasedItem_EnhancedRelocCompleteRes_iE_Extensions__item__id_tab
     ___RAB_ToBeReleasedItem_EnhancedRelocCompleteRes_iE_Extensions__item__id._const_tab_at = None
     ___RAB_ToBeReleasedItem_EnhancedRelocCompleteRes_iE_Extensions__item__id._const_tab_id = 'id'
     ___RAB_ToBeReleasedItem_EnhancedRelocCompleteRes_iE_Extensions__item__criticality = ENUM(name='criticality', mode=MODE_TYPE, tag=(1, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION'), ['criticality']))
     ____RAB_ToBeReleasedItem_EnhancedRelocCompleteRes_iE_Extensions__item__criticality_tab = CLASS(name='_tab_RANAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION')))
-    ____RAB_ToBeReleasedItem_EnhancedRelocCompleteRes_iE_Extensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____RAB_ToBeReleasedItem_EnhancedRelocCompleteRes_iE_Extensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___RAB_ToBeReleasedItem_EnhancedRelocCompleteRes_iE_Extensions__item__criticality._const_tab = ____RAB_ToBeReleasedItem_EnhancedRelocCompleteRes_iE_Extensions__item__criticality_tab
     ___RAB_ToBeReleasedItem_EnhancedRelocCompleteRes_iE_Extensions__item__criticality._const_tab_at = ('..', 'id')
     ___RAB_ToBeReleasedItem_EnhancedRelocCompleteRes_iE_Extensions__item__criticality._const_tab_id = 'criticality'
     ___RAB_ToBeReleasedItem_EnhancedRelocCompleteRes_iE_Extensions__item__extensionValue = OPEN(name='extensionValue', mode=MODE_TYPE, tag=(2, TAG_CONTEXT_SPEC, TAG_EXPLICIT), typeref=ASN1RefClassField(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION'), ['Extension']))
     ____RAB_ToBeReleasedItem_EnhancedRelocCompleteRes_iE_Extensions__item__extensionValue_tab = CLASS(name='_tab_RANAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION')))
-    ____RAB_ToBeReleasedItem_EnhancedRelocCompleteRes_iE_Extensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____RAB_ToBeReleasedItem_EnhancedRelocCompleteRes_iE_Extensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___RAB_ToBeReleasedItem_EnhancedRelocCompleteRes_iE_Extensions__item__extensionValue._const_tab = ____RAB_ToBeReleasedItem_EnhancedRelocCompleteRes_iE_Extensions__item__extensionValue_tab
     ___RAB_ToBeReleasedItem_EnhancedRelocCompleteRes_iE_Extensions__item__extensionValue._const_tab_at = ('..', 'id')
     ___RAB_ToBeReleasedItem_EnhancedRelocCompleteRes_iE_Extensions__item__extensionValue._const_tab_id = 'Extension'
@@ -16684,7 +16684,7 @@ class RANAP_PDU_Contents:
     ____EnhancedRelocationCompleteFailure_protocolIEs__item__id_tab = CLASS(name='_tab_RANAP-PROTOCOL-IES', mode=MODE_SET, typeref=ASN1RefType(('RANAP-Containers', 'RANAP-PROTOCOL-IES')))
     _____EnhancedRelocationCompleteFailure_protocolIEs__item__id_tab_val_Value_0 = CHOICE(name='Value', mode=MODE_TYPE, typeref=ASN1RefType(('RANAP-IEs', 'Cause')))
     _____EnhancedRelocationCompleteFailure_protocolIEs__item__id_tab_val_Value_1 = SEQ(name='Value', mode=MODE_TYPE, typeref=ASN1RefType(('RANAP-IEs', 'CriticalityDiagnostics')))
-    ____EnhancedRelocationCompleteFailure_protocolIEs__item__id_tab._val = ASN1Set(rv=[dict([('id', 4), ('criticality', 'ignore'), ('Value', _____EnhancedRelocationCompleteFailure_protocolIEs__item__id_tab_val_Value_0), ('presence', 'mandatory')]), dict([('id', 9), ('criticality', 'ignore'), ('Value', _____EnhancedRelocationCompleteFailure_protocolIEs__item__id_tab_val_Value_1), ('presence', 'optional')])], rr=[], ev=None, er=[])
+    ____EnhancedRelocationCompleteFailure_protocolIEs__item__id_tab._val = ASN1Set(rv=[dict([('id', 4), ('criticality', 'ignore'), ('Value', _____EnhancedRelocationCompleteFailure_protocolIEs__item__id_tab_val_Value_0), ('presence', 'mandatory')]), dict([('id', 9), ('criticality', 'ignore'), ('Value', _____EnhancedRelocationCompleteFailure_protocolIEs__item__id_tab_val_Value_1), ('presence', 'optional')])], rr=[], ev=[], er=[])
     ___EnhancedRelocationCompleteFailure_protocolIEs__item__id._const_tab = ____EnhancedRelocationCompleteFailure_protocolIEs__item__id_tab
     ___EnhancedRelocationCompleteFailure_protocolIEs__item__id._const_tab_at = None
     ___EnhancedRelocationCompleteFailure_protocolIEs__item__id._const_tab_id = 'id'
@@ -16708,19 +16708,19 @@ class RANAP_PDU_Contents:
     __EnhancedRelocationCompleteFailure_protocolExtensions__item_ = SEQ(name='_item_', mode=MODE_TYPE, typeref=ASN1RefType(('RANAP-Containers', 'ProtocolExtensionField')))
     ___EnhancedRelocationCompleteFailure_protocolExtensions__item__id = INT(name='id', mode=MODE_TYPE, tag=(0, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION'), ['id']))
     ____EnhancedRelocationCompleteFailure_protocolExtensions__item__id_tab = CLASS(name='_tab_RANAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION')))
-    ____EnhancedRelocationCompleteFailure_protocolExtensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____EnhancedRelocationCompleteFailure_protocolExtensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___EnhancedRelocationCompleteFailure_protocolExtensions__item__id._const_tab = ____EnhancedRelocationCompleteFailure_protocolExtensions__item__id_tab
     ___EnhancedRelocationCompleteFailure_protocolExtensions__item__id._const_tab_at = None
     ___EnhancedRelocationCompleteFailure_protocolExtensions__item__id._const_tab_id = 'id'
     ___EnhancedRelocationCompleteFailure_protocolExtensions__item__criticality = ENUM(name='criticality', mode=MODE_TYPE, tag=(1, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION'), ['criticality']))
     ____EnhancedRelocationCompleteFailure_protocolExtensions__item__criticality_tab = CLASS(name='_tab_RANAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION')))
-    ____EnhancedRelocationCompleteFailure_protocolExtensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____EnhancedRelocationCompleteFailure_protocolExtensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___EnhancedRelocationCompleteFailure_protocolExtensions__item__criticality._const_tab = ____EnhancedRelocationCompleteFailure_protocolExtensions__item__criticality_tab
     ___EnhancedRelocationCompleteFailure_protocolExtensions__item__criticality._const_tab_at = ('..', 'id')
     ___EnhancedRelocationCompleteFailure_protocolExtensions__item__criticality._const_tab_id = 'criticality'
     ___EnhancedRelocationCompleteFailure_protocolExtensions__item__extensionValue = OPEN(name='extensionValue', mode=MODE_TYPE, tag=(2, TAG_CONTEXT_SPEC, TAG_EXPLICIT), typeref=ASN1RefClassField(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION'), ['Extension']))
     ____EnhancedRelocationCompleteFailure_protocolExtensions__item__extensionValue_tab = CLASS(name='_tab_RANAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION')))
-    ____EnhancedRelocationCompleteFailure_protocolExtensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____EnhancedRelocationCompleteFailure_protocolExtensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___EnhancedRelocationCompleteFailure_protocolExtensions__item__extensionValue._const_tab = ____EnhancedRelocationCompleteFailure_protocolExtensions__item__extensionValue_tab
     ___EnhancedRelocationCompleteFailure_protocolExtensions__item__extensionValue._const_tab_at = ('..', 'id')
     ___EnhancedRelocationCompleteFailure_protocolExtensions__item__extensionValue._const_tab_id = 'Extension'
@@ -16755,7 +16755,7 @@ class RANAP_PDU_Contents:
     ___EnhancedRelocationCompleteConfirm_protocolIEs__item__id = INT(name='id', mode=MODE_TYPE, tag=(0, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('RANAP-Containers', 'RANAP-PROTOCOL-IES'), ['id']))
     ____EnhancedRelocationCompleteConfirm_protocolIEs__item__id_tab = CLASS(name='_tab_RANAP-PROTOCOL-IES', mode=MODE_SET, typeref=ASN1RefType(('RANAP-Containers', 'RANAP-PROTOCOL-IES')))
     _____EnhancedRelocationCompleteConfirm_protocolIEs__item__id_tab_val_Value_0 = SEQ_OF(name='Value', mode=MODE_TYPE, typeref=ASN1RefType(('RANAP-PDU-Contents', 'RAB-FailedList')))
-    ____EnhancedRelocationCompleteConfirm_protocolIEs__item__id_tab._val = ASN1Set(rv=[dict([('id', 35), ('criticality', 'ignore'), ('Value', _____EnhancedRelocationCompleteConfirm_protocolIEs__item__id_tab_val_Value_0), ('presence', 'optional')])], rr=[], ev=None, er=[])
+    ____EnhancedRelocationCompleteConfirm_protocolIEs__item__id_tab._val = ASN1Set(rv=[dict([('id', 35), ('criticality', 'ignore'), ('Value', _____EnhancedRelocationCompleteConfirm_protocolIEs__item__id_tab_val_Value_0), ('presence', 'optional')])], rr=[], ev=[], er=[])
     ___EnhancedRelocationCompleteConfirm_protocolIEs__item__id._const_tab = ____EnhancedRelocationCompleteConfirm_protocolIEs__item__id_tab
     ___EnhancedRelocationCompleteConfirm_protocolIEs__item__id._const_tab_at = None
     ___EnhancedRelocationCompleteConfirm_protocolIEs__item__id._const_tab_id = 'id'
@@ -16779,19 +16779,19 @@ class RANAP_PDU_Contents:
     __EnhancedRelocationCompleteConfirm_protocolExtensions__item_ = SEQ(name='_item_', mode=MODE_TYPE, typeref=ASN1RefType(('RANAP-Containers', 'ProtocolExtensionField')))
     ___EnhancedRelocationCompleteConfirm_protocolExtensions__item__id = INT(name='id', mode=MODE_TYPE, tag=(0, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION'), ['id']))
     ____EnhancedRelocationCompleteConfirm_protocolExtensions__item__id_tab = CLASS(name='_tab_RANAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION')))
-    ____EnhancedRelocationCompleteConfirm_protocolExtensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____EnhancedRelocationCompleteConfirm_protocolExtensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___EnhancedRelocationCompleteConfirm_protocolExtensions__item__id._const_tab = ____EnhancedRelocationCompleteConfirm_protocolExtensions__item__id_tab
     ___EnhancedRelocationCompleteConfirm_protocolExtensions__item__id._const_tab_at = None
     ___EnhancedRelocationCompleteConfirm_protocolExtensions__item__id._const_tab_id = 'id'
     ___EnhancedRelocationCompleteConfirm_protocolExtensions__item__criticality = ENUM(name='criticality', mode=MODE_TYPE, tag=(1, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION'), ['criticality']))
     ____EnhancedRelocationCompleteConfirm_protocolExtensions__item__criticality_tab = CLASS(name='_tab_RANAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION')))
-    ____EnhancedRelocationCompleteConfirm_protocolExtensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____EnhancedRelocationCompleteConfirm_protocolExtensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___EnhancedRelocationCompleteConfirm_protocolExtensions__item__criticality._const_tab = ____EnhancedRelocationCompleteConfirm_protocolExtensions__item__criticality_tab
     ___EnhancedRelocationCompleteConfirm_protocolExtensions__item__criticality._const_tab_at = ('..', 'id')
     ___EnhancedRelocationCompleteConfirm_protocolExtensions__item__criticality._const_tab_id = 'criticality'
     ___EnhancedRelocationCompleteConfirm_protocolExtensions__item__extensionValue = OPEN(name='extensionValue', mode=MODE_TYPE, tag=(2, TAG_CONTEXT_SPEC, TAG_EXPLICIT), typeref=ASN1RefClassField(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION'), ['Extension']))
     ____EnhancedRelocationCompleteConfirm_protocolExtensions__item__extensionValue_tab = CLASS(name='_tab_RANAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION')))
-    ____EnhancedRelocationCompleteConfirm_protocolExtensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____EnhancedRelocationCompleteConfirm_protocolExtensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___EnhancedRelocationCompleteConfirm_protocolExtensions__item__extensionValue._const_tab = ____EnhancedRelocationCompleteConfirm_protocolExtensions__item__extensionValue_tab
     ___EnhancedRelocationCompleteConfirm_protocolExtensions__item__extensionValue._const_tab_at = ('..', 'id')
     ___EnhancedRelocationCompleteConfirm_protocolExtensions__item__extensionValue._const_tab_id = 'Extension'
@@ -16831,7 +16831,7 @@ class RANAP_PDU_Contents:
     _____Paging_protocolIEs__item__id_tab_val_Value_4 = ENUM(name='Value', mode=MODE_TYPE, typeref=ASN1RefType(('RANAP-IEs', 'PagingCause')))
     _____Paging_protocolIEs__item__id_tab_val_Value_5 = ENUM(name='Value', mode=MODE_TYPE, typeref=ASN1RefType(('RANAP-IEs', 'NonSearchingIndication')))
     _____Paging_protocolIEs__item__id_tab_val_Value_6 = INT(name='Value', mode=MODE_TYPE, typeref=ASN1RefType(('RANAP-IEs', 'DRX-CycleLengthCoefficient')))
-    ____Paging_protocolIEs__item__id_tab._val = ASN1Set(rv=[dict([('id', 3), ('criticality', 'ignore'), ('Value', _____Paging_protocolIEs__item__id_tab_val_Value_0), ('presence', 'mandatory')]), dict([('id', 23), ('criticality', 'ignore'), ('Value', _____Paging_protocolIEs__item__id_tab_val_Value_1), ('presence', 'mandatory')]), dict([('id', 64), ('criticality', 'ignore'), ('Value', _____Paging_protocolIEs__item__id_tab_val_Value_2), ('presence', 'optional')]), dict([('id', 21), ('criticality', 'ignore'), ('Value', _____Paging_protocolIEs__item__id_tab_val_Value_3), ('presence', 'optional')]), dict([('id', 22), ('criticality', 'ignore'), ('Value', _____Paging_protocolIEs__item__id_tab_val_Value_4), ('presence', 'optional')]), dict([('id', 17), ('criticality', 'ignore'), ('Value', _____Paging_protocolIEs__item__id_tab_val_Value_5), ('presence', 'optional')]), dict([('id', 76), ('criticality', 'ignore'), ('Value', _____Paging_protocolIEs__item__id_tab_val_Value_6), ('presence', 'optional')])], rr=[], ev=None, er=[])
+    ____Paging_protocolIEs__item__id_tab._val = ASN1Set(rv=[dict([('id', 3), ('criticality', 'ignore'), ('Value', _____Paging_protocolIEs__item__id_tab_val_Value_0), ('presence', 'mandatory')]), dict([('id', 23), ('criticality', 'ignore'), ('Value', _____Paging_protocolIEs__item__id_tab_val_Value_1), ('presence', 'mandatory')]), dict([('id', 64), ('criticality', 'ignore'), ('Value', _____Paging_protocolIEs__item__id_tab_val_Value_2), ('presence', 'optional')]), dict([('id', 21), ('criticality', 'ignore'), ('Value', _____Paging_protocolIEs__item__id_tab_val_Value_3), ('presence', 'optional')]), dict([('id', 22), ('criticality', 'ignore'), ('Value', _____Paging_protocolIEs__item__id_tab_val_Value_4), ('presence', 'optional')]), dict([('id', 17), ('criticality', 'ignore'), ('Value', _____Paging_protocolIEs__item__id_tab_val_Value_5), ('presence', 'optional')]), dict([('id', 76), ('criticality', 'ignore'), ('Value', _____Paging_protocolIEs__item__id_tab_val_Value_6), ('presence', 'optional')])], rr=[], ev=[], er=[])
     ___Paging_protocolIEs__item__id._const_tab = ____Paging_protocolIEs__item__id_tab
     ___Paging_protocolIEs__item__id._const_tab_at = None
     ___Paging_protocolIEs__item__id._const_tab_id = 'id'
@@ -16857,7 +16857,7 @@ class RANAP_PDU_Contents:
     ____Paging_protocolExtensions__item__id_tab = CLASS(name='_tab_RANAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION')))
     _____Paging_protocolExtensions__item__id_tab_val_Extension_0 = SEQ(name='Extension', mode=MODE_TYPE, typeref=ASN1RefType(('RANAP-IEs', 'GlobalCN-ID')))
     _____Paging_protocolExtensions__item__id_tab_val_Extension_1 = SEQ_OF(name='Extension', mode=MODE_TYPE, typeref=ASN1RefType(('RANAP-IEs', 'CSG-Id-List')))
-    ____Paging_protocolExtensions__item__id_tab._val = ASN1Set(rv=[dict([('id', 96), ('criticality', 'ignore'), ('Extension', _____Paging_protocolExtensions__item__id_tab_val_Extension_0), ('presence', 'optional')]), dict([('id', 229), ('criticality', 'ignore'), ('Extension', _____Paging_protocolExtensions__item__id_tab_val_Extension_1), ('presence', 'optional')])], rr=[], ev=None, er=[])
+    ____Paging_protocolExtensions__item__id_tab._val = ASN1Set(rv=[dict([('id', 96), ('criticality', 'ignore'), ('Extension', _____Paging_protocolExtensions__item__id_tab_val_Extension_0), ('presence', 'optional')]), dict([('id', 229), ('criticality', 'ignore'), ('Extension', _____Paging_protocolExtensions__item__id_tab_val_Extension_1), ('presence', 'optional')])], rr=[], ev=[], er=[])
     ___Paging_protocolExtensions__item__id._const_tab = ____Paging_protocolExtensions__item__id_tab
     ___Paging_protocolExtensions__item__id._const_tab_at = None
     ___Paging_protocolExtensions__item__id._const_tab_id = 'id'
@@ -16907,7 +16907,7 @@ class RANAP_PDU_Contents:
     ___CommonID_protocolIEs__item__id = INT(name='id', mode=MODE_TYPE, tag=(0, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('RANAP-Containers', 'RANAP-PROTOCOL-IES'), ['id']))
     ____CommonID_protocolIEs__item__id_tab = CLASS(name='_tab_RANAP-PROTOCOL-IES', mode=MODE_SET, typeref=ASN1RefType(('RANAP-Containers', 'RANAP-PROTOCOL-IES')))
     _____CommonID_protocolIEs__item__id_tab_val_Value_0 = CHOICE(name='Value', mode=MODE_TYPE, typeref=ASN1RefType(('RANAP-IEs', 'PermanentNAS-UE-ID')))
-    ____CommonID_protocolIEs__item__id_tab._val = ASN1Set(rv=[dict([('id', 23), ('criticality', 'ignore'), ('Value', _____CommonID_protocolIEs__item__id_tab_val_Value_0), ('presence', 'mandatory')])], rr=[], ev=None, er=[])
+    ____CommonID_protocolIEs__item__id_tab._val = ASN1Set(rv=[dict([('id', 23), ('criticality', 'ignore'), ('Value', _____CommonID_protocolIEs__item__id_tab_val_Value_0), ('presence', 'mandatory')])], rr=[], ev=[], er=[])
     ___CommonID_protocolIEs__item__id._const_tab = ____CommonID_protocolIEs__item__id_tab
     ___CommonID_protocolIEs__item__id._const_tab_at = None
     ___CommonID_protocolIEs__item__id._const_tab_id = 'id'
@@ -16942,7 +16942,7 @@ class RANAP_PDU_Contents:
     _____CommonID_protocolExtensions__item__id_tab_val_Extension_8 = ENUM(name='Extension', mode=MODE_TYPE, typeref=ASN1RefType(('RANAP-IEs', 'RSRVCC-Operation-Possible')))
     _____CommonID_protocolExtensions__item__id_tab_val_Extension_9 = OCT_STR(name='Extension', mode=MODE_TYPE, typeref=ASN1RefType(('RANAP-IEs', 'PLMNidentity')))
     _____CommonID_protocolExtensions__item__id_tab_val_Extension_10 = ENUM(name='Extension', mode=MODE_TYPE, typeref=ASN1RefType(('RANAP-IEs', 'PowerSavingIndicator')))
-    ____CommonID_protocolExtensions__item__id_tab._val = ASN1Set(rv=[dict([('id', 105), ('criticality', 'ignore'), ('Extension', _____CommonID_protocolExtensions__item__id_tab_val_Extension_0), ('presence', 'optional')]), dict([('id', 118), ('criticality', 'ignore'), ('Extension', _____CommonID_protocolExtensions__item__id_tab_val_Extension_1), ('presence', 'optional')]), dict([('id', 127), ('criticality', 'ignore'), ('Extension', _____CommonID_protocolExtensions__item__id_tab_val_Extension_2), ('presence', 'optional')]), dict([('id', 202), ('criticality', 'ignore'), ('Extension', _____CommonID_protocolExtensions__item__id_tab_val_Extension_3), ('presence', 'optional')]), dict([('id', 228), ('criticality', 'ignore'), ('Extension', _____CommonID_protocolExtensions__item__id_tab_val_Extension_4), ('presence', 'optional')]), dict([('id', 234), ('criticality', 'ignore'), ('Extension', _____CommonID_protocolExtensions__item__id_tab_val_Extension_5), ('presence', 'optional')]), dict([('id', 249), ('criticality', 'ignore'), ('Extension', _____CommonID_protocolExtensions__item__id_tab_val_Extension_6), ('presence', 'optional')]), dict([('id', 263), ('criticality', 'ignore'), ('Extension', _____CommonID_protocolExtensions__item__id_tab_val_Extension_7), ('presence', 'optional')]), dict([('id', 272), ('criticality', 'ignore'), ('Extension', _____CommonID_protocolExtensions__item__id_tab_val_Extension_8), ('presence', 'optional')]), dict([('id', 277), ('criticality', 'ignore'), ('Extension', _____CommonID_protocolExtensions__item__id_tab_val_Extension_9), ('presence', 'optional')]), dict([('id', 289), ('criticality', 'ignore'), ('Extension', _____CommonID_protocolExtensions__item__id_tab_val_Extension_10), ('presence', 'optional')])], rr=[], ev=None, er=[])
+    ____CommonID_protocolExtensions__item__id_tab._val = ASN1Set(rv=[dict([('id', 105), ('criticality', 'ignore'), ('Extension', _____CommonID_protocolExtensions__item__id_tab_val_Extension_0), ('presence', 'optional')]), dict([('id', 118), ('criticality', 'ignore'), ('Extension', _____CommonID_protocolExtensions__item__id_tab_val_Extension_1), ('presence', 'optional')]), dict([('id', 127), ('criticality', 'ignore'), ('Extension', _____CommonID_protocolExtensions__item__id_tab_val_Extension_2), ('presence', 'optional')]), dict([('id', 202), ('criticality', 'ignore'), ('Extension', _____CommonID_protocolExtensions__item__id_tab_val_Extension_3), ('presence', 'optional')]), dict([('id', 228), ('criticality', 'ignore'), ('Extension', _____CommonID_protocolExtensions__item__id_tab_val_Extension_4), ('presence', 'optional')]), dict([('id', 234), ('criticality', 'ignore'), ('Extension', _____CommonID_protocolExtensions__item__id_tab_val_Extension_5), ('presence', 'optional')]), dict([('id', 249), ('criticality', 'ignore'), ('Extension', _____CommonID_protocolExtensions__item__id_tab_val_Extension_6), ('presence', 'optional')]), dict([('id', 263), ('criticality', 'ignore'), ('Extension', _____CommonID_protocolExtensions__item__id_tab_val_Extension_7), ('presence', 'optional')]), dict([('id', 272), ('criticality', 'ignore'), ('Extension', _____CommonID_protocolExtensions__item__id_tab_val_Extension_8), ('presence', 'optional')]), dict([('id', 277), ('criticality', 'ignore'), ('Extension', _____CommonID_protocolExtensions__item__id_tab_val_Extension_9), ('presence', 'optional')]), dict([('id', 289), ('criticality', 'ignore'), ('Extension', _____CommonID_protocolExtensions__item__id_tab_val_Extension_10), ('presence', 'optional')])], rr=[], ev=[], er=[])
     ___CommonID_protocolExtensions__item__id._const_tab = ____CommonID_protocolExtensions__item__id_tab
     ___CommonID_protocolExtensions__item__id._const_tab_at = None
     ___CommonID_protocolExtensions__item__id._const_tab_id = 'id'
@@ -16999,7 +16999,7 @@ class RANAP_PDU_Contents:
     _____CN_InvokeTrace_protocolIEs__item__id_tab_val_Value_2 = OCT_STR(name='Value', mode=MODE_TYPE, typeref=ASN1RefType(('RANAP-IEs', 'TriggerID')))
     _____CN_InvokeTrace_protocolIEs__item__id_tab_val_Value_3 = CHOICE(name='Value', mode=MODE_TYPE, typeref=ASN1RefType(('RANAP-IEs', 'UE-ID')))
     _____CN_InvokeTrace_protocolIEs__item__id_tab_val_Value_4 = OCT_STR(name='Value', mode=MODE_TYPE, typeref=ASN1RefType(('RANAP-IEs', 'OMC-ID')))
-    ____CN_InvokeTrace_protocolIEs__item__id_tab._val = ASN1Set(rv=[dict([('id', 66), ('criticality', 'ignore'), ('Value', _____CN_InvokeTrace_protocolIEs__item__id_tab_val_Value_0), ('presence', 'optional')]), dict([('id', 65), ('criticality', 'ignore'), ('Value', _____CN_InvokeTrace_protocolIEs__item__id_tab_val_Value_1), ('presence', 'mandatory')]), dict([('id', 68), ('criticality', 'ignore'), ('Value', _____CN_InvokeTrace_protocolIEs__item__id_tab_val_Value_2), ('presence', 'optional')]), dict([('id', 69), ('criticality', 'ignore'), ('Value', _____CN_InvokeTrace_protocolIEs__item__id_tab_val_Value_3), ('presence', 'optional')]), dict([('id', 19), ('criticality', 'ignore'), ('Value', _____CN_InvokeTrace_protocolIEs__item__id_tab_val_Value_4), ('presence', 'optional')])], rr=[], ev=None, er=[])
+    ____CN_InvokeTrace_protocolIEs__item__id_tab._val = ASN1Set(rv=[dict([('id', 66), ('criticality', 'ignore'), ('Value', _____CN_InvokeTrace_protocolIEs__item__id_tab_val_Value_0), ('presence', 'optional')]), dict([('id', 65), ('criticality', 'ignore'), ('Value', _____CN_InvokeTrace_protocolIEs__item__id_tab_val_Value_1), ('presence', 'mandatory')]), dict([('id', 68), ('criticality', 'ignore'), ('Value', _____CN_InvokeTrace_protocolIEs__item__id_tab_val_Value_2), ('presence', 'optional')]), dict([('id', 69), ('criticality', 'ignore'), ('Value', _____CN_InvokeTrace_protocolIEs__item__id_tab_val_Value_3), ('presence', 'optional')]), dict([('id', 19), ('criticality', 'ignore'), ('Value', _____CN_InvokeTrace_protocolIEs__item__id_tab_val_Value_4), ('presence', 'optional')])], rr=[], ev=[], er=[])
     ___CN_InvokeTrace_protocolIEs__item__id._const_tab = ____CN_InvokeTrace_protocolIEs__item__id_tab
     ___CN_InvokeTrace_protocolIEs__item__id._const_tab_at = None
     ___CN_InvokeTrace_protocolIEs__item__id._const_tab_id = 'id'
@@ -17027,7 +17027,7 @@ class RANAP_PDU_Contents:
     _____CN_InvokeTrace_protocolExtensions__item__id_tab_val_Extension_1 = SEQ(name='Extension', mode=MODE_TYPE, typeref=ASN1RefType(('RANAP-IEs', 'MDT-Configuration')))
     _____CN_InvokeTrace_protocolExtensions__item__id_tab_val_Extension_2 = BIT_STR(name='Extension', mode=MODE_TYPE, typeref=ASN1RefType(('RANAP-IEs', 'TransportLayerAddress')))
     _____CN_InvokeTrace_protocolExtensions__item__id_tab_val_Extension_3 = SEQ(name='Extension', mode=MODE_TYPE, typeref=ASN1RefType(('RANAP-IEs', 'UE-Application-Layer-Measurement-Configuration')))
-    ____CN_InvokeTrace_protocolExtensions__item__id_tab._val = ASN1Set(rv=[dict([('id', 125), ('criticality', 'ignore'), ('Extension', _____CN_InvokeTrace_protocolExtensions__item__id_tab_val_Extension_0), ('presence', 'optional')]), dict([('id', 244), ('criticality', 'ignore'), ('Extension', _____CN_InvokeTrace_protocolExtensions__item__id_tab_val_Extension_1), ('presence', 'optional')]), dict([('id', 251), ('criticality', 'ignore'), ('Extension', _____CN_InvokeTrace_protocolExtensions__item__id_tab_val_Extension_2), ('presence', 'optional')]), dict([('id', 292), ('criticality', 'ignore'), ('Extension', _____CN_InvokeTrace_protocolExtensions__item__id_tab_val_Extension_3), ('presence', 'optional')])], rr=[], ev=None, er=[])
+    ____CN_InvokeTrace_protocolExtensions__item__id_tab._val = ASN1Set(rv=[dict([('id', 125), ('criticality', 'ignore'), ('Extension', _____CN_InvokeTrace_protocolExtensions__item__id_tab_val_Extension_0), ('presence', 'optional')]), dict([('id', 244), ('criticality', 'ignore'), ('Extension', _____CN_InvokeTrace_protocolExtensions__item__id_tab_val_Extension_1), ('presence', 'optional')]), dict([('id', 251), ('criticality', 'ignore'), ('Extension', _____CN_InvokeTrace_protocolExtensions__item__id_tab_val_Extension_2), ('presence', 'optional')]), dict([('id', 292), ('criticality', 'ignore'), ('Extension', _____CN_InvokeTrace_protocolExtensions__item__id_tab_val_Extension_3), ('presence', 'optional')])], rr=[], ev=[], er=[])
     ___CN_InvokeTrace_protocolExtensions__item__id._const_tab = ____CN_InvokeTrace_protocolExtensions__item__id_tab
     ___CN_InvokeTrace_protocolExtensions__item__id._const_tab_at = None
     ___CN_InvokeTrace_protocolExtensions__item__id._const_tab_id = 'id'
@@ -17078,7 +17078,7 @@ class RANAP_PDU_Contents:
     ____CN_DeactivateTrace_protocolIEs__item__id_tab = CLASS(name='_tab_RANAP-PROTOCOL-IES', mode=MODE_SET, typeref=ASN1RefType(('RANAP-Containers', 'RANAP-PROTOCOL-IES')))
     _____CN_DeactivateTrace_protocolIEs__item__id_tab_val_Value_0 = OCT_STR(name='Value', mode=MODE_TYPE, typeref=ASN1RefType(('RANAP-IEs', 'TraceReference')))
     _____CN_DeactivateTrace_protocolIEs__item__id_tab_val_Value_1 = OCT_STR(name='Value', mode=MODE_TYPE, typeref=ASN1RefType(('RANAP-IEs', 'TriggerID')))
-    ____CN_DeactivateTrace_protocolIEs__item__id_tab._val = ASN1Set(rv=[dict([('id', 65), ('criticality', 'ignore'), ('Value', _____CN_DeactivateTrace_protocolIEs__item__id_tab_val_Value_0), ('presence', 'mandatory')]), dict([('id', 68), ('criticality', 'ignore'), ('Value', _____CN_DeactivateTrace_protocolIEs__item__id_tab_val_Value_1), ('presence', 'optional')])], rr=[], ev=None, er=[])
+    ____CN_DeactivateTrace_protocolIEs__item__id_tab._val = ASN1Set(rv=[dict([('id', 65), ('criticality', 'ignore'), ('Value', _____CN_DeactivateTrace_protocolIEs__item__id_tab_val_Value_0), ('presence', 'mandatory')]), dict([('id', 68), ('criticality', 'ignore'), ('Value', _____CN_DeactivateTrace_protocolIEs__item__id_tab_val_Value_1), ('presence', 'optional')])], rr=[], ev=[], er=[])
     ___CN_DeactivateTrace_protocolIEs__item__id._const_tab = ____CN_DeactivateTrace_protocolIEs__item__id_tab
     ___CN_DeactivateTrace_protocolIEs__item__id._const_tab_at = None
     ___CN_DeactivateTrace_protocolIEs__item__id._const_tab_id = 'id'
@@ -17102,19 +17102,19 @@ class RANAP_PDU_Contents:
     __CN_DeactivateTrace_protocolExtensions__item_ = SEQ(name='_item_', mode=MODE_TYPE, typeref=ASN1RefType(('RANAP-Containers', 'ProtocolExtensionField')))
     ___CN_DeactivateTrace_protocolExtensions__item__id = INT(name='id', mode=MODE_TYPE, tag=(0, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION'), ['id']))
     ____CN_DeactivateTrace_protocolExtensions__item__id_tab = CLASS(name='_tab_RANAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION')))
-    ____CN_DeactivateTrace_protocolExtensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____CN_DeactivateTrace_protocolExtensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___CN_DeactivateTrace_protocolExtensions__item__id._const_tab = ____CN_DeactivateTrace_protocolExtensions__item__id_tab
     ___CN_DeactivateTrace_protocolExtensions__item__id._const_tab_at = None
     ___CN_DeactivateTrace_protocolExtensions__item__id._const_tab_id = 'id'
     ___CN_DeactivateTrace_protocolExtensions__item__criticality = ENUM(name='criticality', mode=MODE_TYPE, tag=(1, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION'), ['criticality']))
     ____CN_DeactivateTrace_protocolExtensions__item__criticality_tab = CLASS(name='_tab_RANAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION')))
-    ____CN_DeactivateTrace_protocolExtensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____CN_DeactivateTrace_protocolExtensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___CN_DeactivateTrace_protocolExtensions__item__criticality._const_tab = ____CN_DeactivateTrace_protocolExtensions__item__criticality_tab
     ___CN_DeactivateTrace_protocolExtensions__item__criticality._const_tab_at = ('..', 'id')
     ___CN_DeactivateTrace_protocolExtensions__item__criticality._const_tab_id = 'criticality'
     ___CN_DeactivateTrace_protocolExtensions__item__extensionValue = OPEN(name='extensionValue', mode=MODE_TYPE, tag=(2, TAG_CONTEXT_SPEC, TAG_EXPLICIT), typeref=ASN1RefClassField(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION'), ['Extension']))
     ____CN_DeactivateTrace_protocolExtensions__item__extensionValue_tab = CLASS(name='_tab_RANAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION')))
-    ____CN_DeactivateTrace_protocolExtensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____CN_DeactivateTrace_protocolExtensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___CN_DeactivateTrace_protocolExtensions__item__extensionValue._const_tab = ____CN_DeactivateTrace_protocolExtensions__item__extensionValue_tab
     ___CN_DeactivateTrace_protocolExtensions__item__extensionValue._const_tab_at = ('..', 'id')
     ___CN_DeactivateTrace_protocolExtensions__item__extensionValue._const_tab_id = 'Extension'
@@ -17149,7 +17149,7 @@ class RANAP_PDU_Contents:
     ___LocationReportingControl_protocolIEs__item__id = INT(name='id', mode=MODE_TYPE, tag=(0, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('RANAP-Containers', 'RANAP-PROTOCOL-IES'), ['id']))
     ____LocationReportingControl_protocolIEs__item__id_tab = CLASS(name='_tab_RANAP-PROTOCOL-IES', mode=MODE_SET, typeref=ASN1RefType(('RANAP-Containers', 'RANAP-PROTOCOL-IES')))
     _____LocationReportingControl_protocolIEs__item__id_tab_val_Value_0 = SEQ(name='Value', mode=MODE_TYPE, typeref=ASN1RefType(('RANAP-IEs', 'RequestType')))
-    ____LocationReportingControl_protocolIEs__item__id_tab._val = ASN1Set(rv=[dict([('id', 57), ('criticality', 'ignore'), ('Value', _____LocationReportingControl_protocolIEs__item__id_tab_val_Value_0), ('presence', 'mandatory')])], rr=[], ev=None, er=[])
+    ____LocationReportingControl_protocolIEs__item__id_tab._val = ASN1Set(rv=[dict([('id', 57), ('criticality', 'ignore'), ('Value', _____LocationReportingControl_protocolIEs__item__id_tab_val_Value_0), ('presence', 'mandatory')])], rr=[], ev=[], er=[])
     ___LocationReportingControl_protocolIEs__item__id._const_tab = ____LocationReportingControl_protocolIEs__item__id_tab
     ___LocationReportingControl_protocolIEs__item__id._const_tab_at = None
     ___LocationReportingControl_protocolIEs__item__id._const_tab_id = 'id'
@@ -17179,7 +17179,7 @@ class RANAP_PDU_Contents:
     _____LocationReportingControl_protocolExtensions__item__id_tab_val_Extension_3 = ENUM(name='Extension', mode=MODE_TYPE, typeref=ASN1RefType(('RANAP-IEs', 'ClientType')))
     _____LocationReportingControl_protocolExtensions__item__id_tab_val_Extension_4 = ENUM(name='Extension', mode=MODE_TYPE, typeref=ASN1RefType(('RANAP-IEs', 'IncludeVelocity')))
     _____LocationReportingControl_protocolExtensions__item__id_tab_val_Extension_5 = SEQ(name='Extension', mode=MODE_TYPE, typeref=ASN1RefType(('RANAP-IEs', 'PeriodicLocationInfo')))
-    ____LocationReportingControl_protocolExtensions__item__id_tab._val = ASN1Set(rv=[dict([('id', 111), ('criticality', 'ignore'), ('Extension', _____LocationReportingControl_protocolExtensions__item__id_tab_val_Extension_0), ('presence', 'optional')]), dict([('id', 112), ('criticality', 'ignore'), ('Extension', _____LocationReportingControl_protocolExtensions__item__id_tab_val_Extension_1), ('presence', 'optional')]), dict([('id', 113), ('criticality', 'ignore'), ('Extension', _____LocationReportingControl_protocolExtensions__item__id_tab_val_Extension_2), ('presence', 'optional')]), dict([('id', 114), ('criticality', 'ignore'), ('Extension', _____LocationReportingControl_protocolExtensions__item__id_tab_val_Extension_3), ('presence', 'optional')]), dict([('id', 164), ('criticality', 'ignore'), ('Extension', _____LocationReportingControl_protocolExtensions__item__id_tab_val_Extension_4), ('presence', 'optional')]), dict([('id', 168), ('criticality', 'ignore'), ('Extension', _____LocationReportingControl_protocolExtensions__item__id_tab_val_Extension_5), ('presence', 'optional')])], rr=[], ev=None, er=[])
+    ____LocationReportingControl_protocolExtensions__item__id_tab._val = ASN1Set(rv=[dict([('id', 111), ('criticality', 'ignore'), ('Extension', _____LocationReportingControl_protocolExtensions__item__id_tab_val_Extension_0), ('presence', 'optional')]), dict([('id', 112), ('criticality', 'ignore'), ('Extension', _____LocationReportingControl_protocolExtensions__item__id_tab_val_Extension_1), ('presence', 'optional')]), dict([('id', 113), ('criticality', 'ignore'), ('Extension', _____LocationReportingControl_protocolExtensions__item__id_tab_val_Extension_2), ('presence', 'optional')]), dict([('id', 114), ('criticality', 'ignore'), ('Extension', _____LocationReportingControl_protocolExtensions__item__id_tab_val_Extension_3), ('presence', 'optional')]), dict([('id', 164), ('criticality', 'ignore'), ('Extension', _____LocationReportingControl_protocolExtensions__item__id_tab_val_Extension_4), ('presence', 'optional')]), dict([('id', 168), ('criticality', 'ignore'), ('Extension', _____LocationReportingControl_protocolExtensions__item__id_tab_val_Extension_5), ('presence', 'optional')])], rr=[], ev=[], er=[])
     ___LocationReportingControl_protocolExtensions__item__id._const_tab = ____LocationReportingControl_protocolExtensions__item__id_tab
     ___LocationReportingControl_protocolExtensions__item__id._const_tab_at = None
     ___LocationReportingControl_protocolExtensions__item__id._const_tab_id = 'id'
@@ -17229,7 +17229,7 @@ class RANAP_PDU_Contents:
     _____LocationReport_protocolIEs__item__id_tab_val_Value_0 = CHOICE(name='Value', mode=MODE_TYPE, typeref=ASN1RefType(('RANAP-IEs', 'AreaIdentity')))
     _____LocationReport_protocolIEs__item__id_tab_val_Value_1 = CHOICE(name='Value', mode=MODE_TYPE, typeref=ASN1RefType(('RANAP-IEs', 'Cause')))
     _____LocationReport_protocolIEs__item__id_tab_val_Value_2 = SEQ(name='Value', mode=MODE_TYPE, typeref=ASN1RefType(('RANAP-IEs', 'RequestType')))
-    ____LocationReport_protocolIEs__item__id_tab._val = ASN1Set(rv=[dict([('id', 0), ('criticality', 'ignore'), ('Value', _____LocationReport_protocolIEs__item__id_tab_val_Value_0), ('presence', 'optional')]), dict([('id', 4), ('criticality', 'ignore'), ('Value', _____LocationReport_protocolIEs__item__id_tab_val_Value_1), ('presence', 'optional')]), dict([('id', 57), ('criticality', 'ignore'), ('Value', _____LocationReport_protocolIEs__item__id_tab_val_Value_2), ('presence', 'optional')])], rr=[], ev=None, er=[])
+    ____LocationReport_protocolIEs__item__id_tab._val = ASN1Set(rv=[dict([('id', 0), ('criticality', 'ignore'), ('Value', _____LocationReport_protocolIEs__item__id_tab_val_Value_0), ('presence', 'optional')]), dict([('id', 4), ('criticality', 'ignore'), ('Value', _____LocationReport_protocolIEs__item__id_tab_val_Value_1), ('presence', 'optional')]), dict([('id', 57), ('criticality', 'ignore'), ('Value', _____LocationReport_protocolIEs__item__id_tab_val_Value_2), ('presence', 'optional')])], rr=[], ev=[], er=[])
     ___LocationReport_protocolIEs__item__id._const_tab = ____LocationReport_protocolIEs__item__id_tab
     ___LocationReport_protocolIEs__item__id._const_tab_at = None
     ___LocationReport_protocolIEs__item__id._const_tab_id = 'id'
@@ -17260,7 +17260,7 @@ class RANAP_PDU_Contents:
     _____LocationReport_protocolExtensions__item__id_tab_val_Extension_4 = CHOICE(name='Extension', mode=MODE_TYPE, typeref=ASN1RefType(('RANAP-IEs', 'VelocityEstimate')))
     _____LocationReport_protocolExtensions__item__id_tab_val_Extension_5 = INT(name='Extension', mode=MODE_TYPE, typeref=ASN1RefType(('RANAP-IEs', 'BarometricPressure')))
     _____LocationReport_protocolExtensions__item__id_tab_val_Extension_6 = OCT_STR(name='Extension', mode=MODE_TYPE, typeref=ASN1RefType(('RANAP-IEs', 'CivicAddress')))
-    ____LocationReport_protocolExtensions__item__id_tab._val = ASN1Set(rv=[dict([('id', 97), ('criticality', 'ignore'), ('Extension', _____LocationReport_protocolExtensions__item__id_tab_val_Extension_0), ('presence', 'optional')]), dict([('id', 119), ('criticality', 'ignore'), ('Extension', _____LocationReport_protocolExtensions__item__id_tab_val_Extension_1), ('presence', 'optional')]), dict([('id', 120), ('criticality', 'ignore'), ('Extension', _____LocationReport_protocolExtensions__item__id_tab_val_Extension_2), ('presence', 'optional')]), dict([('id', 122), ('criticality', 'ignore'), ('Extension', _____LocationReport_protocolExtensions__item__id_tab_val_Extension_3), ('presence', 'optional')]), dict([('id', 165), ('criticality', 'ignore'), ('Extension', _____LocationReport_protocolExtensions__item__id_tab_val_Extension_4), ('presence', 'optional')]), dict([('id', 283), ('criticality', 'ignore'), ('Extension', _____LocationReport_protocolExtensions__item__id_tab_val_Extension_5), ('presence', 'optional')]), dict([('id', 285), ('criticality', 'ignore'), ('Extension', _____LocationReport_protocolExtensions__item__id_tab_val_Extension_6), ('presence', 'optional')])], rr=[], ev=None, er=[])
+    ____LocationReport_protocolExtensions__item__id_tab._val = ASN1Set(rv=[dict([('id', 97), ('criticality', 'ignore'), ('Extension', _____LocationReport_protocolExtensions__item__id_tab_val_Extension_0), ('presence', 'optional')]), dict([('id', 119), ('criticality', 'ignore'), ('Extension', _____LocationReport_protocolExtensions__item__id_tab_val_Extension_1), ('presence', 'optional')]), dict([('id', 120), ('criticality', 'ignore'), ('Extension', _____LocationReport_protocolExtensions__item__id_tab_val_Extension_2), ('presence', 'optional')]), dict([('id', 122), ('criticality', 'ignore'), ('Extension', _____LocationReport_protocolExtensions__item__id_tab_val_Extension_3), ('presence', 'optional')]), dict([('id', 165), ('criticality', 'ignore'), ('Extension', _____LocationReport_protocolExtensions__item__id_tab_val_Extension_4), ('presence', 'optional')]), dict([('id', 283), ('criticality', 'ignore'), ('Extension', _____LocationReport_protocolExtensions__item__id_tab_val_Extension_5), ('presence', 'optional')]), dict([('id', 285), ('criticality', 'ignore'), ('Extension', _____LocationReport_protocolExtensions__item__id_tab_val_Extension_6), ('presence', 'optional')])], rr=[], ev=[], er=[])
     ___LocationReport_protocolExtensions__item__id._const_tab = ____LocationReport_protocolExtensions__item__id_tab
     ___LocationReport_protocolExtensions__item__id._const_tab_at = None
     ___LocationReport_protocolExtensions__item__id._const_tab_id = 'id'
@@ -17317,7 +17317,7 @@ class RANAP_PDU_Contents:
     _____InitialUE_Message_protocolIEs__item__id_tab_val_Value_4 = OCT_STR(name='Value', mode=MODE_TYPE, typeref=ASN1RefType(('RANAP-IEs', 'NAS-PDU')))
     _____InitialUE_Message_protocolIEs__item__id_tab_val_Value_5 = BIT_STR(name='Value', mode=MODE_TYPE, typeref=ASN1RefType(('RANAP-IEs', 'IuSignallingConnectionIdentifier')))
     _____InitialUE_Message_protocolIEs__item__id_tab_val_Value_6 = SEQ(name='Value', mode=MODE_TYPE, typeref=ASN1RefType(('RANAP-IEs', 'GlobalRNC-ID')))
-    ____InitialUE_Message_protocolIEs__item__id_tab._val = ASN1Set(rv=[dict([('id', 3), ('criticality', 'ignore'), ('Value', _____InitialUE_Message_protocolIEs__item__id_tab_val_Value_0), ('presence', 'mandatory')]), dict([('id', 15), ('criticality', 'ignore'), ('Value', _____InitialUE_Message_protocolIEs__item__id_tab_val_Value_1), ('presence', 'mandatory')]), dict([('id', 55), ('criticality', 'ignore'), ('Value', _____InitialUE_Message_protocolIEs__item__id_tab_val_Value_2), ('presence', 'conditional')]), dict([('id', 58), ('criticality', 'ignore'), ('Value', _____InitialUE_Message_protocolIEs__item__id_tab_val_Value_3), ('presence', 'mandatory')]), dict([('id', 16), ('criticality', 'ignore'), ('Value', _____InitialUE_Message_protocolIEs__item__id_tab_val_Value_4), ('presence', 'mandatory')]), dict([('id', 79), ('criticality', 'ignore'), ('Value', _____InitialUE_Message_protocolIEs__item__id_tab_val_Value_5), ('presence', 'mandatory')]), dict([('id', 86), ('criticality', 'ignore'), ('Value', _____InitialUE_Message_protocolIEs__item__id_tab_val_Value_6), ('presence', 'mandatory')])], rr=[], ev=None, er=[])
+    ____InitialUE_Message_protocolIEs__item__id_tab._val = ASN1Set(rv=[dict([('id', 3), ('criticality', 'ignore'), ('Value', _____InitialUE_Message_protocolIEs__item__id_tab_val_Value_0), ('presence', 'mandatory')]), dict([('id', 15), ('criticality', 'ignore'), ('Value', _____InitialUE_Message_protocolIEs__item__id_tab_val_Value_1), ('presence', 'mandatory')]), dict([('id', 55), ('criticality', 'ignore'), ('Value', _____InitialUE_Message_protocolIEs__item__id_tab_val_Value_2), ('presence', 'conditional')]), dict([('id', 58), ('criticality', 'ignore'), ('Value', _____InitialUE_Message_protocolIEs__item__id_tab_val_Value_3), ('presence', 'mandatory')]), dict([('id', 16), ('criticality', 'ignore'), ('Value', _____InitialUE_Message_protocolIEs__item__id_tab_val_Value_4), ('presence', 'mandatory')]), dict([('id', 79), ('criticality', 'ignore'), ('Value', _____InitialUE_Message_protocolIEs__item__id_tab_val_Value_5), ('presence', 'mandatory')]), dict([('id', 86), ('criticality', 'ignore'), ('Value', _____InitialUE_Message_protocolIEs__item__id_tab_val_Value_6), ('presence', 'mandatory')])], rr=[], ev=[], er=[])
     ___InitialUE_Message_protocolIEs__item__id._const_tab = ____InitialUE_Message_protocolIEs__item__id_tab
     ___InitialUE_Message_protocolIEs__item__id._const_tab_at = None
     ___InitialUE_Message_protocolIEs__item__id._const_tab_id = 'id'
@@ -17358,7 +17358,7 @@ class RANAP_PDU_Contents:
     _____InitialUE_Message_protocolExtensions__item__id_tab_val_Extension_14 = INT(name='Extension', mode=MODE_TYPE, typeref=ASN1RefType(('RANAP-IEs', 'UE-Usage-Type')))
     _____InitialUE_Message_protocolExtensions__item__id_tab_val_Extension_15 = INT(name='Extension', mode=MODE_TYPE, typeref=ASN1RefType(('RANAP-IEs', 'DCN-ID')))
     _____InitialUE_Message_protocolExtensions__item__id_tab_val_Extension_16 = BIT_STR(name='Extension', mode=MODE_TYPE, typeref=ASN1RefType(('RANAP-IEs', 'UE-Application-Layer-Measurement-Capability')))
-    ____InitialUE_Message_protocolExtensions__item__id_tab._val = ASN1Set(rv=[dict([('id', 108), ('criticality', 'ignore'), ('Extension', _____InitialUE_Message_protocolExtensions__item__id_tab_val_Extension_0), ('presence', 'optional')]), dict([('id', 127), ('criticality', 'ignore'), ('Extension', _____InitialUE_Message_protocolExtensions__item__id_tab_val_Extension_1), ('presence', 'optional')]), dict([('id', 23), ('criticality', 'ignore'), ('Extension', _____InitialUE_Message_protocolExtensions__item__id_tab_val_Extension_2), ('presence', 'optional')]), dict([('id', 130), ('criticality', 'ignore'), ('Extension', _____InitialUE_Message_protocolExtensions__item__id_tab_val_Extension_3), ('presence', 'optional')]), dict([('id', 166), ('criticality', 'ignore'), ('Extension', _____InitialUE_Message_protocolExtensions__item__id_tab_val_Extension_4), ('presence', 'optional')]), dict([('id', 171), ('criticality', 'reject'), ('Extension', _____InitialUE_Message_protocolExtensions__item__id_tab_val_Extension_5), ('presence', 'optional')]), dict([('id', 203), ('criticality', 'reject'), ('Extension', _____InitialUE_Message_protocolExtensions__item__id_tab_val_Extension_6), ('presence', 'optional')]), dict([('id', 235), ('criticality', 'reject'), ('Extension', _____InitialUE_Message_protocolExtensions__item__id_tab_val_Extension_7), ('presence', 'optional')]), dict([('id', 241), ('criticality', 'ignore'), ('Extension', _____InitialUE_Message_protocolExtensions__item__id_tab_val_Extension_8), ('presence', 'optional')]), dict([('id', 250), ('criticality', 'ignore'), ('Extension', _____InitialUE_Message_protocolExtensions__item__id_tab_val_Extension_9), ('presence', 'optional')]), dict([('id', 262), ('criticality', 'ignore'), ('Extension', _____InitialUE_Message_protocolExtensions__item__id_tab_val_Extension_10), ('presence', 'optional')]), dict([('id', 273), ('criticality', 'ignore'), ('Extension', _____InitialUE_Message_protocolExtensions__item__id_tab_val_Extension_11), ('presence', 'optional')]), dict([('id', 275), ('criticality', 'ignore'), ('Extension', _____InitialUE_Message_protocolExtensions__item__id_tab_val_Extension_12), ('presence', 'optional')]), dict([('id', 286), ('criticality', 'ignore'), ('Extension', _____InitialUE_Message_protocolExtensions__item__id_tab_val_Extension_13), ('presence', 'optional')]), dict([('id', 290), ('criticality', 'ignore'), ('Extension', _____InitialUE_Message_protocolExtensions__item__id_tab_val_Extension_14), ('presence', 'optional')]), dict([('id', 291), ('criticality', 'ignore'), ('Extension', _____InitialUE_Message_protocolExtensions__item__id_tab_val_Extension_15), ('presence', 'optional')]), dict([('id', 294), ('criticality', 'ignore'), ('Extension', _____InitialUE_Message_protocolExtensions__item__id_tab_val_Extension_16), ('presence', 'optional')])], rr=[], ev=None, er=[])
+    ____InitialUE_Message_protocolExtensions__item__id_tab._val = ASN1Set(rv=[dict([('id', 108), ('criticality', 'ignore'), ('Extension', _____InitialUE_Message_protocolExtensions__item__id_tab_val_Extension_0), ('presence', 'optional')]), dict([('id', 127), ('criticality', 'ignore'), ('Extension', _____InitialUE_Message_protocolExtensions__item__id_tab_val_Extension_1), ('presence', 'optional')]), dict([('id', 23), ('criticality', 'ignore'), ('Extension', _____InitialUE_Message_protocolExtensions__item__id_tab_val_Extension_2), ('presence', 'optional')]), dict([('id', 130), ('criticality', 'ignore'), ('Extension', _____InitialUE_Message_protocolExtensions__item__id_tab_val_Extension_3), ('presence', 'optional')]), dict([('id', 166), ('criticality', 'ignore'), ('Extension', _____InitialUE_Message_protocolExtensions__item__id_tab_val_Extension_4), ('presence', 'optional')]), dict([('id', 171), ('criticality', 'reject'), ('Extension', _____InitialUE_Message_protocolExtensions__item__id_tab_val_Extension_5), ('presence', 'optional')]), dict([('id', 203), ('criticality', 'reject'), ('Extension', _____InitialUE_Message_protocolExtensions__item__id_tab_val_Extension_6), ('presence', 'optional')]), dict([('id', 235), ('criticality', 'reject'), ('Extension', _____InitialUE_Message_protocolExtensions__item__id_tab_val_Extension_7), ('presence', 'optional')]), dict([('id', 241), ('criticality', 'ignore'), ('Extension', _____InitialUE_Message_protocolExtensions__item__id_tab_val_Extension_8), ('presence', 'optional')]), dict([('id', 250), ('criticality', 'ignore'), ('Extension', _____InitialUE_Message_protocolExtensions__item__id_tab_val_Extension_9), ('presence', 'optional')]), dict([('id', 262), ('criticality', 'ignore'), ('Extension', _____InitialUE_Message_protocolExtensions__item__id_tab_val_Extension_10), ('presence', 'optional')]), dict([('id', 273), ('criticality', 'ignore'), ('Extension', _____InitialUE_Message_protocolExtensions__item__id_tab_val_Extension_11), ('presence', 'optional')]), dict([('id', 275), ('criticality', 'ignore'), ('Extension', _____InitialUE_Message_protocolExtensions__item__id_tab_val_Extension_12), ('presence', 'optional')]), dict([('id', 286), ('criticality', 'ignore'), ('Extension', _____InitialUE_Message_protocolExtensions__item__id_tab_val_Extension_13), ('presence', 'optional')]), dict([('id', 290), ('criticality', 'ignore'), ('Extension', _____InitialUE_Message_protocolExtensions__item__id_tab_val_Extension_14), ('presence', 'optional')]), dict([('id', 291), ('criticality', 'ignore'), ('Extension', _____InitialUE_Message_protocolExtensions__item__id_tab_val_Extension_15), ('presence', 'optional')]), dict([('id', 294), ('criticality', 'ignore'), ('Extension', _____InitialUE_Message_protocolExtensions__item__id_tab_val_Extension_16), ('presence', 'optional')])], rr=[], ev=[], er=[])
     ___InitialUE_Message_protocolExtensions__item__id._const_tab = ____InitialUE_Message_protocolExtensions__item__id_tab
     ___InitialUE_Message_protocolExtensions__item__id._const_tab_at = None
     ___InitialUE_Message_protocolExtensions__item__id._const_tab_id = 'id'
@@ -17427,7 +17427,7 @@ class RANAP_PDU_Contents:
     _____DirectTransfer_protocolIEs__item__id_tab_val_Value_2 = OCT_STR(name='Value', mode=MODE_TYPE, typeref=ASN1RefType(('RANAP-IEs', 'RAC')))
     _____DirectTransfer_protocolIEs__item__id_tab_val_Value_3 = SEQ(name='Value', mode=MODE_TYPE, typeref=ASN1RefType(('RANAP-IEs', 'SAI')))
     _____DirectTransfer_protocolIEs__item__id_tab_val_Value_4 = ENUM(name='Value', mode=MODE_TYPE, typeref=ASN1RefType(('RANAP-IEs', 'SAPI')))
-    ____DirectTransfer_protocolIEs__item__id_tab._val = ASN1Set(rv=[dict([('id', 16), ('criticality', 'ignore'), ('Value', _____DirectTransfer_protocolIEs__item__id_tab_val_Value_0), ('presence', 'mandatory')]), dict([('id', 15), ('criticality', 'ignore'), ('Value', _____DirectTransfer_protocolIEs__item__id_tab_val_Value_1), ('presence', 'optional')]), dict([('id', 55), ('criticality', 'ignore'), ('Value', _____DirectTransfer_protocolIEs__item__id_tab_val_Value_2), ('presence', 'optional')]), dict([('id', 58), ('criticality', 'ignore'), ('Value', _____DirectTransfer_protocolIEs__item__id_tab_val_Value_3), ('presence', 'optional')]), dict([('id', 59), ('criticality', 'ignore'), ('Value', _____DirectTransfer_protocolIEs__item__id_tab_val_Value_4), ('presence', 'optional')])], rr=[], ev=None, er=[])
+    ____DirectTransfer_protocolIEs__item__id_tab._val = ASN1Set(rv=[dict([('id', 16), ('criticality', 'ignore'), ('Value', _____DirectTransfer_protocolIEs__item__id_tab_val_Value_0), ('presence', 'mandatory')]), dict([('id', 15), ('criticality', 'ignore'), ('Value', _____DirectTransfer_protocolIEs__item__id_tab_val_Value_1), ('presence', 'optional')]), dict([('id', 55), ('criticality', 'ignore'), ('Value', _____DirectTransfer_protocolIEs__item__id_tab_val_Value_2), ('presence', 'optional')]), dict([('id', 58), ('criticality', 'ignore'), ('Value', _____DirectTransfer_protocolIEs__item__id_tab_val_Value_3), ('presence', 'optional')]), dict([('id', 59), ('criticality', 'ignore'), ('Value', _____DirectTransfer_protocolIEs__item__id_tab_val_Value_4), ('presence', 'optional')])], rr=[], ev=[], er=[])
     ___DirectTransfer_protocolIEs__item__id._const_tab = ____DirectTransfer_protocolIEs__item__id_tab
     ___DirectTransfer_protocolIEs__item__id._const_tab_at = None
     ___DirectTransfer_protocolIEs__item__id._const_tab_id = 'id'
@@ -17457,7 +17457,7 @@ class RANAP_PDU_Contents:
     _____DirectTransfer_protocolExtensions__item__id_tab_val_Extension_3 = BIT_STR(name='Extension', mode=MODE_TYPE, typeref=ASN1RefType(('RANAP-IEs', 'TransportLayerAddress')))
     _____DirectTransfer_protocolExtensions__item__id_tab_val_Extension_4 = BIT_STR(name='Extension', mode=MODE_TYPE, typeref=ASN1RefType(('RANAP-IEs', 'TransportLayerAddress')))
     _____DirectTransfer_protocolExtensions__item__id_tab_val_Extension_5 = OCT_STR(name='Extension', mode=MODE_TYPE, typeref=ASN1RefType(('RANAP-IEs', 'LHN-ID')))
-    ____DirectTransfer_protocolExtensions__item__id_tab._val = ASN1Set(rv=[dict([('id', 129), ('criticality', 'ignore'), ('Extension', _____DirectTransfer_protocolExtensions__item__id_tab_val_Extension_0), ('presence', 'optional')]), dict([('id', 128), ('criticality', 'ignore'), ('Extension', _____DirectTransfer_protocolExtensions__item__id_tab_val_Extension_1), ('presence', 'optional')]), dict([('id', 202), ('criticality', 'ignore'), ('Extension', _____DirectTransfer_protocolExtensions__item__id_tab_val_Extension_2), ('presence', 'optional')]), dict([('id', 241), ('criticality', 'ignore'), ('Extension', _____DirectTransfer_protocolExtensions__item__id_tab_val_Extension_3), ('presence', 'optional')]), dict([('id', 273), ('criticality', 'ignore'), ('Extension', _____DirectTransfer_protocolExtensions__item__id_tab_val_Extension_4), ('presence', 'optional')]), dict([('id', 275), ('criticality', 'ignore'), ('Extension', _____DirectTransfer_protocolExtensions__item__id_tab_val_Extension_5), ('presence', 'optional')])], rr=[], ev=None, er=[])
+    ____DirectTransfer_protocolExtensions__item__id_tab._val = ASN1Set(rv=[dict([('id', 129), ('criticality', 'ignore'), ('Extension', _____DirectTransfer_protocolExtensions__item__id_tab_val_Extension_0), ('presence', 'optional')]), dict([('id', 128), ('criticality', 'ignore'), ('Extension', _____DirectTransfer_protocolExtensions__item__id_tab_val_Extension_1), ('presence', 'optional')]), dict([('id', 202), ('criticality', 'ignore'), ('Extension', _____DirectTransfer_protocolExtensions__item__id_tab_val_Extension_2), ('presence', 'optional')]), dict([('id', 241), ('criticality', 'ignore'), ('Extension', _____DirectTransfer_protocolExtensions__item__id_tab_val_Extension_3), ('presence', 'optional')]), dict([('id', 273), ('criticality', 'ignore'), ('Extension', _____DirectTransfer_protocolExtensions__item__id_tab_val_Extension_4), ('presence', 'optional')]), dict([('id', 275), ('criticality', 'ignore'), ('Extension', _____DirectTransfer_protocolExtensions__item__id_tab_val_Extension_5), ('presence', 'optional')])], rr=[], ev=[], er=[])
     ___DirectTransfer_protocolExtensions__item__id._const_tab = ____DirectTransfer_protocolExtensions__item__id_tab
     ___DirectTransfer_protocolExtensions__item__id._const_tab_at = None
     ___DirectTransfer_protocolExtensions__item__id._const_tab_id = 'id'
@@ -17512,7 +17512,7 @@ class RANAP_PDU_Contents:
     ____RedirectionIndication__item__id_tab_val_Value_2 = BIT_STR(name='Value', mode=MODE_TYPE, typeref=ASN1RefType(('RANAP-IEs', 'NAS-SequenceNumber')))
     ____RedirectionIndication__item__id_tab_val_Value_3 = CHOICE(name='Value', mode=MODE_TYPE, typeref=ASN1RefType(('RANAP-IEs', 'PermanentNAS-UE-ID')))
     ____RedirectionIndication__item__id_tab_val_Value_4 = SEQ(name='Value', mode=MODE_TYPE, typeref=ASN1RefType(('RANAP-IEs', 'Additional-CSPS-coordination-information')))
-    ___RedirectionIndication__item__id_tab._val = ASN1Set(rv=[dict([('id', 16), ('criticality', 'ignore'), ('Value', ____RedirectionIndication__item__id_tab_val_Value_0), ('presence', 'mandatory')]), dict([('id', 131), ('criticality', 'ignore'), ('Value', ____RedirectionIndication__item__id_tab_val_Value_1), ('presence', 'mandatory')]), dict([('id', 130), ('criticality', 'ignore'), ('Value', ____RedirectionIndication__item__id_tab_val_Value_2), ('presence', 'optional')]), dict([('id', 23), ('criticality', 'ignore'), ('Value', ____RedirectionIndication__item__id_tab_val_Value_3), ('presence', 'optional')]), dict([('id', 280), ('criticality', 'reject'), ('Value', ____RedirectionIndication__item__id_tab_val_Value_4), ('presence', 'optional')])], rr=[], ev=None, er=[])
+    ___RedirectionIndication__item__id_tab._val = ASN1Set(rv=[dict([('id', 16), ('criticality', 'ignore'), ('Value', ____RedirectionIndication__item__id_tab_val_Value_0), ('presence', 'mandatory')]), dict([('id', 131), ('criticality', 'ignore'), ('Value', ____RedirectionIndication__item__id_tab_val_Value_1), ('presence', 'mandatory')]), dict([('id', 130), ('criticality', 'ignore'), ('Value', ____RedirectionIndication__item__id_tab_val_Value_2), ('presence', 'optional')]), dict([('id', 23), ('criticality', 'ignore'), ('Value', ____RedirectionIndication__item__id_tab_val_Value_3), ('presence', 'optional')]), dict([('id', 280), ('criticality', 'reject'), ('Value', ____RedirectionIndication__item__id_tab_val_Value_4), ('presence', 'optional')])], rr=[], ev=[], er=[])
     __RedirectionIndication__item__id._const_tab = ___RedirectionIndication__item__id_tab
     __RedirectionIndication__item__id._const_tab_at = None
     __RedirectionIndication__item__id._const_tab_id = 'id'
@@ -17550,7 +17550,7 @@ class RANAP_PDU_Contents:
     ____Overload_protocolIEs__item__id_tab = CLASS(name='_tab_RANAP-PROTOCOL-IES', mode=MODE_SET, typeref=ASN1RefType(('RANAP-Containers', 'RANAP-PROTOCOL-IES')))
     _____Overload_protocolIEs__item__id_tab_val_Value_0 = INT(name='Value', mode=MODE_TYPE, typeref=ASN1RefType(('RANAP-IEs', 'NumberOfSteps')))
     _____Overload_protocolIEs__item__id_tab_val_Value_1 = SEQ(name='Value', mode=MODE_TYPE, typeref=ASN1RefType(('RANAP-IEs', 'GlobalRNC-ID')))
-    ____Overload_protocolIEs__item__id_tab._val = ASN1Set(rv=[dict([('id', 18), ('criticality', 'ignore'), ('Value', _____Overload_protocolIEs__item__id_tab_val_Value_0), ('presence', 'optional')]), dict([('id', 86), ('criticality', 'ignore'), ('Value', _____Overload_protocolIEs__item__id_tab_val_Value_1), ('presence', 'optional')])], rr=[], ev=None, er=[])
+    ____Overload_protocolIEs__item__id_tab._val = ASN1Set(rv=[dict([('id', 18), ('criticality', 'ignore'), ('Value', _____Overload_protocolIEs__item__id_tab_val_Value_0), ('presence', 'optional')]), dict([('id', 86), ('criticality', 'ignore'), ('Value', _____Overload_protocolIEs__item__id_tab_val_Value_1), ('presence', 'optional')])], rr=[], ev=[], er=[])
     ___Overload_protocolIEs__item__id._const_tab = ____Overload_protocolIEs__item__id_tab
     ___Overload_protocolIEs__item__id._const_tab_at = None
     ___Overload_protocolIEs__item__id._const_tab_id = 'id'
@@ -17578,7 +17578,7 @@ class RANAP_PDU_Contents:
     _____Overload_protocolExtensions__item__id_tab_val_Extension_1 = SEQ(name='Extension', mode=MODE_TYPE, typeref=ASN1RefType(('RANAP-IEs', 'GlobalCN-ID')))
     _____Overload_protocolExtensions__item__id_tab_val_Extension_2 = INT(name='Extension', mode=MODE_TYPE, typeref=ASN1RefType(('RANAP-IEs', 'ExtendedRNC-ID')))
     _____Overload_protocolExtensions__item__id_tab_val_Extension_3 = BIT_STR(name='Extension', mode=MODE_TYPE, typeref=ASN1RefType(('RANAP-IEs', 'Priority-Class-Indicator')))
-    ____Overload_protocolExtensions__item__id_tab._val = ASN1Set(rv=[dict([('id', 3), ('criticality', 'ignore'), ('Extension', _____Overload_protocolExtensions__item__id_tab_val_Extension_0), ('presence', 'optional')]), dict([('id', 96), ('criticality', 'ignore'), ('Extension', _____Overload_protocolExtensions__item__id_tab_val_Extension_1), ('presence', 'optional')]), dict([('id', 171), ('criticality', 'reject'), ('Extension', _____Overload_protocolExtensions__item__id_tab_val_Extension_2), ('presence', 'optional')]), dict([('id', 245), ('criticality', 'ignore'), ('Extension', _____Overload_protocolExtensions__item__id_tab_val_Extension_3), ('presence', 'optional')])], rr=[], ev=None, er=[])
+    ____Overload_protocolExtensions__item__id_tab._val = ASN1Set(rv=[dict([('id', 3), ('criticality', 'ignore'), ('Extension', _____Overload_protocolExtensions__item__id_tab_val_Extension_0), ('presence', 'optional')]), dict([('id', 96), ('criticality', 'ignore'), ('Extension', _____Overload_protocolExtensions__item__id_tab_val_Extension_1), ('presence', 'optional')]), dict([('id', 171), ('criticality', 'reject'), ('Extension', _____Overload_protocolExtensions__item__id_tab_val_Extension_2), ('presence', 'optional')]), dict([('id', 245), ('criticality', 'ignore'), ('Extension', _____Overload_protocolExtensions__item__id_tab_val_Extension_3), ('presence', 'optional')])], rr=[], ev=[], er=[])
     ___Overload_protocolExtensions__item__id._const_tab = ____Overload_protocolExtensions__item__id_tab
     ___Overload_protocolExtensions__item__id._const_tab_at = None
     ___Overload_protocolExtensions__item__id._const_tab_id = 'id'
@@ -17628,7 +17628,7 @@ class RANAP_PDU_Contents:
     _____ErrorIndication_protocolIEs__item__id_tab_val_Value_1 = SEQ(name='Value', mode=MODE_TYPE, typeref=ASN1RefType(('RANAP-IEs', 'CriticalityDiagnostics')))
     _____ErrorIndication_protocolIEs__item__id_tab_val_Value_2 = ENUM(name='Value', mode=MODE_TYPE, typeref=ASN1RefType(('RANAP-IEs', 'CN-DomainIndicator')))
     _____ErrorIndication_protocolIEs__item__id_tab_val_Value_3 = SEQ(name='Value', mode=MODE_TYPE, typeref=ASN1RefType(('RANAP-IEs', 'GlobalRNC-ID')))
-    ____ErrorIndication_protocolIEs__item__id_tab._val = ASN1Set(rv=[dict([('id', 4), ('criticality', 'ignore'), ('Value', _____ErrorIndication_protocolIEs__item__id_tab_val_Value_0), ('presence', 'optional')]), dict([('id', 9), ('criticality', 'ignore'), ('Value', _____ErrorIndication_protocolIEs__item__id_tab_val_Value_1), ('presence', 'optional')]), dict([('id', 3), ('criticality', 'ignore'), ('Value', _____ErrorIndication_protocolIEs__item__id_tab_val_Value_2), ('presence', 'optional')]), dict([('id', 86), ('criticality', 'ignore'), ('Value', _____ErrorIndication_protocolIEs__item__id_tab_val_Value_3), ('presence', 'optional')])], rr=[], ev=None, er=[])
+    ____ErrorIndication_protocolIEs__item__id_tab._val = ASN1Set(rv=[dict([('id', 4), ('criticality', 'ignore'), ('Value', _____ErrorIndication_protocolIEs__item__id_tab_val_Value_0), ('presence', 'optional')]), dict([('id', 9), ('criticality', 'ignore'), ('Value', _____ErrorIndication_protocolIEs__item__id_tab_val_Value_1), ('presence', 'optional')]), dict([('id', 3), ('criticality', 'ignore'), ('Value', _____ErrorIndication_protocolIEs__item__id_tab_val_Value_2), ('presence', 'optional')]), dict([('id', 86), ('criticality', 'ignore'), ('Value', _____ErrorIndication_protocolIEs__item__id_tab_val_Value_3), ('presence', 'optional')])], rr=[], ev=[], er=[])
     ___ErrorIndication_protocolIEs__item__id._const_tab = ____ErrorIndication_protocolIEs__item__id_tab
     ___ErrorIndication_protocolIEs__item__id._const_tab_at = None
     ___ErrorIndication_protocolIEs__item__id._const_tab_id = 'id'
@@ -17654,7 +17654,7 @@ class RANAP_PDU_Contents:
     ____ErrorIndication_protocolExtensions__item__id_tab = CLASS(name='_tab_RANAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION')))
     _____ErrorIndication_protocolExtensions__item__id_tab_val_Extension_0 = SEQ(name='Extension', mode=MODE_TYPE, typeref=ASN1RefType(('RANAP-IEs', 'GlobalCN-ID')))
     _____ErrorIndication_protocolExtensions__item__id_tab_val_Extension_1 = INT(name='Extension', mode=MODE_TYPE, typeref=ASN1RefType(('RANAP-IEs', 'ExtendedRNC-ID')))
-    ____ErrorIndication_protocolExtensions__item__id_tab._val = ASN1Set(rv=[dict([('id', 96), ('criticality', 'ignore'), ('Extension', _____ErrorIndication_protocolExtensions__item__id_tab_val_Extension_0), ('presence', 'optional')]), dict([('id', 171), ('criticality', 'reject'), ('Extension', _____ErrorIndication_protocolExtensions__item__id_tab_val_Extension_1), ('presence', 'optional')])], rr=[], ev=None, er=[])
+    ____ErrorIndication_protocolExtensions__item__id_tab._val = ASN1Set(rv=[dict([('id', 96), ('criticality', 'ignore'), ('Extension', _____ErrorIndication_protocolExtensions__item__id_tab_val_Extension_0), ('presence', 'optional')]), dict([('id', 171), ('criticality', 'reject'), ('Extension', _____ErrorIndication_protocolExtensions__item__id_tab_val_Extension_1), ('presence', 'optional')])], rr=[], ev=[], er=[])
     ___ErrorIndication_protocolExtensions__item__id._const_tab = ____ErrorIndication_protocolExtensions__item__id_tab
     ___ErrorIndication_protocolExtensions__item__id._const_tab_at = None
     ___ErrorIndication_protocolExtensions__item__id._const_tab_id = 'id'
@@ -17701,7 +17701,7 @@ class RANAP_PDU_Contents:
     ___SRNS_DataForwardCommand_protocolIEs__item__id = INT(name='id', mode=MODE_TYPE, tag=(0, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('RANAP-Containers', 'RANAP-PROTOCOL-IES'), ['id']))
     ____SRNS_DataForwardCommand_protocolIEs__item__id_tab = CLASS(name='_tab_RANAP-PROTOCOL-IES', mode=MODE_SET, typeref=ASN1RefType(('RANAP-Containers', 'RANAP-PROTOCOL-IES')))
     _____SRNS_DataForwardCommand_protocolIEs__item__id_tab_val_Value_0 = SEQ_OF(name='Value', mode=MODE_TYPE, typeref=ASN1RefType(('RANAP-PDU-Contents', 'RAB-DataForwardingList')))
-    ____SRNS_DataForwardCommand_protocolIEs__item__id_tab._val = ASN1Set(rv=[dict([('id', 28), ('criticality', 'ignore'), ('Value', _____SRNS_DataForwardCommand_protocolIEs__item__id_tab_val_Value_0), ('presence', 'optional')])], rr=[], ev=None, er=[])
+    ____SRNS_DataForwardCommand_protocolIEs__item__id_tab._val = ASN1Set(rv=[dict([('id', 28), ('criticality', 'ignore'), ('Value', _____SRNS_DataForwardCommand_protocolIEs__item__id_tab_val_Value_0), ('presence', 'optional')])], rr=[], ev=[], er=[])
     ___SRNS_DataForwardCommand_protocolIEs__item__id._const_tab = ____SRNS_DataForwardCommand_protocolIEs__item__id_tab
     ___SRNS_DataForwardCommand_protocolIEs__item__id._const_tab_at = None
     ___SRNS_DataForwardCommand_protocolIEs__item__id._const_tab_id = 'id'
@@ -17725,19 +17725,19 @@ class RANAP_PDU_Contents:
     __SRNS_DataForwardCommand_protocolExtensions__item_ = SEQ(name='_item_', mode=MODE_TYPE, typeref=ASN1RefType(('RANAP-Containers', 'ProtocolExtensionField')))
     ___SRNS_DataForwardCommand_protocolExtensions__item__id = INT(name='id', mode=MODE_TYPE, tag=(0, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION'), ['id']))
     ____SRNS_DataForwardCommand_protocolExtensions__item__id_tab = CLASS(name='_tab_RANAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION')))
-    ____SRNS_DataForwardCommand_protocolExtensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____SRNS_DataForwardCommand_protocolExtensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___SRNS_DataForwardCommand_protocolExtensions__item__id._const_tab = ____SRNS_DataForwardCommand_protocolExtensions__item__id_tab
     ___SRNS_DataForwardCommand_protocolExtensions__item__id._const_tab_at = None
     ___SRNS_DataForwardCommand_protocolExtensions__item__id._const_tab_id = 'id'
     ___SRNS_DataForwardCommand_protocolExtensions__item__criticality = ENUM(name='criticality', mode=MODE_TYPE, tag=(1, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION'), ['criticality']))
     ____SRNS_DataForwardCommand_protocolExtensions__item__criticality_tab = CLASS(name='_tab_RANAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION')))
-    ____SRNS_DataForwardCommand_protocolExtensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____SRNS_DataForwardCommand_protocolExtensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___SRNS_DataForwardCommand_protocolExtensions__item__criticality._const_tab = ____SRNS_DataForwardCommand_protocolExtensions__item__criticality_tab
     ___SRNS_DataForwardCommand_protocolExtensions__item__criticality._const_tab_at = ('..', 'id')
     ___SRNS_DataForwardCommand_protocolExtensions__item__criticality._const_tab_id = 'criticality'
     ___SRNS_DataForwardCommand_protocolExtensions__item__extensionValue = OPEN(name='extensionValue', mode=MODE_TYPE, tag=(2, TAG_CONTEXT_SPEC, TAG_EXPLICIT), typeref=ASN1RefClassField(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION'), ['Extension']))
     ____SRNS_DataForwardCommand_protocolExtensions__item__extensionValue_tab = CLASS(name='_tab_RANAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION')))
-    ____SRNS_DataForwardCommand_protocolExtensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____SRNS_DataForwardCommand_protocolExtensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___SRNS_DataForwardCommand_protocolExtensions__item__extensionValue._const_tab = ____SRNS_DataForwardCommand_protocolExtensions__item__extensionValue_tab
     ___SRNS_DataForwardCommand_protocolExtensions__item__extensionValue._const_tab_at = ('..', 'id')
     ___SRNS_DataForwardCommand_protocolExtensions__item__extensionValue._const_tab_id = 'Extension'
@@ -17771,7 +17771,7 @@ class RANAP_PDU_Contents:
     ___ForwardSRNS_Context_protocolIEs__item__id = INT(name='id', mode=MODE_TYPE, tag=(0, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('RANAP-Containers', 'RANAP-PROTOCOL-IES'), ['id']))
     ____ForwardSRNS_Context_protocolIEs__item__id_tab = CLASS(name='_tab_RANAP-PROTOCOL-IES', mode=MODE_SET, typeref=ASN1RefType(('RANAP-Containers', 'RANAP-PROTOCOL-IES')))
     _____ForwardSRNS_Context_protocolIEs__item__id_tab_val_Value_0 = SEQ_OF(name='Value', mode=MODE_TYPE, typeref=ASN1RefType(('RANAP-PDU-Contents', 'RAB-ContextList')))
-    ____ForwardSRNS_Context_protocolIEs__item__id_tab._val = ASN1Set(rv=[dict([('id', 25), ('criticality', 'ignore'), ('Value', _____ForwardSRNS_Context_protocolIEs__item__id_tab_val_Value_0), ('presence', 'mandatory')])], rr=[], ev=None, er=[])
+    ____ForwardSRNS_Context_protocolIEs__item__id_tab._val = ASN1Set(rv=[dict([('id', 25), ('criticality', 'ignore'), ('Value', _____ForwardSRNS_Context_protocolIEs__item__id_tab_val_Value_0), ('presence', 'mandatory')])], rr=[], ev=[], er=[])
     ___ForwardSRNS_Context_protocolIEs__item__id._const_tab = ____ForwardSRNS_Context_protocolIEs__item__id_tab
     ___ForwardSRNS_Context_protocolIEs__item__id._const_tab_at = None
     ___ForwardSRNS_Context_protocolIEs__item__id._const_tab_id = 'id'
@@ -17796,7 +17796,7 @@ class RANAP_PDU_Contents:
     ___ForwardSRNS_Context_protocolExtensions__item__id = INT(name='id', mode=MODE_TYPE, tag=(0, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION'), ['id']))
     ____ForwardSRNS_Context_protocolExtensions__item__id_tab = CLASS(name='_tab_RANAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION')))
     _____ForwardSRNS_Context_protocolExtensions__item__id_tab_val_Extension_0 = OCT_STR(name='Extension', mode=MODE_TYPE, typeref=ASN1RefType(('RANAP-IEs', 'RRC-Container')))
-    ____ForwardSRNS_Context_protocolExtensions__item__id_tab._val = ASN1Set(rv=[dict([('id', 103), ('criticality', 'ignore'), ('Extension', _____ForwardSRNS_Context_protocolExtensions__item__id_tab_val_Extension_0), ('presence', 'optional')])], rr=[], ev=None, er=[])
+    ____ForwardSRNS_Context_protocolExtensions__item__id_tab._val = ASN1Set(rv=[dict([('id', 103), ('criticality', 'ignore'), ('Extension', _____ForwardSRNS_Context_protocolExtensions__item__id_tab_val_Extension_0), ('presence', 'optional')])], rr=[], ev=[], er=[])
     ___ForwardSRNS_Context_protocolExtensions__item__id._const_tab = ____ForwardSRNS_Context_protocolExtensions__item__id_tab
     ___ForwardSRNS_Context_protocolExtensions__item__id._const_tab_at = None
     ___ForwardSRNS_Context_protocolExtensions__item__id._const_tab_id = 'id'
@@ -17840,7 +17840,7 @@ class RANAP_PDU_Contents:
     ____RAB_AssignmentRequest_protocolIEs__item__id_tab = CLASS(name='_tab_RANAP-PROTOCOL-IES', mode=MODE_SET, typeref=ASN1RefType(('RANAP-Containers', 'RANAP-PROTOCOL-IES')))
     _____RAB_AssignmentRequest_protocolIEs__item__id_tab_val_Value_0 = SEQ_OF(name='Value', mode=MODE_TYPE, typeref=ASN1RefType(('RANAP-PDU-Contents', 'RAB-SetupOrModifyList')))
     _____RAB_AssignmentRequest_protocolIEs__item__id_tab_val_Value_1 = SEQ_OF(name='Value', mode=MODE_TYPE, typeref=ASN1RefType(('RANAP-PDU-Contents', 'RAB-ReleaseList')))
-    ____RAB_AssignmentRequest_protocolIEs__item__id_tab._val = ASN1Set(rv=[dict([('id', 54), ('criticality', 'ignore'), ('Value', _____RAB_AssignmentRequest_protocolIEs__item__id_tab_val_Value_0), ('presence', 'optional')]), dict([('id', 41), ('criticality', 'ignore'), ('Value', _____RAB_AssignmentRequest_protocolIEs__item__id_tab_val_Value_1), ('presence', 'optional')])], rr=[], ev=None, er=[])
+    ____RAB_AssignmentRequest_protocolIEs__item__id_tab._val = ASN1Set(rv=[dict([('id', 54), ('criticality', 'ignore'), ('Value', _____RAB_AssignmentRequest_protocolIEs__item__id_tab_val_Value_0), ('presence', 'optional')]), dict([('id', 41), ('criticality', 'ignore'), ('Value', _____RAB_AssignmentRequest_protocolIEs__item__id_tab_val_Value_1), ('presence', 'optional')])], rr=[], ev=[], er=[])
     ___RAB_AssignmentRequest_protocolIEs__item__id._const_tab = ____RAB_AssignmentRequest_protocolIEs__item__id_tab
     ___RAB_AssignmentRequest_protocolIEs__item__id._const_tab_at = None
     ___RAB_AssignmentRequest_protocolIEs__item__id._const_tab_id = 'id'
@@ -17866,7 +17866,7 @@ class RANAP_PDU_Contents:
     ____RAB_AssignmentRequest_protocolExtensions__item__id_tab = CLASS(name='_tab_RANAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION')))
     _____RAB_AssignmentRequest_protocolExtensions__item__id_tab_val_Extension_0 = SEQ(name='Extension', mode=MODE_TYPE, typeref=ASN1RefType(('RANAP-IEs', 'UE-AggregateMaximumBitRate')))
     _____RAB_AssignmentRequest_protocolExtensions__item__id_tab_val_Extension_1 = OCT_STR(name='Extension', mode=MODE_TYPE, typeref=ASN1RefType(('RANAP-IEs', 'MSISDN')))
-    ____RAB_AssignmentRequest_protocolExtensions__item__id_tab._val = ASN1Set(rv=[dict([('id', 233), ('criticality', 'ignore'), ('Extension', _____RAB_AssignmentRequest_protocolExtensions__item__id_tab_val_Extension_0), ('presence', 'optional')]), dict([('id', 239), ('criticality', 'ignore'), ('Extension', _____RAB_AssignmentRequest_protocolExtensions__item__id_tab_val_Extension_1), ('presence', 'optional')])], rr=[], ev=None, er=[])
+    ____RAB_AssignmentRequest_protocolExtensions__item__id_tab._val = ASN1Set(rv=[dict([('id', 233), ('criticality', 'ignore'), ('Extension', _____RAB_AssignmentRequest_protocolExtensions__item__id_tab_val_Extension_0), ('presence', 'optional')]), dict([('id', 239), ('criticality', 'ignore'), ('Extension', _____RAB_AssignmentRequest_protocolExtensions__item__id_tab_val_Extension_1), ('presence', 'optional')])], rr=[], ev=[], er=[])
     ___RAB_AssignmentRequest_protocolExtensions__item__id._const_tab = ____RAB_AssignmentRequest_protocolExtensions__item__id_tab
     ___RAB_AssignmentRequest_protocolExtensions__item__id._const_tab_at = None
     ___RAB_AssignmentRequest_protocolExtensions__item__id._const_tab_id = 'id'
@@ -17906,7 +17906,7 @@ class RANAP_PDU_Contents:
     ____RAB_SetupOrModifyList__item___item__id_tab = CLASS(name='_tab_RANAP-PROTOCOL-IES-PAIR', mode=MODE_SET, typeref=ASN1RefType(('RANAP-Containers', 'RANAP-PROTOCOL-IES-PAIR')))
     _____RAB_SetupOrModifyList__item___item__id_tab_val_FirstValue_0 = SEQ(name='FirstValue', mode=MODE_TYPE, typeref=ASN1RefType(('RANAP-PDU-Contents', 'RAB-SetupOrModifyItemFirst')))
     _____RAB_SetupOrModifyList__item___item__id_tab_val_SecondValue_0 = SEQ(name='SecondValue', mode=MODE_TYPE, typeref=ASN1RefType(('RANAP-PDU-Contents', 'RAB-SetupOrModifyItemSecond')))
-    ____RAB_SetupOrModifyList__item___item__id_tab._val = ASN1Set(rv=[dict([('id', 53), ('firstCriticality', 'reject'), ('FirstValue', _____RAB_SetupOrModifyList__item___item__id_tab_val_FirstValue_0), ('secondCriticality', 'ignore'), ('SecondValue', _____RAB_SetupOrModifyList__item___item__id_tab_val_SecondValue_0), ('presence', 'mandatory')])], rr=[], ev=None, er=[])
+    ____RAB_SetupOrModifyList__item___item__id_tab._val = ASN1Set(rv=[dict([('id', 53), ('firstCriticality', 'reject'), ('FirstValue', _____RAB_SetupOrModifyList__item___item__id_tab_val_FirstValue_0), ('secondCriticality', 'ignore'), ('SecondValue', _____RAB_SetupOrModifyList__item___item__id_tab_val_SecondValue_0), ('presence', 'mandatory')])], rr=[], ev=[], er=[])
     ___RAB_SetupOrModifyList__item___item__id._const_tab = ____RAB_SetupOrModifyList__item___item__id_tab
     ___RAB_SetupOrModifyList__item___item__id._const_tab_at = None
     ___RAB_SetupOrModifyList__item___item__id._const_tab_id = 'id'
@@ -17960,7 +17960,7 @@ class RANAP_PDU_Contents:
     _____RAB_SetupOrModifyItemFirst_iE_Extensions__item__id_tab_val_Extension_0 = ENUM(name='Extension', mode=MODE_TYPE, typeref=ASN1RefType(('RANAP-IEs', 'E-UTRAN-Service-Handover')))
     _____RAB_SetupOrModifyItemFirst_iE_Extensions__item__id_tab_val_Extension_1 = OCT_STR(name='Extension', mode=MODE_TYPE, typeref=ASN1RefType(('RANAP-IEs', 'Correlation-ID')))
     _____RAB_SetupOrModifyItemFirst_iE_Extensions__item__id_tab_val_Extension_2 = OCT_STR(name='Extension', mode=MODE_TYPE, typeref=ASN1RefType(('RANAP-IEs', 'Correlation-ID')))
-    ____RAB_SetupOrModifyItemFirst_iE_Extensions__item__id_tab._val = ASN1Set(rv=[dict([('id', 231), ('criticality', 'ignore'), ('Extension', _____RAB_SetupOrModifyItemFirst_iE_Extensions__item__id_tab_val_Extension_0), ('presence', 'optional')]), dict([('id', 242), ('criticality', 'ignore'), ('Extension', _____RAB_SetupOrModifyItemFirst_iE_Extensions__item__id_tab_val_Extension_1), ('presence', 'optional')]), dict([('id', 274), ('criticality', 'ignore'), ('Extension', _____RAB_SetupOrModifyItemFirst_iE_Extensions__item__id_tab_val_Extension_2), ('presence', 'optional')])], rr=[], ev=None, er=[])
+    ____RAB_SetupOrModifyItemFirst_iE_Extensions__item__id_tab._val = ASN1Set(rv=[dict([('id', 231), ('criticality', 'ignore'), ('Extension', _____RAB_SetupOrModifyItemFirst_iE_Extensions__item__id_tab_val_Extension_0), ('presence', 'optional')]), dict([('id', 242), ('criticality', 'ignore'), ('Extension', _____RAB_SetupOrModifyItemFirst_iE_Extensions__item__id_tab_val_Extension_1), ('presence', 'optional')]), dict([('id', 274), ('criticality', 'ignore'), ('Extension', _____RAB_SetupOrModifyItemFirst_iE_Extensions__item__id_tab_val_Extension_2), ('presence', 'optional')])], rr=[], ev=[], er=[])
     ___RAB_SetupOrModifyItemFirst_iE_Extensions__item__id._const_tab = ____RAB_SetupOrModifyItemFirst_iE_Extensions__item__id_tab
     ___RAB_SetupOrModifyItemFirst_iE_Extensions__item__id._const_tab_at = None
     ___RAB_SetupOrModifyItemFirst_iE_Extensions__item__id._const_tab_id = 'id'
@@ -17999,19 +17999,19 @@ class RANAP_PDU_Contents:
     __TransportLayerInformation_iE_Extensions__item_ = SEQ(name='_item_', mode=MODE_TYPE, typeref=ASN1RefType(('RANAP-Containers', 'ProtocolExtensionField')))
     ___TransportLayerInformation_iE_Extensions__item__id = INT(name='id', mode=MODE_TYPE, tag=(0, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION'), ['id']))
     ____TransportLayerInformation_iE_Extensions__item__id_tab = CLASS(name='_tab_RANAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION')))
-    ____TransportLayerInformation_iE_Extensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____TransportLayerInformation_iE_Extensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___TransportLayerInformation_iE_Extensions__item__id._const_tab = ____TransportLayerInformation_iE_Extensions__item__id_tab
     ___TransportLayerInformation_iE_Extensions__item__id._const_tab_at = None
     ___TransportLayerInformation_iE_Extensions__item__id._const_tab_id = 'id'
     ___TransportLayerInformation_iE_Extensions__item__criticality = ENUM(name='criticality', mode=MODE_TYPE, tag=(1, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION'), ['criticality']))
     ____TransportLayerInformation_iE_Extensions__item__criticality_tab = CLASS(name='_tab_RANAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION')))
-    ____TransportLayerInformation_iE_Extensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____TransportLayerInformation_iE_Extensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___TransportLayerInformation_iE_Extensions__item__criticality._const_tab = ____TransportLayerInformation_iE_Extensions__item__criticality_tab
     ___TransportLayerInformation_iE_Extensions__item__criticality._const_tab_at = ('..', 'id')
     ___TransportLayerInformation_iE_Extensions__item__criticality._const_tab_id = 'criticality'
     ___TransportLayerInformation_iE_Extensions__item__extensionValue = OPEN(name='extensionValue', mode=MODE_TYPE, tag=(2, TAG_CONTEXT_SPEC, TAG_EXPLICIT), typeref=ASN1RefClassField(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION'), ['Extension']))
     ____TransportLayerInformation_iE_Extensions__item__extensionValue_tab = CLASS(name='_tab_RANAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION')))
-    ____TransportLayerInformation_iE_Extensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____TransportLayerInformation_iE_Extensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___TransportLayerInformation_iE_Extensions__item__extensionValue._const_tab = ____TransportLayerInformation_iE_Extensions__item__extensionValue_tab
     ___TransportLayerInformation_iE_Extensions__item__extensionValue._const_tab_at = ('..', 'id')
     ___TransportLayerInformation_iE_Extensions__item__extensionValue._const_tab_id = 'Extension'
@@ -18057,7 +18057,7 @@ class RANAP_PDU_Contents:
     _____RAB_SetupOrModifyItemSecond_iE_Extensions__item__id_tab_val_Extension_1 = OCT_STR(name='Extension', mode=MODE_TYPE, typeref=ASN1RefType(('RANAP-IEs', 'GERAN-BSC-Container')))
     _____RAB_SetupOrModifyItemSecond_iE_Extensions__item__id_tab_val_Extension_2 = SEQ_OF(name='Extension', mode=MODE_TYPE, typeref=ASN1RefType(('RANAP-IEs', 'PDP-TypeInformation-extension')))
     _____RAB_SetupOrModifyItemSecond_iE_Extensions__item__id_tab_val_Extension_3 = SEQ(name='Extension', mode=MODE_TYPE, typeref=ASN1RefType(('RANAP-IEs', 'Offload-RAB-Parameters')))
-    ____RAB_SetupOrModifyItemSecond_iE_Extensions__item__id_tab._val = ASN1Set(rv=[dict([('id', 89), ('criticality', 'ignore'), ('Extension', _____RAB_SetupOrModifyItemSecond_iE_Extensions__item__id_tab_val_Extension_0), ('presence', 'optional')]), dict([('id', 107), ('criticality', 'ignore'), ('Extension', _____RAB_SetupOrModifyItemSecond_iE_Extensions__item__id_tab_val_Extension_1), ('presence', 'optional')]), dict([('id', 238), ('criticality', 'ignore'), ('Extension', _____RAB_SetupOrModifyItemSecond_iE_Extensions__item__id_tab_val_Extension_2), ('presence', 'optional')]), dict([('id', 240), ('criticality', 'ignore'), ('Extension', _____RAB_SetupOrModifyItemSecond_iE_Extensions__item__id_tab_val_Extension_3), ('presence', 'optional')])], rr=[], ev=None, er=[])
+    ____RAB_SetupOrModifyItemSecond_iE_Extensions__item__id_tab._val = ASN1Set(rv=[dict([('id', 89), ('criticality', 'ignore'), ('Extension', _____RAB_SetupOrModifyItemSecond_iE_Extensions__item__id_tab_val_Extension_0), ('presence', 'optional')]), dict([('id', 107), ('criticality', 'ignore'), ('Extension', _____RAB_SetupOrModifyItemSecond_iE_Extensions__item__id_tab_val_Extension_1), ('presence', 'optional')]), dict([('id', 238), ('criticality', 'ignore'), ('Extension', _____RAB_SetupOrModifyItemSecond_iE_Extensions__item__id_tab_val_Extension_2), ('presence', 'optional')]), dict([('id', 240), ('criticality', 'ignore'), ('Extension', _____RAB_SetupOrModifyItemSecond_iE_Extensions__item__id_tab_val_Extension_3), ('presence', 'optional')])], rr=[], ev=[], er=[])
     ___RAB_SetupOrModifyItemSecond_iE_Extensions__item__id._const_tab = ____RAB_SetupOrModifyItemSecond_iE_Extensions__item__id_tab
     ___RAB_SetupOrModifyItemSecond_iE_Extensions__item__id._const_tab_at = None
     ___RAB_SetupOrModifyItemSecond_iE_Extensions__item__id._const_tab_id = 'id'
@@ -18114,7 +18114,7 @@ class RANAP_PDU_Contents:
     _____RAB_AssignmentResponse_protocolIEs__item__id_tab_val_Value_3 = SEQ_OF(name='Value', mode=MODE_TYPE, typeref=ASN1RefType(('RANAP-PDU-Contents', 'RAB-FailedList')))
     _____RAB_AssignmentResponse_protocolIEs__item__id_tab_val_Value_4 = SEQ_OF(name='Value', mode=MODE_TYPE, typeref=ASN1RefType(('RANAP-PDU-Contents', 'RAB-ReleaseFailedList')))
     _____RAB_AssignmentResponse_protocolIEs__item__id_tab_val_Value_5 = SEQ(name='Value', mode=MODE_TYPE, typeref=ASN1RefType(('RANAP-IEs', 'CriticalityDiagnostics')))
-    ____RAB_AssignmentResponse_protocolIEs__item__id_tab._val = ASN1Set(rv=[dict([('id', 52), ('criticality', 'ignore'), ('Value', _____RAB_AssignmentResponse_protocolIEs__item__id_tab_val_Value_0), ('presence', 'optional')]), dict([('id', 43), ('criticality', 'ignore'), ('Value', _____RAB_AssignmentResponse_protocolIEs__item__id_tab_val_Value_1), ('presence', 'optional')]), dict([('id', 38), ('criticality', 'ignore'), ('Value', _____RAB_AssignmentResponse_protocolIEs__item__id_tab_val_Value_2), ('presence', 'optional')]), dict([('id', 35), ('criticality', 'ignore'), ('Value', _____RAB_AssignmentResponse_protocolIEs__item__id_tab_val_Value_3), ('presence', 'optional')]), dict([('id', 39), ('criticality', 'ignore'), ('Value', _____RAB_AssignmentResponse_protocolIEs__item__id_tab_val_Value_4), ('presence', 'optional')]), dict([('id', 9), ('criticality', 'ignore'), ('Value', _____RAB_AssignmentResponse_protocolIEs__item__id_tab_val_Value_5), ('presence', 'optional')])], rr=[], ev=None, er=[])
+    ____RAB_AssignmentResponse_protocolIEs__item__id_tab._val = ASN1Set(rv=[dict([('id', 52), ('criticality', 'ignore'), ('Value', _____RAB_AssignmentResponse_protocolIEs__item__id_tab_val_Value_0), ('presence', 'optional')]), dict([('id', 43), ('criticality', 'ignore'), ('Value', _____RAB_AssignmentResponse_protocolIEs__item__id_tab_val_Value_1), ('presence', 'optional')]), dict([('id', 38), ('criticality', 'ignore'), ('Value', _____RAB_AssignmentResponse_protocolIEs__item__id_tab_val_Value_2), ('presence', 'optional')]), dict([('id', 35), ('criticality', 'ignore'), ('Value', _____RAB_AssignmentResponse_protocolIEs__item__id_tab_val_Value_3), ('presence', 'optional')]), dict([('id', 39), ('criticality', 'ignore'), ('Value', _____RAB_AssignmentResponse_protocolIEs__item__id_tab_val_Value_4), ('presence', 'optional')]), dict([('id', 9), ('criticality', 'ignore'), ('Value', _____RAB_AssignmentResponse_protocolIEs__item__id_tab_val_Value_5), ('presence', 'optional')])], rr=[], ev=[], er=[])
     ___RAB_AssignmentResponse_protocolIEs__item__id._const_tab = ____RAB_AssignmentResponse_protocolIEs__item__id_tab
     ___RAB_AssignmentResponse_protocolIEs__item__id._const_tab_at = None
     ___RAB_AssignmentResponse_protocolIEs__item__id._const_tab_id = 'id'
@@ -18139,7 +18139,7 @@ class RANAP_PDU_Contents:
     ___RAB_AssignmentResponse_protocolExtensions__item__id = INT(name='id', mode=MODE_TYPE, tag=(0, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION'), ['id']))
     ____RAB_AssignmentResponse_protocolExtensions__item__id_tab = CLASS(name='_tab_RANAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION')))
     _____RAB_AssignmentResponse_protocolExtensions__item__id_tab_val_Extension_0 = SEQ_OF(name='Extension', mode=MODE_TYPE, typeref=ASN1RefType(('RANAP-PDU-Contents', 'GERAN-Iumode-RAB-FailedList-RABAssgntResponse')))
-    ____RAB_AssignmentResponse_protocolExtensions__item__id_tab._val = ASN1Set(rv=[dict([('id', 110), ('criticality', 'ignore'), ('Extension', _____RAB_AssignmentResponse_protocolExtensions__item__id_tab_val_Extension_0), ('presence', 'optional')])], rr=[], ev=None, er=[])
+    ____RAB_AssignmentResponse_protocolExtensions__item__id_tab._val = ASN1Set(rv=[dict([('id', 110), ('criticality', 'ignore'), ('Extension', _____RAB_AssignmentResponse_protocolExtensions__item__id_tab_val_Extension_0), ('presence', 'optional')])], rr=[], ev=[], er=[])
     ___RAB_AssignmentResponse_protocolExtensions__item__id._const_tab = ____RAB_AssignmentResponse_protocolExtensions__item__id_tab
     ___RAB_AssignmentResponse_protocolExtensions__item__id._const_tab_at = None
     ___RAB_AssignmentResponse_protocolExtensions__item__id._const_tab_id = 'id'
@@ -18182,7 +18182,7 @@ class RANAP_PDU_Contents:
     ___RAB_SetupOrModifiedList__item___item__id = INT(name='id', mode=MODE_TYPE, tag=(0, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('RANAP-Containers', 'RANAP-PROTOCOL-IES'), ['id']))
     ____RAB_SetupOrModifiedList__item___item__id_tab = CLASS(name='_tab_RANAP-PROTOCOL-IES', mode=MODE_SET, typeref=ASN1RefType(('RANAP-Containers', 'RANAP-PROTOCOL-IES')))
     _____RAB_SetupOrModifiedList__item___item__id_tab_val_Value_0 = SEQ(name='Value', mode=MODE_TYPE, typeref=ASN1RefType(('RANAP-PDU-Contents', 'RAB-SetupOrModifiedItem')))
-    ____RAB_SetupOrModifiedList__item___item__id_tab._val = ASN1Set(rv=[dict([('id', 51), ('criticality', 'ignore'), ('Value', _____RAB_SetupOrModifiedList__item___item__id_tab_val_Value_0), ('presence', 'mandatory')])], rr=[], ev=None, er=[])
+    ____RAB_SetupOrModifiedList__item___item__id_tab._val = ASN1Set(rv=[dict([('id', 51), ('criticality', 'ignore'), ('Value', _____RAB_SetupOrModifiedList__item___item__id_tab_val_Value_0), ('presence', 'mandatory')])], rr=[], ev=[], er=[])
     ___RAB_SetupOrModifiedList__item___item__id._const_tab = ____RAB_SetupOrModifiedList__item___item__id_tab
     ___RAB_SetupOrModifiedList__item___item__id._const_tab_at = None
     ___RAB_SetupOrModifiedList__item___item__id._const_tab_id = 'id'
@@ -18221,7 +18221,7 @@ class RANAP_PDU_Contents:
     ___RAB_SetupOrModifiedItem_iE_Extensions__item__id = INT(name='id', mode=MODE_TYPE, tag=(0, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION'), ['id']))
     ____RAB_SetupOrModifiedItem_iE_Extensions__item__id_tab = CLASS(name='_tab_RANAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION')))
     _____RAB_SetupOrModifiedItem_iE_Extensions__item__id_tab_val_Extension_0 = SEQ(name='Extension', mode=MODE_TYPE, typeref=ASN1RefType(('RANAP-IEs', 'Ass-RAB-Parameters')))
-    ____RAB_SetupOrModifiedItem_iE_Extensions__item__id_tab._val = ASN1Set(rv=[dict([('id', 90), ('criticality', 'ignore'), ('Extension', _____RAB_SetupOrModifiedItem_iE_Extensions__item__id_tab_val_Extension_0), ('presence', 'optional')])], rr=[], ev=None, er=[])
+    ____RAB_SetupOrModifiedItem_iE_Extensions__item__id_tab._val = ASN1Set(rv=[dict([('id', 90), ('criticality', 'ignore'), ('Extension', _____RAB_SetupOrModifiedItem_iE_Extensions__item__id_tab_val_Extension_0), ('presence', 'optional')])], rr=[], ev=[], er=[])
     ___RAB_SetupOrModifiedItem_iE_Extensions__item__id._const_tab = ____RAB_SetupOrModifiedItem_iE_Extensions__item__id_tab
     ___RAB_SetupOrModifiedItem_iE_Extensions__item__id._const_tab_at = None
     ___RAB_SetupOrModifiedItem_iE_Extensions__item__id._const_tab_id = 'id'
@@ -18262,7 +18262,7 @@ class RANAP_PDU_Contents:
     ___RAB_ReleasedList__item___item__id = INT(name='id', mode=MODE_TYPE, tag=(0, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('RANAP-Containers', 'RANAP-PROTOCOL-IES'), ['id']))
     ____RAB_ReleasedList__item___item__id_tab = CLASS(name='_tab_RANAP-PROTOCOL-IES', mode=MODE_SET, typeref=ASN1RefType(('RANAP-Containers', 'RANAP-PROTOCOL-IES')))
     _____RAB_ReleasedList__item___item__id_tab_val_Value_0 = SEQ(name='Value', mode=MODE_TYPE, typeref=ASN1RefType(('RANAP-PDU-Contents', 'RAB-ReleasedItem')))
-    ____RAB_ReleasedList__item___item__id_tab._val = ASN1Set(rv=[dict([('id', 42), ('criticality', 'ignore'), ('Value', _____RAB_ReleasedList__item___item__id_tab_val_Value_0), ('presence', 'mandatory')])], rr=[], ev=None, er=[])
+    ____RAB_ReleasedList__item___item__id_tab._val = ASN1Set(rv=[dict([('id', 42), ('criticality', 'ignore'), ('Value', _____RAB_ReleasedList__item___item__id_tab_val_Value_0), ('presence', 'mandatory')])], rr=[], ev=[], er=[])
     ___RAB_ReleasedList__item___item__id._const_tab = ____RAB_ReleasedList__item___item__id_tab
     ___RAB_ReleasedList__item___item__id._const_tab_at = None
     ___RAB_ReleasedList__item___item__id._const_tab_id = 'id'
@@ -18300,19 +18300,19 @@ class RANAP_PDU_Contents:
     __RAB_ReleasedItem_iE_Extensions__item_ = SEQ(name='_item_', mode=MODE_TYPE, typeref=ASN1RefType(('RANAP-Containers', 'ProtocolExtensionField')))
     ___RAB_ReleasedItem_iE_Extensions__item__id = INT(name='id', mode=MODE_TYPE, tag=(0, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION'), ['id']))
     ____RAB_ReleasedItem_iE_Extensions__item__id_tab = CLASS(name='_tab_RANAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION')))
-    ____RAB_ReleasedItem_iE_Extensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____RAB_ReleasedItem_iE_Extensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___RAB_ReleasedItem_iE_Extensions__item__id._const_tab = ____RAB_ReleasedItem_iE_Extensions__item__id_tab
     ___RAB_ReleasedItem_iE_Extensions__item__id._const_tab_at = None
     ___RAB_ReleasedItem_iE_Extensions__item__id._const_tab_id = 'id'
     ___RAB_ReleasedItem_iE_Extensions__item__criticality = ENUM(name='criticality', mode=MODE_TYPE, tag=(1, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION'), ['criticality']))
     ____RAB_ReleasedItem_iE_Extensions__item__criticality_tab = CLASS(name='_tab_RANAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION')))
-    ____RAB_ReleasedItem_iE_Extensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____RAB_ReleasedItem_iE_Extensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___RAB_ReleasedItem_iE_Extensions__item__criticality._const_tab = ____RAB_ReleasedItem_iE_Extensions__item__criticality_tab
     ___RAB_ReleasedItem_iE_Extensions__item__criticality._const_tab_at = ('..', 'id')
     ___RAB_ReleasedItem_iE_Extensions__item__criticality._const_tab_id = 'criticality'
     ___RAB_ReleasedItem_iE_Extensions__item__extensionValue = OPEN(name='extensionValue', mode=MODE_TYPE, tag=(2, TAG_CONTEXT_SPEC, TAG_EXPLICIT), typeref=ASN1RefClassField(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION'), ['Extension']))
     ____RAB_ReleasedItem_iE_Extensions__item__extensionValue_tab = CLASS(name='_tab_RANAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION')))
-    ____RAB_ReleasedItem_iE_Extensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____RAB_ReleasedItem_iE_Extensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___RAB_ReleasedItem_iE_Extensions__item__extensionValue._const_tab = ____RAB_ReleasedItem_iE_Extensions__item__extensionValue_tab
     ___RAB_ReleasedItem_iE_Extensions__item__extensionValue._const_tab_at = ('..', 'id')
     ___RAB_ReleasedItem_iE_Extensions__item__extensionValue._const_tab_id = 'Extension'
@@ -18346,19 +18346,19 @@ class RANAP_PDU_Contents:
     ___DataVolumeList__item__iE_Extensions__item_ = SEQ(name='_item_', mode=MODE_TYPE, typeref=ASN1RefType(('RANAP-Containers', 'ProtocolExtensionField')))
     ____DataVolumeList__item__iE_Extensions__item__id = INT(name='id', mode=MODE_TYPE, tag=(0, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION'), ['id']))
     _____DataVolumeList__item__iE_Extensions__item__id_tab = CLASS(name='_tab_RANAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION')))
-    _____DataVolumeList__item__iE_Extensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    _____DataVolumeList__item__iE_Extensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ____DataVolumeList__item__iE_Extensions__item__id._const_tab = _____DataVolumeList__item__iE_Extensions__item__id_tab
     ____DataVolumeList__item__iE_Extensions__item__id._const_tab_at = None
     ____DataVolumeList__item__iE_Extensions__item__id._const_tab_id = 'id'
     ____DataVolumeList__item__iE_Extensions__item__criticality = ENUM(name='criticality', mode=MODE_TYPE, tag=(1, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION'), ['criticality']))
     _____DataVolumeList__item__iE_Extensions__item__criticality_tab = CLASS(name='_tab_RANAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION')))
-    _____DataVolumeList__item__iE_Extensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    _____DataVolumeList__item__iE_Extensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ____DataVolumeList__item__iE_Extensions__item__criticality._const_tab = _____DataVolumeList__item__iE_Extensions__item__criticality_tab
     ____DataVolumeList__item__iE_Extensions__item__criticality._const_tab_at = ('..', 'id')
     ____DataVolumeList__item__iE_Extensions__item__criticality._const_tab_id = 'criticality'
     ____DataVolumeList__item__iE_Extensions__item__extensionValue = OPEN(name='extensionValue', mode=MODE_TYPE, tag=(2, TAG_CONTEXT_SPEC, TAG_EXPLICIT), typeref=ASN1RefClassField(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION'), ['Extension']))
     _____DataVolumeList__item__iE_Extensions__item__extensionValue_tab = CLASS(name='_tab_RANAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION')))
-    _____DataVolumeList__item__iE_Extensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    _____DataVolumeList__item__iE_Extensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ____DataVolumeList__item__iE_Extensions__item__extensionValue._const_tab = _____DataVolumeList__item__iE_Extensions__item__extensionValue_tab
     ____DataVolumeList__item__iE_Extensions__item__extensionValue._const_tab_at = ('..', 'id')
     ____DataVolumeList__item__iE_Extensions__item__extensionValue._const_tab_id = 'Extension'
@@ -18390,7 +18390,7 @@ class RANAP_PDU_Contents:
     ___RAB_QueuedList__item___item__id = INT(name='id', mode=MODE_TYPE, tag=(0, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('RANAP-Containers', 'RANAP-PROTOCOL-IES'), ['id']))
     ____RAB_QueuedList__item___item__id_tab = CLASS(name='_tab_RANAP-PROTOCOL-IES', mode=MODE_SET, typeref=ASN1RefType(('RANAP-Containers', 'RANAP-PROTOCOL-IES')))
     _____RAB_QueuedList__item___item__id_tab_val_Value_0 = SEQ(name='Value', mode=MODE_TYPE, typeref=ASN1RefType(('RANAP-PDU-Contents', 'RAB-QueuedItem')))
-    ____RAB_QueuedList__item___item__id_tab._val = ASN1Set(rv=[dict([('id', 37), ('criticality', 'ignore'), ('Value', _____RAB_QueuedList__item___item__id_tab_val_Value_0), ('presence', 'mandatory')])], rr=[], ev=None, er=[])
+    ____RAB_QueuedList__item___item__id_tab._val = ASN1Set(rv=[dict([('id', 37), ('criticality', 'ignore'), ('Value', _____RAB_QueuedList__item___item__id_tab_val_Value_0), ('presence', 'mandatory')])], rr=[], ev=[], er=[])
     ___RAB_QueuedList__item___item__id._const_tab = ____RAB_QueuedList__item___item__id_tab
     ___RAB_QueuedList__item___item__id._const_tab_at = None
     ___RAB_QueuedList__item___item__id._const_tab_id = 'id'
@@ -18425,19 +18425,19 @@ class RANAP_PDU_Contents:
     __RAB_QueuedItem_iE_Extensions__item_ = SEQ(name='_item_', mode=MODE_TYPE, typeref=ASN1RefType(('RANAP-Containers', 'ProtocolExtensionField')))
     ___RAB_QueuedItem_iE_Extensions__item__id = INT(name='id', mode=MODE_TYPE, tag=(0, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION'), ['id']))
     ____RAB_QueuedItem_iE_Extensions__item__id_tab = CLASS(name='_tab_RANAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION')))
-    ____RAB_QueuedItem_iE_Extensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____RAB_QueuedItem_iE_Extensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___RAB_QueuedItem_iE_Extensions__item__id._const_tab = ____RAB_QueuedItem_iE_Extensions__item__id_tab
     ___RAB_QueuedItem_iE_Extensions__item__id._const_tab_at = None
     ___RAB_QueuedItem_iE_Extensions__item__id._const_tab_id = 'id'
     ___RAB_QueuedItem_iE_Extensions__item__criticality = ENUM(name='criticality', mode=MODE_TYPE, tag=(1, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION'), ['criticality']))
     ____RAB_QueuedItem_iE_Extensions__item__criticality_tab = CLASS(name='_tab_RANAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION')))
-    ____RAB_QueuedItem_iE_Extensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____RAB_QueuedItem_iE_Extensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___RAB_QueuedItem_iE_Extensions__item__criticality._const_tab = ____RAB_QueuedItem_iE_Extensions__item__criticality_tab
     ___RAB_QueuedItem_iE_Extensions__item__criticality._const_tab_at = ('..', 'id')
     ___RAB_QueuedItem_iE_Extensions__item__criticality._const_tab_id = 'criticality'
     ___RAB_QueuedItem_iE_Extensions__item__extensionValue = OPEN(name='extensionValue', mode=MODE_TYPE, tag=(2, TAG_CONTEXT_SPEC, TAG_EXPLICIT), typeref=ASN1RefClassField(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION'), ['Extension']))
     ____RAB_QueuedItem_iE_Extensions__item__extensionValue_tab = CLASS(name='_tab_RANAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION')))
-    ____RAB_QueuedItem_iE_Extensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____RAB_QueuedItem_iE_Extensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___RAB_QueuedItem_iE_Extensions__item__extensionValue._const_tab = ____RAB_QueuedItem_iE_Extensions__item__extensionValue_tab
     ___RAB_QueuedItem_iE_Extensions__item__extensionValue._const_tab_at = ('..', 'id')
     ___RAB_QueuedItem_iE_Extensions__item__extensionValue._const_tab_id = 'Extension'
@@ -18474,7 +18474,7 @@ class RANAP_PDU_Contents:
     ___GERAN_Iumode_RAB_FailedList_RABAssgntResponse__item___item__id = INT(name='id', mode=MODE_TYPE, tag=(0, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('RANAP-Containers', 'RANAP-PROTOCOL-IES'), ['id']))
     ____GERAN_Iumode_RAB_FailedList_RABAssgntResponse__item___item__id_tab = CLASS(name='_tab_RANAP-PROTOCOL-IES', mode=MODE_SET, typeref=ASN1RefType(('RANAP-Containers', 'RANAP-PROTOCOL-IES')))
     _____GERAN_Iumode_RAB_FailedList_RABAssgntResponse__item___item__id_tab_val_Value_0 = SEQ(name='Value', mode=MODE_TYPE, typeref=ASN1RefType(('RANAP-PDU-Contents', 'GERAN-Iumode-RAB-Failed-RABAssgntResponse-Item')))
-    ____GERAN_Iumode_RAB_FailedList_RABAssgntResponse__item___item__id_tab._val = ASN1Set(rv=[dict([('id', 109), ('criticality', 'ignore'), ('Value', _____GERAN_Iumode_RAB_FailedList_RABAssgntResponse__item___item__id_tab_val_Value_0), ('presence', 'mandatory')])], rr=[], ev=None, er=[])
+    ____GERAN_Iumode_RAB_FailedList_RABAssgntResponse__item___item__id_tab._val = ASN1Set(rv=[dict([('id', 109), ('criticality', 'ignore'), ('Value', _____GERAN_Iumode_RAB_FailedList_RABAssgntResponse__item___item__id_tab_val_Value_0), ('presence', 'mandatory')])], rr=[], ev=[], er=[])
     ___GERAN_Iumode_RAB_FailedList_RABAssgntResponse__item___item__id._const_tab = ____GERAN_Iumode_RAB_FailedList_RABAssgntResponse__item___item__id_tab
     ___GERAN_Iumode_RAB_FailedList_RABAssgntResponse__item___item__id._const_tab_at = None
     ___GERAN_Iumode_RAB_FailedList_RABAssgntResponse__item___item__id._const_tab_id = 'id'
@@ -18511,19 +18511,19 @@ class RANAP_PDU_Contents:
     __GERAN_Iumode_RAB_Failed_RABAssgntResponse_Item_iE_Extensions__item_ = SEQ(name='_item_', mode=MODE_TYPE, typeref=ASN1RefType(('RANAP-Containers', 'ProtocolExtensionField')))
     ___GERAN_Iumode_RAB_Failed_RABAssgntResponse_Item_iE_Extensions__item__id = INT(name='id', mode=MODE_TYPE, tag=(0, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION'), ['id']))
     ____GERAN_Iumode_RAB_Failed_RABAssgntResponse_Item_iE_Extensions__item__id_tab = CLASS(name='_tab_RANAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION')))
-    ____GERAN_Iumode_RAB_Failed_RABAssgntResponse_Item_iE_Extensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____GERAN_Iumode_RAB_Failed_RABAssgntResponse_Item_iE_Extensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___GERAN_Iumode_RAB_Failed_RABAssgntResponse_Item_iE_Extensions__item__id._const_tab = ____GERAN_Iumode_RAB_Failed_RABAssgntResponse_Item_iE_Extensions__item__id_tab
     ___GERAN_Iumode_RAB_Failed_RABAssgntResponse_Item_iE_Extensions__item__id._const_tab_at = None
     ___GERAN_Iumode_RAB_Failed_RABAssgntResponse_Item_iE_Extensions__item__id._const_tab_id = 'id'
     ___GERAN_Iumode_RAB_Failed_RABAssgntResponse_Item_iE_Extensions__item__criticality = ENUM(name='criticality', mode=MODE_TYPE, tag=(1, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION'), ['criticality']))
     ____GERAN_Iumode_RAB_Failed_RABAssgntResponse_Item_iE_Extensions__item__criticality_tab = CLASS(name='_tab_RANAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION')))
-    ____GERAN_Iumode_RAB_Failed_RABAssgntResponse_Item_iE_Extensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____GERAN_Iumode_RAB_Failed_RABAssgntResponse_Item_iE_Extensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___GERAN_Iumode_RAB_Failed_RABAssgntResponse_Item_iE_Extensions__item__criticality._const_tab = ____GERAN_Iumode_RAB_Failed_RABAssgntResponse_Item_iE_Extensions__item__criticality_tab
     ___GERAN_Iumode_RAB_Failed_RABAssgntResponse_Item_iE_Extensions__item__criticality._const_tab_at = ('..', 'id')
     ___GERAN_Iumode_RAB_Failed_RABAssgntResponse_Item_iE_Extensions__item__criticality._const_tab_id = 'criticality'
     ___GERAN_Iumode_RAB_Failed_RABAssgntResponse_Item_iE_Extensions__item__extensionValue = OPEN(name='extensionValue', mode=MODE_TYPE, tag=(2, TAG_CONTEXT_SPEC, TAG_EXPLICIT), typeref=ASN1RefClassField(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION'), ['Extension']))
     ____GERAN_Iumode_RAB_Failed_RABAssgntResponse_Item_iE_Extensions__item__extensionValue_tab = CLASS(name='_tab_RANAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION')))
-    ____GERAN_Iumode_RAB_Failed_RABAssgntResponse_Item_iE_Extensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____GERAN_Iumode_RAB_Failed_RABAssgntResponse_Item_iE_Extensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___GERAN_Iumode_RAB_Failed_RABAssgntResponse_Item_iE_Extensions__item__extensionValue._const_tab = ____GERAN_Iumode_RAB_Failed_RABAssgntResponse_Item_iE_Extensions__item__extensionValue_tab
     ___GERAN_Iumode_RAB_Failed_RABAssgntResponse_Item_iE_Extensions__item__extensionValue._const_tab_at = ('..', 'id')
     ___GERAN_Iumode_RAB_Failed_RABAssgntResponse_Item_iE_Extensions__item__extensionValue._const_tab_id = 'Extension'
@@ -18553,19 +18553,19 @@ class RANAP_PDU_Contents:
     __PrivateMessage_privateIEs__item_ = SEQ(name='_item_', mode=MODE_TYPE, typeref=ASN1RefType(('RANAP-Containers', 'PrivateIE-Field')))
     ___PrivateMessage_privateIEs__item__id = CHOICE(name='id', mode=MODE_TYPE, tag=(0, TAG_CONTEXT_SPEC, TAG_EXPLICIT), typeref=ASN1RefClassField(('RANAP-Containers', 'RANAP-PRIVATE-IES'), ['id']))
     ____PrivateMessage_privateIEs__item__id_tab = CLASS(name='_tab_RANAP-PRIVATE-IES', mode=MODE_SET, typeref=ASN1RefType(('RANAP-Containers', 'RANAP-PRIVATE-IES')))
-    ____PrivateMessage_privateIEs__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____PrivateMessage_privateIEs__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___PrivateMessage_privateIEs__item__id._const_tab = ____PrivateMessage_privateIEs__item__id_tab
     ___PrivateMessage_privateIEs__item__id._const_tab_at = None
     ___PrivateMessage_privateIEs__item__id._const_tab_id = 'id'
     ___PrivateMessage_privateIEs__item__criticality = ENUM(name='criticality', mode=MODE_TYPE, tag=(1, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('RANAP-Containers', 'RANAP-PRIVATE-IES'), ['criticality']))
     ____PrivateMessage_privateIEs__item__criticality_tab = CLASS(name='_tab_RANAP-PRIVATE-IES', mode=MODE_SET, typeref=ASN1RefType(('RANAP-Containers', 'RANAP-PRIVATE-IES')))
-    ____PrivateMessage_privateIEs__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____PrivateMessage_privateIEs__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___PrivateMessage_privateIEs__item__criticality._const_tab = ____PrivateMessage_privateIEs__item__criticality_tab
     ___PrivateMessage_privateIEs__item__criticality._const_tab_at = ('..', 'id')
     ___PrivateMessage_privateIEs__item__criticality._const_tab_id = 'criticality'
     ___PrivateMessage_privateIEs__item__value = OPEN(name='value', mode=MODE_TYPE, tag=(2, TAG_CONTEXT_SPEC, TAG_EXPLICIT), typeref=ASN1RefClassField(('RANAP-Containers', 'RANAP-PRIVATE-IES'), ['Value']))
     ____PrivateMessage_privateIEs__item__value_tab = CLASS(name='_tab_RANAP-PRIVATE-IES', mode=MODE_SET, typeref=ASN1RefType(('RANAP-Containers', 'RANAP-PRIVATE-IES')))
-    ____PrivateMessage_privateIEs__item__value_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____PrivateMessage_privateIEs__item__value_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___PrivateMessage_privateIEs__item__value._const_tab = ____PrivateMessage_privateIEs__item__value_tab
     ___PrivateMessage_privateIEs__item__value._const_tab_at = ('..', 'id')
     ___PrivateMessage_privateIEs__item__value._const_tab_id = 'Value'
@@ -18594,7 +18594,7 @@ class RANAP_PDU_Contents:
     ____RANAP_RelocationInformation_protocolIEs__item__id_tab = CLASS(name='_tab_RANAP-PROTOCOL-IES', mode=MODE_SET, typeref=ASN1RefType(('RANAP-Containers', 'RANAP-PROTOCOL-IES')))
     _____RANAP_RelocationInformation_protocolIEs__item__id_tab_val_Value_0 = SEQ_OF(name='Value', mode=MODE_TYPE, typeref=ASN1RefType(('RANAP-PDU-Contents', 'DirectTransferInformationList-RANAP-RelocInf')))
     _____RANAP_RelocationInformation_protocolIEs__item__id_tab_val_Value_1 = SEQ_OF(name='Value', mode=MODE_TYPE, typeref=ASN1RefType(('RANAP-PDU-Contents', 'RAB-ContextList-RANAP-RelocInf')))
-    ____RANAP_RelocationInformation_protocolIEs__item__id_tab._val = ASN1Set(rv=[dict([('id', 81), ('criticality', 'ignore'), ('Value', _____RANAP_RelocationInformation_protocolIEs__item__id_tab_val_Value_0), ('presence', 'optional')]), dict([('id', 83), ('criticality', 'ignore'), ('Value', _____RANAP_RelocationInformation_protocolIEs__item__id_tab_val_Value_1), ('presence', 'optional')])], rr=[], ev=None, er=[])
+    ____RANAP_RelocationInformation_protocolIEs__item__id_tab._val = ASN1Set(rv=[dict([('id', 81), ('criticality', 'ignore'), ('Value', _____RANAP_RelocationInformation_protocolIEs__item__id_tab_val_Value_0), ('presence', 'optional')]), dict([('id', 83), ('criticality', 'ignore'), ('Value', _____RANAP_RelocationInformation_protocolIEs__item__id_tab_val_Value_1), ('presence', 'optional')])], rr=[], ev=[], er=[])
     ___RANAP_RelocationInformation_protocolIEs__item__id._const_tab = ____RANAP_RelocationInformation_protocolIEs__item__id_tab
     ___RANAP_RelocationInformation_protocolIEs__item__id._const_tab_at = None
     ___RANAP_RelocationInformation_protocolIEs__item__id._const_tab_id = 'id'
@@ -18620,7 +18620,7 @@ class RANAP_PDU_Contents:
     ____RANAP_RelocationInformation_protocolExtensions__item__id_tab = CLASS(name='_tab_RANAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION')))
     _____RANAP_RelocationInformation_protocolExtensions__item__id_tab_val_Extension_0 = OCT_STR(name='Extension', mode=MODE_TYPE, typeref=ASN1RefType(('RANAP-IEs', 'RRC-Container')))
     _____RANAP_RelocationInformation_protocolExtensions__item__id_tab_val_Extension_1 = SEQ(name='Extension', mode=MODE_TYPE, typeref=ASN1RefType(('RANAP-IEs', 'RNSAPRelocationParameters')))
-    ____RANAP_RelocationInformation_protocolExtensions__item__id_tab._val = ASN1Set(rv=[dict([('id', 103), ('criticality', 'ignore'), ('Extension', _____RANAP_RelocationInformation_protocolExtensions__item__id_tab_val_Extension_0), ('presence', 'optional')]), dict([('id', 247), ('criticality', 'reject'), ('Extension', _____RANAP_RelocationInformation_protocolExtensions__item__id_tab_val_Extension_1), ('presence', 'optional')])], rr=[], ev=None, er=[])
+    ____RANAP_RelocationInformation_protocolExtensions__item__id_tab._val = ASN1Set(rv=[dict([('id', 103), ('criticality', 'ignore'), ('Extension', _____RANAP_RelocationInformation_protocolExtensions__item__id_tab_val_Extension_0), ('presence', 'optional')]), dict([('id', 247), ('criticality', 'reject'), ('Extension', _____RANAP_RelocationInformation_protocolExtensions__item__id_tab_val_Extension_1), ('presence', 'optional')])], rr=[], ev=[], er=[])
     ___RANAP_RelocationInformation_protocolExtensions__item__id._const_tab = ____RANAP_RelocationInformation_protocolExtensions__item__id_tab
     ___RANAP_RelocationInformation_protocolExtensions__item__id._const_tab_at = None
     ___RANAP_RelocationInformation_protocolExtensions__item__id._const_tab_id = 'id'
@@ -18659,7 +18659,7 @@ class RANAP_PDU_Contents:
     ___DirectTransferInformationList_RANAP_RelocInf__item___item__id = INT(name='id', mode=MODE_TYPE, tag=(0, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('RANAP-Containers', 'RANAP-PROTOCOL-IES'), ['id']))
     ____DirectTransferInformationList_RANAP_RelocInf__item___item__id_tab = CLASS(name='_tab_RANAP-PROTOCOL-IES', mode=MODE_SET, typeref=ASN1RefType(('RANAP-Containers', 'RANAP-PROTOCOL-IES')))
     _____DirectTransferInformationList_RANAP_RelocInf__item___item__id_tab_val_Value_0 = SEQ(name='Value', mode=MODE_TYPE, typeref=ASN1RefType(('RANAP-PDU-Contents', 'DirectTransferInformationItem-RANAP-RelocInf')))
-    ____DirectTransferInformationList_RANAP_RelocInf__item___item__id_tab._val = ASN1Set(rv=[dict([('id', 80), ('criticality', 'ignore'), ('Value', _____DirectTransferInformationList_RANAP_RelocInf__item___item__id_tab_val_Value_0), ('presence', 'mandatory')])], rr=[], ev=None, er=[])
+    ____DirectTransferInformationList_RANAP_RelocInf__item___item__id_tab._val = ASN1Set(rv=[dict([('id', 80), ('criticality', 'ignore'), ('Value', _____DirectTransferInformationList_RANAP_RelocInf__item___item__id_tab_val_Value_0), ('presence', 'mandatory')])], rr=[], ev=[], er=[])
     ___DirectTransferInformationList_RANAP_RelocInf__item___item__id._const_tab = ____DirectTransferInformationList_RANAP_RelocInf__item___item__id_tab
     ___DirectTransferInformationList_RANAP_RelocInf__item___item__id._const_tab_at = None
     ___DirectTransferInformationList_RANAP_RelocInf__item___item__id._const_tab_id = 'id'
@@ -18696,19 +18696,19 @@ class RANAP_PDU_Contents:
     __DirectTransferInformationItem_RANAP_RelocInf_iE_Extensions__item_ = SEQ(name='_item_', mode=MODE_TYPE, typeref=ASN1RefType(('RANAP-Containers', 'ProtocolExtensionField')))
     ___DirectTransferInformationItem_RANAP_RelocInf_iE_Extensions__item__id = INT(name='id', mode=MODE_TYPE, tag=(0, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION'), ['id']))
     ____DirectTransferInformationItem_RANAP_RelocInf_iE_Extensions__item__id_tab = CLASS(name='_tab_RANAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION')))
-    ____DirectTransferInformationItem_RANAP_RelocInf_iE_Extensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____DirectTransferInformationItem_RANAP_RelocInf_iE_Extensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___DirectTransferInformationItem_RANAP_RelocInf_iE_Extensions__item__id._const_tab = ____DirectTransferInformationItem_RANAP_RelocInf_iE_Extensions__item__id_tab
     ___DirectTransferInformationItem_RANAP_RelocInf_iE_Extensions__item__id._const_tab_at = None
     ___DirectTransferInformationItem_RANAP_RelocInf_iE_Extensions__item__id._const_tab_id = 'id'
     ___DirectTransferInformationItem_RANAP_RelocInf_iE_Extensions__item__criticality = ENUM(name='criticality', mode=MODE_TYPE, tag=(1, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION'), ['criticality']))
     ____DirectTransferInformationItem_RANAP_RelocInf_iE_Extensions__item__criticality_tab = CLASS(name='_tab_RANAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION')))
-    ____DirectTransferInformationItem_RANAP_RelocInf_iE_Extensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____DirectTransferInformationItem_RANAP_RelocInf_iE_Extensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___DirectTransferInformationItem_RANAP_RelocInf_iE_Extensions__item__criticality._const_tab = ____DirectTransferInformationItem_RANAP_RelocInf_iE_Extensions__item__criticality_tab
     ___DirectTransferInformationItem_RANAP_RelocInf_iE_Extensions__item__criticality._const_tab_at = ('..', 'id')
     ___DirectTransferInformationItem_RANAP_RelocInf_iE_Extensions__item__criticality._const_tab_id = 'criticality'
     ___DirectTransferInformationItem_RANAP_RelocInf_iE_Extensions__item__extensionValue = OPEN(name='extensionValue', mode=MODE_TYPE, tag=(2, TAG_CONTEXT_SPEC, TAG_EXPLICIT), typeref=ASN1RefClassField(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION'), ['Extension']))
     ____DirectTransferInformationItem_RANAP_RelocInf_iE_Extensions__item__extensionValue_tab = CLASS(name='_tab_RANAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION')))
-    ____DirectTransferInformationItem_RANAP_RelocInf_iE_Extensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____DirectTransferInformationItem_RANAP_RelocInf_iE_Extensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___DirectTransferInformationItem_RANAP_RelocInf_iE_Extensions__item__extensionValue._const_tab = ____DirectTransferInformationItem_RANAP_RelocInf_iE_Extensions__item__extensionValue_tab
     ___DirectTransferInformationItem_RANAP_RelocInf_iE_Extensions__item__extensionValue._const_tab_at = ('..', 'id')
     ___DirectTransferInformationItem_RANAP_RelocInf_iE_Extensions__item__extensionValue._const_tab_id = 'Extension'
@@ -18739,7 +18739,7 @@ class RANAP_PDU_Contents:
     ___RAB_ContextList_RANAP_RelocInf__item___item__id = INT(name='id', mode=MODE_TYPE, tag=(0, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('RANAP-Containers', 'RANAP-PROTOCOL-IES'), ['id']))
     ____RAB_ContextList_RANAP_RelocInf__item___item__id_tab = CLASS(name='_tab_RANAP-PROTOCOL-IES', mode=MODE_SET, typeref=ASN1RefType(('RANAP-Containers', 'RANAP-PROTOCOL-IES')))
     _____RAB_ContextList_RANAP_RelocInf__item___item__id_tab_val_Value_0 = SEQ(name='Value', mode=MODE_TYPE, typeref=ASN1RefType(('RANAP-PDU-Contents', 'RAB-ContextItem-RANAP-RelocInf')))
-    ____RAB_ContextList_RANAP_RelocInf__item___item__id_tab._val = ASN1Set(rv=[dict([('id', 82), ('criticality', 'ignore'), ('Value', _____RAB_ContextList_RANAP_RelocInf__item___item__id_tab_val_Value_0), ('presence', 'mandatory')])], rr=[], ev=None, er=[])
+    ____RAB_ContextList_RANAP_RelocInf__item___item__id_tab._val = ASN1Set(rv=[dict([('id', 82), ('criticality', 'ignore'), ('Value', _____RAB_ContextList_RANAP_RelocInf__item___item__id_tab_val_Value_0), ('presence', 'mandatory')])], rr=[], ev=[], er=[])
     ___RAB_ContextList_RANAP_RelocInf__item___item__id._const_tab = ____RAB_ContextList_RANAP_RelocInf__item___item__id_tab
     ___RAB_ContextList_RANAP_RelocInf__item___item__id._const_tab_at = None
     ___RAB_ContextList_RANAP_RelocInf__item___item__id._const_tab_id = 'id'
@@ -18778,19 +18778,19 @@ class RANAP_PDU_Contents:
     __RAB_ContextItem_RANAP_RelocInf_iE_Extensions__item_ = SEQ(name='_item_', mode=MODE_TYPE, typeref=ASN1RefType(('RANAP-Containers', 'ProtocolExtensionField')))
     ___RAB_ContextItem_RANAP_RelocInf_iE_Extensions__item__id = INT(name='id', mode=MODE_TYPE, tag=(0, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION'), ['id']))
     ____RAB_ContextItem_RANAP_RelocInf_iE_Extensions__item__id_tab = CLASS(name='_tab_RANAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION')))
-    ____RAB_ContextItem_RANAP_RelocInf_iE_Extensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____RAB_ContextItem_RANAP_RelocInf_iE_Extensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___RAB_ContextItem_RANAP_RelocInf_iE_Extensions__item__id._const_tab = ____RAB_ContextItem_RANAP_RelocInf_iE_Extensions__item__id_tab
     ___RAB_ContextItem_RANAP_RelocInf_iE_Extensions__item__id._const_tab_at = None
     ___RAB_ContextItem_RANAP_RelocInf_iE_Extensions__item__id._const_tab_id = 'id'
     ___RAB_ContextItem_RANAP_RelocInf_iE_Extensions__item__criticality = ENUM(name='criticality', mode=MODE_TYPE, tag=(1, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION'), ['criticality']))
     ____RAB_ContextItem_RANAP_RelocInf_iE_Extensions__item__criticality_tab = CLASS(name='_tab_RANAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION')))
-    ____RAB_ContextItem_RANAP_RelocInf_iE_Extensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____RAB_ContextItem_RANAP_RelocInf_iE_Extensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___RAB_ContextItem_RANAP_RelocInf_iE_Extensions__item__criticality._const_tab = ____RAB_ContextItem_RANAP_RelocInf_iE_Extensions__item__criticality_tab
     ___RAB_ContextItem_RANAP_RelocInf_iE_Extensions__item__criticality._const_tab_at = ('..', 'id')
     ___RAB_ContextItem_RANAP_RelocInf_iE_Extensions__item__criticality._const_tab_id = 'criticality'
     ___RAB_ContextItem_RANAP_RelocInf_iE_Extensions__item__extensionValue = OPEN(name='extensionValue', mode=MODE_TYPE, tag=(2, TAG_CONTEXT_SPEC, TAG_EXPLICIT), typeref=ASN1RefClassField(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION'), ['Extension']))
     ____RAB_ContextItem_RANAP_RelocInf_iE_Extensions__item__extensionValue_tab = CLASS(name='_tab_RANAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION')))
-    ____RAB_ContextItem_RANAP_RelocInf_iE_Extensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____RAB_ContextItem_RANAP_RelocInf_iE_Extensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___RAB_ContextItem_RANAP_RelocInf_iE_Extensions__item__extensionValue._const_tab = ____RAB_ContextItem_RANAP_RelocInf_iE_Extensions__item__extensionValue_tab
     ___RAB_ContextItem_RANAP_RelocInf_iE_Extensions__item__extensionValue._const_tab_at = ('..', 'id')
     ___RAB_ContextItem_RANAP_RelocInf_iE_Extensions__item__extensionValue._const_tab_id = 'Extension'
@@ -18838,7 +18838,7 @@ class RANAP_PDU_Contents:
     _____RANAP_EnhancedRelocationInformationRequest_protocolIEs__item__id_tab_val_Value_7 = SEQ(name='Value', mode=MODE_TYPE, typeref=ASN1RefType(('RANAP-IEs', 'UESBI-Iu')))
     _____RANAP_EnhancedRelocationInformationRequest_protocolIEs__item__id_tab_val_Value_8 = OCT_STR(name='Value', mode=MODE_TYPE, typeref=ASN1RefType(('RANAP-IEs', 'PLMNidentity')))
     _____RANAP_EnhancedRelocationInformationRequest_protocolIEs__item__id_tab_val_Value_9 = SEQ(name='Value', mode=MODE_TYPE, typeref=ASN1RefType(('RANAP-PDU-Contents', 'CNMBMSLinkingInformation')))
-    ____RANAP_EnhancedRelocationInformationRequest_protocolIEs__item__id_tab._val = ASN1Set(rv=[dict([('id', 61), ('criticality', 'reject'), ('Value', _____RANAP_EnhancedRelocationInformationRequest_protocolIEs__item__id_tab_val_Value_0), ('presence', 'mandatory')]), dict([('id', 204), ('criticality', 'ignore'), ('Value', _____RANAP_EnhancedRelocationInformationRequest_protocolIEs__item__id_tab_val_Value_1), ('presence', 'optional')]), dict([('id', 206), ('criticality', 'reject'), ('Value', _____RANAP_EnhancedRelocationInformationRequest_protocolIEs__item__id_tab_val_Value_2), ('presence', 'optional')]), dict([('id', 205), ('criticality', 'ignore'), ('Value', _____RANAP_EnhancedRelocationInformationRequest_protocolIEs__item__id_tab_val_Value_3), ('presence', 'optional')]), dict([('id', 207), ('criticality', 'reject'), ('Value', _____RANAP_EnhancedRelocationInformationRequest_protocolIEs__item__id_tab_val_Value_4), ('presence', 'optional')]), dict([('id', 192), ('criticality', 'reject'), ('Value', _____RANAP_EnhancedRelocationInformationRequest_protocolIEs__item__id_tab_val_Value_5), ('presence', 'optional')]), dict([('id', 105), ('criticality', 'ignore'), ('Value', _____RANAP_EnhancedRelocationInformationRequest_protocolIEs__item__id_tab_val_Value_6), ('presence', 'optional')]), dict([('id', 118), ('criticality', 'ignore'), ('Value', _____RANAP_EnhancedRelocationInformationRequest_protocolIEs__item__id_tab_val_Value_7), ('presence', 'optional')]), dict([('id', 127), ('criticality', 'ignore'), ('Value', _____RANAP_EnhancedRelocationInformationRequest_protocolIEs__item__id_tab_val_Value_8), ('presence', 'optional')]), dict([('id', 133), ('criticality', 'ignore'), ('Value', _____RANAP_EnhancedRelocationInformationRequest_protocolIEs__item__id_tab_val_Value_9), ('presence', 'optional')])], rr=[], ev=None, er=[])
+    ____RANAP_EnhancedRelocationInformationRequest_protocolIEs__item__id_tab._val = ASN1Set(rv=[dict([('id', 61), ('criticality', 'reject'), ('Value', _____RANAP_EnhancedRelocationInformationRequest_protocolIEs__item__id_tab_val_Value_0), ('presence', 'mandatory')]), dict([('id', 204), ('criticality', 'ignore'), ('Value', _____RANAP_EnhancedRelocationInformationRequest_protocolIEs__item__id_tab_val_Value_1), ('presence', 'optional')]), dict([('id', 206), ('criticality', 'reject'), ('Value', _____RANAP_EnhancedRelocationInformationRequest_protocolIEs__item__id_tab_val_Value_2), ('presence', 'optional')]), dict([('id', 205), ('criticality', 'ignore'), ('Value', _____RANAP_EnhancedRelocationInformationRequest_protocolIEs__item__id_tab_val_Value_3), ('presence', 'optional')]), dict([('id', 207), ('criticality', 'reject'), ('Value', _____RANAP_EnhancedRelocationInformationRequest_protocolIEs__item__id_tab_val_Value_4), ('presence', 'optional')]), dict([('id', 192), ('criticality', 'reject'), ('Value', _____RANAP_EnhancedRelocationInformationRequest_protocolIEs__item__id_tab_val_Value_5), ('presence', 'optional')]), dict([('id', 105), ('criticality', 'ignore'), ('Value', _____RANAP_EnhancedRelocationInformationRequest_protocolIEs__item__id_tab_val_Value_6), ('presence', 'optional')]), dict([('id', 118), ('criticality', 'ignore'), ('Value', _____RANAP_EnhancedRelocationInformationRequest_protocolIEs__item__id_tab_val_Value_7), ('presence', 'optional')]), dict([('id', 127), ('criticality', 'ignore'), ('Value', _____RANAP_EnhancedRelocationInformationRequest_protocolIEs__item__id_tab_val_Value_8), ('presence', 'optional')]), dict([('id', 133), ('criticality', 'ignore'), ('Value', _____RANAP_EnhancedRelocationInformationRequest_protocolIEs__item__id_tab_val_Value_9), ('presence', 'optional')])], rr=[], ev=[], er=[])
     ___RANAP_EnhancedRelocationInformationRequest_protocolIEs__item__id._const_tab = ____RANAP_EnhancedRelocationInformationRequest_protocolIEs__item__id_tab
     ___RANAP_EnhancedRelocationInformationRequest_protocolIEs__item__id._const_tab_at = None
     ___RANAP_EnhancedRelocationInformationRequest_protocolIEs__item__id._const_tab_id = 'id'
@@ -18869,7 +18869,7 @@ class RANAP_PDU_Contents:
     _____RANAP_EnhancedRelocationInformationRequest_protocolExtensions__item__id_tab_val_Extension_4 = BIT_STR(name='Extension', mode=MODE_TYPE, typeref=ASN1RefType(('RANAP-IEs', 'CSG-Id')))
     _____RANAP_EnhancedRelocationInformationRequest_protocolExtensions__item__id_tab_val_Extension_5 = ENUM(name='Extension', mode=MODE_TYPE, typeref=ASN1RefType(('RANAP-IEs', 'CSG-Membership-Status')))
     _____RANAP_EnhancedRelocationInformationRequest_protocolExtensions__item__id_tab_val_Extension_6 = OCT_STR(name='Extension', mode=MODE_TYPE, typeref=ASN1RefType(('RANAP-IEs', 'PLMNidentity')))
-    ____RANAP_EnhancedRelocationInformationRequest_protocolExtensions__item__id_tab._val = ASN1Set(rv=[dict([('id', 12), ('criticality', 'ignore'), ('Extension', _____RANAP_EnhancedRelocationInformationRequest_protocolExtensions__item__id_tab_val_Extension_0), ('presence', 'optional')]), dict([('id', 11), ('criticality', 'ignore'), ('Extension', _____RANAP_EnhancedRelocationInformationRequest_protocolExtensions__item__id_tab_val_Extension_1), ('presence', 'optional')]), dict([('id', 233), ('criticality', 'ignore'), ('Extension', _____RANAP_EnhancedRelocationInformationRequest_protocolExtensions__item__id_tab_val_Extension_2), ('presence', 'optional')]), dict([('id', 248), ('criticality', 'reject'), ('Extension', _____RANAP_EnhancedRelocationInformationRequest_protocolExtensions__item__id_tab_val_Extension_3), ('presence', 'optional')]), dict([('id', 203), ('criticality', 'reject'), ('Extension', _____RANAP_EnhancedRelocationInformationRequest_protocolExtensions__item__id_tab_val_Extension_4), ('presence', 'optional')]), dict([('id', 234), ('criticality', 'reject'), ('Extension', _____RANAP_EnhancedRelocationInformationRequest_protocolExtensions__item__id_tab_val_Extension_5), ('presence', 'optional')]), dict([('id', 261), ('criticality', 'ignore'), ('Extension', _____RANAP_EnhancedRelocationInformationRequest_protocolExtensions__item__id_tab_val_Extension_6), ('presence', 'optional')])], rr=[], ev=None, er=[])
+    ____RANAP_EnhancedRelocationInformationRequest_protocolExtensions__item__id_tab._val = ASN1Set(rv=[dict([('id', 12), ('criticality', 'ignore'), ('Extension', _____RANAP_EnhancedRelocationInformationRequest_protocolExtensions__item__id_tab_val_Extension_0), ('presence', 'optional')]), dict([('id', 11), ('criticality', 'ignore'), ('Extension', _____RANAP_EnhancedRelocationInformationRequest_protocolExtensions__item__id_tab_val_Extension_1), ('presence', 'optional')]), dict([('id', 233), ('criticality', 'ignore'), ('Extension', _____RANAP_EnhancedRelocationInformationRequest_protocolExtensions__item__id_tab_val_Extension_2), ('presence', 'optional')]), dict([('id', 248), ('criticality', 'reject'), ('Extension', _____RANAP_EnhancedRelocationInformationRequest_protocolExtensions__item__id_tab_val_Extension_3), ('presence', 'optional')]), dict([('id', 203), ('criticality', 'reject'), ('Extension', _____RANAP_EnhancedRelocationInformationRequest_protocolExtensions__item__id_tab_val_Extension_4), ('presence', 'optional')]), dict([('id', 234), ('criticality', 'reject'), ('Extension', _____RANAP_EnhancedRelocationInformationRequest_protocolExtensions__item__id_tab_val_Extension_5), ('presence', 'optional')]), dict([('id', 261), ('criticality', 'ignore'), ('Extension', _____RANAP_EnhancedRelocationInformationRequest_protocolExtensions__item__id_tab_val_Extension_6), ('presence', 'optional')])], rr=[], ev=[], er=[])
     ___RANAP_EnhancedRelocationInformationRequest_protocolExtensions__item__id._const_tab = ____RANAP_EnhancedRelocationInformationRequest_protocolExtensions__item__id_tab
     ___RANAP_EnhancedRelocationInformationRequest_protocolExtensions__item__id._const_tab_at = None
     ___RANAP_EnhancedRelocationInformationRequest_protocolExtensions__item__id._const_tab_id = 'id'
@@ -18916,7 +18916,7 @@ class RANAP_PDU_Contents:
     ___RAB_SetupList_EnhRelocInfoReq__item___item__id = INT(name='id', mode=MODE_TYPE, tag=(0, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('RANAP-Containers', 'RANAP-PROTOCOL-IES'), ['id']))
     ____RAB_SetupList_EnhRelocInfoReq__item___item__id_tab = CLASS(name='_tab_RANAP-PROTOCOL-IES', mode=MODE_SET, typeref=ASN1RefType(('RANAP-Containers', 'RANAP-PROTOCOL-IES')))
     _____RAB_SetupList_EnhRelocInfoReq__item___item__id_tab_val_Value_0 = SEQ(name='Value', mode=MODE_TYPE, typeref=ASN1RefType(('RANAP-PDU-Contents', 'RAB-SetupItem-EnhRelocInfoReq')))
-    ____RAB_SetupList_EnhRelocInfoReq__item___item__id_tab._val = ASN1Set(rv=[dict([('id', 193), ('criticality', 'reject'), ('Value', _____RAB_SetupList_EnhRelocInfoReq__item___item__id_tab_val_Value_0), ('presence', 'mandatory')])], rr=[], ev=None, er=[])
+    ____RAB_SetupList_EnhRelocInfoReq__item___item__id_tab._val = ASN1Set(rv=[dict([('id', 193), ('criticality', 'reject'), ('Value', _____RAB_SetupList_EnhRelocInfoReq__item___item__id_tab_val_Value_0), ('presence', 'mandatory')])], rr=[], ev=[], er=[])
     ___RAB_SetupList_EnhRelocInfoReq__item___item__id._const_tab = ____RAB_SetupList_EnhRelocInfoReq__item___item__id_tab
     ___RAB_SetupList_EnhRelocInfoReq__item___item__id._const_tab_at = None
     ___RAB_SetupList_EnhRelocInfoReq__item___item__id._const_tab_id = 'id'
@@ -18962,7 +18962,7 @@ class RANAP_PDU_Contents:
     ____RAB_SetupItem_EnhRelocInfoReq_iE_Extensions__item__id_tab = CLASS(name='_tab_RANAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION')))
     _____RAB_SetupItem_EnhRelocInfoReq_iE_Extensions__item__id_tab_val_Extension_0 = ENUM(name='Extension', mode=MODE_TYPE, typeref=ASN1RefType(('RANAP-IEs', 'E-UTRAN-Service-Handover')))
     _____RAB_SetupItem_EnhRelocInfoReq_iE_Extensions__item__id_tab_val_Extension_1 = SEQ_OF(name='Extension', mode=MODE_TYPE, typeref=ASN1RefType(('RANAP-IEs', 'PDP-TypeInformation-extension')))
-    ____RAB_SetupItem_EnhRelocInfoReq_iE_Extensions__item__id_tab._val = ASN1Set(rv=[dict([('id', 231), ('criticality', 'ignore'), ('Extension', _____RAB_SetupItem_EnhRelocInfoReq_iE_Extensions__item__id_tab_val_Extension_0), ('presence', 'optional')]), dict([('id', 238), ('criticality', 'ignore'), ('Extension', _____RAB_SetupItem_EnhRelocInfoReq_iE_Extensions__item__id_tab_val_Extension_1), ('presence', 'optional')])], rr=[], ev=None, er=[])
+    ____RAB_SetupItem_EnhRelocInfoReq_iE_Extensions__item__id_tab._val = ASN1Set(rv=[dict([('id', 231), ('criticality', 'ignore'), ('Extension', _____RAB_SetupItem_EnhRelocInfoReq_iE_Extensions__item__id_tab_val_Extension_0), ('presence', 'optional')]), dict([('id', 238), ('criticality', 'ignore'), ('Extension', _____RAB_SetupItem_EnhRelocInfoReq_iE_Extensions__item__id_tab_val_Extension_1), ('presence', 'optional')])], rr=[], ev=[], er=[])
     ___RAB_SetupItem_EnhRelocInfoReq_iE_Extensions__item__id._const_tab = ____RAB_SetupItem_EnhRelocInfoReq_iE_Extensions__item__id_tab
     ___RAB_SetupItem_EnhRelocInfoReq_iE_Extensions__item__id._const_tab_at = None
     ___RAB_SetupItem_EnhRelocInfoReq_iE_Extensions__item__id._const_tab_id = 'id'
@@ -19011,19 +19011,19 @@ class RANAP_PDU_Contents:
     __TNLInformationEnhRelInfoReq_iE_Extensions__item_ = SEQ(name='_item_', mode=MODE_TYPE, typeref=ASN1RefType(('RANAP-Containers', 'ProtocolExtensionField')))
     ___TNLInformationEnhRelInfoReq_iE_Extensions__item__id = INT(name='id', mode=MODE_TYPE, tag=(0, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION'), ['id']))
     ____TNLInformationEnhRelInfoReq_iE_Extensions__item__id_tab = CLASS(name='_tab_RANAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION')))
-    ____TNLInformationEnhRelInfoReq_iE_Extensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____TNLInformationEnhRelInfoReq_iE_Extensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___TNLInformationEnhRelInfoReq_iE_Extensions__item__id._const_tab = ____TNLInformationEnhRelInfoReq_iE_Extensions__item__id_tab
     ___TNLInformationEnhRelInfoReq_iE_Extensions__item__id._const_tab_at = None
     ___TNLInformationEnhRelInfoReq_iE_Extensions__item__id._const_tab_id = 'id'
     ___TNLInformationEnhRelInfoReq_iE_Extensions__item__criticality = ENUM(name='criticality', mode=MODE_TYPE, tag=(1, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION'), ['criticality']))
     ____TNLInformationEnhRelInfoReq_iE_Extensions__item__criticality_tab = CLASS(name='_tab_RANAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION')))
-    ____TNLInformationEnhRelInfoReq_iE_Extensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____TNLInformationEnhRelInfoReq_iE_Extensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___TNLInformationEnhRelInfoReq_iE_Extensions__item__criticality._const_tab = ____TNLInformationEnhRelInfoReq_iE_Extensions__item__criticality_tab
     ___TNLInformationEnhRelInfoReq_iE_Extensions__item__criticality._const_tab_at = ('..', 'id')
     ___TNLInformationEnhRelInfoReq_iE_Extensions__item__criticality._const_tab_id = 'criticality'
     ___TNLInformationEnhRelInfoReq_iE_Extensions__item__extensionValue = OPEN(name='extensionValue', mode=MODE_TYPE, tag=(2, TAG_CONTEXT_SPEC, TAG_EXPLICIT), typeref=ASN1RefClassField(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION'), ['Extension']))
     ____TNLInformationEnhRelInfoReq_iE_Extensions__item__extensionValue_tab = CLASS(name='_tab_RANAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION')))
-    ____TNLInformationEnhRelInfoReq_iE_Extensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____TNLInformationEnhRelInfoReq_iE_Extensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___TNLInformationEnhRelInfoReq_iE_Extensions__item__extensionValue._const_tab = ____TNLInformationEnhRelInfoReq_iE_Extensions__item__extensionValue_tab
     ___TNLInformationEnhRelInfoReq_iE_Extensions__item__extensionValue._const_tab_at = ('..', 'id')
     ___TNLInformationEnhRelInfoReq_iE_Extensions__item__extensionValue._const_tab_id = 'Extension'
@@ -19067,7 +19067,7 @@ class RANAP_PDU_Contents:
     _____RANAP_EnhancedRelocationInformationResponse_protocolIEs__item__id_tab_val_Value_1 = SEQ_OF(name='Value', mode=MODE_TYPE, typeref=ASN1RefType(('RANAP-PDU-Contents', 'RAB-SetupList-EnhRelocInfoRes')))
     _____RANAP_EnhancedRelocationInformationResponse_protocolIEs__item__id_tab_val_Value_2 = SEQ_OF(name='Value', mode=MODE_TYPE, typeref=ASN1RefType(('RANAP-PDU-Contents', 'RAB-FailedList-EnhRelocInfoRes')))
     _____RANAP_EnhancedRelocationInformationResponse_protocolIEs__item__id_tab_val_Value_3 = SEQ(name='Value', mode=MODE_TYPE, typeref=ASN1RefType(('RANAP-IEs', 'CriticalityDiagnostics')))
-    ____RANAP_EnhancedRelocationInformationResponse_protocolIEs__item__id_tab._val = ASN1Set(rv=[dict([('id', 63), ('criticality', 'ignore'), ('Value', _____RANAP_EnhancedRelocationInformationResponse_protocolIEs__item__id_tab_val_Value_0), ('presence', 'optional')]), dict([('id', 194), ('criticality', 'ignore'), ('Value', _____RANAP_EnhancedRelocationInformationResponse_protocolIEs__item__id_tab_val_Value_1), ('presence', 'optional')]), dict([('id', 197), ('criticality', 'ignore'), ('Value', _____RANAP_EnhancedRelocationInformationResponse_protocolIEs__item__id_tab_val_Value_2), ('presence', 'optional')]), dict([('id', 9), ('criticality', 'ignore'), ('Value', _____RANAP_EnhancedRelocationInformationResponse_protocolIEs__item__id_tab_val_Value_3), ('presence', 'optional')])], rr=[], ev=None, er=[])
+    ____RANAP_EnhancedRelocationInformationResponse_protocolIEs__item__id_tab._val = ASN1Set(rv=[dict([('id', 63), ('criticality', 'ignore'), ('Value', _____RANAP_EnhancedRelocationInformationResponse_protocolIEs__item__id_tab_val_Value_0), ('presence', 'optional')]), dict([('id', 194), ('criticality', 'ignore'), ('Value', _____RANAP_EnhancedRelocationInformationResponse_protocolIEs__item__id_tab_val_Value_1), ('presence', 'optional')]), dict([('id', 197), ('criticality', 'ignore'), ('Value', _____RANAP_EnhancedRelocationInformationResponse_protocolIEs__item__id_tab_val_Value_2), ('presence', 'optional')]), dict([('id', 9), ('criticality', 'ignore'), ('Value', _____RANAP_EnhancedRelocationInformationResponse_protocolIEs__item__id_tab_val_Value_3), ('presence', 'optional')])], rr=[], ev=[], er=[])
     ___RANAP_EnhancedRelocationInformationResponse_protocolIEs__item__id._const_tab = ____RANAP_EnhancedRelocationInformationResponse_protocolIEs__item__id_tab
     ___RANAP_EnhancedRelocationInformationResponse_protocolIEs__item__id._const_tab_at = None
     ___RANAP_EnhancedRelocationInformationResponse_protocolIEs__item__id._const_tab_id = 'id'
@@ -19091,19 +19091,19 @@ class RANAP_PDU_Contents:
     __RANAP_EnhancedRelocationInformationResponse_protocolExtensions__item_ = SEQ(name='_item_', mode=MODE_TYPE, typeref=ASN1RefType(('RANAP-Containers', 'ProtocolExtensionField')))
     ___RANAP_EnhancedRelocationInformationResponse_protocolExtensions__item__id = INT(name='id', mode=MODE_TYPE, tag=(0, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION'), ['id']))
     ____RANAP_EnhancedRelocationInformationResponse_protocolExtensions__item__id_tab = CLASS(name='_tab_RANAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION')))
-    ____RANAP_EnhancedRelocationInformationResponse_protocolExtensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____RANAP_EnhancedRelocationInformationResponse_protocolExtensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___RANAP_EnhancedRelocationInformationResponse_protocolExtensions__item__id._const_tab = ____RANAP_EnhancedRelocationInformationResponse_protocolExtensions__item__id_tab
     ___RANAP_EnhancedRelocationInformationResponse_protocolExtensions__item__id._const_tab_at = None
     ___RANAP_EnhancedRelocationInformationResponse_protocolExtensions__item__id._const_tab_id = 'id'
     ___RANAP_EnhancedRelocationInformationResponse_protocolExtensions__item__criticality = ENUM(name='criticality', mode=MODE_TYPE, tag=(1, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION'), ['criticality']))
     ____RANAP_EnhancedRelocationInformationResponse_protocolExtensions__item__criticality_tab = CLASS(name='_tab_RANAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION')))
-    ____RANAP_EnhancedRelocationInformationResponse_protocolExtensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____RANAP_EnhancedRelocationInformationResponse_protocolExtensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___RANAP_EnhancedRelocationInformationResponse_protocolExtensions__item__criticality._const_tab = ____RANAP_EnhancedRelocationInformationResponse_protocolExtensions__item__criticality_tab
     ___RANAP_EnhancedRelocationInformationResponse_protocolExtensions__item__criticality._const_tab_at = ('..', 'id')
     ___RANAP_EnhancedRelocationInformationResponse_protocolExtensions__item__criticality._const_tab_id = 'criticality'
     ___RANAP_EnhancedRelocationInformationResponse_protocolExtensions__item__extensionValue = OPEN(name='extensionValue', mode=MODE_TYPE, tag=(2, TAG_CONTEXT_SPEC, TAG_EXPLICIT), typeref=ASN1RefClassField(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION'), ['Extension']))
     ____RANAP_EnhancedRelocationInformationResponse_protocolExtensions__item__extensionValue_tab = CLASS(name='_tab_RANAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION')))
-    ____RANAP_EnhancedRelocationInformationResponse_protocolExtensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____RANAP_EnhancedRelocationInformationResponse_protocolExtensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___RANAP_EnhancedRelocationInformationResponse_protocolExtensions__item__extensionValue._const_tab = ____RANAP_EnhancedRelocationInformationResponse_protocolExtensions__item__extensionValue_tab
     ___RANAP_EnhancedRelocationInformationResponse_protocolExtensions__item__extensionValue._const_tab_at = ('..', 'id')
     ___RANAP_EnhancedRelocationInformationResponse_protocolExtensions__item__extensionValue._const_tab_id = 'Extension'
@@ -19136,7 +19136,7 @@ class RANAP_PDU_Contents:
     ___RAB_SetupList_EnhRelocInfoRes__item___item__id = INT(name='id', mode=MODE_TYPE, tag=(0, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('RANAP-Containers', 'RANAP-PROTOCOL-IES'), ['id']))
     ____RAB_SetupList_EnhRelocInfoRes__item___item__id_tab = CLASS(name='_tab_RANAP-PROTOCOL-IES', mode=MODE_SET, typeref=ASN1RefType(('RANAP-Containers', 'RANAP-PROTOCOL-IES')))
     _____RAB_SetupList_EnhRelocInfoRes__item___item__id_tab_val_Value_0 = SEQ(name='Value', mode=MODE_TYPE, typeref=ASN1RefType(('RANAP-PDU-Contents', 'RAB-SetupItem-EnhRelocInfoRes')))
-    ____RAB_SetupList_EnhRelocInfoRes__item___item__id_tab._val = ASN1Set(rv=[dict([('id', 195), ('criticality', 'reject'), ('Value', _____RAB_SetupList_EnhRelocInfoRes__item___item__id_tab_val_Value_0), ('presence', 'mandatory')])], rr=[], ev=None, er=[])
+    ____RAB_SetupList_EnhRelocInfoRes__item___item__id_tab._val = ASN1Set(rv=[dict([('id', 195), ('criticality', 'reject'), ('Value', _____RAB_SetupList_EnhRelocInfoRes__item___item__id_tab_val_Value_0), ('presence', 'mandatory')])], rr=[], ev=[], er=[])
     ___RAB_SetupList_EnhRelocInfoRes__item___item__id._const_tab = ____RAB_SetupList_EnhRelocInfoRes__item___item__id_tab
     ___RAB_SetupList_EnhRelocInfoRes__item___item__id._const_tab_at = None
     ___RAB_SetupList_EnhRelocInfoRes__item___item__id._const_tab_id = 'id'
@@ -19174,19 +19174,19 @@ class RANAP_PDU_Contents:
     __RAB_SetupItem_EnhRelocInfoRes_iE_Extensions__item_ = SEQ(name='_item_', mode=MODE_TYPE, typeref=ASN1RefType(('RANAP-Containers', 'ProtocolExtensionField')))
     ___RAB_SetupItem_EnhRelocInfoRes_iE_Extensions__item__id = INT(name='id', mode=MODE_TYPE, tag=(0, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION'), ['id']))
     ____RAB_SetupItem_EnhRelocInfoRes_iE_Extensions__item__id_tab = CLASS(name='_tab_RANAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION')))
-    ____RAB_SetupItem_EnhRelocInfoRes_iE_Extensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____RAB_SetupItem_EnhRelocInfoRes_iE_Extensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___RAB_SetupItem_EnhRelocInfoRes_iE_Extensions__item__id._const_tab = ____RAB_SetupItem_EnhRelocInfoRes_iE_Extensions__item__id_tab
     ___RAB_SetupItem_EnhRelocInfoRes_iE_Extensions__item__id._const_tab_at = None
     ___RAB_SetupItem_EnhRelocInfoRes_iE_Extensions__item__id._const_tab_id = 'id'
     ___RAB_SetupItem_EnhRelocInfoRes_iE_Extensions__item__criticality = ENUM(name='criticality', mode=MODE_TYPE, tag=(1, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION'), ['criticality']))
     ____RAB_SetupItem_EnhRelocInfoRes_iE_Extensions__item__criticality_tab = CLASS(name='_tab_RANAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION')))
-    ____RAB_SetupItem_EnhRelocInfoRes_iE_Extensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____RAB_SetupItem_EnhRelocInfoRes_iE_Extensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___RAB_SetupItem_EnhRelocInfoRes_iE_Extensions__item__criticality._const_tab = ____RAB_SetupItem_EnhRelocInfoRes_iE_Extensions__item__criticality_tab
     ___RAB_SetupItem_EnhRelocInfoRes_iE_Extensions__item__criticality._const_tab_at = ('..', 'id')
     ___RAB_SetupItem_EnhRelocInfoRes_iE_Extensions__item__criticality._const_tab_id = 'criticality'
     ___RAB_SetupItem_EnhRelocInfoRes_iE_Extensions__item__extensionValue = OPEN(name='extensionValue', mode=MODE_TYPE, tag=(2, TAG_CONTEXT_SPEC, TAG_EXPLICIT), typeref=ASN1RefClassField(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION'), ['Extension']))
     ____RAB_SetupItem_EnhRelocInfoRes_iE_Extensions__item__extensionValue_tab = CLASS(name='_tab_RANAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION')))
-    ____RAB_SetupItem_EnhRelocInfoRes_iE_Extensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____RAB_SetupItem_EnhRelocInfoRes_iE_Extensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___RAB_SetupItem_EnhRelocInfoRes_iE_Extensions__item__extensionValue._const_tab = ____RAB_SetupItem_EnhRelocInfoRes_iE_Extensions__item__extensionValue_tab
     ___RAB_SetupItem_EnhRelocInfoRes_iE_Extensions__item__extensionValue._const_tab_at = ('..', 'id')
     ___RAB_SetupItem_EnhRelocInfoRes_iE_Extensions__item__extensionValue._const_tab_id = 'Extension'
@@ -19218,7 +19218,7 @@ class RANAP_PDU_Contents:
     ___RAB_FailedList_EnhRelocInfoRes__item___item__id = INT(name='id', mode=MODE_TYPE, tag=(0, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('RANAP-Containers', 'RANAP-PROTOCOL-IES'), ['id']))
     ____RAB_FailedList_EnhRelocInfoRes__item___item__id_tab = CLASS(name='_tab_RANAP-PROTOCOL-IES', mode=MODE_SET, typeref=ASN1RefType(('RANAP-Containers', 'RANAP-PROTOCOL-IES')))
     _____RAB_FailedList_EnhRelocInfoRes__item___item__id_tab_val_Value_0 = SEQ(name='Value', mode=MODE_TYPE, typeref=ASN1RefType(('RANAP-PDU-Contents', 'RAB-FailedItem-EnhRelocInfoRes')))
-    ____RAB_FailedList_EnhRelocInfoRes__item___item__id_tab._val = ASN1Set(rv=[dict([('id', 198), ('criticality', 'reject'), ('Value', _____RAB_FailedList_EnhRelocInfoRes__item___item__id_tab_val_Value_0), ('presence', 'mandatory')])], rr=[], ev=None, er=[])
+    ____RAB_FailedList_EnhRelocInfoRes__item___item__id_tab._val = ASN1Set(rv=[dict([('id', 198), ('criticality', 'reject'), ('Value', _____RAB_FailedList_EnhRelocInfoRes__item___item__id_tab_val_Value_0), ('presence', 'mandatory')])], rr=[], ev=[], er=[])
     ___RAB_FailedList_EnhRelocInfoRes__item___item__id._const_tab = ____RAB_FailedList_EnhRelocInfoRes__item___item__id_tab
     ___RAB_FailedList_EnhRelocInfoRes__item___item__id._const_tab_at = None
     ___RAB_FailedList_EnhRelocInfoRes__item___item__id._const_tab_id = 'id'
@@ -19255,19 +19255,19 @@ class RANAP_PDU_Contents:
     __RAB_FailedItem_EnhRelocInfoRes_iE_Extensions__item_ = SEQ(name='_item_', mode=MODE_TYPE, typeref=ASN1RefType(('RANAP-Containers', 'ProtocolExtensionField')))
     ___RAB_FailedItem_EnhRelocInfoRes_iE_Extensions__item__id = INT(name='id', mode=MODE_TYPE, tag=(0, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION'), ['id']))
     ____RAB_FailedItem_EnhRelocInfoRes_iE_Extensions__item__id_tab = CLASS(name='_tab_RANAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION')))
-    ____RAB_FailedItem_EnhRelocInfoRes_iE_Extensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____RAB_FailedItem_EnhRelocInfoRes_iE_Extensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___RAB_FailedItem_EnhRelocInfoRes_iE_Extensions__item__id._const_tab = ____RAB_FailedItem_EnhRelocInfoRes_iE_Extensions__item__id_tab
     ___RAB_FailedItem_EnhRelocInfoRes_iE_Extensions__item__id._const_tab_at = None
     ___RAB_FailedItem_EnhRelocInfoRes_iE_Extensions__item__id._const_tab_id = 'id'
     ___RAB_FailedItem_EnhRelocInfoRes_iE_Extensions__item__criticality = ENUM(name='criticality', mode=MODE_TYPE, tag=(1, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION'), ['criticality']))
     ____RAB_FailedItem_EnhRelocInfoRes_iE_Extensions__item__criticality_tab = CLASS(name='_tab_RANAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION')))
-    ____RAB_FailedItem_EnhRelocInfoRes_iE_Extensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____RAB_FailedItem_EnhRelocInfoRes_iE_Extensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___RAB_FailedItem_EnhRelocInfoRes_iE_Extensions__item__criticality._const_tab = ____RAB_FailedItem_EnhRelocInfoRes_iE_Extensions__item__criticality_tab
     ___RAB_FailedItem_EnhRelocInfoRes_iE_Extensions__item__criticality._const_tab_at = ('..', 'id')
     ___RAB_FailedItem_EnhRelocInfoRes_iE_Extensions__item__criticality._const_tab_id = 'criticality'
     ___RAB_FailedItem_EnhRelocInfoRes_iE_Extensions__item__extensionValue = OPEN(name='extensionValue', mode=MODE_TYPE, tag=(2, TAG_CONTEXT_SPEC, TAG_EXPLICIT), typeref=ASN1RefClassField(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION'), ['Extension']))
     ____RAB_FailedItem_EnhRelocInfoRes_iE_Extensions__item__extensionValue_tab = CLASS(name='_tab_RANAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION')))
-    ____RAB_FailedItem_EnhRelocInfoRes_iE_Extensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____RAB_FailedItem_EnhRelocInfoRes_iE_Extensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___RAB_FailedItem_EnhRelocInfoRes_iE_Extensions__item__extensionValue._const_tab = ____RAB_FailedItem_EnhRelocInfoRes_iE_Extensions__item__extensionValue_tab
     ___RAB_FailedItem_EnhRelocInfoRes_iE_Extensions__item__extensionValue._const_tab_at = ('..', 'id')
     ___RAB_FailedItem_EnhRelocInfoRes_iE_Extensions__item__extensionValue._const_tab_id = 'Extension'
@@ -19299,19 +19299,19 @@ class RANAP_PDU_Contents:
     __TNLInformationEnhRelInfoRes_iE_Extensions__item_ = SEQ(name='_item_', mode=MODE_TYPE, typeref=ASN1RefType(('RANAP-Containers', 'ProtocolExtensionField')))
     ___TNLInformationEnhRelInfoRes_iE_Extensions__item__id = INT(name='id', mode=MODE_TYPE, tag=(0, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION'), ['id']))
     ____TNLInformationEnhRelInfoRes_iE_Extensions__item__id_tab = CLASS(name='_tab_RANAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION')))
-    ____TNLInformationEnhRelInfoRes_iE_Extensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____TNLInformationEnhRelInfoRes_iE_Extensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___TNLInformationEnhRelInfoRes_iE_Extensions__item__id._const_tab = ____TNLInformationEnhRelInfoRes_iE_Extensions__item__id_tab
     ___TNLInformationEnhRelInfoRes_iE_Extensions__item__id._const_tab_at = None
     ___TNLInformationEnhRelInfoRes_iE_Extensions__item__id._const_tab_id = 'id'
     ___TNLInformationEnhRelInfoRes_iE_Extensions__item__criticality = ENUM(name='criticality', mode=MODE_TYPE, tag=(1, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION'), ['criticality']))
     ____TNLInformationEnhRelInfoRes_iE_Extensions__item__criticality_tab = CLASS(name='_tab_RANAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION')))
-    ____TNLInformationEnhRelInfoRes_iE_Extensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____TNLInformationEnhRelInfoRes_iE_Extensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___TNLInformationEnhRelInfoRes_iE_Extensions__item__criticality._const_tab = ____TNLInformationEnhRelInfoRes_iE_Extensions__item__criticality_tab
     ___TNLInformationEnhRelInfoRes_iE_Extensions__item__criticality._const_tab_at = ('..', 'id')
     ___TNLInformationEnhRelInfoRes_iE_Extensions__item__criticality._const_tab_id = 'criticality'
     ___TNLInformationEnhRelInfoRes_iE_Extensions__item__extensionValue = OPEN(name='extensionValue', mode=MODE_TYPE, tag=(2, TAG_CONTEXT_SPEC, TAG_EXPLICIT), typeref=ASN1RefClassField(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION'), ['Extension']))
     ____TNLInformationEnhRelInfoRes_iE_Extensions__item__extensionValue_tab = CLASS(name='_tab_RANAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION')))
-    ____TNLInformationEnhRelInfoRes_iE_Extensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____TNLInformationEnhRelInfoRes_iE_Extensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___TNLInformationEnhRelInfoRes_iE_Extensions__item__extensionValue._const_tab = ____TNLInformationEnhRelInfoRes_iE_Extensions__item__extensionValue_tab
     ___TNLInformationEnhRelInfoRes_iE_Extensions__item__extensionValue._const_tab_at = ('..', 'id')
     ___TNLInformationEnhRelInfoRes_iE_Extensions__item__extensionValue._const_tab_id = 'Extension'
@@ -19345,7 +19345,7 @@ class RANAP_PDU_Contents:
     ___RAB_ModifyRequest_protocolIEs__item__id = INT(name='id', mode=MODE_TYPE, tag=(0, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('RANAP-Containers', 'RANAP-PROTOCOL-IES'), ['id']))
     ____RAB_ModifyRequest_protocolIEs__item__id_tab = CLASS(name='_tab_RANAP-PROTOCOL-IES', mode=MODE_SET, typeref=ASN1RefType(('RANAP-Containers', 'RANAP-PROTOCOL-IES')))
     _____RAB_ModifyRequest_protocolIEs__item__id_tab_val_Value_0 = SEQ_OF(name='Value', mode=MODE_TYPE, typeref=ASN1RefType(('RANAP-PDU-Contents', 'RAB-ModifyList')))
-    ____RAB_ModifyRequest_protocolIEs__item__id_tab._val = ASN1Set(rv=[dict([('id', 91), ('criticality', 'ignore'), ('Value', _____RAB_ModifyRequest_protocolIEs__item__id_tab_val_Value_0), ('presence', 'mandatory')])], rr=[], ev=None, er=[])
+    ____RAB_ModifyRequest_protocolIEs__item__id_tab._val = ASN1Set(rv=[dict([('id', 91), ('criticality', 'ignore'), ('Value', _____RAB_ModifyRequest_protocolIEs__item__id_tab_val_Value_0), ('presence', 'mandatory')])], rr=[], ev=[], er=[])
     ___RAB_ModifyRequest_protocolIEs__item__id._const_tab = ____RAB_ModifyRequest_protocolIEs__item__id_tab
     ___RAB_ModifyRequest_protocolIEs__item__id._const_tab_at = None
     ___RAB_ModifyRequest_protocolIEs__item__id._const_tab_id = 'id'
@@ -19369,19 +19369,19 @@ class RANAP_PDU_Contents:
     __RAB_ModifyRequest_protocolExtensions__item_ = SEQ(name='_item_', mode=MODE_TYPE, typeref=ASN1RefType(('RANAP-Containers', 'ProtocolExtensionField')))
     ___RAB_ModifyRequest_protocolExtensions__item__id = INT(name='id', mode=MODE_TYPE, tag=(0, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION'), ['id']))
     ____RAB_ModifyRequest_protocolExtensions__item__id_tab = CLASS(name='_tab_RANAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION')))
-    ____RAB_ModifyRequest_protocolExtensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____RAB_ModifyRequest_protocolExtensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___RAB_ModifyRequest_protocolExtensions__item__id._const_tab = ____RAB_ModifyRequest_protocolExtensions__item__id_tab
     ___RAB_ModifyRequest_protocolExtensions__item__id._const_tab_at = None
     ___RAB_ModifyRequest_protocolExtensions__item__id._const_tab_id = 'id'
     ___RAB_ModifyRequest_protocolExtensions__item__criticality = ENUM(name='criticality', mode=MODE_TYPE, tag=(1, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION'), ['criticality']))
     ____RAB_ModifyRequest_protocolExtensions__item__criticality_tab = CLASS(name='_tab_RANAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION')))
-    ____RAB_ModifyRequest_protocolExtensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____RAB_ModifyRequest_protocolExtensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___RAB_ModifyRequest_protocolExtensions__item__criticality._const_tab = ____RAB_ModifyRequest_protocolExtensions__item__criticality_tab
     ___RAB_ModifyRequest_protocolExtensions__item__criticality._const_tab_at = ('..', 'id')
     ___RAB_ModifyRequest_protocolExtensions__item__criticality._const_tab_id = 'criticality'
     ___RAB_ModifyRequest_protocolExtensions__item__extensionValue = OPEN(name='extensionValue', mode=MODE_TYPE, tag=(2, TAG_CONTEXT_SPEC, TAG_EXPLICIT), typeref=ASN1RefClassField(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION'), ['Extension']))
     ____RAB_ModifyRequest_protocolExtensions__item__extensionValue_tab = CLASS(name='_tab_RANAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION')))
-    ____RAB_ModifyRequest_protocolExtensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____RAB_ModifyRequest_protocolExtensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___RAB_ModifyRequest_protocolExtensions__item__extensionValue._const_tab = ____RAB_ModifyRequest_protocolExtensions__item__extensionValue_tab
     ___RAB_ModifyRequest_protocolExtensions__item__extensionValue._const_tab_at = ('..', 'id')
     ___RAB_ModifyRequest_protocolExtensions__item__extensionValue._const_tab_id = 'Extension'
@@ -19411,7 +19411,7 @@ class RANAP_PDU_Contents:
     ___RAB_ModifyList__item___item__id = INT(name='id', mode=MODE_TYPE, tag=(0, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('RANAP-Containers', 'RANAP-PROTOCOL-IES'), ['id']))
     ____RAB_ModifyList__item___item__id_tab = CLASS(name='_tab_RANAP-PROTOCOL-IES', mode=MODE_SET, typeref=ASN1RefType(('RANAP-Containers', 'RANAP-PROTOCOL-IES')))
     _____RAB_ModifyList__item___item__id_tab_val_Value_0 = SEQ(name='Value', mode=MODE_TYPE, typeref=ASN1RefType(('RANAP-PDU-Contents', 'RAB-ModifyItem')))
-    ____RAB_ModifyList__item___item__id_tab._val = ASN1Set(rv=[dict([('id', 92), ('criticality', 'ignore'), ('Value', _____RAB_ModifyList__item___item__id_tab_val_Value_0), ('presence', 'mandatory')])], rr=[], ev=None, er=[])
+    ____RAB_ModifyList__item___item__id_tab._val = ASN1Set(rv=[dict([('id', 92), ('criticality', 'ignore'), ('Value', _____RAB_ModifyList__item___item__id_tab_val_Value_0), ('presence', 'mandatory')])], rr=[], ev=[], er=[])
     ___RAB_ModifyList__item___item__id._const_tab = ____RAB_ModifyList__item___item__id_tab
     ___RAB_ModifyList__item___item__id._const_tab_at = None
     ___RAB_ModifyList__item___item__id._const_tab_id = 'id'
@@ -19447,19 +19447,19 @@ class RANAP_PDU_Contents:
     __RAB_ModifyItem_iE_Extensions__item_ = SEQ(name='_item_', mode=MODE_TYPE, typeref=ASN1RefType(('RANAP-Containers', 'ProtocolExtensionField')))
     ___RAB_ModifyItem_iE_Extensions__item__id = INT(name='id', mode=MODE_TYPE, tag=(0, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION'), ['id']))
     ____RAB_ModifyItem_iE_Extensions__item__id_tab = CLASS(name='_tab_RANAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION')))
-    ____RAB_ModifyItem_iE_Extensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____RAB_ModifyItem_iE_Extensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___RAB_ModifyItem_iE_Extensions__item__id._const_tab = ____RAB_ModifyItem_iE_Extensions__item__id_tab
     ___RAB_ModifyItem_iE_Extensions__item__id._const_tab_at = None
     ___RAB_ModifyItem_iE_Extensions__item__id._const_tab_id = 'id'
     ___RAB_ModifyItem_iE_Extensions__item__criticality = ENUM(name='criticality', mode=MODE_TYPE, tag=(1, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION'), ['criticality']))
     ____RAB_ModifyItem_iE_Extensions__item__criticality_tab = CLASS(name='_tab_RANAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION')))
-    ____RAB_ModifyItem_iE_Extensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____RAB_ModifyItem_iE_Extensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___RAB_ModifyItem_iE_Extensions__item__criticality._const_tab = ____RAB_ModifyItem_iE_Extensions__item__criticality_tab
     ___RAB_ModifyItem_iE_Extensions__item__criticality._const_tab_at = ('..', 'id')
     ___RAB_ModifyItem_iE_Extensions__item__criticality._const_tab_id = 'criticality'
     ___RAB_ModifyItem_iE_Extensions__item__extensionValue = OPEN(name='extensionValue', mode=MODE_TYPE, tag=(2, TAG_CONTEXT_SPEC, TAG_EXPLICIT), typeref=ASN1RefClassField(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION'), ['Extension']))
     ____RAB_ModifyItem_iE_Extensions__item__extensionValue_tab = CLASS(name='_tab_RANAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION')))
-    ____RAB_ModifyItem_iE_Extensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____RAB_ModifyItem_iE_Extensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___RAB_ModifyItem_iE_Extensions__item__extensionValue._const_tab = ____RAB_ModifyItem_iE_Extensions__item__extensionValue_tab
     ___RAB_ModifyItem_iE_Extensions__item__extensionValue._const_tab_at = ('..', 'id')
     ___RAB_ModifyItem_iE_Extensions__item__extensionValue._const_tab_id = 'Extension'
@@ -19493,7 +19493,7 @@ class RANAP_PDU_Contents:
     ___LocationRelatedDataRequest_protocolIEs__item__id = INT(name='id', mode=MODE_TYPE, tag=(0, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('RANAP-Containers', 'RANAP-PROTOCOL-IES'), ['id']))
     ____LocationRelatedDataRequest_protocolIEs__item__id_tab = CLASS(name='_tab_RANAP-PROTOCOL-IES', mode=MODE_SET, typeref=ASN1RefType(('RANAP-Containers', 'RANAP-PROTOCOL-IES')))
     _____LocationRelatedDataRequest_protocolIEs__item__id_tab_val_Value_0 = SEQ(name='Value', mode=MODE_TYPE, typeref=ASN1RefType(('RANAP-IEs', 'LocationRelatedDataRequestType')))
-    ____LocationRelatedDataRequest_protocolIEs__item__id_tab._val = ASN1Set(rv=[dict([('id', 95), ('criticality', 'reject'), ('Value', _____LocationRelatedDataRequest_protocolIEs__item__id_tab_val_Value_0), ('presence', 'optional')])], rr=[], ev=None, er=[])
+    ____LocationRelatedDataRequest_protocolIEs__item__id_tab._val = ASN1Set(rv=[dict([('id', 95), ('criticality', 'reject'), ('Value', _____LocationRelatedDataRequest_protocolIEs__item__id_tab_val_Value_0), ('presence', 'optional')])], rr=[], ev=[], er=[])
     ___LocationRelatedDataRequest_protocolIEs__item__id._const_tab = ____LocationRelatedDataRequest_protocolIEs__item__id_tab
     ___LocationRelatedDataRequest_protocolIEs__item__id._const_tab_at = None
     ___LocationRelatedDataRequest_protocolIEs__item__id._const_tab_id = 'id'
@@ -19519,7 +19519,7 @@ class RANAP_PDU_Contents:
     ____LocationRelatedDataRequest_protocolExtensions__item__id_tab = CLASS(name='_tab_RANAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION')))
     _____LocationRelatedDataRequest_protocolExtensions__item__id_tab_val_Extension_0 = ENUM(name='Extension', mode=MODE_TYPE, typeref=ASN1RefType(('RANAP-IEs', 'LocationRelatedDataRequestTypeSpecificToGERANIuMode')))
     _____LocationRelatedDataRequest_protocolExtensions__item__id_tab_val_Extension_1 = OCT_STR(name='Extension', mode=MODE_TYPE, typeref=ASN1RefType(('RANAP-IEs', 'RequestedGANSSAssistanceData')))
-    ____LocationRelatedDataRequest_protocolExtensions__item__id_tab._val = ASN1Set(rv=[dict([('id', 115), ('criticality', 'reject'), ('Extension', _____LocationRelatedDataRequest_protocolExtensions__item__id_tab_val_Extension_0), ('presence', 'optional')]), dict([('id', 185), ('criticality', 'reject'), ('Extension', _____LocationRelatedDataRequest_protocolExtensions__item__id_tab_val_Extension_1), ('presence', 'conditional')])], rr=[], ev=None, er=[])
+    ____LocationRelatedDataRequest_protocolExtensions__item__id_tab._val = ASN1Set(rv=[dict([('id', 115), ('criticality', 'reject'), ('Extension', _____LocationRelatedDataRequest_protocolExtensions__item__id_tab_val_Extension_0), ('presence', 'optional')]), dict([('id', 185), ('criticality', 'reject'), ('Extension', _____LocationRelatedDataRequest_protocolExtensions__item__id_tab_val_Extension_1), ('presence', 'conditional')])], rr=[], ev=[], er=[])
     ___LocationRelatedDataRequest_protocolExtensions__item__id._const_tab = ____LocationRelatedDataRequest_protocolExtensions__item__id_tab
     ___LocationRelatedDataRequest_protocolExtensions__item__id._const_tab_at = None
     ___LocationRelatedDataRequest_protocolExtensions__item__id._const_tab_id = 'id'
@@ -19563,7 +19563,7 @@ class RANAP_PDU_Contents:
     ___LocationRelatedDataResponse_protocolIEs__item__id = INT(name='id', mode=MODE_TYPE, tag=(0, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('RANAP-Containers', 'RANAP-PROTOCOL-IES'), ['id']))
     ____LocationRelatedDataResponse_protocolIEs__item__id_tab = CLASS(name='_tab_RANAP-PROTOCOL-IES', mode=MODE_SET, typeref=ASN1RefType(('RANAP-Containers', 'RANAP-PROTOCOL-IES')))
     _____LocationRelatedDataResponse_protocolIEs__item__id_tab_val_Value_0 = SEQ(name='Value', mode=MODE_TYPE, typeref=ASN1RefType(('RANAP-IEs', 'BroadcastAssistanceDataDecipheringKeys')))
-    ____LocationRelatedDataResponse_protocolIEs__item__id_tab._val = ASN1Set(rv=[dict([('id', 94), ('criticality', 'ignore'), ('Value', _____LocationRelatedDataResponse_protocolIEs__item__id_tab_val_Value_0), ('presence', 'optional')])], rr=[], ev=None, er=[])
+    ____LocationRelatedDataResponse_protocolIEs__item__id_tab._val = ASN1Set(rv=[dict([('id', 94), ('criticality', 'ignore'), ('Value', _____LocationRelatedDataResponse_protocolIEs__item__id_tab_val_Value_0), ('presence', 'optional')])], rr=[], ev=[], er=[])
     ___LocationRelatedDataResponse_protocolIEs__item__id._const_tab = ____LocationRelatedDataResponse_protocolIEs__item__id_tab
     ___LocationRelatedDataResponse_protocolIEs__item__id._const_tab_at = None
     ___LocationRelatedDataResponse_protocolIEs__item__id._const_tab_id = 'id'
@@ -19589,7 +19589,7 @@ class RANAP_PDU_Contents:
     ____LocationRelatedDataResponse_protocolExtensions__item__id_tab = CLASS(name='_tab_RANAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION')))
     _____LocationRelatedDataResponse_protocolExtensions__item__id_tab_val_Extension_0 = SEQ(name='Extension', mode=MODE_TYPE, typeref=ASN1RefType(('RANAP-IEs', 'CriticalityDiagnostics')))
     _____LocationRelatedDataResponse_protocolExtensions__item__id_tab_val_Extension_1 = SEQ(name='Extension', mode=MODE_TYPE, typeref=ASN1RefType(('RANAP-IEs', 'BroadcastAssistanceDataDecipheringKeys')))
-    ____LocationRelatedDataResponse_protocolExtensions__item__id_tab._val = ASN1Set(rv=[dict([('id', 9), ('criticality', 'ignore'), ('Extension', _____LocationRelatedDataResponse_protocolExtensions__item__id_tab_val_Extension_0), ('presence', 'optional')]), dict([('id', 186), ('criticality', 'ignore'), ('Extension', _____LocationRelatedDataResponse_protocolExtensions__item__id_tab_val_Extension_1), ('presence', 'optional')])], rr=[], ev=None, er=[])
+    ____LocationRelatedDataResponse_protocolExtensions__item__id_tab._val = ASN1Set(rv=[dict([('id', 9), ('criticality', 'ignore'), ('Extension', _____LocationRelatedDataResponse_protocolExtensions__item__id_tab_val_Extension_0), ('presence', 'optional')]), dict([('id', 186), ('criticality', 'ignore'), ('Extension', _____LocationRelatedDataResponse_protocolExtensions__item__id_tab_val_Extension_1), ('presence', 'optional')])], rr=[], ev=[], er=[])
     ___LocationRelatedDataResponse_protocolExtensions__item__id._const_tab = ____LocationRelatedDataResponse_protocolExtensions__item__id_tab
     ___LocationRelatedDataResponse_protocolExtensions__item__id._const_tab_at = None
     ___LocationRelatedDataResponse_protocolExtensions__item__id._const_tab_id = 'id'
@@ -19633,7 +19633,7 @@ class RANAP_PDU_Contents:
     ___LocationRelatedDataFailure_protocolIEs__item__id = INT(name='id', mode=MODE_TYPE, tag=(0, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('RANAP-Containers', 'RANAP-PROTOCOL-IES'), ['id']))
     ____LocationRelatedDataFailure_protocolIEs__item__id_tab = CLASS(name='_tab_RANAP-PROTOCOL-IES', mode=MODE_SET, typeref=ASN1RefType(('RANAP-Containers', 'RANAP-PROTOCOL-IES')))
     _____LocationRelatedDataFailure_protocolIEs__item__id_tab_val_Value_0 = CHOICE(name='Value', mode=MODE_TYPE, typeref=ASN1RefType(('RANAP-IEs', 'Cause')))
-    ____LocationRelatedDataFailure_protocolIEs__item__id_tab._val = ASN1Set(rv=[dict([('id', 4), ('criticality', 'ignore'), ('Value', _____LocationRelatedDataFailure_protocolIEs__item__id_tab_val_Value_0), ('presence', 'mandatory')])], rr=[], ev=None, er=[])
+    ____LocationRelatedDataFailure_protocolIEs__item__id_tab._val = ASN1Set(rv=[dict([('id', 4), ('criticality', 'ignore'), ('Value', _____LocationRelatedDataFailure_protocolIEs__item__id_tab_val_Value_0), ('presence', 'mandatory')])], rr=[], ev=[], er=[])
     ___LocationRelatedDataFailure_protocolIEs__item__id._const_tab = ____LocationRelatedDataFailure_protocolIEs__item__id_tab
     ___LocationRelatedDataFailure_protocolIEs__item__id._const_tab_at = None
     ___LocationRelatedDataFailure_protocolIEs__item__id._const_tab_id = 'id'
@@ -19658,7 +19658,7 @@ class RANAP_PDU_Contents:
     ___LocationRelatedDataFailure_protocolExtensions__item__id = INT(name='id', mode=MODE_TYPE, tag=(0, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION'), ['id']))
     ____LocationRelatedDataFailure_protocolExtensions__item__id_tab = CLASS(name='_tab_RANAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION')))
     _____LocationRelatedDataFailure_protocolExtensions__item__id_tab_val_Extension_0 = SEQ(name='Extension', mode=MODE_TYPE, typeref=ASN1RefType(('RANAP-IEs', 'CriticalityDiagnostics')))
-    ____LocationRelatedDataFailure_protocolExtensions__item__id_tab._val = ASN1Set(rv=[dict([('id', 9), ('criticality', 'ignore'), ('Extension', _____LocationRelatedDataFailure_protocolExtensions__item__id_tab_val_Extension_0), ('presence', 'optional')])], rr=[], ev=None, er=[])
+    ____LocationRelatedDataFailure_protocolExtensions__item__id_tab._val = ASN1Set(rv=[dict([('id', 9), ('criticality', 'ignore'), ('Extension', _____LocationRelatedDataFailure_protocolExtensions__item__id_tab_val_Extension_0), ('presence', 'optional')])], rr=[], ev=[], er=[])
     ___LocationRelatedDataFailure_protocolExtensions__item__id._const_tab = ____LocationRelatedDataFailure_protocolExtensions__item__id_tab
     ___LocationRelatedDataFailure_protocolExtensions__item__id._const_tab_at = None
     ___LocationRelatedDataFailure_protocolExtensions__item__id._const_tab_id = 'id'
@@ -19704,7 +19704,7 @@ class RANAP_PDU_Contents:
     _____InformationTransferIndication_protocolIEs__item__id_tab_val_Value_1 = CHOICE(name='Value', mode=MODE_TYPE, typeref=ASN1RefType(('RANAP-IEs', 'ProvidedData')))
     _____InformationTransferIndication_protocolIEs__item__id_tab_val_Value_2 = ENUM(name='Value', mode=MODE_TYPE, typeref=ASN1RefType(('RANAP-IEs', 'CN-DomainIndicator')))
     _____InformationTransferIndication_protocolIEs__item__id_tab_val_Value_3 = SEQ(name='Value', mode=MODE_TYPE, typeref=ASN1RefType(('RANAP-IEs', 'GlobalCN-ID')))
-    ____InformationTransferIndication_protocolIEs__item__id_tab._val = ASN1Set(rv=[dict([('id', 104), ('criticality', 'reject'), ('Value', _____InformationTransferIndication_protocolIEs__item__id_tab_val_Value_0), ('presence', 'mandatory')]), dict([('id', 106), ('criticality', 'reject'), ('Value', _____InformationTransferIndication_protocolIEs__item__id_tab_val_Value_1), ('presence', 'mandatory')]), dict([('id', 3), ('criticality', 'reject'), ('Value', _____InformationTransferIndication_protocolIEs__item__id_tab_val_Value_2), ('presence', 'mandatory')]), dict([('id', 96), ('criticality', 'ignore'), ('Value', _____InformationTransferIndication_protocolIEs__item__id_tab_val_Value_3), ('presence', 'optional')])], rr=[], ev=None, er=[])
+    ____InformationTransferIndication_protocolIEs__item__id_tab._val = ASN1Set(rv=[dict([('id', 104), ('criticality', 'reject'), ('Value', _____InformationTransferIndication_protocolIEs__item__id_tab_val_Value_0), ('presence', 'mandatory')]), dict([('id', 106), ('criticality', 'reject'), ('Value', _____InformationTransferIndication_protocolIEs__item__id_tab_val_Value_1), ('presence', 'mandatory')]), dict([('id', 3), ('criticality', 'reject'), ('Value', _____InformationTransferIndication_protocolIEs__item__id_tab_val_Value_2), ('presence', 'mandatory')]), dict([('id', 96), ('criticality', 'ignore'), ('Value', _____InformationTransferIndication_protocolIEs__item__id_tab_val_Value_3), ('presence', 'optional')])], rr=[], ev=[], er=[])
     ___InformationTransferIndication_protocolIEs__item__id._const_tab = ____InformationTransferIndication_protocolIEs__item__id_tab
     ___InformationTransferIndication_protocolIEs__item__id._const_tab_at = None
     ___InformationTransferIndication_protocolIEs__item__id._const_tab_id = 'id'
@@ -19728,19 +19728,19 @@ class RANAP_PDU_Contents:
     __InformationTransferIndication_protocolExtensions__item_ = SEQ(name='_item_', mode=MODE_TYPE, typeref=ASN1RefType(('RANAP-Containers', 'ProtocolExtensionField')))
     ___InformationTransferIndication_protocolExtensions__item__id = INT(name='id', mode=MODE_TYPE, tag=(0, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION'), ['id']))
     ____InformationTransferIndication_protocolExtensions__item__id_tab = CLASS(name='_tab_RANAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION')))
-    ____InformationTransferIndication_protocolExtensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____InformationTransferIndication_protocolExtensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___InformationTransferIndication_protocolExtensions__item__id._const_tab = ____InformationTransferIndication_protocolExtensions__item__id_tab
     ___InformationTransferIndication_protocolExtensions__item__id._const_tab_at = None
     ___InformationTransferIndication_protocolExtensions__item__id._const_tab_id = 'id'
     ___InformationTransferIndication_protocolExtensions__item__criticality = ENUM(name='criticality', mode=MODE_TYPE, tag=(1, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION'), ['criticality']))
     ____InformationTransferIndication_protocolExtensions__item__criticality_tab = CLASS(name='_tab_RANAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION')))
-    ____InformationTransferIndication_protocolExtensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____InformationTransferIndication_protocolExtensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___InformationTransferIndication_protocolExtensions__item__criticality._const_tab = ____InformationTransferIndication_protocolExtensions__item__criticality_tab
     ___InformationTransferIndication_protocolExtensions__item__criticality._const_tab_at = ('..', 'id')
     ___InformationTransferIndication_protocolExtensions__item__criticality._const_tab_id = 'criticality'
     ___InformationTransferIndication_protocolExtensions__item__extensionValue = OPEN(name='extensionValue', mode=MODE_TYPE, tag=(2, TAG_CONTEXT_SPEC, TAG_EXPLICIT), typeref=ASN1RefClassField(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION'), ['Extension']))
     ____InformationTransferIndication_protocolExtensions__item__extensionValue_tab = CLASS(name='_tab_RANAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION')))
-    ____InformationTransferIndication_protocolExtensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____InformationTransferIndication_protocolExtensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___InformationTransferIndication_protocolExtensions__item__extensionValue._const_tab = ____InformationTransferIndication_protocolExtensions__item__extensionValue_tab
     ___InformationTransferIndication_protocolExtensions__item__extensionValue._const_tab_at = ('..', 'id')
     ___InformationTransferIndication_protocolExtensions__item__extensionValue._const_tab_id = 'Extension'
@@ -19780,7 +19780,7 @@ class RANAP_PDU_Contents:
     _____InformationTransferConfirmation_protocolIEs__item__id_tab_val_Value_1 = ENUM(name='Value', mode=MODE_TYPE, typeref=ASN1RefType(('RANAP-IEs', 'CN-DomainIndicator')))
     _____InformationTransferConfirmation_protocolIEs__item__id_tab_val_Value_2 = SEQ(name='Value', mode=MODE_TYPE, typeref=ASN1RefType(('RANAP-IEs', 'CriticalityDiagnostics')))
     _____InformationTransferConfirmation_protocolIEs__item__id_tab_val_Value_3 = SEQ(name='Value', mode=MODE_TYPE, typeref=ASN1RefType(('RANAP-IEs', 'GlobalRNC-ID')))
-    ____InformationTransferConfirmation_protocolIEs__item__id_tab._val = ASN1Set(rv=[dict([('id', 104), ('criticality', 'ignore'), ('Value', _____InformationTransferConfirmation_protocolIEs__item__id_tab_val_Value_0), ('presence', 'mandatory')]), dict([('id', 3), ('criticality', 'ignore'), ('Value', _____InformationTransferConfirmation_protocolIEs__item__id_tab_val_Value_1), ('presence', 'mandatory')]), dict([('id', 9), ('criticality', 'ignore'), ('Value', _____InformationTransferConfirmation_protocolIEs__item__id_tab_val_Value_2), ('presence', 'optional')]), dict([('id', 86), ('criticality', 'ignore'), ('Value', _____InformationTransferConfirmation_protocolIEs__item__id_tab_val_Value_3), ('presence', 'mandatory')])], rr=[], ev=None, er=[])
+    ____InformationTransferConfirmation_protocolIEs__item__id_tab._val = ASN1Set(rv=[dict([('id', 104), ('criticality', 'ignore'), ('Value', _____InformationTransferConfirmation_protocolIEs__item__id_tab_val_Value_0), ('presence', 'mandatory')]), dict([('id', 3), ('criticality', 'ignore'), ('Value', _____InformationTransferConfirmation_protocolIEs__item__id_tab_val_Value_1), ('presence', 'mandatory')]), dict([('id', 9), ('criticality', 'ignore'), ('Value', _____InformationTransferConfirmation_protocolIEs__item__id_tab_val_Value_2), ('presence', 'optional')]), dict([('id', 86), ('criticality', 'ignore'), ('Value', _____InformationTransferConfirmation_protocolIEs__item__id_tab_val_Value_3), ('presence', 'mandatory')])], rr=[], ev=[], er=[])
     ___InformationTransferConfirmation_protocolIEs__item__id._const_tab = ____InformationTransferConfirmation_protocolIEs__item__id_tab
     ___InformationTransferConfirmation_protocolIEs__item__id._const_tab_at = None
     ___InformationTransferConfirmation_protocolIEs__item__id._const_tab_id = 'id'
@@ -19805,7 +19805,7 @@ class RANAP_PDU_Contents:
     ___InformationTransferConfirmation_protocolExtensions__item__id = INT(name='id', mode=MODE_TYPE, tag=(0, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION'), ['id']))
     ____InformationTransferConfirmation_protocolExtensions__item__id_tab = CLASS(name='_tab_RANAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION')))
     _____InformationTransferConfirmation_protocolExtensions__item__id_tab_val_Extension_0 = INT(name='Extension', mode=MODE_TYPE, typeref=ASN1RefType(('RANAP-IEs', 'ExtendedRNC-ID')))
-    ____InformationTransferConfirmation_protocolExtensions__item__id_tab._val = ASN1Set(rv=[dict([('id', 171), ('criticality', 'reject'), ('Extension', _____InformationTransferConfirmation_protocolExtensions__item__id_tab_val_Extension_0), ('presence', 'optional')])], rr=[], ev=None, er=[])
+    ____InformationTransferConfirmation_protocolExtensions__item__id_tab._val = ASN1Set(rv=[dict([('id', 171), ('criticality', 'reject'), ('Extension', _____InformationTransferConfirmation_protocolExtensions__item__id_tab_val_Extension_0), ('presence', 'optional')])], rr=[], ev=[], er=[])
     ___InformationTransferConfirmation_protocolExtensions__item__id._const_tab = ____InformationTransferConfirmation_protocolExtensions__item__id_tab
     ___InformationTransferConfirmation_protocolExtensions__item__id._const_tab_at = None
     ___InformationTransferConfirmation_protocolExtensions__item__id._const_tab_id = 'id'
@@ -19855,7 +19855,7 @@ class RANAP_PDU_Contents:
     _____InformationTransferFailure_protocolIEs__item__id_tab_val_Value_2 = CHOICE(name='Value', mode=MODE_TYPE, typeref=ASN1RefType(('RANAP-IEs', 'Cause')))
     _____InformationTransferFailure_protocolIEs__item__id_tab_val_Value_3 = SEQ(name='Value', mode=MODE_TYPE, typeref=ASN1RefType(('RANAP-IEs', 'CriticalityDiagnostics')))
     _____InformationTransferFailure_protocolIEs__item__id_tab_val_Value_4 = SEQ(name='Value', mode=MODE_TYPE, typeref=ASN1RefType(('RANAP-IEs', 'GlobalRNC-ID')))
-    ____InformationTransferFailure_protocolIEs__item__id_tab._val = ASN1Set(rv=[dict([('id', 104), ('criticality', 'ignore'), ('Value', _____InformationTransferFailure_protocolIEs__item__id_tab_val_Value_0), ('presence', 'mandatory')]), dict([('id', 3), ('criticality', 'ignore'), ('Value', _____InformationTransferFailure_protocolIEs__item__id_tab_val_Value_1), ('presence', 'mandatory')]), dict([('id', 4), ('criticality', 'ignore'), ('Value', _____InformationTransferFailure_protocolIEs__item__id_tab_val_Value_2), ('presence', 'mandatory')]), dict([('id', 9), ('criticality', 'ignore'), ('Value', _____InformationTransferFailure_protocolIEs__item__id_tab_val_Value_3), ('presence', 'optional')]), dict([('id', 86), ('criticality', 'ignore'), ('Value', _____InformationTransferFailure_protocolIEs__item__id_tab_val_Value_4), ('presence', 'mandatory')])], rr=[], ev=None, er=[])
+    ____InformationTransferFailure_protocolIEs__item__id_tab._val = ASN1Set(rv=[dict([('id', 104), ('criticality', 'ignore'), ('Value', _____InformationTransferFailure_protocolIEs__item__id_tab_val_Value_0), ('presence', 'mandatory')]), dict([('id', 3), ('criticality', 'ignore'), ('Value', _____InformationTransferFailure_protocolIEs__item__id_tab_val_Value_1), ('presence', 'mandatory')]), dict([('id', 4), ('criticality', 'ignore'), ('Value', _____InformationTransferFailure_protocolIEs__item__id_tab_val_Value_2), ('presence', 'mandatory')]), dict([('id', 9), ('criticality', 'ignore'), ('Value', _____InformationTransferFailure_protocolIEs__item__id_tab_val_Value_3), ('presence', 'optional')]), dict([('id', 86), ('criticality', 'ignore'), ('Value', _____InformationTransferFailure_protocolIEs__item__id_tab_val_Value_4), ('presence', 'mandatory')])], rr=[], ev=[], er=[])
     ___InformationTransferFailure_protocolIEs__item__id._const_tab = ____InformationTransferFailure_protocolIEs__item__id_tab
     ___InformationTransferFailure_protocolIEs__item__id._const_tab_at = None
     ___InformationTransferFailure_protocolIEs__item__id._const_tab_id = 'id'
@@ -19880,7 +19880,7 @@ class RANAP_PDU_Contents:
     ___InformationTransferFailure_protocolExtensions__item__id = INT(name='id', mode=MODE_TYPE, tag=(0, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION'), ['id']))
     ____InformationTransferFailure_protocolExtensions__item__id_tab = CLASS(name='_tab_RANAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION')))
     _____InformationTransferFailure_protocolExtensions__item__id_tab_val_Extension_0 = INT(name='Extension', mode=MODE_TYPE, typeref=ASN1RefType(('RANAP-IEs', 'ExtendedRNC-ID')))
-    ____InformationTransferFailure_protocolExtensions__item__id_tab._val = ASN1Set(rv=[dict([('id', 171), ('criticality', 'reject'), ('Extension', _____InformationTransferFailure_protocolExtensions__item__id_tab_val_Extension_0), ('presence', 'optional')])], rr=[], ev=None, er=[])
+    ____InformationTransferFailure_protocolExtensions__item__id_tab._val = ASN1Set(rv=[dict([('id', 171), ('criticality', 'reject'), ('Extension', _____InformationTransferFailure_protocolExtensions__item__id_tab_val_Extension_0), ('presence', 'optional')])], rr=[], ev=[], er=[])
     ___InformationTransferFailure_protocolExtensions__item__id._const_tab = ____InformationTransferFailure_protocolExtensions__item__id_tab
     ___InformationTransferFailure_protocolExtensions__item__id._const_tab_at = None
     ___InformationTransferFailure_protocolExtensions__item__id._const_tab_id = 'id'
@@ -19927,7 +19927,7 @@ class RANAP_PDU_Contents:
     ___UESpecificInformationIndication_protocolIEs__item__id = INT(name='id', mode=MODE_TYPE, tag=(0, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('RANAP-Containers', 'RANAP-PROTOCOL-IES'), ['id']))
     ____UESpecificInformationIndication_protocolIEs__item__id_tab = CLASS(name='_tab_RANAP-PROTOCOL-IES', mode=MODE_SET, typeref=ASN1RefType(('RANAP-Containers', 'RANAP-PROTOCOL-IES')))
     _____UESpecificInformationIndication_protocolIEs__item__id_tab_val_Value_0 = SEQ(name='Value', mode=MODE_TYPE, typeref=ASN1RefType(('RANAP-IEs', 'UESBI-Iu')))
-    ____UESpecificInformationIndication_protocolIEs__item__id_tab._val = ASN1Set(rv=[dict([('id', 118), ('criticality', 'ignore'), ('Value', _____UESpecificInformationIndication_protocolIEs__item__id_tab_val_Value_0), ('presence', 'optional')])], rr=[], ev=None, er=[])
+    ____UESpecificInformationIndication_protocolIEs__item__id_tab._val = ASN1Set(rv=[dict([('id', 118), ('criticality', 'ignore'), ('Value', _____UESpecificInformationIndication_protocolIEs__item__id_tab_val_Value_0), ('presence', 'optional')])], rr=[], ev=[], er=[])
     ___UESpecificInformationIndication_protocolIEs__item__id._const_tab = ____UESpecificInformationIndication_protocolIEs__item__id_tab
     ___UESpecificInformationIndication_protocolIEs__item__id._const_tab_at = None
     ___UESpecificInformationIndication_protocolIEs__item__id._const_tab_id = 'id'
@@ -19951,19 +19951,19 @@ class RANAP_PDU_Contents:
     __UESpecificInformationIndication_protocolExtensions__item_ = SEQ(name='_item_', mode=MODE_TYPE, typeref=ASN1RefType(('RANAP-Containers', 'ProtocolExtensionField')))
     ___UESpecificInformationIndication_protocolExtensions__item__id = INT(name='id', mode=MODE_TYPE, tag=(0, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION'), ['id']))
     ____UESpecificInformationIndication_protocolExtensions__item__id_tab = CLASS(name='_tab_RANAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION')))
-    ____UESpecificInformationIndication_protocolExtensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____UESpecificInformationIndication_protocolExtensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___UESpecificInformationIndication_protocolExtensions__item__id._const_tab = ____UESpecificInformationIndication_protocolExtensions__item__id_tab
     ___UESpecificInformationIndication_protocolExtensions__item__id._const_tab_at = None
     ___UESpecificInformationIndication_protocolExtensions__item__id._const_tab_id = 'id'
     ___UESpecificInformationIndication_protocolExtensions__item__criticality = ENUM(name='criticality', mode=MODE_TYPE, tag=(1, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION'), ['criticality']))
     ____UESpecificInformationIndication_protocolExtensions__item__criticality_tab = CLASS(name='_tab_RANAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION')))
-    ____UESpecificInformationIndication_protocolExtensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____UESpecificInformationIndication_protocolExtensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___UESpecificInformationIndication_protocolExtensions__item__criticality._const_tab = ____UESpecificInformationIndication_protocolExtensions__item__criticality_tab
     ___UESpecificInformationIndication_protocolExtensions__item__criticality._const_tab_at = ('..', 'id')
     ___UESpecificInformationIndication_protocolExtensions__item__criticality._const_tab_id = 'criticality'
     ___UESpecificInformationIndication_protocolExtensions__item__extensionValue = OPEN(name='extensionValue', mode=MODE_TYPE, tag=(2, TAG_CONTEXT_SPEC, TAG_EXPLICIT), typeref=ASN1RefClassField(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION'), ['Extension']))
     ____UESpecificInformationIndication_protocolExtensions__item__extensionValue_tab = CLASS(name='_tab_RANAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION')))
-    ____UESpecificInformationIndication_protocolExtensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____UESpecificInformationIndication_protocolExtensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___UESpecificInformationIndication_protocolExtensions__item__extensionValue._const_tab = ____UESpecificInformationIndication_protocolExtensions__item__extensionValue_tab
     ___UESpecificInformationIndication_protocolExtensions__item__extensionValue._const_tab_at = ('..', 'id')
     ___UESpecificInformationIndication_protocolExtensions__item__extensionValue._const_tab_id = 'Extension'
@@ -20000,7 +20000,7 @@ class RANAP_PDU_Contents:
     _____DirectInformationTransfer_protocolIEs__item__id_tab_val_Value_1 = ENUM(name='Value', mode=MODE_TYPE, typeref=ASN1RefType(('RANAP-IEs', 'CN-DomainIndicator')))
     _____DirectInformationTransfer_protocolIEs__item__id_tab_val_Value_2 = SEQ(name='Value', mode=MODE_TYPE, typeref=ASN1RefType(('RANAP-IEs', 'GlobalRNC-ID')))
     _____DirectInformationTransfer_protocolIEs__item__id_tab_val_Value_3 = SEQ(name='Value', mode=MODE_TYPE, typeref=ASN1RefType(('RANAP-IEs', 'GlobalCN-ID')))
-    ____DirectInformationTransfer_protocolIEs__item__id_tab._val = ASN1Set(rv=[dict([('id', 126), ('criticality', 'ignore'), ('Value', _____DirectInformationTransfer_protocolIEs__item__id_tab_val_Value_0), ('presence', 'optional')]), dict([('id', 3), ('criticality', 'ignore'), ('Value', _____DirectInformationTransfer_protocolIEs__item__id_tab_val_Value_1), ('presence', 'mandatory')]), dict([('id', 86), ('criticality', 'ignore'), ('Value', _____DirectInformationTransfer_protocolIEs__item__id_tab_val_Value_2), ('presence', 'optional')]), dict([('id', 96), ('criticality', 'ignore'), ('Value', _____DirectInformationTransfer_protocolIEs__item__id_tab_val_Value_3), ('presence', 'optional')])], rr=[], ev=None, er=[])
+    ____DirectInformationTransfer_protocolIEs__item__id_tab._val = ASN1Set(rv=[dict([('id', 126), ('criticality', 'ignore'), ('Value', _____DirectInformationTransfer_protocolIEs__item__id_tab_val_Value_0), ('presence', 'optional')]), dict([('id', 3), ('criticality', 'ignore'), ('Value', _____DirectInformationTransfer_protocolIEs__item__id_tab_val_Value_1), ('presence', 'mandatory')]), dict([('id', 86), ('criticality', 'ignore'), ('Value', _____DirectInformationTransfer_protocolIEs__item__id_tab_val_Value_2), ('presence', 'optional')]), dict([('id', 96), ('criticality', 'ignore'), ('Value', _____DirectInformationTransfer_protocolIEs__item__id_tab_val_Value_3), ('presence', 'optional')])], rr=[], ev=[], er=[])
     ___DirectInformationTransfer_protocolIEs__item__id._const_tab = ____DirectInformationTransfer_protocolIEs__item__id_tab
     ___DirectInformationTransfer_protocolIEs__item__id._const_tab_at = None
     ___DirectInformationTransfer_protocolIEs__item__id._const_tab_id = 'id'
@@ -20025,7 +20025,7 @@ class RANAP_PDU_Contents:
     ___DirectInformationTransfer_protocolExtensions__item__id = INT(name='id', mode=MODE_TYPE, tag=(0, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION'), ['id']))
     ____DirectInformationTransfer_protocolExtensions__item__id_tab = CLASS(name='_tab_RANAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION')))
     _____DirectInformationTransfer_protocolExtensions__item__id_tab_val_Extension_0 = INT(name='Extension', mode=MODE_TYPE, typeref=ASN1RefType(('RANAP-IEs', 'ExtendedRNC-ID')))
-    ____DirectInformationTransfer_protocolExtensions__item__id_tab._val = ASN1Set(rv=[dict([('id', 171), ('criticality', 'reject'), ('Extension', _____DirectInformationTransfer_protocolExtensions__item__id_tab_val_Extension_0), ('presence', 'optional')])], rr=[], ev=None, er=[])
+    ____DirectInformationTransfer_protocolExtensions__item__id_tab._val = ASN1Set(rv=[dict([('id', 171), ('criticality', 'reject'), ('Extension', _____DirectInformationTransfer_protocolExtensions__item__id_tab_val_Extension_0), ('presence', 'optional')])], rr=[], ev=[], er=[])
     ___DirectInformationTransfer_protocolExtensions__item__id._const_tab = ____DirectInformationTransfer_protocolExtensions__item__id_tab
     ___DirectInformationTransfer_protocolExtensions__item__id._const_tab_at = None
     ___DirectInformationTransfer_protocolExtensions__item__id._const_tab_id = 'id'
@@ -20076,7 +20076,7 @@ class RANAP_PDU_Contents:
     _____UplinkInformationExchangeRequest_protocolIEs__item__id_tab_val_Value_3 = CHOICE(name='Value', mode=MODE_TYPE, typeref=ASN1RefType(('RANAP-IEs', 'InformationRequestType')))
     _____UplinkInformationExchangeRequest_protocolIEs__item__id_tab_val_Value_4 = ENUM(name='Value', mode=MODE_TYPE, typeref=ASN1RefType(('RANAP-IEs', 'CN-DomainIndicator')))
     _____UplinkInformationExchangeRequest_protocolIEs__item__id_tab_val_Value_5 = SEQ(name='Value', mode=MODE_TYPE, typeref=ASN1RefType(('RANAP-IEs', 'GlobalRNC-ID')))
-    ____UplinkInformationExchangeRequest_protocolIEs__item__id_tab._val = ASN1Set(rv=[dict([('id', 136), ('criticality', 'reject'), ('Value', _____UplinkInformationExchangeRequest_protocolIEs__item__id_tab_val_Value_0), ('presence', 'mandatory')]), dict([('id', 137), ('criticality', 'reject'), ('Value', _____UplinkInformationExchangeRequest_protocolIEs__item__id_tab_val_Value_1), ('presence', 'mandatory')]), dict([('id', 123), ('criticality', 'reject'), ('Value', _____UplinkInformationExchangeRequest_protocolIEs__item__id_tab_val_Value_2), ('presence', 'conditional')]), dict([('id', 139), ('criticality', 'reject'), ('Value', _____UplinkInformationExchangeRequest_protocolIEs__item__id_tab_val_Value_3), ('presence', 'conditional')]), dict([('id', 3), ('criticality', 'reject'), ('Value', _____UplinkInformationExchangeRequest_protocolIEs__item__id_tab_val_Value_4), ('presence', 'mandatory')]), dict([('id', 86), ('criticality', 'reject'), ('Value', _____UplinkInformationExchangeRequest_protocolIEs__item__id_tab_val_Value_5), ('presence', 'mandatory')])], rr=[], ev=None, er=[])
+    ____UplinkInformationExchangeRequest_protocolIEs__item__id_tab._val = ASN1Set(rv=[dict([('id', 136), ('criticality', 'reject'), ('Value', _____UplinkInformationExchangeRequest_protocolIEs__item__id_tab_val_Value_0), ('presence', 'mandatory')]), dict([('id', 137), ('criticality', 'reject'), ('Value', _____UplinkInformationExchangeRequest_protocolIEs__item__id_tab_val_Value_1), ('presence', 'mandatory')]), dict([('id', 123), ('criticality', 'reject'), ('Value', _____UplinkInformationExchangeRequest_protocolIEs__item__id_tab_val_Value_2), ('presence', 'conditional')]), dict([('id', 139), ('criticality', 'reject'), ('Value', _____UplinkInformationExchangeRequest_protocolIEs__item__id_tab_val_Value_3), ('presence', 'conditional')]), dict([('id', 3), ('criticality', 'reject'), ('Value', _____UplinkInformationExchangeRequest_protocolIEs__item__id_tab_val_Value_4), ('presence', 'mandatory')]), dict([('id', 86), ('criticality', 'reject'), ('Value', _____UplinkInformationExchangeRequest_protocolIEs__item__id_tab_val_Value_5), ('presence', 'mandatory')])], rr=[], ev=[], er=[])
     ___UplinkInformationExchangeRequest_protocolIEs__item__id._const_tab = ____UplinkInformationExchangeRequest_protocolIEs__item__id_tab
     ___UplinkInformationExchangeRequest_protocolIEs__item__id._const_tab_at = None
     ___UplinkInformationExchangeRequest_protocolIEs__item__id._const_tab_id = 'id'
@@ -20101,7 +20101,7 @@ class RANAP_PDU_Contents:
     ___UplinkInformationExchangeRequest_protocolExtensions__item__id = INT(name='id', mode=MODE_TYPE, tag=(0, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION'), ['id']))
     ____UplinkInformationExchangeRequest_protocolExtensions__item__id_tab = CLASS(name='_tab_RANAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION')))
     _____UplinkInformationExchangeRequest_protocolExtensions__item__id_tab_val_Extension_0 = INT(name='Extension', mode=MODE_TYPE, typeref=ASN1RefType(('RANAP-IEs', 'ExtendedRNC-ID')))
-    ____UplinkInformationExchangeRequest_protocolExtensions__item__id_tab._val = ASN1Set(rv=[dict([('id', 171), ('criticality', 'reject'), ('Extension', _____UplinkInformationExchangeRequest_protocolExtensions__item__id_tab_val_Extension_0), ('presence', 'optional')])], rr=[], ev=None, er=[])
+    ____UplinkInformationExchangeRequest_protocolExtensions__item__id_tab._val = ASN1Set(rv=[dict([('id', 171), ('criticality', 'reject'), ('Extension', _____UplinkInformationExchangeRequest_protocolExtensions__item__id_tab_val_Extension_0), ('presence', 'optional')])], rr=[], ev=[], er=[])
     ___UplinkInformationExchangeRequest_protocolExtensions__item__id._const_tab = ____UplinkInformationExchangeRequest_protocolExtensions__item__id_tab
     ___UplinkInformationExchangeRequest_protocolExtensions__item__id._const_tab_at = None
     ___UplinkInformationExchangeRequest_protocolExtensions__item__id._const_tab_id = 'id'
@@ -20153,7 +20153,7 @@ class RANAP_PDU_Contents:
     _____UplinkInformationExchangeResponse_protocolIEs__item__id_tab_val_Value_2 = ENUM(name='Value', mode=MODE_TYPE, typeref=ASN1RefType(('RANAP-IEs', 'CN-DomainIndicator')))
     _____UplinkInformationExchangeResponse_protocolIEs__item__id_tab_val_Value_3 = SEQ(name='Value', mode=MODE_TYPE, typeref=ASN1RefType(('RANAP-IEs', 'GlobalCN-ID')))
     _____UplinkInformationExchangeResponse_protocolIEs__item__id_tab_val_Value_4 = SEQ(name='Value', mode=MODE_TYPE, typeref=ASN1RefType(('RANAP-IEs', 'CriticalityDiagnostics')))
-    ____UplinkInformationExchangeResponse_protocolIEs__item__id_tab._val = ASN1Set(rv=[dict([('id', 136), ('criticality', 'ignore'), ('Value', _____UplinkInformationExchangeResponse_protocolIEs__item__id_tab_val_Value_0), ('presence', 'mandatory')]), dict([('id', 138), ('criticality', 'ignore'), ('Value', _____UplinkInformationExchangeResponse_protocolIEs__item__id_tab_val_Value_1), ('presence', 'optional')]), dict([('id', 3), ('criticality', 'ignore'), ('Value', _____UplinkInformationExchangeResponse_protocolIEs__item__id_tab_val_Value_2), ('presence', 'mandatory')]), dict([('id', 96), ('criticality', 'ignore'), ('Value', _____UplinkInformationExchangeResponse_protocolIEs__item__id_tab_val_Value_3), ('presence', 'optional')]), dict([('id', 9), ('criticality', 'ignore'), ('Value', _____UplinkInformationExchangeResponse_protocolIEs__item__id_tab_val_Value_4), ('presence', 'optional')])], rr=[], ev=None, er=[])
+    ____UplinkInformationExchangeResponse_protocolIEs__item__id_tab._val = ASN1Set(rv=[dict([('id', 136), ('criticality', 'ignore'), ('Value', _____UplinkInformationExchangeResponse_protocolIEs__item__id_tab_val_Value_0), ('presence', 'mandatory')]), dict([('id', 138), ('criticality', 'ignore'), ('Value', _____UplinkInformationExchangeResponse_protocolIEs__item__id_tab_val_Value_1), ('presence', 'optional')]), dict([('id', 3), ('criticality', 'ignore'), ('Value', _____UplinkInformationExchangeResponse_protocolIEs__item__id_tab_val_Value_2), ('presence', 'mandatory')]), dict([('id', 96), ('criticality', 'ignore'), ('Value', _____UplinkInformationExchangeResponse_protocolIEs__item__id_tab_val_Value_3), ('presence', 'optional')]), dict([('id', 9), ('criticality', 'ignore'), ('Value', _____UplinkInformationExchangeResponse_protocolIEs__item__id_tab_val_Value_4), ('presence', 'optional')])], rr=[], ev=[], er=[])
     ___UplinkInformationExchangeResponse_protocolIEs__item__id._const_tab = ____UplinkInformationExchangeResponse_protocolIEs__item__id_tab
     ___UplinkInformationExchangeResponse_protocolIEs__item__id._const_tab_at = None
     ___UplinkInformationExchangeResponse_protocolIEs__item__id._const_tab_id = 'id'
@@ -20177,19 +20177,19 @@ class RANAP_PDU_Contents:
     __UplinkInformationExchangeResponse_protocolExtensions__item_ = SEQ(name='_item_', mode=MODE_TYPE, typeref=ASN1RefType(('RANAP-Containers', 'ProtocolExtensionField')))
     ___UplinkInformationExchangeResponse_protocolExtensions__item__id = INT(name='id', mode=MODE_TYPE, tag=(0, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION'), ['id']))
     ____UplinkInformationExchangeResponse_protocolExtensions__item__id_tab = CLASS(name='_tab_RANAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION')))
-    ____UplinkInformationExchangeResponse_protocolExtensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____UplinkInformationExchangeResponse_protocolExtensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___UplinkInformationExchangeResponse_protocolExtensions__item__id._const_tab = ____UplinkInformationExchangeResponse_protocolExtensions__item__id_tab
     ___UplinkInformationExchangeResponse_protocolExtensions__item__id._const_tab_at = None
     ___UplinkInformationExchangeResponse_protocolExtensions__item__id._const_tab_id = 'id'
     ___UplinkInformationExchangeResponse_protocolExtensions__item__criticality = ENUM(name='criticality', mode=MODE_TYPE, tag=(1, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION'), ['criticality']))
     ____UplinkInformationExchangeResponse_protocolExtensions__item__criticality_tab = CLASS(name='_tab_RANAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION')))
-    ____UplinkInformationExchangeResponse_protocolExtensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____UplinkInformationExchangeResponse_protocolExtensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___UplinkInformationExchangeResponse_protocolExtensions__item__criticality._const_tab = ____UplinkInformationExchangeResponse_protocolExtensions__item__criticality_tab
     ___UplinkInformationExchangeResponse_protocolExtensions__item__criticality._const_tab_at = ('..', 'id')
     ___UplinkInformationExchangeResponse_protocolExtensions__item__criticality._const_tab_id = 'criticality'
     ___UplinkInformationExchangeResponse_protocolExtensions__item__extensionValue = OPEN(name='extensionValue', mode=MODE_TYPE, tag=(2, TAG_CONTEXT_SPEC, TAG_EXPLICIT), typeref=ASN1RefClassField(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION'), ['Extension']))
     ____UplinkInformationExchangeResponse_protocolExtensions__item__extensionValue_tab = CLASS(name='_tab_RANAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION')))
-    ____UplinkInformationExchangeResponse_protocolExtensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____UplinkInformationExchangeResponse_protocolExtensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___UplinkInformationExchangeResponse_protocolExtensions__item__extensionValue._const_tab = ____UplinkInformationExchangeResponse_protocolExtensions__item__extensionValue_tab
     ___UplinkInformationExchangeResponse_protocolExtensions__item__extensionValue._const_tab_at = ('..', 'id')
     ___UplinkInformationExchangeResponse_protocolExtensions__item__extensionValue._const_tab_id = 'Extension'
@@ -20231,7 +20231,7 @@ class RANAP_PDU_Contents:
     _____UplinkInformationExchangeFailure_protocolIEs__item__id_tab_val_Value_2 = SEQ(name='Value', mode=MODE_TYPE, typeref=ASN1RefType(('RANAP-IEs', 'GlobalCN-ID')))
     _____UplinkInformationExchangeFailure_protocolIEs__item__id_tab_val_Value_3 = CHOICE(name='Value', mode=MODE_TYPE, typeref=ASN1RefType(('RANAP-IEs', 'Cause')))
     _____UplinkInformationExchangeFailure_protocolIEs__item__id_tab_val_Value_4 = SEQ(name='Value', mode=MODE_TYPE, typeref=ASN1RefType(('RANAP-IEs', 'CriticalityDiagnostics')))
-    ____UplinkInformationExchangeFailure_protocolIEs__item__id_tab._val = ASN1Set(rv=[dict([('id', 136), ('criticality', 'ignore'), ('Value', _____UplinkInformationExchangeFailure_protocolIEs__item__id_tab_val_Value_0), ('presence', 'mandatory')]), dict([('id', 3), ('criticality', 'ignore'), ('Value', _____UplinkInformationExchangeFailure_protocolIEs__item__id_tab_val_Value_1), ('presence', 'mandatory')]), dict([('id', 96), ('criticality', 'ignore'), ('Value', _____UplinkInformationExchangeFailure_protocolIEs__item__id_tab_val_Value_2), ('presence', 'optional')]), dict([('id', 4), ('criticality', 'ignore'), ('Value', _____UplinkInformationExchangeFailure_protocolIEs__item__id_tab_val_Value_3), ('presence', 'mandatory')]), dict([('id', 9), ('criticality', 'ignore'), ('Value', _____UplinkInformationExchangeFailure_protocolIEs__item__id_tab_val_Value_4), ('presence', 'optional')])], rr=[], ev=None, er=[])
+    ____UplinkInformationExchangeFailure_protocolIEs__item__id_tab._val = ASN1Set(rv=[dict([('id', 136), ('criticality', 'ignore'), ('Value', _____UplinkInformationExchangeFailure_protocolIEs__item__id_tab_val_Value_0), ('presence', 'mandatory')]), dict([('id', 3), ('criticality', 'ignore'), ('Value', _____UplinkInformationExchangeFailure_protocolIEs__item__id_tab_val_Value_1), ('presence', 'mandatory')]), dict([('id', 96), ('criticality', 'ignore'), ('Value', _____UplinkInformationExchangeFailure_protocolIEs__item__id_tab_val_Value_2), ('presence', 'optional')]), dict([('id', 4), ('criticality', 'ignore'), ('Value', _____UplinkInformationExchangeFailure_protocolIEs__item__id_tab_val_Value_3), ('presence', 'mandatory')]), dict([('id', 9), ('criticality', 'ignore'), ('Value', _____UplinkInformationExchangeFailure_protocolIEs__item__id_tab_val_Value_4), ('presence', 'optional')])], rr=[], ev=[], er=[])
     ___UplinkInformationExchangeFailure_protocolIEs__item__id._const_tab = ____UplinkInformationExchangeFailure_protocolIEs__item__id_tab
     ___UplinkInformationExchangeFailure_protocolIEs__item__id._const_tab_at = None
     ___UplinkInformationExchangeFailure_protocolIEs__item__id._const_tab_id = 'id'
@@ -20255,19 +20255,19 @@ class RANAP_PDU_Contents:
     __UplinkInformationExchangeFailure_protocolExtensions__item_ = SEQ(name='_item_', mode=MODE_TYPE, typeref=ASN1RefType(('RANAP-Containers', 'ProtocolExtensionField')))
     ___UplinkInformationExchangeFailure_protocolExtensions__item__id = INT(name='id', mode=MODE_TYPE, tag=(0, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION'), ['id']))
     ____UplinkInformationExchangeFailure_protocolExtensions__item__id_tab = CLASS(name='_tab_RANAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION')))
-    ____UplinkInformationExchangeFailure_protocolExtensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____UplinkInformationExchangeFailure_protocolExtensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___UplinkInformationExchangeFailure_protocolExtensions__item__id._const_tab = ____UplinkInformationExchangeFailure_protocolExtensions__item__id_tab
     ___UplinkInformationExchangeFailure_protocolExtensions__item__id._const_tab_at = None
     ___UplinkInformationExchangeFailure_protocolExtensions__item__id._const_tab_id = 'id'
     ___UplinkInformationExchangeFailure_protocolExtensions__item__criticality = ENUM(name='criticality', mode=MODE_TYPE, tag=(1, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION'), ['criticality']))
     ____UplinkInformationExchangeFailure_protocolExtensions__item__criticality_tab = CLASS(name='_tab_RANAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION')))
-    ____UplinkInformationExchangeFailure_protocolExtensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____UplinkInformationExchangeFailure_protocolExtensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___UplinkInformationExchangeFailure_protocolExtensions__item__criticality._const_tab = ____UplinkInformationExchangeFailure_protocolExtensions__item__criticality_tab
     ___UplinkInformationExchangeFailure_protocolExtensions__item__criticality._const_tab_at = ('..', 'id')
     ___UplinkInformationExchangeFailure_protocolExtensions__item__criticality._const_tab_id = 'criticality'
     ___UplinkInformationExchangeFailure_protocolExtensions__item__extensionValue = OPEN(name='extensionValue', mode=MODE_TYPE, tag=(2, TAG_CONTEXT_SPEC, TAG_EXPLICIT), typeref=ASN1RefClassField(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION'), ['Extension']))
     ____UplinkInformationExchangeFailure_protocolExtensions__item__extensionValue_tab = CLASS(name='_tab_RANAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION')))
-    ____UplinkInformationExchangeFailure_protocolExtensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____UplinkInformationExchangeFailure_protocolExtensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___UplinkInformationExchangeFailure_protocolExtensions__item__extensionValue._const_tab = ____UplinkInformationExchangeFailure_protocolExtensions__item__extensionValue_tab
     ___UplinkInformationExchangeFailure_protocolExtensions__item__extensionValue._const_tab_at = ('..', 'id')
     ___UplinkInformationExchangeFailure_protocolExtensions__item__extensionValue._const_tab_id = 'Extension'
@@ -20317,7 +20317,7 @@ class RANAP_PDU_Contents:
     _____MBMSSessionStart_protocolIEs__item__id_tab_val_Value_10 = SEQ(name='Value', mode=MODE_TYPE, typeref=ASN1RefType(('RANAP-IEs', 'GlobalCN-ID')))
     _____MBMSSessionStart_protocolIEs__item__id_tab_val_Value_11 = OCT_STR(name='Value', mode=MODE_TYPE, typeref=ASN1RefType(('RANAP-IEs', 'MBMSSessionRepetitionNumber')))
     _____MBMSSessionStart_protocolIEs__item__id_tab_val_Value_12 = OCT_STR(name='Value', mode=MODE_TYPE, typeref=ASN1RefType(('RANAP-IEs', 'TimeToMBMSDataTransfer')))
-    ____MBMSSessionStart_protocolIEs__item__id_tab._val = ASN1Set(rv=[dict([('id', 153), ('criticality', 'reject'), ('Value', _____MBMSSessionStart_protocolIEs__item__id_tab_val_Value_0), ('presence', 'mandatory')]), dict([('id', 147), ('criticality', 'ignore'), ('Value', _____MBMSSessionStart_protocolIEs__item__id_tab_val_Value_1), ('presence', 'optional')]), dict([('id', 143), ('criticality', 'reject'), ('Value', _____MBMSSessionStart_protocolIEs__item__id_tab_val_Value_2), ('presence', 'mandatory')]), dict([('id', 79), ('criticality', 'reject'), ('Value', _____MBMSSessionStart_protocolIEs__item__id_tab_val_Value_3), ('presence', 'mandatory')]), dict([('id', 149), ('criticality', 'reject'), ('Value', _____MBMSSessionStart_protocolIEs__item__id_tab_val_Value_4), ('presence', 'mandatory')]), dict([('id', 148), ('criticality', 'ignore'), ('Value', _____MBMSSessionStart_protocolIEs__item__id_tab_val_Value_5), ('presence', 'optional')]), dict([('id', 146), ('criticality', 'reject'), ('Value', _____MBMSSessionStart_protocolIEs__item__id_tab_val_Value_6), ('presence', 'mandatory')]), dict([('id', 145), ('criticality', 'reject'), ('Value', _____MBMSSessionStart_protocolIEs__item__id_tab_val_Value_7), ('presence', 'mandatory')]), dict([('id', 135), ('criticality', 'ignore'), ('Value', _____MBMSSessionStart_protocolIEs__item__id_tab_val_Value_8), ('presence', 'optional')]), dict([('id', 150), ('criticality', 'ignore'), ('Value', _____MBMSSessionStart_protocolIEs__item__id_tab_val_Value_9), ('presence', 'optional')]), dict([('id', 96), ('criticality', 'reject'), ('Value', _____MBMSSessionStart_protocolIEs__item__id_tab_val_Value_10), ('presence', 'optional')]), dict([('id', 157), ('criticality', 'ignore'), ('Value', _____MBMSSessionStart_protocolIEs__item__id_tab_val_Value_11), ('presence', 'optional')]), dict([('id', 163), ('criticality', 'reject'), ('Value', _____MBMSSessionStart_protocolIEs__item__id_tab_val_Value_12), ('presence', 'mandatory')])], rr=[], ev=None, er=[])
+    ____MBMSSessionStart_protocolIEs__item__id_tab._val = ASN1Set(rv=[dict([('id', 153), ('criticality', 'reject'), ('Value', _____MBMSSessionStart_protocolIEs__item__id_tab_val_Value_0), ('presence', 'mandatory')]), dict([('id', 147), ('criticality', 'ignore'), ('Value', _____MBMSSessionStart_protocolIEs__item__id_tab_val_Value_1), ('presence', 'optional')]), dict([('id', 143), ('criticality', 'reject'), ('Value', _____MBMSSessionStart_protocolIEs__item__id_tab_val_Value_2), ('presence', 'mandatory')]), dict([('id', 79), ('criticality', 'reject'), ('Value', _____MBMSSessionStart_protocolIEs__item__id_tab_val_Value_3), ('presence', 'mandatory')]), dict([('id', 149), ('criticality', 'reject'), ('Value', _____MBMSSessionStart_protocolIEs__item__id_tab_val_Value_4), ('presence', 'mandatory')]), dict([('id', 148), ('criticality', 'ignore'), ('Value', _____MBMSSessionStart_protocolIEs__item__id_tab_val_Value_5), ('presence', 'optional')]), dict([('id', 146), ('criticality', 'reject'), ('Value', _____MBMSSessionStart_protocolIEs__item__id_tab_val_Value_6), ('presence', 'mandatory')]), dict([('id', 145), ('criticality', 'reject'), ('Value', _____MBMSSessionStart_protocolIEs__item__id_tab_val_Value_7), ('presence', 'mandatory')]), dict([('id', 135), ('criticality', 'ignore'), ('Value', _____MBMSSessionStart_protocolIEs__item__id_tab_val_Value_8), ('presence', 'optional')]), dict([('id', 150), ('criticality', 'ignore'), ('Value', _____MBMSSessionStart_protocolIEs__item__id_tab_val_Value_9), ('presence', 'optional')]), dict([('id', 96), ('criticality', 'reject'), ('Value', _____MBMSSessionStart_protocolIEs__item__id_tab_val_Value_10), ('presence', 'optional')]), dict([('id', 157), ('criticality', 'ignore'), ('Value', _____MBMSSessionStart_protocolIEs__item__id_tab_val_Value_11), ('presence', 'optional')]), dict([('id', 163), ('criticality', 'reject'), ('Value', _____MBMSSessionStart_protocolIEs__item__id_tab_val_Value_12), ('presence', 'mandatory')])], rr=[], ev=[], er=[])
     ___MBMSSessionStart_protocolIEs__item__id._const_tab = ____MBMSSessionStart_protocolIEs__item__id_tab
     ___MBMSSessionStart_protocolIEs__item__id._const_tab_at = None
     ___MBMSSessionStart_protocolIEs__item__id._const_tab_id = 'id'
@@ -20345,7 +20345,7 @@ class RANAP_PDU_Contents:
     _____MBMSSessionStart_protocolExtensions__item__id_tab_val_Extension_1 = SEQ(name='Extension', mode=MODE_TYPE, typeref=ASN1RefType(('RANAP-PDU-Contents', 'MBMSSynchronisationInformation')))
     _____MBMSSessionStart_protocolExtensions__item__id_tab_val_Extension_2 = SEQ_OF(name='Extension', mode=MODE_TYPE, typeref=ASN1RefType(('RANAP-IEs', 'PDP-TypeInformation-extension')))
     _____MBMSSessionStart_protocolExtensions__item__id_tab_val_Extension_3 = ENUM(name='Extension', mode=MODE_TYPE, typeref=ASN1RefType(('RANAP-IEs', 'Session-Re-establishment-Indicator')))
-    ____MBMSSessionStart_protocolExtensions__item__id_tab._val = ASN1Set(rv=[dict([('id', 169), ('criticality', 'ignore'), ('Extension', _____MBMSSessionStart_protocolExtensions__item__id_tab_val_Extension_0), ('presence', 'optional')]), dict([('id', 201), ('criticality', 'ignore'), ('Extension', _____MBMSSessionStart_protocolExtensions__item__id_tab_val_Extension_1), ('presence', 'optional')]), dict([('id', 238), ('criticality', 'ignore'), ('Extension', _____MBMSSessionStart_protocolExtensions__item__id_tab_val_Extension_2), ('presence', 'optional')]), dict([('id', 276), ('criticality', 'ignore'), ('Extension', _____MBMSSessionStart_protocolExtensions__item__id_tab_val_Extension_3), ('presence', 'optional')])], rr=[], ev=None, er=[])
+    ____MBMSSessionStart_protocolExtensions__item__id_tab._val = ASN1Set(rv=[dict([('id', 169), ('criticality', 'ignore'), ('Extension', _____MBMSSessionStart_protocolExtensions__item__id_tab_val_Extension_0), ('presence', 'optional')]), dict([('id', 201), ('criticality', 'ignore'), ('Extension', _____MBMSSessionStart_protocolExtensions__item__id_tab_val_Extension_1), ('presence', 'optional')]), dict([('id', 238), ('criticality', 'ignore'), ('Extension', _____MBMSSessionStart_protocolExtensions__item__id_tab_val_Extension_2), ('presence', 'optional')]), dict([('id', 276), ('criticality', 'ignore'), ('Extension', _____MBMSSessionStart_protocolExtensions__item__id_tab_val_Extension_3), ('presence', 'optional')])], rr=[], ev=[], er=[])
     ___MBMSSessionStart_protocolExtensions__item__id._const_tab = ____MBMSSessionStart_protocolExtensions__item__id_tab
     ___MBMSSessionStart_protocolExtensions__item__id._const_tab_at = None
     ___MBMSSessionStart_protocolExtensions__item__id._const_tab_id = 'id'
@@ -20406,7 +20406,7 @@ class RANAP_PDU_Contents:
     ___MBMSSynchronisationInformation_iE_Extensions__item__id = INT(name='id', mode=MODE_TYPE, tag=(0, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION'), ['id']))
     ____MBMSSynchronisationInformation_iE_Extensions__item__id_tab = CLASS(name='_tab_RANAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION')))
     _____MBMSSynchronisationInformation_iE_Extensions__item__id_tab_val_Extension_0 = OCT_STR(name='Extension', mode=MODE_TYPE, typeref=ASN1RefType(('RANAP-IEs', 'IPMulticastAddress')))
-    ____MBMSSynchronisationInformation_iE_Extensions__item__id_tab._val = ASN1Set(rv=[dict([('id', 236), ('criticality', 'reject'), ('Extension', _____MBMSSynchronisationInformation_iE_Extensions__item__id_tab_val_Extension_0), ('presence', 'optional')])], rr=[], ev=None, er=[])
+    ____MBMSSynchronisationInformation_iE_Extensions__item__id_tab._val = ASN1Set(rv=[dict([('id', 236), ('criticality', 'reject'), ('Extension', _____MBMSSynchronisationInformation_iE_Extensions__item__id_tab_val_Extension_0), ('presence', 'optional')])], rr=[], ev=[], er=[])
     ___MBMSSynchronisationInformation_iE_Extensions__item__id._const_tab = ____MBMSSynchronisationInformation_iE_Extensions__item__id_tab
     ___MBMSSynchronisationInformation_iE_Extensions__item__id._const_tab_at = None
     ___MBMSSynchronisationInformation_iE_Extensions__item__id._const_tab_id = 'id'
@@ -20448,7 +20448,7 @@ class RANAP_PDU_Contents:
     _____MBMSSessionStartResponse_protocolIEs__item__id_tab_val_Value_0 = SEQ(name='Value', mode=MODE_TYPE, typeref=ASN1RefType(('RANAP-PDU-Contents', 'TransportLayerInformation')))
     _____MBMSSessionStartResponse_protocolIEs__item__id_tab_val_Value_1 = CHOICE(name='Value', mode=MODE_TYPE, typeref=ASN1RefType(('RANAP-IEs', 'Cause')))
     _____MBMSSessionStartResponse_protocolIEs__item__id_tab_val_Value_2 = SEQ(name='Value', mode=MODE_TYPE, typeref=ASN1RefType(('RANAP-IEs', 'CriticalityDiagnostics')))
-    ____MBMSSessionStartResponse_protocolIEs__item__id_tab._val = ASN1Set(rv=[dict([('id', 154), ('criticality', 'ignore'), ('Value', _____MBMSSessionStartResponse_protocolIEs__item__id_tab_val_Value_0), ('presence', 'optional')]), dict([('id', 4), ('criticality', 'ignore'), ('Value', _____MBMSSessionStartResponse_protocolIEs__item__id_tab_val_Value_1), ('presence', 'optional')]), dict([('id', 9), ('criticality', 'ignore'), ('Value', _____MBMSSessionStartResponse_protocolIEs__item__id_tab_val_Value_2), ('presence', 'optional')])], rr=[], ev=None, er=[])
+    ____MBMSSessionStartResponse_protocolIEs__item__id_tab._val = ASN1Set(rv=[dict([('id', 154), ('criticality', 'ignore'), ('Value', _____MBMSSessionStartResponse_protocolIEs__item__id_tab_val_Value_0), ('presence', 'optional')]), dict([('id', 4), ('criticality', 'ignore'), ('Value', _____MBMSSessionStartResponse_protocolIEs__item__id_tab_val_Value_1), ('presence', 'optional')]), dict([('id', 9), ('criticality', 'ignore'), ('Value', _____MBMSSessionStartResponse_protocolIEs__item__id_tab_val_Value_2), ('presence', 'optional')])], rr=[], ev=[], er=[])
     ___MBMSSessionStartResponse_protocolIEs__item__id._const_tab = ____MBMSSessionStartResponse_protocolIEs__item__id_tab
     ___MBMSSessionStartResponse_protocolIEs__item__id._const_tab_at = None
     ___MBMSSessionStartResponse_protocolIEs__item__id._const_tab_id = 'id'
@@ -20472,19 +20472,19 @@ class RANAP_PDU_Contents:
     __MBMSSessionStartResponse_protocolExtensions__item_ = SEQ(name='_item_', mode=MODE_TYPE, typeref=ASN1RefType(('RANAP-Containers', 'ProtocolExtensionField')))
     ___MBMSSessionStartResponse_protocolExtensions__item__id = INT(name='id', mode=MODE_TYPE, tag=(0, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION'), ['id']))
     ____MBMSSessionStartResponse_protocolExtensions__item__id_tab = CLASS(name='_tab_RANAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION')))
-    ____MBMSSessionStartResponse_protocolExtensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____MBMSSessionStartResponse_protocolExtensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___MBMSSessionStartResponse_protocolExtensions__item__id._const_tab = ____MBMSSessionStartResponse_protocolExtensions__item__id_tab
     ___MBMSSessionStartResponse_protocolExtensions__item__id._const_tab_at = None
     ___MBMSSessionStartResponse_protocolExtensions__item__id._const_tab_id = 'id'
     ___MBMSSessionStartResponse_protocolExtensions__item__criticality = ENUM(name='criticality', mode=MODE_TYPE, tag=(1, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION'), ['criticality']))
     ____MBMSSessionStartResponse_protocolExtensions__item__criticality_tab = CLASS(name='_tab_RANAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION')))
-    ____MBMSSessionStartResponse_protocolExtensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____MBMSSessionStartResponse_protocolExtensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___MBMSSessionStartResponse_protocolExtensions__item__criticality._const_tab = ____MBMSSessionStartResponse_protocolExtensions__item__criticality_tab
     ___MBMSSessionStartResponse_protocolExtensions__item__criticality._const_tab_at = ('..', 'id')
     ___MBMSSessionStartResponse_protocolExtensions__item__criticality._const_tab_id = 'criticality'
     ___MBMSSessionStartResponse_protocolExtensions__item__extensionValue = OPEN(name='extensionValue', mode=MODE_TYPE, tag=(2, TAG_CONTEXT_SPEC, TAG_EXPLICIT), typeref=ASN1RefClassField(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION'), ['Extension']))
     ____MBMSSessionStartResponse_protocolExtensions__item__extensionValue_tab = CLASS(name='_tab_RANAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION')))
-    ____MBMSSessionStartResponse_protocolExtensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____MBMSSessionStartResponse_protocolExtensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___MBMSSessionStartResponse_protocolExtensions__item__extensionValue._const_tab = ____MBMSSessionStartResponse_protocolExtensions__item__extensionValue_tab
     ___MBMSSessionStartResponse_protocolExtensions__item__extensionValue._const_tab_at = ('..', 'id')
     ___MBMSSessionStartResponse_protocolExtensions__item__extensionValue._const_tab_id = 'Extension'
@@ -20521,7 +20521,7 @@ class RANAP_PDU_Contents:
     ____MBMSSessionStartFailure_protocolIEs__item__id_tab = CLASS(name='_tab_RANAP-PROTOCOL-IES', mode=MODE_SET, typeref=ASN1RefType(('RANAP-Containers', 'RANAP-PROTOCOL-IES')))
     _____MBMSSessionStartFailure_protocolIEs__item__id_tab_val_Value_0 = CHOICE(name='Value', mode=MODE_TYPE, typeref=ASN1RefType(('RANAP-IEs', 'Cause')))
     _____MBMSSessionStartFailure_protocolIEs__item__id_tab_val_Value_1 = SEQ(name='Value', mode=MODE_TYPE, typeref=ASN1RefType(('RANAP-IEs', 'CriticalityDiagnostics')))
-    ____MBMSSessionStartFailure_protocolIEs__item__id_tab._val = ASN1Set(rv=[dict([('id', 4), ('criticality', 'ignore'), ('Value', _____MBMSSessionStartFailure_protocolIEs__item__id_tab_val_Value_0), ('presence', 'mandatory')]), dict([('id', 9), ('criticality', 'ignore'), ('Value', _____MBMSSessionStartFailure_protocolIEs__item__id_tab_val_Value_1), ('presence', 'optional')])], rr=[], ev=None, er=[])
+    ____MBMSSessionStartFailure_protocolIEs__item__id_tab._val = ASN1Set(rv=[dict([('id', 4), ('criticality', 'ignore'), ('Value', _____MBMSSessionStartFailure_protocolIEs__item__id_tab_val_Value_0), ('presence', 'mandatory')]), dict([('id', 9), ('criticality', 'ignore'), ('Value', _____MBMSSessionStartFailure_protocolIEs__item__id_tab_val_Value_1), ('presence', 'optional')])], rr=[], ev=[], er=[])
     ___MBMSSessionStartFailure_protocolIEs__item__id._const_tab = ____MBMSSessionStartFailure_protocolIEs__item__id_tab
     ___MBMSSessionStartFailure_protocolIEs__item__id._const_tab_at = None
     ___MBMSSessionStartFailure_protocolIEs__item__id._const_tab_id = 'id'
@@ -20545,19 +20545,19 @@ class RANAP_PDU_Contents:
     __MBMSSessionStartFailure_protocolExtensions__item_ = SEQ(name='_item_', mode=MODE_TYPE, typeref=ASN1RefType(('RANAP-Containers', 'ProtocolExtensionField')))
     ___MBMSSessionStartFailure_protocolExtensions__item__id = INT(name='id', mode=MODE_TYPE, tag=(0, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION'), ['id']))
     ____MBMSSessionStartFailure_protocolExtensions__item__id_tab = CLASS(name='_tab_RANAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION')))
-    ____MBMSSessionStartFailure_protocolExtensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____MBMSSessionStartFailure_protocolExtensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___MBMSSessionStartFailure_protocolExtensions__item__id._const_tab = ____MBMSSessionStartFailure_protocolExtensions__item__id_tab
     ___MBMSSessionStartFailure_protocolExtensions__item__id._const_tab_at = None
     ___MBMSSessionStartFailure_protocolExtensions__item__id._const_tab_id = 'id'
     ___MBMSSessionStartFailure_protocolExtensions__item__criticality = ENUM(name='criticality', mode=MODE_TYPE, tag=(1, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION'), ['criticality']))
     ____MBMSSessionStartFailure_protocolExtensions__item__criticality_tab = CLASS(name='_tab_RANAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION')))
-    ____MBMSSessionStartFailure_protocolExtensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____MBMSSessionStartFailure_protocolExtensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___MBMSSessionStartFailure_protocolExtensions__item__criticality._const_tab = ____MBMSSessionStartFailure_protocolExtensions__item__criticality_tab
     ___MBMSSessionStartFailure_protocolExtensions__item__criticality._const_tab_at = ('..', 'id')
     ___MBMSSessionStartFailure_protocolExtensions__item__criticality._const_tab_id = 'criticality'
     ___MBMSSessionStartFailure_protocolExtensions__item__extensionValue = OPEN(name='extensionValue', mode=MODE_TYPE, tag=(2, TAG_CONTEXT_SPEC, TAG_EXPLICIT), typeref=ASN1RefClassField(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION'), ['Extension']))
     ____MBMSSessionStartFailure_protocolExtensions__item__extensionValue_tab = CLASS(name='_tab_RANAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION')))
-    ____MBMSSessionStartFailure_protocolExtensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____MBMSSessionStartFailure_protocolExtensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___MBMSSessionStartFailure_protocolExtensions__item__extensionValue._const_tab = ____MBMSSessionStartFailure_protocolExtensions__item__extensionValue_tab
     ___MBMSSessionStartFailure_protocolExtensions__item__extensionValue._const_tab_at = ('..', 'id')
     ___MBMSSessionStartFailure_protocolExtensions__item__extensionValue._const_tab_id = 'Extension'
@@ -20593,7 +20593,7 @@ class RANAP_PDU_Contents:
     ____MBMSSessionUpdate_protocolIEs__item__id_tab = CLASS(name='_tab_RANAP-PROTOCOL-IES', mode=MODE_SET, typeref=ASN1RefType(('RANAP-Containers', 'RANAP-PROTOCOL-IES')))
     _____MBMSSessionUpdate_protocolIEs__item__id_tab_val_Value_0 = INT(name='Value', mode=MODE_TYPE, typeref=ASN1RefType(('RANAP-IEs', 'SessionUpdateID')))
     _____MBMSSessionUpdate_protocolIEs__item__id_tab_val_Value_1 = SEQ(name='Value', mode=MODE_TYPE, typeref=ASN1RefType(('RANAP-IEs', 'DeltaRAListofIdleModeUEs')))
-    ____MBMSSessionUpdate_protocolIEs__item__id_tab._val = ASN1Set(rv=[dict([('id', 152), ('criticality', 'reject'), ('Value', _____MBMSSessionUpdate_protocolIEs__item__id_tab_val_Value_0), ('presence', 'mandatory')]), dict([('id', 134), ('criticality', 'reject'), ('Value', _____MBMSSessionUpdate_protocolIEs__item__id_tab_val_Value_1), ('presence', 'mandatory')])], rr=[], ev=None, er=[])
+    ____MBMSSessionUpdate_protocolIEs__item__id_tab._val = ASN1Set(rv=[dict([('id', 152), ('criticality', 'reject'), ('Value', _____MBMSSessionUpdate_protocolIEs__item__id_tab_val_Value_0), ('presence', 'mandatory')]), dict([('id', 134), ('criticality', 'reject'), ('Value', _____MBMSSessionUpdate_protocolIEs__item__id_tab_val_Value_1), ('presence', 'mandatory')])], rr=[], ev=[], er=[])
     ___MBMSSessionUpdate_protocolIEs__item__id._const_tab = ____MBMSSessionUpdate_protocolIEs__item__id_tab
     ___MBMSSessionUpdate_protocolIEs__item__id._const_tab_at = None
     ___MBMSSessionUpdate_protocolIEs__item__id._const_tab_id = 'id'
@@ -20617,19 +20617,19 @@ class RANAP_PDU_Contents:
     __MBMSSessionUpdate_protocolExtensions__item_ = SEQ(name='_item_', mode=MODE_TYPE, typeref=ASN1RefType(('RANAP-Containers', 'ProtocolExtensionField')))
     ___MBMSSessionUpdate_protocolExtensions__item__id = INT(name='id', mode=MODE_TYPE, tag=(0, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION'), ['id']))
     ____MBMSSessionUpdate_protocolExtensions__item__id_tab = CLASS(name='_tab_RANAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION')))
-    ____MBMSSessionUpdate_protocolExtensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____MBMSSessionUpdate_protocolExtensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___MBMSSessionUpdate_protocolExtensions__item__id._const_tab = ____MBMSSessionUpdate_protocolExtensions__item__id_tab
     ___MBMSSessionUpdate_protocolExtensions__item__id._const_tab_at = None
     ___MBMSSessionUpdate_protocolExtensions__item__id._const_tab_id = 'id'
     ___MBMSSessionUpdate_protocolExtensions__item__criticality = ENUM(name='criticality', mode=MODE_TYPE, tag=(1, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION'), ['criticality']))
     ____MBMSSessionUpdate_protocolExtensions__item__criticality_tab = CLASS(name='_tab_RANAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION')))
-    ____MBMSSessionUpdate_protocolExtensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____MBMSSessionUpdate_protocolExtensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___MBMSSessionUpdate_protocolExtensions__item__criticality._const_tab = ____MBMSSessionUpdate_protocolExtensions__item__criticality_tab
     ___MBMSSessionUpdate_protocolExtensions__item__criticality._const_tab_at = ('..', 'id')
     ___MBMSSessionUpdate_protocolExtensions__item__criticality._const_tab_id = 'criticality'
     ___MBMSSessionUpdate_protocolExtensions__item__extensionValue = OPEN(name='extensionValue', mode=MODE_TYPE, tag=(2, TAG_CONTEXT_SPEC, TAG_EXPLICIT), typeref=ASN1RefClassField(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION'), ['Extension']))
     ____MBMSSessionUpdate_protocolExtensions__item__extensionValue_tab = CLASS(name='_tab_RANAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION')))
-    ____MBMSSessionUpdate_protocolExtensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____MBMSSessionUpdate_protocolExtensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___MBMSSessionUpdate_protocolExtensions__item__extensionValue._const_tab = ____MBMSSessionUpdate_protocolExtensions__item__extensionValue_tab
     ___MBMSSessionUpdate_protocolExtensions__item__extensionValue._const_tab_at = ('..', 'id')
     ___MBMSSessionUpdate_protocolExtensions__item__extensionValue._const_tab_id = 'Extension'
@@ -20667,7 +20667,7 @@ class RANAP_PDU_Contents:
     _____MBMSSessionUpdateResponse_protocolIEs__item__id_tab_val_Value_1 = SEQ(name='Value', mode=MODE_TYPE, typeref=ASN1RefType(('RANAP-PDU-Contents', 'TransportLayerInformation')))
     _____MBMSSessionUpdateResponse_protocolIEs__item__id_tab_val_Value_2 = CHOICE(name='Value', mode=MODE_TYPE, typeref=ASN1RefType(('RANAP-IEs', 'Cause')))
     _____MBMSSessionUpdateResponse_protocolIEs__item__id_tab_val_Value_3 = SEQ(name='Value', mode=MODE_TYPE, typeref=ASN1RefType(('RANAP-IEs', 'CriticalityDiagnostics')))
-    ____MBMSSessionUpdateResponse_protocolIEs__item__id_tab._val = ASN1Set(rv=[dict([('id', 152), ('criticality', 'ignore'), ('Value', _____MBMSSessionUpdateResponse_protocolIEs__item__id_tab_val_Value_0), ('presence', 'mandatory')]), dict([('id', 154), ('criticality', 'ignore'), ('Value', _____MBMSSessionUpdateResponse_protocolIEs__item__id_tab_val_Value_1), ('presence', 'optional')]), dict([('id', 4), ('criticality', 'ignore'), ('Value', _____MBMSSessionUpdateResponse_protocolIEs__item__id_tab_val_Value_2), ('presence', 'optional')]), dict([('id', 9), ('criticality', 'ignore'), ('Value', _____MBMSSessionUpdateResponse_protocolIEs__item__id_tab_val_Value_3), ('presence', 'optional')])], rr=[], ev=None, er=[])
+    ____MBMSSessionUpdateResponse_protocolIEs__item__id_tab._val = ASN1Set(rv=[dict([('id', 152), ('criticality', 'ignore'), ('Value', _____MBMSSessionUpdateResponse_protocolIEs__item__id_tab_val_Value_0), ('presence', 'mandatory')]), dict([('id', 154), ('criticality', 'ignore'), ('Value', _____MBMSSessionUpdateResponse_protocolIEs__item__id_tab_val_Value_1), ('presence', 'optional')]), dict([('id', 4), ('criticality', 'ignore'), ('Value', _____MBMSSessionUpdateResponse_protocolIEs__item__id_tab_val_Value_2), ('presence', 'optional')]), dict([('id', 9), ('criticality', 'ignore'), ('Value', _____MBMSSessionUpdateResponse_protocolIEs__item__id_tab_val_Value_3), ('presence', 'optional')])], rr=[], ev=[], er=[])
     ___MBMSSessionUpdateResponse_protocolIEs__item__id._const_tab = ____MBMSSessionUpdateResponse_protocolIEs__item__id_tab
     ___MBMSSessionUpdateResponse_protocolIEs__item__id._const_tab_at = None
     ___MBMSSessionUpdateResponse_protocolIEs__item__id._const_tab_id = 'id'
@@ -20691,19 +20691,19 @@ class RANAP_PDU_Contents:
     __MBMSSessionUpdateResponse_protocolExtensions__item_ = SEQ(name='_item_', mode=MODE_TYPE, typeref=ASN1RefType(('RANAP-Containers', 'ProtocolExtensionField')))
     ___MBMSSessionUpdateResponse_protocolExtensions__item__id = INT(name='id', mode=MODE_TYPE, tag=(0, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION'), ['id']))
     ____MBMSSessionUpdateResponse_protocolExtensions__item__id_tab = CLASS(name='_tab_RANAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION')))
-    ____MBMSSessionUpdateResponse_protocolExtensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____MBMSSessionUpdateResponse_protocolExtensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___MBMSSessionUpdateResponse_protocolExtensions__item__id._const_tab = ____MBMSSessionUpdateResponse_protocolExtensions__item__id_tab
     ___MBMSSessionUpdateResponse_protocolExtensions__item__id._const_tab_at = None
     ___MBMSSessionUpdateResponse_protocolExtensions__item__id._const_tab_id = 'id'
     ___MBMSSessionUpdateResponse_protocolExtensions__item__criticality = ENUM(name='criticality', mode=MODE_TYPE, tag=(1, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION'), ['criticality']))
     ____MBMSSessionUpdateResponse_protocolExtensions__item__criticality_tab = CLASS(name='_tab_RANAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION')))
-    ____MBMSSessionUpdateResponse_protocolExtensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____MBMSSessionUpdateResponse_protocolExtensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___MBMSSessionUpdateResponse_protocolExtensions__item__criticality._const_tab = ____MBMSSessionUpdateResponse_protocolExtensions__item__criticality_tab
     ___MBMSSessionUpdateResponse_protocolExtensions__item__criticality._const_tab_at = ('..', 'id')
     ___MBMSSessionUpdateResponse_protocolExtensions__item__criticality._const_tab_id = 'criticality'
     ___MBMSSessionUpdateResponse_protocolExtensions__item__extensionValue = OPEN(name='extensionValue', mode=MODE_TYPE, tag=(2, TAG_CONTEXT_SPEC, TAG_EXPLICIT), typeref=ASN1RefClassField(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION'), ['Extension']))
     ____MBMSSessionUpdateResponse_protocolExtensions__item__extensionValue_tab = CLASS(name='_tab_RANAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION')))
-    ____MBMSSessionUpdateResponse_protocolExtensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____MBMSSessionUpdateResponse_protocolExtensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___MBMSSessionUpdateResponse_protocolExtensions__item__extensionValue._const_tab = ____MBMSSessionUpdateResponse_protocolExtensions__item__extensionValue_tab
     ___MBMSSessionUpdateResponse_protocolExtensions__item__extensionValue._const_tab_at = ('..', 'id')
     ___MBMSSessionUpdateResponse_protocolExtensions__item__extensionValue._const_tab_id = 'Extension'
@@ -20742,7 +20742,7 @@ class RANAP_PDU_Contents:
     _____MBMSSessionUpdateFailure_protocolIEs__item__id_tab_val_Value_0 = INT(name='Value', mode=MODE_TYPE, typeref=ASN1RefType(('RANAP-IEs', 'SessionUpdateID')))
     _____MBMSSessionUpdateFailure_protocolIEs__item__id_tab_val_Value_1 = CHOICE(name='Value', mode=MODE_TYPE, typeref=ASN1RefType(('RANAP-IEs', 'Cause')))
     _____MBMSSessionUpdateFailure_protocolIEs__item__id_tab_val_Value_2 = SEQ(name='Value', mode=MODE_TYPE, typeref=ASN1RefType(('RANAP-IEs', 'CriticalityDiagnostics')))
-    ____MBMSSessionUpdateFailure_protocolIEs__item__id_tab._val = ASN1Set(rv=[dict([('id', 152), ('criticality', 'ignore'), ('Value', _____MBMSSessionUpdateFailure_protocolIEs__item__id_tab_val_Value_0), ('presence', 'mandatory')]), dict([('id', 4), ('criticality', 'ignore'), ('Value', _____MBMSSessionUpdateFailure_protocolIEs__item__id_tab_val_Value_1), ('presence', 'mandatory')]), dict([('id', 9), ('criticality', 'ignore'), ('Value', _____MBMSSessionUpdateFailure_protocolIEs__item__id_tab_val_Value_2), ('presence', 'optional')])], rr=[], ev=None, er=[])
+    ____MBMSSessionUpdateFailure_protocolIEs__item__id_tab._val = ASN1Set(rv=[dict([('id', 152), ('criticality', 'ignore'), ('Value', _____MBMSSessionUpdateFailure_protocolIEs__item__id_tab_val_Value_0), ('presence', 'mandatory')]), dict([('id', 4), ('criticality', 'ignore'), ('Value', _____MBMSSessionUpdateFailure_protocolIEs__item__id_tab_val_Value_1), ('presence', 'mandatory')]), dict([('id', 9), ('criticality', 'ignore'), ('Value', _____MBMSSessionUpdateFailure_protocolIEs__item__id_tab_val_Value_2), ('presence', 'optional')])], rr=[], ev=[], er=[])
     ___MBMSSessionUpdateFailure_protocolIEs__item__id._const_tab = ____MBMSSessionUpdateFailure_protocolIEs__item__id_tab
     ___MBMSSessionUpdateFailure_protocolIEs__item__id._const_tab_at = None
     ___MBMSSessionUpdateFailure_protocolIEs__item__id._const_tab_id = 'id'
@@ -20766,19 +20766,19 @@ class RANAP_PDU_Contents:
     __MBMSSessionUpdateFailure_protocolExtensions__item_ = SEQ(name='_item_', mode=MODE_TYPE, typeref=ASN1RefType(('RANAP-Containers', 'ProtocolExtensionField')))
     ___MBMSSessionUpdateFailure_protocolExtensions__item__id = INT(name='id', mode=MODE_TYPE, tag=(0, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION'), ['id']))
     ____MBMSSessionUpdateFailure_protocolExtensions__item__id_tab = CLASS(name='_tab_RANAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION')))
-    ____MBMSSessionUpdateFailure_protocolExtensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____MBMSSessionUpdateFailure_protocolExtensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___MBMSSessionUpdateFailure_protocolExtensions__item__id._const_tab = ____MBMSSessionUpdateFailure_protocolExtensions__item__id_tab
     ___MBMSSessionUpdateFailure_protocolExtensions__item__id._const_tab_at = None
     ___MBMSSessionUpdateFailure_protocolExtensions__item__id._const_tab_id = 'id'
     ___MBMSSessionUpdateFailure_protocolExtensions__item__criticality = ENUM(name='criticality', mode=MODE_TYPE, tag=(1, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION'), ['criticality']))
     ____MBMSSessionUpdateFailure_protocolExtensions__item__criticality_tab = CLASS(name='_tab_RANAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION')))
-    ____MBMSSessionUpdateFailure_protocolExtensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____MBMSSessionUpdateFailure_protocolExtensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___MBMSSessionUpdateFailure_protocolExtensions__item__criticality._const_tab = ____MBMSSessionUpdateFailure_protocolExtensions__item__criticality_tab
     ___MBMSSessionUpdateFailure_protocolExtensions__item__criticality._const_tab_at = ('..', 'id')
     ___MBMSSessionUpdateFailure_protocolExtensions__item__criticality._const_tab_id = 'criticality'
     ___MBMSSessionUpdateFailure_protocolExtensions__item__extensionValue = OPEN(name='extensionValue', mode=MODE_TYPE, tag=(2, TAG_CONTEXT_SPEC, TAG_EXPLICIT), typeref=ASN1RefClassField(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION'), ['Extension']))
     ____MBMSSessionUpdateFailure_protocolExtensions__item__extensionValue_tab = CLASS(name='_tab_RANAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION')))
-    ____MBMSSessionUpdateFailure_protocolExtensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____MBMSSessionUpdateFailure_protocolExtensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___MBMSSessionUpdateFailure_protocolExtensions__item__extensionValue._const_tab = ____MBMSSessionUpdateFailure_protocolExtensions__item__extensionValue_tab
     ___MBMSSessionUpdateFailure_protocolExtensions__item__extensionValue._const_tab_at = ('..', 'id')
     ___MBMSSessionUpdateFailure_protocolExtensions__item__extensionValue._const_tab_id = 'Extension'
@@ -20814,7 +20814,7 @@ class RANAP_PDU_Contents:
     ___MBMSSessionStop_protocolIEs__item__id = INT(name='id', mode=MODE_TYPE, tag=(0, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('RANAP-Containers', 'RANAP-PROTOCOL-IES'), ['id']))
     ____MBMSSessionStop_protocolIEs__item__id_tab = CLASS(name='_tab_RANAP-PROTOCOL-IES', mode=MODE_SET, typeref=ASN1RefType(('RANAP-Containers', 'RANAP-PROTOCOL-IES')))
     _____MBMSSessionStop_protocolIEs__item__id_tab_val_Value_0 = ENUM(name='Value', mode=MODE_TYPE, typeref=ASN1RefType(('RANAP-IEs', 'MBMSCNDe-Registration')))
-    ____MBMSSessionStop_protocolIEs__item__id_tab._val = ASN1Set(rv=[dict([('id', 144), ('criticality', 'reject'), ('Value', _____MBMSSessionStop_protocolIEs__item__id_tab_val_Value_0), ('presence', 'mandatory')])], rr=[], ev=None, er=[])
+    ____MBMSSessionStop_protocolIEs__item__id_tab._val = ASN1Set(rv=[dict([('id', 144), ('criticality', 'reject'), ('Value', _____MBMSSessionStop_protocolIEs__item__id_tab_val_Value_0), ('presence', 'mandatory')])], rr=[], ev=[], er=[])
     ___MBMSSessionStop_protocolIEs__item__id._const_tab = ____MBMSSessionStop_protocolIEs__item__id_tab
     ___MBMSSessionStop_protocolIEs__item__id._const_tab_at = None
     ___MBMSSessionStop_protocolIEs__item__id._const_tab_id = 'id'
@@ -20838,19 +20838,19 @@ class RANAP_PDU_Contents:
     __MBMSSessionStop_protocolExtensions__item_ = SEQ(name='_item_', mode=MODE_TYPE, typeref=ASN1RefType(('RANAP-Containers', 'ProtocolExtensionField')))
     ___MBMSSessionStop_protocolExtensions__item__id = INT(name='id', mode=MODE_TYPE, tag=(0, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION'), ['id']))
     ____MBMSSessionStop_protocolExtensions__item__id_tab = CLASS(name='_tab_RANAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION')))
-    ____MBMSSessionStop_protocolExtensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____MBMSSessionStop_protocolExtensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___MBMSSessionStop_protocolExtensions__item__id._const_tab = ____MBMSSessionStop_protocolExtensions__item__id_tab
     ___MBMSSessionStop_protocolExtensions__item__id._const_tab_at = None
     ___MBMSSessionStop_protocolExtensions__item__id._const_tab_id = 'id'
     ___MBMSSessionStop_protocolExtensions__item__criticality = ENUM(name='criticality', mode=MODE_TYPE, tag=(1, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION'), ['criticality']))
     ____MBMSSessionStop_protocolExtensions__item__criticality_tab = CLASS(name='_tab_RANAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION')))
-    ____MBMSSessionStop_protocolExtensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____MBMSSessionStop_protocolExtensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___MBMSSessionStop_protocolExtensions__item__criticality._const_tab = ____MBMSSessionStop_protocolExtensions__item__criticality_tab
     ___MBMSSessionStop_protocolExtensions__item__criticality._const_tab_at = ('..', 'id')
     ___MBMSSessionStop_protocolExtensions__item__criticality._const_tab_id = 'criticality'
     ___MBMSSessionStop_protocolExtensions__item__extensionValue = OPEN(name='extensionValue', mode=MODE_TYPE, tag=(2, TAG_CONTEXT_SPEC, TAG_EXPLICIT), typeref=ASN1RefClassField(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION'), ['Extension']))
     ____MBMSSessionStop_protocolExtensions__item__extensionValue_tab = CLASS(name='_tab_RANAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION')))
-    ____MBMSSessionStop_protocolExtensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____MBMSSessionStop_protocolExtensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___MBMSSessionStop_protocolExtensions__item__extensionValue._const_tab = ____MBMSSessionStop_protocolExtensions__item__extensionValue_tab
     ___MBMSSessionStop_protocolExtensions__item__extensionValue._const_tab_at = ('..', 'id')
     ___MBMSSessionStop_protocolExtensions__item__extensionValue._const_tab_id = 'Extension'
@@ -20885,7 +20885,7 @@ class RANAP_PDU_Contents:
     ____MBMSSessionStopResponse_protocolIEs__item__id_tab = CLASS(name='_tab_RANAP-PROTOCOL-IES', mode=MODE_SET, typeref=ASN1RefType(('RANAP-Containers', 'RANAP-PROTOCOL-IES')))
     _____MBMSSessionStopResponse_protocolIEs__item__id_tab_val_Value_0 = CHOICE(name='Value', mode=MODE_TYPE, typeref=ASN1RefType(('RANAP-IEs', 'Cause')))
     _____MBMSSessionStopResponse_protocolIEs__item__id_tab_val_Value_1 = SEQ(name='Value', mode=MODE_TYPE, typeref=ASN1RefType(('RANAP-IEs', 'CriticalityDiagnostics')))
-    ____MBMSSessionStopResponse_protocolIEs__item__id_tab._val = ASN1Set(rv=[dict([('id', 4), ('criticality', 'ignore'), ('Value', _____MBMSSessionStopResponse_protocolIEs__item__id_tab_val_Value_0), ('presence', 'optional')]), dict([('id', 9), ('criticality', 'ignore'), ('Value', _____MBMSSessionStopResponse_protocolIEs__item__id_tab_val_Value_1), ('presence', 'optional')])], rr=[], ev=None, er=[])
+    ____MBMSSessionStopResponse_protocolIEs__item__id_tab._val = ASN1Set(rv=[dict([('id', 4), ('criticality', 'ignore'), ('Value', _____MBMSSessionStopResponse_protocolIEs__item__id_tab_val_Value_0), ('presence', 'optional')]), dict([('id', 9), ('criticality', 'ignore'), ('Value', _____MBMSSessionStopResponse_protocolIEs__item__id_tab_val_Value_1), ('presence', 'optional')])], rr=[], ev=[], er=[])
     ___MBMSSessionStopResponse_protocolIEs__item__id._const_tab = ____MBMSSessionStopResponse_protocolIEs__item__id_tab
     ___MBMSSessionStopResponse_protocolIEs__item__id._const_tab_at = None
     ___MBMSSessionStopResponse_protocolIEs__item__id._const_tab_id = 'id'
@@ -20909,19 +20909,19 @@ class RANAP_PDU_Contents:
     __MBMSSessionStopResponse_protocolExtensions__item_ = SEQ(name='_item_', mode=MODE_TYPE, typeref=ASN1RefType(('RANAP-Containers', 'ProtocolExtensionField')))
     ___MBMSSessionStopResponse_protocolExtensions__item__id = INT(name='id', mode=MODE_TYPE, tag=(0, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION'), ['id']))
     ____MBMSSessionStopResponse_protocolExtensions__item__id_tab = CLASS(name='_tab_RANAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION')))
-    ____MBMSSessionStopResponse_protocolExtensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____MBMSSessionStopResponse_protocolExtensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___MBMSSessionStopResponse_protocolExtensions__item__id._const_tab = ____MBMSSessionStopResponse_protocolExtensions__item__id_tab
     ___MBMSSessionStopResponse_protocolExtensions__item__id._const_tab_at = None
     ___MBMSSessionStopResponse_protocolExtensions__item__id._const_tab_id = 'id'
     ___MBMSSessionStopResponse_protocolExtensions__item__criticality = ENUM(name='criticality', mode=MODE_TYPE, tag=(1, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION'), ['criticality']))
     ____MBMSSessionStopResponse_protocolExtensions__item__criticality_tab = CLASS(name='_tab_RANAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION')))
-    ____MBMSSessionStopResponse_protocolExtensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____MBMSSessionStopResponse_protocolExtensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___MBMSSessionStopResponse_protocolExtensions__item__criticality._const_tab = ____MBMSSessionStopResponse_protocolExtensions__item__criticality_tab
     ___MBMSSessionStopResponse_protocolExtensions__item__criticality._const_tab_at = ('..', 'id')
     ___MBMSSessionStopResponse_protocolExtensions__item__criticality._const_tab_id = 'criticality'
     ___MBMSSessionStopResponse_protocolExtensions__item__extensionValue = OPEN(name='extensionValue', mode=MODE_TYPE, tag=(2, TAG_CONTEXT_SPEC, TAG_EXPLICIT), typeref=ASN1RefClassField(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION'), ['Extension']))
     ____MBMSSessionStopResponse_protocolExtensions__item__extensionValue_tab = CLASS(name='_tab_RANAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION')))
-    ____MBMSSessionStopResponse_protocolExtensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____MBMSSessionStopResponse_protocolExtensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___MBMSSessionStopResponse_protocolExtensions__item__extensionValue._const_tab = ____MBMSSessionStopResponse_protocolExtensions__item__extensionValue_tab
     ___MBMSSessionStopResponse_protocolExtensions__item__extensionValue._const_tab_at = ('..', 'id')
     ___MBMSSessionStopResponse_protocolExtensions__item__extensionValue._const_tab_id = 'Extension'
@@ -20957,7 +20957,7 @@ class RANAP_PDU_Contents:
     ____MBMSUELinkingRequest_protocolIEs__item__id_tab = CLASS(name='_tab_RANAP-PROTOCOL-IES', mode=MODE_SET, typeref=ASN1RefType(('RANAP-Containers', 'RANAP-PROTOCOL-IES')))
     _____MBMSUELinkingRequest_protocolIEs__item__id_tab_val_Value_0 = SEQ_OF(name='Value', mode=MODE_TYPE, typeref=ASN1RefType(('RANAP-PDU-Contents', 'JoinedMBMSBearerService-IEs')))
     _____MBMSUELinkingRequest_protocolIEs__item__id_tab_val_Value_1 = SEQ_OF(name='Value', mode=MODE_TYPE, typeref=ASN1RefType(('RANAP-PDU-Contents', 'LeftMBMSBearerService-IEs')))
-    ____MBMSUELinkingRequest_protocolIEs__item__id_tab._val = ASN1Set(rv=[dict([('id', 141), ('criticality', 'reject'), ('Value', _____MBMSUELinkingRequest_protocolIEs__item__id_tab_val_Value_0), ('presence', 'optional')]), dict([('id', 142), ('criticality', 'reject'), ('Value', _____MBMSUELinkingRequest_protocolIEs__item__id_tab_val_Value_1), ('presence', 'optional')])], rr=[], ev=None, er=[])
+    ____MBMSUELinkingRequest_protocolIEs__item__id_tab._val = ASN1Set(rv=[dict([('id', 141), ('criticality', 'reject'), ('Value', _____MBMSUELinkingRequest_protocolIEs__item__id_tab_val_Value_0), ('presence', 'optional')]), dict([('id', 142), ('criticality', 'reject'), ('Value', _____MBMSUELinkingRequest_protocolIEs__item__id_tab_val_Value_1), ('presence', 'optional')])], rr=[], ev=[], er=[])
     ___MBMSUELinkingRequest_protocolIEs__item__id._const_tab = ____MBMSUELinkingRequest_protocolIEs__item__id_tab
     ___MBMSUELinkingRequest_protocolIEs__item__id._const_tab_at = None
     ___MBMSUELinkingRequest_protocolIEs__item__id._const_tab_id = 'id'
@@ -20981,19 +20981,19 @@ class RANAP_PDU_Contents:
     __MBMSUELinkingRequest_protocolExtensions__item_ = SEQ(name='_item_', mode=MODE_TYPE, typeref=ASN1RefType(('RANAP-Containers', 'ProtocolExtensionField')))
     ___MBMSUELinkingRequest_protocolExtensions__item__id = INT(name='id', mode=MODE_TYPE, tag=(0, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION'), ['id']))
     ____MBMSUELinkingRequest_protocolExtensions__item__id_tab = CLASS(name='_tab_RANAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION')))
-    ____MBMSUELinkingRequest_protocolExtensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____MBMSUELinkingRequest_protocolExtensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___MBMSUELinkingRequest_protocolExtensions__item__id._const_tab = ____MBMSUELinkingRequest_protocolExtensions__item__id_tab
     ___MBMSUELinkingRequest_protocolExtensions__item__id._const_tab_at = None
     ___MBMSUELinkingRequest_protocolExtensions__item__id._const_tab_id = 'id'
     ___MBMSUELinkingRequest_protocolExtensions__item__criticality = ENUM(name='criticality', mode=MODE_TYPE, tag=(1, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION'), ['criticality']))
     ____MBMSUELinkingRequest_protocolExtensions__item__criticality_tab = CLASS(name='_tab_RANAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION')))
-    ____MBMSUELinkingRequest_protocolExtensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____MBMSUELinkingRequest_protocolExtensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___MBMSUELinkingRequest_protocolExtensions__item__criticality._const_tab = ____MBMSUELinkingRequest_protocolExtensions__item__criticality_tab
     ___MBMSUELinkingRequest_protocolExtensions__item__criticality._const_tab_at = ('..', 'id')
     ___MBMSUELinkingRequest_protocolExtensions__item__criticality._const_tab_id = 'criticality'
     ___MBMSUELinkingRequest_protocolExtensions__item__extensionValue = OPEN(name='extensionValue', mode=MODE_TYPE, tag=(2, TAG_CONTEXT_SPEC, TAG_EXPLICIT), typeref=ASN1RefClassField(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION'), ['Extension']))
     ____MBMSUELinkingRequest_protocolExtensions__item__extensionValue_tab = CLASS(name='_tab_RANAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION')))
-    ____MBMSUELinkingRequest_protocolExtensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____MBMSUELinkingRequest_protocolExtensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___MBMSUELinkingRequest_protocolExtensions__item__extensionValue._const_tab = ____MBMSUELinkingRequest_protocolExtensions__item__extensionValue_tab
     ___MBMSUELinkingRequest_protocolExtensions__item__extensionValue._const_tab_at = ('..', 'id')
     ___MBMSUELinkingRequest_protocolExtensions__item__extensionValue._const_tab_id = 'Extension'
@@ -21025,19 +21025,19 @@ class RANAP_PDU_Contents:
     ___LeftMBMSBearerService_IEs__item__iE_Extensions__item_ = SEQ(name='_item_', mode=MODE_TYPE, typeref=ASN1RefType(('RANAP-Containers', 'ProtocolExtensionField')))
     ____LeftMBMSBearerService_IEs__item__iE_Extensions__item__id = INT(name='id', mode=MODE_TYPE, tag=(0, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION'), ['id']))
     _____LeftMBMSBearerService_IEs__item__iE_Extensions__item__id_tab = CLASS(name='_tab_RANAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION')))
-    _____LeftMBMSBearerService_IEs__item__iE_Extensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    _____LeftMBMSBearerService_IEs__item__iE_Extensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ____LeftMBMSBearerService_IEs__item__iE_Extensions__item__id._const_tab = _____LeftMBMSBearerService_IEs__item__iE_Extensions__item__id_tab
     ____LeftMBMSBearerService_IEs__item__iE_Extensions__item__id._const_tab_at = None
     ____LeftMBMSBearerService_IEs__item__iE_Extensions__item__id._const_tab_id = 'id'
     ____LeftMBMSBearerService_IEs__item__iE_Extensions__item__criticality = ENUM(name='criticality', mode=MODE_TYPE, tag=(1, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION'), ['criticality']))
     _____LeftMBMSBearerService_IEs__item__iE_Extensions__item__criticality_tab = CLASS(name='_tab_RANAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION')))
-    _____LeftMBMSBearerService_IEs__item__iE_Extensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    _____LeftMBMSBearerService_IEs__item__iE_Extensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ____LeftMBMSBearerService_IEs__item__iE_Extensions__item__criticality._const_tab = _____LeftMBMSBearerService_IEs__item__iE_Extensions__item__criticality_tab
     ____LeftMBMSBearerService_IEs__item__iE_Extensions__item__criticality._const_tab_at = ('..', 'id')
     ____LeftMBMSBearerService_IEs__item__iE_Extensions__item__criticality._const_tab_id = 'criticality'
     ____LeftMBMSBearerService_IEs__item__iE_Extensions__item__extensionValue = OPEN(name='extensionValue', mode=MODE_TYPE, tag=(2, TAG_CONTEXT_SPEC, TAG_EXPLICIT), typeref=ASN1RefClassField(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION'), ['Extension']))
     _____LeftMBMSBearerService_IEs__item__iE_Extensions__item__extensionValue_tab = CLASS(name='_tab_RANAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION')))
-    _____LeftMBMSBearerService_IEs__item__iE_Extensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    _____LeftMBMSBearerService_IEs__item__iE_Extensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ____LeftMBMSBearerService_IEs__item__iE_Extensions__item__extensionValue._const_tab = _____LeftMBMSBearerService_IEs__item__iE_Extensions__item__extensionValue_tab
     ____LeftMBMSBearerService_IEs__item__iE_Extensions__item__extensionValue._const_tab_at = ('..', 'id')
     ____LeftMBMSBearerService_IEs__item__iE_Extensions__item__extensionValue._const_tab_id = 'Extension'
@@ -21073,7 +21073,7 @@ class RANAP_PDU_Contents:
     ____MBMSUELinkingResponse_protocolIEs__item__id_tab = CLASS(name='_tab_RANAP-PROTOCOL-IES', mode=MODE_SET, typeref=ASN1RefType(('RANAP-Containers', 'RANAP-PROTOCOL-IES')))
     _____MBMSUELinkingResponse_protocolIEs__item__id_tab_val_Value_0 = SEQ_OF(name='Value', mode=MODE_TYPE, typeref=ASN1RefType(('RANAP-PDU-Contents', 'UnsuccessfulLinking-IEs')))
     _____MBMSUELinkingResponse_protocolIEs__item__id_tab_val_Value_1 = SEQ(name='Value', mode=MODE_TYPE, typeref=ASN1RefType(('RANAP-IEs', 'CriticalityDiagnostics')))
-    ____MBMSUELinkingResponse_protocolIEs__item__id_tab._val = ASN1Set(rv=[dict([('id', 155), ('criticality', 'ignore'), ('Value', _____MBMSUELinkingResponse_protocolIEs__item__id_tab_val_Value_0), ('presence', 'optional')]), dict([('id', 9), ('criticality', 'ignore'), ('Value', _____MBMSUELinkingResponse_protocolIEs__item__id_tab_val_Value_1), ('presence', 'optional')])], rr=[], ev=None, er=[])
+    ____MBMSUELinkingResponse_protocolIEs__item__id_tab._val = ASN1Set(rv=[dict([('id', 155), ('criticality', 'ignore'), ('Value', _____MBMSUELinkingResponse_protocolIEs__item__id_tab_val_Value_0), ('presence', 'optional')]), dict([('id', 9), ('criticality', 'ignore'), ('Value', _____MBMSUELinkingResponse_protocolIEs__item__id_tab_val_Value_1), ('presence', 'optional')])], rr=[], ev=[], er=[])
     ___MBMSUELinkingResponse_protocolIEs__item__id._const_tab = ____MBMSUELinkingResponse_protocolIEs__item__id_tab
     ___MBMSUELinkingResponse_protocolIEs__item__id._const_tab_at = None
     ___MBMSUELinkingResponse_protocolIEs__item__id._const_tab_id = 'id'
@@ -21097,19 +21097,19 @@ class RANAP_PDU_Contents:
     __MBMSUELinkingResponse_protocolExtensions__item_ = SEQ(name='_item_', mode=MODE_TYPE, typeref=ASN1RefType(('RANAP-Containers', 'ProtocolExtensionField')))
     ___MBMSUELinkingResponse_protocolExtensions__item__id = INT(name='id', mode=MODE_TYPE, tag=(0, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION'), ['id']))
     ____MBMSUELinkingResponse_protocolExtensions__item__id_tab = CLASS(name='_tab_RANAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION')))
-    ____MBMSUELinkingResponse_protocolExtensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____MBMSUELinkingResponse_protocolExtensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___MBMSUELinkingResponse_protocolExtensions__item__id._const_tab = ____MBMSUELinkingResponse_protocolExtensions__item__id_tab
     ___MBMSUELinkingResponse_protocolExtensions__item__id._const_tab_at = None
     ___MBMSUELinkingResponse_protocolExtensions__item__id._const_tab_id = 'id'
     ___MBMSUELinkingResponse_protocolExtensions__item__criticality = ENUM(name='criticality', mode=MODE_TYPE, tag=(1, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION'), ['criticality']))
     ____MBMSUELinkingResponse_protocolExtensions__item__criticality_tab = CLASS(name='_tab_RANAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION')))
-    ____MBMSUELinkingResponse_protocolExtensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____MBMSUELinkingResponse_protocolExtensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___MBMSUELinkingResponse_protocolExtensions__item__criticality._const_tab = ____MBMSUELinkingResponse_protocolExtensions__item__criticality_tab
     ___MBMSUELinkingResponse_protocolExtensions__item__criticality._const_tab_at = ('..', 'id')
     ___MBMSUELinkingResponse_protocolExtensions__item__criticality._const_tab_id = 'criticality'
     ___MBMSUELinkingResponse_protocolExtensions__item__extensionValue = OPEN(name='extensionValue', mode=MODE_TYPE, tag=(2, TAG_CONTEXT_SPEC, TAG_EXPLICIT), typeref=ASN1RefClassField(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION'), ['Extension']))
     ____MBMSUELinkingResponse_protocolExtensions__item__extensionValue_tab = CLASS(name='_tab_RANAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION')))
-    ____MBMSUELinkingResponse_protocolExtensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____MBMSUELinkingResponse_protocolExtensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___MBMSUELinkingResponse_protocolExtensions__item__extensionValue._const_tab = ____MBMSUELinkingResponse_protocolExtensions__item__extensionValue_tab
     ___MBMSUELinkingResponse_protocolExtensions__item__extensionValue._const_tab_at = ('..', 'id')
     ___MBMSUELinkingResponse_protocolExtensions__item__extensionValue._const_tab_id = 'Extension'
@@ -21142,19 +21142,19 @@ class RANAP_PDU_Contents:
     ___UnsuccessfulLinking_IEs__item__iE_Extensions__item_ = SEQ(name='_item_', mode=MODE_TYPE, typeref=ASN1RefType(('RANAP-Containers', 'ProtocolExtensionField')))
     ____UnsuccessfulLinking_IEs__item__iE_Extensions__item__id = INT(name='id', mode=MODE_TYPE, tag=(0, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION'), ['id']))
     _____UnsuccessfulLinking_IEs__item__iE_Extensions__item__id_tab = CLASS(name='_tab_RANAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION')))
-    _____UnsuccessfulLinking_IEs__item__iE_Extensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    _____UnsuccessfulLinking_IEs__item__iE_Extensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ____UnsuccessfulLinking_IEs__item__iE_Extensions__item__id._const_tab = _____UnsuccessfulLinking_IEs__item__iE_Extensions__item__id_tab
     ____UnsuccessfulLinking_IEs__item__iE_Extensions__item__id._const_tab_at = None
     ____UnsuccessfulLinking_IEs__item__iE_Extensions__item__id._const_tab_id = 'id'
     ____UnsuccessfulLinking_IEs__item__iE_Extensions__item__criticality = ENUM(name='criticality', mode=MODE_TYPE, tag=(1, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION'), ['criticality']))
     _____UnsuccessfulLinking_IEs__item__iE_Extensions__item__criticality_tab = CLASS(name='_tab_RANAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION')))
-    _____UnsuccessfulLinking_IEs__item__iE_Extensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    _____UnsuccessfulLinking_IEs__item__iE_Extensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ____UnsuccessfulLinking_IEs__item__iE_Extensions__item__criticality._const_tab = _____UnsuccessfulLinking_IEs__item__iE_Extensions__item__criticality_tab
     ____UnsuccessfulLinking_IEs__item__iE_Extensions__item__criticality._const_tab_at = ('..', 'id')
     ____UnsuccessfulLinking_IEs__item__iE_Extensions__item__criticality._const_tab_id = 'criticality'
     ____UnsuccessfulLinking_IEs__item__iE_Extensions__item__extensionValue = OPEN(name='extensionValue', mode=MODE_TYPE, tag=(2, TAG_CONTEXT_SPEC, TAG_EXPLICIT), typeref=ASN1RefClassField(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION'), ['Extension']))
     _____UnsuccessfulLinking_IEs__item__iE_Extensions__item__extensionValue_tab = CLASS(name='_tab_RANAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION')))
-    _____UnsuccessfulLinking_IEs__item__iE_Extensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    _____UnsuccessfulLinking_IEs__item__iE_Extensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ____UnsuccessfulLinking_IEs__item__iE_Extensions__item__extensionValue._const_tab = _____UnsuccessfulLinking_IEs__item__iE_Extensions__item__extensionValue_tab
     ____UnsuccessfulLinking_IEs__item__iE_Extensions__item__extensionValue._const_tab_at = ('..', 'id')
     ____UnsuccessfulLinking_IEs__item__iE_Extensions__item__extensionValue._const_tab_id = 'Extension'
@@ -21194,7 +21194,7 @@ class RANAP_PDU_Contents:
     _____MBMSRegistrationRequest_protocolIEs__item__id_tab_val_Value_2 = OCT_STR(name='Value', mode=MODE_TYPE, typeref=ASN1RefType(('RANAP-IEs', 'IPMulticastAddress')))
     _____MBMSRegistrationRequest_protocolIEs__item__id_tab_val_Value_3 = OCT_STR(name='Value', mode=MODE_TYPE, typeref=ASN1RefType(('RANAP-IEs', 'APN')))
     _____MBMSRegistrationRequest_protocolIEs__item__id_tab_val_Value_4 = SEQ(name='Value', mode=MODE_TYPE, typeref=ASN1RefType(('RANAP-IEs', 'GlobalRNC-ID')))
-    ____MBMSRegistrationRequest_protocolIEs__item__id_tab._val = ASN1Set(rv=[dict([('id', 151), ('criticality', 'reject'), ('Value', _____MBMSRegistrationRequest_protocolIEs__item__id_tab_val_Value_0), ('presence', 'mandatory')]), dict([('id', 153), ('criticality', 'reject'), ('Value', _____MBMSRegistrationRequest_protocolIEs__item__id_tab_val_Value_1), ('presence', 'mandatory')]), dict([('id', 140), ('criticality', 'reject'), ('Value', _____MBMSRegistrationRequest_protocolIEs__item__id_tab_val_Value_2), ('presence', 'conditional')]), dict([('id', 132), ('criticality', 'reject'), ('Value', _____MBMSRegistrationRequest_protocolIEs__item__id_tab_val_Value_3), ('presence', 'conditional')]), dict([('id', 86), ('criticality', 'reject'), ('Value', _____MBMSRegistrationRequest_protocolIEs__item__id_tab_val_Value_4), ('presence', 'optional')])], rr=[], ev=None, er=[])
+    ____MBMSRegistrationRequest_protocolIEs__item__id_tab._val = ASN1Set(rv=[dict([('id', 151), ('criticality', 'reject'), ('Value', _____MBMSRegistrationRequest_protocolIEs__item__id_tab_val_Value_0), ('presence', 'mandatory')]), dict([('id', 153), ('criticality', 'reject'), ('Value', _____MBMSRegistrationRequest_protocolIEs__item__id_tab_val_Value_1), ('presence', 'mandatory')]), dict([('id', 140), ('criticality', 'reject'), ('Value', _____MBMSRegistrationRequest_protocolIEs__item__id_tab_val_Value_2), ('presence', 'conditional')]), dict([('id', 132), ('criticality', 'reject'), ('Value', _____MBMSRegistrationRequest_protocolIEs__item__id_tab_val_Value_3), ('presence', 'conditional')]), dict([('id', 86), ('criticality', 'reject'), ('Value', _____MBMSRegistrationRequest_protocolIEs__item__id_tab_val_Value_4), ('presence', 'optional')])], rr=[], ev=[], er=[])
     ___MBMSRegistrationRequest_protocolIEs__item__id._const_tab = ____MBMSRegistrationRequest_protocolIEs__item__id_tab
     ___MBMSRegistrationRequest_protocolIEs__item__id._const_tab_at = None
     ___MBMSRegistrationRequest_protocolIEs__item__id._const_tab_id = 'id'
@@ -21219,7 +21219,7 @@ class RANAP_PDU_Contents:
     ___MBMSRegistrationRequest_protocolExtensions__item__id = INT(name='id', mode=MODE_TYPE, tag=(0, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION'), ['id']))
     ____MBMSRegistrationRequest_protocolExtensions__item__id_tab = CLASS(name='_tab_RANAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION')))
     _____MBMSRegistrationRequest_protocolExtensions__item__id_tab_val_Extension_0 = INT(name='Extension', mode=MODE_TYPE, typeref=ASN1RefType(('RANAP-IEs', 'ExtendedRNC-ID')))
-    ____MBMSRegistrationRequest_protocolExtensions__item__id_tab._val = ASN1Set(rv=[dict([('id', 171), ('criticality', 'reject'), ('Extension', _____MBMSRegistrationRequest_protocolExtensions__item__id_tab_val_Extension_0), ('presence', 'optional')])], rr=[], ev=None, er=[])
+    ____MBMSRegistrationRequest_protocolExtensions__item__id_tab._val = ASN1Set(rv=[dict([('id', 171), ('criticality', 'reject'), ('Extension', _____MBMSRegistrationRequest_protocolExtensions__item__id_tab_val_Extension_0), ('presence', 'optional')])], rr=[], ev=[], er=[])
     ___MBMSRegistrationRequest_protocolExtensions__item__id._const_tab = ____MBMSRegistrationRequest_protocolExtensions__item__id_tab
     ___MBMSRegistrationRequest_protocolExtensions__item__id._const_tab_at = None
     ___MBMSRegistrationRequest_protocolExtensions__item__id._const_tab_id = 'id'
@@ -21268,7 +21268,7 @@ class RANAP_PDU_Contents:
     _____MBMSRegistrationResponse_protocolIEs__item__id_tab_val_Value_0 = SEQ(name='Value', mode=MODE_TYPE, typeref=ASN1RefType(('RANAP-IEs', 'TMGI')))
     _____MBMSRegistrationResponse_protocolIEs__item__id_tab_val_Value_1 = SEQ(name='Value', mode=MODE_TYPE, typeref=ASN1RefType(('RANAP-IEs', 'GlobalCN-ID')))
     _____MBMSRegistrationResponse_protocolIEs__item__id_tab_val_Value_2 = SEQ(name='Value', mode=MODE_TYPE, typeref=ASN1RefType(('RANAP-IEs', 'CriticalityDiagnostics')))
-    ____MBMSRegistrationResponse_protocolIEs__item__id_tab._val = ASN1Set(rv=[dict([('id', 153), ('criticality', 'ignore'), ('Value', _____MBMSRegistrationResponse_protocolIEs__item__id_tab_val_Value_0), ('presence', 'optional')]), dict([('id', 96), ('criticality', 'ignore'), ('Value', _____MBMSRegistrationResponse_protocolIEs__item__id_tab_val_Value_1), ('presence', 'optional')]), dict([('id', 9), ('criticality', 'ignore'), ('Value', _____MBMSRegistrationResponse_protocolIEs__item__id_tab_val_Value_2), ('presence', 'optional')])], rr=[], ev=None, er=[])
+    ____MBMSRegistrationResponse_protocolIEs__item__id_tab._val = ASN1Set(rv=[dict([('id', 153), ('criticality', 'ignore'), ('Value', _____MBMSRegistrationResponse_protocolIEs__item__id_tab_val_Value_0), ('presence', 'optional')]), dict([('id', 96), ('criticality', 'ignore'), ('Value', _____MBMSRegistrationResponse_protocolIEs__item__id_tab_val_Value_1), ('presence', 'optional')]), dict([('id', 9), ('criticality', 'ignore'), ('Value', _____MBMSRegistrationResponse_protocolIEs__item__id_tab_val_Value_2), ('presence', 'optional')])], rr=[], ev=[], er=[])
     ___MBMSRegistrationResponse_protocolIEs__item__id._const_tab = ____MBMSRegistrationResponse_protocolIEs__item__id_tab
     ___MBMSRegistrationResponse_protocolIEs__item__id._const_tab_at = None
     ___MBMSRegistrationResponse_protocolIEs__item__id._const_tab_id = 'id'
@@ -21292,19 +21292,19 @@ class RANAP_PDU_Contents:
     __MBMSRegistrationResponse_protocolExtensions__item_ = SEQ(name='_item_', mode=MODE_TYPE, typeref=ASN1RefType(('RANAP-Containers', 'ProtocolExtensionField')))
     ___MBMSRegistrationResponse_protocolExtensions__item__id = INT(name='id', mode=MODE_TYPE, tag=(0, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION'), ['id']))
     ____MBMSRegistrationResponse_protocolExtensions__item__id_tab = CLASS(name='_tab_RANAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION')))
-    ____MBMSRegistrationResponse_protocolExtensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____MBMSRegistrationResponse_protocolExtensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___MBMSRegistrationResponse_protocolExtensions__item__id._const_tab = ____MBMSRegistrationResponse_protocolExtensions__item__id_tab
     ___MBMSRegistrationResponse_protocolExtensions__item__id._const_tab_at = None
     ___MBMSRegistrationResponse_protocolExtensions__item__id._const_tab_id = 'id'
     ___MBMSRegistrationResponse_protocolExtensions__item__criticality = ENUM(name='criticality', mode=MODE_TYPE, tag=(1, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION'), ['criticality']))
     ____MBMSRegistrationResponse_protocolExtensions__item__criticality_tab = CLASS(name='_tab_RANAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION')))
-    ____MBMSRegistrationResponse_protocolExtensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____MBMSRegistrationResponse_protocolExtensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___MBMSRegistrationResponse_protocolExtensions__item__criticality._const_tab = ____MBMSRegistrationResponse_protocolExtensions__item__criticality_tab
     ___MBMSRegistrationResponse_protocolExtensions__item__criticality._const_tab_at = ('..', 'id')
     ___MBMSRegistrationResponse_protocolExtensions__item__criticality._const_tab_id = 'criticality'
     ___MBMSRegistrationResponse_protocolExtensions__item__extensionValue = OPEN(name='extensionValue', mode=MODE_TYPE, tag=(2, TAG_CONTEXT_SPEC, TAG_EXPLICIT), typeref=ASN1RefClassField(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION'), ['Extension']))
     ____MBMSRegistrationResponse_protocolExtensions__item__extensionValue_tab = CLASS(name='_tab_RANAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION')))
-    ____MBMSRegistrationResponse_protocolExtensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____MBMSRegistrationResponse_protocolExtensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___MBMSRegistrationResponse_protocolExtensions__item__extensionValue._const_tab = ____MBMSRegistrationResponse_protocolExtensions__item__extensionValue_tab
     ___MBMSRegistrationResponse_protocolExtensions__item__extensionValue._const_tab_at = ('..', 'id')
     ___MBMSRegistrationResponse_protocolExtensions__item__extensionValue._const_tab_id = 'Extension'
@@ -21343,7 +21343,7 @@ class RANAP_PDU_Contents:
     _____MBMSRegistrationFailure_protocolIEs__item__id_tab_val_Value_1 = SEQ(name='Value', mode=MODE_TYPE, typeref=ASN1RefType(('RANAP-IEs', 'GlobalCN-ID')))
     _____MBMSRegistrationFailure_protocolIEs__item__id_tab_val_Value_2 = CHOICE(name='Value', mode=MODE_TYPE, typeref=ASN1RefType(('RANAP-IEs', 'Cause')))
     _____MBMSRegistrationFailure_protocolIEs__item__id_tab_val_Value_3 = SEQ(name='Value', mode=MODE_TYPE, typeref=ASN1RefType(('RANAP-IEs', 'CriticalityDiagnostics')))
-    ____MBMSRegistrationFailure_protocolIEs__item__id_tab._val = ASN1Set(rv=[dict([('id', 153), ('criticality', 'ignore'), ('Value', _____MBMSRegistrationFailure_protocolIEs__item__id_tab_val_Value_0), ('presence', 'optional')]), dict([('id', 96), ('criticality', 'ignore'), ('Value', _____MBMSRegistrationFailure_protocolIEs__item__id_tab_val_Value_1), ('presence', 'optional')]), dict([('id', 4), ('criticality', 'ignore'), ('Value', _____MBMSRegistrationFailure_protocolIEs__item__id_tab_val_Value_2), ('presence', 'mandatory')]), dict([('id', 9), ('criticality', 'ignore'), ('Value', _____MBMSRegistrationFailure_protocolIEs__item__id_tab_val_Value_3), ('presence', 'optional')])], rr=[], ev=None, er=[])
+    ____MBMSRegistrationFailure_protocolIEs__item__id_tab._val = ASN1Set(rv=[dict([('id', 153), ('criticality', 'ignore'), ('Value', _____MBMSRegistrationFailure_protocolIEs__item__id_tab_val_Value_0), ('presence', 'optional')]), dict([('id', 96), ('criticality', 'ignore'), ('Value', _____MBMSRegistrationFailure_protocolIEs__item__id_tab_val_Value_1), ('presence', 'optional')]), dict([('id', 4), ('criticality', 'ignore'), ('Value', _____MBMSRegistrationFailure_protocolIEs__item__id_tab_val_Value_2), ('presence', 'mandatory')]), dict([('id', 9), ('criticality', 'ignore'), ('Value', _____MBMSRegistrationFailure_protocolIEs__item__id_tab_val_Value_3), ('presence', 'optional')])], rr=[], ev=[], er=[])
     ___MBMSRegistrationFailure_protocolIEs__item__id._const_tab = ____MBMSRegistrationFailure_protocolIEs__item__id_tab
     ___MBMSRegistrationFailure_protocolIEs__item__id._const_tab_at = None
     ___MBMSRegistrationFailure_protocolIEs__item__id._const_tab_id = 'id'
@@ -21367,19 +21367,19 @@ class RANAP_PDU_Contents:
     __MBMSRegistrationFailure_protocolExtensions__item_ = SEQ(name='_item_', mode=MODE_TYPE, typeref=ASN1RefType(('RANAP-Containers', 'ProtocolExtensionField')))
     ___MBMSRegistrationFailure_protocolExtensions__item__id = INT(name='id', mode=MODE_TYPE, tag=(0, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION'), ['id']))
     ____MBMSRegistrationFailure_protocolExtensions__item__id_tab = CLASS(name='_tab_RANAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION')))
-    ____MBMSRegistrationFailure_protocolExtensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____MBMSRegistrationFailure_protocolExtensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___MBMSRegistrationFailure_protocolExtensions__item__id._const_tab = ____MBMSRegistrationFailure_protocolExtensions__item__id_tab
     ___MBMSRegistrationFailure_protocolExtensions__item__id._const_tab_at = None
     ___MBMSRegistrationFailure_protocolExtensions__item__id._const_tab_id = 'id'
     ___MBMSRegistrationFailure_protocolExtensions__item__criticality = ENUM(name='criticality', mode=MODE_TYPE, tag=(1, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION'), ['criticality']))
     ____MBMSRegistrationFailure_protocolExtensions__item__criticality_tab = CLASS(name='_tab_RANAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION')))
-    ____MBMSRegistrationFailure_protocolExtensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____MBMSRegistrationFailure_protocolExtensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___MBMSRegistrationFailure_protocolExtensions__item__criticality._const_tab = ____MBMSRegistrationFailure_protocolExtensions__item__criticality_tab
     ___MBMSRegistrationFailure_protocolExtensions__item__criticality._const_tab_at = ('..', 'id')
     ___MBMSRegistrationFailure_protocolExtensions__item__criticality._const_tab_id = 'criticality'
     ___MBMSRegistrationFailure_protocolExtensions__item__extensionValue = OPEN(name='extensionValue', mode=MODE_TYPE, tag=(2, TAG_CONTEXT_SPEC, TAG_EXPLICIT), typeref=ASN1RefClassField(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION'), ['Extension']))
     ____MBMSRegistrationFailure_protocolExtensions__item__extensionValue_tab = CLASS(name='_tab_RANAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION')))
-    ____MBMSRegistrationFailure_protocolExtensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____MBMSRegistrationFailure_protocolExtensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___MBMSRegistrationFailure_protocolExtensions__item__extensionValue._const_tab = ____MBMSRegistrationFailure_protocolExtensions__item__extensionValue_tab
     ___MBMSRegistrationFailure_protocolExtensions__item__extensionValue._const_tab_at = ('..', 'id')
     ___MBMSRegistrationFailure_protocolExtensions__item__extensionValue._const_tab_id = 'Extension'
@@ -21417,7 +21417,7 @@ class RANAP_PDU_Contents:
     ____MBMSCNDe_RegistrationRequest_protocolIEs__item__id_tab = CLASS(name='_tab_RANAP-PROTOCOL-IES', mode=MODE_SET, typeref=ASN1RefType(('RANAP-Containers', 'RANAP-PROTOCOL-IES')))
     _____MBMSCNDe_RegistrationRequest_protocolIEs__item__id_tab_val_Value_0 = SEQ(name='Value', mode=MODE_TYPE, typeref=ASN1RefType(('RANAP-IEs', 'TMGI')))
     _____MBMSCNDe_RegistrationRequest_protocolIEs__item__id_tab_val_Value_1 = SEQ(name='Value', mode=MODE_TYPE, typeref=ASN1RefType(('RANAP-IEs', 'GlobalCN-ID')))
-    ____MBMSCNDe_RegistrationRequest_protocolIEs__item__id_tab._val = ASN1Set(rv=[dict([('id', 153), ('criticality', 'reject'), ('Value', _____MBMSCNDe_RegistrationRequest_protocolIEs__item__id_tab_val_Value_0), ('presence', 'mandatory')]), dict([('id', 96), ('criticality', 'reject'), ('Value', _____MBMSCNDe_RegistrationRequest_protocolIEs__item__id_tab_val_Value_1), ('presence', 'optional')])], rr=[], ev=None, er=[])
+    ____MBMSCNDe_RegistrationRequest_protocolIEs__item__id_tab._val = ASN1Set(rv=[dict([('id', 153), ('criticality', 'reject'), ('Value', _____MBMSCNDe_RegistrationRequest_protocolIEs__item__id_tab_val_Value_0), ('presence', 'mandatory')]), dict([('id', 96), ('criticality', 'reject'), ('Value', _____MBMSCNDe_RegistrationRequest_protocolIEs__item__id_tab_val_Value_1), ('presence', 'optional')])], rr=[], ev=[], er=[])
     ___MBMSCNDe_RegistrationRequest_protocolIEs__item__id._const_tab = ____MBMSCNDe_RegistrationRequest_protocolIEs__item__id_tab
     ___MBMSCNDe_RegistrationRequest_protocolIEs__item__id._const_tab_at = None
     ___MBMSCNDe_RegistrationRequest_protocolIEs__item__id._const_tab_id = 'id'
@@ -21441,19 +21441,19 @@ class RANAP_PDU_Contents:
     __MBMSCNDe_RegistrationRequest_protocolExtensions__item_ = SEQ(name='_item_', mode=MODE_TYPE, typeref=ASN1RefType(('RANAP-Containers', 'ProtocolExtensionField')))
     ___MBMSCNDe_RegistrationRequest_protocolExtensions__item__id = INT(name='id', mode=MODE_TYPE, tag=(0, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION'), ['id']))
     ____MBMSCNDe_RegistrationRequest_protocolExtensions__item__id_tab = CLASS(name='_tab_RANAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION')))
-    ____MBMSCNDe_RegistrationRequest_protocolExtensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____MBMSCNDe_RegistrationRequest_protocolExtensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___MBMSCNDe_RegistrationRequest_protocolExtensions__item__id._const_tab = ____MBMSCNDe_RegistrationRequest_protocolExtensions__item__id_tab
     ___MBMSCNDe_RegistrationRequest_protocolExtensions__item__id._const_tab_at = None
     ___MBMSCNDe_RegistrationRequest_protocolExtensions__item__id._const_tab_id = 'id'
     ___MBMSCNDe_RegistrationRequest_protocolExtensions__item__criticality = ENUM(name='criticality', mode=MODE_TYPE, tag=(1, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION'), ['criticality']))
     ____MBMSCNDe_RegistrationRequest_protocolExtensions__item__criticality_tab = CLASS(name='_tab_RANAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION')))
-    ____MBMSCNDe_RegistrationRequest_protocolExtensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____MBMSCNDe_RegistrationRequest_protocolExtensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___MBMSCNDe_RegistrationRequest_protocolExtensions__item__criticality._const_tab = ____MBMSCNDe_RegistrationRequest_protocolExtensions__item__criticality_tab
     ___MBMSCNDe_RegistrationRequest_protocolExtensions__item__criticality._const_tab_at = ('..', 'id')
     ___MBMSCNDe_RegistrationRequest_protocolExtensions__item__criticality._const_tab_id = 'criticality'
     ___MBMSCNDe_RegistrationRequest_protocolExtensions__item__extensionValue = OPEN(name='extensionValue', mode=MODE_TYPE, tag=(2, TAG_CONTEXT_SPEC, TAG_EXPLICIT), typeref=ASN1RefClassField(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION'), ['Extension']))
     ____MBMSCNDe_RegistrationRequest_protocolExtensions__item__extensionValue_tab = CLASS(name='_tab_RANAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION')))
-    ____MBMSCNDe_RegistrationRequest_protocolExtensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____MBMSCNDe_RegistrationRequest_protocolExtensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___MBMSCNDe_RegistrationRequest_protocolExtensions__item__extensionValue._const_tab = ____MBMSCNDe_RegistrationRequest_protocolExtensions__item__extensionValue_tab
     ___MBMSCNDe_RegistrationRequest_protocolExtensions__item__extensionValue._const_tab_at = ('..', 'id')
     ___MBMSCNDe_RegistrationRequest_protocolExtensions__item__extensionValue._const_tab_id = 'Extension'
@@ -21491,7 +21491,7 @@ class RANAP_PDU_Contents:
     _____MBMSCNDe_RegistrationResponse_protocolIEs__item__id_tab_val_Value_1 = SEQ(name='Value', mode=MODE_TYPE, typeref=ASN1RefType(('RANAP-IEs', 'GlobalRNC-ID')))
     _____MBMSCNDe_RegistrationResponse_protocolIEs__item__id_tab_val_Value_2 = CHOICE(name='Value', mode=MODE_TYPE, typeref=ASN1RefType(('RANAP-IEs', 'Cause')))
     _____MBMSCNDe_RegistrationResponse_protocolIEs__item__id_tab_val_Value_3 = SEQ(name='Value', mode=MODE_TYPE, typeref=ASN1RefType(('RANAP-IEs', 'CriticalityDiagnostics')))
-    ____MBMSCNDe_RegistrationResponse_protocolIEs__item__id_tab._val = ASN1Set(rv=[dict([('id', 153), ('criticality', 'ignore'), ('Value', _____MBMSCNDe_RegistrationResponse_protocolIEs__item__id_tab_val_Value_0), ('presence', 'mandatory')]), dict([('id', 86), ('criticality', 'ignore'), ('Value', _____MBMSCNDe_RegistrationResponse_protocolIEs__item__id_tab_val_Value_1), ('presence', 'mandatory')]), dict([('id', 4), ('criticality', 'ignore'), ('Value', _____MBMSCNDe_RegistrationResponse_protocolIEs__item__id_tab_val_Value_2), ('presence', 'optional')]), dict([('id', 9), ('criticality', 'ignore'), ('Value', _____MBMSCNDe_RegistrationResponse_protocolIEs__item__id_tab_val_Value_3), ('presence', 'optional')])], rr=[], ev=None, er=[])
+    ____MBMSCNDe_RegistrationResponse_protocolIEs__item__id_tab._val = ASN1Set(rv=[dict([('id', 153), ('criticality', 'ignore'), ('Value', _____MBMSCNDe_RegistrationResponse_protocolIEs__item__id_tab_val_Value_0), ('presence', 'mandatory')]), dict([('id', 86), ('criticality', 'ignore'), ('Value', _____MBMSCNDe_RegistrationResponse_protocolIEs__item__id_tab_val_Value_1), ('presence', 'mandatory')]), dict([('id', 4), ('criticality', 'ignore'), ('Value', _____MBMSCNDe_RegistrationResponse_protocolIEs__item__id_tab_val_Value_2), ('presence', 'optional')]), dict([('id', 9), ('criticality', 'ignore'), ('Value', _____MBMSCNDe_RegistrationResponse_protocolIEs__item__id_tab_val_Value_3), ('presence', 'optional')])], rr=[], ev=[], er=[])
     ___MBMSCNDe_RegistrationResponse_protocolIEs__item__id._const_tab = ____MBMSCNDe_RegistrationResponse_protocolIEs__item__id_tab
     ___MBMSCNDe_RegistrationResponse_protocolIEs__item__id._const_tab_at = None
     ___MBMSCNDe_RegistrationResponse_protocolIEs__item__id._const_tab_id = 'id'
@@ -21516,7 +21516,7 @@ class RANAP_PDU_Contents:
     ___MBMSCNDe_RegistrationResponse_protocolExtensions__item__id = INT(name='id', mode=MODE_TYPE, tag=(0, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION'), ['id']))
     ____MBMSCNDe_RegistrationResponse_protocolExtensions__item__id_tab = CLASS(name='_tab_RANAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION')))
     _____MBMSCNDe_RegistrationResponse_protocolExtensions__item__id_tab_val_Extension_0 = INT(name='Extension', mode=MODE_TYPE, typeref=ASN1RefType(('RANAP-IEs', 'ExtendedRNC-ID')))
-    ____MBMSCNDe_RegistrationResponse_protocolExtensions__item__id_tab._val = ASN1Set(rv=[dict([('id', 171), ('criticality', 'reject'), ('Extension', _____MBMSCNDe_RegistrationResponse_protocolExtensions__item__id_tab_val_Extension_0), ('presence', 'optional')])], rr=[], ev=None, er=[])
+    ____MBMSCNDe_RegistrationResponse_protocolExtensions__item__id_tab._val = ASN1Set(rv=[dict([('id', 171), ('criticality', 'reject'), ('Extension', _____MBMSCNDe_RegistrationResponse_protocolExtensions__item__id_tab_val_Extension_0), ('presence', 'optional')])], rr=[], ev=[], er=[])
     ___MBMSCNDe_RegistrationResponse_protocolExtensions__item__id._const_tab = ____MBMSCNDe_RegistrationResponse_protocolExtensions__item__id_tab
     ___MBMSCNDe_RegistrationResponse_protocolExtensions__item__id._const_tab_at = None
     ___MBMSCNDe_RegistrationResponse_protocolExtensions__item__id._const_tab_id = 'id'
@@ -21562,7 +21562,7 @@ class RANAP_PDU_Contents:
     ___MBMSRABEstablishmentIndication_protocolIEs__item__id = INT(name='id', mode=MODE_TYPE, tag=(0, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('RANAP-Containers', 'RANAP-PROTOCOL-IES'), ['id']))
     ____MBMSRABEstablishmentIndication_protocolIEs__item__id_tab = CLASS(name='_tab_RANAP-PROTOCOL-IES', mode=MODE_SET, typeref=ASN1RefType(('RANAP-Containers', 'RANAP-PROTOCOL-IES')))
     _____MBMSRABEstablishmentIndication_protocolIEs__item__id_tab_val_Value_0 = SEQ(name='Value', mode=MODE_TYPE, typeref=ASN1RefType(('RANAP-PDU-Contents', 'TransportLayerInformation')))
-    ____MBMSRABEstablishmentIndication_protocolIEs__item__id_tab._val = ASN1Set(rv=[dict([('id', 154), ('criticality', 'ignore'), ('Value', _____MBMSRABEstablishmentIndication_protocolIEs__item__id_tab_val_Value_0), ('presence', 'mandatory')])], rr=[], ev=None, er=[])
+    ____MBMSRABEstablishmentIndication_protocolIEs__item__id_tab._val = ASN1Set(rv=[dict([('id', 154), ('criticality', 'ignore'), ('Value', _____MBMSRABEstablishmentIndication_protocolIEs__item__id_tab_val_Value_0), ('presence', 'mandatory')])], rr=[], ev=[], er=[])
     ___MBMSRABEstablishmentIndication_protocolIEs__item__id._const_tab = ____MBMSRABEstablishmentIndication_protocolIEs__item__id_tab
     ___MBMSRABEstablishmentIndication_protocolIEs__item__id._const_tab_at = None
     ___MBMSRABEstablishmentIndication_protocolIEs__item__id._const_tab_id = 'id'
@@ -21586,19 +21586,19 @@ class RANAP_PDU_Contents:
     __MBMSRABEstablishmentIndication_protocolExtensions__item_ = SEQ(name='_item_', mode=MODE_TYPE, typeref=ASN1RefType(('RANAP-Containers', 'ProtocolExtensionField')))
     ___MBMSRABEstablishmentIndication_protocolExtensions__item__id = INT(name='id', mode=MODE_TYPE, tag=(0, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION'), ['id']))
     ____MBMSRABEstablishmentIndication_protocolExtensions__item__id_tab = CLASS(name='_tab_RANAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION')))
-    ____MBMSRABEstablishmentIndication_protocolExtensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____MBMSRABEstablishmentIndication_protocolExtensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___MBMSRABEstablishmentIndication_protocolExtensions__item__id._const_tab = ____MBMSRABEstablishmentIndication_protocolExtensions__item__id_tab
     ___MBMSRABEstablishmentIndication_protocolExtensions__item__id._const_tab_at = None
     ___MBMSRABEstablishmentIndication_protocolExtensions__item__id._const_tab_id = 'id'
     ___MBMSRABEstablishmentIndication_protocolExtensions__item__criticality = ENUM(name='criticality', mode=MODE_TYPE, tag=(1, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION'), ['criticality']))
     ____MBMSRABEstablishmentIndication_protocolExtensions__item__criticality_tab = CLASS(name='_tab_RANAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION')))
-    ____MBMSRABEstablishmentIndication_protocolExtensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____MBMSRABEstablishmentIndication_protocolExtensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___MBMSRABEstablishmentIndication_protocolExtensions__item__criticality._const_tab = ____MBMSRABEstablishmentIndication_protocolExtensions__item__criticality_tab
     ___MBMSRABEstablishmentIndication_protocolExtensions__item__criticality._const_tab_at = ('..', 'id')
     ___MBMSRABEstablishmentIndication_protocolExtensions__item__criticality._const_tab_id = 'criticality'
     ___MBMSRABEstablishmentIndication_protocolExtensions__item__extensionValue = OPEN(name='extensionValue', mode=MODE_TYPE, tag=(2, TAG_CONTEXT_SPEC, TAG_EXPLICIT), typeref=ASN1RefClassField(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION'), ['Extension']))
     ____MBMSRABEstablishmentIndication_protocolExtensions__item__extensionValue_tab = CLASS(name='_tab_RANAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION')))
-    ____MBMSRABEstablishmentIndication_protocolExtensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____MBMSRABEstablishmentIndication_protocolExtensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___MBMSRABEstablishmentIndication_protocolExtensions__item__extensionValue._const_tab = ____MBMSRABEstablishmentIndication_protocolExtensions__item__extensionValue_tab
     ___MBMSRABEstablishmentIndication_protocolExtensions__item__extensionValue._const_tab_at = ('..', 'id')
     ___MBMSRABEstablishmentIndication_protocolExtensions__item__extensionValue._const_tab_id = 'Extension'
@@ -21632,7 +21632,7 @@ class RANAP_PDU_Contents:
     ___MBMSRABReleaseRequest_protocolIEs__item__id = INT(name='id', mode=MODE_TYPE, tag=(0, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('RANAP-Containers', 'RANAP-PROTOCOL-IES'), ['id']))
     ____MBMSRABReleaseRequest_protocolIEs__item__id_tab = CLASS(name='_tab_RANAP-PROTOCOL-IES', mode=MODE_SET, typeref=ASN1RefType(('RANAP-Containers', 'RANAP-PROTOCOL-IES')))
     _____MBMSRABReleaseRequest_protocolIEs__item__id_tab_val_Value_0 = CHOICE(name='Value', mode=MODE_TYPE, typeref=ASN1RefType(('RANAP-IEs', 'Cause')))
-    ____MBMSRABReleaseRequest_protocolIEs__item__id_tab._val = ASN1Set(rv=[dict([('id', 4), ('criticality', 'ignore'), ('Value', _____MBMSRABReleaseRequest_protocolIEs__item__id_tab_val_Value_0), ('presence', 'mandatory')])], rr=[], ev=None, er=[])
+    ____MBMSRABReleaseRequest_protocolIEs__item__id_tab._val = ASN1Set(rv=[dict([('id', 4), ('criticality', 'ignore'), ('Value', _____MBMSRABReleaseRequest_protocolIEs__item__id_tab_val_Value_0), ('presence', 'mandatory')])], rr=[], ev=[], er=[])
     ___MBMSRABReleaseRequest_protocolIEs__item__id._const_tab = ____MBMSRABReleaseRequest_protocolIEs__item__id_tab
     ___MBMSRABReleaseRequest_protocolIEs__item__id._const_tab_at = None
     ___MBMSRABReleaseRequest_protocolIEs__item__id._const_tab_id = 'id'
@@ -21656,19 +21656,19 @@ class RANAP_PDU_Contents:
     __MBMSRABReleaseRequest_protocolExtensions__item_ = SEQ(name='_item_', mode=MODE_TYPE, typeref=ASN1RefType(('RANAP-Containers', 'ProtocolExtensionField')))
     ___MBMSRABReleaseRequest_protocolExtensions__item__id = INT(name='id', mode=MODE_TYPE, tag=(0, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION'), ['id']))
     ____MBMSRABReleaseRequest_protocolExtensions__item__id_tab = CLASS(name='_tab_RANAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION')))
-    ____MBMSRABReleaseRequest_protocolExtensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____MBMSRABReleaseRequest_protocolExtensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___MBMSRABReleaseRequest_protocolExtensions__item__id._const_tab = ____MBMSRABReleaseRequest_protocolExtensions__item__id_tab
     ___MBMSRABReleaseRequest_protocolExtensions__item__id._const_tab_at = None
     ___MBMSRABReleaseRequest_protocolExtensions__item__id._const_tab_id = 'id'
     ___MBMSRABReleaseRequest_protocolExtensions__item__criticality = ENUM(name='criticality', mode=MODE_TYPE, tag=(1, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION'), ['criticality']))
     ____MBMSRABReleaseRequest_protocolExtensions__item__criticality_tab = CLASS(name='_tab_RANAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION')))
-    ____MBMSRABReleaseRequest_protocolExtensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____MBMSRABReleaseRequest_protocolExtensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___MBMSRABReleaseRequest_protocolExtensions__item__criticality._const_tab = ____MBMSRABReleaseRequest_protocolExtensions__item__criticality_tab
     ___MBMSRABReleaseRequest_protocolExtensions__item__criticality._const_tab_at = ('..', 'id')
     ___MBMSRABReleaseRequest_protocolExtensions__item__criticality._const_tab_id = 'criticality'
     ___MBMSRABReleaseRequest_protocolExtensions__item__extensionValue = OPEN(name='extensionValue', mode=MODE_TYPE, tag=(2, TAG_CONTEXT_SPEC, TAG_EXPLICIT), typeref=ASN1RefClassField(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION'), ['Extension']))
     ____MBMSRABReleaseRequest_protocolExtensions__item__extensionValue_tab = CLASS(name='_tab_RANAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION')))
-    ____MBMSRABReleaseRequest_protocolExtensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____MBMSRABReleaseRequest_protocolExtensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___MBMSRABReleaseRequest_protocolExtensions__item__extensionValue._const_tab = ____MBMSRABReleaseRequest_protocolExtensions__item__extensionValue_tab
     ___MBMSRABReleaseRequest_protocolExtensions__item__extensionValue._const_tab_at = ('..', 'id')
     ___MBMSRABReleaseRequest_protocolExtensions__item__extensionValue._const_tab_id = 'Extension'
@@ -21703,7 +21703,7 @@ class RANAP_PDU_Contents:
     ____MBMSRABRelease_protocolIEs__item__id_tab = CLASS(name='_tab_RANAP-PROTOCOL-IES', mode=MODE_SET, typeref=ASN1RefType(('RANAP-Containers', 'RANAP-PROTOCOL-IES')))
     _____MBMSRABRelease_protocolIEs__item__id_tab_val_Value_0 = CHOICE(name='Value', mode=MODE_TYPE, typeref=ASN1RefType(('RANAP-IEs', 'Cause')))
     _____MBMSRABRelease_protocolIEs__item__id_tab_val_Value_1 = SEQ(name='Value', mode=MODE_TYPE, typeref=ASN1RefType(('RANAP-IEs', 'CriticalityDiagnostics')))
-    ____MBMSRABRelease_protocolIEs__item__id_tab._val = ASN1Set(rv=[dict([('id', 4), ('criticality', 'ignore'), ('Value', _____MBMSRABRelease_protocolIEs__item__id_tab_val_Value_0), ('presence', 'mandatory')]), dict([('id', 9), ('criticality', 'ignore'), ('Value', _____MBMSRABRelease_protocolIEs__item__id_tab_val_Value_1), ('presence', 'optional')])], rr=[], ev=None, er=[])
+    ____MBMSRABRelease_protocolIEs__item__id_tab._val = ASN1Set(rv=[dict([('id', 4), ('criticality', 'ignore'), ('Value', _____MBMSRABRelease_protocolIEs__item__id_tab_val_Value_0), ('presence', 'mandatory')]), dict([('id', 9), ('criticality', 'ignore'), ('Value', _____MBMSRABRelease_protocolIEs__item__id_tab_val_Value_1), ('presence', 'optional')])], rr=[], ev=[], er=[])
     ___MBMSRABRelease_protocolIEs__item__id._const_tab = ____MBMSRABRelease_protocolIEs__item__id_tab
     ___MBMSRABRelease_protocolIEs__item__id._const_tab_at = None
     ___MBMSRABRelease_protocolIEs__item__id._const_tab_id = 'id'
@@ -21727,19 +21727,19 @@ class RANAP_PDU_Contents:
     __MBMSRABRelease_protocolExtensions__item_ = SEQ(name='_item_', mode=MODE_TYPE, typeref=ASN1RefType(('RANAP-Containers', 'ProtocolExtensionField')))
     ___MBMSRABRelease_protocolExtensions__item__id = INT(name='id', mode=MODE_TYPE, tag=(0, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION'), ['id']))
     ____MBMSRABRelease_protocolExtensions__item__id_tab = CLASS(name='_tab_RANAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION')))
-    ____MBMSRABRelease_protocolExtensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____MBMSRABRelease_protocolExtensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___MBMSRABRelease_protocolExtensions__item__id._const_tab = ____MBMSRABRelease_protocolExtensions__item__id_tab
     ___MBMSRABRelease_protocolExtensions__item__id._const_tab_at = None
     ___MBMSRABRelease_protocolExtensions__item__id._const_tab_id = 'id'
     ___MBMSRABRelease_protocolExtensions__item__criticality = ENUM(name='criticality', mode=MODE_TYPE, tag=(1, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION'), ['criticality']))
     ____MBMSRABRelease_protocolExtensions__item__criticality_tab = CLASS(name='_tab_RANAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION')))
-    ____MBMSRABRelease_protocolExtensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____MBMSRABRelease_protocolExtensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___MBMSRABRelease_protocolExtensions__item__criticality._const_tab = ____MBMSRABRelease_protocolExtensions__item__criticality_tab
     ___MBMSRABRelease_protocolExtensions__item__criticality._const_tab_at = ('..', 'id')
     ___MBMSRABRelease_protocolExtensions__item__criticality._const_tab_id = 'criticality'
     ___MBMSRABRelease_protocolExtensions__item__extensionValue = OPEN(name='extensionValue', mode=MODE_TYPE, tag=(2, TAG_CONTEXT_SPEC, TAG_EXPLICIT), typeref=ASN1RefClassField(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION'), ['Extension']))
     ____MBMSRABRelease_protocolExtensions__item__extensionValue_tab = CLASS(name='_tab_RANAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION')))
-    ____MBMSRABRelease_protocolExtensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____MBMSRABRelease_protocolExtensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___MBMSRABRelease_protocolExtensions__item__extensionValue._const_tab = ____MBMSRABRelease_protocolExtensions__item__extensionValue_tab
     ___MBMSRABRelease_protocolExtensions__item__extensionValue._const_tab_at = ('..', 'id')
     ___MBMSRABRelease_protocolExtensions__item__extensionValue._const_tab_id = 'Extension'
@@ -21775,7 +21775,7 @@ class RANAP_PDU_Contents:
     ____MBMSRABReleaseFailure_protocolIEs__item__id_tab = CLASS(name='_tab_RANAP-PROTOCOL-IES', mode=MODE_SET, typeref=ASN1RefType(('RANAP-Containers', 'RANAP-PROTOCOL-IES')))
     _____MBMSRABReleaseFailure_protocolIEs__item__id_tab_val_Value_0 = CHOICE(name='Value', mode=MODE_TYPE, typeref=ASN1RefType(('RANAP-IEs', 'Cause')))
     _____MBMSRABReleaseFailure_protocolIEs__item__id_tab_val_Value_1 = SEQ(name='Value', mode=MODE_TYPE, typeref=ASN1RefType(('RANAP-IEs', 'CriticalityDiagnostics')))
-    ____MBMSRABReleaseFailure_protocolIEs__item__id_tab._val = ASN1Set(rv=[dict([('id', 4), ('criticality', 'ignore'), ('Value', _____MBMSRABReleaseFailure_protocolIEs__item__id_tab_val_Value_0), ('presence', 'mandatory')]), dict([('id', 9), ('criticality', 'ignore'), ('Value', _____MBMSRABReleaseFailure_protocolIEs__item__id_tab_val_Value_1), ('presence', 'optional')])], rr=[], ev=None, er=[])
+    ____MBMSRABReleaseFailure_protocolIEs__item__id_tab._val = ASN1Set(rv=[dict([('id', 4), ('criticality', 'ignore'), ('Value', _____MBMSRABReleaseFailure_protocolIEs__item__id_tab_val_Value_0), ('presence', 'mandatory')]), dict([('id', 9), ('criticality', 'ignore'), ('Value', _____MBMSRABReleaseFailure_protocolIEs__item__id_tab_val_Value_1), ('presence', 'optional')])], rr=[], ev=[], er=[])
     ___MBMSRABReleaseFailure_protocolIEs__item__id._const_tab = ____MBMSRABReleaseFailure_protocolIEs__item__id_tab
     ___MBMSRABReleaseFailure_protocolIEs__item__id._const_tab_at = None
     ___MBMSRABReleaseFailure_protocolIEs__item__id._const_tab_id = 'id'
@@ -21799,19 +21799,19 @@ class RANAP_PDU_Contents:
     __MBMSRABReleaseFailure_protocolExtensions__item_ = SEQ(name='_item_', mode=MODE_TYPE, typeref=ASN1RefType(('RANAP-Containers', 'ProtocolExtensionField')))
     ___MBMSRABReleaseFailure_protocolExtensions__item__id = INT(name='id', mode=MODE_TYPE, tag=(0, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION'), ['id']))
     ____MBMSRABReleaseFailure_protocolExtensions__item__id_tab = CLASS(name='_tab_RANAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION')))
-    ____MBMSRABReleaseFailure_protocolExtensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____MBMSRABReleaseFailure_protocolExtensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___MBMSRABReleaseFailure_protocolExtensions__item__id._const_tab = ____MBMSRABReleaseFailure_protocolExtensions__item__id_tab
     ___MBMSRABReleaseFailure_protocolExtensions__item__id._const_tab_at = None
     ___MBMSRABReleaseFailure_protocolExtensions__item__id._const_tab_id = 'id'
     ___MBMSRABReleaseFailure_protocolExtensions__item__criticality = ENUM(name='criticality', mode=MODE_TYPE, tag=(1, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION'), ['criticality']))
     ____MBMSRABReleaseFailure_protocolExtensions__item__criticality_tab = CLASS(name='_tab_RANAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION')))
-    ____MBMSRABReleaseFailure_protocolExtensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____MBMSRABReleaseFailure_protocolExtensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___MBMSRABReleaseFailure_protocolExtensions__item__criticality._const_tab = ____MBMSRABReleaseFailure_protocolExtensions__item__criticality_tab
     ___MBMSRABReleaseFailure_protocolExtensions__item__criticality._const_tab_at = ('..', 'id')
     ___MBMSRABReleaseFailure_protocolExtensions__item__criticality._const_tab_id = 'criticality'
     ___MBMSRABReleaseFailure_protocolExtensions__item__extensionValue = OPEN(name='extensionValue', mode=MODE_TYPE, tag=(2, TAG_CONTEXT_SPEC, TAG_EXPLICIT), typeref=ASN1RefClassField(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION'), ['Extension']))
     ____MBMSRABReleaseFailure_protocolExtensions__item__extensionValue_tab = CLASS(name='_tab_RANAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION')))
-    ____MBMSRABReleaseFailure_protocolExtensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____MBMSRABReleaseFailure_protocolExtensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___MBMSRABReleaseFailure_protocolExtensions__item__extensionValue._const_tab = ____MBMSRABReleaseFailure_protocolExtensions__item__extensionValue_tab
     ___MBMSRABReleaseFailure_protocolExtensions__item__extensionValue._const_tab_at = ('..', 'id')
     ___MBMSRABReleaseFailure_protocolExtensions__item__extensionValue._const_tab_id = 'Extension'
@@ -21845,19 +21845,19 @@ class RANAP_PDU_Contents:
     __SRVCC_CSKeysRequest_protocolIEs__item_ = SEQ(name='_item_', mode=MODE_TYPE, typeref=ASN1RefType(('RANAP-Containers', 'ProtocolIE-Field')))
     ___SRVCC_CSKeysRequest_protocolIEs__item__id = INT(name='id', mode=MODE_TYPE, tag=(0, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('RANAP-Containers', 'RANAP-PROTOCOL-IES'), ['id']))
     ____SRVCC_CSKeysRequest_protocolIEs__item__id_tab = CLASS(name='_tab_RANAP-PROTOCOL-IES', mode=MODE_SET, typeref=ASN1RefType(('RANAP-Containers', 'RANAP-PROTOCOL-IES')))
-    ____SRVCC_CSKeysRequest_protocolIEs__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____SRVCC_CSKeysRequest_protocolIEs__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___SRVCC_CSKeysRequest_protocolIEs__item__id._const_tab = ____SRVCC_CSKeysRequest_protocolIEs__item__id_tab
     ___SRVCC_CSKeysRequest_protocolIEs__item__id._const_tab_at = None
     ___SRVCC_CSKeysRequest_protocolIEs__item__id._const_tab_id = 'id'
     ___SRVCC_CSKeysRequest_protocolIEs__item__criticality = ENUM(name='criticality', mode=MODE_TYPE, tag=(1, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('RANAP-Containers', 'RANAP-PROTOCOL-IES'), ['criticality']))
     ____SRVCC_CSKeysRequest_protocolIEs__item__criticality_tab = CLASS(name='_tab_RANAP-PROTOCOL-IES', mode=MODE_SET, typeref=ASN1RefType(('RANAP-Containers', 'RANAP-PROTOCOL-IES')))
-    ____SRVCC_CSKeysRequest_protocolIEs__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____SRVCC_CSKeysRequest_protocolIEs__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___SRVCC_CSKeysRequest_protocolIEs__item__criticality._const_tab = ____SRVCC_CSKeysRequest_protocolIEs__item__criticality_tab
     ___SRVCC_CSKeysRequest_protocolIEs__item__criticality._const_tab_at = ('..', 'id')
     ___SRVCC_CSKeysRequest_protocolIEs__item__criticality._const_tab_id = 'criticality'
     ___SRVCC_CSKeysRequest_protocolIEs__item__value = OPEN(name='value', mode=MODE_TYPE, tag=(2, TAG_CONTEXT_SPEC, TAG_EXPLICIT), typeref=ASN1RefClassField(('RANAP-Containers', 'RANAP-PROTOCOL-IES'), ['Value']))
     ____SRVCC_CSKeysRequest_protocolIEs__item__value_tab = CLASS(name='_tab_RANAP-PROTOCOL-IES', mode=MODE_SET, typeref=ASN1RefType(('RANAP-Containers', 'RANAP-PROTOCOL-IES')))
-    ____SRVCC_CSKeysRequest_protocolIEs__item__value_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____SRVCC_CSKeysRequest_protocolIEs__item__value_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___SRVCC_CSKeysRequest_protocolIEs__item__value._const_tab = ____SRVCC_CSKeysRequest_protocolIEs__item__value_tab
     ___SRVCC_CSKeysRequest_protocolIEs__item__value._const_tab_at = ('..', 'id')
     ___SRVCC_CSKeysRequest_protocolIEs__item__value._const_tab_id = 'Value'
@@ -21873,19 +21873,19 @@ class RANAP_PDU_Contents:
     __SRVCC_CSKeysRequest_protocolExtensions__item_ = SEQ(name='_item_', mode=MODE_TYPE, typeref=ASN1RefType(('RANAP-Containers', 'ProtocolExtensionField')))
     ___SRVCC_CSKeysRequest_protocolExtensions__item__id = INT(name='id', mode=MODE_TYPE, tag=(0, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION'), ['id']))
     ____SRVCC_CSKeysRequest_protocolExtensions__item__id_tab = CLASS(name='_tab_RANAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION')))
-    ____SRVCC_CSKeysRequest_protocolExtensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____SRVCC_CSKeysRequest_protocolExtensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___SRVCC_CSKeysRequest_protocolExtensions__item__id._const_tab = ____SRVCC_CSKeysRequest_protocolExtensions__item__id_tab
     ___SRVCC_CSKeysRequest_protocolExtensions__item__id._const_tab_at = None
     ___SRVCC_CSKeysRequest_protocolExtensions__item__id._const_tab_id = 'id'
     ___SRVCC_CSKeysRequest_protocolExtensions__item__criticality = ENUM(name='criticality', mode=MODE_TYPE, tag=(1, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION'), ['criticality']))
     ____SRVCC_CSKeysRequest_protocolExtensions__item__criticality_tab = CLASS(name='_tab_RANAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION')))
-    ____SRVCC_CSKeysRequest_protocolExtensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____SRVCC_CSKeysRequest_protocolExtensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___SRVCC_CSKeysRequest_protocolExtensions__item__criticality._const_tab = ____SRVCC_CSKeysRequest_protocolExtensions__item__criticality_tab
     ___SRVCC_CSKeysRequest_protocolExtensions__item__criticality._const_tab_at = ('..', 'id')
     ___SRVCC_CSKeysRequest_protocolExtensions__item__criticality._const_tab_id = 'criticality'
     ___SRVCC_CSKeysRequest_protocolExtensions__item__extensionValue = OPEN(name='extensionValue', mode=MODE_TYPE, tag=(2, TAG_CONTEXT_SPEC, TAG_EXPLICIT), typeref=ASN1RefClassField(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION'), ['Extension']))
     ____SRVCC_CSKeysRequest_protocolExtensions__item__extensionValue_tab = CLASS(name='_tab_RANAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION')))
-    ____SRVCC_CSKeysRequest_protocolExtensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____SRVCC_CSKeysRequest_protocolExtensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___SRVCC_CSKeysRequest_protocolExtensions__item__extensionValue._const_tab = ____SRVCC_CSKeysRequest_protocolExtensions__item__extensionValue_tab
     ___SRVCC_CSKeysRequest_protocolExtensions__item__extensionValue._const_tab_at = ('..', 'id')
     ___SRVCC_CSKeysRequest_protocolExtensions__item__extensionValue._const_tab_id = 'Extension'
@@ -21921,7 +21921,7 @@ class RANAP_PDU_Contents:
     _____SRVCC_CSKeysResponse_protocolIEs__item__id_tab_val_Value_1 = BIT_STR(name='Value', mode=MODE_TYPE, typeref=ASN1RefType(('RANAP-IEs', 'EncryptionKey')))
     _____SRVCC_CSKeysResponse_protocolIEs__item__id_tab_val_Value_2 = SEQ(name='Value', mode=MODE_TYPE, typeref=ASN1RefType(('RANAP-IEs', 'SRVCC-Information')))
     _____SRVCC_CSKeysResponse_protocolIEs__item__id_tab_val_Value_3 = SEQ(name='Value', mode=MODE_TYPE, typeref=ASN1RefType(('RANAP-IEs', 'CriticalityDiagnostics')))
-    ____SRVCC_CSKeysResponse_protocolIEs__item__id_tab._val = ASN1Set(rv=[dict([('id', 225), ('criticality', 'reject'), ('Value', _____SRVCC_CSKeysResponse_protocolIEs__item__id_tab_val_Value_0), ('presence', 'mandatory')]), dict([('id', 224), ('criticality', 'reject'), ('Value', _____SRVCC_CSKeysResponse_protocolIEs__item__id_tab_val_Value_1), ('presence', 'mandatory')]), dict([('id', 227), ('criticality', 'reject'), ('Value', _____SRVCC_CSKeysResponse_protocolIEs__item__id_tab_val_Value_2), ('presence', 'mandatory')]), dict([('id', 9), ('criticality', 'ignore'), ('Value', _____SRVCC_CSKeysResponse_protocolIEs__item__id_tab_val_Value_3), ('presence', 'optional')])], rr=[], ev=None, er=[])
+    ____SRVCC_CSKeysResponse_protocolIEs__item__id_tab._val = ASN1Set(rv=[dict([('id', 225), ('criticality', 'reject'), ('Value', _____SRVCC_CSKeysResponse_protocolIEs__item__id_tab_val_Value_0), ('presence', 'mandatory')]), dict([('id', 224), ('criticality', 'reject'), ('Value', _____SRVCC_CSKeysResponse_protocolIEs__item__id_tab_val_Value_1), ('presence', 'mandatory')]), dict([('id', 227), ('criticality', 'reject'), ('Value', _____SRVCC_CSKeysResponse_protocolIEs__item__id_tab_val_Value_2), ('presence', 'mandatory')]), dict([('id', 9), ('criticality', 'ignore'), ('Value', _____SRVCC_CSKeysResponse_protocolIEs__item__id_tab_val_Value_3), ('presence', 'optional')])], rr=[], ev=[], er=[])
     ___SRVCC_CSKeysResponse_protocolIEs__item__id._const_tab = ____SRVCC_CSKeysResponse_protocolIEs__item__id_tab
     ___SRVCC_CSKeysResponse_protocolIEs__item__id._const_tab_at = None
     ___SRVCC_CSKeysResponse_protocolIEs__item__id._const_tab_id = 'id'
@@ -21945,19 +21945,19 @@ class RANAP_PDU_Contents:
     __SRVCC_CSKeysResponse_protocolExtensions__item_ = SEQ(name='_item_', mode=MODE_TYPE, typeref=ASN1RefType(('RANAP-Containers', 'ProtocolExtensionField')))
     ___SRVCC_CSKeysResponse_protocolExtensions__item__id = INT(name='id', mode=MODE_TYPE, tag=(0, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION'), ['id']))
     ____SRVCC_CSKeysResponse_protocolExtensions__item__id_tab = CLASS(name='_tab_RANAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION')))
-    ____SRVCC_CSKeysResponse_protocolExtensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____SRVCC_CSKeysResponse_protocolExtensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___SRVCC_CSKeysResponse_protocolExtensions__item__id._const_tab = ____SRVCC_CSKeysResponse_protocolExtensions__item__id_tab
     ___SRVCC_CSKeysResponse_protocolExtensions__item__id._const_tab_at = None
     ___SRVCC_CSKeysResponse_protocolExtensions__item__id._const_tab_id = 'id'
     ___SRVCC_CSKeysResponse_protocolExtensions__item__criticality = ENUM(name='criticality', mode=MODE_TYPE, tag=(1, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION'), ['criticality']))
     ____SRVCC_CSKeysResponse_protocolExtensions__item__criticality_tab = CLASS(name='_tab_RANAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION')))
-    ____SRVCC_CSKeysResponse_protocolExtensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____SRVCC_CSKeysResponse_protocolExtensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___SRVCC_CSKeysResponse_protocolExtensions__item__criticality._const_tab = ____SRVCC_CSKeysResponse_protocolExtensions__item__criticality_tab
     ___SRVCC_CSKeysResponse_protocolExtensions__item__criticality._const_tab_at = ('..', 'id')
     ___SRVCC_CSKeysResponse_protocolExtensions__item__criticality._const_tab_id = 'criticality'
     ___SRVCC_CSKeysResponse_protocolExtensions__item__extensionValue = OPEN(name='extensionValue', mode=MODE_TYPE, tag=(2, TAG_CONTEXT_SPEC, TAG_EXPLICIT), typeref=ASN1RefClassField(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION'), ['Extension']))
     ____SRVCC_CSKeysResponse_protocolExtensions__item__extensionValue_tab = CLASS(name='_tab_RANAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION')))
-    ____SRVCC_CSKeysResponse_protocolExtensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____SRVCC_CSKeysResponse_protocolExtensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___SRVCC_CSKeysResponse_protocolExtensions__item__extensionValue._const_tab = ____SRVCC_CSKeysResponse_protocolExtensions__item__extensionValue_tab
     ___SRVCC_CSKeysResponse_protocolExtensions__item__extensionValue._const_tab_at = ('..', 'id')
     ___SRVCC_CSKeysResponse_protocolExtensions__item__extensionValue._const_tab_id = 'Extension'
@@ -21993,19 +21993,19 @@ class RANAP_PDU_Contents:
     __UeRadioCapabilityMatchRequest_protocolIEs__item_ = SEQ(name='_item_', mode=MODE_TYPE, typeref=ASN1RefType(('RANAP-Containers', 'ProtocolIE-Field')))
     ___UeRadioCapabilityMatchRequest_protocolIEs__item__id = INT(name='id', mode=MODE_TYPE, tag=(0, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('RANAP-Containers', 'RANAP-PROTOCOL-IES'), ['id']))
     ____UeRadioCapabilityMatchRequest_protocolIEs__item__id_tab = CLASS(name='_tab_RANAP-PROTOCOL-IES', mode=MODE_SET, typeref=ASN1RefType(('RANAP-Containers', 'RANAP-PROTOCOL-IES')))
-    ____UeRadioCapabilityMatchRequest_protocolIEs__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____UeRadioCapabilityMatchRequest_protocolIEs__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___UeRadioCapabilityMatchRequest_protocolIEs__item__id._const_tab = ____UeRadioCapabilityMatchRequest_protocolIEs__item__id_tab
     ___UeRadioCapabilityMatchRequest_protocolIEs__item__id._const_tab_at = None
     ___UeRadioCapabilityMatchRequest_protocolIEs__item__id._const_tab_id = 'id'
     ___UeRadioCapabilityMatchRequest_protocolIEs__item__criticality = ENUM(name='criticality', mode=MODE_TYPE, tag=(1, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('RANAP-Containers', 'RANAP-PROTOCOL-IES'), ['criticality']))
     ____UeRadioCapabilityMatchRequest_protocolIEs__item__criticality_tab = CLASS(name='_tab_RANAP-PROTOCOL-IES', mode=MODE_SET, typeref=ASN1RefType(('RANAP-Containers', 'RANAP-PROTOCOL-IES')))
-    ____UeRadioCapabilityMatchRequest_protocolIEs__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____UeRadioCapabilityMatchRequest_protocolIEs__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___UeRadioCapabilityMatchRequest_protocolIEs__item__criticality._const_tab = ____UeRadioCapabilityMatchRequest_protocolIEs__item__criticality_tab
     ___UeRadioCapabilityMatchRequest_protocolIEs__item__criticality._const_tab_at = ('..', 'id')
     ___UeRadioCapabilityMatchRequest_protocolIEs__item__criticality._const_tab_id = 'criticality'
     ___UeRadioCapabilityMatchRequest_protocolIEs__item__value = OPEN(name='value', mode=MODE_TYPE, tag=(2, TAG_CONTEXT_SPEC, TAG_EXPLICIT), typeref=ASN1RefClassField(('RANAP-Containers', 'RANAP-PROTOCOL-IES'), ['Value']))
     ____UeRadioCapabilityMatchRequest_protocolIEs__item__value_tab = CLASS(name='_tab_RANAP-PROTOCOL-IES', mode=MODE_SET, typeref=ASN1RefType(('RANAP-Containers', 'RANAP-PROTOCOL-IES')))
-    ____UeRadioCapabilityMatchRequest_protocolIEs__item__value_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____UeRadioCapabilityMatchRequest_protocolIEs__item__value_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___UeRadioCapabilityMatchRequest_protocolIEs__item__value._const_tab = ____UeRadioCapabilityMatchRequest_protocolIEs__item__value_tab
     ___UeRadioCapabilityMatchRequest_protocolIEs__item__value._const_tab_at = ('..', 'id')
     ___UeRadioCapabilityMatchRequest_protocolIEs__item__value._const_tab_id = 'Value'
@@ -22021,19 +22021,19 @@ class RANAP_PDU_Contents:
     __UeRadioCapabilityMatchRequest_protocolExtensions__item_ = SEQ(name='_item_', mode=MODE_TYPE, typeref=ASN1RefType(('RANAP-Containers', 'ProtocolExtensionField')))
     ___UeRadioCapabilityMatchRequest_protocolExtensions__item__id = INT(name='id', mode=MODE_TYPE, tag=(0, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION'), ['id']))
     ____UeRadioCapabilityMatchRequest_protocolExtensions__item__id_tab = CLASS(name='_tab_RANAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION')))
-    ____UeRadioCapabilityMatchRequest_protocolExtensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____UeRadioCapabilityMatchRequest_protocolExtensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___UeRadioCapabilityMatchRequest_protocolExtensions__item__id._const_tab = ____UeRadioCapabilityMatchRequest_protocolExtensions__item__id_tab
     ___UeRadioCapabilityMatchRequest_protocolExtensions__item__id._const_tab_at = None
     ___UeRadioCapabilityMatchRequest_protocolExtensions__item__id._const_tab_id = 'id'
     ___UeRadioCapabilityMatchRequest_protocolExtensions__item__criticality = ENUM(name='criticality', mode=MODE_TYPE, tag=(1, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION'), ['criticality']))
     ____UeRadioCapabilityMatchRequest_protocolExtensions__item__criticality_tab = CLASS(name='_tab_RANAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION')))
-    ____UeRadioCapabilityMatchRequest_protocolExtensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____UeRadioCapabilityMatchRequest_protocolExtensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___UeRadioCapabilityMatchRequest_protocolExtensions__item__criticality._const_tab = ____UeRadioCapabilityMatchRequest_protocolExtensions__item__criticality_tab
     ___UeRadioCapabilityMatchRequest_protocolExtensions__item__criticality._const_tab_at = ('..', 'id')
     ___UeRadioCapabilityMatchRequest_protocolExtensions__item__criticality._const_tab_id = 'criticality'
     ___UeRadioCapabilityMatchRequest_protocolExtensions__item__extensionValue = OPEN(name='extensionValue', mode=MODE_TYPE, tag=(2, TAG_CONTEXT_SPEC, TAG_EXPLICIT), typeref=ASN1RefClassField(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION'), ['Extension']))
     ____UeRadioCapabilityMatchRequest_protocolExtensions__item__extensionValue_tab = CLASS(name='_tab_RANAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION')))
-    ____UeRadioCapabilityMatchRequest_protocolExtensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____UeRadioCapabilityMatchRequest_protocolExtensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___UeRadioCapabilityMatchRequest_protocolExtensions__item__extensionValue._const_tab = ____UeRadioCapabilityMatchRequest_protocolExtensions__item__extensionValue_tab
     ___UeRadioCapabilityMatchRequest_protocolExtensions__item__extensionValue._const_tab_at = ('..', 'id')
     ___UeRadioCapabilityMatchRequest_protocolExtensions__item__extensionValue._const_tab_id = 'Extension'
@@ -22066,7 +22066,7 @@ class RANAP_PDU_Contents:
     ___UeRadioCapabilityMatchResponse_protocolIEs__item__id = INT(name='id', mode=MODE_TYPE, tag=(0, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('RANAP-Containers', 'RANAP-PROTOCOL-IES'), ['id']))
     ____UeRadioCapabilityMatchResponse_protocolIEs__item__id_tab = CLASS(name='_tab_RANAP-PROTOCOL-IES', mode=MODE_SET, typeref=ASN1RefType(('RANAP-Containers', 'RANAP-PROTOCOL-IES')))
     _____UeRadioCapabilityMatchResponse_protocolIEs__item__id_tab_val_Value_0 = ENUM(name='Value', mode=MODE_TYPE, typeref=ASN1RefType(('RANAP-IEs', 'VoiceSupportMatchIndicator')))
-    ____UeRadioCapabilityMatchResponse_protocolIEs__item__id_tab._val = ASN1Set(rv=[dict([('id', 258), ('criticality', 'reject'), ('Value', _____UeRadioCapabilityMatchResponse_protocolIEs__item__id_tab_val_Value_0), ('presence', 'mandatory')])], rr=[], ev=None, er=[])
+    ____UeRadioCapabilityMatchResponse_protocolIEs__item__id_tab._val = ASN1Set(rv=[dict([('id', 258), ('criticality', 'reject'), ('Value', _____UeRadioCapabilityMatchResponse_protocolIEs__item__id_tab_val_Value_0), ('presence', 'mandatory')])], rr=[], ev=[], er=[])
     ___UeRadioCapabilityMatchResponse_protocolIEs__item__id._const_tab = ____UeRadioCapabilityMatchResponse_protocolIEs__item__id_tab
     ___UeRadioCapabilityMatchResponse_protocolIEs__item__id._const_tab_at = None
     ___UeRadioCapabilityMatchResponse_protocolIEs__item__id._const_tab_id = 'id'
@@ -22090,19 +22090,19 @@ class RANAP_PDU_Contents:
     __UeRadioCapabilityMatchResponse_protocolExtensions__item_ = SEQ(name='_item_', mode=MODE_TYPE, typeref=ASN1RefType(('RANAP-Containers', 'ProtocolExtensionField')))
     ___UeRadioCapabilityMatchResponse_protocolExtensions__item__id = INT(name='id', mode=MODE_TYPE, tag=(0, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION'), ['id']))
     ____UeRadioCapabilityMatchResponse_protocolExtensions__item__id_tab = CLASS(name='_tab_RANAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION')))
-    ____UeRadioCapabilityMatchResponse_protocolExtensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____UeRadioCapabilityMatchResponse_protocolExtensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___UeRadioCapabilityMatchResponse_protocolExtensions__item__id._const_tab = ____UeRadioCapabilityMatchResponse_protocolExtensions__item__id_tab
     ___UeRadioCapabilityMatchResponse_protocolExtensions__item__id._const_tab_at = None
     ___UeRadioCapabilityMatchResponse_protocolExtensions__item__id._const_tab_id = 'id'
     ___UeRadioCapabilityMatchResponse_protocolExtensions__item__criticality = ENUM(name='criticality', mode=MODE_TYPE, tag=(1, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION'), ['criticality']))
     ____UeRadioCapabilityMatchResponse_protocolExtensions__item__criticality_tab = CLASS(name='_tab_RANAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION')))
-    ____UeRadioCapabilityMatchResponse_protocolExtensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____UeRadioCapabilityMatchResponse_protocolExtensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___UeRadioCapabilityMatchResponse_protocolExtensions__item__criticality._const_tab = ____UeRadioCapabilityMatchResponse_protocolExtensions__item__criticality_tab
     ___UeRadioCapabilityMatchResponse_protocolExtensions__item__criticality._const_tab_at = ('..', 'id')
     ___UeRadioCapabilityMatchResponse_protocolExtensions__item__criticality._const_tab_id = 'criticality'
     ___UeRadioCapabilityMatchResponse_protocolExtensions__item__extensionValue = OPEN(name='extensionValue', mode=MODE_TYPE, tag=(2, TAG_CONTEXT_SPEC, TAG_EXPLICIT), typeref=ASN1RefClassField(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION'), ['Extension']))
     ____UeRadioCapabilityMatchResponse_protocolExtensions__item__extensionValue_tab = CLASS(name='_tab_RANAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION')))
-    ____UeRadioCapabilityMatchResponse_protocolExtensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____UeRadioCapabilityMatchResponse_protocolExtensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___UeRadioCapabilityMatchResponse_protocolExtensions__item__extensionValue._const_tab = ____UeRadioCapabilityMatchResponse_protocolExtensions__item__extensionValue_tab
     ___UeRadioCapabilityMatchResponse_protocolExtensions__item__extensionValue._const_tab_at = ('..', 'id')
     ___UeRadioCapabilityMatchResponse_protocolExtensions__item__extensionValue._const_tab_id = 'Extension'
@@ -22137,7 +22137,7 @@ class RANAP_PDU_Contents:
     ____UeRegistrationQueryRequest_protocolIEs__item__id_tab = CLASS(name='_tab_RANAP-PROTOCOL-IES', mode=MODE_SET, typeref=ASN1RefType(('RANAP-Containers', 'RANAP-PROTOCOL-IES')))
     _____UeRegistrationQueryRequest_protocolIEs__item__id_tab_val_Value_0 = BIT_STR(name='Value', mode=MODE_TYPE, typeref=ASN1RefType(('RANAP-IEs', 'IuSignallingConnectionIdentifier')))
     _____UeRegistrationQueryRequest_protocolIEs__item__id_tab_val_Value_1 = CHOICE(name='Value', mode=MODE_TYPE, typeref=ASN1RefType(('RANAP-IEs', 'PermanentNAS-UE-ID')))
-    ____UeRegistrationQueryRequest_protocolIEs__item__id_tab._val = ASN1Set(rv=[dict([('id', 79), ('criticality', 'ignore'), ('Value', _____UeRegistrationQueryRequest_protocolIEs__item__id_tab_val_Value_0), ('presence', 'mandatory')]), dict([('id', 23), ('criticality', 'ignore'), ('Value', _____UeRegistrationQueryRequest_protocolIEs__item__id_tab_val_Value_1), ('presence', 'mandatory')])], rr=[], ev=None, er=[])
+    ____UeRegistrationQueryRequest_protocolIEs__item__id_tab._val = ASN1Set(rv=[dict([('id', 79), ('criticality', 'ignore'), ('Value', _____UeRegistrationQueryRequest_protocolIEs__item__id_tab_val_Value_0), ('presence', 'mandatory')]), dict([('id', 23), ('criticality', 'ignore'), ('Value', _____UeRegistrationQueryRequest_protocolIEs__item__id_tab_val_Value_1), ('presence', 'mandatory')])], rr=[], ev=[], er=[])
     ___UeRegistrationQueryRequest_protocolIEs__item__id._const_tab = ____UeRegistrationQueryRequest_protocolIEs__item__id_tab
     ___UeRegistrationQueryRequest_protocolIEs__item__id._const_tab_at = None
     ___UeRegistrationQueryRequest_protocolIEs__item__id._const_tab_id = 'id'
@@ -22161,19 +22161,19 @@ class RANAP_PDU_Contents:
     __UeRegistrationQueryRequest_protocolExtensions__item_ = SEQ(name='_item_', mode=MODE_TYPE, typeref=ASN1RefType(('RANAP-Containers', 'ProtocolExtensionField')))
     ___UeRegistrationQueryRequest_protocolExtensions__item__id = INT(name='id', mode=MODE_TYPE, tag=(0, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION'), ['id']))
     ____UeRegistrationQueryRequest_protocolExtensions__item__id_tab = CLASS(name='_tab_RANAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION')))
-    ____UeRegistrationQueryRequest_protocolExtensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____UeRegistrationQueryRequest_protocolExtensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___UeRegistrationQueryRequest_protocolExtensions__item__id._const_tab = ____UeRegistrationQueryRequest_protocolExtensions__item__id_tab
     ___UeRegistrationQueryRequest_protocolExtensions__item__id._const_tab_at = None
     ___UeRegistrationQueryRequest_protocolExtensions__item__id._const_tab_id = 'id'
     ___UeRegistrationQueryRequest_protocolExtensions__item__criticality = ENUM(name='criticality', mode=MODE_TYPE, tag=(1, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION'), ['criticality']))
     ____UeRegistrationQueryRequest_protocolExtensions__item__criticality_tab = CLASS(name='_tab_RANAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION')))
-    ____UeRegistrationQueryRequest_protocolExtensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____UeRegistrationQueryRequest_protocolExtensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___UeRegistrationQueryRequest_protocolExtensions__item__criticality._const_tab = ____UeRegistrationQueryRequest_protocolExtensions__item__criticality_tab
     ___UeRegistrationQueryRequest_protocolExtensions__item__criticality._const_tab_at = ('..', 'id')
     ___UeRegistrationQueryRequest_protocolExtensions__item__criticality._const_tab_id = 'criticality'
     ___UeRegistrationQueryRequest_protocolExtensions__item__extensionValue = OPEN(name='extensionValue', mode=MODE_TYPE, tag=(2, TAG_CONTEXT_SPEC, TAG_EXPLICIT), typeref=ASN1RefClassField(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION'), ['Extension']))
     ____UeRegistrationQueryRequest_protocolExtensions__item__extensionValue_tab = CLASS(name='_tab_RANAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION')))
-    ____UeRegistrationQueryRequest_protocolExtensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____UeRegistrationQueryRequest_protocolExtensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___UeRegistrationQueryRequest_protocolExtensions__item__extensionValue._const_tab = ____UeRegistrationQueryRequest_protocolExtensions__item__extensionValue_tab
     ___UeRegistrationQueryRequest_protocolExtensions__item__extensionValue._const_tab_at = ('..', 'id')
     ___UeRegistrationQueryRequest_protocolExtensions__item__extensionValue._const_tab_id = 'Extension'
@@ -22208,7 +22208,7 @@ class RANAP_PDU_Contents:
     ___UeRegistrationQueryResponse_protocolIEs__item__id = INT(name='id', mode=MODE_TYPE, tag=(0, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('RANAP-Containers', 'RANAP-PROTOCOL-IES'), ['id']))
     ____UeRegistrationQueryResponse_protocolIEs__item__id_tab = CLASS(name='_tab_RANAP-PROTOCOL-IES', mode=MODE_SET, typeref=ASN1RefType(('RANAP-Containers', 'RANAP-PROTOCOL-IES')))
     _____UeRegistrationQueryResponse_protocolIEs__item__id_tab_val_Value_0 = CHOICE(name='Value', mode=MODE_TYPE, typeref=ASN1RefType(('RANAP-IEs', 'UERegistrationQueryResult')))
-    ____UeRegistrationQueryResponse_protocolIEs__item__id_tab._val = ASN1Set(rv=[dict([('id', 281), ('criticality', 'ignore'), ('Value', _____UeRegistrationQueryResponse_protocolIEs__item__id_tab_val_Value_0), ('presence', 'mandatory')])], rr=[], ev=None, er=[])
+    ____UeRegistrationQueryResponse_protocolIEs__item__id_tab._val = ASN1Set(rv=[dict([('id', 281), ('criticality', 'ignore'), ('Value', _____UeRegistrationQueryResponse_protocolIEs__item__id_tab_val_Value_0), ('presence', 'mandatory')])], rr=[], ev=[], er=[])
     ___UeRegistrationQueryResponse_protocolIEs__item__id._const_tab = ____UeRegistrationQueryResponse_protocolIEs__item__id_tab
     ___UeRegistrationQueryResponse_protocolIEs__item__id._const_tab_at = None
     ___UeRegistrationQueryResponse_protocolIEs__item__id._const_tab_id = 'id'
@@ -22232,19 +22232,19 @@ class RANAP_PDU_Contents:
     __UeRegistrationQueryResponse_protocolExtensions__item_ = SEQ(name='_item_', mode=MODE_TYPE, typeref=ASN1RefType(('RANAP-Containers', 'ProtocolExtensionField')))
     ___UeRegistrationQueryResponse_protocolExtensions__item__id = INT(name='id', mode=MODE_TYPE, tag=(0, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION'), ['id']))
     ____UeRegistrationQueryResponse_protocolExtensions__item__id_tab = CLASS(name='_tab_RANAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION')))
-    ____UeRegistrationQueryResponse_protocolExtensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____UeRegistrationQueryResponse_protocolExtensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___UeRegistrationQueryResponse_protocolExtensions__item__id._const_tab = ____UeRegistrationQueryResponse_protocolExtensions__item__id_tab
     ___UeRegistrationQueryResponse_protocolExtensions__item__id._const_tab_at = None
     ___UeRegistrationQueryResponse_protocolExtensions__item__id._const_tab_id = 'id'
     ___UeRegistrationQueryResponse_protocolExtensions__item__criticality = ENUM(name='criticality', mode=MODE_TYPE, tag=(1, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION'), ['criticality']))
     ____UeRegistrationQueryResponse_protocolExtensions__item__criticality_tab = CLASS(name='_tab_RANAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION')))
-    ____UeRegistrationQueryResponse_protocolExtensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____UeRegistrationQueryResponse_protocolExtensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___UeRegistrationQueryResponse_protocolExtensions__item__criticality._const_tab = ____UeRegistrationQueryResponse_protocolExtensions__item__criticality_tab
     ___UeRegistrationQueryResponse_protocolExtensions__item__criticality._const_tab_at = ('..', 'id')
     ___UeRegistrationQueryResponse_protocolExtensions__item__criticality._const_tab_id = 'criticality'
     ___UeRegistrationQueryResponse_protocolExtensions__item__extensionValue = OPEN(name='extensionValue', mode=MODE_TYPE, tag=(2, TAG_CONTEXT_SPEC, TAG_EXPLICIT), typeref=ASN1RefClassField(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION'), ['Extension']))
     ____UeRegistrationQueryResponse_protocolExtensions__item__extensionValue_tab = CLASS(name='_tab_RANAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION')))
-    ____UeRegistrationQueryResponse_protocolExtensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____UeRegistrationQueryResponse_protocolExtensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___UeRegistrationQueryResponse_protocolExtensions__item__extensionValue._const_tab = ____UeRegistrationQueryResponse_protocolExtensions__item__extensionValue_tab
     ___UeRegistrationQueryResponse_protocolExtensions__item__extensionValue._const_tab_at = ('..', 'id')
     ___UeRegistrationQueryResponse_protocolExtensions__item__extensionValue._const_tab_id = 'Extension'
@@ -22281,7 +22281,7 @@ class RANAP_PDU_Contents:
     _____RerouteNASRequest_protocolIEs__item__id_tab_val_Value_1 = CHOICE(name='Value', mode=MODE_TYPE, typeref=ASN1RefType(('RANAP-IEs', 'SGSN-Group-Identity')))
     _____RerouteNASRequest_protocolIEs__item__id_tab_val_Value_2 = OCT_STR(name='Value', mode=MODE_TYPE, typeref=ASN1RefType(('RANAP-IEs', 'P-TMSI')))
     _____RerouteNASRequest_protocolIEs__item__id_tab_val_Value_3 = INT(name='Value', mode=MODE_TYPE, typeref=ASN1RefType(('RANAP-IEs', 'UE-Usage-Type')))
-    ____RerouteNASRequest_protocolIEs__item__id_tab._val = ASN1Set(rv=[dict([('id', 288), ('criticality', 'ignore'), ('Value', _____RerouteNASRequest_protocolIEs__item__id_tab_val_Value_0), ('presence', 'mandatory')]), dict([('id', 286), ('criticality', 'ignore'), ('Value', _____RerouteNASRequest_protocolIEs__item__id_tab_val_Value_1), ('presence', 'mandatory')]), dict([('id', 287), ('criticality', 'ignore'), ('Value', _____RerouteNASRequest_protocolIEs__item__id_tab_val_Value_2), ('presence', 'optional')]), dict([('id', 290), ('criticality', 'ignore'), ('Value', _____RerouteNASRequest_protocolIEs__item__id_tab_val_Value_3), ('presence', 'optional')])], rr=[], ev=None, er=[])
+    ____RerouteNASRequest_protocolIEs__item__id_tab._val = ASN1Set(rv=[dict([('id', 288), ('criticality', 'ignore'), ('Value', _____RerouteNASRequest_protocolIEs__item__id_tab_val_Value_0), ('presence', 'mandatory')]), dict([('id', 286), ('criticality', 'ignore'), ('Value', _____RerouteNASRequest_protocolIEs__item__id_tab_val_Value_1), ('presence', 'mandatory')]), dict([('id', 287), ('criticality', 'ignore'), ('Value', _____RerouteNASRequest_protocolIEs__item__id_tab_val_Value_2), ('presence', 'optional')]), dict([('id', 290), ('criticality', 'ignore'), ('Value', _____RerouteNASRequest_protocolIEs__item__id_tab_val_Value_3), ('presence', 'optional')])], rr=[], ev=[], er=[])
     ___RerouteNASRequest_protocolIEs__item__id._const_tab = ____RerouteNASRequest_protocolIEs__item__id_tab
     ___RerouteNASRequest_protocolIEs__item__id._const_tab_at = None
     ___RerouteNASRequest_protocolIEs__item__id._const_tab_id = 'id'
@@ -22305,19 +22305,19 @@ class RANAP_PDU_Contents:
     __RerouteNASRequest_protocolExtensions__item_ = SEQ(name='_item_', mode=MODE_TYPE, typeref=ASN1RefType(('RANAP-Containers', 'ProtocolExtensionField')))
     ___RerouteNASRequest_protocolExtensions__item__id = INT(name='id', mode=MODE_TYPE, tag=(0, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION'), ['id']))
     ____RerouteNASRequest_protocolExtensions__item__id_tab = CLASS(name='_tab_RANAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION')))
-    ____RerouteNASRequest_protocolExtensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____RerouteNASRequest_protocolExtensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___RerouteNASRequest_protocolExtensions__item__id._const_tab = ____RerouteNASRequest_protocolExtensions__item__id_tab
     ___RerouteNASRequest_protocolExtensions__item__id._const_tab_at = None
     ___RerouteNASRequest_protocolExtensions__item__id._const_tab_id = 'id'
     ___RerouteNASRequest_protocolExtensions__item__criticality = ENUM(name='criticality', mode=MODE_TYPE, tag=(1, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION'), ['criticality']))
     ____RerouteNASRequest_protocolExtensions__item__criticality_tab = CLASS(name='_tab_RANAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION')))
-    ____RerouteNASRequest_protocolExtensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____RerouteNASRequest_protocolExtensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___RerouteNASRequest_protocolExtensions__item__criticality._const_tab = ____RerouteNASRequest_protocolExtensions__item__criticality_tab
     ___RerouteNASRequest_protocolExtensions__item__criticality._const_tab_at = ('..', 'id')
     ___RerouteNASRequest_protocolExtensions__item__criticality._const_tab_id = 'criticality'
     ___RerouteNASRequest_protocolExtensions__item__extensionValue = OPEN(name='extensionValue', mode=MODE_TYPE, tag=(2, TAG_CONTEXT_SPEC, TAG_EXPLICIT), typeref=ASN1RefClassField(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION'), ['Extension']))
     ____RerouteNASRequest_protocolExtensions__item__extensionValue_tab = CLASS(name='_tab_RANAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('RANAP-Containers', 'RANAP-PROTOCOL-EXTENSION')))
-    ____RerouteNASRequest_protocolExtensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____RerouteNASRequest_protocolExtensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___RerouteNASRequest_protocolExtensions__item__extensionValue._const_tab = ____RerouteNASRequest_protocolExtensions__item__extensionValue_tab
     ___RerouteNASRequest_protocolExtensions__item__extensionValue._const_tab_at = ('..', 'id')
     ___RerouteNASRequest_protocolExtensions__item__extensionValue._const_tab_id = 'Extension'

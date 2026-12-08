@@ -4804,13 +4804,13 @@ class MAP_ExtensionDataTypes:
     PrivateExtension = SEQ(name='PrivateExtension', mode=MODE_TYPE)
     _PrivateExtension_extId = OID(name='extId', mode=MODE_TYPE, typeref=ASN1RefClassField(('MAP-ExtensionDataTypes', 'MAP-EXTENSION'), ['extensionId']))
     __PrivateExtension_extId_tab = CLASS(name='_tab_MAP-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('MAP-ExtensionDataTypes', 'MAP-EXTENSION')))
-    __PrivateExtension_extId_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    __PrivateExtension_extId_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     _PrivateExtension_extId._const_tab = __PrivateExtension_extId_tab
     _PrivateExtension_extId._const_tab_at = None
     _PrivateExtension_extId._const_tab_id = 'extensionId'
     _PrivateExtension_extType = OPEN(name='extType', mode=MODE_TYPE, typeref=ASN1RefClassField(('MAP-ExtensionDataTypes', 'MAP-EXTENSION'), ['ExtensionType']), opt=True)
     __PrivateExtension_extType_tab = CLASS(name='_tab_MAP-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('MAP-ExtensionDataTypes', 'MAP-EXTENSION')))
-    __PrivateExtension_extType_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    __PrivateExtension_extType_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     _PrivateExtension_extType._const_tab = __PrivateExtension_extType_tab
     _PrivateExtension_extType._const_tab_at = ('..', 'extId')
     _PrivateExtension_extType._const_tab_id = 'ExtensionType'

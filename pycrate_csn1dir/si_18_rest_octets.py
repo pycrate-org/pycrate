@@ -47,10 +47,20 @@ spare_padding = CSN1Val(name='spare_padding', val='L', num=-1)
 Spare_padding = spare_padding
 Spare_Padding = spare_padding 
 
+# table 10.5.2.37h.2: NR_OF_CONTAINER_OCTETS 0 ends the list of Non-GSM messages,
+# 31 means the container spans the remaining portion of the SI message
+def nr_of_container_octets(n):
+    if n == 0:
+        raise(CSN1InvalidValueErr())
+    elif n == 31:
+        return -1
+    else:
+        return n
+
 non_gsm_message_struct = CSN1List(name='non_gsm_message_struct', list=[
   CSN1Bit(name='non_gsm_protocol_discriminator', bit=3),
   CSN1Bit(name='nr_of_container_octets', bit=5),
-  CSN1Bit(name='container', bit=8, num=([1], lambda x: x))])
+  CSN1Bit(name='container', bit=8, num=([1], nr_of_container_octets))])
 
 si_18_rest_octets = CSN1List(name='si_18_rest_octets', list=[
   CSN1Bit(name='si18_change_mark', bit=2),
@@ -58,5 +68,8 @@ si_18_rest_octets = CSN1List(name='si_18_rest_octets', list=[
   CSN1Bit(name='si18_last'),
   CSN1Ref(obj=spare_bit, num=2),
   CSN1Ref(name='non_gsm_message', obj=non_gsm_message_struct, num=-1),
-  CSN1Ref(obj=spare_padding)])
+  CSN1List(name='end_of_non_gsm_messages', trunc=True, list=[
+    CSN1Bit(name='non_gsm_protocol_discriminator', bit=3),
+    CSN1Val(name='nr_of_container_octets', val='00000'),
+    CSN1Ref(obj=spare_padding)])])
 

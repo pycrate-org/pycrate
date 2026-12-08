@@ -501,6 +501,9 @@ class CSN1Obj(object):
                 Obj = CSN1Obj(name)
                 text = Obj.parse_def(text[1:].lstrip(), EOT='>')
                 text = text[1:].lstrip()
+                # in case this is an alternative, transfer the last list to alt
+                if Obj._alt is not None:
+                    Obj.__insert_alt()
                 Obj = Obj.reduce()
                 if text[0:7] == 'exclude':
                     excl, text = CSN1Obj._parse_excl(text[7:].lstrip())
@@ -560,7 +563,7 @@ class CSN1Obj(object):
                 return expr_arithm, text
             else:
                 # must be an unsigned integer
-                m = re.match(r'[0-9\s]{1,}', text)
+                m = re.match(r'[0-9]+', text)
                 if not m:
                     raise(CSN1Err('CSN1Obj._parse_repet: invalid definition, %s'\
                           % text))
@@ -588,13 +591,13 @@ class CSN1Obj(object):
             return text
     
     _scanner_arithm = [
-        ('[0-9\s]{1,}',  TOK_UINT, lambda m: int(re.sub(r'\s', '', m.group()))),
+        (r'[0-9\s]{1,}',  TOK_UINT, lambda m: int(re.sub(r'\s', '', m.group()))),
         (_RE_VAL,        TOK_REF,  lambda m: m.group(1).strip()),
-        ('\+',           TOK_ADD,  arithm_get_expr),
-        ('\-',           TOK_SUB,  arithm_get_expr),
-        ('\*',           TOK_MUL,  arithm_get_expr),
-        ('\(',           TOK_OPEN, arithm_get_expr),
-        ('\)',           TOK_CLOS, arithm_get_expr)
+        (r'\+',           TOK_ADD,  arithm_get_expr),
+        (r'\-',           TOK_SUB,  arithm_get_expr),
+        (r'\*',           TOK_MUL,  arithm_get_expr),
+        (r'\(',           TOK_OPEN, arithm_get_expr),
+        (r'\)',           TOK_CLOS, arithm_get_expr)
         ]
     
     @classmethod
@@ -731,7 +734,7 @@ class CSN1Obj(object):
             if not m:
                 raise(CSN1Err('CSN1Obj._parse_excl: invalid value definition, {1}'\
                       .format(text)))
-            text_val = re.sub('\s', '', m.group())
+            text_val = re.sub(r'\s', '', m.group())
             text = text[m.end():].lstrip()
             return CSN1Val('', text_val), text
         elif text[0:1] == '{':
@@ -787,7 +790,7 @@ class CSN1Val(CSN1Obj):
         if not m:
             raise(CSN1Err('{0}: invalid value definition, {1}'\
                   .format(self._name, text)))
-        text_val = re.sub('\s', '', m.group())
+        text_val = re.sub(r'\s', '', m.group())
         text = text[m.end():].lstrip()
         if text and text[0:1] in '(*':
             num, text = CSN1Obj._parse_repet(text)

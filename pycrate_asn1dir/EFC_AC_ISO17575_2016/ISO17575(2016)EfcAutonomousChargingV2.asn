@@ -249,7 +249,9 @@ ListOfRawUsageData ::= SEQUENCE {
 	}
 
 MacMessageAuthenticator ::= SEQUENCE {
-	algorithmIdentifier			AlgorithmIdentifier,
+	-- pycrate: the published module references AlgorithmIdentifier without its actual
+	-- parameter (X.683 9.2), {{SupportedAlgorithms}} is added to its 4 references
+	algorithmIdentifier			AlgorithmIdentifier{{SupportedAlgorithms}},
 	masterKeyRef			INTEGER,
 	keyDerivationID			OCTET STRING,
 	authenticator			BIT STRING
@@ -270,12 +272,12 @@ MessageAuthenticator ::= CHOICE {
 
 MessageAuthenticatorEfc ::= SEQUENCE {
 	tbsMessageAuthenticatorEfc		TbsMessageAuthenticatorEfc,
-	signatureAlgorithm			AlgorithmIdentifier,
+	signatureAlgorithm			AlgorithmIdentifier{{SupportedAlgorithms}},
 	signatureValue      			BIT STRING
 	}
 
 MessageContentDigest ::= SEQUENCE {
-	hashAlgorithm			AlgorithmIdentifier,
+	hashAlgorithm			AlgorithmIdentifier{{SupportedAlgorithms}},
 	hashedMessageContent		OCTET STRING
 	}
 
@@ -340,7 +342,7 @@ TariffClassDescription ::= SEQUENCE {
 
 TbsMessageAuthenticatorEfc ::= SEQUENCE {
 	version				INTEGER DEFAULT 1,
-	signatureAlgorithm			AlgorithmIdentifier,
+	signatureAlgorithm			AlgorithmIdentifier{{SupportedAlgorithms}},
 	issuer				Name,
 	serialNumber			CertificateSerialNumber,
 	messageContentDigest		MessageContentDigest,

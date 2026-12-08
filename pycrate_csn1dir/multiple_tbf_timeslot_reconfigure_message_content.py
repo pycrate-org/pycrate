@@ -49,6 +49,45 @@ from pycrate_csn1dir.egprs_modulation_and_coding_scheme_ie import egprs_modulati
 
 from pycrate_csn1.csnobj import *
 
+# TS 44.060: N is the number of timeslots assigned to the MS in the Global
+# Timeslot description, i.e. the bits set in MS_TIMESLOT_ALLOCATION, or the
+# timeslots provided with a GAMMA_TN value in the description with power
+# control parameters. M is the number of timeslots assigned to the TBF in the
+# TBF_TIMESLOT_ALLOCATION if present, else in the Global Timeslot description.
+# Both are resolved through the CSN1Ref object referring to the Uplink TBF
+# Assignment struct, which is hence not decodable on its own when it has a
+# TBF_TIMESLOT_ALLOCATION or different USF.
+
+def _ts_num(desc):
+    # desc: value of the Timeslot description struct
+    if desc[0] == '0':
+        return bin(desc[1]).count('1')
+    else:
+        return len([gamma for gamma in desc[2:] if gamma[0] == '1'])
+
+def _usf_num(desc, alloc, ts_num=_ts_num):
+    # alloc: value of the TBF_TIMESLOT_ALLOCATION alternative
+    if alloc[0] == '1':
+        return max(0, bin(alloc[1]).count('1') - 1)
+    else:
+        return max(0, ts_num(desc) - 1)
+
+# Timeslot description 2 struct: the timeslots of both carriers are counted
+
+def _ts_num_2(desc):
+    # desc: value of the Timeslot description 2 struct
+    if desc[0] == '0':
+        num = bin(desc[1]).count('1')
+        if desc[2][0] == '1':
+            num += bin(desc[2][1]).count('1')
+        return num
+    else:
+        # ALPHA_C1, GAMMA_TN0_C1 to GAMMA_TN7_C1, ALPHA_C2, GAMMA_TN0_C2 to GAMMA_TN7_C2
+        return len([gamma for gamma in desc[2:10] + desc[11:19] if gamma[0] == '1'])
+
+def _usf_num_2(desc, alloc):
+    return _usf_num(desc, alloc, _ts_num_2)
+
 downlink_tbf_assignment_struct = CSN1List(name='downlink_tbf_assignment_struct', list=[
   CSN1Alt(alt={
     '0': ('', [
@@ -200,19 +239,30 @@ uplink_tbf_assignment_2_struct = CSN1List(name='uplink_tbf_assignment_2_struct',
   CSN1Alt(alt={
     '0': ('', []),
     '1': ('', [
-    CSN1Bit(name='tbf_timeslot_allocation', bit=('# unprocessed: (N)', lambda: 0))])}),
-  CSN1List(list=[
-    CSN1Val(name='', val='0'),
+    #CSN1Bit(name='tbf_timeslot_allocation', bit=('# unprocessed: (N)', lambda: 0))])}),
+    CSN1Bit(name='tbf_timeslot_allocation', bit=([-1, -1, -1, 1], _ts_num_2))])}),
+  CSN1Alt(alt={
+    '0': ('', [
     CSN1Bit(name='usf_allocation_c1', bit=3),
     CSN1Alt(alt={
       '0': ('', []),
       '1': ('', [
-      CSN1Bit(name='usf_allocation_c2', bit=3)])}),
+      CSN1Bit(name='usf_allocation_c2', bit=3)])})]),
+    '1': ('', [
     CSN1Bit(name='usf_allocation', bit=3),
-    CSN1Alt(num=('# unprocessed: (M-1)', lambda: 0), alt={
+    #CSN1Alt(num=('# unprocessed: (M-1)', lambda: 0), alt={
+    CSN1Alt(num=(([-1, -1, -1, 1], [-1, 8]), _usf_num_2), alt={
       '0': ('', []),
       '1': ('', [
-      CSN1Bit(name='usf_allocation', bit=3)])})])])
+      CSN1Bit(name='usf_allocation', bit=3)])})])})])
+
+# In RTTI mode, N and M depend on the PDCH pairs description and on the
+# RTTI_USF_MODE which follows the struct (TS 44.060, table 11.2.29a.2): they
+# are not resolved, and a TBF_TIMESLOT_ALLOCATION or different USF cannot be
+# decoded
+rtti_uplink_tbf_assignment_2_struct = uplink_tbf_assignment_2_struct.clone()
+rtti_uplink_tbf_assignment_2_struct._list[8]._alt['1'][1][0]._bit = ('# unresolved: N in RTTI mode', lambda: 0)
+rtti_uplink_tbf_assignment_2_struct._list[9]._alt['1'][1][1]._num = ('# unresolved: M-1 in RTTI mode', lambda: 0)
 
 timeslot_description_struct = CSN1Alt(name='timeslot_description_struct', alt={
   '0': ('', [
@@ -287,13 +337,15 @@ uplink_tbf_assignment_struct = CSN1List(name='uplink_tbf_assignment_struct', lis
   CSN1Alt(alt={
     '0': ('', []),
     '1': ('', [
-    CSN1Bit(name='tbf_timeslot_allocation', bit=('# unprocessed: (N)', lambda: 0))])}),
+    #CSN1Bit(name='tbf_timeslot_allocation', bit=('# unprocessed: (N)', lambda: 0))])}),
+    CSN1Bit(name='tbf_timeslot_allocation', bit=([-1, -1, -1, 1], _ts_num))])}),
   CSN1Alt(alt={
     '0': ('', [
     CSN1Bit(name='usf_allocation', bit=3)]),
     '1': ('', [
     CSN1Bit(name='usf_allocation', bit=3),
-    CSN1Alt(num=('# unprocessed: (M-1)', lambda: 0), alt={
+    #CSN1Alt(num=('# unprocessed: (M-1)', lambda: 0), alt={
+    CSN1Alt(num=(([-1, -1, -1, 1], [-1, 6]), _usf_num), alt={
       '0': ('', []),
       '1': ('', [
       CSN1Bit(name='usf_allocation', bit=3)])})])})])
@@ -353,7 +405,7 @@ multiple_uplink_assignment_2_struct = CSN1List(name='multiple_uplink_assignment_
             CSN1Bit(name='gamma', bit=5)])})])})])}),
       CSN1List(num=-1, list=[
         CSN1Val(name='', val='1'),
-        CSN1Ref(name='uplink_tbf_assignment', obj=uplink_tbf_assignment_2_struct),
+        CSN1Ref(name='uplink_tbf_assignment', obj=rtti_uplink_tbf_assignment_2_struct),
         CSN1Bit(name='rtti_usf_mode')]),
       CSN1Val(name='', val='0')])})])})])
 

@@ -604,6 +604,112 @@ def test_bssap(bssap_pdu=bssap_pdu):
                 assert( BM.get_val() == v )
 
 
+def test_nas_ie_from_json_optional():
+    # issue #35: from_json sets the transparency of optional NAS IE fields
+    # according to the presence of their value
+    from pycrate_core.elt import _with_json
+    if not _with_json:
+        return
+    import json
+    from pycrate_mobile.TS24501_IE import SNSSAI, FGMMCap
+    o = SNSSAI()
+    o.from_json(json.dumps({'SNSSAI': [{'SST': 1}, {'SD': 7}]}))
+    assert( o.to_bytes() == b'\x01\x00\x00\x07' )
+    o = FGMMCap()
+    o.from_bytes(b'\x03\x40')
+    o2 = FGMMCap()
+    o2.from_json(o.to_json())
+    assert( o2.to_bytes() == b'\x03\x40' )
+    o3 = FGMMCap()
+    o3.from_bytes(b'\x03\x40\x01')
+    o2.from_json(o3.to_json())
+    assert( o2.to_bytes() == b'\x03\x40\x01' )
+    # values stopping within an octet are still refused
+    from pycrate_core.elt import EltErr
+    o = FGMMCap()
+    try:
+        o.from_json(json.dumps({'5GMMCap': [{'SGC': 1}, {'5G-HC-CP-CIoT': 0}, {'N3Data': 1}]}))
+    except EltErr:
+        pass
+    else:
+        assert()
+
+
+def test_nas_cag_info():
+    # issue #45: TS 24.501 9.11.3.18A and 9.11.3.86, CAG information list entries
+    from pycrate_mobile.TS24501_IE import CAGInfoList, ExtCAGInfoList
+    o = CAGInfoList()
+    o.from_bytes(unhexlify('0800f110010000000a'))
+    assert( o.decode() == [{'PLMN': '00101', 'CAGOnly': 1, 'CAGIDList': [10]}] )
+    assert( o.to_bytes() == unhexlify('0800f110010000000a') )
+    for buf, val, addinfo in (
+            ('000800f110010000000a', [{'PLMN': '00101', 'CAGOnly': 1, 'CAGIDList': [10]}], b''),
+            ('000e00f1100d0004000000010002abcd', [{'PLMN': '00101', 'CAGOnly': 1, 'CAGIDList': [1]}], b'\x00\x02\xab\xcd')):
+        o = ExtCAGInfoList()
+        o.from_bytes(unhexlify(buf))
+        assert( o.decode() == val )
+        assert( o[0]['CAGIDAddInfoList'].get_val() == addinfo )
+        assert( o.to_bytes() == unhexlify(buf) )
+    # TS 24.501, table 9.11.3.86.1: superfluous octets at the end of the entry
+    # contents are ignored, the next entry starts after them
+    buf = '000c00f110050004000000aaffff' + '000400f12000'
+    o = ExtCAGInfoList()
+    o.from_bytes(unhexlify(buf))
+    assert( o.decode() == [{'PLMN': '00101', 'CAGOnly': 1, 'CAGIDList': [0xaa]},
+                           {'PLMN': '00102', 'CAGOnly': 0, 'CAGIDList': []}] )
+    assert( o.to_bytes() == unhexlify(buf) )
+
+
+def test_5gsid_suci_sba():
+    # TS 29.503 annex C SBA representation of SUCI, and NAI SUCI values
+    from pycrate_mobile.TS24501_IE import FGSIDSUPI
+    outp = 32*'11' + 'aabbcc' + 8*'22'
+    o = FGSIDSUPI()
+    o.from_sba('0-001-01-0-1-3-' + outp)
+    assert( o.to_sba() == 'suci-0-001-01-0-1-3-' + outp )
+    assert( o.to_bytes() == unhexlify('0100f110f0ff0103' + outp) )
+    o = FGSIDSUPI()
+    o.from_sba('suci-0-001-01-0-0-0-0123')
+    assert( o.to_sba() == 'suci-0-001-01-0-0-0-0123' )
+    assert( o.to_bytes() == unhexlify('0100f110f0ff00001032') )
+    # TS 23.003, 28.2: a 2-digit MNC is prefixed with a zero in the realm only,
+    # it keeps its 0xF filler in the PLMN identity (TS 24.008, 10.5.1.3)
+    nai = 'type0.rid0.schid0.userid0123@5gc.mnc001.mcc001.3gppnetwork.org'
+    assert( o.to_nai() == nai )
+    o = FGSIDSUPI()
+    o.from_nai(nai)
+    assert( o.to_bytes() == unhexlify('0100f110f0ff00001032') )
+    o.from_nai(nai, mnc_len=3)
+    assert( o.to_bytes() == unhexlify('01001100f0ff00001032') )
+    assert( o.to_nai() == nai )
+    # MCC 208 / MNC 69: PLMN identity 02 f8 96
+    buf = unhexlify('0102f8962143000021436587')
+    o = FGSID()
+    o.from_bytes(buf)
+    typ, dec = o.decode()
+    assert( dec == 'type0.rid1234.schid0.userid12345678@5gc.mnc069.mcc208.3gppnetwork.org' )
+    o = FGSID()
+    o.encode(typ, dec)
+    assert( o.to_bytes() == buf )
+    # MCC 310 / MNC 012, listed with 3 digits in MNC_dict: PLMN identity 13 20 10
+    buf = unhexlify('01132010f0ff00001032')
+    o = FGSID()
+    o.from_bytes(buf)
+    typ, dec = o.decode()
+    assert( dec == 'type0.rid0.schid0.userid0123@5gc.mnc012.mcc310.3gppnetwork.org' )
+    o = FGSID()
+    o.encode(typ, dec)
+    assert( o.to_bytes() == buf )
+    o = FGSIDSUPI()
+    o.from_nai('type1.rid0.schid1.hnkey0.ecckey%s.cipaabbcc.mac%s@example.org'
+               % (32*'11', 8*'22'))
+    nai = o['Value'].get_alt()
+    assert( nai.to_sba() == 'suci-1-example.org-0-1-0-' + outp )
+    val = nai.get_val_d()
+    nai.set_val(val)
+    assert( nai.get_val_d() == val )
+
+
 def test_perf_mobile():
     
     print('[+] NAS MO decoding and re-encoding')

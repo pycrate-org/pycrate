@@ -3,13 +3,13 @@
 # -*- coding: UTF-8 -*-
 #/**
 # * Sigtran test utility
-# * Script to test pycrate decoding/re-encoding for BER / Sigtran
-# * Script is using tshark json pipe input which was generated from real pcap
+# * Test of pycrate decoding / re-encoding for BER / Sigtran
+# * The test is using tshark json pipe input which was generated from real pcap
 # *
 # * Usage:
 # * Use any sigtran or ss7 pcap (trace.pcap)
 # * ./tshark -T ek -x -j tcap -r trace.pcap > trace.json
-# * python test_tcapmap.py
+# * python test_tcapmap.py [trace.json]
 # *
 # * Copyright 2017 Martin Kacer, H21 lab
 # *
@@ -43,86 +43,108 @@
 #*/
 
 import sys
-import time
-import random
-import traceback
-import binascii
+import os
+import re
+from binascii import hexlify, unhexlify
+
 from pycrate_asn1dir import TCAP_MAP
 
-# Global options to control the script behavior
-option_print_verbose = True       # print verbose decoding output
-option_fuzzing_messages = False    # fuzz messages before pycrate decoding
-option_reencode = True             # re-encode into hex and compare with the hex input
+
+TCAPMAP_CAPTURES = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'res', 'tcapmap_pcapr.json')
+
+# The captures of test/res/tcapmap_pcapr.json are numbered in their order of
+# appearance, identical captures being counted once.
 #
+# Captures which the TCAP_MAP module is not expected to decode.
+TCAPMAP_NOT_DECODED = {
+    # not a BER encoding: tag 0xb3 then a length prefix 0xdd announcing 93
+    # length octets, within 38 octets
+    4  : 'not BER',
+    6  : 'not BER',
+    8  : 'not BER',
+    }
+
+# Captures which are decoded but not expected to be re-encoded to the same
+# bytes: they must be decoded, and their re-encoding must be decoded to the
+# same value.
+TCAPMAP_NOT_REENCODED = {
+    # indefinite length form (X.690, 8.1.3.6) for the component portion or for
+    # some of the parameters, re-encoded in the definite form
+    0  : 'indefinite length',
+    2  : 'indefinite length',
+    10 : 'indefinite length',
+    12 : 'indefinite length',
+    14 : 'indefinite length',
+    36 : 'indefinite length',
+    38 : 'indefinite length',
+    # updateGprsLocation argument and insertSubscriberData result with an
+    # offeredCamel4CSIs BIT STRING of 0 bit, whereas OfferedCamel4CSIs is
+    # BIT STRING { ... } (SIZE (7..16)): the trailing 0 bits, which the sender
+    # removed, are restored up to 7 bits when decoding, and are re-encoded
+    13 : 'named bits BIT STRING shorter than its size constraint',
+    15 : 'named bits BIT STRING shorter than its size constraint',
+    }
 
 
-with open('res/tcapmap_pcapr.json') as f:
-    lines = f.readlines()
-    for s in lines:
+def read_captures(path, key):
+    """returns the list of distinct hex strings for `key' in the tshark json
+    output at `path', in their order of appearance
+    """
+    with open(path) as fd:
+        caps = re.findall('"%s": "([0-9a-fA-F]*)"' % key, fd.read())
+    return [cap for i, cap in enumerate(caps) if cap and cap not in caps[:i]]
 
-        i = s.find('"tcap_raw": "')
-        ln = len('"tcap_raw": "')
-        if (i > 0):
-            #print(s[i:])
-            subs = s[i+ln:]
-            l = subs.find('"')
-            tcap_hex = subs[0:l]
-            
-            if (option_print_verbose):
-                print("HEX  IN: " +  tcap_hex)
-            
-            # fuzzing of messages
-            if (option_fuzzing_messages):
-                for i in range (0, 1):
-                    if tcap_hex != '':
-                        tcap_hex_f = tcap_hex
-                        position = int(random.randint(0, len(tcap_hex_f))/2)
-                        position = position * 2
-                        tcap_hex_f = tcap_hex_f[:position] + format(random.randint(0, 255), '02x') + tcap_hex_f[position + 2:]
-                        tcap_hex = tcap_hex_f
-                    
-                    if (option_print_verbose):
-                        print("FUZZ IN: " + tcap_hex)
-            
+
+def test_tcapmap(path=TCAPMAP_CAPTURES, verbose=False):
+    # every capture must be decoded and re-encoded to the same bytes, except
+    # the ones listed in TCAPMAP_NOT_DECODED and TCAPMAP_NOT_REENCODED
+    pdu  = TCAP_MAP.TCAP_MAP_Messages.TCAP_MAP_Message
+    caps = read_captures(path, 'tcap_raw')
+    if path == TCAPMAP_CAPTURES:
+        assert( len(caps) == 43 )
+        not_dec, not_reenc = TCAPMAP_NOT_DECODED, TCAPMAP_NOT_REENCODED
+    else:
+        not_dec, not_reenc = {}, {}
+    fail = []
+    for i, cap in enumerate(caps):
+        buf = unhexlify(cap)
+        if i in not_dec:
+            # a capture which gets decoded has to be removed from the list
             try:
-                # decode using pycrate
-                tcap = TCAP_MAP.TCAP_MAP_Messages.TCAP_MAP_Message
-                tcap.from_ber(binascii.unhexlify(tcap_hex))
-                
-                tcap_decoded = tcap.get_val()
-                # verbose output
-                if (option_print_verbose):
-                    print(tcap_decoded)
-                    print(tcap.to_asn1())
-                # 
-                
-                # re-encode using pycrate
-                if (option_reencode == True):
-                    tcap.set_val(tcap_decoded)
-                    tcap_hex_out = str(binascii.hexlify(tcap.to_ber()))
-                    if (option_print_verbose):
-                        print("HEX OUT:" + tcap_hex_out)
-                    
-                    # decode again and try to check diff
-                    tcap_reencoded = TCAP_MAP.TCAP_MAP_Messages.TCAP_MAP_Message
-                    tcap_reencoded.from_ber(binascii.unhexlify(tcap_hex))
-                    tcap_decoded = str(tcap.get_val())
-                    tcap_reencoded_decoded = str(tcap.get_val())
-                    if (tcap_decoded != tcap_reencoded_decoded):
-                        print("!!!!!!! Re-encoding error begin !!!!!!!")
-                        print("ENCODED  IN: " + tcap_hex)
-                        print("RE-RENCODED: " + tcap_hex_out)
-                        print(tcap_decoded)
-                        print(tcap_reencoded_decoded)
-                        print("!!!!!!! Re-encoding error end !!!!!!!")
-                    #
-                                                    
-                #
-                
-            except Exception as err:
-                print("!!!!!!! Exception begin !!!!!!!")
-                print(err)
-                traceback.print_exc()
-                print("!!!!!!! Exception end !!!!!!!")
-            
+                pdu.from_ber(buf)
+            except Exception:
+                pass
+            else:
+                fail.append('capture %i, %s: decoded, whereas listed in '
+                            'TCAPMAP_NOT_DECODED' % (i, cap))
+            continue
+        try:
+            pdu.from_ber(buf)
+            val = pdu.get_val()
+            if verbose:
+                print(pdu.to_asn1())
+            pdu.set_val(val)
+            ret = pdu.to_ber()
+            if i in not_reenc:
+                pdu.from_ber(ret)
+                if pdu.get_val() != val:
+                    fail.append('capture %i, %s: re-encoded to another value'  % (i, cap))
+                elif ret == buf:
+                    # to be removed from the list
+                    fail.append('capture %i, %s: re-encoded to the same bytes, whereas '
+                                'listed in TCAPMAP_NOT_REENCODED' % (i, cap))
+                continue
+        except Exception as err:
+            fail.append('capture %i, %s: %r' % (i, cap, err))
+        else:
+            if ret != buf:
+                fail.append('capture %i, %s: re-encoded to %s'
+                            % (i, cap, hexlify(ret).decode()))
+    assert( not fail ), '\n'.join(fail)
 
+
+if __name__ == '__main__':
+    if len(sys.argv) > 1:
+        test_tcapmap(sys.argv[1], verbose=True)
+    else:
+        test_tcapmap(verbose=True)

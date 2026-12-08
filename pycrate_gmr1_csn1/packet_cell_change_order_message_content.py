@@ -43,6 +43,9 @@ from pycrate_gmr1_csn1.padding_bits import padding_bits
 
 from pycrate_csn1.csnobj import *
 
+# p() and q() are defined in tables 11.2.9b.2.a and 11.2.9b.2.b of TS 44.060
+from pycrate_csn1dir.psi3_quater_message_content import trans_p, trans_q
+
 gmr_target_cell_struct = CSN1List(name='gmr_target_cell_struct', list=[
   CSN1Bit(name='arfcn', bit=11),
   CSN1Bit(name='bcch_tn', bit=5),
@@ -62,14 +65,16 @@ repeated_utran_fdd_neighbour_cells_struct = CSN1List(name='repeated_utran_fdd_ne
   CSN1Bit(name='fdd_arfcn', bit=14),
   CSN1Bit(name='fdd_indic0'),
   CSN1Bit(name='nr_of_fdd_cells', bit=5),
-  CSN1Bit(name='fdd_cell_information_field', bit=('# unprocessed: (p(NR_OF_FDD_CELLS))', lambda: 0))])
+  #CSN1Bit(name='fdd_cell_information_field', bit=('# unprocessed: (p(NR_OF_FDD_CELLS))', lambda: 0))])
+  CSN1Bit(name='fdd_cell_information_field', bit=([3], trans_p))])
 
 repeated_utran_tdd_neighbour_cells_struct = CSN1List(name='repeated_utran_tdd_neighbour_cells_struct', list=[
   CSN1Val(name='', val='0'),
   CSN1Bit(name='tdd_arfcn', bit=14),
   CSN1Bit(name='tdd_indic0'),
   CSN1Bit(name='nr_of_tdd_cells', bit=5),
-  CSN1Bit(name='tdd_cell_information_field', bit=('# unprocessed: (q(NR_OF_TDD_CELLS))', lambda: 0))])
+  #CSN1Bit(name='tdd_cell_information_field', bit=('# unprocessed: (q(NR_OF_TDD_CELLS))', lambda: 0))])
+  CSN1Bit(name='tdd_cell_information_field', bit=([3], trans_q))])
 
 packet_cell_change_order_message_content = CSN1List(name='packet_cell_change_order_message_content', list=[
   CSN1Alt(alt={

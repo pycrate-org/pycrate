@@ -43,6 +43,25 @@ from .codecs  import _with_json
 # CHOICE
 #------------------------------------------------------------------------------#
 
+def _is_val_def(Comp, val):
+    """returns True if val is the DEFAULT value of Comp, SET OF values being
+    unordered (X.680 3.8.73)
+    """
+    if val == Comp._def:
+        return True
+    elif Comp.TYPE == TYPE_SET_OF and isinstance(val, list) \
+    and isinstance(Comp._def, list) and len(val) == len(Comp._def):
+        rest = list(Comp._def)
+        for v in val:
+            if v in rest:
+                rest.remove(v)
+            else:
+                return False
+        return True
+    else:
+        return False
+
+
 class CHOICE(ASN1Obj):
     __doc__ = """
 ASN.1 constructed type CHOICE object
@@ -131,6 +150,13 @@ Specific attributes:
     # conversion between internal value and ASN.1 PER encoding
     ###
     
+    def _per_root(self):
+        # root alternatives in the order of their PER index (X.691 23.2)
+        if ASN1CodecPER.CHOICE_IDX_TEXTUAL:
+            return self._root
+        else:
+            return self._root_canon
+    
     def _from_per_ws(self, char):
         GEN = []
         if self._ext is not None:
@@ -184,7 +210,7 @@ Specific attributes:
             ind, _gen = ASN1CodecPER.decode_intconst_ws(char, self._const_ind, name='I')
             GEN.extend(_gen)
         try:
-            ident = self._root[ind]
+            ident = self._per_root()[ind]
         except IndexError:
             raise(ASN1PERDecodeErr('{0}: invalid CHOICE index, {1!r}'.format(self.fullname(), ind)))
         Cho = self._cont[ident]
@@ -240,7 +266,7 @@ Specific attributes:
             # index decoded as a constrained integer
             ind = ASN1CodecPER.decode_intconst(char, self._const_ind)
         try:
-            ident = self._root[ind]
+            ident = self._per_root()[ind]
         except IndexError:
             raise(ASN1PERDecodeErr('{0}: invalid CHOICE index, {1!r}'.format(self.fullname(), ind)))
         Cho = self._cont[ident]
@@ -261,7 +287,7 @@ Specific attributes:
                 GEN.append( Uint('E', val=0, bl=1) )
                 if ASN1CodecPER.ALIGNED:
                     ASN1CodecPER._off[-1] += 1
-                ind = self._root.index(self._val[0])
+                ind = self._per_root().index(self._val[0])
             else:
                 # extended choice index
                 GEN.append( Uint('E', val=1, bl=1) )
@@ -299,7 +325,7 @@ Specific attributes:
                 self._struct = Envelope(self._name, GEN=tuple(GEN))
                 return self._struct
         else:
-            ind = self._root.index(self._val[0])
+            ind = self._per_root().index(self._val[0])
         # choice index in the root part
         if len(self._root) > 1:
             # choice index encoded as a constrained integer
@@ -323,7 +349,7 @@ Specific attributes:
                 GEN.append( (T_UINT, 0, 1) )
                 if ASN1CodecPER.ALIGNED:
                     ASN1CodecPER._off[-1] += 1
-                ind = self._root.index(self._val[0])
+                ind = self._per_root().index(self._val[0])
             else:
                 # extended choice index
                 GEN.append( (T_UINT, 1, 1) )
@@ -357,7 +383,7 @@ Specific attributes:
                 GEN.extend( ASN1CodecPER.encode_unconst_buf(buf) )
                 return GEN
         else:
-            ind = self._root.index(self._val[0])
+            ind = self._per_root().index(self._val[0])
         # choice index in the root part
         if len(self._root) > 1:
             # choice index encoded as a constrained integer
@@ -381,7 +407,13 @@ Specific attributes:
         if not isinstance(tlv, list):
             raise(ASN1BERDecodeErr('{0}: invalid CHOICE primitive structure'\
                   .format(self.fullname())))
-        # select the inner encoding
+        # select the inner encoding, a single TLV with a potential EOC marker
+        n = len(tlv)
+        if n > 1 and tlv[-1][1:4] == [0, 0, 0] and tlv[-1][5] == 0:
+            n -= 1
+        if n != 1:
+            raise(ASN1BERDecodeErr('{0}: invalid number of TLV within CHOICE, {1}'\
+                  .format(self.fullname(), n)))
         tlv = tlv[0]
         Tag, cl, pc, tval, Len, lval = tlv[0:6]
         if (cl, tval) not in self._cont_tags:
@@ -449,7 +481,13 @@ Specific attributes:
         if not isinstance(tlv, list):
             raise(ASN1BERDecodeErr('{0}: invalid CHOICE primitive structure'\
                   .format(self.fullname())))
-        # select the inner encoding
+        # select the inner encoding, a single TLV with a potential EOC marker
+        n = len(tlv)
+        if n > 1 and tlv[-1][0:4] == [0, 0, 0, 0]:
+            n -= 1
+        if n != 1:
+            raise(ASN1BERDecodeErr('{0}: invalid number of TLV within CHOICE, {1}'\
+                  .format(self.fullname(), n)))
         tlv = tlv[0]
         cl, pc, tval, lval = tlv[0:4]
         if (cl, tval) not in self._cont_tags:
@@ -486,7 +524,7 @@ Specific attributes:
                 val = Cho[-1]._val
                 # restore parents and set value
                 for i in range(len(_par)):
-                    Cho[i] = _par[i]
+                    Cho[i]._parent = _par[i]
                 for ident in reversed(path[1:]):
                     val = (ident, val)
                 self._val = (path[0], val)
@@ -708,9 +746,8 @@ Specific attributes:
                 ident = "_ext_{0}{1}{2}".format(tag_class, 0, tag)
                 val_bytes, val_struct = ASN1CodecOER.decode_open_type_ws(char)
                 _gen.append(val_struct)
-                val = val_struct.get_val()
                 self._struct = Envelope(self._name, GEN=tuple(_gen))
-                self._val = (ident, val)
+                self._val = (ident, val_bytes)
             else:
                 raise(ASN1OERDecodeErr('CHOICE._from_oer_ws: %s, unknown extension tag %r' \
                       % (self.fullname(), (tag_class, tag))))
@@ -719,19 +756,143 @@ Specific attributes:
 # SEQUENCE and SET
 #------------------------------------------------------------------------------#
 
+def _norm_abstract_val(Obj, val):
+    """returns a normalized version of val, so that two values of Obj that are
+    the same abstract value compare equal
+    """
+    if Obj.TYPE == TYPE_REAL and isinstance(val, tuple) and len(val) == 3 \
+    and val[1] in (2, 10):
+        # REAL values of the same base and numerical value are the same
+        # abstract value (X.680 21.3)
+        m, b, e = val
+        if m == 0:
+            # plus zero is a single abstract value, whatever its base and
+            # exponent
+            return (0, 0, 0, 0)
+        if b == 10:
+            e2, e5 = e, e
+        else:
+            e2, e5 = e, 0
+        while m % 2 == 0:
+            m //= 2
+            e2 += 1
+        if b == 10:
+            while m % 5 == 0:
+                m //= 5
+                e5 += 1
+        return (m, b, e2, e5)
+    elif Obj.TYPE == TYPE_BIT_STR and Obj._cont:
+        # trailing 0 bits are not significant for a BIT STRING with named
+        # bits (X.680 22.7)
+        if isinstance(val, (set, list)):
+            try:
+                off = [Obj._cont[name] for name in val]
+            except Exception:
+                return val
+            if not off:
+                return (0, 0)
+            moff = max(off)
+            val = (sum([1<<(moff-i) for i in set(off)]), 1+moff)
+        if isinstance(val, tuple) and len(val) == 2 and isinstance(val[0], integer_types):
+            u, bl = val
+            while bl and not u & 1:
+                u >>= 1
+                bl -= 1
+            return (u, bl)
+    return val
+
+
+# composite types (X.691 3.7.5)
+_PER_COMPOSITE_TYPES = (TYPE_SET, TYPE_SET_OF, TYPE_SEQ, TYPE_SEQ_OF, TYPE_CHOICE,
+                        TYPE_EMB_PDV, TYPE_EXT, TYPE_CHAR_STR)
+
+
 class _CONSTRUCT(ASN1Obj):
     
     # this class implements the methods that are common to SEQ and SET
     
+    def _from_open_late(self, val, codec):
+        # OPEN components with a table constraint referencing a component
+        # following them (X.682 10.10) are left undecoded by their decoder:
+        # they are decoded here, once all components of self are decoded
+        # BER does not require this, as tags select the objects
+        for ident, Comp in self._cont.items():
+            if Comp.TYPE != TYPE_OPEN or ident not in val \
+            or not getattr(Comp, '_dec_late', False):
+                continue
+            Comp._dec_late = False
+            _par = Comp._parent
+            Comp._parent = self
+            obj_type, Obj = Comp._get_tab_obj()
+            if obj_type == CLASET_MULT:
+                Obj = Obj[0]
+            elif obj_type != CLASET_UNIQ:
+                Obj = None
+            raw = val[ident][1]
+            if Obj is None:
+                if codec == 'jer':
+                    Comp._from_jval_unk(raw)
+            else:
+                if codec == 'jer':
+                    Obj._from_jval(raw)
+                elif codec == 'oer':
+                    Obj.from_oer(raw)
+                elif ASN1CodecPER.ALIGNED:
+                    Obj.from_aper(raw)
+                else:
+                    Obj.from_uper(raw)
+                if Obj._typeref is not None:
+                    Comp._val = (Obj._typeref.called[1], Obj._val)
+                else:
+                    Comp._val = (Obj.TYPE, Obj._val)
+            Comp._parent = _par
+            val[ident] = Comp._val
+    
+    def _is_def_val(self, ident):
+        # check if the value of the component ident is its DEFAULT value
+        Comp = self._cont[ident]
+        if Comp._def is None:
+            return False
+        val, defval = self._val[ident], Comp._def
+        if _is_val_def(Comp, val):
+            return True
+        return _norm_abstract_val(Comp, val) == _norm_abstract_val(Comp, defval)
+    
+    def _per_omit_def(self, ident):
+        # check if the value of the component ident is not to be encoded in PER,
+        # being equal to its DEFAULT value: always in CANONICAL-PER, and only
+        # for simple types in BASIC-PER, composite types being encoded at the
+        # sender's option (X.691 19.5)
+        if not self._is_def_val(ident):
+            return False
+        elif ASN1CodecPER.CANONICAL:
+            return True
+        else:
+            return not ASN1CodecPER.ENC_DEF_SIMPLE and \
+                   self._cont[ident].TYPE not in _PER_COMPOSITE_TYPES
+    
     def _safechk_val(self, val, rec=True):
         if not isinstance(val, dict):
             raise(ASN1ObjErr('{0}: invalid value, {1!r}'.format(self.fullname(), val)))
-        for k in val:
-            if k in self._cont:
-                if rec:
-                    self._cont[k]._safechk_val(val[k])
-            elif not re.match('_ext_[0-9]{1,}', k) or not isinstance(val[k], bytes_types):
-                raise(ASN1ObjErr('{0}: invalid value, {1!r}'.format(self.fullname(), val)))
+        # all component values are set before checking them, as the object
+        # of an open type is selected through the value of a sibling component
+        # with a recursive type, a component can be the object holding the
+        # value of an enclosing level, which must hence be restored
+        comps = [(k, self._cont[k]) for k in val if k in self._cont] if rec else []
+        _vals = [Comp._val for (k, Comp) in comps]
+        for (k, Comp) in comps:
+            Comp._val = val[k]
+        try:
+            for k in val:
+                if k in self._cont:
+                    if rec:
+                        self._cont[k]._val = val[k]
+                        self._cont[k]._safechk_val(val[k])
+                elif not re.match('_ext_[0-9]{1,}', k) or not isinstance(val[k], bytes_types):
+                    raise(ASN1ObjErr('{0}: invalid value, {1!r}'.format(self.fullname(), val)))
+        finally:
+            for (k, Comp), _val in zip(comps, _vals):
+                Comp._val = _val
         self._safechk_valcompl(val)
     
     def _safechk_valcompl(self, val):
@@ -748,7 +909,7 @@ class _CONSTRUCT(ASN1Obj):
                 if e in self._ext_ident:
                     grp_id = self._ext_ident[e]
                     for ident, grp_comp in self._ext_group_obj[grp_id]._cont.items():
-                        if not grp_comp._opt:
+                        if not grp_comp._opt and grp_comp._def is None:
                             if ident not in ext:
                                 raise(ASN1ObjErr('{0}: missing extended value for group {1}, {2!r}'\
                                       .format(self.fullname(), grp_id, val)))
@@ -756,10 +917,21 @@ class _CONSTRUCT(ASN1Obj):
                                 ext.remove(ident)
     
     def _safechk_bnd(self, val):
-        for (name, Obj) in self._cont.items():
-            if name in val:
+        # with a recursive type, Obj can be the object holding the value
+        # of an enclosing level, which must hence be restored
+        # all component values are set before checking them, as a table
+        # constraint may refer to a sibling component
+        comps = [(name, Obj) for (name, Obj) in self._cont.items() if name in val]
+        _vals = [Obj._val for (name, Obj) in comps]
+        for (name, Obj) in comps:
+            Obj._val = val[name]
+        try:
+            for (name, Obj) in comps:
                 Obj._val = val[name]
                 Obj._safechk_bnd(Obj._val)
+        finally:
+            for (name, Obj), _val in zip(comps, _vals):
+                Obj._val = _val
     
     ###
     # conversion between internal value and ASN.1 syntax
@@ -847,19 +1019,21 @@ class _CONSTRUCT(ASN1Obj):
             big._from_char(char)
             GEN.append(big)
             if big():
-                # not so small value (>= 64)
+                # not so small value (> 64), encoded as a length determinant
+                # (X.691 11.9.3.4)
                 if ASN1CodecPER.ALIGNED:
                     ASN1CodecPER._off[-1] += 1
-                ldet, _gen = ASN1CodecPER.decode_intunconst_ws(char, 0, name='C')
+                    if ASN1CodecPER._off[-1] % 8:
+                        GEN.extend( ASN1CodecPER.decode_pad_ws(char) )
+                ldet, _gen = ASN1CodecPER.decode_count_ws(char)
                 GEN.extend(_gen)
             else:
                 nsv = Uint('C', bl=6)
                 nsv._from_char(char)
-                ldet = nsv()
+                ldet = 1 + nsv()
                 GEN.append(nsv)
                 if ASN1CodecPER.ALIGNED:
                     ASN1CodecPER._off[-1] += 7
-            ldet += 1
             # bitmap preambule
             B = Uint('B', bl=ldet, rep=REPR_BIN)
             B._from_char(char)
@@ -896,6 +1070,7 @@ class _CONSTRUCT(ASN1Obj):
                         val['_ext_%r' % i] = buf
                     GEN.extend(_gen)
         #
+        self._from_open_late(val, 'per')
         self._val    = val
         self._struct = Envelope(self._name, GEN=tuple(GEN))
         return
@@ -950,10 +1125,13 @@ class _CONSTRUCT(ASN1Obj):
             # bitmap length is encoded with a normally small value
             big = char.get_uint(1)
             if big:
-                # not so small value (>= 64)
+                # not so small value (> 64), encoded as a length determinant
+                # (X.691 11.9.3.4)
                 if ASN1CodecPER.ALIGNED:
                     ASN1CodecPER._off[-1] += 1
-                ldet = 1 + ASN1CodecPER.decode_intunconst(char, 0)
+                    if ASN1CodecPER._off[-1] % 8:
+                        ASN1CodecPER.decode_pad(char)
+                ldet = ASN1CodecPER.decode_count(char)
             else:
                 ldet = 1 + char.get_uint(6)
                 if ASN1CodecPER.ALIGNED:
@@ -987,6 +1165,7 @@ class _CONSTRUCT(ASN1Obj):
                         # unknown extension
                         val['_ext_%r' % i] = ASN1CodecPER.decode_unconst_open(char)
         #
+        self._from_open_late(val, 'per')
         self._val = val
         return
     
@@ -1001,7 +1180,10 @@ class _CONSTRUCT(ASN1Obj):
         if self._ext is not None:
             # check if some extended components are provided
             for k in self._val:
-                if k in self._ext or k[:5] == '_ext_':
+                # an extension addition, or a component of an extension
+                # addition group, equal to its DEFAULT value and hence not
+                # encoded, does not make the value extended (X.691 19.5, 19.9)
+                if k[:5] == '_ext_' or (k in self._ext and not self._per_omit_def(k)):
                     extended = True
                     break
             if extended:
@@ -1017,12 +1199,12 @@ class _CONSTRUCT(ASN1Obj):
             for i in range(opt_len):
                 ident = self._root_opt[i]
                 if ident in self._val:
-                    if ASN1CodecPER.CANONICAL and self._val[ident] == self._cont[ident]._def:
+                    if self._per_omit_def(ident):
                         # the value provided equals the default one
                         # hence will not be encoded
                         logger.info('_CONSTRUCT._to_per_ws: %s.%s, removing value equal to the default one' % (
                                     self.fullname(), ident))
-                        del self._val[ident]
+                        self._omit_val_comp(ident)
                     else:
                         # component present in the encoding
                         Bv += 1<<(opt_len-1-i)
@@ -1058,25 +1240,23 @@ class _CONSTRUCT(ASN1Obj):
                     # group of extension
                     grp_val, gid = {}, None
                     for ident_inner in ident:
-                        if ident_inner in self._val:
+                        # a group whose components are all missing, including
+                        # those equal to their DEFAULT value and not encoded,
+                        # is a missing extension addition (X.691 19.9)
+                        if ident_inner in self._val and not self._per_omit_def(ident_inner):
                             grp_val[ident_inner] = self._val[ident_inner]
                             if gid is None:
                                 gid = self._ext_ident[ident_inner]
                     if grp_val:
                         # group present in the encoding
-                        Comp = self._ext_group_obj[gid]
-                        Comp._val = grp_val
-                        _gen_ext.extend( ASN1CodecPER.encode_unconst_open_ws(Comp) )
+                        _gen_ext.append( (self._ext_group_obj[gid], grp_val) )
                         Bm.append(cnt)
                 else:
-                    if ident in self._val:
+                    # an extension addition equal to its
+                    # DEFAULT value is not encoded either (X.691 19.5)
+                    if ident in self._val and not self._per_omit_def(ident):
                         # single extension present in the encoding
-                        Comp = self._cont[ident]
-                        _par = Comp._parent
-                        Comp._parent = self
-                        Comp._val = self._val[ident]
-                        _gen_ext.extend( ASN1CodecPER.encode_unconst_open_ws(Comp) )
-                        Comp._parent = _par
+                        _gen_ext.append( (self._cont[ident], self._val[ident]) )
                         Bm.append(cnt)
                 cnt += 1
             #
@@ -1086,9 +1266,10 @@ class _CONSTRUCT(ASN1Obj):
                 # sort by index set to the ident
                 unk_idents.sort(key=lambda x:int(x[5:]))
                 for ident in unk_idents:
-                    ind = int(ident[5:])
+                    # unknown extensions are indexed from 0, Bm from 1
+                    ind = 1 + int(ident[5:])
                     if ind >= cnt and ind not in Bm:
-                        _gen_ext.extend( ASN1CodecPER.encode_unconst_buf_ws(self._val[ident]) )
+                        _gen_ext.append( (None, self._val[ident]) )
                         Bm.append(ind)
                     else:
                         logger.warning('_CONSTRUCT._to_per_ws: %s.%s, invalid unknown extension index' % (
@@ -1103,11 +1284,14 @@ class _CONSTRUCT(ASN1Obj):
             if len(self._ext_nest) > ldet:
                 ldet = len(self._ext_nest)
             if ldet > 64:
-                # not so small value
+                # not so small value, encoded as a length determinant
+                # (X.691 11.9.3.4)
                 GEN.append( Uint('big', val=1, bl=1) )
                 if ASN1CodecPER.ALIGNED:
                     ASN1CodecPER._off[-1] += 1
-                GEN.extend( ASN1CodecPER.encode_intunconst_ws(ldet-1, 0, name='C') )
+                    if ASN1CodecPER._off[-1] % 8:
+                        GEN.extend( ASN1CodecPER.encode_pad_ws() )
+                GEN.extend( ASN1CodecPER.encode_count_ws(ldet) )
             else:
                 GEN.extend( (Uint('big', val=0, bl=1), Uint('C', val=ldet-1, bl=6)) )
                 if ASN1CodecPER.ALIGNED:
@@ -1119,8 +1303,17 @@ class _CONSTRUCT(ASN1Obj):
                 if ASN1CodecPER._off[-1] % 8:
                     # realignment
                     GEN.extend( ASN1CodecPER.encode_pad_ws() )
-            # finally concat with all encoded extensions
-            GEN.extend(_gen_ext)
+            # finally encode all extensions, as open types following the bitmap
+            # (they must be encoded now, as their alignment depends on it)
+            for Comp, val in _gen_ext:
+                if Comp is None:
+                    GEN.extend( ASN1CodecPER.encode_unconst_buf_ws(val) )
+                else:
+                    _par = Comp._parent
+                    Comp._parent = self
+                    Comp._val = val
+                    GEN.extend( ASN1CodecPER.encode_unconst_open_ws(Comp) )
+                    Comp._parent = _par
         #
         self._struct = Envelope(self._name, GEN=tuple(GEN))
         return self._struct
@@ -1135,7 +1328,10 @@ class _CONSTRUCT(ASN1Obj):
         if self._ext is not None:
             # check if some extended components are provided
             for k in self._val:
-                if k in self._ext or k[:5] == '_ext_':
+                # an extension addition, or a component of an extension
+                # addition group, equal to its DEFAULT value and hence not
+                # encoded, does not make the value extended (X.691 19.5, 19.9)
+                if k[:5] == '_ext_' or (k in self._ext and not self._per_omit_def(k)):
                     extended = True
                     break
             if extended:
@@ -1151,12 +1347,12 @@ class _CONSTRUCT(ASN1Obj):
             for i in range(opt_len):
                 ident = self._root_opt[i]
                 if ident in self._val:
-                    if ASN1CodecPER.CANONICAL and self._val[ident] == self._cont[ident]._def:
+                    if self._per_omit_def(ident):
                         # the value provided equals the default one
                         # hence will not be encoded
                         logger.info('_CONSTRUCT._to_per: %s.%s, removing value equal to the default one' % (
                                     self.fullname(), ident))
-                        del self._val[ident]
+                        self._omit_val_comp(ident)
                     else:
                         # component present in the encoding
                         Bv += 1<<(opt_len-1-i)
@@ -1192,25 +1388,23 @@ class _CONSTRUCT(ASN1Obj):
                     # group of extension
                     grp_val, gid = {}, None
                     for ident_inner in ident:
-                        if ident_inner in self._val:
+                        # a group whose components are all missing, including
+                        # those equal to their DEFAULT value and not encoded,
+                        # is a missing extension addition (X.691 19.9)
+                        if ident_inner in self._val and not self._per_omit_def(ident_inner):
                             grp_val[ident_inner] = self._val[ident_inner]
                             if gid is None:
                                 gid = self._ext_ident[ident_inner]
                     if grp_val:
                         # group present in the encoding
-                        Comp = self._ext_group_obj[gid]
-                        Comp._val = grp_val
-                        _gen_ext.extend( ASN1CodecPER.encode_unconst_open(Comp) )
+                        _gen_ext.append( (self._ext_group_obj[gid], grp_val) )
                         Bm.append(cnt)
                 else:
-                    if ident in self._val:
+                    # an extension addition equal to its
+                    # DEFAULT value is not encoded either (X.691 19.5)
+                    if ident in self._val and not self._per_omit_def(ident):
                         # single extension
-                        Comp = self._cont[ident]
-                        _par = Comp._parent
-                        Comp._parent = self
-                        Comp._val = self._val[ident]
-                        _gen_ext.extend( ASN1CodecPER.encode_unconst_open(Comp) )
-                        Comp._parent = _par
+                        _gen_ext.append( (self._cont[ident], self._val[ident]) )
                         Bm.append(cnt)
                 cnt += 1
             #
@@ -1220,9 +1414,10 @@ class _CONSTRUCT(ASN1Obj):
                 # sort by index set to the ident
                 unk_idents.sort(key=lambda x:int(x[5:]))
                 for ident in unk_idents:
-                    ind = int(ident[5:])
+                    # unknown extensions are indexed from 0, Bm from 1
+                    ind = 1 + int(ident[5:])
                     if ind >= cnt and ind not in Bm:
-                        _gen_ext.extend( ASN1CodecPER.encode_unconst_buf(self._val[ident]) )
+                        _gen_ext.append( (None, self._val[ident]) )
                         Bm.append(ind)
                     else:
                         logger.warning('_CONSTRUCT._to_per: %s.%s, invalid unknown extension index' % (
@@ -1236,11 +1431,14 @@ class _CONSTRUCT(ASN1Obj):
             if len(self._ext_nest) > ldet:
                 ldet = len(self._ext_nest)
             if ldet > 64:
-                # not so small value
+                # not so small value, encoded as a length determinant
+                # (X.691 11.9.3.4)
                 GEN.append( (T_UINT, 1, 1) )
                 if ASN1CodecPER.ALIGNED:
                     ASN1CodecPER._off[-1] += 1
-                GEN.extend( ASN1CodecPER.encode_intunconst(ldet-1, 0) )
+                    if ASN1CodecPER._off[-1] % 8:
+                        GEN.extend( ASN1CodecPER.encode_pad() )
+                GEN.extend( ASN1CodecPER.encode_count(ldet) )
             else:
                 GEN.append( (T_UINT, ldet-1, 7) )
                 if ASN1CodecPER.ALIGNED:
@@ -1252,8 +1450,17 @@ class _CONSTRUCT(ASN1Obj):
                 if ASN1CodecPER._off[-1] % 8:
                     # realignment
                     GEN.extend( ASN1CodecPER.encode_pad() )
-            # finally concat with all encoded extensions
-            GEN.extend(_gen_ext)
+            # finally encode all extensions, as open types following the bitmap
+            # (they must be encoded now, as their alignment depends on it)
+            for Comp, val in _gen_ext:
+                if Comp is None:
+                    GEN.extend( ASN1CodecPER.encode_unconst_buf(val) )
+                else:
+                    _par = Comp._parent
+                    Comp._parent = self
+                    Comp._val = val
+                    GEN.extend( ASN1CodecPER.encode_unconst_open(Comp) )
+                    Comp._parent = _par
         #
         return GEN
     
@@ -1279,6 +1486,7 @@ class _CONSTRUCT(ASN1Obj):
             if val_cp:
                 for ident, comp_val in val_cp.items():
                     sval['_ext_%s' % ident] = comp_val
+            self._from_open_late(sval, 'jer')
             self._val = sval
             try:
                 self._safechk_val(sval, rec=False)
@@ -1309,6 +1517,16 @@ class _CONSTRUCT(ASN1Obj):
     # conversion between internal value and ASN.1 OER/COER encoding
     ###
     
+    def _omit_val_comp(self, ident):
+        # removes a component from the value being encoded, without modifying
+        # the value provided
+        self._val = {k: v for k, v in self._val.items() if k != ident}
+        # with a recursive type, the value is given back to the object from
+        # this stack after encoding an inner level (see _reentrant_encoder)
+        stack = self.__dict__.get('_val_stack')
+        if stack:
+            stack[-1] = self._val
+    
     def _to_oer(self):
         GEN = []
         if not self._cont and self._ext is None:
@@ -1335,12 +1553,12 @@ class _CONSTRUCT(ASN1Obj):
             for i in range(opt_len):
                 ident = self._root_opt[i]
                 if ident in self._val:
-                    if self._val[ident] == self._cont[ident]._def:
+                    if self._is_def_val(ident):
                         # the value provided equals the default one
                         # hence will not be encoded
                         logger.info('_CONSTRUCT._to_oer: %s.%s, removing value equal to the default one' % (
                                     self.fullname(), ident))
-                        del self._val[ident]
+                        self._omit_val_comp(ident)
                     else:
                         # component present in the encoding
                         Bv += 1<<(opt_len-1-i)
@@ -1406,7 +1624,8 @@ class _CONSTRUCT(ASN1Obj):
                 # sort by index set to the ident
                 unk_idents.sort(key=lambda x:int(x[5:]))
                 for ident in unk_idents:
-                    ind = int(ident[5:])
+                    # the index of an unknown extension starts at 0 when decoded
+                    ind = int(ident[5:]) + 1
                     if ind >= cnt and ind not in Bm:
                         _gen_ext.extend( ASN1CodecOER.encode_open_type(
                             self._val[ident]) )
@@ -1438,7 +1657,8 @@ class _CONSTRUCT(ASN1Obj):
         GEN = []
         if not self._cont and self._ext is None:
             # empty sequence
-            return GEN
+            self._struct = Envelope(self._name, GEN=())
+            return self._struct
         
         extended = False
         ext_bit = 0
@@ -1460,12 +1680,12 @@ class _CONSTRUCT(ASN1Obj):
             for i in range(opt_len):
                 ident = self._root_opt[i]
                 if ident in self._val:
-                    if self._val[ident] == self._cont[ident]._def:
+                    if self._is_def_val(ident):
                         # the value provided equals the default one
                         # hence will not be encoded
                         logger.info('_CONSTRUCT._to_oer: %s.%s, removing value equal to the default one' % (
                                     self.fullname(), ident))
-                        del self._val[ident]
+                        self._omit_val_comp(ident)
                     else:
                         # component present in the encoding
                         Bv += 1<<(opt_len-1-i)
@@ -1532,7 +1752,8 @@ class _CONSTRUCT(ASN1Obj):
                 # sort by index set to the ident
                 unk_idents.sort(key=lambda x:int(x[5:]))
                 for ident in unk_idents:
-                    ind = int(ident[5:])
+                    # the index of an unknown extension starts at 0 when decoded
+                    ind = int(ident[5:]) + 1
                     if ind >= cnt and ind not in Bm:
                         _gen_ext.append( ASN1CodecOER.encode_open_type_ws(
                             self._val[ident]) )
@@ -1647,6 +1868,7 @@ class _CONSTRUCT(ASN1Obj):
                     else:
                         # unknown extension
                         val['_ext_%r' % i] = ASN1CodecOER.decode_open_type(char)
+        self._from_open_late(val, 'oer')
         self._val = val
         return
     
@@ -1751,6 +1973,7 @@ class _CONSTRUCT(ASN1Obj):
                         val['_ext_%r' % i] = val_bytes
                         GEN.append(_struct)
         
+        self._from_open_late(val, 'oer')
         self._val    = val
         self._struct = Envelope(self._name, GEN=tuple(GEN))
         return
@@ -1909,6 +2132,31 @@ Specific attributes:
     # conversion between internal value and ASN.1 BER encoding
     ###
     
+    def _chk_ber_ext_first(self, tag):
+        # the first unknown extension can not have the tag of a component
+        # in the trailing series of OPTIONAL / DEFAULT ones (X.680 25.6, 52.7)
+        # the series ends with the first component not marked OPTIONAL or
+        # DEFAULT, whether it is a root component or an extension addition
+        # (X.680 25.6.1)
+        for Comp in reversed(list(self._cont.values())):
+            if not Comp._opt and Comp._def is None:
+                break
+            if (Comp._tagc and tag == Comp._tagc[0]) or \
+            (not Comp._tagc and Comp.TYPE == TYPE_CHOICE and tag in Comp._cont_tags):
+                raise(ASN1BERDecodeErr('{0}: invalid repeated or unordered component, {1}'\
+                      .format(self.fullname(), Comp._name)))
+    
+    def _is_ber_open_present(self, Comp):
+        # An untagged open type takes any tag: a TLV not matching the type
+        # selected by its table constraint (e.g. a PDU of another version
+        # of the protocol) still belongs to it when it can not be anything
+        # else, i.e. when the component is mandatory, or is the last one of
+        # a SEQUENCE which is not extensible.
+        # It is then decoded as an unknown value, see OPEN._decode_ber_cont().
+        return Comp.TYPE in (TYPE_OPEN, TYPE_ANY) and not Comp._tagc and \
+               (Comp._name in self._root_mand or \
+                (Comp._name == self._cont._index[-1] and self._ext is None))
+    
     def _decode_ber_cont_ws(self, char, tlv):
         # tlv: list of list of tag, length and value corresponding to the SEQUENCE
         if not isinstance(tlv, list):
@@ -1957,6 +2205,8 @@ Specific attributes:
                         if Comp._name in self._root_mand:
                             # component is mandatory, so we will still try to decode it
                             next = True
+                elif self._is_ber_open_present(Comp):
+                    next = True
             #
             if next:
                 # 3) decode the current component
@@ -1981,17 +2231,23 @@ Specific attributes:
             if mandcomp not in dec:
                 raise(ASN1BERDecodeErr('{0}: missing mandatory component, {1}'\
                       .format(self.fullname(), mandcomp)))
-        if eoc and ind < len(tlv)-1:
+        # number of TLV, without the potential ending EOC marker
+        tlv_num = len(tlv)
+        if tlv[-1][1:4] == [0, 0, 0] and tlv[-1][5] == 0:
+            tlv_num -= 1
+        if eoc and ind < tlv_num:
             raise(ASN1BERDecodeErr('{0}: invalid EOC marker in between TLV components'\
                   .format(self.fullname())))
         #
         # 4) decode unknown provided extensions
-        elif ind < len(tlv)-1 and self._ext is None:
+        elif ind < tlv_num and self._ext is None:
             raise(ASN1BERDecodeErr('{0}: invalid extension to be decoded, {1!r}'\
                   .format(self.fullname(), tlv[ind])))
-        while ind < len(tlv)-1:
+        elif ind < tlv_num:
+            self._chk_ber_ext_first((tlv[ind][1], tlv[ind][3]))
+        while ind < tlv_num:
             Tag, cl, pc, tval, Len, lval = tlv[ind][0:6]
-            if (cl, pc, tval, lval) == (0, 0, 0, 0) and ind < len(tlv)-1:
+            if (cl, pc, tval, lval) == (0, 0, 0, 0):
                 raise(ASN1BERDecodeErr('{0}: invalid EOC marker in between TLV components'\
                       .format(self.fullname())))
             else:
@@ -2004,7 +2260,7 @@ Specific attributes:
                                          Buf('V', val=val, bl=8*len(val), rep=REPR_HEX))) )
                 elif lval >= 0:
                     # primitive object
-                    char._cur = tlv[ind][6][0]
+                    char._cur, char._len_bit = tlv[ind][6][0], tlv[ind][6][1]
                     Val = Buf('V', bl=8*lval, rep=REPR_HEX)
                     Val._from_char(char)
                     val = Val.to_bytes()
@@ -2065,6 +2321,8 @@ Specific attributes:
                         if Comp._name in self._root_mand:
                             # component is mandatory, so we will still try to decode it
                             next = True
+                elif self._is_ber_open_present(Comp):
+                    next = True
             #
             if next:
                 # 3) decode the current component
@@ -2088,17 +2346,23 @@ Specific attributes:
             if mandcomp not in dec:
                 raise(ASN1BERDecodeErr('{0}: missing mandatory component, {1}'\
                       .format(self.fullname(), mandcomp)))
-        if eoc and ind < len(tlv)-1:
+        # number of TLV, without the potential ending EOC marker
+        tlv_num = len(tlv)
+        if tlv[-1][0:4] == [0, 0, 0, 0]:
+            tlv_num -= 1
+        if eoc and ind < tlv_num:
             raise(ASN1BERDecodeErr('{0}: invalid EOC marker in between TLV components'\
                   .format(self.fullname())))
         #
         # 4) decode unknown provided extensions
-        if ind < len(tlv)-1 and self._ext is None:
+        if ind < tlv_num and self._ext is None:
             raise(ASN1BERDecodeErr('{0}: invalid extension to be decoded, {1!r}'\
                   .format(self.fullname(), tlv[ind])))
-        while ind < len(tlv)-1:
+        elif ind < tlv_num:
+            self._chk_ber_ext_first((tlv[ind][0], tlv[ind][2]))
+        while ind < tlv_num:
             cl, pc, tval, lval = tlv[ind][0:4]
-            if (cl, pc, tval, lval) == (0, 0, 0, 0) and ind < len(tlv)-1:
+            if (cl, pc, tval, lval) == (0, 0, 0, 0):
                 raise(ASN1BERDecodeErr('{0}: invalid EOC marker in between TLV components'\
                       .format(self.fullname())))
             else:
@@ -2109,7 +2373,7 @@ Specific attributes:
                     val = ASN1CodecBER.scan_tlv(char, tlv[ind])
                 elif lval >= 0:
                     # primitive object
-                    char._cur = tlv[ind][4][0]
+                    char._cur, char._len_bit = tlv[ind][4][0], tlv[ind][4][1]
                     val = char.to_bytes(8*lval)
                 else:
                     raise(ASN1BERDecodeErr('{0}: invalid SEQUENCE extended tag and length, {1!r}, {2!r}'\
@@ -2129,12 +2393,12 @@ Specific attributes:
         for (ident, Comp) in self._cont.items():
             #
             if ident in self._val:
-                if ASN1CodecBER.ENC_DEF_CANON and self._val[ident] == self._cont[ident]._def:
+                if ASN1CodecBER.ENC_DEF_CANON and self._is_def_val(ident):
                     # the value provided equals the default one
                     # hence will not be encoded
                     logger.info('SEQ._encode_ber_cont_ws: %s.%s, removing value equal to the default one' % (
                                 self.fullname(), ident))
-                    del self._val[ident]
+                    self._omit_val_comp(ident)
                 else:
                     # component to be encoded
                     _par = Comp._parent
@@ -2169,12 +2433,12 @@ Specific attributes:
         for (ident, Comp) in self._cont.items():
             #
             if ident in self._val:
-                if ASN1CodecBER.ENC_DEF_CANON and self._val[ident] == self._cont[ident]._def:
+                if ASN1CodecBER.ENC_DEF_CANON and self._is_def_val(ident):
                     # the value provided equals the default one
                     # hence will not be encoded
                     logger.info('SEQ._encode_ber_cont: %s.%s, removing value equal to the default one' % (
                                 self.fullname(), ident))
-                    del self._val[ident]
+                    self._omit_val_comp(ident)
                 else:
                     # component to be encoded
                     _par = Comp._parent
@@ -2317,6 +2581,9 @@ Specific attributes:
             if (cl, tval) in self._cont_tags:
                 # select the component
                 path = self._cont_tags[(cl, tval)]
+                if (path[0] if isinstance(path, list) else path) in sval:
+                    raise(ASN1BERDecodeErr('{0}: invalid repeated component, {1!r}'\
+                          .format(self.fullname(), (cl, tval))))
                 if isinstance(path, list):
                     # select untagged component(s)
                     Comp = [self._cont[path[0]]]
@@ -2331,7 +2598,7 @@ Specific attributes:
                     val = Comp[-1]._val
                     # restore parents and set value
                     for i in range(len(_par)):
-                        Comp[i] = _par[i]
+                        Comp[i]._parent = _par[i]
                     for ident in reversed(path[1:]):
                         val = (ident, val)
                     sval[path[0]] = val
@@ -2356,6 +2623,9 @@ Specific attributes:
             elif self._ext is not None:
                 logger.info('SET._decode_ber_cont_ws: %s, unknown extension tag %r' % (self.fullname(), (cl, tval)))
                 ident = '_ext_%i%i%i' % (cl, pc, tval)
+                if ident in sval:
+                    raise(ASN1BERDecodeErr('{0}: invalid repeated component, {1!r}'\
+                          .format(self.fullname(), (cl, tval))))
                 if pc == 1:
                     # constructed object
                     val = ASN1CodecBER.scan_tlv_ws(char, comp_tlv)
@@ -2363,7 +2633,7 @@ Specific attributes:
                                          Buf('V', val=val, bl=8*len(val), rep=REPR_HEX))) )
                 elif lval >= 0:
                     # primitive object
-                    char._cur = comp_tlv[6][0]
+                    char._cur, char._len_bit = comp_tlv[6][0], comp_tlv[6][1]
                     Val = Buf('V', bl=8*lval, rep=REPR_HEX)
                     Val._from_char(char)
                     val = Val.to_bytes()
@@ -2401,6 +2671,9 @@ Specific attributes:
             cl, pc, tval, lval = comp_tlv[0:4]
             if (cl, tval) in self._cont_tags:
                 path = self._cont_tags[(cl, tval)]
+                if (path[0] if isinstance(path, list) else path) in sval:
+                    raise(ASN1BERDecodeErr('{0}: invalid repeated component, {1!r}'\
+                          .format(self.fullname(), (cl, tval))))
                 if isinstance(path, list):
                     # select untagged component(s)
                     Comp = [self._cont[path[0]]]
@@ -2415,7 +2688,7 @@ Specific attributes:
                     val = Comp[-1]._val
                     # restore parents and set value
                     for i in range(len(_par)):
-                        Comp[i] = _par[i]
+                        Comp[i]._parent = _par[i]
                     for ident in reversed(path[1:]):
                         val = (ident, val)
                     sval[path[0]] = val
@@ -2438,12 +2711,15 @@ Specific attributes:
             elif self._ext is not None:
                 logger.info('SET._decode_ber_cont: %s, unknown extension tag %r' % (self.fullname(), (cl, tval)))
                 ident = '_ext_%i%i%i' % (cl, pc, tval)
+                if ident in sval:
+                    raise(ASN1BERDecodeErr('{0}: invalid repeated component, {1!r}'\
+                          .format(self.fullname(), (cl, tval))))
                 if pc == 1:
                     # constructed object
                     val = ASN1CodecBER.scan_tlv(char, comp_tlv)
                 elif lval >= 0:
                     # primitive object
-                    char._cur = comp_tlv[6][0]
+                    char._cur, char._len_bit = comp_tlv[4][0], comp_tlv[4][1]
                     val = char.get_bytes(8*lval)
                 else:
                     raise(ASN1BERDecodeErr('{0}: invalid SEQUENCE extended tag and length, {1!r}, {2!r}'\
@@ -2460,128 +2736,87 @@ Specific attributes:
         except Exception as err:
             raise(ASN1BERDecodeErr(err))
 
-    def _encode_ber_cont_ws(self):
-        TLV, val_ids = [], list(self._val.keys())
-        if ASN1CodecBER.ENC_LUNDEF:
-            lval = -1
+    def _get_ber_canon_tag(self, ident):
+        # tag used for ordering the component in CER / DER (X.680 8.6)
+        Comp, val = self._cont[ident], self._val[ident]
+        if ASN1CodecBER.ENC_LUNDEF and not Comp._tagc and Comp.TYPE == TYPE_CHOICE:
+            # CER (the canonical encoding with indefinite lengths): for an
+            # untagged CHOICE, the smallest tag in that CHOICE or any untagged
+            # CHOICE nested within (X.690 9.3)
+            return min(Comp._cont_tags.keys())
+        # DER: for an untagged CHOICE, the tag of the alternative being
+        # encoded (X.690 10.3)
+        while not Comp._tagc and Comp.TYPE == TYPE_CHOICE and \
+        isinstance(val, tuple) and val[0] in Comp._cont:
+            Comp, val = Comp._cont[val[0]], val[1]
+        if Comp._tagc:
+            return Comp._tagc[0]
+        elif Comp.TYPE == TYPE_CHOICE:
+            return min(Comp._cont_tags.keys())
         else:
-            lval = 0
-        # encode root component 1 by 1 in canonical order
-        for ident in self._root_canon:
-            if ident in self._val:
-                if ASN1CodecBER.ENC_DEF_CANON and self._val[ident] == self._cont[ident]._def:
-                    # the value provided equals the default one
-                    # hence will not be encoded
-                    logger.info('SET._encode_ber_cont_ws: %s.%s, removing value equal to the default one' % (
-                                self.fullname(), ident))
-                    del self._val[ident]
-                else:
-                    # component to be encoded
-                    Comp = self._cont[ident]
-                    _par = Comp._parent
-                    Comp._parent = self
-                    Comp._val = self._val[ident]
-                    comp_tlv = Comp._to_ber_ws()
-                    TLV.append( comp_tlv )
-                    Comp._parent = _par
-                    if lval >= 0:
-                        lval += comp_tlv.get_bl() >> 3
-                val_ids.remove(ident)
-        # encode extended component 1 by 1 in their definition order
-        if self._ext:
-            for ident in self._ext:
-                if ident in self._val:
-                    if ASN1CodecBER.ENC_DEF_CANON and self._val[ident] == self._cont[ident]._def:
-                        # the value provided equals the default one
-                        # hence will not be encoded
-                        logger.info('SET._encode_ber_cont_ws: %s.%s, removing value equal to the default one' % (
-                                    self.fullname(), ident))
-                        del self._val[ident]
-                    else:
-                        # component to be encoded
-                        Comp = self._cont[ident]
-                        _par = Comp._parent
-                        Comp._parent = self
-                        Comp._val = self._val[ident]
-                        comp_tlv = Comp._to_ber_ws()
-                        TLV.append( comp_tlv )
-                        Comp._parent = _par
-                        if lval >= 0:
-                            lval += comp_tlv.get_bl() >> 3
-                    val_ids.remove(ident)
-        #
-        if val_ids:
-            # encode unknown extended components
-            for ident in val_ids:
-                assert( ident[0:5] == '_ext_' )
-                cl, pc, tval = int(ident[5:6]), int(ident[6:7]), int(ident[7:])
-                comp_tlv = ASN1CodecBER.encode_tlv_ws(cl, tval, self._val[ident], pc=pc)
-                TLV.append( comp_tlv )
-                if lval >= 0:
-                    lval += comp_tlv.get_bl() >> 3
-        #
-        return 1, lval, Envelope('V', GEN=tuple(TLV))
+            return (4, 0)
     
-    def _encode_ber_cont(self):
+    def _encode_ber_cont_comps(self, ws):
+        # returns the list of encoded components
         TLV, val_ids = [], list(self._val.keys())
-        if ASN1CodecBER.ENC_LUNDEF:
-            lval = -1
-        else:
-            lval = 0
-        # encode root component 1 by 1 in canonical order
-        for ident in self._root_canon:
+        # encode root component 1 by 1 in canonical order,
+        # then extended component 1 by 1 in their definition order
+        idents = list(self._root_canon)
+        if self._ext:
+            idents.extend(self._ext)
+        for ident in idents:
             if ident in self._val:
-                if ASN1CodecBER.ENC_DEF_CANON and self._val[ident] == self._cont[ident]._def:
+                if ASN1CodecBER.ENC_DEF_CANON and self._is_def_val(ident):
                     # the value provided equals the default one
                     # hence will not be encoded
                     logger.info('SET._encode_ber_cont: %s.%s, removing value equal to the default one' % (
                                 self.fullname(), ident))
-                    del self._val[ident]
+                    self._omit_val_comp(ident)
                 else:
                     # component to be encoded
                     Comp = self._cont[ident]
                     _par = Comp._parent
                     Comp._parent = self
                     Comp._val = self._val[ident]
-                    comp_tlv = Comp._to_ber()
-                    TLV.extend( comp_tlv )
-                    Comp._parent = _par
-                    if lval >= 0:
-                        lval += sum([f[2] for f in comp_tlv]) >> 3
-                val_ids.remove(ident)
-        # encode extended component 1 by 1 in their definition order
-        if self._ext:
-            for ident in self._ext:
-                if ident in self._val:
-                    if ASN1CodecBER.ENC_DEF_CANON and self._val[ident] == self._cont[ident]._def:
-                        # the value provided equals the default one
-                        # hence will not be encoded
-                        logger.info('SET._encode_ber_cont: %s.%s, removing value equal to the default one' % (
-                                    self.fullname(), ident))
-                        del self._val[ident]
+                    if ws:
+                        comp_tlv = Comp._to_ber_ws()
                     else:
-                        # component to be encoded
-                        Comp = self._cont[ident]
-                        _par = Comp._parent
-                        Comp._parent = self
-                        Comp._val = self._val[ident]
                         comp_tlv = Comp._to_ber()
-                        TLV.extend( comp_tlv )
-                        Comp._parent = _par
-                        if lval >= 0:
-                            lval += sum([f[2] for f in comp_tlv]) >> 3
-                    val_ids.remove(ident)
+                    TLV.append( (self._get_ber_canon_tag(ident), comp_tlv) )
+                    Comp._parent = _par
+                val_ids.remove(ident)
         #
         if val_ids:
             # encode unknown extended components
             for ident in val_ids:
                 assert( ident[0:5] == '_ext_' )
                 cl, pc, tval = int(ident[5:6]), int(ident[6:7]), int(ident[7:])
-                comp_tlv = ASN1CodecBER.encode_tlv(cl, tval, self._val[ident], pc=pc)
-                TLV.extend( comp_tlv )
-                if lval >= 0:
-                    lval += sum([f[2] for f in comp_tlv]) >> 3
+                if ws:
+                    comp_tlv = ASN1CodecBER.encode_tlv_ws(cl, tval, self._val[ident], pc=pc)
+                else:
+                    comp_tlv = ASN1CodecBER.encode_tlv(cl, tval, self._val[ident], pc=pc)
+                TLV.append( ((cl, tval), comp_tlv) )
         #
+        if ASN1CodecBER.ENC_CANON:
+            # CER / DER: all components in the order of their tag (X.690 10.3)
+            TLV.sort(key=lambda t: t[0])
+        return [t[1] for t in TLV]
+    
+    def _encode_ber_cont_ws(self):
+        TLV = self._encode_ber_cont_comps(True)
+        if ASN1CodecBER.ENC_LUNDEF:
+            lval = -1
+        else:
+            lval = sum([comp_tlv.get_bl() for comp_tlv in TLV]) >> 3
+        return 1, lval, Envelope('V', GEN=tuple(TLV))
+    
+    def _encode_ber_cont(self):
+        TLV = self._encode_ber_cont_comps(False)
+        TLV = [f for comp_tlv in TLV for f in comp_tlv]
+        if ASN1CodecBER.ENC_LUNDEF:
+            lval = -1
+        else:
+            lval = sum([f[2] for f in TLV]) >> 3
         return 1, lval, TLV
 
 
@@ -2851,7 +3086,7 @@ class _CONSTRUCT_OF(ASN1Obj):
                     return self._struct
         # 4) size is semi-constrained or has no constraint
         # encoded as unconstrained integer
-        self.__to_per_ws_szunconst(buf, ldet, GEN)
+        self.__to_per_ws_szunconst(GEN)
         return self._struct
     
     def __to_per_ws_szunconst(self, GEN):
@@ -2961,8 +3196,8 @@ class _CONSTRUCT_OF(ASN1Obj):
             # complete fragments
             for (fs, fn) in frags:
                 for i in range(fn):
-                    if ASN1CodecPER.ALIGNED:
-                        GEN.extend( ASN1CodecPER.encode_pas() )
+                    if ASN1CodecPER.ALIGNED and ASN1CodecPER._off[-1] % 8:
+                        GEN.extend( ASN1CodecPER.encode_pad() )
                     GEN.extend( ASN1CodecPER.encode_count(fs) )
                     self.__to_per_cont(GEN, fs, off, bl)
                     off += fs
@@ -3092,6 +3327,9 @@ class _CONSTRUCT_OF(ASN1Obj):
                 TLV.append( tlv )
         #
         Comp._parent = _par
+        if ASN1CodecBER.ENC_CANON and self.TYPE == TYPE_SET_OF:
+            # CER / DER: components sorted by their encoding (X.690 11.6)
+            TLV.sort(key=lambda tlv: tlv.to_bytes())
         if ASN1CodecBER.ENC_LUNDEF:
             return 1, -1, Envelope('V', GEN=tuple(TLV))
         else:
@@ -3107,7 +3345,7 @@ class _CONSTRUCT_OF(ASN1Obj):
             for val in self._val:
                 Comp._val = val
                 tlv = Comp._to_ber()
-                TLV.extend( tlv )
+                TLV.append( tlv )
         elif self._ENC_MAXLEN:
             # track the length of the content and verify it at each iteration
             bl = 0
@@ -3117,7 +3355,7 @@ class _CONSTRUCT_OF(ASN1Obj):
                 bl += sum([f[2] for f in tlv])
                 if bl > self._ENC_MAXLEN:
                     raise(ASN1NotSuppErr('{0}: encoding too long, {1} bytes'.format(self.fullname(), bl>>3)))
-                TLV.extend( tlv )
+                TLV.append( tlv )
         else:
             # track the length of the content
             bl = 0
@@ -3125,9 +3363,13 @@ class _CONSTRUCT_OF(ASN1Obj):
                 Comp._val = val
                 tlv = Comp._to_ber()
                 bl += sum([f[2] for f in tlv])
-                TLV.extend( tlv )
+                TLV.append( tlv )
         #
         Comp._parent = _par
+        if ASN1CodecBER.ENC_CANON and self.TYPE == TYPE_SET_OF:
+            # CER / DER: components sorted by their encoding (X.690 11.6)
+            TLV.sort(key=lambda tlv: pack_val(*tlv)[0])
+        TLV = [f for tlv in TLV for f in tlv]
         if ASN1CodecBER.ENC_LUNDEF:
             return 1, -1, TLV
         else:
@@ -3294,3 +3536,36 @@ Specific constraints attributes:qq
     TYPE  = TYPE_SET_OF
     TAG   = 17
 
+
+
+#------------------------------------------------------------------------------#
+# re-entrant encoding of recursive types
+#------------------------------------------------------------------------------#
+# A single object per ASN.1 type holds the value being encoded. With a
+# recursive type (e.g. Tree ::= CHOICE {leaf INTEGER, node SEQUENCE OF Tree}),
+# encoding an inner value overwrites the value of the outer level held by the
+# same object, so the outer level then continues with the inner value.
+# The encoders of constructed types hence keep a stack of the values being
+# encoded and, when returning, give the object back the value of the enclosing
+# level.
+
+def _reentrant_encoder(meth):
+    def wrapper(self, *args, **kwargs):
+        stack = self.__dict__.setdefault('_val_stack', [])
+        stack.append(self._val)
+        try:
+            return meth(self, *args, **kwargs)
+        finally:
+            stack.pop()
+            if stack:
+                self._val = stack[-1]
+    wrapper.__name__ = meth.__name__
+    wrapper.__doc__  = meth.__doc__
+    return wrapper
+
+for _cls in (CHOICE, _CONSTRUCT, SEQ, SET, _CONSTRUCT_OF, SEQ_OF, SET_OF):
+    for _meth in ('_to_asn1', '_to_per', '_to_per_ws', '_encode_ber_cont',
+                  '_encode_ber_cont_ws', '_to_oer', '_to_oer_ws', '_to_jval'):
+        if _meth in _cls.__dict__:
+            setattr(_cls, _meth, _reentrant_encoder(_cls.__dict__[_meth]))
+del _cls, _meth

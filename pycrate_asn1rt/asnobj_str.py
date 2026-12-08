@@ -53,6 +53,92 @@ except ImportError:
 
 
 #------------------------------------------------------------------------------#
+# BER constructed strings
+#------------------------------------------------------------------------------#
+
+def _ber_frag_get(Obj, char, vs, ftag, fname, decprim, alt=None):
+    """walks the list of BER segments vs of a constructed string, segments
+    being tagged with the UNIVERSAL tag ftag and possibly constructed themselves
+    (X.690 8.6.4, 8.7.3, 8.23)
+    
+    decprim(char, lval) is called for each primitive segment, with char set to
+    its value boundary, and its return value is appended to the list returned
+    
+    alt is another UNIVERSAL tag accepted for the segments, when
+    ASN1CodecBER.DEC_STR_FRAG_STRICT is disabled
+    """
+    if ASN1CodecBER.DEC_STR_FRAG_STRICT:
+        alt = None
+    data = []
+    for tlv in vs:
+        cl, pc, tval, lval = tlv[0:4]
+        if (cl, pc, tval, lval) == (0, 0, 0, 0):
+            # EOC marker
+            if tlv is not vs[-1]:
+                raise(ASN1BERDecodeErr('{0}: invalid EOC within {1} fragments'\
+                      .format(Obj.fullname(), fname)))
+        elif cl != 0:
+            raise(ASN1BERDecodeErr('{0}: invalid {1} fragment tag class, {2!r}'\
+                  .format(Obj.fullname(), fname, cl)))
+        elif tval != ftag and tval != alt:
+            raise(ASN1BERDecodeErr('{0}: invalid {1} fragment tag value, {2!r}'\
+                  .format(Obj.fullname(), fname, tval)))
+        elif pc != 0:
+            # fragments within fragments
+            data.extend( _ber_frag_get(Obj, char, tlv[4], ftag, fname, decprim, alt) )
+        else:
+            char._cur, char._len_bit = tlv[4][0], tlv[4][1]
+            data.append( decprim(char, lval) )
+    return data
+
+
+def _ber_frag_get_ws(Obj, char, vs, ftag, fname, decprim, alt=None):
+    """same as _ber_frag_get(), with structure
+    
+    decprim(char, lval) must return a 2-tuple (V envelope, data),
+    returns the list of fragments envelopes and the list of data
+    """
+    if ASN1CodecBER.DEC_STR_FRAG_STRICT:
+        alt = None
+    Frag, data = [], []
+    for tlv in vs:
+        Tag, cl, pc, tval, Len, lval = tlv[0:6]
+        if (cl, pc, tval, lval) == (0, 0, 0, 0):
+            # EOC marker
+            if tlv is not vs[-1]:
+                raise(ASN1BERDecodeErr('{0}: invalid EOC within {1} fragments'\
+                      .format(Obj.fullname(), fname)))
+            Frag.append( Envelope('EOC', GEN=(Tag, Len)) )
+        elif cl != 0:
+            raise(ASN1BERDecodeErr('{0}: invalid {1} fragment tag class, {2!r}'\
+                  .format(Obj.fullname(), fname, cl)))
+        elif tval != ftag and tval != alt:
+            raise(ASN1BERDecodeErr('{0}: invalid {1} fragment tag value, {2!r}'\
+                  .format(Obj.fullname(), fname, tval)))
+        elif pc != 0:
+            # fragments within fragments
+            F, d = _ber_frag_get_ws(Obj, char, tlv[6], ftag, fname, decprim, alt)
+            Frag.append( Envelope('TLV', GEN=(Tag, Len, Envelope('V', GEN=tuple(F)))) )
+            data.extend(d)
+        else:
+            char._cur, char._len_bit = tlv[6][0], tlv[6][1]
+            V, d = decprim(char, lval)
+            Frag.append( Envelope('TLV', GEN=(Tag, Len, V)) )
+            data.append(d)
+    return Frag, data
+
+
+def _ber_frag_dec_buf(char, lval):
+    return char.get_bytes(8*lval)
+
+
+def _ber_frag_dec_buf_ws(char, lval):
+    V = Buf('V', bl=8*lval, rep=REPR_HEX)
+    V._from_char(char)
+    return V, V.to_bytes()
+
+
+#------------------------------------------------------------------------------#
 # BIT STRING and OCTET STRING
 #------------------------------------------------------------------------------#
 
@@ -344,8 +430,8 @@ Specific constraints attributes:
                     ldet, _gen = ASN1CodecPER.decode_intconst_ws(char, self._const_sz, name='C')
                     GEN.extend(_gen)
                     if ASN1CodecPER.ALIGNED:
-                        # realignment
-                        if ASN1CodecPER._off[-1] % 8:
+                        # realignment, after a zero length too with ALIGN_ZERO_LEN
+                        if (ldet or ASN1CodecPER.ALIGN_ZERO_LEN) and ASN1CodecPER._off[-1] % 8:
                             GEN.extend( ASN1CodecPER.decode_pad_ws(char) )
                         ASN1CodecPER._off[-1] += ldet
                     V = Buf('V', bl=ldet, rep=REPR_BIN)
@@ -415,7 +501,16 @@ Specific constraints attributes:
                     if ASN1CodecPER.ALIGNED:
                         self._const_cont.from_aper_ws(char)
                     else:
-                        self._const_cont.from_uper_ws(char)
+                        # the contained encoding is not padded (X.691 11.1.3.2):
+                        # it is decoded without the completion of an outermost
+                        # encoding, within the bits of the BIT STRING only
+                        off = char._cur
+                        self._const_cont._from_per_ws(char)
+                        if char._cur == off:
+                            # an empty encoding is a single 0 bit
+                            char.get_uint(1)
+                        if self._const_cont._SAFE_BND:
+                            self._const_cont._safechk_bnd(self._const_cont._val)
                 except Exception:
                     logger.warning('BIT_STR.__from_per_ws_buf: %s, CONTAINING object decoding failed' % self._name)
                     self.__val_from_buf_struct(Buf)
@@ -449,8 +544,8 @@ Specific constraints attributes:
                 else:
                     ldet = ASN1CodecPER.decode_intconst(char, self._const_sz)
                     if ASN1CodecPER.ALIGNED:
-                        # realignment
-                        if ASN1CodecPER._off[-1] % 8:
+                        # realignment, after a zero length too with ALIGN_ZERO_LEN
+                        if (ldet or ASN1CodecPER.ALIGN_ZERO_LEN) and ASN1CodecPER._off[-1] % 8:
                             ASN1CodecPER.decode_pad(char)
                         ASN1CodecPER._off[-1] += ldet
                     buf = char.get_bytes(ldet)
@@ -508,7 +603,16 @@ Specific constraints attributes:
                     if ASN1CodecPER.ALIGNED:
                         self._const_cont.from_aper(char)
                     else:
-                        self._const_cont.from_uper(char)
+                        # the contained encoding is not padded (X.691 11.1.3.2):
+                        # it is decoded without the completion of an outermost
+                        # encoding, within the bits of the BIT STRING only
+                        off = char._cur
+                        self._const_cont._from_per(char)
+                        if char._cur == off:
+                            # an empty encoding is a single 0 bit
+                            char.get_uint(1)
+                        if self._const_cont._SAFE_BND:
+                            self._const_cont._safechk_bnd(self._const_cont._val)
                 except Exception:
                     logger.warning('BIT_STR.__from_per_buf: %s, CONTAINING object decoding failed' % self._name)
                     self.__val_from_buf(buf, bl)
@@ -551,8 +655,8 @@ Specific constraints attributes:
                 else:
                     GEN.extend( ASN1CodecPER.encode_intconst_ws(ldet, self._const_sz, name='C') )
                     if ASN1CodecPER.ALIGNED:
-                        # realignment
-                        if ASN1CodecPER._off[-1] % 8:
+                        # realignment, after a zero length too with ALIGN_ZERO_LEN
+                        if (ldet or ASN1CodecPER.ALIGN_ZERO_LEN) and ASN1CodecPER._off[-1] % 8:
                             GEN.extend( ASN1CodecPER.encode_pad_ws() )
                         ASN1CodecPER._off[-1] += ldet
                     GEN.append( Buf('V', val=buf, bl=ldet, rep=REPR_BIN) )
@@ -589,14 +693,33 @@ Specific constraints attributes:
             Cont._val = self._val[1]
             if ASN1CodecPER.ALIGNED:
                 buf = Cont.to_aper_ws()
-            else:
+            elif ASN1CodecPER.ENC_CONT_BSTR_PAD:
                 buf = Cont.to_uper_ws()
-            #Cont._val = None
+            else:
+                # no padding for an encoding contained in a BIT STRING, and an
+                # empty encoding is replaced with a single 0 bit (X.691 11.1.3.2)
+                ASN1CodecPER.ALIGNED = False
+                _struct = Cont._to_per_ws()
+                buf, bl = _struct.to_bytes(), _struct.get_bl()
+                if bl == 0:
+                    return b'\0', 1
+                return buf, bl
             return buf, 8*len(buf)
         else:
             # 2) value is the standard (uint, bit length)
-            if self._val[1]:
-                return uint_to_bytes(self._val[0], self._val[1]), self._val[1]
+            val, bl = self._val
+            if self._cont:
+                # with a NamedBitList, trailing 0 bits are removed, and then
+                # added again up to the lower bound of the size constraint
+                # (X.691 16.2, 16.3)
+                while bl and not val & 1:
+                    val >>= 1
+                    bl -= 1
+                if self._const_sz and self._const_sz.lb and bl < self._const_sz.lb:
+                    val <<= self._const_sz.lb - bl
+                    bl = self._const_sz.lb
+            if bl:
+                return uint_to_bytes(val, bl), bl
             else:
                 # empty bit string
                 return b'', 0
@@ -645,8 +768,8 @@ Specific constraints attributes:
                 else:
                     GEN.extend( ASN1CodecPER.encode_intconst(ldet, self._const_sz) )
                     if ASN1CodecPER.ALIGNED:
-                        if ASN1CodecPER._off[-1] % 8:
-                            # realignment
+                        if (ldet or ASN1CodecPER.ALIGN_ZERO_LEN) and ASN1CodecPER._off[-1] % 8:
+                            # realignment, after a zero length too with ALIGN_ZERO_LEN
                             GEN.extend( ASN1CodecPER.encode_pad() )
                         ASN1CodecPER._off[-1] += ldet
                     GEN.append( (T_BYTES, buf, ldet) )
@@ -681,14 +804,32 @@ Specific constraints attributes:
             Cont._val = self._val[1]
             if ASN1CodecPER.ALIGNED:
                 buf = Cont.to_aper()
-            else:
+            elif ASN1CodecPER.ENC_CONT_BSTR_PAD:
                 buf = Cont.to_uper()
-            #Cont._val = None
+            else:
+                # no padding for an encoding contained in a BIT STRING, and an
+                # empty encoding is replaced with a single 0 bit (X.691 11.1.3.2)
+                ASN1CodecPER.ALIGNED = False
+                buf, bl = pack_val(*Cont._to_per())
+                if bl == 0:
+                    return b'\0', 1
+                return buf, bl
             return buf, 8*len(buf)
         else:
             # 2) value is the standard (uint, bit length)
-            if self._val[1]:
-                return uint_to_bytes(self._val[0], self._val[1]), self._val[1]
+            val, bl = self._val
+            if self._cont:
+                # with a NamedBitList, trailing 0 bits are removed, and then
+                # added again up to the lower bound of the size constraint
+                # (X.691 16.2, 16.3)
+                while bl and not val & 1:
+                    val >>= 1
+                    bl -= 1
+                if self._const_sz and self._const_sz.lb and bl < self._const_sz.lb:
+                    val <<= self._const_sz.lb - bl
+                    bl = self._const_sz.lb
+            if bl:
+                return uint_to_bytes(val, bl), bl
             else:
                 # empty bit string
                 return b'', 0
@@ -712,45 +853,44 @@ Specific constraints attributes:
     # conversion between internal value and ASN.1 BER encoding
     ###
     
+    def __dec_ber_frag(self, char, lval):
+        if lval == 0:
+            raise(ASN1BERDecodeErr('{0}: invalid BIT STRING fragment length'\
+                  .format(self.fullname())))
+        bu = char.get_uint(8)
+        if bu > 7:
+            raise(ASN1BERDecodeErr('{0}: invalid BIT STRING counter for unused bits'\
+                  .format(self.fullname())))
+        return (T_BYTES, char.get_bytes(8*(lval-1)), 8*(lval-1)-bu)
+    
+    def __dec_ber_frag_ws(self, char, lval):
+        if lval == 0:
+            raise(ASN1BERDecodeErr('{0}: invalid BIT STRING fragment length'\
+                  .format(self.fullname())))
+        Bu = Uint8('BU')
+        Bu._from_char(char)
+        bu = Bu()
+        if bu > 7:
+            raise(ASN1BERDecodeErr('{0}: invalid BIT STRING counter for unused bits'\
+                  .format(self.fullname())))
+        Bs = Buf('BS', bl=8*(lval-1), rep=REPR_HEX)
+        Bs._from_char(char)
+        return Envelope('V', GEN=(Bu, Bs)), (T_BYTES, Bs.to_bytes(), 8*(lval-1)-bu)
+    
+    def __chk_ber_frag(self, bsfrag):
+        # only the last segment can have unused bits (X.690 8.6.4)
+        for frag in bsfrag[:-1]:
+            if frag[2] % 8:
+                raise(ASN1BERDecodeErr('{0}: invalid BIT STRING fragment with unused bits'\
+                      .format(self.fullname())))
+    
     def _decode_ber_cont_ws(self, char, vs):
         if isinstance(vs, list):
             # constructed / fragmented form
             # vs: list of TLV
-            Frag, bsfrag = [], []
-            for tlv in vs:
-                Tag, cl, pc, tval, Len, lval = tlv[0:6]
-                if cl != 0:
-                    raise(ASN1BERDecodeErr('{0}: invalid BIT STRING fragment tag class, {1!r}'\
-                          .format(self.fullname(), cl)))
-                elif tval != 3:
-                    raise(ASN1BERDecodeErr('{0}: invalid BIT STRING fragment tag value, {1!r}'\
-                          .format(self.fullname(), tval)))
-                elif lval == 0:
-                    raise(ASN1BERDecodeErr('{0}: invalid BIT STRING fragment length'\
-                          .format(self.fullname())))
-                elif pc != 0:
-                    # fragmenting the fragment... damned BER recursivity !
-                    raise(ASN1NotSuppErr('{0}: BIT STRING fragments within fragments'\
-                          .format(self.fullname())))
-                elif (tval, lval) == (0, 0):
-                    # EOC marker
-                    if tlv != vs[-1]:
-                        raise(ASN1BERDecodeErr('{0}: invalid EOC within BIT STRING fragments'))
-                    Frag.append( Envelope('EOC', GEN=(Tag, Len)) )
-                else:
-                    char._cur, char._len_bit = tlv[6][0], tlv[6][1]
-                    Bu = Uint8('BU')
-                    Bu._from_char(char)
-                    bu = Bu()
-                    if bu > 7:
-                        raise(ASN1BERDecodeErr('{0}: invalid BIT STRING counter for unused bits'\
-                              .format(self.fullname())))
-                    Bs = Buf('BS', bl=tlv[6][1]-tlv[6][0]-8, rep=REPR_HEX)
-                    Bs._from_char(char)
-                    # concat the fragment of bit string
-                    bsfrag.append( (T_BYTES, Bs.to_bytes(), tlv[6][1]-tlv[6][0]-8-bu) )
-                    # generate the fragment envelope
-                    Frag.append( Envelope('TLV', GEN=(Tag, Len, Envelope('V', GEN=(Bu, Bs)))) )
+            Frag, bsfrag = _ber_frag_get_ws(self, char, vs, 3, 'BIT STRING',
+                                            self.__dec_ber_frag_ws)
+            self.__chk_ber_frag(bsfrag)
             # generate the complete V envelope
             V = Envelope('V', GEN=tuple(Frag))
             # process the defragmented bit string
@@ -780,35 +920,9 @@ Specific constraints attributes:
         if isinstance(vs, list):
             # constructed / fragmented form
             # vs: list of TLV
-            bsfrag = []
-            for tlv in vs:
-                cl, pc, tval, lval = tlv[0:4]
-                if cl != 0:
-                    raise(ASN1BERDecodeErr('{0}: invalid BIT STRING fragment tag class, {1!r}'\
-                          .format(self.fullname(), cl)))
-                elif tval != 3:
-                    raise(ASN1BERDecodeErr('{0}: invalid BIT STRING fragment tag value, {1!r}'\
-                          .format(self.fullname(), tval)))
-                elif lval == 0:
-                    raise(ASN1BERDecodeErr('{0}: invalid BIT STRING fragment length'\
-                          .format(self.fullname())))
-                elif pc != 0:
-                    # fragmenting the fragment... damned BER recursivity !
-                    raise(ASN1NotSuppErr('{0}: BIT STRING fragments within fragments'\
-                          .format(self.fullname())))
-                elif (tval, lval) == (0, 0):
-                    # EOC marker
-                    if tlv != vs[-1]:
-                        raise(ASN1BERDecodeErr('{0}: invalid EOC within BIT STRING fragments'))
-                else:
-                    char._cur, char._len_bit = tlv[4][0], tlv[4][1]
-                    bu = char.get_uint(8)
-                    if bu > 7:
-                        raise(ASN1BERDecodeErr('{0}: invalid BIT STRING counter for unused bits'\
-                              .format(self.fullname())))
-                    bs = char.get_bytes(8*(lval-1))
-                    # concat the fragment of bit string
-                    bsfrag.append( (T_BYTES, bs, tlv[4][1]-tlv[4][0]-8-bu) )
+            bsfrag = _ber_frag_get(self, char, vs, 3, 'BIT STRING',
+                                   self.__dec_ber_frag)
+            self.__chk_ber_frag(bsfrag)
             # process the defragmented bit string
             self.__from_ber_buf( *pack_val(*bsfrag) )
         else:
@@ -839,7 +953,11 @@ Specific constraints attributes:
                 _const_cont_par = Obj._parent
                 Obj._parent = self._parent
                 try:
-                    Obj.from_ber(char, single=False)
+                    Obj.from_ber(char, single=True)
+                    if char._cur != char._len_bit:
+                        # the string is not the encoding of a single contained
+                        # value: keeping it raw, not to lose the trailing part
+                        raise(ASN1BERDecodeErr('trailing data'))
                 except Exception:
                     logger.warning('BIT_STR.__from_ber_buf: %s, CONTAINING object decoding failed' % self._name)
                     Obj._parent = _const_cont_par
@@ -858,6 +976,33 @@ Specific constraints attributes:
                             self._val = (Obj.TYPE, Obj._val)
         else:
             self.__val_from_buf(buf, bl)
+            if self._cont and self._const_sz:
+                self._adj_named_bits_sz()
+    
+    def _adj_named_bits_sz(self):
+        # with named bits, trailing 0 bits can be added or removed to satisfy
+        # the size constraint (X.680 22.7, X.690 8.6.2.4 and 11.2.2 NOTE)
+        uint, bl = self._val
+        if bl in self._const_sz:
+            return
+        # minimum length without trailing 0 bits
+        m, u = bl, uint
+        while m and not u & 1:
+            u >>= 1
+            m -= 1
+        cands = set([m])
+        for v in self._const_sz.root:
+            if isinstance(v, integer_types):
+                cands.add(v)
+            elif v.lb is not None:
+                cands.add(v.lb)
+        for n in sorted(cands):
+            if n >= m and n in self._const_sz:
+                if n < bl:
+                    self._val = (uint >> (bl-n), n)
+                else:
+                    self._val = (uint << (n-bl), n)
+                return
     
     def _encode_ber_cont_ws(self):
         if isinstance(self._val, set):
@@ -926,6 +1071,16 @@ Specific constraints attributes:
             return buf, 8*len(buf)
         else:
             # 2) value is the standard (uint, bit length)
+            if ASN1CodecBER.ENC_CANON and self._cont and self._val[1]:
+                # CER / DER: trailing 0 bits removed with named bits (X.690 11.2.2)
+                uint, bl = self._val[0], self._val[1]
+                while bl and not uint & 1:
+                    uint >>= 1
+                    bl -= 1
+                if bl:
+                    return uint_to_bytes(uint, bl), bl
+                else:
+                    return b'', 0
             if self._val[1]:
                 return uint_to_bytes(self._val[0], self._val[1]), self._val[1]
             else:
@@ -938,23 +1093,38 @@ Specific constraints attributes:
     
     if _with_json:
         
+        def _jer_fixed_sz(self):
+            # an extensible size constraint is not JER-visible (X.697 7.2.2 g))
+            return bool(self._const_sz) and self._const_sz.ext is None \
+                   and self._const_sz.ra == 1 and len(self._const_sz._rv) == 1
+        
+        def _jer_hex_to_uint(self, hexstr, bl, val):
+            # X.697 24.2.1: each pair of hexadecimal digits encodes a group
+            # of 8 bits, the last one being padded with 0 bits, and an empty
+            # bit string is encoded as an empty string;
+            # the string hence has the number of digits required by the length
+            # in bits bl (24.3 b), a number without fractional part)
+            if isinstance(bl, integer_types) and not isinstance(bl, bool) \
+            and bl >= 0 and isinstance(hexstr, str_types) \
+            and len(hexstr) == 2 * ((bl + 7) >> 3) \
+            and not hexstr.strip('0123456789abcdefABCDEF'):
+                return int(hexstr, 16) if hexstr else 0
+            raise(ASN1JERDecodeErr('{0}: invalid json value, {1!r}'\
+                  .format(self.fullname(), val)))
+        
         def _from_jval(self, val):
             if isinstance(val, str_types):
                 # ensure the sz constraint is fixed
-                if not self._const_sz or self._const_sz.ra != 1 or len(self._const_sz._rv) != 1:
+                if not self._jer_fixed_sz():
                     raise(ASN1JERDecodeErr('{0}: invalid json value, {1!r}'\
                           .format(self.fullname(), val)))
                 else:
-                    try:
-                        val = int(val, 16)
-                    except ValueError:
-                        raise(ASN1JERDecodeErr('{0}: invalid json value, {1!r}'\
-                              .format(self.fullname(), val)))
-                    bl = self._const_sz._rv[0]
+                    bl  = self._const_sz._rv[0]
+                    val = self._jer_hex_to_uint(val, bl, val)
             elif isinstance(val, dict):
                 if 'value' in val and 'length' in val:
                     bl  = val['length']
-                    val = int(val['value'], 16)
+                    val = self._jer_hex_to_uint(val['value'], bl, val)
                 elif self._const_cont is not None:
                     if self._const_cont_enc is not None:
                         # TODO: different codec to be used
@@ -970,12 +1140,15 @@ Specific constraints attributes:
                     try:
                         Cont._from_jval(val[ident])
                     except KeyError:
-                        Cont._parent = par
+                        Cont._parent = _par
                         raise(ASN1JERDecodeErr('{0}: invalid json value, {1!r}'\
                               .format(self.fullname(), val)))
                     Cont._parent = _par
                     self._val = (ident, Cont._val)
                     return
+                else:
+                    raise(ASN1JERDecodeErr('{0}: invalid json value, {1!r}'\
+                          .format(self.fullname(), val)))
             else:
                 raise(ASN1JERDecodeErr('{0}: invalid json value, {1!r}'\
                       .format(self.fullname(), val)))
@@ -1007,7 +1180,7 @@ Specific constraints attributes:
             else:
                 val, bl = self._val
                 bl_rnd = -bl%8
-                if self._const_sz and self._const_sz.ra == 1 and len(self._const_sz._rv) == 1:
+                if self._jer_fixed_sz():
                     if bl_rnd:
                         return uint_to_hex(val<<bl_rnd, bl+bl_rnd)
                     else:
@@ -1590,30 +1763,8 @@ Specific constraints attributes:
         if isinstance(vs, list):
             # constructed / fragmented form
             # vs: list of TLV
-            Frag, osfrag = [], []
-            for tlv in vs:
-                Tag, cl, pc, tval, Len, lval = tlv[0:6]
-                if cl != 0:
-                    raise(ASN1BERDecodeErr('{0}: invalid OCTET STRING fragment tag class, {1!r}'\
-                          .format(self.fullname(), cl)))
-                elif tval != 4:
-                    raise(ASN1BERDecodeErr('{0}: invalid OCTET STRING fragment tag value, {1!r}'\
-                          .format(self.fullname(), tval)))
-                elif pc != 0:
-                    # fragmenting the fragment... damned BER recursivity !
-                    raise(ASN1NotSuppErr('{0}: OCTET STRING fragments within fragments'\
-                          .format(self.fullname())))
-                elif (tval, lval) == (0, 0):
-                    # EOC marker
-                    if tlv != vs[-1]:
-                        raise(ASN1BERDecodeErr('{0}: invalid EOC within OCTET STRING fragments'))
-                    Frag.append( Envelope('EOC', GEN=(Tag, Len)) )
-                else:
-                    char._cur, char._len_bit = tlv[6][0], tlv[6][1]
-                    Val = Buf('V', bl=tlv[6][1]-tlv[6][0], rep=REPR_HEX)
-                    Val._from_char(char)
-                    osfrag.append( Val.to_bytes() )
-                    Frag.append( Envelope('TLV', GEN=(Tag, Len, Val)) )
+            Frag, osfrag = _ber_frag_get_ws(self, char, vs, 4, 'OCTET STRING',
+                                            _ber_frag_dec_buf_ws)
             # generate the complete V envelope
             V = Envelope('V', GEN=tuple(Frag))
             # process the defragmented octet string
@@ -1632,26 +1783,8 @@ Specific constraints attributes:
         if isinstance(vs, list):
             # constructed / fragmented form
             # vs: list of TLV
-            osfrag = []
-            for tlv in vs:
-                cl, pc, tval, lval = tlv[0:4]
-                if cl != 0:
-                    raise(ASN1BERDecodeErr('{0}: invalid OCTET STRING fragment tag class, {1!r}'\
-                          .format(self.fullname(), cl)))
-                elif tval != 4:
-                    raise(ASN1BERDecodeErr('{0}: invalid OCTET STRING fragment tag value, {1!r}'\
-                          .format(self.fullname(), tval)))
-                elif pc != 0:
-                    # fragmenting the fragment... damned BER recursivity !
-                    raise(ASN1NotSuppErr('{0}: OCTET STRING fragments within fragments'\
-                          .format(self.fullname())))
-                elif (tval, lval) == (0, 0):
-                    # EOC marker
-                    if tlv != vs[-1]:
-                        raise(ASN1BERDecodeErr('{0}: invalid EOC within OCTET STRING fragments'))
-                else:
-                    char._cur, char._len_bit = tlv[4][0], tlv[4][1]
-                    osfrag.append( char.get_bytes() )
+            osfrag = _ber_frag_get(self, char, vs, 4, 'OCTET STRING',
+                                   _ber_frag_dec_buf)
             # process the defragmented octet string
             self.__from_ber_buf( b''.join(osfrag) )
         else:
@@ -1672,7 +1805,11 @@ Specific constraints attributes:
                 _const_cont_par = Obj._parent
                 Obj._parent = self._parent
                 try:
-                    Obj.from_ber(char, single=False)
+                    Obj.from_ber(char, single=True)
+                    if char._cur != char._len_bit:
+                        # the string is not the encoding of a single contained
+                        # value: keeping it raw, not to lose the trailing part
+                        raise(ASN1BERDecodeErr('trailing data'))
                 except Exception:
                     logger.warning('OCT_STR.__from_ber_buf: %s, CONTAINING object decoding failed' % self._name)
                     Obj._parent = _const_cont_par
@@ -1971,6 +2108,30 @@ Virtual parent for any ASN.1 *String object
             # for N possible characters in the permitted alphabet
             return cdyn
     
+    def _per_remap(self, cdyn):
+        # characters are encoded with their index in the permitted alphabet
+        # only when their values do not fit in cdyn bits (X.691 30.5.4)
+        # This includes a NumericString with a permitted alphabet of 9 to 16
+        # characters, still encoded in 4 bits (X.691 30.5.4 NOTE).
+        if not self._const_alpha or self._const_alpha._ev is not None:
+            # no PER-visible permitted alphabet
+            return False
+        if ASN1CodecPER.NUMSTR_FROM_LEGACY and self._clen == 4 and cdyn == 4:
+            # NumericString characters encoded in 4 bits with the values of
+            # the unconstrained type
+            return False
+        return max(map(ord, self._const_alpha.root)) >= (1 << cdyn)
+    
+    def _per_aligned(self, fixed):
+        # in APER, a known-multiplier character string with a size constraint
+        # is octet-aligned depending on its maximum length in bits
+        # (X.691 30.5.6 and 30.5.7)
+        bits = self._const_sz.ub * self._get_char_dyn()
+        if fixed:
+            return bits > 16
+        else:
+            return bits >= 16
+    
     def _safechk_val(self, val):
         if not isinstance(val, str_types):
             raise(ASN1ObjErr('{0}: invalid value, {1!r}'.format(self.fullname(), val)))
@@ -2038,7 +2199,8 @@ Virtual parent for any ASN.1 *String object
                 else:
                     ldet, _gen = ASN1CodecPER.decode_intconst_ws(char, self._const_sz)
                     GEN.extend(_gen)
-                    if ASN1CodecPER.ALIGNED and ASN1CodecPER._off[-1] % 8:
+                    if ASN1CodecPER.ALIGNED and (ldet or ASN1CodecPER.ALIGN_ZERO_LEN) and self._per_aligned(False) \
+                    and ASN1CodecPER._off[-1] % 8:
                         # realignment
                         GEN.extend( ASN1CodecPER.decode_pad_ws(char) )
                     self.__from_per_ws_charstr(char, ldet, GEN)
@@ -2050,7 +2212,7 @@ Virtual parent for any ASN.1 *String object
                 else:
                     # 3) size has a single possible size
                     ldet = self._const_sz.lb
-                    if ASN1CodecPER.ALIGNED and ldet > 2 and ASN1CodecPER._off[-1] % 8:
+                    if ASN1CodecPER.ALIGNED and self._per_aligned(True) and ASN1CodecPER._off[-1] % 8:
                         # realignment
                         GEN.extend( ASN1CodecPER.decode_pad_ws(char) )
                     self.__from_per_ws_charstr(char, ldet, GEN)
@@ -2071,7 +2233,7 @@ Virtual parent for any ASN.1 *String object
             # requires defragmentation
             if cdyn is None:
                 # ldet is the number of bytes, val is bytes
-                val, _gen = ASN1CodecPER.decode_fragbytes_ws(char, ldet)
+                (val, _), _gen = ASN1CodecPER.decode_fragbytes_ws(char, ldet)
                 # e.g. utf-8 encoding
                 if self._codec is None:
                     raise(ASN1NotSuppErr('{0}: ISO 2022 codec not supported'\
@@ -2081,7 +2243,7 @@ Virtual parent for any ASN.1 *String object
                 except Exception as err:
                     raise(ASN1PERDecodeErr('{0}: invalid character, Python codec error, {1}'\
                           .format(self.fullname(), err)))
-            elif cdyn < self._clen:
+            elif self._per_remap(cdyn):
                 # ldet is the number of characters, val is a list of uint
                 val, _gen = ASN1CodecPER.decode_fragcharstr_ws(char, ldet, cdyn, arr=True)
                 # character remapping required
@@ -2090,7 +2252,7 @@ Virtual parent for any ASN.1 *String object
                 except Exception:
                     raise(ASN1PERDecodeErr('{0}: character out of alphabet constraint'\
                           .format(self.fullname())))
-            elif cdyn == 4:
+            elif cdyn == 4 and self._clen == 4:
                 # ldet is the number of characters, val is a list of uint
                 val, _gen = ASN1CodecPER.decode_fragcharstr_ws(char, ldet, cdyn, arr=True)
                 # numeric string
@@ -2099,7 +2261,7 @@ Virtual parent for any ASN.1 *String object
                 except Exception:
                     raise(ASN1PERDecodeErr('{0}: character out of alphabet'\
                           .format(self.fullname())))
-            elif cdyn == 7:
+            elif cdyn == 7 or cdyn < self._clen:
                 # ldet is the number of characters, val is a list of uint
                 val, _gen = ASN1CodecPER.decode_fragcharstr_ws(char, ldet, cdyn, arr=True)
                 # ascii encoding
@@ -2141,7 +2303,7 @@ Virtual parent for any ASN.1 *String object
             except Exception as err:
                 raise(ASN1PERDecodeErr('{0}: invalid character, Python codec error, {1}'\
                       .format(self.fullname(), err)))
-        elif cdyn < self._clen:
+        elif self._per_remap(cdyn):
             # ldet is the number of characters
             V = Array('V', num=ldet, GEN=Uint('char', bl=cdyn))
             V._from_char(char)
@@ -2153,7 +2315,7 @@ Virtual parent for any ASN.1 *String object
             except Exception:
                 raise(ASN1PERDecodeErr('{0}: character out of alphabet constraint, {1!r}'\
                       .format(self.fullname(), V())))
-        elif cdyn == 4:
+        elif cdyn == 4 and self._clen == 4:
             # ldet is the number of characters
             V = Array('V', num=ldet, GEN=Uint('char', bl=cdyn))
             V._from_char(char)
@@ -2165,7 +2327,7 @@ Virtual parent for any ASN.1 *String object
             except Exception:
                 raise(ASN1PERDecodeErr('{0}: character out of alphabet, {1!r}'\
                       .format(self.fullname(), V())))
-        elif cdyn == 7:
+        elif cdyn == 7 or cdyn < self._clen:
             # ldet is the number of characters
             V = Array('V', num=ldet, GEN=Uint('char', bl=cdyn))
             V._from_char(char)
@@ -2214,7 +2376,8 @@ Virtual parent for any ASN.1 *String object
                     return
                 else:
                     ldet = ASN1CodecPER.decode_intconst(char, self._const_sz)
-                    if ASN1CodecPER.ALIGNED and ASN1CodecPER._off[-1] % 8:
+                    if ASN1CodecPER.ALIGNED and (ldet or ASN1CodecPER.ALIGN_ZERO_LEN) and self._per_aligned(False) \
+                    and ASN1CodecPER._off[-1] % 8:
                         # realignment
                         ASN1CodecPER.decode_pad(char)
                     self.__from_per_charstr(char, ldet)
@@ -2226,7 +2389,7 @@ Virtual parent for any ASN.1 *String object
                 else:
                     # 3) size has a single possible size
                     ldet = self._const_sz.lb
-                    if ASN1CodecPER.ALIGNED and ldet > 2 and ASN1CodecPER._off[-1] % 8:
+                    if ASN1CodecPER.ALIGNED and self._per_aligned(True) and ASN1CodecPER._off[-1] % 8:
                         # realignment
                         ASN1CodecPER.decode_pad(char)
                     self.__from_per_charstr(char, ldet)
@@ -2246,7 +2409,7 @@ Virtual parent for any ASN.1 *String object
             # requires defragmentation
             if cdyn is None:
                 # ldet is the number of bytes, val is bytes (e.g. utf-8 encoding)
-                val = ASN1CodecPER.decode_fragbytes(char, ldet)
+                val, _ = ASN1CodecPER.decode_fragbytes(char, ldet)
                 if self._codec is None:
                     raise(ASN1NotSuppErr('{0}: ISO 2022 codec not supported'\
                           .format(self.fullname())))
@@ -2255,7 +2418,7 @@ Virtual parent for any ASN.1 *String object
                 except Exception as err:
                     raise(ASN1PERDecodeErr('{0}: invalid character, Python codec error, {1}'\
                           .format(self.fullname(), err)))
-            elif cdyn < self._clen:
+            elif self._per_remap(cdyn):
                 # ldet is the number of characters, val is a list of uint
                 val = ASN1CodecPER.decode_fragcharstr(char, ldet, cdyn, arr=True)
                 # character remapping required
@@ -2264,7 +2427,7 @@ Virtual parent for any ASN.1 *String object
                 except Exception:
                     raise(ASN1PERDecodeErr('{0}: character out of alphabet constraint'\
                           .format(self.fullname())))
-            elif cdyn == 4:
+            elif cdyn == 4 and self._clen == 4:
                 # ldet is the number of characters, val is a list of uint
                 val = ASN1CodecPER.decode_fragcharstr(char, ldet, cdyn, arr=True)
                 # numeric string
@@ -2273,7 +2436,7 @@ Virtual parent for any ASN.1 *String object
                 except Exception:
                     raise(ASN1PERDecodeErr('{0}: character out of alphabet'\
                           .format(self.fullname())))
-            elif cdyn == 7:
+            elif cdyn == 7 or cdyn < self._clen:
                 # ldet is the number of characters, val is a list of uint
                 val = ASN1CodecPER.decode_fragcharstr(char, ldet, cdyn, arr=True)
                 # ascii encoding
@@ -2312,9 +2475,13 @@ Virtual parent for any ASN.1 *String object
             except Exception as err:
                 raise(ASN1PERDecodeErr('{0}: invalid character, Python codec error, {1}'\
                       .format(self.fullname(), err)))
-        elif cdyn < self._clen:
+        elif self._per_remap(cdyn):
             # ldet is the number of characters
-            val = [char.get_uint(cdyn) for i in range(ldet)]
+            if cdyn:
+                val = [char.get_uint(cdyn) for i in range(ldet)]
+            else:
+                # single character alphabet, encoded with 0 bit (X.691 30.5.2)
+                val = ldet * [0]
             if ASN1CodecPER.ALIGNED:
                 ASN1CodecPER._off[-1] += cdyn*ldet
             # character remapping required
@@ -2322,8 +2489,8 @@ Virtual parent for any ASN.1 *String object
                 self._val = ''.join([self._const_alpha.root[i] for i in val])
             except Exception:
                 raise(ASN1PERDecodeErr('{0}: character out of alphabet constraint, {1!r}'\
-                      .format(self.fullname(), V())))
-        elif cdyn == 4:
+                      .format(self.fullname(), val)))
+        elif cdyn == 4 and self._clen == 4:
             # ldet is the number of characters
             val = [char.get_uint(cdyn) for i in range(ldet)]
             if ASN1CodecPER.ALIGNED:
@@ -2333,8 +2500,8 @@ Virtual parent for any ASN.1 *String object
                 self._val = ''.join([self._ALPHA_RE[i] for i in val])
             except Exception:
                 raise(ASN1PERDecodeErr('{0}: character out of alphabet, {1!r}'\
-                      .format(self.fullname(), V())))
-        elif cdyn == 7:
+                      .format(self.fullname(), val)))
+        elif cdyn == 7 or cdyn < self._clen:
             # ldet is the number of characters
             val = [char.get_uint(cdyn) for i in range(ldet)]
             if ASN1CodecPER.ALIGNED:
@@ -2344,7 +2511,7 @@ Virtual parent for any ASN.1 *String object
                 self._val = ''.join(map(chr, val))
             except Exception:
                 raise(ASN1PERDecodeErr('{0}: character out of alphabet, {1!r}'\
-                      .format(self.fullname(), V())))
+                      .format(self.fullname(), val)))
         else:
             # ldet is the number of characters, val is bytes
             assert( cdyn % 8 == 0 )
@@ -2385,7 +2552,8 @@ Virtual parent for any ASN.1 *String object
                     return self._struct
                 else:
                     GEN.extend( ASN1CodecPER.encode_intconst_ws(ldet, self._const_sz, name='C') )
-                    if ASN1CodecPER.ALIGNED and ASN1CodecPER._off[-1] % 8:
+                    if ASN1CodecPER.ALIGNED and (ldet or ASN1CodecPER.ALIGN_ZERO_LEN) and self._per_aligned(False) \
+                    and ASN1CodecPER._off[-1] % 8:
                         # realignment
                         GEN.extend( ASN1CodecPER.encode_pad_ws() )
                     self.__to_per_ws_charstr(val, cdyn, ldet, GEN)
@@ -2396,7 +2564,7 @@ Virtual parent for any ASN.1 *String object
                     self.__to_per_ws_szunconst(val, cdyn, ldet, GEN)
                     return self._struct
                 else:
-                    if ASN1CodecPER.ALIGNED and ldet > 2 and ASN1CodecPER._off[-1] % 8:
+                    if ASN1CodecPER.ALIGNED and self._per_aligned(True) and ASN1CodecPER._off[-1] % 8:
                         # realignment
                         GEN.extend( ASN1CodecPER.encode_pad_ws() )
                     self.__to_per_ws_charstr(val, cdyn, ldet, GEN)
@@ -2422,22 +2590,22 @@ Virtual parent for any ASN.1 *String object
         else:
             # ldet is the length in number of chars, each encoded in $cdyn bits
             ldet = len(self._val)
-            if cdyn < self._clen:
+            if self._per_remap(cdyn):
                 # alphabet constraint: character remapping required
                 try:
                     val = [self._const_alpha.root.index(c) for c in self._val]
                 except Exception:
                     raise(ASN1PEREncodeErr('{0}: character out of alphabet constraint, {1!r}'\
                           .format(self.fullname(), self._val)))
-            elif cdyn == 4:
+            elif cdyn == 4 and self._clen == 4:
                 # numeric string
                 try:
                     val = [self._ALPHA_RE.find(c) for c in self._val]
                 except Exception:
                     raise(ASN1PEREncodeErr('{0}: character out of alphabet, {1!r}'\
                           .format(self.fullname(), self._val)))
-            elif cdyn == 7:
-                # ascii encoding in UPER
+            elif cdyn == 7 or cdyn < self._clen:
+                # ascii encoding in UPER, or character values fitting in cdyn bits
                 try:
                     val = list(map(ord, self._val))
                 except Exception:
@@ -2517,7 +2685,8 @@ Virtual parent for any ASN.1 *String object
                     return GEN
                 else:
                     GEN.extend( ASN1CodecPER.encode_intconst(ldet, self._const_sz) )
-                    if ASN1CodecPER.ALIGNED and ASN1CodecPER._off[-1] % 8:
+                    if ASN1CodecPER.ALIGNED and (ldet or ASN1CodecPER.ALIGN_ZERO_LEN) and self._per_aligned(False) \
+                    and ASN1CodecPER._off[-1] % 8:
                         # realignment
                         GEN.extend( ASN1CodecPER.encode_pad() )
                     self.__to_per_charstr(val, cdyn, ldet, GEN)
@@ -2528,7 +2697,7 @@ Virtual parent for any ASN.1 *String object
                     self.__to_per_szunconst(val, cdyn, ldet, GEN)
                     return GEN
                 else:
-                    if ASN1CodecPER.ALIGNED and ldet > 2 and ASN1CodecPER._off[-1] % 8:
+                    if ASN1CodecPER.ALIGNED and self._per_aligned(True) and ASN1CodecPER._off[-1] % 8:
                         # realignment
                         GEN.extend( ASN1CodecPER.encode_pad() )
                     self.__to_per_charstr(val, cdyn, ldet, GEN)
@@ -2576,34 +2745,20 @@ Virtual parent for any ASN.1 *String object
     # conversion between internal value and ASN.1 BER encoding
     ###
     
+    def _chk_ber_alpha(self):
+        # decoded characters must be in the character set of the type
+        if ASN1CodecBER.DEC_STR_STRICT and self._ALPHA_RE \
+        and not all([c in self._ALPHA_RE for c in self._val]):
+            raise(ASN1BERDecodeErr('{0}: invalid character, {1!r}'\
+                  .format(self.fullname(), self._val)))
+    
     def _decode_ber_cont_ws(self, char, vs):
         if isinstance(vs, list):
             # constructed / fragmented form
             # vs: list of TLV
-            Frag, sfrag = [], []
-            for tlv in vs:
-                Tag, cl, pc, tval, Len, lval = tlv[0:6]
-                if (tval, lval) == (0, 0):
-                    # EOC marker
-                    if tlv != vs[-1]:
-                        raise(ASN1BERDecodeErr('{0}: invalid EOC within String fragments'))
-                    Frag.append( Envelope('EOC', GEN=(Tag, Len)) )
-                elif cl != 0:
-                    raise(ASN1BERDecodeErr('{0}: invalid String fragment tag class, {1!r}'\
-                          .format(self.fullname(), cl)))
-                elif tval != self.TAG:
-                    raise(ASN1BERDecodeErr('{0}: invalid String fragment tag value, {1!r}'\
-                          .format(self.fullname(), tval)))
-                elif pc != 0:
-                    # fragmenting the fragment... damned BER recursivity !
-                    raise(ASN1NotSuppErr('{0}: String fragments within fragments'\
-                          .format(self.fullname())))
-                else:
-                    char._cur, char._len_bit = tlv[6][0], tlv[6][1]
-                    Val = Buf('V', bl=tlv[6][1]-tlv[6][0])
-                    Val._from_char(char)
-                    sfrag.append( Val.to_bytes() )
-                    Frag.append( Envelope('TLV', GEN=(Tag, Len, Val)) )
+            # segments are encoded as OCTET STRING (X.690 8.23.3, 8.23.5)
+            Frag, sfrag = _ber_frag_get_ws(self, char, vs, 4, 'String',
+                                           _ber_frag_dec_buf_ws, self.TAG)
             # generate the V envelope
             V = Envelope('V', GEN=tuple(Frag))
             # process the defragmented string
@@ -2613,7 +2768,7 @@ Virtual parent for any ASN.1 *String object
             try:
                 self._val = b''.join(sfrag).decode(self._codec)
             except Exception as err:
-                raise(ASN1PEREncodeErr('{0}: invalid character, Python codec error, {1}'\
+                raise(ASN1BERDecodeErr('{0}: invalid character, Python codec error, {1}'\
                       .format(self.fullname(), err)))
         else:
             # primitive form
@@ -2628,34 +2783,17 @@ Virtual parent for any ASN.1 *String object
             try:
                 self._val = V.to_bytes().decode(self._codec)
             except Exception as err:
-                raise(ASN1PEREncodeErr('{0}: invalid character, Python codec error, {1}'\
+                raise(ASN1BERDecodeErr('{0}: invalid character, Python codec error, {1}'\
                       .format(self.fullname(), err)))
+        self._chk_ber_alpha()
         return V
     
     def _decode_ber_cont(self, char, vs):
         if isinstance(vs, list):
             # constructed / fragmented form
             # vs: list of TLV
-            sfrag = []
-            for tlv in vs:
-                cl, pc, tval, lval = tlv[0:4]
-                if (tval, lval) == (0, 0):
-                    # EOC marker
-                    if tlv != vs[-1]:
-                        raise(ASN1BERDecodeErr('{0}: invalid EOC within String fragments'))
-                elif cl != 0:
-                    raise(ASN1BERDecodeErr('{0}: invalid String fragment tag class, {1!r}'\
-                          .format(self.fullname(), cl)))
-                elif tval != self.TAG:
-                    raise(ASN1BERDecodeErr('{0}: invalid String fragment tag value, {1!r}'\
-                          .format(self.fullname(), tval)))
-                elif pc != 0:
-                    # fragmenting the fragment... damned BER recursivity !
-                    raise(ASN1NotSuppErr('{0}: String fragments of fragments'\
-                          .format(self.fullname())))
-                else:
-                    char._cur, char._len_bit = tlv[4][0], tlv[4][1]
-                    sfrag.append( char.get_bytes() )
+            # segments are encoded as OCTET STRING (X.690 8.23.3, 8.23.5)
+            sfrag = _ber_frag_get(self, char, vs, 4, 'String', _ber_frag_dec_buf, self.TAG)
             # process the defragmented string
             if self._codec is None:
                 raise(ASN1NotSuppErr('{0}: ISO 2022 codec not supported'\
@@ -2663,7 +2801,7 @@ Virtual parent for any ASN.1 *String object
             try:
                 self._val = b''.join(sfrag).decode(self._codec)
             except Exception as err:
-                raise(ASN1PEREncodeErr('{0}: invalid character, Python codec error, {1}'\
+                raise(ASN1BERDecodeErr('{0}: invalid character, Python codec error, {1}'\
                       .format(self.fullname(), err)))
         else:
             # primitive form
@@ -2675,8 +2813,9 @@ Virtual parent for any ASN.1 *String object
             try:
                 self._val = buf.decode(self._codec)
             except Exception as err:
-                raise(ASN1PEREncodeErr('{0}: invalid character, Python codec error, {1}'\
+                raise(ASN1BERDecodeErr('{0}: invalid character, Python codec error, {1}'\
                       .format(self.fullname(), err)))
+        self._chk_ber_alpha()
     
     def _encode_ber_cont_ws(self):
         if self._codec is None:
@@ -2693,7 +2832,7 @@ Virtual parent for any ASN.1 *String object
             for i in range(0, len(buf), ASN1CodecBER.ENC_OSTR_FRAG):
                 frag = buf[i:i+ASN1CodecBER.ENC_OSTR_FRAG]
                 TLV = Envelope('TLV', GEN=(
-                        ASN1CodecBER.encode_tag_ws(0, 0, self.TAG),
+                        ASN1CodecBER.encode_tag_ws(0, 0, 4),
                         ASN1CodecBER.encode_len_ws(len(frag)),
                         Buf('V', val=frag, bl=8*len(frag))))
                 Frag.append(TLV)
@@ -2717,7 +2856,7 @@ Virtual parent for any ASN.1 *String object
             TLV, lval = [], 0
             for i in range(0, len(buf), ASN1CodecBER.ENC_OSTR_FRAG):
                 frag = buf[i:i+ASN1CodecBER.ENC_OSTR_FRAG]
-                TLV.extend( ASN1CodecBER.encode_tag(0, 0, self.TAG) )
+                TLV.extend( ASN1CodecBER.encode_tag(0, 0, 4) )
                 L = ASN1CodecBER.encode_len(len(frag))
                 TLV.extend( L )
                 TLV.append( (T_BYTES, frag, 8*len(frag)) )
@@ -2751,7 +2890,8 @@ Virtual parent for any ASN.1 *String object
             if ((self._const_sz.rdyn == 0) and (self._const_sz._ev is None) \
             and (self._clen is not None)):
                 # Fixed size
-                b_len = round_p2(self._clen) * self._const_sz.lb
+                # each character on an integral number of octets (X.696 27.1)
+                b_len = 8 * ((self._clen + 7) // 8) * self._const_sz.lb
                 self._val = self._decode_oer_cont(char.get_bytes(b_len))
                 return
         except AttributeError:
@@ -2766,7 +2906,8 @@ Virtual parent for any ASN.1 *String object
             if ((self._const_sz.rdyn == 0) and (self._const_sz._ev is None) \
             and (self._clen is not None)):
                 # Fixed size
-                b_len = round_p2(self._clen) * self._const_sz.lb
+                # each character on an integral number of octets (X.696 27.1)
+                b_len = 8 * ((self._clen + 7) // 8) * self._const_sz.lb
                 buf = Buf('V', bl=b_len)
                 buf._from_char(char)
                 self._struct = Envelope(self._name, GEN=(buf,))
@@ -2960,7 +3101,7 @@ ASN.1 basic type IA5String object
     _ALPHA_RE = \
     '\x00\x01\x02\x03\x04\x05\x06\x07\x08\t\n\x0b\x0c\r\x0e\x0f\x10\x11\x12\x13\x14\x15\x16'\
     '\x17\x18\x19\x1a\x1b\x1c\x1d\x1e\x1f !"#$%&\'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOP'\
-    'QRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~'
+    'QRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~\x7f'
     
     TYPE  = TYPE_STR_IA5
     TAG   = 22

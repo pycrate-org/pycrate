@@ -1,0 +1,1507 @@
+{
+ "source": "https://github.com/eerimoq/asn1tools",
+ "commit": "3fdf723dca5efe077e7e2ef0f3d33f791af0e511",
+ "license": "MIT, Copyright (c) 2017-2019 Erik Moqvist, see LICENSE",
+ "groups": [
+  {
+   "file": "test_uper.py",
+   "test": "test_boolean",
+   "line": 29,
+   "codec": "uper",
+   "spec": "Foo DEFINITIONS AUTOMATIC TAGS ::= BEGIN\nA ::= BOOLEAN\nEND",
+   "vectors": [
+    ["A", true, "80"],
+    ["A", false, "00"]
+   ]
+  },
+  {
+   "file": "test_uper.py",
+   "test": "test_integer",
+   "line": 45,
+   "codec": "uper",
+   "spec": "Foo DEFINITIONS AUTOMATIC TAGS ::= BEGIN\nA ::= INTEGER\nB ::= INTEGER (5..99)\nC ::= INTEGER (-10..10)\nD ::= INTEGER (5..99, ...)\nE ::= INTEGER (1000..1000)\nF ::= SEQUENCE { a INTEGER (4..4), b INTEGER (40..40), c INTEGER (400..400) }\nG ::= B (6..7)\nH ::= SEQUENCE { a G (7..7) }\nI ::= INTEGER (5..99, ..., 101..105)\nJ ::= SEQUENCE { a BOOLEAN, b INTEGER (-10000..704000000000000001), c BOOLEAN }\nEND",
+   "vectors": [
+    ["A", 32768, "03008000"],
+    ["A", 32767, "027fff"],
+    ["A", 256, "020100"],
+    ["A", 255, "0200ff"],
+    ["A", 128, "020080"],
+    ["A", 127, "017f"],
+    ["A", 1, "0101"],
+    ["A", 0, "0100"],
+    ["A", -1, "01ff"],
+    ["A", -128, "0180"],
+    ["A", -129, "02ff7f"],
+    ["A", -256, "02ff00"],
+    ["A", -32768, "028000"],
+    ["A", -32769, "03ff7fff"],
+    ["B", 5, "00"],
+    ["B", 6, "02"],
+    ["B", 99, "bc"],
+    ["C", -10, "00"],
+    ["C", -1, "48"],
+    ["C", 0, "50"],
+    ["C", 1, "58"],
+    ["C", 10, "a0"],
+    ["D", 99, "5e"],
+    ["E", 1000, ""],
+    ["F", {"a": 4, "b": 40, "c": 400}, ""],
+    ["G", 7, "80"],
+    ["H", {"a": 7}, ""],
+    ["I", 103, "80b380"],
+    ["J", {"a": true, "b": 0, "c": true}, "8000000000013884"]
+   ]
+  },
+  {
+   "file": "test_uper.py",
+   "test": "test_real",
+   "line": 109,
+   "codec": "uper",
+   "spec": "Foo DEFINITIONS AUTOMATIC TAGS ::= BEGIN\nA ::= REAL\nB ::= SEQUENCE { a REAL, ... }\nEND",
+   "vectors": [
+    ["A", 0.0, "00"],
+    ["A", {"$f": "-0.0"}, "00"],
+    ["A", {"$f": "inf"}, "0140"],
+    ["A", {"$f": "-inf"}, "0141"],
+    ["A", 1.0, "03800001"],
+    ["A", 1.1, "0980cd08cccccccccccd"],
+    ["A", 1234.5678, "0980d6134a456d5cfaad"],
+    ["A", 8, "03800301"],
+    ["A", 0.625, "0380fd05"],
+    ["A", 10000000000000000146306952306748730309700429878646550592786107871697963642511482159104, "0a8100e90292e32ac68559"],
+    ["A", 1e-86, "0a81feae13e497065cd61f"],
+    ["B", {"a": 1.0}, "01c0000080"],
+    ["B", {"a": 1000000000}, "02c0048ee6b280"]
+   ]
+  },
+  {
+   "file": "test_uper.py",
+   "test": "test_bit_string",
+   "line": 150,
+   "codec": "uper",
+   "spec": "Foo DEFINITIONS AUTOMATIC TAGS ::= BEGIN\nA ::= BIT STRING\nB ::= BIT STRING (SIZE (9))\nC ::= BIT STRING (SIZE (5..7))\nD ::= SEQUENCE { a BOOLEAN, b BIT STRING }\nE ::= BIT STRING { a (0), b (1), c (2) }\nF ::= SEQUENCE { a BIT STRING, b BOOLEAN }\nG ::= BIT STRING { a (0), b (1), c (2) } (SIZE (2..3))\nH ::= BIT STRING { a (3) }\nI ::= BIT STRING { a (0), b (1), c (2) } (SIZE (8..9))\nJ ::= SEQUENCE { a E DEFAULT { b } }\nK ::= SEQUENCE { a E DEFAULT {b, c}, b E DEFAULT '011'B, c E DEFAULT '60'H }\nL ::= SEQUENCE { a E DEFAULT { } }\nM ::= SEQUENCE { a BIT STRING { a(7) } DEFAULT { a } }\nN ::= SEQUENCE { a BIT STRING { a(8) } DEFAULT { a } }\nO ::= SEQUENCE { a SEQUENCE { a E DEFAULT { a } } }\nP ::= SEQUENCE { a A DEFAULT '00'B, b E DEFAULT '00'B }\nQ ::= SEQUENCE SIZE (0..2) OF BIT STRING (SIZE(1..255))\nR ::= SEQUENCE SIZE (0..2) OF BIT STRING (SIZE(1..256))\nS ::= SEQUENCE SIZE (0..2) OF BIT STRING (SIZE(2..256))\nT ::= SEQUENCE SIZE (0..2) OF BIT STRING (SIZE(2..257))\nU ::= BIT STRING (SIZE (1..160, ...))\nV ::= SEQUENCE { a BOOLEAN, b BIT STRING (SIZE (1..160, ...)) }\nW ::= BIT STRING (SIZE(0..65535))\nX ::= BIT STRING (SIZE(0..65536))\nEND",
+   "vectors": [
+    ["A", {"$t": [{"$b": ""}, 0]}, "00"],
+    ["A", {"$t": [{"$b": "00"}, 1]}, "0100"],
+    ["A", {"$t": [{"$b": "40"}, 4]}, "0440"],
+    ["A", {"$t": [{"$b": "0000"}, 9]}, "090000"],
+    ["A", {"$t": [{"$b": "555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555554"}, 2399]}, "895f555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555554"],
+    ["B", {"$t": [{"$b": "1280"}, 9]}, "1280"],
+    ["C", {"$t": [{"$b": "34"}, 6]}, "4d"],
+    ["D", {"a": true, "b": {"$t": [{"$b": "40"}, 4]}}, "8220"],
+    ["E", {"$t": [{"$b": "80"}, 1]}, "0180"],
+    ["E", {"$t": [{"$b": "e0"}, 3]}, "03e0"],
+    ["E", {"$t": [{"$b": "01"}, 8]}, "0801"],
+    ["F", {"a": {"$t": [{"$b": "80"}, 2]}, "b": true}, "02a0"],
+    ["F", {"a": {"$t": [{"$b": ""}, 0]}, "b": true}, "0080"],
+    ["G", {"$t": [{"$b": "80"}, 2]}, "40"],
+    ["G", {"$t": [{"$b": "40"}, 2]}, "20"],
+    ["G", {"$t": [{"$b": "20"}, 3]}, "90"],
+    ["G", {"$t": [{"$b": "00"}, 2]}, "00"],
+    ["J", {"a": {"$t": [{"$b": ""}, 0]}}, "8000"],
+    ["J", {"a": {"$t": [{"$b": "20"}, 3]}}, "8190"],
+    ["J", {"a": {"$t": [{"$b": "40"}, 2]}}, "00"],
+    ["K", {"a": {"$t": [{"$b": "40"}, 2]}, "b": {"$t": [{"$b": "40"}, 2]}, "c": {"$t": [{"$b": "40"}, 2]}}, "e048120480"],
+    ["K", {"a": {"$t": [{"$b": "60"}, 3]}, "b": {"$t": [{"$b": "60"}, 3]}, "c": {"$t": [{"$b": "60"}, 3]}}, "00"],
+    ["L", {"a": {"$t": [{"$b": ""}, 0]}}, "00"],
+    ["M", {"a": {"$t": [{"$b": "01"}, 8]}}, "00"],
+    ["N", {"a": {"$t": [{"$b": "0080"}, 9]}}, "00"],
+    ["O", {"a": {"a": {"$t": [{"$b": "80"}, 1]}}}, "00"],
+    ["O", {"a": {"a": {"$t": [{"$b": "40"}, 2]}}}, "8120"],
+    ["P", {"a": {"$t": [{"$b": "00"}, 2]}, "b": {"$t": [{"$b": "00"}, 2]}}, "00"],
+    ["Q", [{"$t": [{"$b": "40"}, 2]}], "4050"],
+    ["R", [{"$t": [{"$b": "40"}, 2]}], "4050"],
+    ["S", [{"$t": [{"$b": "40"}, 2]}], "4010"],
+    ["T", [{"$t": [{"$b": "40"}, 2]}], "4010"],
+    ["U", {"$t": [{"$b": "80"}, 1]}, "0040"],
+    ["V", {"a": true, "b": {"$t": [{"$b": "e0"}, 3]}}, "80b8"],
+    ["W", {"$t": [{"$b": ""}, 0]}, "0000"],
+    ["X", {"$t": [{"$b": ""}, 0]}, "00"]
+   ]
+  },
+  {
+   "file": "test_uper.py",
+   "test": "test_octet_string",
+   "line": 308,
+   "codec": "uper",
+   "spec": "Foo DEFINITIONS AUTOMATIC TAGS ::= BEGIN\nA ::= OCTET STRING\nB ::= OCTET STRING (SIZE (2))\nC ::= OCTET STRING (SIZE (3))\nD ::= OCTET STRING (SIZE (3..7))\nE ::= SEQUENCE { a BOOLEAN, b OCTET STRING }\nF ::= OCTET STRING (SIZE (1..MAX))\nG ::= OCTET STRING (SIZE (65535))\nH ::= OCTET STRING (SIZE (65536))\nI ::= OCTET STRING (SIZE (MIN..5))\nJ ::= OCTET STRING (SIZE (MIN..MAX))\nK ::= OCTET STRING (SIZE (1..2, ...))\nM ::= SEQUENCE SIZE (0..2) OF OCTET STRING (SIZE (1..256))\nN ::= SEQUENCE SIZE (0..2) OF OCTET STRING (SIZE (1..257))\nO ::= OCTET STRING (SIZE (0..65535))\nP ::= OCTET STRING (SIZE (0..65536))\nEND",
+   "vectors": [
+    ["A", {"$b": "00"}, "0100"],
+    ["A", {"$b": "0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"}, "81f40000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"],
+    ["B", {"$b": "abcd"}, "abcd"],
+    ["C", {"$b": "abcdef"}, "abcdef"],
+    ["D", {"$b": "89abcdef"}, "313579bde0"],
+    ["E", {"a": true, "b": {"$b": "00"}}, "808000"],
+    ["F", {"$b": "12"}, "0112"],
+    ["I", {"$b": ""}, "00"],
+    ["J", {"$b": ""}, "00"],
+    ["K", {"$b": "1234"}, "448d00"],
+    ["K", {"$b": "123456"}, "81891a2b00"],
+    ["M", [{"$b": "1234"}], "40448d00"],
+    ["M", [{"$b": "12345678"}], "40c48d159e00"],
+    ["N", [{"$b": "1234"}], "40224680"],
+    ["N", [{"$b": "12345678"}], "4062468acf00"],
+    ["O", {"$b": ""}, "0000"],
+    ["O", {"$b": "11223344"}, "000411223344"],
+    ["P", {"$b": ""}, "00"],
+    ["P", {"$b": "11223344"}, "0411223344"]
+   ]
+  },
+  {
+   "file": "test_uper.py",
+   "test": "test_object_identifier",
+   "line": 363,
+   "codec": "uper",
+   "spec": "Foo DEFINITIONS AUTOMATIC TAGS ::= BEGIN\nA ::= OBJECT IDENTIFIER\nB ::= SEQUENCE { a BOOLEAN, b OBJECT IDENTIFIER }\nEND",
+   "vectors": [
+    ["A", "1.2", "012a"],
+    ["A", "1.2.3321", "032a9979"],
+    ["B", {"a": true, "b": "1.2"}, "809500"]
+   ]
+  },
+  {
+   "file": "test_uper.py",
+   "test": "test_external",
+   "line": 384,
+   "codec": "uper",
+   "spec": "Foo DEFINITIONS AUTOMATIC TAGS ::= BEGIN\nA ::= EXTERNAL\nEND",
+   "vectors": [
+    ["A", {"encoding": {"$t": ["octet-aligned", {"$b": "12"}]}}, "080890"]
+   ]
+  },
+  {
+   "file": "test_uper.py",
+   "test": "test_enumerated",
+   "line": 399,
+   "codec": "uper",
+   "spec": "Foo DEFINITIONS AUTOMATIC TAGS ::= BEGIN\nA ::= ENUMERATED { one(1) }\nB ::= ENUMERATED { zero(0), one(1), ... }\nC ::= ENUMERATED { one(1), four(4), two(2), ..., six(6), nine(9) }\nD ::= ENUMERATED { a, ..., aa, ab, ac, ad, ae, af, ag, ah, ai, aj, ak, al, am, an, ao, ap, aq, ar, as, at, au, av, aw, ax, ay, az, ba, bb, bc, bd, be, bf, bg, bh, bi, bj, bk, bl, bm, bn, bo, bp, bq, br, bs, bt, bu, bv, bw, bx, by, bz, ca, cb, cc, cd, ce, cf, cg, ch, ci, cj, ck, cl, cm, cn, co, cp, cq, cr, cs, ct, cu, cv, cw, cx, cy, cz, da, db, dc, dd, de, df, dg, dh, di, dj, dk, dl, dm, dn, do, dp, dq, dr, ds, dt, du, dv, dw, dx, dy, dz, ea, eb, ec, ed, ee, ef, eg, eh, ei, ej, ek, el, em, en, eo, ep, eq, er, es, et, eu, ev, ew, ex, ey, ez, fa, fb, fc, fd, fe, ff, fg, fh, fi, fj, fk, fl, fm, fn, fo, fp, fq, fr, fs, ft, fu, fv, fw, fx, fy, fz, ga, gb, gc, gd, ge, gf, gg, gh, gi, gj, gk, gl, gm, gn, go, gp, gq, gr, gs, gt, gu, gv, gw, gx, gy, gz, ha, hb, hc, hd, he, hf, hg, hh, hi, hj, hk, hl, hm, hn, ho, hp, hq, hr, hs, ht, hu, hv, hw, hx, hy, hz, ia, ib, ic, id, ie, if, ig, ih, ii, ij, ik, il, im, in, io, ip, iq, ir, is, it, iu, iv, iw, ix, iy, iz, ja, jb, jc, jd, je, jf, jg, jh, ji, jj, jk, jl, jm, jn, jo, jp, jq, jr, js, jt, ju, jv, jw, jx, jy, jz }\nE ::= SEQUENCE { a ENUMERATED { zero(0), one(1) } DEFAULT one}\nEND",
+   "vectors": [
+    ["A", "one", ""],
+    ["B", "zero", "00"],
+    ["B", "one", "40"],
+    ["C", "one", "00"],
+    ["C", "two", "20"],
+    ["C", "four", "40"],
+    ["C", "six", "80"],
+    ["C", "nine", "81"],
+    ["D", "aa", "80"],
+    ["D", "cl", "bf"],
+    ["D", "cm", "c05000"],
+    ["D", "jv", "c07fc0"],
+    ["D", "jw", "c0804000"],
+    ["D", "jz", "c08040c0"],
+    ["E", {"a": "zero"}, "80"],
+    ["E", {"a": "one"}, "00"]
+   ]
+  },
+  {
+   "file": "test_uper.py",
+   "test": "test_sequence",
+   "line": 461,
+   "codec": "uper",
+   "spec": "Foo DEFINITIONS AUTOMATIC TAGS ::= BEGIN\nA ::= SEQUENCE {}\nB ::= SEQUENCE { a INTEGER DEFAULT 0 }\nC ::= SEQUENCE { a BOOLEAN, ... }\nD ::= SEQUENCE { a BOOLEAN, ..., [[ b BOOLEAN ]] }\nE ::= SEQUENCE { a BOOLEAN, ..., [[ b BOOLEAN ]], ... }\nF ::= SEQUENCE { a BOOLEAN, ..., [[ b BOOLEAN ]], ..., c BOOLEAN }\nG ::= SEQUENCE { a BOOLEAN, ..., [[ b BOOLEAN ]], [[ c BOOLEAN ]], ..., d BOOLEAN }\nH ::= SEQUENCE { a BOOLEAN, ..., ... }\nI ::= SEQUENCE { a BOOLEAN, ..., b BOOLEAN }\nJ ::= SEQUENCE { a BOOLEAN, ..., b BOOLEAN OPTIONAL }\nK ::= SEQUENCE { a BOOLEAN, ..., b BOOLEAN, c BOOLEAN }\nL ::= SEQUENCE { a BOOLEAN, ..., [[ b BOOLEAN, c BOOLEAN ]] }\nM ::= SEQUENCE { a BOOLEAN, ..., [[ b SEQUENCE { a INTEGER } OPTIONAL, c BOOLEAN ]] }\nN ::= SEQUENCE { a BOOLEAN DEFAULT TRUE }\nO ::= SEQUENCE { ..., a BOOLEAN DEFAULT TRUE }\nP ::= SEQUENCE { ..., [[ a BOOLEAN, b BOOLEAN DEFAULT TRUE ]] }\nQ ::= SEQUENCE { a C, b INTEGER }\nR ::= SEQUENCE { a D, b INTEGER }\nS ::= SEQUENCE { a BOOLEAN, ..., b SEQUENCE { a BOOLEAN, b BOOLEAN OPTIONAL, ... } }\nT ::= SEQUENCE { a SEQUENCE OF T OPTIONAL }\nU ::= SEQUENCE { ..., a SEQUENCE { a INTEGER } }\nV ::= SEQUENCE { ..., a BOOLEAN OPTIONAL, b BOOLEAN OPTIONAL, c BOOLEAN OPTIONAL }\nW ::= SEQUENCE { ..., a1 BOOLEAN, a2 BOOLEAN, a3 BOOLEAN, a4 BOOLEAN, a5 BOOLEAN, a6 BOOLEAN, a7 BOOLEAN, a8 BOOLEAN, a9 BOOLEAN, a10 BOOLEAN, a11 BOOLEAN, a12 BOOLEAN, a13 BOOLEAN, a14 BOOLEAN, a15 BOOLEAN, a16 BOOLEAN, a17 BOOLEAN, a18 BOOLEAN, a19 BOOLEAN, a20 BOOLEAN, a21 BOOLEAN, a22 BOOLEAN, a23 BOOLEAN, a24 BOOLEAN, a25 BOOLEAN, a26 BOOLEAN, a27 BOOLEAN, a28 BOOLEAN, a29 BOOLEAN, a30 BOOLEAN, a31 BOOLEAN, a32 BOOLEAN, a33 BOOLEAN, a34 BOOLEAN, a35 BOOLEAN, a36 BOOLEAN, a37 BOOLEAN, a38 BOOLEAN, a39 BOOLEAN, a40 BOOLEAN, a41 BOOLEAN, a42 BOOLEAN, a43 BOOLEAN, a44 BOOLEAN, a45 BOOLEAN, a46 BOOLEAN, a47 BOOLEAN, a48 BOOLEAN, a49 BOOLEAN, a50 BOOLEAN, a51 BOOLEAN, a52 BOOLEAN, a53 BOOLEAN, a54 BOOLEAN, a55 BOOLEAN, a56 BOOLEAN, a57 BOOLEAN, a58 BOOLEAN, a59 BOOLEAN, a60 BOOLEAN, a61 BOOLEAN, a62 BOOLEAN, a63 BOOLEAN, a64 BOOLEAN, a65 BOOLEAN }\nEND",
+   "vectors": [
+    ["A", {}, ""],
+    ["O", {}, "00"],
+    ["B", {"a": 0}, "00"],
+    ["B", {"a": 1}, "808080"],
+    ["C", {"a": true}, "40"],
+    ["D", {"a": true}, "40"],
+    ["E", {"a": true}, "40"],
+    ["H", {"a": true}, "40"],
+    ["I", {"a": true}, "40"],
+    ["J", {"a": true}, "40"],
+    ["K", {"a": true}, "40"],
+    ["L", {"a": true}, "40"],
+    ["M", {"a": true}, "40"],
+    ["N", {"a": true}, "00"],
+    ["N", {"a": false}, "80"],
+    ["P", {}, "00"],
+    ["O", {"a": true}, "8080c000"],
+    ["O", {"a": false}, "80808000"],
+    ["P", {"a": true, "b": true}, "8080a000"],
+    ["P", {"a": true, "b": false}, "8080e000"],
+    ["D", {"a": true, "b": true}, "c0406000"],
+    ["E", {"a": true, "b": true}, "c0406000"],
+    ["F", {"a": true, "c": true}, "60"],
+    ["G", {"a": true, "d": true}, "60"],
+    ["I", {"a": true, "b": true}, "c0406000"],
+    ["J", {"a": true, "b": true}, "c0406000"],
+    ["K", {"a": true, "b": true}, "c0c03000"],
+    ["F", {"a": true, "b": true, "c": true}, "e0203000"],
+    ["K", {"a": true, "b": true, "c": true}, "c0e030003000"],
+    ["L", {"a": true, "b": true, "c": true}, "c0407000"],
+    ["G", {"a": true, "b": true, "d": true}, "e0601800"],
+    ["G", {"a": true, "b": true, "c": true, "d": true}, "e07018001800"],
+    ["M", {"a": true, "b": {"a": 5}, "c": true}, "c040e020b000"],
+    ["Q", {"a": {"a": true}, "b": 100}, "405900"],
+    ["R", {"a": {"a": true, "b": true}, "b": 100}, "c04060005900"],
+    ["S", {"a": true, "b": {"a": true, "b": true}}, "c0405c00"],
+    ["T", {"a": [{}]}, "8080"],
+    ["T", {"a": [{"a": []}]}, "80c000"],
+    ["V", {"a": false}, "82802000"],
+    ["V", {"b": false}, "82402000"],
+    ["V", {"c": false}, "82202000"],
+    ["W", {"a1": true}, "d06000000000000000003000"]
+   ]
+  },
+  {
+   "file": "test_uper.py",
+   "test": "test_sequence_of",
+   "line": 746,
+   "codec": "uper",
+   "spec": "Foo DEFINITIONS AUTOMATIC TAGS ::= BEGIN\nA ::= SEQUENCE OF INTEGER\nB ::= SEQUENCE SIZE (2) OF INTEGER\nC ::= SEQUENCE SIZE (1..5) OF INTEGER\nD ::= SEQUENCE SIZE (1..2, ...) OF INTEGER\nE ::= SEQUENCE SIZE (1..2, ..., 6..7) OF INTEGER\nF ::= SEQUENCE SIZE (1..10000) OF OCTET STRING\nEND",
+   "vectors": [
+    ["A", [], "00"],
+    ["A", [1], "010101"],
+    ["A", [1, 2], "0201010102"],
+    ["B", [1, 2], "01010102"],
+    ["B", [4663, 222322233], "021237040d405e39"],
+    ["C", [1], "002020"],
+    ["C", [1, 2], "2020202040"],
+    ["D", [2, 1], "4040804040"],
+    ["E", [1, 1, 1, 1, 1, 1], "8300808080808080808080808080"],
+    ["F", [{"$b": "56"}, {"$b": "56"}, {"$b": "56"}, {"$b": "56"}, {"$b": "56"}, {"$b": "56"}, {"$b": "56"}, {"$b": "56"}, {"$b": "56"}, {"$b": "56"}, {"$b": "56"}, {"$b": "56"}, {"$b": "56"}, {"$b": "56"}, {"$b": "56"}, {"$b": "56"}, {"$b": "56"}, {"$b": "56"}, {"$b": "56"}, {"$b": "56"}, {"$b": "56"}, {"$b": "56"}, {"$b": "56"}, {"$b": "56"}, {"$b": "56"}, {"$b": "56"}, {"$b": "56"}, {"$b": "56"}, {"$b": "56"}, {"$b": "56"}, {"$b": "56"}, {"$b": "56"}, {"$b": "56"}, {"$b": "56"}, {"$b": "56"}, {"$b": "56"}, {"$b": "56"}, {"$b": "56"}, {"$b": "56"}, {"$b": "56"}, {"$b": "56"}, {"$b": "56"}, {"$b": "56"}, {"$b": "56"}, {"$b": "56"}, {"$b": "56"}, {"$b": "56"}, {"$b": "56"}, {"$b": "56"}, {"$b": "56"}, {"$b": "56"}, {"$b": "56"}, {"$b": "56"}, {"$b": "56"}, {"$b": "56"}, {"$b": "56"}, {"$b": "56"}, {"$b": "56"}, {"$b": "56"}, {"$b": "56"}, {"$b": "56"}, {"$b": "56"}, {"$b": "56"}, {"$b": "56"}, {"$b": "56"}, {"$b": "56"}, {"$b": "56"}, {"$b": "56"}, {"$b": "56"}, {"$b": "56"}, {"$b": "56"}, {"$b": "56"}, {"$b": "56"}, {"$b": "56"}, {"$b": "56"}, {"$b": "56"}, {"$b": "56"}, {"$b": "56"}, {"$b": "56"}, {"$b": "56"}, {"$b": "56"}, {"$b": "56"}, {"$b": "56"}, {"$b": "56"}, {"$b": "56"}, {"$b": "56"}, {"$b": "56"}, {"$b": "56"}, {"$b": "56"}, {"$b": "56"}, {"$b": "56"}, {"$b": "56"}, {"$b": "56"}, {"$b": "56"}, {"$b": "56"}, {"$b": "56"}, {"$b": "56"}, {"$b": "56"}, {"$b": "56"}, {"$b": "56"}, {"$b": "56"}, {"$b": "56"}, {"$b": "56"}, {"$b": "56"}, {"$b": "56"}, {"$b": "56"}, {"$b": "56"}, {"$b": "56"}, {"$b": "56"}, {"$b": "56"}, {"$b": "56"}, {"$b": "56"}, {"$b": "56"}, {"$b": "56"}, {"$b": "56"}, {"$b": "56"}, {"$b": "56"}, {"$b": "56"}, {"$b": "56"}, {"$b": "56"}, {"$b": "56"}, {"$b": "56"}, {"$b": "56"}, {"$b": "56"}, {"$b": "56"}, {"$b": "56"}, {"$b": "56"}, {"$b": "56"}, {"$b": "56"}, {"$b": "56"}, {"$b": "56"}, {"$b": "56"}, {"$b": "56"}, {"$b": "56"}, {"$b": "56"}, {"$b": "56"}, {"$b": "56"}, {"$b": "56"}, {"$b": "56"}, {"$b": "56"}, {"$b": "56"}, {"$b": "56"}, {"$b": "56"}, {"$b": "56"}, {"$b": "56"}, {"$b": "56"}, {"$b": "56"}, {"$b": "56"}, {"$b": "56"}, {"$b": "56"}, {"$b": "56"}, {"$b": "56"}, {"$b": "56"}, {"$b": "56"}, {"$b": "56"}, {"$b": "56"}, {"$b": "56"}, {"$b": "56"}, {"$b": "56"}, {"$b": "56"}, {"$b": "56"}, {"$b": "56"}, {"$b": "56"}, {"$b": "56"}, {"$b": "56"}, {"$b": "56"}, {"$b": "56"}, {"$b": "56"}, {"$b": "56"}, {"$b": "56"}, {"$b": "56"}, {"$b": "56"}, {"$b": "56"}, {"$b": "56"}, {"$b": "56"}, {"$b": "56"}, {"$b": "56"}, {"$b": "56"}, {"$b": "56"}, {"$b": "56"}, {"$b": "56"}, {"$b": "56"}, {"$b": "56"}, {"$b": "56"}, {"$b": "56"}, {"$b": "56"}, {"$b": "56"}, {"$b": "56"}, {"$b": "56"}, {"$b": "56"}, {"$b": "56"}, {"$b": "56"}, {"$b": "56"}, {"$b": "56"}, {"$b": "56"}, {"$b": "56"}, {"$b": "56"}, {"$b": "56"}, {"$b": "56"}, {"$b": "56"}, {"$b": "56"}, {"$b": "56"}, {"$b": "56"}, {"$b": "56"}, {"$b": "56"}, {"$b": "56"}, {"$b": "56"}, {"$b": "56"}, {"$b": "56"}, {"$b": "56"}, {"$b": "56"}, {"$b": "56"}, {"$b": "56"}, {"$b": "56"}, {"$b": "56"}, {"$b": "56"}, {"$b": "56"}, {"$b": "56"}, {"$b": "56"}, {"$b": "56"}, {"$b": "56"}, {"$b": "56"}, {"$b": "56"}, {"$b": "56"}, {"$b": "56"}, {"$b": "56"}, {"$b": "56"}, {"$b": "56"}, {"$b": "56"}, {"$b": "56"}, {"$b": "56"}, {"$b": "56"}, {"$b": "56"}, {"$b": "56"}, {"$b": "56"}, {"$b": "56"}, {"$b": "56"}, {"$b": "56"}, {"$b": "56"}, {"$b": "56"}, {"$b": "56"}, {"$b": "56"}, {"$b": "56"}, {"$b": "56"}, {"$b": "56"}, {"$b": "56"}, {"$b": "56"}, {"$b": "56"}, {"$b": "56"}, {"$b": "56"}, {"$b": "56"}, {"$b": "56"}, {"$b": "56"}, {"$b": "56"}, {"$b": "56"}, {"$b": "56"}, {"$b": "56"}, {"$b": "56"}, {"$b": "56"}, {"$b": "56"}, {"$b": "56"}, {"$b": "56"}, {"$b": "56"}, {"$b": "56"}, {"$b": "56"}, {"$b": "56"}, {"$b": "56"}, {"$b": "56"}, {"$b": "56"}, {"$b": "56"}, {"$b": "56"}, {"$b": "56"}, {"$b": "56"}, {"$b": "56"}, {"$b": "56"}, {"$b": "56"}, {"$b": "56"}, {"$b": "56"}, {"$b": "56"}, {"$b": "56"}, {"$b": "56"}, {"$b": "56"}, {"$b": "56"}, {"$b": "56"}, {"$b": "56"}, {"$b": "56"}, {"$b": "56"}, {"$b": "56"}, {"$b": "56"}, {"$b": "56"}, {"$b": "56"}, {"$b": "56"}, {"$b": "56"}, {"$b": "56"}, {"$b": "56"}, {"$b": "56"}, {"$b": "56"}, {"$b": "56"}, {"$b": "56"}, {"$b": "56"}], "04ac055805580558055805580558055805580558055805580558055805580558055805580558055805580558055805580558055805580558055805580558055805580558055805580558055805580558055805580558055805580558055805580558055805580558055805580558055805580558055805580558055805580558055805580558055805580558055805580558055805580558055805580558055805580558055805580558055805580558055805580558055805580558055805580558055805580558055805580558055805580558055805580558055805580558055805580558055805580558055805580558055805580558055805580558055805580558055805580558055805580558055805580558055805580558055805580558055805580558055805580558055805580558055805580558055805580558055805580558055805580558055805580558055805580558055805580558055805580558055805580558055805580558055805580558055805580558055805580558055805580558055805580558055805580558055805580558055805580558055805580558055805580558055805580558055805580558055805580558055805580558055805580558055805580558055805580558055805580558055805580558055805580558055805580558055805580558055805580558055805580558055805580558055805580558055805580558055805580558055805580558055805580558055805580558055805580558055805580558055805580558055805580558055805580558055805580558055805580558055805580558"]
+   ]
+  },
+  {
+   "file": "test_uper.py",
+   "test": "test_choice",
+   "line": 779,
+   "codec": "uper",
+   "spec": "Foo DEFINITIONS AUTOMATIC TAGS ::= BEGIN\nA ::= CHOICE { a BOOLEAN }\nB ::= CHOICE { a BOOLEAN, ... }\nC ::= CHOICE { a BOOLEAN, b INTEGER, ..., [[ c BOOLEAN ]] }\nD ::= CHOICE { a BOOLEAN, ..., [[ b BOOLEAN ]], ... }\nE ::= CHOICE { a BOOLEAN, ..., [[ b BOOLEAN ]], [[ c BOOLEAN ]], ... }\nF ::= CHOICE { a BOOLEAN, ..., ... }\nG ::= CHOICE { a BOOLEAN, ..., b BOOLEAN }\nH ::= CHOICE { a BOOLEAN, ..., b BOOLEAN, c BOOLEAN }\nI ::= CHOICE { a BOOLEAN, ..., [[ b BOOLEAN, c BOOLEAN ]] }\nJ ::= CHOICE { a BOOLEAN, ..., [[ b CHOICE { a INTEGER }, c BOOLEAN ]] }\nK ::= CHOICE { a BOOLEAN, b BOOLEAN, c BOOLEAN, ..., d BOOLEAN, e BOOLEAN, f BOOLEAN, g BOOLEAN, h BOOLEAN }\nL ::= CHOICE { a BOOLEAN, b BOOLEAN, c BOOLEAN, ..., d BOOLEAN, e BOOLEAN, f BOOLEAN, g BOOLEAN, h BOOLEAN, i BOOLEAN }\nEND",
+   "vectors": [
+    ["A", {"$t": ["a", true]}, "80"],
+    ["B", {"$t": ["a", true]}, "40"],
+    ["C", {"$t": ["a", true]}, "20"],
+    ["C", {"$t": ["b", 1]}, "404040"],
+    ["C", {"$t": ["c", true]}, "800180"],
+    ["D", {"$t": ["a", true]}, "40"],
+    ["D", {"$t": ["b", true]}, "800180"],
+    ["E", {"$t": ["a", true]}, "40"],
+    ["E", {"$t": ["b", true]}, "800180"],
+    ["E", {"$t": ["c", true]}, "810180"],
+    ["F", {"$t": ["a", true]}, "40"],
+    ["G", {"$t": ["a", true]}, "40"],
+    ["G", {"$t": ["b", true]}, "800180"],
+    ["H", {"$t": ["a", true]}, "40"],
+    ["H", {"$t": ["b", true]}, "800180"],
+    ["H", {"$t": ["c", true]}, "810180"],
+    ["I", {"$t": ["a", true]}, "40"],
+    ["I", {"$t": ["b", true]}, "800180"],
+    ["I", {"$t": ["c", true]}, "810180"],
+    ["J", {"$t": ["a", true]}, "40"],
+    ["J", {"$t": ["b", {"$t": ["a", 1]}]}, "80020101"],
+    ["J", {"$t": ["c", true]}, "810180"],
+    ["L", {"$t": ["i", true]}, "850180"]
+   ]
+  },
+  {
+   "file": "test_uper.py",
+   "test": "test_utf8_string",
+   "line": 919,
+   "codec": "uper",
+   "spec": "Foo DEFINITIONS AUTOMATIC TAGS ::= BEGIN\nA ::= SEQUENCE { a BOOLEAN, b UTF8String, c UTF8String OPTIONAL}\nB ::= UTF8String (SIZE (10))\nC ::= UTF8String (SIZE (0..1))\nD ::= UTF8String (SIZE (2..3) ^ (FROM (\"a\"..\"g\")))\nE ::= UTF8String\nEND",
+   "vectors": [
+    ["A", {"a": true, "b": ""}, "4000"],
+    ["A", {"a": true, "b": "1", "c": "foo"}, "c04c40d99bdbc0"],
+    ["A", {"a": true, "b": "111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111"}, "604b0c4c4c4c4c4c4c4c4c4c4c4c4c4c4c4c4c4c4c4c4c4c4c4c4c4c4c4c4c4c4c4c4c4c4c4c4c4c4c4c4c4c4c4c4c4c4c4c4c4c4c4c4c4c4c4c4c4c4c4c4c4c4c4c4c4c4c4c4c4c4c4c4c4c4c4c4c4c4c4c4c4c4c4c4c4c4c4c4c4c4c4c4c4c4c4c4c4c4c4c4c4c4c4c4c4c4c4c4c4c4c4c4c4c4c4c4c4c4c4c4c4c4c4c4c4c4c4c4c4c4c4c4c4c4c4c4c4c4c4c4c4c4c4c4c4c4c4c4c4c4c4c4c4c4c4c4c4c4c4c4c4c4c4c4c4c4c4c4c4c4c4c4c4c4c4c4c4c4c4c4c4c4c4c4c4c4c4c4c4c4c4c4c4c4c4c4c4c4c4c4c4c4c4c4c4c4c4c4c4c4c4c4c4c4c4c4c4c4c4c4c4c4c4c4c4c4c4c4c4c4c4c4c4c4c4c4c4c4c4c4c4c4c4c4c4c4c4c4c4c4c4c4c4c4c4c4c4c4c4c4c4c4c4c4c4c4c4c4c4c4c4c4c4c4c4c4c4c4c4c4c4c4c4c4c4c4c4c4c4c4c4c4c4c4c4c4c4c4c4c40"],
+    ["B", "1234567890", "0a31323334353637383930"],
+    ["C", "", "00"],
+    ["C", "P", "0150"],
+    ["D", "agg", "03616767"],
+    ["E", "bar", "03626172"],
+    ["E", "a\u1010c", "0561e1809063"]
+   ]
+  },
+  {
+   "file": "test_uper.py",
+   "test": "test_numeric_string",
+   "line": 965,
+   "codec": "uper",
+   "spec": "Foo DEFINITIONS AUTOMATIC TAGS ::= BEGIN\nA ::= NumericString\nB ::= NumericString (SIZE (5))\nC ::= NumericString (SIZE (19..133))\nD ::= NumericString (FROM (\"0\"..\"5\"))\nE ::= NumericString (FROM (\"0\"..\"2\", ..., \"4\"..\"5\"))\nF ::= NumericString (SIZE (1..4, ..., 6..7))\nG ::= NumericString (SIZE (0..MAX))\nH ::= NumericString (SIZE (2..MAX))\nEND",
+   "vectors": [
+    ["A", " 0123456789", "0b0123456789a0"],
+    ["B", "1 9 5", "20a060"],
+    ["C", "0123456789 9876543210", "042468acf1341530eca86420"],
+    ["D", "5", "01a0"],
+    ["F", "0", "02"],
+    ["G", "", "00"],
+    ["H", "345", "034560"]
+   ]
+  },
+  {
+   "file": "test_uper.py",
+   "test": "test_printable_string",
+   "line": 1022,
+   "codec": "uper",
+   "spec": "Foo DEFINITIONS AUTOMATIC TAGS ::= BEGIN\nA ::= PrintableString\nB ::= PrintableString (SIZE (16))\nC ::= PrintableString (SIZE (0..31))\nD ::= SEQUENCE { a BOOLEAN, b PrintableString (SIZE (36)), c BOOLEAN }\nE ::= SEQUENCE { a BOOLEAN, b PrintableString (SIZE (0..22)), c BOOLEAN }\nF ::= SEQUENCE { a BOOLEAN, b PrintableString, c BOOLEAN }\nEND",
+   "vectors": [
+    ["B", "0123456789abcdef", "60c593368d5b3770e70e2c7932e6"],
+    ["C", "", "00"],
+    ["C", "2", "0b20"],
+    ["D", {"a": true, "b": "123123123123123123123123123123123123", "c": true}, "b164cd8b266c593362c99b164cd8b266c593362c99b164cd8b266c593362c99c"],
+    ["E", {"a": true, "b": "", "c": true}, "82"],
+    ["F", {"a": true, "b": "123", "c": true}, "81b164ce"]
+   ]
+  },
+  {
+   "file": "test_uper.py",
+   "test": "test_ia5_string",
+   "line": 1087,
+   "codec": "uper",
+   "spec": "Foo DEFINITIONS AUTOMATIC TAGS ::= BEGIN\nA ::= IA5String\nB ::= IA5String (SIZE (1..256))\nC ::= IA5String (SIZE (2))\nD ::= IA5String (SIZE (19..133))\nEND",
+   "vectors": [
+    ["A", "bar", "03c58790"],
+    ["A", "HejHoppHappHippAbcdeHejHoppHappHippAbcdeHejHoppHappHippAbcdeHejHoppHappHippAbcdeHejHoppHappHippAbcdeHejHoppHappHippAbcdeHejHoppHappHippAbcdeHejHoppHappHippAbcdeHejHoppHappHippAbcdeHejHoppHappHippAbcdeHejHoppHappHippAbcdeHejHoppHappHippAbcdeHejHoppHappHippAbcdeHejHoppHappHippAbcdeHejHoppHappHippAbcdeHejHoppHappHippAbcdeHejHoppHappHippAbcde", "81549197548dfc3848c3c3848d3c3841c58f2659197548dfc3848c3c3848d3c3841c58f2659197548dfc3848c3c3848d3c3841c58f2659197548dfc3848c3c3848d3c3841c58f2659197548dfc3848c3c3848d3c3841c58f2659197548dfc3848c3c3848d3c3841c58f2659197548dfc3848c3c3848d3c3841c58f2659197548dfc3848c3c3848d3c3841c58f2659197548dfc3848c3c3848d3c3841c58f2659197548dfc3848c3c3848d3c3841c58f2659197548dfc3848c3c3848d3c3841c58f2659197548dfc3848c3c3848d3c3841c58f2659197548dfc3848c3c3848d3c3841c58f2659197548dfc3848c3c3848d3c3841c58f2659197548dfc3848c3c3848d3c3841c58f2659197548dfc3848c3c3848d3c3841c58f2659197548dfc3848c3c3848d3c3841c58f2650"],
+    ["B", "Hej", "02919750"],
+    ["C", "He", "9194"],
+    ["D", "HejHoppHappHippAbcde", "03232ea91bf870918787091a7870838b1e4ca0"]
+   ]
+  },
+  {
+   "file": "test_uper.py",
+   "test": "test_visible_string",
+   "line": 1163,
+   "codec": "uper",
+   "spec": "Foo DEFINITIONS AUTOMATIC TAGS ::= BEGIN\nA ::= VisibleString (SIZE (19..133))\nB ::= VisibleString (SIZE (5))\nC ::= VisibleString (SIZE (19..1000))\nD ::= VisibleString (FROM (\"a\"..\"z\")) (SIZE (1..255))\nEND",
+   "vectors": [
+    ["A", "HejHoppHappHippAbcde", "03232ea91bf870918787091a7870838b1e4ca0"],
+    ["B", "Hejaa", "9197561c20"],
+    ["C", "HejHoppHappHippAbcdeHejHoppHappHippAbcdeHejHoppHappHippAbcdeHejHoppHappHippAbcdeHejHoppHappHippAbcdeHejHoppHappHippAbcdeHejHoppHappHippAbcdeHejHoppHappHippAbcdeHejHoppHappHippAbcdeHejHoppHappHippAbcdeHejHoppHappHippAbcdeHejHoppHappHippAbcdeHejHoppHappHippAbcdeHejHoppHappHippAbcdeHejHoppHappHippAbcdeHejHoppHappHippAbcdeHejHoppHappHippAbcde", "506465d5237f0e1230f0e1234f0e107163c996465d5237f0e1230f0e1234f0e107163c996465d5237f0e1230f0e1234f0e107163c996465d5237f0e1230f0e1234f0e107163c996465d5237f0e1230f0e1234f0e107163c996465d5237f0e1230f0e1234f0e107163c996465d5237f0e1230f0e1234f0e107163c996465d5237f0e1230f0e1234f0e107163c996465d5237f0e1230f0e1234f0e107163c996465d5237f0e1230f0e1234f0e107163c996465d5237f0e1230f0e1234f0e107163c996465d5237f0e1230f0e1234f0e107163c996465d5237f0e1230f0e1234f0e107163c996465d5237f0e1230f0e1234f0e107163c996465d5237f0e1230f0e1234f0e107163c996465d5237f0e1230f0e1234f0e107163c996465d5237f0e1230f0e1234f0e107163c994"],
+    ["D", "hej", "023912"]
+   ]
+  },
+  {
+   "file": "test_uper.py",
+   "test": "test_general_string",
+   "line": 1217,
+   "codec": "uper",
+   "spec": "Foo DEFINITIONS AUTOMATIC TAGS ::= BEGIN\nA ::= GeneralString\nB ::= SEQUENCE { a BOOLEAN, b GeneralString }\nEND",
+   "vectors": [
+    ["A", "", "00"],
+    ["A", "2", "0132"],
+    ["B", {"a": false, "b": "K"}, "00a580"]
+   ]
+  },
+  {
+   "file": "test_uper.py",
+   "test": "test_bmp_string",
+   "line": 1238,
+   "codec": "uper",
+   "spec": "Foo DEFINITIONS AUTOMATIC TAGS ::= BEGIN\nA ::= BMPString\nB ::= SEQUENCE { a BOOLEAN, b BMPString }\nC ::= SEQUENCE { a BMPString (SIZE(1..128)), b BMPString (SIZE(1..256)) }\nEND",
+   "vectors": [
+    ["A", "", "00"],
+    ["A", "123", "03003100320033"],
+    ["B", {"a": false, "b": "K"}, "00802580"],
+    ["C", {"a": "123", "b": "123"}, "0400620064006604006200640066"]
+   ]
+  },
+  {
+   "file": "test_uper.py",
+   "test": "test_graphic_string",
+   "line": 1266,
+   "codec": "uper",
+   "spec": "Foo DEFINITIONS AUTOMATIC TAGS ::= BEGIN\nA ::= GraphicString\nB ::= SEQUENCE { a BOOLEAN, b GraphicString }\nEND",
+   "vectors": [
+    ["A", "", "00"],
+    ["A", "2", "0132"],
+    ["B", {"a": false, "b": "K"}, "00a580"]
+   ]
+  },
+  {
+   "file": "test_uper.py",
+   "test": "test_teletex_string",
+   "line": 1287,
+   "codec": "uper",
+   "spec": "Foo DEFINITIONS AUTOMATIC TAGS ::= BEGIN\nA ::= TeletexString\nB ::= SEQUENCE { a BOOLEAN, b TeletexString }\nEND",
+   "vectors": [
+    ["A", "123", "03313233"],
+    ["B", {"a": false, "b": "K"}, "00a580"]
+   ]
+  },
+  {
+   "file": "test_uper.py",
+   "test": "test_universal_string",
+   "line": 1307,
+   "codec": "uper",
+   "spec": "Foo DEFINITIONS AUTOMATIC TAGS ::= BEGIN\nA ::= UniversalString\nB ::= SEQUENCE { a BOOLEAN, b UniversalString }\nEND",
+   "vectors": [
+    ["A", "\u00e5\u00e4\u00f6", "03000000e5000000e4000000f6"],
+    ["A", "1\ud800\ude03Q", "03000000310001020300000051"],
+    ["B", {"a": false, "b": "K"}, "008000002580"]
+   ]
+  },
+  {
+   "file": "test_uper.py",
+   "test": "test_containing",
+   "line": 2525,
+   "codec": "uper",
+   "spec": "Foo DEFINITIONS AUTOMATIC TAGS ::= BEGIN\nA ::= BOOLEAN\nB ::= SEQUENCE { a BOOLEAN, b OCTET STRING (CONTAINING A)}\nEND",
+   "vectors": [
+    ["B", {"a": false, "b": {"$b": "80"}}, "00c000"]
+   ]
+  },
+  {
+   "file": "test_per.py",
+   "test": "test_boolean",
+   "line": 25,
+   "codec": "per",
+   "spec": "Foo DEFINITIONS AUTOMATIC TAGS ::= BEGIN\nA ::= BOOLEAN\nB ::= SEQUENCE { a BOOLEAN, b BOOLEAN }\nEND",
+   "vectors": [
+    ["A", true, "80"],
+    ["A", false, "00"],
+    ["B", {"a": false, "b": false}, "00"],
+    ["B", {"a": true, "b": false}, "80"],
+    ["B", {"a": false, "b": true}, "40"],
+    ["B", {"a": true, "b": true}, "c0"]
+   ]
+  },
+  {
+   "file": "test_per.py",
+   "test": "test_integer",
+   "line": 55,
+   "codec": "per",
+   "spec": "Foo DEFINITIONS AUTOMATIC TAGS ::= BEGIN\nA ::= INTEGER\nB ::= INTEGER (5..99)\nC ::= SEQUENCE { a BOOLEAN, b INTEGER, c BOOLEAN, d INTEGER (-10..400) }\nD ::= INTEGER (0..254)\nE ::= INTEGER (0..255)\nF ::= INTEGER (0..256)\nG ::= INTEGER (0..65535)\nH ::= INTEGER (0..65536)\nI ::= INTEGER (0..10000000000)\nJ ::= SEQUENCE { a BOOLEAN, b INTEGER (0..254), c INTEGER (0..255), d BOOLEAN, e INTEGER (0..256) }\nK ::= B (6..7)\nL ::= SEQUENCE { a K (7..7) }\nM ::= INTEGER (5..99, ..., 101..105)\nN ::= INTEGER (0..65535)\nO ::= INTEGER (0..65536)\nP ::= INTEGER (0..2147483647)\nQ ::= INTEGER (0..4294967295)\nR ::= INTEGER (0..4294967296)\nS ::= SEQUENCE { a BOOLEAN, b INTEGER (-10000..704000000000000001), c BOOLEAN }\nEND",
+   "vectors": [
+    ["A", 32768, "03008000"],
+    ["A", 32767, "027fff"],
+    ["A", 256, "020100"],
+    ["A", 255, "0200ff"],
+    ["A", 128, "020080"],
+    ["A", 127, "017f"],
+    ["A", 2, "0102"],
+    ["A", 1, "0101"],
+    ["A", 0, "0100"],
+    ["A", -1, "01ff"],
+    ["A", -128, "0180"],
+    ["A", -129, "02ff7f"],
+    ["A", -256, "02ff00"],
+    ["A", -32768, "028000"],
+    ["A", -32769, "03ff7fff"],
+    ["B", 5, "00"],
+    ["B", 6, "02"],
+    ["B", 99, "bc"],
+    ["C", {"a": true, "b": 43554344223, "c": false, "d": -9}, "80050a240a8d1f000001"],
+    ["D", 253, "fd"],
+    ["E", 253, "fd"],
+    ["F", 253, "00fd"],
+    ["G", 253, "00fd"],
+    ["H", 253, "00fd"],
+    ["H", 256, "400100"],
+    ["H", 65536, "80010000"],
+    ["I", 0, "0000"],
+    ["I", 1, "0001"],
+    ["I", 10000000000, "8002540be400"],
+    ["J", {"a": false, "b": 253, "c": 253, "d": false, "e": 253}, "7e80fd0000fd"],
+    ["K", 7, "80"],
+    ["L", {"a": 7}, ""],
+    ["M", 103, "800167"],
+    ["N", 1, "0001"],
+    ["N", 255, "00ff"],
+    ["N", 256, "0100"],
+    ["N", 65535, "ffff"],
+    ["O", 1, "0001"],
+    ["O", 255, "00ff"],
+    ["O", 256, "400100"],
+    ["O", 65535, "40ffff"],
+    ["O", 65536, "80010000"],
+    ["P", 1, "0001"],
+    ["P", 255, "00ff"],
+    ["P", 256, "400100"],
+    ["P", 65535, "40ffff"],
+    ["P", 65536, "80010000"],
+    ["P", 16777215, "80ffffff"],
+    ["P", 16777216, "c001000000"],
+    ["P", 100000000, "c005f5e100"],
+    ["Q", 4294967295, "c0ffffffff"],
+    ["R", 4294967296, "800100000000"],
+    ["S", {"a": true, "b": 0, "c": true}, "90271080"]
+   ]
+  },
+  {
+   "file": "test_per.py",
+   "test": "test_real",
+   "line": 163,
+   "codec": "per",
+   "spec": "Foo DEFINITIONS AUTOMATIC TAGS ::= BEGIN\nA ::= REAL\nB ::= SEQUENCE { a REAL, ... }\nEND",
+   "vectors": [
+    ["A", 0.0, "00"],
+    ["A", {"$f": "-0.0"}, "00"],
+    ["A", {"$f": "inf"}, "0140"],
+    ["A", {"$f": "-inf"}, "0141"],
+    ["A", 1.0, "03800001"],
+    ["B", {"a": 1.0}, "0003800001"],
+    ["B", {"a": 1000000000}, "000580091dcd65"]
+   ]
+  },
+  {
+   "file": "test_per.py",
+   "test": "test_bit_string",
+   "line": 190,
+   "codec": "per",
+   "spec": "Foo DEFINITIONS AUTOMATIC TAGS ::= BEGIN\nA ::= BIT STRING\nB ::= BIT STRING (SIZE (9))\nC ::= BIT STRING (SIZE (5..7))\nD ::= SEQUENCE { a BOOLEAN, b BIT STRING }\nE ::= SEQUENCE { a BOOLEAN, b BIT STRING (SIZE(1)), c BIT STRING (SIZE(16)) }\nF ::= BIT STRING { a (0), b (1), c (2) }\nG ::= SEQUENCE { a BIT STRING, b BOOLEAN }\nH ::= SEQUENCE SIZE (0..2) OF BIT STRING (SIZE(1..255))\nI ::= SEQUENCE SIZE (0..2) OF BIT STRING (SIZE(1..256))\nJ ::= SEQUENCE SIZE (0..2) OF BIT STRING (SIZE(2..256))\nK ::= SEQUENCE SIZE (0..2) OF BIT STRING (SIZE(2..257))\nL ::= BIT STRING (SIZE (1..160, ...))\nM ::= SEQUENCE { a BOOLEAN, b BIT STRING (SIZE (1..160, ...)) }\nN ::= BIT STRING (SIZE(0..65535))\nO ::= BIT STRING (SIZE(0..65536))\nEND",
+   "vectors": [
+    ["A", {"$t": [{"$b": "40"}, 4]}, "0440"],
+    ["A", {"$t": [{"$b": "555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555554"}, 2399]}, "895f555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555554"],
+    ["B", {"$t": [{"$b": "1280"}, 9]}, "1280"],
+    ["C", {"$t": [{"$b": "34"}, 6]}, "4034"],
+    ["D", {"a": true, "b": {"$t": [{"$b": "40"}, 4]}}, "800440"],
+    ["E", {"a": true, "b": {"$t": [{"$b": "80"}, 1]}, "c": {"$t": [{"$b": "7f01"}, 16]}}, "dfc040"],
+    ["F", {"$t": [{"$b": "80"}, 1]}, "0180"],
+    ["F", {"$t": [{"$b": "e0"}, 3]}, "03e0"],
+    ["F", {"$t": [{"$b": "01"}, 8]}, "0801"],
+    ["G", {"a": {"$t": [{"$b": "80"}, 2]}, "b": true}, "02a0"],
+    ["G", {"a": {"$t": [{"$b": ""}, 0]}, "b": true}, "0080"],
+    ["H", [{"$t": [{"$b": "40"}, 2]}], "404040"],
+    ["I", [{"$t": [{"$b": "40"}, 2]}], "400140"],
+    ["J", [{"$t": [{"$b": "40"}, 2]}], "400040"],
+    ["K", [{"$t": [{"$b": "40"}, 2]}], "400040"],
+    ["L", {"$t": [{"$b": "80"}, 1]}, "000080"],
+    ["M", {"a": true, "b": {"$t": [{"$b": "e0"}, 3]}}, "8080e0"],
+    ["N", {"$t": [{"$b": ""}, 0]}, "0000"],
+    ["O", {"$t": [{"$b": ""}, 0]}, "00"]
+   ]
+  },
+  {
+   "file": "test_per.py",
+   "test": "test_octet_string",
+   "line": 275,
+   "codec": "per",
+   "spec": "Foo DEFINITIONS AUTOMATIC TAGS ::= BEGIN\nA ::= OCTET STRING\nB ::= OCTET STRING (SIZE (2))\nC ::= OCTET STRING (SIZE (3))\nD ::= OCTET STRING (SIZE (3..7))\nE ::= SEQUENCE { a BOOLEAN, b OCTET STRING }\nF ::= SEQUENCE { a BOOLEAN, b OCTET STRING (SIZE(1)), c OCTET STRING (SIZE(2)) }\nG ::= SEQUENCE { a BOOLEAN, b OCTET STRING (SIZE(3)) }\nH ::= OCTET STRING (SIZE (65535))\nI ::= OCTET STRING (SIZE (65536))\nJ ::= OCTET STRING (SIZE (1..MAX))\nK ::= OCTET STRING (SIZE (MIN..5))\nL ::= OCTET STRING (SIZE (1..2, ...))\nM ::= SEQUENCE SIZE (0..2) OF OCTET STRING (SIZE(1..255))\nN ::= SEQUENCE SIZE (0..2) OF OCTET STRING (SIZE(1..256))\nO ::= SEQUENCE SIZE (0..2) OF OCTET STRING (SIZE(2..256))\nP ::= SEQUENCE SIZE (0..2) OF OCTET STRING (SIZE(2..257))\nEND",
+   "vectors": [
+    ["A", {"$b": "00"}, "0100"],
+    ["A", {"$b": "0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"}, "81f40000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"],
+    ["B", {"$b": "abcd"}, "abcd"],
+    ["C", {"$b": "abcdef"}, "abcdef"],
+    ["D", {"$b": "89abcdef"}, "2089abcdef"],
+    ["E", {"a": true, "b": {"$b": "00"}}, "800100"],
+    ["E", {"a": true, "b": {"$b": "000102"}}, "8003000102"],
+    ["F", {"a": true, "b": {"$b": "12"}, "c": {"$b": "3456"}}, "891a2b00"],
+    ["G", {"a": true, "b": {"$b": "000102"}}, "80000102"],
+    ["J", {"$b": "12"}, "0112"],
+    ["K", {"$b": ""}, "00"],
+    ["L", {"$b": "1234"}, "401234"],
+    ["L", {"$b": "123456"}, "8003123456"],
+    ["M", [{"$b": "1234"}], "40401234"],
+    ["M", [{"$b": "12345678"}], "40c012345678"],
+    ["N", [{"$b": "1234"}], "40011234"],
+    ["N", [{"$b": "12345678"}], "400312345678"],
+    ["O", [{"$b": "123456"}], "4040123456"],
+    ["O", [{"$b": "12345678"}], "408012345678"],
+    ["P", [{"$b": "123456"}], "4001123456"],
+    ["P", [{"$b": "12345678"}], "400212345678"]
+   ]
+  },
+  {
+   "file": "test_per.py",
+   "test": "test_object_identifier",
+   "line": 353,
+   "codec": "per",
+   "spec": "Foo DEFINITIONS AUTOMATIC TAGS ::= BEGIN\nA ::= OBJECT IDENTIFIER\nB ::= SEQUENCE { a BOOLEAN, b OBJECT IDENTIFIER }\nEND",
+   "vectors": [
+    ["A", "1.2", "012a"],
+    ["A", "1.2.3321", "032a9979"],
+    ["B", {"a": true, "b": "1.2"}, "80012a"]
+   ]
+  },
+  {
+   "file": "test_per.py",
+   "test": "test_external",
+   "line": 374,
+   "codec": "per",
+   "spec": "Foo DEFINITIONS AUTOMATIC TAGS ::= BEGIN\nA ::= EXTERNAL\nEND",
+   "vectors": [
+    ["A", {"encoding": {"$t": ["octet-aligned", {"$b": "12"}]}}, "080112"]
+   ]
+  },
+  {
+   "file": "test_per.py",
+   "test": "test_enumerated",
+   "line": 389,
+   "codec": "per",
+   "spec": "Foo DEFINITIONS AUTOMATIC TAGS ::= BEGIN\nA ::= ENUMERATED { one(1) }\nB ::= ENUMERATED { zero(0), one(1), ... }\nC ::= ENUMERATED { one(1), four(4), two(2), ..., six(6), nine(9) }\nD ::= ENUMERATED { a, ..., aa, ab, ac, ad, ae, af, ag, ah, ai, aj, ak, al, am, an, ao, ap, aq, ar, as, at, au, av, aw, ax, ay, az, ba, bb, bc, bd, be, bf, bg, bh, bi, bj, bk, bl, bm, bn, bo, bp, bq, br, bs, bt, bu, bv, bw, bx, by, bz, ca, cb, cc, cd, ce, cf, cg, ch, ci, cj, ck, cl, cm, cn, co, cp, cq, cr, cs, ct, cu, cv, cw, cx, cy, cz, da, db, dc, dd, de, df, dg, dh, di, dj, dk, dl, dm, dn, do, dp, dq, dr, ds, dt, du, dv, dw, dx, dy, dz, ea, eb, ec, ed, ee, ef, eg, eh, ei, ej, ek, el, em, en, eo, ep, eq, er, es, et, eu, ev, ew, ex, ey, ez, fa, fb, fc, fd, fe, ff, fg, fh, fi, fj, fk, fl, fm, fn, fo, fp, fq, fr, fs, ft, fu, fv, fw, fx, fy, fz, ga, gb, gc, gd, ge, gf, gg, gh, gi, gj, gk, gl, gm, gn, go, gp, gq, gr, gs, gt, gu, gv, gw, gx, gy, gz, ha, hb, hc, hd, he, hf, hg, hh, hi, hj, hk, hl, hm, hn, ho, hp, hq, hr, hs, ht, hu, hv, hw, hx, hy, hz, ia, ib, ic, id, ie, if, ig, ih, ii, ij, ik, il, im, in, io, ip, iq, ir, is, it, iu, iv, iw, ix, iy, iz, ja, jb, jc, jd, je, jf, jg, jh, ji, jj, jk, jl, jm, jn, jo, jp, jq, jr, js, jt, ju, jv, jw, jx, jy, jz }\nE ::= SEQUENCE { a BOOLEAN, b B }\nF ::= SEQUENCE { a ENUMERATED { zero(0), one(1) } DEFAULT one}\nEND",
+   "vectors": [
+    ["A", "one", ""],
+    ["B", "zero", "00"],
+    ["B", "one", "40"],
+    ["C", "one", "00"],
+    ["C", "two", "20"],
+    ["C", "four", "40"],
+    ["C", "six", "80"],
+    ["C", "nine", "81"],
+    ["D", "aa", "80"],
+    ["D", "cl", "bf"],
+    ["D", "cm", "c05000"],
+    ["D", "jv", "c07fc0"],
+    ["D", "jw", "c0804000"],
+    ["D", "jz", "c08040c0"],
+    ["E", {"a": true, "b": "zero"}, "80"],
+    ["E", {"a": true, "b": "one"}, "a0"],
+    ["F", {"a": "zero"}, "80"],
+    ["F", {"a": "one"}, "00"]
+   ]
+  },
+  {
+   "file": "test_per.py",
+   "test": "test_sequence",
+   "line": 466,
+   "codec": "per",
+   "spec": "Foo DEFINITIONS AUTOMATIC TAGS ::= BEGIN\nA ::= SEQUENCE {}\nB ::= SEQUENCE { a INTEGER DEFAULT 0 }\nC ::= SEQUENCE { a BOOLEAN, ... }\nD ::= SEQUENCE { a BOOLEAN, ..., [[ b BOOLEAN ]] }\nE ::= SEQUENCE { a BOOLEAN, ..., [[ b BOOLEAN ]], ... }\nF ::= SEQUENCE { a BOOLEAN, ..., [[ b BOOLEAN ]], ..., c BOOLEAN }\nG ::= SEQUENCE { a BOOLEAN, ..., [[ b BOOLEAN ]], [[ c BOOLEAN ]], ..., d BOOLEAN }\nH ::= SEQUENCE { a BOOLEAN, ..., ... }\nI ::= SEQUENCE { a BOOLEAN, ..., b BOOLEAN }\nJ ::= SEQUENCE { a BOOLEAN, ..., b BOOLEAN OPTIONAL }\nK ::= SEQUENCE { a BOOLEAN, ..., b BOOLEAN, c BOOLEAN }\nL ::= SEQUENCE { a BOOLEAN, ..., [[ b BOOLEAN, c BOOLEAN ]] }\nM ::= SEQUENCE { a BOOLEAN, ..., [[ b SEQUENCE { a INTEGER } OPTIONAL, c BOOLEAN ]] }\nN ::= SEQUENCE { a BOOLEAN DEFAULT TRUE }\nO ::= SEQUENCE { ..., a BOOLEAN DEFAULT TRUE }\nP ::= SEQUENCE { ..., [[ a BOOLEAN, b BOOLEAN DEFAULT TRUE ]] }\nQ ::= SEQUENCE { a C, b INTEGER }\nR ::= SEQUENCE { a D, b INTEGER }\nS ::= SEQUENCE { a BOOLEAN, ..., b SEQUENCE { a BOOLEAN, b BOOLEAN OPTIONAL, ... } }\nT ::= SEQUENCE { a SEQUENCE OF T OPTIONAL }\nU ::= SEQUENCE { ..., a SEQUENCE { a INTEGER } }\nV ::= SEQUENCE { ..., a OCTET STRING, b INTEGER }\nW ::= SEQUENCE { a BOOLEAN, ..., b NULL }\nEND",
+   "vectors": [
+    ["A", {}, ""],
+    ["O", {}, "00"],
+    ["B", {"a": 0}, "00"],
+    ["B", {"a": 1}, "800101"],
+    ["C", {"a": true}, "40"],
+    ["D", {"a": true}, "40"],
+    ["E", {"a": true}, "40"],
+    ["H", {"a": true}, "40"],
+    ["I", {"a": true}, "40"],
+    ["J", {"a": true}, "40"],
+    ["K", {"a": true}, "40"],
+    ["L", {"a": true}, "40"],
+    ["M", {"a": true}, "40"],
+    ["N", {"a": true}, "00"],
+    ["N", {"a": false}, "80"],
+    ["P", {}, "00"],
+    ["O", {"a": true}, "80800180"],
+    ["O", {"a": false}, "80800100"],
+    ["P", {"a": true, "b": true}, "80800140"],
+    ["P", {"a": true, "b": false}, "808001c0"],
+    ["D", {"a": true, "b": true}, "c0400180"],
+    ["E", {"a": true, "b": true}, "c0400180"],
+    ["F", {"a": true, "c": true}, "60"],
+    ["G", {"a": true, "d": true}, "60"],
+    ["I", {"a": true, "b": true}, "c0400180"],
+    ["J", {"a": true, "b": true}, "c0400180"],
+    ["K", {"a": true, "b": true}, "c0c00180"],
+    ["F", {"a": true, "b": true, "c": true}, "e0200180"],
+    ["K", {"a": true, "b": true, "c": true}, "c0e001800180"],
+    ["L", {"a": true, "b": true, "c": true}, "c04001c0"],
+    ["G", {"a": true, "b": true, "d": true}, "e0600180"],
+    ["G", {"a": true, "b": true, "c": true, "d": true}, "e07001800180"],
+    ["M", {"a": true, "b": {"a": 5}, "c": true}, "c0400480010580"],
+    ["Q", {"a": {"a": true}, "b": 100}, "400164"],
+    ["R", {"a": {"a": true, "b": true}, "b": 100}, "c04001800164"],
+    ["S", {"a": true, "b": {"a": true, "b": true}}, "c0400170"],
+    ["T", {"a": [{}]}, "800100"],
+    ["T", {"a": [{"a": []}]}, "80018000"],
+    ["W", {"a": true, "b": null}, "c04000"]
+   ]
+  },
+  {
+   "file": "test_per.py",
+   "test": "test_sequence_of",
+   "line": 693,
+   "codec": "per",
+   "spec": "Foo DEFINITIONS AUTOMATIC TAGS ::= BEGIN\nA ::= SEQUENCE OF INTEGER\nB ::= SEQUENCE SIZE (2) OF INTEGER\nC ::= SEQUENCE SIZE (1..5) OF INTEGER\nD ::= SEQUENCE SIZE (1..2, ...) OF INTEGER\nE ::= SEQUENCE { a BOOLEAN, b SEQUENCE OF INTEGER }\nF ::= SEQUENCE { a BOOLEAN, b SEQUENCE SIZE(1) OF INTEGER }\nG ::= SEQUENCE SIZE (1..2, ..., 6..7) OF INTEGER\nH ::= SEQUENCE SIZE (1..MAX) OF INTEGER\nI ::= SEQUENCE SIZE (1..10000) OF OCTET STRING\nEND",
+   "vectors": [
+    ["A", [], "00"],
+    ["A", [1], "010101"],
+    ["A", [1, 2], "0201010102"],
+    ["B", [1, 2], "01010102"],
+    ["B", [4663, 222322233], "021237040d405e39"],
+    ["C", [1], "000101"],
+    ["C", [1, 2], "2001010102"],
+    ["D", [2, 1], "4001020101"],
+    ["E", {"a": false, "b": []}, "0000"],
+    ["E", {"a": false, "b": [1]}, "00010101"],
+    ["F", {"a": false, "b": [1]}, "000101"],
+    ["G", [1, 1, 1, 1, 1, 1], "8006010101010101010101010101"],
+    ["H", [1], "010101"],
+    ["I", [{"$b": "56"}, {"$b": "56"}, {"$b": "56"}, {"$b": "56"}, {"$b": "56"}, {"$b": "56"}, {"$b": "56"}, {"$b": "56"}, {"$b": "56"}, {"$b": "56"}, {"$b": "56"}, {"$b": "56"}, {"$b": "56"}, {"$b": "56"}, {"$b": "56"}, {"$b": "56"}, {"$b": "56"}, {"$b": "56"}, {"$b": "56"}, {"$b": "56"}, {"$b": "56"}, {"$b": "56"}, {"$b": "56"}, {"$b": "56"}, {"$b": "56"}, {"$b": "56"}, {"$b": "56"}, {"$b": "56"}, {"$b": "56"}, {"$b": "56"}, {"$b": "56"}, {"$b": "56"}, {"$b": "56"}, {"$b": "56"}, {"$b": "56"}, {"$b": "56"}, {"$b": "56"}, {"$b": "56"}, {"$b": "56"}, {"$b": "56"}, {"$b": "56"}, {"$b": "56"}, {"$b": "56"}, {"$b": "56"}, {"$b": "56"}, {"$b": "56"}, {"$b": "56"}, {"$b": "56"}, {"$b": "56"}, {"$b": "56"}, {"$b": "56"}, {"$b": "56"}, {"$b": "56"}, {"$b": "56"}, {"$b": "56"}, {"$b": "56"}, {"$b": "56"}, {"$b": "56"}, {"$b": "56"}, {"$b": "56"}, {"$b": "56"}, {"$b": "56"}, {"$b": "56"}, {"$b": "56"}, {"$b": "56"}, {"$b": "56"}, {"$b": "56"}, {"$b": "56"}, {"$b": "56"}, {"$b": "56"}, {"$b": "56"}, {"$b": "56"}, {"$b": "56"}, {"$b": "56"}, {"$b": "56"}, {"$b": "56"}, {"$b": "56"}, {"$b": "56"}, {"$b": "56"}, {"$b": "56"}, {"$b": "56"}, {"$b": "56"}, {"$b": "56"}, {"$b": "56"}, {"$b": "56"}, {"$b": "56"}, {"$b": "56"}, {"$b": "56"}, {"$b": "56"}, {"$b": "56"}, {"$b": "56"}, {"$b": "56"}, {"$b": "56"}, {"$b": "56"}, {"$b": "56"}, {"$b": "56"}, {"$b": "56"}, {"$b": "56"}, {"$b": "56"}, {"$b": "56"}, {"$b": "56"}, {"$b": "56"}, {"$b": "56"}, {"$b": "56"}, {"$b": "56"}, {"$b": "56"}, {"$b": "56"}, {"$b": "56"}, {"$b": "56"}, {"$b": "56"}, {"$b": "56"}, {"$b": "56"}, {"$b": "56"}, {"$b": "56"}, {"$b": "56"}, {"$b": "56"}, {"$b": "56"}, {"$b": "56"}, {"$b": "56"}, {"$b": "56"}, {"$b": "56"}, {"$b": "56"}, {"$b": "56"}, {"$b": "56"}, {"$b": "56"}, {"$b": "56"}, {"$b": "56"}, {"$b": "56"}, {"$b": "56"}, {"$b": "56"}, {"$b": "56"}, {"$b": "56"}, {"$b": "56"}, {"$b": "56"}, {"$b": "56"}, {"$b": "56"}, {"$b": "56"}, {"$b": "56"}, {"$b": "56"}, {"$b": "56"}, {"$b": "56"}, {"$b": "56"}, {"$b": "56"}, {"$b": "56"}, {"$b": "56"}, {"$b": "56"}, {"$b": "56"}, {"$b": "56"}, {"$b": "56"}, {"$b": "56"}, {"$b": "56"}, {"$b": "56"}, {"$b": "56"}, {"$b": "56"}, {"$b": "56"}, {"$b": "56"}, {"$b": "56"}, {"$b": "56"}, {"$b": "56"}, {"$b": "56"}, {"$b": "56"}, {"$b": "56"}, {"$b": "56"}, {"$b": "56"}, {"$b": "56"}, {"$b": "56"}, {"$b": "56"}, {"$b": "56"}, {"$b": "56"}, {"$b": "56"}, {"$b": "56"}, {"$b": "56"}, {"$b": "56"}, {"$b": "56"}, {"$b": "56"}, {"$b": "56"}, {"$b": "56"}, {"$b": "56"}, {"$b": "56"}, {"$b": "56"}, {"$b": "56"}, {"$b": "56"}, {"$b": "56"}, {"$b": "56"}, {"$b": "56"}, {"$b": "56"}, {"$b": "56"}, {"$b": "56"}, {"$b": "56"}, {"$b": "56"}, {"$b": "56"}, {"$b": "56"}, {"$b": "56"}, {"$b": "56"}, {"$b": "56"}, {"$b": "56"}, {"$b": "56"}, {"$b": "56"}, {"$b": "56"}, {"$b": "56"}, {"$b": "56"}, {"$b": "56"}, {"$b": "56"}, {"$b": "56"}, {"$b": "56"}, {"$b": "56"}, {"$b": "56"}, {"$b": "56"}, {"$b": "56"}, {"$b": "56"}, {"$b": "56"}, {"$b": "56"}, {"$b": "56"}, {"$b": "56"}, {"$b": "56"}, {"$b": "56"}, {"$b": "56"}, {"$b": "56"}, {"$b": "56"}, {"$b": "56"}, {"$b": "56"}, {"$b": "56"}, {"$b": "56"}, {"$b": "56"}, {"$b": "56"}, {"$b": "56"}, {"$b": "56"}, {"$b": "56"}, {"$b": "56"}, {"$b": "56"}, {"$b": "56"}, {"$b": "56"}, {"$b": "56"}, {"$b": "56"}, {"$b": "56"}, {"$b": "56"}, {"$b": "56"}, {"$b": "56"}, {"$b": "56"}, {"$b": "56"}, {"$b": "56"}, {"$b": "56"}, {"$b": "56"}, {"$b": "56"}, {"$b": "56"}, {"$b": "56"}, {"$b": "56"}, {"$b": "56"}, {"$b": "56"}, {"$b": "56"}, {"$b": "56"}, {"$b": "56"}, {"$b": "56"}, {"$b": "56"}, {"$b": "56"}, {"$b": "56"}, {"$b": "56"}, {"$b": "56"}, {"$b": "56"}, {"$b": "56"}, {"$b": "56"}, {"$b": "56"}, {"$b": "56"}, {"$b": "56"}, {"$b": "56"}, {"$b": "56"}, {"$b": "56"}, {"$b": "56"}, {"$b": "56"}, {"$b": "56"}, {"$b": "56"}, {"$b": "56"}, {"$b": "56"}, {"$b": "56"}, {"$b": "56"}, {"$b": "56"}, {"$b": "56"}, {"$b": "56"}, {"$b": "56"}, {"$b": "56"}, {"$b": "56"}, {"$b": "56"}, {"$b": "56"}, {"$b": "56"}, {"$b": "56"}, {"$b": "56"}, {"$b": "56"}, {"$b": "56"}, {"$b": "56"}, {"$b": "56"}, {"$b": "56"}, {"$b": "56"}, {"$b": "56"}, {"$b": "56"}, {"$b": "56"}, {"$b": "56"}, {"$b": "56"}, {"$b": "56"}, {"$b": "56"}, {"$b": "56"}], "012b015601560156015601560156015601560156015601560156015601560156015601560156015601560156015601560156015601560156015601560156015601560156015601560156015601560156015601560156015601560156015601560156015601560156015601560156015601560156015601560156015601560156015601560156015601560156015601560156015601560156015601560156015601560156015601560156015601560156015601560156015601560156015601560156015601560156015601560156015601560156015601560156015601560156015601560156015601560156015601560156015601560156015601560156015601560156015601560156015601560156015601560156015601560156015601560156015601560156015601560156015601560156015601560156015601560156015601560156015601560156015601560156015601560156015601560156015601560156015601560156015601560156015601560156015601560156015601560156015601560156015601560156015601560156015601560156015601560156015601560156015601560156015601560156015601560156015601560156015601560156015601560156015601560156015601560156015601560156015601560156015601560156015601560156015601560156015601560156015601560156015601560156015601560156015601560156015601560156015601560156015601560156015601560156015601560156015601560156015601560156015601560156015601560156015601560156015601560156015601560156"]
+   ]
+  },
+  {
+   "file": "test_per.py",
+   "test": "test_choice",
+   "line": 747,
+   "codec": "per",
+   "spec": "Foo DEFINITIONS AUTOMATIC TAGS ::= BEGIN\nA ::= CHOICE { a BOOLEAN }\nB ::= CHOICE { a BOOLEAN, ... }\nC ::= CHOICE { a BOOLEAN, b INTEGER, ..., [[ c BOOLEAN ]] }\nD ::= CHOICE { a BOOLEAN, ..., [[ b BOOLEAN ]], ... }\nE ::= CHOICE { a BOOLEAN, ..., [[ b BOOLEAN ]], [[ c BOOLEAN ]], ... }\nF ::= CHOICE { a BOOLEAN, ..., ... }\nG ::= CHOICE { a BOOLEAN, ..., b BOOLEAN }\nH ::= CHOICE { a BOOLEAN, ..., b BOOLEAN, c BOOLEAN }\nI ::= CHOICE { a BOOLEAN, ..., [[ b BOOLEAN, c BOOLEAN ]] }\nJ ::= CHOICE { a BOOLEAN, ..., [[ b CHOICE { a INTEGER }, c BOOLEAN ]] }\nK ::= CHOICE { a BOOLEAN, b BOOLEAN, c BOOLEAN, ..., d BOOLEAN, e BOOLEAN, f BOOLEAN, g BOOLEAN, h BOOLEAN }\nL ::= CHOICE { a BOOLEAN, b BOOLEAN, c BOOLEAN, ..., d BOOLEAN, e BOOLEAN, f BOOLEAN, g BOOLEAN, h BOOLEAN, i BOOLEAN }\nEND",
+   "vectors": [
+    ["A", {"$t": ["a", true]}, "80"],
+    ["B", {"$t": ["a", true]}, "40"],
+    ["C", {"$t": ["a", true]}, "20"],
+    ["C", {"$t": ["b", 1]}, "400101"],
+    ["C", {"$t": ["c", true]}, "800180"],
+    ["D", {"$t": ["a", true]}, "40"],
+    ["D", {"$t": ["b", true]}, "800180"],
+    ["E", {"$t": ["a", true]}, "40"],
+    ["E", {"$t": ["b", true]}, "800180"],
+    ["E", {"$t": ["c", true]}, "810180"],
+    ["F", {"$t": ["a", true]}, "40"],
+    ["G", {"$t": ["a", true]}, "40"],
+    ["G", {"$t": ["b", true]}, "800180"],
+    ["H", {"$t": ["a", true]}, "40"],
+    ["H", {"$t": ["b", true]}, "800180"],
+    ["H", {"$t": ["c", true]}, "810180"],
+    ["I", {"$t": ["a", true]}, "40"],
+    ["I", {"$t": ["b", true]}, "800180"],
+    ["I", {"$t": ["c", true]}, "810180"],
+    ["J", {"$t": ["a", true]}, "40"],
+    ["J", {"$t": ["b", {"$t": ["a", 1]}]}, "80020101"],
+    ["J", {"$t": ["c", true]}, "810180"],
+    ["L", {"$t": ["i", true]}, "850180"]
+   ]
+  },
+  {
+   "file": "test_per.py",
+   "test": "test_utf8_string",
+   "line": 903,
+   "codec": "per",
+   "spec": "Foo DEFINITIONS AUTOMATIC TAGS ::= BEGIN\nA ::= SEQUENCE { a BOOLEAN, b UTF8String, c UTF8String OPTIONAL}\nB ::= UTF8String (SIZE (10))\nC ::= UTF8String (SIZE (0..1))\nD ::= UTF8String (SIZE (2..3) ^ (FROM (\"a\"..\"g\")))\nE ::= UTF8String\nEND",
+   "vectors": [
+    ["A", {"a": true, "b": ""}, "4000"],
+    ["A", {"a": true, "b": "1", "c": "foo"}, "c0013103666f6f"],
+    ["A", {"a": true, "b": "111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111"}, "40812c313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131"],
+    ["B", "1234567890", "0a31323334353637383930"],
+    ["C", "", "00"],
+    ["C", "P", "0150"],
+    ["D", "agg", "03616767"],
+    ["E", "bar", "03626172"],
+    ["E", "a\u1010c", "0561e1809063"],
+    ["E", "1\ud800\ude03Q", "0631f090888351"]
+   ]
+  },
+  {
+   "file": "test_per.py",
+   "test": "test_numeric_string",
+   "line": 957,
+   "codec": "per",
+   "spec": "Foo DEFINITIONS AUTOMATIC TAGS ::= BEGIN\nA ::= NumericString (FROM (\"0\"..\"2\", ..., \"4\"..\"5\"))\nB ::= NumericString (SIZE (1..4))\nC ::= NumericString (SIZE (1..4, ...))\nD ::= NumericString (SIZE (1..4, ..., 6..7))\nE ::= NumericString (SIZE (0..MAX))\nF ::= NumericString (SIZE (2..MAX))\nEND",
+   "vectors": [
+    ["A", "2", "0130"],
+    ["B", "1234", "c02345"],
+    ["C", "1234", "602345"],
+    ["D", "1234", "602345"],
+    ["E", "", "00"],
+    ["F", "345", "034560"]
+   ]
+  },
+  {
+   "file": "test_per.py",
+   "test": "test_printable_string",
+   "line": 998,
+   "codec": "per",
+   "spec": "Foo DEFINITIONS AUTOMATIC TAGS ::= BEGIN\nD ::= SEQUENCE { a BOOLEAN, b PrintableString (SIZE (36)), c BOOLEAN }\nE ::= SEQUENCE { a BOOLEAN, b PrintableString (SIZE (0..22)), c BOOLEAN }\nF ::= SEQUENCE { a BOOLEAN, b PrintableString, c BOOLEAN }\nEND",
+   "vectors": [
+    ["D", {"a": true, "b": "123123123123123123123123123123123123", "c": true}, "8031323331323331323331323331323331323331323331323331323331323331323331323380"],
+    ["E", {"a": true, "b": "", "c": true}, "82"],
+    ["E", {"a": true, "b": "1", "c": true}, "843180"],
+    ["F", {"a": true, "b": "123", "c": true}, "800331323380"]
+   ]
+  },
+  {
+   "file": "test_per.py",
+   "test": "test_visible_string",
+   "line": 1072,
+   "codec": "per",
+   "spec": "Foo DEFINITIONS AUTOMATIC TAGS ::= BEGIN\nA ::= VisibleString (SIZE (19..133))\nB ::= VisibleString (SIZE (5))\nC ::= VisibleString (SIZE (19..1000))\nD ::= SEQUENCE { a BOOLEAN, b VisibleString (SIZE (1)) }\nE ::= SEQUENCE { a BOOLEAN, b VisibleString (SIZE (2)) }\nF ::= SEQUENCE { a BOOLEAN, b VisibleString (SIZE (3)) }\nG ::= SEQUENCE { a BOOLEAN, b VisibleString (SIZE (0..1)) }\nH ::= SEQUENCE { a BOOLEAN, b VisibleString (SIZE (0..2)) }\nI ::= VisibleString (FROM (\"a\"..\"z\")) (SIZE (1..255))\nJ ::= VisibleString (FROM (\"a\"))\nK ::= VisibleString (FROM (\"a\"..\"a\"))\nEND",
+   "vectors": [
+    ["A", "HejHoppHappHippAbcde", "0248656a486f707048617070486970704162636465"],
+    ["B", "Hejaa", "48656a6161"],
+    ["C", "HejHoppHappHippAbcdeHejHoppHappHippAbcdeHejHoppHappHippAbcdeHejHoppHappHippAbcdeHejHoppHappHippAbcdeHejHoppHappHippAbcdeHejHoppHappHippAbcdeHejHoppHappHippAbcdeHejHoppHappHippAbcdeHejHoppHappHippAbcdeHejHoppHappHippAbcdeHejHoppHappHippAbcdeHejHoppHappHippAbcdeHejHoppHappHippAbcdeHejHoppHappHippAbcdeHejHoppHappHippAbcdeHejHoppHappHippAbcde", "014148656a486f70704861707048697070416263646548656a486f70704861707048697070416263646548656a486f70704861707048697070416263646548656a486f70704861707048697070416263646548656a486f70704861707048697070416263646548656a486f70704861707048697070416263646548656a486f70704861707048697070416263646548656a486f70704861707048697070416263646548656a486f70704861707048697070416263646548656a486f70704861707048697070416263646548656a486f70704861707048697070416263646548656a486f70704861707048697070416263646548656a486f70704861707048697070416263646548656a486f70704861707048697070416263646548656a486f70704861707048697070416263646548656a486f70704861707048697070416263646548656a486f707048617070486970704162636465"],
+    ["D", {"a": true, "b": "1"}, "9880"],
+    ["E", {"a": true, "b": "12"}, "989900"],
+    ["F", {"a": true, "b": "123"}, "80313233"],
+    ["G", {"a": true, "b": "1"}, "cc40"],
+    ["H", {"a": true, "b": "1"}, "a031"],
+    ["I", "hej", "0268656a"],
+    ["J", "a", "01"],
+    ["K", "a", "01"]
+   ]
+  },
+  {
+   "file": "test_per.py",
+   "test": "test_general_string",
+   "line": 1138,
+   "codec": "per",
+   "spec": "Foo DEFINITIONS AUTOMATIC TAGS ::= BEGIN\nA ::= GeneralString\nB ::= SEQUENCE { a BOOLEAN, b GeneralString }\nEND",
+   "vectors": [
+    ["A", "", "00"],
+    ["A", "2", "0132"],
+    ["B", {"a": false, "b": "K"}, "00014b"]
+   ]
+  },
+  {
+   "file": "test_per.py",
+   "test": "test_bmp_string",
+   "line": 1159,
+   "codec": "per",
+   "spec": "Foo DEFINITIONS AUTOMATIC TAGS ::= BEGIN\nA ::= BMPString\nB ::= SEQUENCE { a BOOLEAN, b BMPString }\nC ::= SEQUENCE { a BMPString (SIZE(1..128)), b BMPString (SIZE(1..256)) }\nEND",
+   "vectors": [
+    ["A", "", "00"],
+    ["A", "123", "03003100320033"],
+    ["B", {"a": false, "b": "K"}, "0001004b"],
+    ["C", {"a": "123", "b": "123"}, "0400310032003302003100320033"]
+   ]
+  },
+  {
+   "file": "test_per.py",
+   "test": "test_graphic_string",
+   "line": 1195,
+   "codec": "per",
+   "spec": "Foo DEFINITIONS AUTOMATIC TAGS ::= BEGIN\nA ::= GraphicString\nB ::= SEQUENCE { a BOOLEAN, b GraphicString }\nEND",
+   "vectors": [
+    ["A", "", "00"],
+    ["A", "2", "0132"],
+    ["B", {"a": false, "b": "K"}, "00014b"]
+   ]
+  },
+  {
+   "file": "test_per.py",
+   "test": "test_teletex_string",
+   "line": 1216,
+   "codec": "per",
+   "spec": "Foo DEFINITIONS AUTOMATIC TAGS ::= BEGIN\nA ::= TeletexString\nB ::= SEQUENCE { a BOOLEAN, b TeletexString }\nEND",
+   "vectors": [
+    ["A", "123", "03313233"],
+    ["B", {"a": false, "b": "K"}, "00014b"]
+   ]
+  },
+  {
+   "file": "test_per.py",
+   "test": "test_universal_string",
+   "line": 1236,
+   "codec": "per",
+   "spec": "Foo DEFINITIONS AUTOMATIC TAGS ::= BEGIN\nA ::= UniversalString\nB ::= SEQUENCE { a BOOLEAN, b UniversalString }\nEND",
+   "vectors": [
+    ["A", "\u00e5\u00e4\u00f6", "03000000e5000000e4000000f6"],
+    ["A", "1\ud800\ude03Q", "03000000310001020300000051"],
+    ["B", {"a": false, "b": "K"}, "00010000004b"]
+   ]
+  },
+  {
+   "file": "test_oer.py",
+   "test": "test_boolean",
+   "line": 21,
+   "codec": "oer",
+   "spec": "Foo DEFINITIONS AUTOMATIC TAGS ::= BEGIN\nA ::= BOOLEAN\nEND",
+   "vectors": [
+    ["A", true, "ff"],
+    ["A", false, "00"]
+   ]
+  },
+  {
+   "file": "test_oer.py",
+   "test": "test_integer",
+   "line": 37,
+   "codec": "oer",
+   "spec": "Foo DEFINITIONS AUTOMATIC TAGS ::= BEGIN\nA ::= INTEGER\nB ::= INTEGER (-128..127)\nC ::= INTEGER (-32768..32767)\nD ::= INTEGER (-2147483648..2147483647)\nE ::= INTEGER (-9223372036854775808..9223372036854775807)\nF ::= INTEGER (0..255)\nG ::= INTEGER (0..65535)\nH ::= INTEGER (0..4294967295)\nI ::= INTEGER (0..18446744073709551615)\nJ ::= INTEGER (0..18446744073709551616)\nK ::= INTEGER (1..MAX)\nL ::= INTEGER (MIN..0)\nEND",
+   "vectors": [
+    ["A", 0, "0100"],
+    ["A", 128, "020080"],
+    ["A", 100000, "030186a0"],
+    ["A", -255, "02ff01"],
+    ["A", -1234567, "03ed2979"],
+    ["B", -2, "fe"],
+    ["C", -2, "fffe"],
+    ["D", -2, "fffffffe"],
+    ["E", -2, "fffffffffffffffe"],
+    ["F", 128, "80"],
+    ["G", 128, "0080"],
+    ["G", 1000, "03e8"],
+    ["H", 128, "00000080"],
+    ["I", 128, "0000000000000080"],
+    ["B", 1, "01"],
+    ["C", 1, "0001"],
+    ["D", 1, "00000001"],
+    ["E", 1, "0000000000000001"],
+    ["B", 127, "7f"],
+    ["C", 127, "007f"],
+    ["D", 127, "0000007f"],
+    ["E", 127, "000000000000007f"],
+    ["I", 1, "0000000000000001"],
+    ["J", 1, "0101"],
+    ["K", 1, "0101"],
+    ["K", 127, "017f"],
+    ["K", 128, "0180"],
+    ["L", -128, "0180"]
+   ]
+  },
+  {
+   "file": "test_oer.py",
+   "test": "test_real",
+   "line": 90,
+   "codec": "oer",
+   "spec": "Foo DEFINITIONS AUTOMATIC TAGS ::= BEGIN\nA ::= REAL\nB ::= REAL (WITH COMPONENTS { mantissa (-16777215..16777215), base (2), exponent (-149..104) })\nC ::= REAL (WITH COMPONENTS { mantissa (-9007199254740991..9007199254740991), base (2), exponent (-1074..971) })\nD ::= REAL (WITH COMPONENTS { mantissa (-1..1), base (10), exponent (-1..1) })\nE ::= REAL (WITH COMPONENTS { mantissa (1..2) })\nEND",
+   "vectors": [
+    ["A", 0.0, "00"],
+    ["A", 1.0, "03800001"],
+    ["A", 100.0, "03800219"],
+    ["A", -100.0, "03c00219"],
+    ["B", 0.0, "00000000"],
+    ["B", 1.0, "3f800000"],
+    ["C", 0.0, "0000000000000000"],
+    ["C", 1.0, "3ff0000000000000"]
+   ]
+  },
+  {
+   "file": "test_oer.py",
+   "test": "test_null",
+   "line": 168,
+   "codec": "oer",
+   "spec": "Foo DEFINITIONS AUTOMATIC TAGS ::= BEGIN\nA ::= NULL\nEND",
+   "vectors": [
+    ["A", null, ""]
+   ]
+  },
+  {
+   "file": "test_oer.py",
+   "test": "test_bit_string",
+   "line": 183,
+   "codec": "oer",
+   "spec": "Foo DEFINITIONS AUTOMATIC TAGS ::= BEGIN\nA ::= BIT STRING\nB ::= BIT STRING (SIZE (9))\nC ::= BIT STRING (SIZE (9, ...))\nD ::= BIT STRING (SIZE (5..7))\nEND",
+   "vectors": [
+    ["A", {"$t": [{"$b": "40"}, 4]}, "020440"],
+    ["A", {"$t": [{"$b": "41"}, 8]}, "020041"],
+    ["B", {"$t": [{"$b": "1280"}, 9]}, "1280"],
+    ["C", {"$t": [{"$b": "1280"}, 9]}, "03071280"],
+    ["D", {"$t": [{"$b": "34"}, 6]}, "020234"]
+   ]
+  },
+  {
+   "file": "test_oer.py",
+   "test": "test_octet_string",
+   "line": 205,
+   "codec": "oer",
+   "spec": "Foo DEFINITIONS AUTOMATIC TAGS ::= BEGIN\nA ::= OCTET STRING\nB ::= OCTET STRING (SIZE (3))\nC ::= OCTET STRING (SIZE (3, ...))\nD ::= OCTET STRING (SIZE (3..7))\nEND",
+   "vectors": [
+    ["A", {"$b": "1234"}, "021234"],
+    ["A", {"$b": "010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101"}, "8203e7010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101"],
+    ["B", {"$b": "123456"}, "123456"],
+    ["C", {"$b": "123456"}, "03123456"],
+    ["D", {"$b": "123456"}, "03123456"]
+   ]
+  },
+  {
+   "file": "test_oer.py",
+   "test": "test_object_identifier",
+   "line": 227,
+   "codec": "oer",
+   "spec": "Foo DEFINITIONS AUTOMATIC TAGS ::= BEGIN\nA ::= OBJECT IDENTIFIER\nEND",
+   "vectors": [
+    ["A", "1.2", "012a"],
+    ["A", "1.2.3321", "032a9979"]
+   ]
+  },
+  {
+   "file": "test_oer.py",
+   "test": "test_external",
+   "line": 243,
+   "codec": "oer",
+   "spec": "Foo DEFINITIONS AUTOMATIC TAGS ::= BEGIN\nA ::= EXTERNAL\nEND",
+   "vectors": [
+    ["A", {"encoding": {"$t": ["octet-aligned", {"$b": "12"}]}}, "00810112"]
+   ]
+  },
+  {
+   "file": "test_oer.py",
+   "test": "test_enumerated",
+   "line": 260,
+   "codec": "oer",
+   "spec": "Foo DEFINITIONS AUTOMATIC TAGS ::= BEGIN\nA ::= ENUMERATED { a(1) }\nB ::= ENUMERATED { a(128) }\nC ::= ENUMERATED { a(0), b(127) }\nD ::= ENUMERATED { a(0), ..., b(127) }\nE ::= ENUMERATED { a(-1), b(1234) }\nF ::= ENUMERATED { a(-16777216), b(-8388608), c(-65536), d(-32768), e(-128) }\nEND",
+   "vectors": [
+    ["A", "a", "01"],
+    ["B", "a", "820080"],
+    ["C", "a", "00"],
+    ["C", "b", "7f"],
+    ["D", "a", "00"],
+    ["D", "b", "7f"],
+    ["E", "a", "81ff"],
+    ["E", "b", "8204d2"],
+    ["F", "a", "84ff000000"],
+    ["F", "b", "83800000"],
+    ["F", "c", "83ff0000"],
+    ["F", "d", "828000"],
+    ["F", "e", "8180"]
+   ]
+  },
+  {
+   "file": "test_oer.py",
+   "test": "test_sequence",
+   "line": 308,
+   "codec": "oer",
+   "spec": "Foo DEFINITIONS AUTOMATIC TAGS ::= BEGIN\nA ::= SEQUENCE {}\nB ::= SEQUENCE { a INTEGER DEFAULT 0 }\nC ::= SEQUENCE { a BOOLEAN }\nD ::= SEQUENCE { a BOOLEAN, ... }\nE ::= SEQUENCE { a BOOLEAN, ..., b BOOLEAN, c BOOLEAN }\nF ::= SEQUENCE { a BOOLEAN, ..., [[ b BOOLEAN ]] }\nG ::= SEQUENCE { a BOOLEAN, ..., b BOOLEAN OPTIONAL }\nH ::= SEQUENCE { a H OPTIONAL }\nI ::= SEQUENCE { a BOOLEAN OPTIONAL }\nJ ::= I (WITH COMPONENTS { a PRESENT })\nK ::= I (WITH COMPONENTS { a ABSENT })\nL ::= I (J | K)\nM ::= SEQUENCE { a D, b INTEGER }\nN ::= SEQUENCE { a E, b INTEGER }\nO ::= SEQUENCE { a BOOLEAN, ..., b NULL }\nEND",
+   "vectors": [
+    ["A", {}, ""],
+    ["B", {"a": 0}, "00"],
+    ["B", {"a": 1}, "800101"],
+    ["C", {"a": true}, "ff"],
+    ["D", {"a": true}, "00ff"],
+    ["E", {"a": true}, "00ff"],
+    ["E", {"a": true, "b": true, "c": true}, "80ff0206c001ff01ff"],
+    ["F", {"a": true}, "00ff"],
+    ["F", {"a": true, "b": true}, "80ff02078001ff"],
+    ["G", {"a": true}, "00ff"],
+    ["G", {"a": true, "b": true}, "80ff02078001ff"],
+    ["H", {}, "00"],
+    ["H", {"a": {}}, "8000"],
+    ["J", {"a": true}, "80ff"],
+    ["K", {}, "00"],
+    ["L", {"a": true}, "80ff"],
+    ["L", {}, "00"],
+    ["N", {"a": {"a": true, "b": true}, "b": 5}, "80ff02068001ff0105"],
+    ["O", {"a": true, "b": null}, "80ff02078000"]
+   ]
+  },
+  {
+   "file": "test_oer.py",
+   "test": "test_set",
+   "line": 429,
+   "codec": "oer",
+   "spec": "Foo DEFINITIONS AUTOMATIC TAGS ::= BEGIN\nA ::= SET { a [444] INTEGER, b [5] INTEGER, c [APPLICATION 5] INTEGER }\nEND",
+   "vectors": [
+    ["A", {"a": 5, "b": 6, "c": 7}, "010701060105"]
+   ]
+  },
+  {
+   "file": "test_oer.py",
+   "test": "test_sequence_of",
+   "line": 448,
+   "codec": "oer",
+   "spec": "Foo DEFINITIONS AUTOMATIC TAGS ::= BEGIN\nA ::= SEQUENCE OF INTEGER\nB ::= SEQUENCE (SIZE (129)) OF INTEGER\nEND",
+   "vectors": [
+    ["A", [], "0100"],
+    ["A", [1, 2], "010201010102"],
+    ["B", [2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2], "0181010201020102010201020102010201020102010201020102010201020102010201020102010201020102010201020102010201020102010201020102010201020102010201020102010201020102010201020102010201020102010201020102010201020102010201020102010201020102010201020102010201020102010201020102010201020102010201020102010201020102010201020102010201020102010201020102010201020102010201020102010201020102010201020102010201020102010201020102010201020102010201020102010201020102010201020102010201020102010201020102010201020102010201020102010201020102"]
+   ]
+  },
+  {
+   "file": "test_oer.py",
+   "test": "test_choice",
+   "line": 469,
+   "codec": "oer",
+   "spec": "Foo DEFINITIONS AUTOMATIC TAGS ::= BEGIN\nA ::= CHOICE { a BOOLEAN }\nB ::= CHOICE { a BOOLEAN, ..., b BOOLEAN, c INTEGER }\nC ::= CHOICE { a CHOICE { a [3] INTEGER } }\nD ::= CHOICE { a [62] BOOLEAN, b [APPLICATION 63] BOOLEAN, c [PRIVATE 963] BOOLEAN }\nEND",
+   "vectors": [
+    ["A", {"$t": ["a", true]}, "80ff"],
+    ["B", {"$t": ["a", true]}, "80ff"],
+    ["B", {"$t": ["b", true]}, "8101ff"],
+    ["B", {"$t": ["c", 0]}, "82020100"],
+    ["B", {"$t": ["c", 1000]}, "82030203e8"],
+    ["C", {"$t": ["a", {"$t": ["a", 150]}]}, "8083020096"],
+    ["D", {"$t": ["a", false]}, "be00"],
+    ["D", {"$t": ["b", false]}, "7f3f00"],
+    ["D", {"$t": ["c", false]}, "ff874300"]
+   ]
+  },
+  {
+   "file": "test_oer.py",
+   "test": "test_uft8_string",
+   "line": 546,
+   "codec": "oer",
+   "spec": "Foo DEFINITIONS AUTOMATIC TAGS ::= BEGIN\nA ::= UTF8String\nB ::= UTF8String (SIZE (3))\nC ::= UTF8String (SIZE (3, ...))\nD ::= UTF8String (SIZE (3..7))\nEND",
+   "vectors": [
+    ["A", "foo", "03666f6f"],
+    ["B", "foo", "666f6f"],
+    ["C", "foo", "03666f6f"],
+    ["D", "foo", "03666f6f"]
+   ]
+  },
+  {
+   "file": "test_oer.py",
+   "test": "test_numeric_string",
+   "line": 567,
+   "codec": "oer",
+   "spec": "Foo DEFINITIONS AUTOMATIC TAGS ::= BEGIN\nA ::= NumericString\nB ::= NumericString (SIZE (3))\nC ::= NumericString (SIZE (3, ...))\nD ::= NumericString (SIZE (3..7))\nEND",
+   "vectors": [
+    ["A", "123", "03313233"],
+    ["B", "123", "313233"],
+    ["C", "123", "03313233"],
+    ["D", "123", "03313233"]
+   ]
+  },
+  {
+   "file": "test_oer.py",
+   "test": "test_printable_string",
+   "line": 588,
+   "codec": "oer",
+   "spec": "Foo DEFINITIONS AUTOMATIC TAGS ::= BEGIN\nA ::= PrintableString\nB ::= PrintableString (SIZE (3))\nC ::= PrintableString (SIZE (3, ...))\nD ::= PrintableString (SIZE (3..7))\nEND",
+   "vectors": [
+    ["A", "foo", "03666f6f"],
+    ["B", "foo", "666f6f"],
+    ["C", "foo", "03666f6f"],
+    ["D", "foo", "03666f6f"]
+   ]
+  },
+  {
+   "file": "test_oer.py",
+   "test": "test_ia5_string",
+   "line": 609,
+   "codec": "oer",
+   "spec": "Foo DEFINITIONS AUTOMATIC TAGS ::= BEGIN\nA ::= IA5String\nB ::= IA5String (SIZE (3))\nC ::= IA5String (SIZE (3, ...))\nD ::= IA5String (SIZE (3..7))\nEND",
+   "vectors": [
+    ["A", "foo", "03666f6f"],
+    ["B", "foo", "666f6f"],
+    ["C", "foo", "03666f6f"],
+    ["D", "foo", "03666f6f"]
+   ]
+  },
+  {
+   "file": "test_oer.py",
+   "test": "test_visible_string",
+   "line": 630,
+   "codec": "oer",
+   "spec": "Foo DEFINITIONS AUTOMATIC TAGS ::= BEGIN\nA ::= VisibleString\nB ::= VisibleString (SIZE (3))\nC ::= VisibleString (SIZE (3, ...))\nD ::= VisibleString (SIZE (3..7))\nEND",
+   "vectors": [
+    ["A", "foo", "03666f6f"],
+    ["B", "foo", "666f6f"],
+    ["C", "foo", "03666f6f"],
+    ["D", "foo", "03666f6f"]
+   ]
+  },
+  {
+   "file": "test_oer.py",
+   "test": "test_general_string",
+   "line": 651,
+   "codec": "oer",
+   "spec": "Foo DEFINITIONS AUTOMATIC TAGS ::= BEGIN\nA ::= GeneralString\nB ::= SEQUENCE { a BOOLEAN, b GeneralString }\nEND",
+   "vectors": [
+    ["A", "", "00"],
+    ["A", "2", "0132"],
+    ["B", {"a": false, "b": "K"}, "00014b"]
+   ]
+  },
+  {
+   "file": "test_oer.py",
+   "test": "test_graphic_string",
+   "line": 672,
+   "codec": "oer",
+   "spec": "Foo DEFINITIONS AUTOMATIC TAGS ::= BEGIN\nA ::= GraphicString\nEND",
+   "vectors": [
+    ["A", "", "00"],
+    ["A", "2", "0132"]
+   ]
+  },
+  {
+   "file": "test_oer.py",
+   "test": "test_teletex_string",
+   "line": 688,
+   "codec": "oer",
+   "spec": "Foo DEFINITIONS AUTOMATIC TAGS ::= BEGIN\nA ::= TeletexString\nEND",
+   "vectors": [
+    ["A", "123", "03313233"]
+   ]
+  },
+  {
+   "file": "test_oer.py",
+   "test": "test_universal_string",
+   "line": 703,
+   "codec": "oer",
+   "spec": "Foo DEFINITIONS AUTOMATIC TAGS ::= BEGIN\nA ::= UniversalString\nEND",
+   "vectors": [
+    ["A", "\u00e5\u00e4\u00f6", "0c000000e5000000e4000000f6"],
+    ["A", "1\ud800\ude03Q", "0c000000310001020300000051"]
+   ]
+  },
+  {
+   "file": "test_jer.py",
+   "test": "test_real",
+   "line": 33,
+   "codec": "jer",
+   "spec": "Foo DEFINITIONS ::= BEGIN\nA ::= REAL\nEND",
+   "vectors": [
+    ["A", 1.0, "312e30"],
+    ["A", -2.0, "2d322e30"],
+    ["A", {"$f": "inf"}, "22494e4622"],
+    ["A", {"$f": "-inf"}, "222d494e4622"]
+   ]
+  },
+  {
+   "file": "test_jer.py",
+   "test": "test_bit_string",
+   "line": 57,
+   "codec": "jer",
+   "spec": "Foo DEFINITIONS AUTOMATIC TAGS ::= BEGIN\nA ::= BIT STRING\nB ::= BIT STRING (SIZE (6))\nEND",
+   "vectors": [
+    ["A", {"$t": [{"$b": "40"}, 4]}, "7b2276616c7565223a20223430222c20226c656e677468223a20347d"],
+    ["A", {"$t": [{"$b": "ab"}, 8]}, "7b2276616c7565223a20224142222c20226c656e677468223a20387d"],
+    ["B", {"$t": [{"$b": "ac"}, 6]}, "22414322"]
+   ]
+  },
+  {
+   "file": "test_jer.py",
+   "test": "test_octet_string",
+   "line": 75,
+   "codec": "jer",
+   "spec": "Foo DEFINITIONS AUTOMATIC TAGS ::= BEGIN\nA ::= OCTET STRING\nEND",
+   "vectors": [
+    ["A", {"$b": "0123456789abcdef"}, "223031323334353637383941424344454622"]
+   ]
+  },
+  {
+   "file": "test_jer.py",
+   "test": "test_object_identifier",
+   "line": 90,
+   "codec": "jer",
+   "spec": "Foo DEFINITIONS ::= BEGIN\nA ::= OBJECT IDENTIFIER\nEND",
+   "vectors": [
+    ["A", "1.2.3", "22312e322e3322"]
+   ]
+  },
+  {
+   "file": "test_jer.py",
+   "test": "test_external",
+   "line": 105,
+   "codec": "jer",
+   "spec": "Foo DEFINITIONS AUTOMATIC TAGS ::= BEGIN\nA ::= EXTERNAL\nEND",
+   "vectors": [
+    ["A", {"encoding": {"$t": ["octet-aligned", {"$b": "12"}]}}, "7b22656e636f64696e67223a207b226f637465742d616c69676e6564223a20223132227d7d"]
+   ]
+  },
+  {
+   "file": "test_jer.py",
+   "test": "test_enumerated",
+   "line": 122,
+   "codec": "jer",
+   "spec": "Foo DEFINITIONS AUTOMATIC TAGS ::= BEGIN\nA ::= ENUMERATED { a(1), b(3) }\nEND",
+   "vectors": [
+    ["A", "a", "226122"],
+    ["A", "b", "226222"]
+   ]
+  },
+  {
+   "file": "test_jer.py",
+   "test": "test_sequence",
+   "line": 155,
+   "codec": "jer",
+   "spec": "Foo DEFINITIONS AUTOMATIC TAGS ::= BEGIN\nA ::= SEQUENCE { a SEQUENCE OF A OPTIONAL }\nB ::= SEQUENCE { a INTEGER DEFAULT 5 }\nC ::= SEQUENCE { a INTEGER, b INTEGER }\nEND",
+   "vectors": [
+    ["A", {}, "7b7d"],
+    ["A", {"a": [{}]}, "7b2261223a205b7b7d5d7d"],
+    ["A", {"a": [{"a": []}]}, "7b2261223a205b7b2261223a205b5d7d5d7d"]
+   ]
+  },
+  {
+   "file": "test_jer.py",
+   "test": "test_sequence_of",
+   "line": 195,
+   "codec": "jer",
+   "spec": "Foo DEFINITIONS ::= BEGIN\nA ::= SEQUENCE OF INTEGER\nEND",
+   "vectors": [
+    ["A", [], "5b5d"],
+    ["A", [1, 3], "5b312c20335d"]
+   ]
+  },
+  {
+   "file": "test_jer.py",
+   "test": "test_set_of",
+   "line": 211,
+   "codec": "jer",
+   "spec": "Foo DEFINITIONS ::= BEGIN\nA ::= SET OF INTEGER\nEND",
+   "vectors": [
+    ["A", [], "5b5d"],
+    ["A", [1, 3], "5b312c20335d"]
+   ]
+  },
+  {
+   "file": "test_jer.py",
+   "test": "test_choice",
+   "line": 227,
+   "codec": "jer",
+   "spec": "Foo DEFINITIONS AUTOMATIC TAGS ::= BEGIN\nA ::= CHOICE { a BOOLEAN, b INTEGER }\nEND",
+   "vectors": [
+    ["A", {"$t": ["a", true]}, "7b2261223a20747275657d"],
+    ["A", {"$t": ["b", 3]}, "7b2262223a20337d"]
+   ]
+  },
+  {
+   "file": "test_jer.py",
+   "test": "test_utf8_string",
+   "line": 260,
+   "codec": "jer",
+   "spec": "Foo DEFINITIONS AUTOMATIC TAGS ::= BEGIN\nA ::= UTF8String\nEND",
+   "vectors": [
+    ["A", "", "2222"],
+    ["A", "bar", "2262617222"],
+    ["A", "a\u1010c", "2261e180906322"],
+    ["A", "f \u2192 \u221d", "226620e2869220e2889d22"]
+   ]
+  },
+  {
+   "file": "test_jer.py",
+   "test": "test_universal_string",
+   "line": 278,
+   "codec": "jer",
+   "spec": "Foo DEFINITIONS AUTOMATIC TAGS ::= BEGIN\nA ::= UniversalString\nEND",
+   "vectors": [
+    ["A", "bar", "2262617222"],
+    ["A", "\u00e5\u00e4\u00f6", "22c3a5c3a4c3b622"]
+   ]
+  },
+  {
+   "file": "test_ber.py",
+   "test": "test_sequence",
+   "line": 425,
+   "codec": "ber",
+   "spec": "Foo DEFINITIONS AUTOMATIC TAGS ::= BEGIN\nA ::= SEQUENCE {}\nB ::= SEQUENCE { a INTEGER DEFAULT 0 }\nC ::= SEQUENCE { a BOOLEAN, ... }\nD ::= SEQUENCE { a BOOLEAN, ..., [[ b BOOLEAN ]] }\nE ::= SEQUENCE { a BOOLEAN, ..., [[ b BOOLEAN ]], ... }\nF ::= SEQUENCE { a BOOLEAN, ..., [[ b BOOLEAN ]], ..., c BOOLEAN }\nG ::= SEQUENCE { a BOOLEAN, ..., [[ b BOOLEAN ]], [[ c BOOLEAN ]], ..., d BOOLEAN }\nH ::= SEQUENCE { a BOOLEAN, ..., ... }\nI ::= SEQUENCE { a BOOLEAN, ..., b BOOLEAN }\nJ ::= SEQUENCE { a BOOLEAN, ..., b BOOLEAN OPTIONAL }\nK ::= SEQUENCE { a BOOLEAN, ..., b BOOLEAN, c BOOLEAN }\nL ::= SEQUENCE { a BOOLEAN, ..., [[ b BOOLEAN, c BOOLEAN ]] }\nM ::= SEQUENCE { a BOOLEAN, ..., [[ b SEQUENCE { a INTEGER } OPTIONAL, c BOOLEAN ]] }\nN ::= SEQUENCE { a BOOLEAN DEFAULT TRUE }\nO ::= SEQUENCE { ..., a BOOLEAN DEFAULT TRUE }\nP ::= SEQUENCE { ..., [[ a BOOLEAN, b BOOLEAN DEFAULT TRUE ]] }\nQ ::= SEQUENCE { a C, b INTEGER }\nR ::= SEQUENCE { a D, b INTEGER }\nS ::= SEQUENCE { a INTEGER OPTIONAL }\nT ::= SEQUENCE { a T OPTIONAL }\nU ::= SEQUENCE { a SEQUENCE OF U OPTIONAL }\nV ::= SEQUENCE { a [1] V OPTIONAL, b [2] V OPTIONAL, c [3] SEQUENCE { a [4] V } OPTIONAL }\nW ::= SEQUENCE { a [1] INTEGER OPTIONAL, b [2] OCTET STRING OPTIONAL, c [3] SEQUENCE { a [4] INTEGER } OPTIONAL }\nEND",
+   "vectors": [
+    ["A", {}, "3000"],
+    ["B", {"a": 0}, "3000"],
+    ["N", {"a": true}, "3000"],
+    ["P", {}, "3000"],
+    ["S", {}, "3000"],
+    ["T", {}, "3000"],
+    ["O", {"a": true}, "3000"],
+    ["T", {"a": {}}, "3002a000"],
+    ["B", {"a": 1}, "3003800101"],
+    ["C", {"a": true}, "30038001ff"],
+    ["D", {"a": true}, "30038001ff"],
+    ["E", {"a": true}, "30038001ff"],
+    ["H", {"a": true}, "30038001ff"],
+    ["I", {"a": true}, "30038001ff"],
+    ["J", {"a": true}, "30038001ff"],
+    ["K", {"a": true}, "30038001ff"],
+    ["L", {"a": true}, "30038001ff"],
+    ["M", {"a": true}, "30038001ff"],
+    ["N", {"a": false}, "3003800100"],
+    ["O", {"a": false}, "3003800100"],
+    ["P", {"a": true, "b": true}, "30038001ff"],
+    ["S", {"a": 1}, "3003800101"],
+    ["U", {"a": [{}]}, "3004a0023000"],
+    ["V", {"c": {"a": {}}}, "3004a302a400"],
+    ["P", {"a": true, "b": false}, "30068001ff810100"],
+    ["D", {"a": true, "b": true}, "30068001ff8101ff"],
+    ["E", {"a": true, "b": true}, "30068001ff8101ff"],
+    ["F", {"a": true, "c": true}, "30068001ff8201ff"],
+    ["G", {"a": true, "d": true}, "30068001ff8301ff"],
+    ["I", {"a": true, "b": true}, "30068001ff8101ff"],
+    ["J", {"a": true, "b": true}, "30068001ff8101ff"],
+    ["K", {"a": true, "b": true}, "30068001ff8101ff"],
+    ["F", {"a": true, "b": true, "c": true}, "30098001ff8201ff8101ff"],
+    ["K", {"a": true, "b": true, "c": true}, "30098001ff8101ff8201ff"],
+    ["L", {"a": true, "b": true, "c": true}, "30098001ff8101ff8201ff"],
+    ["G", {"a": true, "b": true, "d": true}, "30098001ff8301ff8101ff"],
+    ["G", {"a": true, "b": true, "c": true, "d": true}, "300c8001ff8301ff8101ff8201ff"],
+    ["M", {"a": true, "b": {"a": 5}, "c": true}, "300b8001ffa1038001058201ff"],
+    ["Q", {"a": {"a": true}, "b": 100}, "3008a0038001ff810164"],
+    ["R", {"a": {"a": true, "b": true}, "b": 100}, "300ba0068001ff8101ff810164"],
+    ["U", {"a": [{"a": []}]}, "3006a0043002a000"],
+    ["V", {"a": {}, "b": {}, "c": {"a": {}}}, "3008a100a200a302a400"]
+   ]
+  },
+  {
+   "file": "test_ber.py",
+   "test": "test_set",
+   "line": 702,
+   "codec": "ber",
+   "spec": "Foo DEFINITIONS IMPLICIT TAGS ::= BEGIN\nA ::= SET { a [0] INTEGER, b [1] INTEGER }\nB ::= SET { b [1] INTEGER, a [0] INTEGER }\nC ::= SET { a [0] B, b [1] OCTET STRING }\nEND",
+   "vectors": [
+    ["A", {"a": 3, "b": 4}, "3106800103810104"],
+    ["B", {"a": 3, "b": 4}, "3106800103810104"],
+    ["C", {"a": {"a": 3, "b": 4}, "b": {"$b": "12"}}, "310ba006800103810104810112"]
+   ]
+  },
+  {
+   "file": "test_ber.py",
+   "test": "test_utf8_string",
+   "line": 985,
+   "codec": "ber",
+   "spec": "Foo DEFINITIONS AUTOMATIC TAGS ::= BEGIN\nA ::= UTF8String\nEND",
+   "vectors": [
+    ["A", "bar", "0c03626172"],
+    ["A", "a\u1010c", "0c0561e1809063"],
+    ["A", "f \u2192 \u221d", "0c096620e2869220e2889d"]
+   ]
+  },
+  {
+   "file": "test_der.py",
+   "test": "test_integer",
+   "line": 26,
+   "codec": "der",
+   "spec": "Foo DEFINITIONS ::= BEGIN\nA ::= INTEGER\nEND",
+   "vectors": [
+    ["A", 32768, "0203008000"],
+    ["A", 32767, "02027fff"],
+    ["A", 256, "02020100"],
+    ["A", 255, "020200ff"],
+    ["A", 128, "02020080"],
+    ["A", 127, "02017f"],
+    ["A", 1, "020101"],
+    ["A", 0, "020100"],
+    ["A", -1, "0201ff"],
+    ["A", -128, "020180"],
+    ["A", -129, "0202ff7f"],
+    ["A", -256, "0202ff00"],
+    ["A", -32768, "02028000"],
+    ["A", -32769, "0203ff7fff"]
+   ]
+  },
+  {
+   "file": "test_der.py",
+   "test": "test_external",
+   "line": 55,
+   "codec": "der",
+   "spec": "Foo DEFINITIONS AUTOMATIC TAGS ::= BEGIN\nA ::= EXTERNAL\nEND",
+   "vectors": [
+    ["A", {"encoding": {"$t": ["octet-aligned", {"$b": "12"}]}}, "2803810112"]
+   ]
+  },
+  {
+   "file": "test_der.py",
+   "test": "test_bit_string",
+   "line": 92,
+   "codec": "der",
+   "spec": "Foo DEFINITIONS AUTOMATIC TAGS ::= BEGIN\nA ::= BIT STRING\nB ::= BIT STRING { a (0), b (1), c (2) }\nC ::= SEQUENCE { a B DEFAULT {b, c}, b B DEFAULT '011'B, c B DEFAULT '60'H }\nD ::= SEQUENCE { a A DEFAULT '00'B, b B DEFAULT '00'B }\nE ::= SEQUENCE { a A DEFAULT ''B, b A DEFAULT ''H, c A DEFAULT '005'H }\nEND",
+   "vectors": [
+    ["A", {"$t": [{"$b": ""}, 0]}, "030100"],
+    ["A", {"$t": [{"$b": "40"}, 4]}, "03020440"],
+    ["A", {"$t": [{"$b": "80"}, 1]}, "03020780"],
+    ["A", {"$t": [{"$b": "0000"}, 9]}, "0303070000"],
+    ["B", {"$t": [{"$b": "80"}, 1]}, "03020780"],
+    ["B", {"$t": [{"$b": "e0"}, 3]}, "030205e0"],
+    ["B", {"$t": [{"$b": "01"}, 8]}, "03020001"],
+    ["C", {"a": {"$t": [{"$b": "40"}, 2]}, "b": {"$t": [{"$b": "40"}, 2]}, "c": {"$t": [{"$b": "40"}, 2]}}, "300c800206408102064082020640"],
+    ["C", {"a": {"$t": [{"$b": "60"}, 3]}, "b": {"$t": [{"$b": "60"}, 3]}, "c": {"$t": [{"$b": "60"}, 3]}}, "3000"],
+    ["D", {"a": {"$t": [{"$b": "00"}, 2]}, "b": {"$t": [{"$b": "00"}, 2]}}, "3000"],
+    ["E", {"a": {"$t": [{"$b": ""}, 0]}, "b": {"$t": [{"$b": ""}, 0]}, "c": {"$t": [{"$b": "0050"}, 12]}}, "3000"]
+   ]
+  },
+  {
+   "file": "test_der.py",
+   "test": "test_octet_string",
+   "line": 167,
+   "codec": "der",
+   "spec": "Foo DEFINITIONS AUTOMATIC TAGS ::= BEGIN\nA ::= SEQUENCE { a OCTET STRING DEFAULT '00000000011'B, b OCTET STRING DEFAULT '00060'H }\nB ::= SEQUENCE { a OCTET STRING DEFAULT ''B, b OCTET STRING DEFAULT ''H }\nEND",
+   "vectors": [
+    ["A", {"a": {"$b": "0060"}, "b": {"$b": "000600"}}, "3000"],
+    ["A", {"a": {"$b": "cc"}, "b": {"$b": "dd"}}, "30068001cc8101dd"],
+    ["B", {"a": {"$b": ""}, "b": {"$b": ""}}, "3000"]
+   ]
+  },
+  {
+   "file": "test_der.py",
+   "test": "test_set",
+   "line": 204,
+   "codec": "ber",
+   "spec": "Foo DEFINITIONS IMPLICIT TAGS ::= BEGIN\nA ::= SET { a [0] INTEGER, b [1] INTEGER }\nB ::= SET { b [1] INTEGER, a [0] INTEGER }\nEND",
+   "vectors": [
+    ["A", {"a": 3, "b": 4}, "3106800103810104"],
+    ["B", {"a": 3, "b": 4}, "3106800103810104"]
+   ]
+  },
+  {
+   "file": "test_der.py",
+   "test": "test_utf8_string",
+   "line": 227,
+   "codec": "der",
+   "spec": "Foo DEFINITIONS AUTOMATIC TAGS ::= BEGIN\nA ::= UTF8String\nEND",
+   "vectors": [
+    ["A", "bar", "0c03626172"],
+    ["A", "a\u1010c", "0c0561e1809063"]
+   ]
+  },
+  {
+   "file": "test_der.py",
+   "test": "test_universal_string",
+   "line": 257,
+   "codec": "der",
+   "spec": "Foo DEFINITIONS AUTOMATIC TAGS ::= BEGIN\nA ::= UniversalString\nEND",
+   "vectors": [
+    ["A", "bar", "1c0c000000620000006100000072"],
+    ["A", "\u00e5\u00e4\u00f6", "1c0c000000e5000000e4000000f6"]
+   ]
+  }
+ ]
+}

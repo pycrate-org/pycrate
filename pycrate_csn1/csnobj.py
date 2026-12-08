@@ -92,6 +92,8 @@ class CSN1Obj(Element):
     _num  = 1
     _lref = None
     _par  = None
+    # CSN1Ref object currently processing self
+    _ref  = None
     
     @classmethod
     def set_pad_null(cls):
@@ -241,15 +243,28 @@ class CSN1Obj(Element):
         """
         if ref[0][0] == '#':
             # reference not converted correclty, unable to process it
-            logger.warning('%s: unable to resolve reference, %s' % (self._name, ref[0]))
-            return 0
-        #
-        par = self._par
-        assert( par is not None )
-        for r in ref[0]:
+            raise(CSN1Err('{0}: unable to resolve reference, {1}'.format(self._name, ref[0])))
+        elif isinstance(ref[0], tuple):
+            # several references, passed altogether to the callback
+            return ref[1](*[self._resolve_path(path) for path in ref[0]])
+        else:
+            return ref[1](self._resolve_path(ref[0]))
+    
+    def _get_par(self):
+        # returns the parent of self, which is the parent of the CSN1Ref object
+        # currently processing self when self is the root of its definition
+        if self._par is not None:
+            return self._par
+        elif self._ref is not None:
+            return self._ref._get_par()
+        else:
+            raise(CSN1Err('{0}: unable to resolve reference, no parent object'.format(self._name)))
+    
+    def _resolve_path(self, path):
+        par = self._get_par()
+        for r in path:
             if r == -1:
-                par = par._par
-                assert( par is not None )
+                par = par._get_par()
             else:
                 # r is uint
                 assert( isinstance(par, (CSN1List, CSN1Alt)) )
@@ -257,10 +272,10 @@ class CSN1Obj(Element):
                 val = par._val[r]
                 if isinstance(val, str_types):
                     # CSN1T_BSTR
-                    return ref[1](int(val, 2))
+                    return int(val, 2)
                 else:
                     # CSN1T_UINT or custom callback
-                    return ref[1](val)
+                    return val
     
     #--------------------------------------------------------------------------#
     # object common API with pycrate_core.elt.Element 
@@ -283,18 +298,32 @@ class CSN1Obj(Element):
         if self._par is None:
             root_obj = _root_obj
             _root_obj = self
-        #
-        if self._lref is not None:
-            if isinstance(self._lref, integer_types):
-                # static shortage of the char buffer
-                lref = self._lref
+        try:
+            if self._lref is not None:
+                if isinstance(self._lref, integer_types):
+                    # static shortage of the char buffer
+                    lref = self._lref
+                else:
+                    # dynamic shortage of the char buffer
+                    lref = self._resolve_ref(self._lref)
+                char_lb = char._len_bit
+                if char._cur + lref > char_lb:
+                    # the length-limited part is longer than the buffer
+                    raise(CSN1NoCharErr())
+                char._len_bit = char._cur + lref
+                try:
+                    self._from_char_rep(char)
+                finally:
+                    # restore the original char buffer length, also when the
+                    # error is recovered by an enclosing object
+                    char._len_bit = char_lb
             else:
-                # dynamic shortage of the char buffer
-                lref = self._resolve_ref(self._lref)
-            char_lb = char._len_bit
-            char._len_bit = char._cur + lref
-            assert( char._len_bit <= char_lb )
-        #
+                self._from_char_rep(char)
+        finally:
+            if self._par is None:
+                _root_obj = root_obj
+    
+    def _from_char_rep(self, char):
         if isinstance(self._num, tuple):
             # dynamic number of repetitions
             num = self._resolve_ref(self._num)
@@ -304,7 +333,7 @@ class CSN1Obj(Element):
         #logger.debug('%-20s: offset %i' % (self._name, self._off))
         if num == 1:
             self._from_char_obj(char)
-        elif num > 1:
+        elif num == 0 or num > 1:
             val = []
             for i in range(num):
                 self._from_char_obj(char)
@@ -314,14 +343,14 @@ class CSN1Obj(Element):
             # infinite number of repetitions
             val = []
             while char.len_bit():
-                char_cur = char._cur
+                char_cur, off = char._cur, self._off
                 #logger.debug('%s: char_cur, %i' % (self._name, char_cur))
                 try:
                     self._from_char_obj(char)
                 except (CSN1NoCharErr, CSN1InvalidValueErr) as err:
                     # we went to far, have to exit the loop
                     #logger.debug('%s: err, %s' % (self._name, err))
-                    char._cur = char_cur
+                    char._cur, self._off = char_cur, off
                     break
                 else:
                     val.append( self._val )
@@ -332,11 +361,9 @@ class CSN1Obj(Element):
             assert()
         #
         if self._lref is not None:
-            # restore the original char buffer length
-            char._len_bit = char_lb
-        #
-        if self._par is None:
-            _root_obj = root_obj
+            # skip the remaining bits of the length-limited buffer, which are
+            # not described by the object (e.g. extensions from a later release)
+            char._cur = char._len_bit
     
     def _to_pack(self):
         # TODO: ultimately, this offset reset could be removed...
@@ -363,10 +390,10 @@ class CSN1Obj(Element):
         #logger.debug('%-20s: offset %i' % (self._name, self._off))
         if num == 1:
             ret.extend( self._to_pack_obj() )
-        elif num == -1 or num > 1:
+        elif num == -1 or num == 0 or num > 1:
             # self._val is a list
             assert( isinstance(self._val, list) )
-            if num > 1:
+            if num >= 0:
                 assert( len(self._val) == num )
             sval = self._val
             for v in sval:
@@ -375,6 +402,16 @@ class CSN1Obj(Element):
             self._val = sval
         else:
             assert()
+        #
+        if self._lref is not None:
+            # pad the length-limited part with zero bits
+            if isinstance(self._lref, integer_types):
+                lref = self._lref
+            else:
+                lref = self._resolve_ref(self._lref)
+            bl = sum([p[2] for p in ret])
+            if bl < lref:
+                ret.append( (CSN1T_UINT, 0, lref - bl) )
         #
         if self._par is None:
             _root_obj = root_obj
@@ -466,15 +503,13 @@ class CSN1Obj(Element):
             #
             if num == 1:
                 self._from_jval(val)
-            elif num == -1 or num > 1:
-                if not isinstance(val, list):
+            elif num == -1 or num == 0 or num > 1:
+                if not isinstance(val, list) or (num >= 0 and len(val) != num):
                     raise(CSN1Err('{0}: invalid json value, {1}'.format(self._name, val)))
                 sval = []
-                for i, v in enumerate(val):
+                for v in val:
                     self._from_jval(v)
                     sval.append( self._val )
-                    if num > 1 and i >= num:
-                        raise(CSN1Err('{0}: invalid json value, {1}'.format(self._name, val)))
                 self._val = sval
             else:
                 assert()
@@ -509,10 +544,10 @@ class CSN1Obj(Element):
             ret = None
             if num == 1:
                 ret = self._to_jval()
-            elif num == -1 or num > 1:
+            elif num == -1 or num == 0 or num > 1:
                 # self._val is a list
                 assert( isinstance(self._val, list) )
-                if num > 1:
+                if num >= 0:
                     assert( len(self._val) == num )
                 snum, sval, ret = self._num, self._val, []
                 self._num = 1
@@ -541,12 +576,27 @@ class CSN1Bit(CSN1Obj):
         - bit : number of bits in the bit field (default 1)
         - type: CSN1T_UINT (default) or CSN1T_BSTR, how the value is handled
         - dic : dictionnary for value representation
+        - excl: None or list of excluded values, as bit strings
         - val : uint (type CSN1T_UINT) or bit string (type CSN1T_BSTR)
+    
+    option, to be set on the class itself (it applies to all CSN.1 objects):
+        - _SAFE_EXCL (default True): a value excluded in the CSN.1 definition
+            (exclude ...) is refused when decoding, raising
+            CSN1InvalidValueErr; setting CSN1Bit._SAFE_EXCL to False disables
+            this verification, as in pycrate up to 0.8.1.
+            E.g. TS 44.018 9.1.21a, Notification/FACCH, whose <NAS Type4 LV>
+            starts with <Length: bit (8) exclude 00000000>, for the bits
+            00000100 1 00000000 00 0: rejected (True), decoded (False)
     """
     
     _bit  = 1
     _type = CSN1T_UINT
     _dic  = None
+    _excl = None
+    
+    # refuse a value excluded in the CSN.1 definition when decoding, see the
+    # class docstring
+    _SAFE_EXCL = True
     
     def __init__(self, **kw):
         CSN1Obj.__init__(self, **kw)
@@ -556,6 +606,8 @@ class CSN1Bit(CSN1Obj):
             self._type = kw['type']
         if 'dic' in kw and kw['dic'] is not None:
             self._dic  = kw['dic']
+        if 'excl' in kw and kw['excl']:
+            self._excl = kw['excl']
     
     def _repr_val(self):
         if self._REPR == 'B' and self._type == CSN1T_UINT:
@@ -591,10 +643,14 @@ class CSN1Bit(CSN1Obj):
             # static number of bits
             bit = self._bit
         try:
-            self._val = char.get_uint(bit)
+            # a field of 0 bit is the null string
+            self._val = char.get_uint(bit) if bit else 0
         except CharpyErr:
             raise(CSN1NoCharErr())
         else:
+            if self._excl and self._SAFE_EXCL and uint_to_bitstr(self._val, bit) in self._excl:
+                char._cur -= bit
+                raise(CSN1InvalidValueErr())
             self._off = (self._off + bit) % 8
             if self._type == CSN1T_BSTR:
                 self._val = uint_to_bitstr(self._val, bit)
@@ -627,6 +683,8 @@ class CSN1Bit(CSN1Obj):
             kw['type'] = self._type
         if self._dic != self.__class__._dic:
             kw['dic'] = self._dic
+        if self._excl != self.__class__._excl:
+            kw['excl'] = self._excl
         return self.__class__(**kw)
     
     if _with_json:
@@ -645,7 +703,7 @@ class CSN1Bit(CSN1Obj):
                 raise(CSN1Err('{0}: invalid json value, {1!r}'.format(self._name, val)))
             if self._type == CSN1T_UINT:
                 try:
-                    self._val = bitstr_to_uint(val)
+                    self._val = bitstr_to_uint(val) if bit else 0
                 except Exception:
                     raise(CSN1Err('{0}: invalid json value, {1!r}'.format(self._name, val)))
             else:
@@ -802,24 +860,31 @@ class CSN1Ref(CSN1Obj):
         if 'obj' in kw and kw['obj']:
             self._obj = kw['obj']
     
+    # self._obj._ref is set to self while self._obj is processed, in order to
+    # resolve the references of self._obj to objects defined around self
+    
     def _repr_val(self):
-        obj_val        = self._obj._val
-        self._obj._val = self._val
-        obj_repr       = self._obj.repr()
-        self._obj._val = obj_val
+        obj_val, obj_ref = self._obj._val, self._obj._ref
+        self._obj._val, self._obj._ref = self._val, self
+        try:
+            obj_repr   = self._obj.repr()
+        finally:
+            self._obj._val, self._obj._ref = obj_val, obj_ref
         return obj_repr
     
     def _show_val(self):
-        obj_val        = self._obj._val
-        self._obj._val = self._val
-        obj_repr       = self._obj.show()
-        self._obj._val = obj_val
+        obj_val, obj_ref = self._obj._val, self._obj._ref
+        self._obj._val, self._obj._ref = self._val, self
+        try:
+            obj_repr   = self._obj.show()
+        finally:
+            self._obj._val, self._obj._ref = obj_val, obj_ref
         return obj_repr
     
     def _from_char_obj(self, char):
         # transfer offset to self._obj
-        obj_off, obj_val = self._obj._off, self._obj._val
-        self._obj._off = self._off
+        obj_off, obj_val, obj_ref = self._obj._off, self._obj._val, self._obj._ref
+        self._obj._off, self._obj._ref = self._off, self
         try:
             self._obj._from_char_csn(char)
         except (CSN1NoCharErr, CSN1InvalidValueErr) as err:
@@ -831,12 +896,17 @@ class CSN1Ref(CSN1Obj):
             # restore offset and val
             self._off, self._val = self._obj._off, self._obj._val
             self._obj._off, self._obj._val = obj_off, obj_val
+        finally:
+            self._obj._ref = obj_ref
     
     def _to_pack_obj(self):
         # transfer offset and value to self._obj
-        obj_off, obj_val = self._obj._off, self._obj._val
-        self._obj._off, self._obj._val = self._off, self._val
-        ret = self._obj._to_pack_csn()
+        obj_off, obj_val, obj_ref = self._obj._off, self._obj._val, self._obj._ref
+        self._obj._off, self._obj._val, self._obj._ref = self._off, self._val, self
+        try:
+            ret = self._obj._to_pack_csn()
+        finally:
+            self._obj._ref = obj_ref
         # restore offset and value
         self._off = self._obj._off
         self._obj._off, self._obj._val = obj_off, obj_val
@@ -850,15 +920,22 @@ class CSN1Ref(CSN1Obj):
     if _with_json:
         
         def _from_jval(self, val):
-            obj_val = self._obj._val
-            self._obj._from_jval_csn(val)
+            obj_val, obj_ref = self._obj._val, self._obj._ref
+            self._obj._ref = self
+            try:
+                self._obj._from_jval_csn(val)
+            finally:
+                self._obj._ref = obj_ref
             self._val = self._obj._val
             self._obj._val = obj_val
         
         def _to_jval(self):
-            obj_val = self._obj._val
-            self._obj._val = self._val
-            ret = self._obj._to_jval_csn()
+            obj_val, obj_ref = self._obj._val, self._obj._ref
+            self._obj._val, self._obj._ref = self._val, self
+            try:
+                ret = self._obj._to_jval_csn()
+            finally:
+                self._obj._ref = obj_ref
             self._obj._val = obj_val
             return ret
 
@@ -920,12 +997,15 @@ class CSN1List(CSN1Obj):
             # transfer offset to Obj
             obj_off, obj_val = Obj._off, Obj._val
             Obj._off = self._off
+            char_cur = char._cur
             try:
                 Obj._from_char_csn(char)
             except (CSN1NoCharErr, CSN1InvalidValueErr) as err:
                 # restore offset and val
                 Obj._off, Obj._val = obj_off, obj_val
                 if self._trunc:
+                    # restore the buffer cursor, the partially decoded Obj is discarded
+                    char._cur = char_cur
                     break
                 else:
                     raise(err)
@@ -1114,16 +1194,31 @@ class CSN1Alt(CSN1Obj):
         self._val.append(k)
         #
         # 2) decode alternative
+        if k == '' and None in self._alt:
+            # the undetermined alternative is tried first, the null alternative
+            # is selected when it cannot be decoded (e.g. trailing padding bits)
+            char_cur, off = char._cur, self._off
+            try:
+                self._from_char_alt(char, obj_list)
+            except (CSN1NoCharErr, CSN1InvalidValueErr):
+                char._cur, self._off, self._val = char_cur, off, []
+        else:
+            self._from_char_alt(char, obj_list)
+    
+    def _from_char_alt(self, char, obj_list):
         for Obj in obj_list:
             # transfer offset to Obj
             obj_off, obj_val = Obj._off, Obj._val
             Obj._off = self._off
+            char_cur = char._cur
             try:
                 Obj._from_char_csn(char)
             except (CSN1NoCharErr, CSN1InvalidValueErr) as err:
                 # restore offset and val
                 Obj._off, Obj._val = obj_off, obj_val
                 if self._trunc:
+                    # restore the buffer cursor, the partially decoded Obj is discarded
+                    char._cur = char_cur
                     break
                 else:
                     raise(err)
@@ -1264,10 +1359,12 @@ class CSN1SelfRef(CSN1Obj):
         # and transfer offset to it
         obj_off, obj_val = _root_obj._off, _root_obj._val
         _root_obj._off = self._off
-        _root_obj._from_char_csn(char)
-        self._off, self._val = _root_obj._off, _root_obj._val
-        # restore initial value and offset
-        _root_obj._off, _root_obj._val = obj_off, obj_val
+        try:
+            _root_obj._from_char_csn(char)
+        finally:
+            self._off, self._val = _root_obj._off, _root_obj._val
+            # restore initial value and offset
+            _root_obj._off, _root_obj._val = obj_off, obj_val
     
     def _to_pack_obj(self):
         global _root_obj

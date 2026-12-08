@@ -144,7 +144,7 @@ Single value: int 0
         self._from_per(char)
 
     def _from_oer_ws(self, char):
-        self._from_per_ws()
+        self._from_per_ws(char)
 
     def _to_oer(self):
         return self._to_per()
@@ -230,7 +230,7 @@ Single value: Python bool
                   .format(self.fullname())))
         if vbnd[1] - vbnd[0] != 8:
             raise(ASN1BERDecodeErr('{0}: invalid BOOLEAN length, {1!r}'\
-                  .format(self.fullname(), lval)))
+                  .format(self.fullname(), (vbnd[1] - vbnd[0]) >> 3)))
         char._cur, char._len_bit = vbnd[0], vbnd[1]
         V = Uint('V', bl=8)
         V._from_char(char)
@@ -246,7 +246,7 @@ Single value: Python bool
                   .format(self.fullname())))
         if vbnd[1] - vbnd[0] != 8:
             raise(ASN1BERDecodeErr('{0}: invalid BOOLEAN length, {1!r}'\
-                  .format(self.fullname(), lval)))
+                  .format(self.fullname(), (vbnd[1] - vbnd[0]) >> 3)))
         char._cur, char._len_bit = vbnd[0], vbnd[1]
         val = char.get_uint(8)
         if val:
@@ -310,6 +310,13 @@ Single value: Python bool
 #------------------------------------------------------------------------------#
 # INTEGER and REAL
 #------------------------------------------------------------------------------#
+
+def _chk_ber_int_len(Obj, val, vbnd):
+    # the encoding shall be minimal (X.690 8.3.2, 8.4)
+    if ASN1CodecBER.DEC_INT_STRICT and vbnd[1] - vbnd[0] != 8*int_bytelen(val):
+        raise(ASN1BERDecodeErr('{0}: invalid non-minimal encoding, {1!r}'\
+              .format(Obj.fullname(), val)))
+
 
 class INT(ASN1Obj):
     __doc__ = """
@@ -544,6 +551,7 @@ Specific attribute:
         V = Int('V', bl=vbnd[1]-vbnd[0])
         V._from_char(char)
         self._val = V()
+        _chk_ber_int_len(self, self._val, vbnd)
         return V
     
     def _decode_ber_cont(self, char, vbnd):
@@ -555,6 +563,7 @@ Specific attribute:
                   .format(self.fullname(), vbnd[1]-vbnd[0])))
         char._cur, char._len_bit = vbnd[0], vbnd[1]
         self._val = char.get_int(vbnd[1]-vbnd[0])
+        _chk_ber_int_len(self, self._val, vbnd)
     
     def _encode_ber_cont_ws(self):
         if isinstance(self._val, str_types):
@@ -669,6 +678,7 @@ Single value: Python tuple of 3 int
     (-1, None, None): MINUS-INFINITY
     (1,  None, None): PLUS-INFINITY
     (0,  None, None): NOT-A-NUMBER
+    (0,  None, -1)  : minus zero
 
 Specific attribute:
     
@@ -701,7 +711,17 @@ Specific attribute:
                 'NOT-A-NUMBER'  : ( 0, None, None),
                 (-1, None, None): 'MINUS-INFINITY',
                 ( 1, None, None): 'PLUS-INFINITY',
-                ( 0, None, None): 'NOT-A-NUMBER'}
+                ( 0, None, None): 'NOT-A-NUMBER',
+                ( 0, None, -1)  : '-0'}
+    
+    # X.690 8.5.9: special real values, as content octet and JER string
+    _SPECIAL = {( 1, None, None): (b'\x40', 'INF'),
+                (-1, None, None): (b'\x41', '-INF'),
+                ( 0, None, None): (b'\x42', 'NaN'),
+                ( 0, None, -1)  : (b'\x43', '-0')}
+    
+    # X.690 8.5.7.2: binary base 2, 8 or 16, as a power of 2
+    _BASE_LOG2 = (1, 3, 4)
     
     _JER_RE = re.compile(r'[ 0]{0,}([-+]{0,1}[0-9]{0,})(?:[\.,]{1}([0-9]{0,})){0,1}[eE]([-+]{0,1}[0-9]{1,})')
     
@@ -823,7 +843,10 @@ Specific attribute:
                     raise(ASN1BERDecodeErr('{0}: invalid REAL base 10 encoding, {1}'\
                           .format(self.fullname(), B0&0x3F)))
             elif b2 == 1:
-                # special values
+                # special values, on a single octet (X.690 8.5.9)
+                if len(bytes) != 1 and ASN1CodecBER.DEC_REAL_STRICT:
+                    raise(ASN1BERDecodeErr('{0}: invalid REAL special value length, {1!r}'\
+                          .format(self.fullname(), len(bytes))))
                 if B0 == 64:
                     # PLUS-INFINITY
                     self._val = (1, None, None)
@@ -835,45 +858,50 @@ Specific attribute:
                     self._val = (0, None, None)
                 elif B0 == 67:
                     # minus zero
-                    self._val = ASN1CodecBER.DEC_REALNULL
+                    self._val = (0, None, -1)
                 else:
                     raise(ASN1BERDecodeErr('{0}: invalid REAL special value, {1!r}'\
                           .format(self.fullname(), B0&0x3F)))
             else:
-                # base 2 encoding
+                # binary encoding: base 2, 8 or 16, scale factor F
                 B0 &= 0x3F
                 S, B, F, LE = b2&1, B0>>4, (B0>>2)&3, B0&3
+                if B == 3:
+                    raise(ASN1BERDecodeErr('{0}: invalid REAL base, reserved value'\
+                          .format(self.fullname())))
                 # decode the exponent
                 if LE < 3:
+                    if len(bytes)-1 < 1+LE:
+                        raise(ASN1BERDecodeErr('{0}: invalid REAL base 2 exponent length, {1!r}'\
+                              .format(self.fullname(), 1+LE)))
                     E = bytes_to_int(bytes[1:2+LE], 8*(1+LE))
                     bytes = bytes[2+LE:]
                 else:
                     # LE == 3
-                    LE = ord(bytes[1:2])
-                    if len(bytes)-2 < LE:
+                    LE = ord(bytes[1:2]) if len(bytes) > 1 else 0
+                    if LE == 0 or len(bytes)-2 < LE:
                         raise(ASN1BERDecodeErr('{0}: invalid REAL base 2 exponent length, {1!r}'\
                               .format(self.fullname(), LE)))
                     E = bytes_to_int(bytes[2:2+LE], 8*LE)
+                    if LE != int_bytelen(E) and ASN1CodecBER.DEC_REAL_STRICT:
+                        # first 9 bits all 0 or all 1 (X.690 8.5.7.4 d)
+                        raise(ASN1BERDecodeErr('{0}: invalid REAL base 2 exponent encoding, {1!r}'\
+                              .format(self.fullname(), E)))
                     bytes = bytes[2+LE:]
                 N = bytes_to_uint(bytes, 8*len(bytes))
-                # REAL value = (-1)**S * N * 2**F * B**E
-                # F is just increasing E, for the REAL standard base 2 notation
-                self._val = (N * (-1)**S, 2, E<<F)
+                if N == 0 and ASN1CodecBER.DEC_REAL_STRICT:
+                    # the value 0 has no contents octets (X.690 8.5.2)
+                    raise(ASN1BERDecodeErr('{0}: invalid REAL base 2 zero mantissa'\
+                          .format(self.fullname())))
+                # REAL value = (-1)**S * N * 2**F * B**E, with B = 2**_BASE_LOG2[B]
+                # expressed in base 2: mantissa N * 2**F, exponent E * log2(B)
+                self._val = ((N<<F) * (-1)**S, 2, E * self._BASE_LOG2[B])
     
     def _encode_cont(self):
-        if self._val[0] == 0:
+        if self._val in self._SPECIAL:
+            return self._SPECIAL[self._val][0]
+        elif self._val[0] == 0:
             return b''
-        elif self._val in self._ASN_LUT:
-            # special values
-            if self._val == (1, None, None):
-                # PLUS-INFINITY
-                return b'\x40'
-            elif self._val == (-1, None, None):
-                # MINUS-INFINITY
-                return b'\x41'
-            else:
-                # NOT-A-NUMBER
-                return b'\x42'
         elif self._val[1] == 10:
             # base 10: character string encoding
             if ASN1CodecBER.ENC_REALNR == 1:
@@ -914,8 +942,10 @@ Specific attribute:
                     i = i[:-1]
                     e += 1
                 if e == 0:
+                    # X.690 11.3.2.6 (CER / DER): a zero exponent is "+0"
                     e = b'+0'
-                e = bytes(str(e), 'ascii')
+                else:
+                    e = bytes(str(e), 'ascii')
                 return b'\x03' + i + b'.E' + e
         else:
             # base 2, encoding the CER / DER way:
@@ -939,6 +969,10 @@ Specific attribute:
                 return bytes((0x80 + (S<<6) + LE-1, )) + E + N
     
     def _decode_ber_cont_ws(self, char, vbnd):
+        if not isinstance(vbnd, tuple):
+            # the encoding of a REAL is primitive (X.690 8.5.1)
+            raise(ASN1BERDecodeErr('{0}: invalid REAL constructed structure'\
+                  .format(self.fullname())))
         char._cur, char._len_bit = vbnd[0], vbnd[1]
         V = Buf('V', bl=vbnd[1]-vbnd[0])
         V._from_char(char)
@@ -946,6 +980,10 @@ Specific attribute:
         return V
     
     def _decode_ber_cont(self, char, vbnd):
+        if not isinstance(vbnd, tuple):
+            # the encoding of a REAL is primitive (X.690 8.5.1)
+            raise(ASN1BERDecodeErr('{0}: invalid REAL constructed structure'\
+                  .format(self.fullname())))
         char._cur, char._len_bit = vbnd[0], vbnd[1]
         self._decode_cont(char.get_bytes(vbnd[1]-vbnd[0]))
     
@@ -965,13 +1003,48 @@ Specific attribute:
     
     if _with_json:
         
+        def _jer_num_parse(self, txt):
+            # returns the 2-tuple (m, e) of integers for the number m * 10**e
+            # denoted by txt, or None
+            m = self._JER_RE.match(txt if 'e' in txt.lower() else txt + 'e0')
+            if not m:
+                return None
+            i, d, e = m.groups()
+            # remove the trailing zeros of the decimal part
+            d = (d or '').rstrip('0')
+            try:
+                # the digits can be all within the leading zeros
+                return int(i + d if (i + d)[-1:].isdigit() else i + d + '0'), \
+                       int(e) - len(d)
+            except ValueError:
+                # too many digits to be converted
+                return None
+        
         def _from_jval(self, val):
-            if isinstance(val, integer_types):
+            if isinstance(val, bool):
+                raise(ASN1JERDecodeErr('{0}: invalid json value, {1!r}'\
+                      .format(self.fullname(), val)))
+            elif isinstance(val, integer_types):
                 self._val = (val, 2, 0)
+            elif isinstance(val, JerFloat) and self._jer_num_parse(val.txt):
+                # exact value from the JSON number text
+                m, e = self._jer_num_parse(val.txt)
+                if m == 0:
+                    self._val = (0, 2, 0)
+                elif e >= 0:
+                    self._val = (m * 10**e, 2, 0)
+                else:
+                    # m * 10**e == (m * 5**e) * 2**e, exact in base 2 when 
+                    # 5**-e divides m, otherwise kept in base 10
+                    q, r = divmod(m, 5**(-e))
+                    if r == 0:
+                        self._val = (q, 2, e)
+                    else:
+                        self._val = (m, 10, e)
             elif isinstance(val, float):
                 if val == float('inf'):
                     self._val = (1, None, None)
-                elif val == float('nan'):
+                elif val != val:
                     self._val = (0, None, None)
                 elif val == float('-inf'):
                     self._val = (-1, None, None)
@@ -980,208 +1053,114 @@ Specific attribute:
                     # den is the fractionnal denominator, which must be a pow of 2
                     p = 0
                     while den > 1:
-                        den >> 1
+                        den >>= 1
                         p += 1
-                    self._val = (num, 2, p)
+                    self._val = (num, 2, -p)
+            elif isinstance(val, str_types):
+                # X.697 23.2: special values
+                for spec, (_, jer) in self._SPECIAL.items():
+                    if val == jer:
+                        self._val = spec
+                        break
+                else:
+                    raise(ASN1JERDecodeErr('{0}: invalid json value, {1!r}'\
+                          .format(self.fullname(), val)))
             elif isinstance(val, dict):
                 try:
                     sci = val['base10Value']
                 except KeyError:
                     raise(ASN1JERDecodeErr('{0}: invalid json value, {1!r}'\
                           .format(self.fullname(), val)))
-                m = self._JER_RE.match(sci)
-                if not m:
+                if isinstance(sci, bool):
+                    num = None
+                elif isinstance(sci, integer_types):
+                    num = (sci, 0)
+                elif isinstance(sci, float):
+                    num = self._jer_num_parse(getattr(sci, 'txt', repr(sci)))
+                elif isinstance(sci, str_types):
+                    # JSON string, as emitted by former versions
+                    num = self._jer_num_parse(sci)
+                else:
+                    num = None
+                if num is None:
                     raise(ASN1JERDecodeErr('{0}: invalid json value, {1!r}'\
                           .format(self.fullname(), val)))
-                i, d, e = m.groups()
-                # remove trailing zero of the decimal part and adjust 
-                # the exponent
-                if d:
-                    d = d.rstrip('0')
-                    if not e:
-                        e = -len(d)
-                    else:
-                        e = int(e) - len(d)
-                    self._val = (int(i+d), 10, e)
+                m, e = num
+                if m == 0:
+                    self._val = (0, 2, 0)
                 else:
-                    self._val = (int(i), 10, int(e))
+                    self._val = (m, 10, e)
             else:
                 raise(ASN1JERDecodeErr('{0}: invalid json value, {1!r}'\
                       .format(self.fullname(), val)))
         
         def _to_jval(self):
-            if self._val[1] == 2:
-                if self._val[2] >= 0:
-                    return self._val[0] * (2<<self._val[2])
+            # values are JSON numbers (X.697 23.3, 23.4)
+            if self._val in self._SPECIAL:
+                return self._SPECIAL[self._val][1]
+            elif self._val[0] == 0:
+                # X.697 23.1.2: the value 0 is a JSON number, whatever its base
+                return 0
+            try:
+                if self._val[1] == 2:
+                    m, e = self._val[0], self._val[2]
+                    if e >= 0:
+                        return m << e
+                    # exact decimal expansion: m * 2**e == m * 5**-e * 10**e
+                    return JerNum('%ie%i' % (m * 5**(-e), e))
                 else:
-                    return {'base10Value': '%.16e' % (self._val[0]*(2**self._val[2]))}
-            else:
-                #self._val[1] == 10
-                # TODO: some constraints on the mantissa / base / exponent should
-                # lead to an integer encoding instead of this scientific notation
-                return {'base10Value': '%ie%i' % (self._val[0], self._val[2])}
+                    #self._val[1] == 10
+                    # TODO: some constraints on the mantissa / base / exponent should
+                    # lead to an integer encoding instead of this scientific notation
+                    return {'base10Value': JerNum('%ie%i' % (self._val[0], self._val[2]))}
+            except ValueError:
+                # Python limits the number of digits of an integer converted
+                # to text, see sys.set_int_max_str_digits()
+                raise(ASN1JEREncodeErr('{0}: too many digits in the JSON number, {1!r}'\
+                      .format(self.fullname(), self._val)))
 
     ###
     # conversion between internal value and ASN.1 OER/COER encoding
     ###
 
     def _from_oer_ws(self, char):
-        # Assuming pycrate takes care of constraints
-        if ((self._const_val is not None) and
-                (not self._const_val.in_root(None)) and
-                (self._const_val.ext is None)):
-            # Check for constraints
-            lb = self._const_val.root[0].lb
-            ub = self._const_val.root[0].ub
-            if lb[1] == ub[1] == 2:  # Automatically excludes +/- Inf
-                if (((min(lb[3], ub[3]) >=
-                      ASN1CodecOER.REAL_IEEE754_32_EXP_MIN) and
-                     (max(lb[3], ub[3]) <=
-                      ASN1CodecOER.REAL_IEEE754_32_EXP_MAX)) and
-                        ((min(lb[0], ub[0]) >=
-                          ASN1CodecOER.REAL_IEEE754_32_MANTIS_MIN) and
-                         (max(lb[3], ub[3]) <=
-                          ASN1CodecOER.REAL_IEEE754_32_MANTIS_MAX))):
-                    buf = Buf('V', bl=32)
-                    buf._from_char(char)
-                    self._struct = Envelope(self._name, GEN=(buf,))
-                    self._val = decode_ieee754_32(Charpy(buf.to_bytes()))
-                    return
-
-                if (((min(lb[3], ub[3]) >=
-                      ASN1CodecOER.REAL_IEEE754_64_EXP_MIN) and
-                     (max(lb[3], ub[3]) <=
-                      ASN1CodecOER.REAL_IEEE754_64_EXP_MAX)) and
-                        ((min(lb[0], ub[0]) >=
-                          ASN1CodecOER.REAL_IEEE754_64_MANTIS_MIN) and
-                         (max(lb[3], ub[3]) <=
-                          ASN1CodecOER.REAL_IEEE754_64_MANTIS_MAX))):
-                    buf = Buf('V', bl=64)
-                    buf._from_char(char)
-                    self._struct = Envelope(self._name, GEN=(buf,))
-                    self._val = decode_ieee754_64(Charpy(buf.to_bytes()))
-                    return
-
-        # else DER
-        l_val, _gen = ASN1CodecOER.decode_length_determinant_ws(char)
-        buf = Buf('V', bl=l_val*8)
-        buf._from_char(char)
-        _gen.append(buf)
-        self._struct = Envelope(self._name, GEN=(_gen,))
-        self.from_der(buf.to_bytes())
-
-    def _from_oer(self, char):
-        # Assuming pycrate takes care of constraints
-        if ((self._const_val is not None) and
-                (not self._const_val.in_root(None)) and
-                (self._const_val.ext is None)):
-            # Check for constraints
-            lb = self._const_val.root[0].lb
-            ub = self._const_val.root[0].ub
-            if lb[1] == ub[1] == 2:  # Automatically excludes +/- Inf
-                if (((min(lb[3], ub[3]) >=
-                      ASN1CodecOER.REAL_IEEE754_32_EXP_MIN) and
-                     (max(lb[3], ub[3]) <=
-                      ASN1CodecOER.REAL_IEEE754_32_EXP_MAX)) and
-                        ((min(lb[0], ub[0]) >=
-                          ASN1CodecOER.REAL_IEEE754_32_MANTIS_MIN) and
-                         (max(lb[3], ub[3]) <=
-                          ASN1CodecOER.REAL_IEEE754_32_MANTIS_MAX))):
-                    self._val = decode_ieee754_32(char)
-                    return
-
-                if (((min(lb[3], ub[3]) >=
-                      ASN1CodecOER.REAL_IEEE754_64_EXP_MIN) and
-                     (max(lb[3], ub[3]) <=
-                      ASN1CodecOER.REAL_IEEE754_64_EXP_MAX)) and
-                        ((min(lb[0], ub[0]) >=
-                          ASN1CodecOER.REAL_IEEE754_64_MANTIS_MIN) and
-                         (max(lb[3], ub[3]) <=
-                          ASN1CodecOER.REAL_IEEE754_64_MANTIS_MAX))):
-                    self._val = decode_ieee754_64(char)
-                    return
-
-        # else DER
-        l_val = ASN1CodecOER.decode_length_determinant(char)
-        val = char.get_bytes(l_val*8)
-        self.from_der(val)
-
-    def _to_oer_ws(self):
-        # Assuming pycrate takes care of constraints
-        if ((self._const_val is not None) and
-                (not self._const_val.in_root(None)) and
-                (self._const_val.ext is None)):
-            # Check for constraints
-            lb = self._const_val.root[0].lb
-            ub = self._const_val.root[0].ub
-            if lb[1] == ub[1] == 2:  # Automatically excludes +/- Inf
-                if (((min(lb[3], ub[3]) >=
-                      ASN1CodecOER.REAL_IEEE754_32_EXP_MIN) and
-                     (max(lb[3], ub[3]) <=
-                      ASN1CodecOER.REAL_IEEE754_32_EXP_MAX)) and
-                        ((min(lb[0], ub[0]) >=
-                          ASN1CodecOER.REAL_IEEE754_32_MANTIS_MIN) and
-                         (max(lb[3], ub[3]) <=
-                          ASN1CodecOER.REAL_IEEE754_32_MANTIS_MAX))):
-                    _gen = (Buf('V', val=encode_ieee754_32(self._val), bl=32),)
-                    self._struct = Envelope(self._name, GEN=_gen)
-                    return self._struct
-
-                if (((min(lb[3], ub[3]) >=
-                      ASN1CodecOER.REAL_IEEE754_64_EXP_MIN) and
-                     (max(lb[3], ub[3]) <=
-                      ASN1CodecOER.REAL_IEEE754_64_EXP_MAX)) and
-                        ((min(lb[0], ub[0]) >=
-                          ASN1CodecOER.REAL_IEEE754_64_MANTIS_MIN) and
-                         (max(lb[3], ub[3]) <=
-                          ASN1CodecOER.REAL_IEEE754_64_MANTIS_MAX))):
-                    _gen = (Buf('V', val=encode_ieee754_64(self._val), bl=64),)
-                    self._struct = Envelope(self._name, GEN=_gen)
-                    return self._struct
-
-        # else DER
-        val = self.to_der()  # not to_det_ws!!!, we are only interested in buf
-        l_val = len(val)
-        _gen = ASN1CodecOER.encode_length_determinant_ws(len(val))
-        _gen.append(Buf('V', val=val, bl=l_val*8))
-        self._struct = Envelope(self._name, GEN=(_gen,))
+        # numeric REAL ranges are not OER-visible (X.696 8.2.2), and the IEEE 754
+        # forms are only selected by constraints on the REAL components (X.696
+        # 12.1 - 12.3), which are not supported: always use the length
+        # determinant and DER contents octets (X.696 12.4)
+        l_val, L = ASN1CodecOER.decode_length_determinant_ws(char)
+        V = Buf('V', bl=l_val*8)
+        V._from_char(char)
+        self._decode_cont(V.to_bytes())
+        self._struct = Envelope(self._name, GEN=(L, V))
         return self._struct
-
+    
+    def _from_oer(self, char):
+        l_val = ASN1CodecOER.decode_length_determinant(char)
+        self._decode_cont(char.get_bytes(l_val*8))
+    
+    def _encode_oer_cont(self):
+        # DER contents octets
+        realnr = ASN1CodecBER.ENC_REALNR
+        ASN1CodecBER.ENC_REALNR = 3
+        try:
+            return self._encode_cont()
+        finally:
+            ASN1CodecBER.ENC_REALNR = realnr
+    
+    def _to_oer_ws(self):
+        buf = self._encode_oer_cont()
+        self._struct = Envelope(self._name, GEN=(
+            ASN1CodecOER.encode_length_determinant_ws(len(buf)),
+            Buf('V', val=buf, bl=8*len(buf))))
+        return self._struct
+    
     def _to_oer(self):
-        # Assuming pycrate takes care of constraints
-        if ((self._const_val is not None) and
-                (not self._const_val.in_root(None)) and
-                (self._const_val.ext is None)):
-            # Check for constraints
-            lb = self._const_val.root[0].lb
-            ub = self._const_val.root[0].ub
-            if lb[1] == ub[1] == 2:  # Automatically excludes +/- Inf
-                if (((min(lb[3], ub[3]) >=
-                      ASN1CodecOER.REAL_IEEE754_32_EXP_MIN) and
-                     (max(lb[3], ub[3]) <=
-                      ASN1CodecOER.REAL_IEEE754_32_EXP_MAX)) and
-                    ((min(lb[0], ub[0]) >=
-                      ASN1CodecOER.REAL_IEEE754_32_MANTIS_MIN) and
-                     (max(lb[3], ub[3]) <=
-                      ASN1CodecOER.REAL_IEEE754_32_MANTIS_MAX))):
-                    return [(T_BYTES, encode_ieee754_32(self._val), 32)]
-
-                if (((min(lb[3], ub[3]) >=
-                      ASN1CodecOER.REAL_IEEE754_64_EXP_MIN) and
-                     (max(lb[3], ub[3]) <=
-                      ASN1CodecOER.REAL_IEEE754_64_EXP_MAX)) and
-                    ((min(lb[0], ub[0]) >=
-                      ASN1CodecOER.REAL_IEEE754_64_MANTIS_MIN) and
-                     (max(lb[3], ub[3]) <=
-                      ASN1CodecOER.REAL_IEEE754_64_MANTIS_MAX))):
-                    return [(T_BYTES, encode_ieee754_64(self._val), 64)]
-
-        # else DER
-        val = self.to_der()
-        l_val = len(val)
-        GEN = ASN1CodecOER.encode_length_determinant(len(val))
-        GEN.append((T_BYTES, val, l_val*8))
+        buf = self._encode_oer_cont()
+        GEN = ASN1CodecOER.encode_length_determinant(len(buf))
+        GEN.append( (T_BYTES, buf, 8*len(buf)) )
         return GEN
+
 
 #------------------------------------------------------------------------------#
 # ENUMERATED, OID and RELATIVE-OID
@@ -1425,16 +1404,20 @@ Specific attribute:
             raise(ASN1BERDecodeErr('{0}: invalid ENUMERATED constructed structure'\
                   .format(self.fullname())))
         char._cur, char._len_bit = vbnd[0], vbnd[1]
+        if vbnd[1] - vbnd[0] <= 0:
+            raise(ASN1BERDecodeErr('{0}: invalid ENUMERATED length, {1!r}'\
+                  .format(self.fullname(), vbnd[1]-vbnd[0])))
         V = Int('V', bl=vbnd[1]-vbnd[0])
         V._from_char(char)
         val = V()
+        _chk_ber_int_len(self, val, vbnd)
         if val not in self._cont_rev:
             if self._ext is not None:
                 # unknown extension
                 logger.info('ENUM._from_ber_ws: %s, unknown extension value %r' % (self._name, val))
                 self._val = '_ext_%r' % val
             else:
-                raise(ASN1BERDecodeErr('{0}: invalid ENUMERATED value, %r'\
+                raise(ASN1BERDecodeErr('{0}: invalid ENUMERATED value, {1!r}'\
                       .format(self.fullname(), val)))
         else:
             self._val = self._cont_rev[val]
@@ -1444,15 +1427,19 @@ Specific attribute:
         if not isinstance(vbnd, tuple):
             raise(ASN1BERDecodeErr('{0}: invalid ENUMERATED constructed structure'\
                   .format(self.fullname())))
+        if vbnd[1] - vbnd[0] <= 0:
+            raise(ASN1BERDecodeErr('{0}: invalid ENUMERATED length, {1!r}'\
+                  .format(self.fullname(), vbnd[1]-vbnd[0])))
         char._cur, char._len_bit = vbnd[0], vbnd[1]
         val = char.get_int(vbnd[1]-vbnd[0])
+        _chk_ber_int_len(self, val, vbnd)
         if val not in self._cont_rev:
             if self._ext is not None:
                 # unknown extension
                 logger.info('ENUM._from_ber_ws: %s, unknown extension value %r' % (self._name, val))
                 self._val = '_ext_%r' % val
             else:
-                raise(ASN1BERDecodeErr('{0}: invalid ENUMERATED value, %r'\
+                raise(ASN1BERDecodeErr('{0}: invalid ENUMERATED value, {1!r}'\
                       .format(self.fullname(), val)))
         else:
             self._val = self._cont_rev[val]
@@ -1695,9 +1682,9 @@ class _OID(ASN1Obj):
         l_val, det = ASN1CodecOER.decode_length_determinant_ws(char)
         buf = Buf('V', bl=l_val*8)
         buf._from_char(char)
-        det.append(buf)
         self._decode_cont(buf.to_bytes())
-        return Envelope(self._name, GEN=tuple(det))
+        self._struct = Envelope(self._name, GEN=(det, buf))
+        return self._struct
 
 
 class OID(_OID):

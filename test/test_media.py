@@ -27,6 +27,7 @@
 # *--------------------------------------------------------
 #*/
 
+import os
 from timeit import timeit
 
 from pycrate_core.elt    import Element
@@ -39,7 +40,10 @@ from pycrate_media.MPEG4 import MPEG4
 from pycrate_media.MP3   import MP3
 
 
-def test_bmp(path):
+_RES = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'res')
+
+
+def test_bmp(path=os.path.join(_RES, 'bmp_test.bmp')):
     fd = open(path, 'rb')
     f_bmp = fd.read()
     fd.close()
@@ -55,7 +59,7 @@ def test_bmp(path):
     bmp.reautomate()
     assert( bmp.to_bytes() == f_bmp )
     
-def test_png(path):
+def test_png(path=os.path.join(_RES, 'xkcd_wireless_signal.png')):
     fd = open(path, 'rb')
     f_png = fd.read()
     fd.close()
@@ -65,7 +69,7 @@ def test_png(path):
     png.reautomate()
     assert( png.to_bytes() == f_png )
 
-def test_jpeg(path):
+def test_jpeg(path=os.path.join(_RES, 'ESP8266.jpg')):
     fd = open(path, 'rb')
     f_jpg = fd.read()
     fd.close()
@@ -75,7 +79,7 @@ def test_jpeg(path):
     jpeg.reautomate()
     assert( jpeg.to_bytes() == f_jpg )
 
-def test_tiff(path):
+def test_tiff(path=os.path.join(_RES, 'xkcd_phone_2.tiff')):
     fd = open(path, 'rb')
     f_tiff = fd.read()
     fd.close()
@@ -85,7 +89,7 @@ def test_tiff(path):
     tiff.reautomate()
     assert( tiff.to_bytes() == f_tiff )
 
-def test_gif(path):
+def test_gif(path=os.path.join(_RES, 'nyancat.gif')):
     fd = open(path, 'rb')
     f_gif = fd.read()
     fd.close()
@@ -95,7 +99,7 @@ def test_gif(path):
     gif.reautomate()
     assert( gif.to_bytes() == f_gif )
 
-def test_mp4(path):
+def test_mp4(path=os.path.join(_RES, 'Simulation_of_Kepler_Supernova_Explosion.mp4')):
     fd = open(path, 'rb')
     f_mp4 = fd.read()
     fd.close()
@@ -105,7 +109,7 @@ def test_mp4(path):
     mp4.reautomate()
     assert( mp4.to_bytes() == f_mp4 )
 
-def test_mp3(path):
+def test_mp3(path=os.path.join(_RES, 'snare.mp3')):
     fd = open(path, 'rb')
     f_mp3 = fd.read()
     fd.close()
@@ -115,13 +119,13 @@ def test_mp3(path):
     mp3.reautomate()
     assert( mp3.to_bytes() == f_mp3 )
 
-def test_perf_media(bmp_path,
-                    png_path,
-                    jpg_path,
-                    tiff_path,
-                    gif_path,
-                    mp4_path,
-                    mp3_path):
+def test_perf_media(bmp_path=os.path.join(_RES, 'bmp_test.bmp'),
+                    png_path=os.path.join(_RES, 'xkcd_wireless_signal.png'),
+                    jpg_path=os.path.join(_RES, 'ESP8266.jpg'),
+                    tiff_path=os.path.join(_RES, 'xkcd_phone_2.tiff'),
+                    gif_path=os.path.join(_RES, 'nyancat.gif'),
+                    mp4_path=os.path.join(_RES, 'Simulation_of_Kepler_Supernova_Explosion.mp4'),
+                    mp3_path=os.path.join(_RES, 'snare.mp3')):
     
     fd = open(bmp_path, 'rb')
     f_bmp = fd.read()
@@ -280,12 +284,5 @@ def test_perf_media(bmp_path,
 
 
 if __name__ == '__main__':
-    test_perf_media('./test/res/bmp_test.bmp',
-                    './test/res/xkcd_wireless_signal.png',
-                    './test/res/ESP8266.jpg',
-                    './test/res/xkcd_phone_2.tiff',
-                    './test/res/nyancat.gif',
-                    './test/res/Simulation_of_Kepler_Supernova_Explosion.mp4',
-                    './test/res/snare.mp3'
-                    )
+    test_perf_media()
 

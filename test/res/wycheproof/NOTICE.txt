@@ -1,0 +1,15 @@
+ecdsa_secp256r1_sha256_sig.json is derived from Project Wycheproof
+
+    https://github.com/C2SP/wycheproof
+    commit c0cfeee0654850a5f407628a00381e6e685227cd (2026-11-29)
+    testvectors_v1/ecdsa_secp256r1_sha256_test.json
+
+    Copyright 2016-2026 The Wycheproof Authors, offered under the Apache
+    License, Version 2.0 (see LICENSE in this directory).
+
+Changes made to the original file: only the test identifier, result, flag,
+comment and signature of the test cases with one of the flags
+BerEncodedSignature, InvalidEncoding, InvalidTypesInSignature, ValidSignature,
+SmallRandS or EdgeCaseShamirMultiplication as their single flag are kept,
+with the description of these flags; test cases with a signature already
+listed are left out. Public keys and messages are not included.

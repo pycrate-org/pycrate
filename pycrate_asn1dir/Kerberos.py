@@ -164,7 +164,6 @@ class KerberosV5Spec2:
     
     #-----< KerberosString >-----#
     KerberosString = STR_GENE(name='KerberosString', mode=MODE_TYPE)
-    KerberosString._const_val = ASN1Set(rv=[], rr=[], ev=None, er=[])
     
     #-----< Realm >-----#
     Realm = STR_GENE(name='Realm', mode=MODE_TYPE, typeref=ASN1RefType(('KerberosV5Spec2', 'KerberosString')))

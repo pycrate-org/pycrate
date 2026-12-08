@@ -111,7 +111,7 @@ optional_selection_parameters = CSN1Alt(name='optional_selection_parameters', al
   CSN1Ref(obj=selection_parameters)]),
   'L': ('', [])})
 
-si4_rest_octets_o = CSN1List(name='si4_rest_octets_o', list=[
+si4_rest_octets_o = CSN1List(name='si4_rest_octets_o', trunc=True, list=[
   CSN1Ref(obj=optional_selection_parameters),
   CSN1Ref(obj=optional_power_offset),
   CSN1Alt(alt={
@@ -119,7 +119,7 @@ si4_rest_octets_o = CSN1List(name='si4_rest_octets_o', list=[
     CSN1Ref(obj=gprs_indicator)]),
     'L': ('', [])})])
 
-si4_rest_octets = CSN1List(name='si4_rest_octets', list=[
+si4_rest_octets = CSN1List(name='si4_rest_octets', trunc=True, list=[
   CSN1Ref(obj=si4_rest_octets_o),
   CSN1Alt(alt={
     'H': ('', [

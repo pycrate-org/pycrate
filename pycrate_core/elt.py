@@ -2268,7 +2268,17 @@ class Envelope(Element):
             if not isinstance(val, list):
                 raise(EltErr('{0} [_from_jval]: invalid format, {1!r}'.format(self._name, val)))
             i = 0
-            for e in self._content:
+            for j, e in enumerate(self._content):
+                if not self.ENV_SEL_TRANS and e._transauto is None:
+                    # the envelope has optional elements (e.g. NAS IE with
+                    # optional trailing fields): their transparency follows
+                    # the presence of their value, trailing elements being
+                    # omitted from an octet boundary only
+                    if i < len(val) and isinstance(val[i], dict) and e._name in val[i]:
+                        e.set_trans(False)
+                    elif i >= len(val) and \
+                    sum([c.get_bl() for c in self._content[:j]]) % 8 == 0:
+                        e.set_trans(True)
                 if not e.get_trans():
                     try:
                         e._from_jval_wrap(val[i])

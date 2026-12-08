@@ -187,6 +187,9 @@ def _path_ext(ext):
 
 def _path_trunc(depth):
     assert( depth >= 0 )
+    if depth == 0:
+        # del l[-0:] would clear the whole path
+        return
     # truncate for the given depth the root and current path if different
     assert( len(GLOBAL.COMP['NS']['path'][0]) >= depth )
     del GLOBAL.COMP['NS']['path'][0][-depth:]
@@ -343,6 +346,22 @@ the following attributes of typeref are "inherited":
   declared
 """
 
+def _flatten_parenth_union(elts):
+    # replaces each element which is a parenthesized union of elements, e.g. 
+    # "(1..3 | 5)", with the elements of the union
+    ret = []
+    for elt in elts:
+        rest, inner = extract_parenth(elt)
+        if inner is not None and not rest and inner[:1] != '{':
+            inner_val = extract_set(inner)
+            if inner_val['ext'] is None and \
+            not any(['^' in e or 'EXCEPT' in e for e in inner_val['root']]):
+                ret.extend(_flatten_parenth_union(inner_val['root']))
+                continue
+        ret.append(elt)
+    return ret
+
+
 class ASN1Obj(object):
     __doc__ = """
     ASN1Obj is the parent class for all ASN.1 objects (type, value, set, class, 
@@ -406,8 +425,8 @@ class ASN1Obj(object):
         TYPE_STR_PRINT  : '_parse_value_str',
         TYPE_STR_NUM    : '_parse_value_str',
         TYPE_STR_VIS    : '_parse_value_str',
-        TYPE_STR_BMP    : '_parse_value_str',
-        TYPE_STR_UTF8   : '_parse_value_str',
+        TYPE_STR_BMP    : '_parse_value_str_univ',
+        TYPE_STR_UTF8   : '_parse_value_str_univ',
         TYPE_STR_ISO646 : '_parse_value_str',
         TYPE_STR_TELE   : '_parse_value_str',
         TYPE_STR_VID    : '_parse_value_str',
@@ -441,8 +460,25 @@ class ASN1Obj(object):
     
     # ASN.1 types supporting the definition of range of values
     # WNG: for _String types, only ascii characters are supported
-    _RANGE_TYPE_STR = (TYPE_STR_IA5, TYPE_STR_PRINT, TYPE_STR_VIS)
+    _RANGE_TYPE_STR = ASN1Range._TYPE_STR
     _RANGE_TYPE     = (TYPE_INT, TYPE_REAL) + _RANGE_TYPE_STR
+    # smallest and greatest characters of string types supporting ranges
+    _RANGE_STR_MINMAX = {
+        TYPE_STR_IA5    : ('\x00', '\x7f'),
+        TYPE_STR_PRINT  : (' ', 'z'),
+        TYPE_STR_VIS    : (' ', '~'),
+        TYPE_STR_ISO646 : (' ', '~'),
+        TYPE_STR_NUM    : (' ', '9'),
+        TYPE_STR_BMP    : ('\x00', '\uffff'),
+        TYPE_STR_UNIV   : ('\x00', '\U0010ffff'),
+        }
+    # characters of the string types which are not a contiguous range, in
+    # their canonical order (X.680 43.5 and 43.6)
+    _RANGE_STR_ALPHA = {
+        TYPE_STR_NUM    : ' 0123456789',
+        TYPE_STR_PRINT  : ' \'()+,-./0123456789:=?' \
+                          'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz',
+        }
     
     
     # the following keywords are used to identify all ASN.1 object attributes
@@ -944,6 +980,18 @@ class ASN1Obj(object):
             seq._cont['value']._typeref = ASN1RefClassField(called=ref.called, ced_path=['Type'])
             seq._cont['value']._tag = [0, TAG_CONTEXT_SPEC, TAG_EXPLICIT]
             seq._cont['value'] = seq._cont['value'].resolve()
+            # simple table constraint (X.682 A.4), each one being applied to
+            # both components (X.682 A.3)
+            for name, at in (('type-id', None), ('value', ['..', 'type-id'])):
+                consts_comp = []
+                for const in self._const:
+                    if const['type'] == CONST_TABLE:
+                        const_comp = dict(const)
+                        const_comp['at'] = at
+                        consts_comp.append(const_comp)
+                if consts_comp:
+                    seq._cont[name]._const = consts_comp
+                    seq._cont[name]._parent = seq
             tr = seq.resolve()
         #
         # 
@@ -967,7 +1015,7 @@ class ASN1Obj(object):
         #
         # 1) initialize the iterative process
         refchain = [self.get_typeref()]
-        if self.fullname() == refchain[0].fullname():
+        if refchain[0] is self:
             raise(ASN1ProcTextErr('{0}: self type reference'\
                   .format(self.fullname())))
         #
@@ -991,6 +1039,17 @@ class ASN1Obj(object):
         returns a new instance of self using the fully defined Python class
         (including TYPE and TAG attributes)
         """
+        if hasattr(self, '_new'):
+            # the whole object is a parameterized dummy type, e.g. a component
+            # P{BOOLEAN} with P{Payload} ::= [1] Payload
+            New = self._new
+            del self._new
+            if New._flag is None:
+                New._flag = self._flag
+            if New._group is None:
+                New._group = self._group
+            New._parent = self._parent
+            return New
         assert( self._type or self._typeref )
         if self._type is None:
             # if subtype of a user-defined type, get the refchain and the ASN.1
@@ -1252,6 +1311,41 @@ class ASN1Obj(object):
                 tag = tr.get_tag()
             self._cache['tag'] = tag
             return tag
+    
+    def _get_type_untagged(self, local=True):
+        """
+        returns the type of self if it has no specific tag, neither local (when
+        `local' is set) nor inherited, None otherwise
+        
+        an object referenced may not be compiled yet, as ASN.1 has no
+        define-before-use rule: its textual definition is used in this case,
+        and an ASN1ProcLinkErr is raised if it does not enable to conclude
+        """
+        obj, seen = self, set()
+        while True:
+            if obj is not self and not hasattr(obj, 'TYPE'):
+                # object not compiled yet
+                text_def = getattr(obj, '_text_def', '')
+                if text_def[0:1] == '[':
+                    return None
+                m = SYNT_RE_TYPE.match(text_def)
+                if m:
+                    return m.group(1)
+                raise(ASN1ProcLinkErr('{0}: typeref {1} need to be compiled'\
+                      .format(self.fullname(), obj._name)))
+            elif obj._tag is not None and (local or obj is not self):
+                return None
+            seen.add(id(obj))
+            tr = obj._typeref
+            if type(tr) is not ASN1RefType or not isinstance(tr.called, tuple):
+                # native type or reference to a formal parameter
+                return obj._type
+            try:
+                obj = get_asnobj(tr.called[0], tr.called[1])
+            except ASN1Err:
+                return obj._type
+            if id(obj) in seen:
+                return obj._type
     
     def get_tag_univ(self):
         """
@@ -1699,10 +1793,31 @@ class ASN1Obj(object):
         
         returns the rest of the text
         """
+        text_tag = text
         text = self._parse_tag(text)
+        text_tag = text_tag[:len(text_tag)-len(text)].rstrip()
+        tag_dflt = self._tag is not None and \
+                   re.search(r'(IMPLICIT|EXPLICIT)$', text_tag) is None and \
+                   GLOBAL.COMP['NS']['tag'] in (TAG_IMPLICIT, TAG_AUTO)
         text = self._parse_type(text)
+        if text_tag[-8:] == 'IMPLICIT' and self.__is_untagged_choice_open():
+            # X.680 31.2.9
+            raise(ASN1ProcTextErr('{0}: IMPLICIT tag on an untagged CHOICE, '\
+                  'open type or dummy reference'.format(self.fullname())))
+        if tag_dflt and isinstance(self._typeref, ASN1RefType) \
+        and isinstance(self._typeref.called, ASN1RefParam):
+            # X.680 31.2.7 c): a tag on an untagged DummyReference is explicit
+            self._tag[2] = TAG_EXPLICIT
         if text:
             text = self._parse_cont(text)
+        elif self._typeref and self._type != TYPE_INSTOF \
+        and isinstance(self._typeref, ASN1RefType) \
+        and self.get_typeref().get_param():
+            # X.683 8.1: a parameterized type must be given its actual parameters
+            # WNG: some bundled specs (e.g. 3GPP CDR, ISO 17575) rely on this
+            # error, hence it is only reported as a warning
+            logger.warning('{0}.{1}: missing actual parameters for {2}'.format(
+                           GLOBAL.COMP['NS']['mod'], self.fullname(), self._typeref.called[1]))
         #
         if self._type == TYPE_CLASS:
             if text:
@@ -1723,6 +1838,34 @@ class ASN1Obj(object):
     #--------------------------------------------------------------------------#
     # ASN.1 syntactic parser for tag
     #--------------------------------------------------------------------------#
+    
+    def __is_untagged_choice_open(self):
+        if isinstance(self._typeref, ASN1RefType) and \
+        isinstance(self._typeref.called, ASN1RefParam):
+            # DummyReference
+            return True
+        elif isinstance(self._typeref, ASN1RefType):
+            return self._get_type_untagged(local=False) in \
+                   (TYPE_CHOICE, TYPE_OPEN, TYPE_ANY)
+        else:
+            return self._type in (TYPE_CHOICE, TYPE_OPEN, TYPE_ANY)
+    
+    def _chk_ext_ref(self, refmod, ident):
+        # X.680 13.16 c) and d): when the referencing module has an IMPORTS
+        # clause, an External<X>Reference can only reference a symbol listed
+        # in the SymbolsFromModule of that module
+        curmod = GLOBAL.COMP['NS']['mod']
+        if refmod == curmod or curmod not in GLOBAL.MOD:
+            return
+        Mod = GLOBAL.MOD[curmod]
+        if '_imports_clause_' not in Mod or not Mod['_imports_clause_']:
+            return
+        for imp in Mod['_imports_']:
+            if imp['name'] == refmod and \
+            ident in [o.replace('{}', '').strip() for o in imp['obj']]:
+                return
+        raise(ASN1ProcTextErr('{0}: external reference {1}.{2} not imported'\
+              .format(self.fullname(), refmod, ident)))
     
     def _parse_tag(self, text):
         """
@@ -1902,6 +2045,7 @@ class ASN1Obj(object):
                           .format(self.fullname(), refmod)))
                 typeref = m.group(1)
                 text = text[len(typeref):].strip()
+                self._chk_ext_ref(refmod, typeref)
                 self._typeref = ASN1RefType((refmod, typeref))
                 tr = self.get_typeref()
                 self._type = tr._type
@@ -2102,17 +2246,22 @@ class ASN1Obj(object):
                 # in case of INSTANCE OF declaration, another type follows 
                 # (TYPE-IDENTIFIER or subtype of it)
                 # get the ObjectClass reference following
-                m = match_typeref(text)
-                try:
-                    classref = m.group(1)
-                except AttributeError:
-                    raise(ASN1ProcTextErr('{0}: no ObjectClass found, {1}'\
-                          .format(self.fullname(), text)))
-                try:
-                    classmod = GLOBAL.COMP['NS']['obj'][classref]
-                except KeyError:
-                    raise(ASN1ProcTextErr('{0}: ASN1RefInstOf to {1}, undefined'\
-                          .format(self.fullname(), classref)))
+                m = re.match(r'(%s|%s)(?:$|[^0-9a-zA-Z\-])' % (TYPE_TYPEIDENT, TYPE_ABSSYNT), text)
+                if m:
+                    # built-in TYPE-IDENTIFIER / ABSTRACT-SYNTAX class
+                    classref, classmod = m.group(1), '_IMPL_'
+                else:
+                    m = match_typeref(text)
+                    try:
+                        classref = m.group(1)
+                    except AttributeError:
+                        raise(ASN1ProcTextErr('{0}: no ObjectClass found, {1}'\
+                              .format(self.fullname(), text)))
+                    try:
+                        classmod = GLOBAL.COMP['NS']['obj'][classref]
+                    except KeyError:
+                        raise(ASN1ProcTextErr('{0}: ASN1RefInstOf to {1}, undefined'\
+                              .format(self.fullname(), classref)))
                 self._typeref = ASN1RefInstOf((classmod, classref))
                 text = text[len(classref):].strip()
             #
@@ -2185,12 +2334,17 @@ class ASN1Obj(object):
                     self._params_form = list(params_form.values())
                     #
                     # 1.2) bind the content of typeref into self
-                    if self._tag is None:
+                    if self._tag is None and tr._tag is not None and \
+                    not isinstance(tr._tag[0], integer_types):
+                        # the tag is parameterized, otherwise it is kept from
+                        # the typeref, to not be applied twice
                         self._tag   = tr._tag
                     self._cont  = tr._cont
                     self._root  = tr._root
                     self._ext   = tr._ext
-                    self._const = tr._const
+                    # copy the list of constraints, to not share it with the
+                    # parameterized type and its other instances
+                    self._const = list(tr._const) if tr._const is not None else None
                     #self._const = tr.get_const()
                     self._val   = tr._val
                     #
@@ -2238,12 +2392,17 @@ class ASN1Obj(object):
                                 self._params_form[-1]['ref'].append(path[parpath_len:])
                     #
                     # 2.2) bind the content of typeref into self
-                    if self._tag is None:
+                    if self._tag is None and tr._tag is not None and \
+                    not isinstance(tr._tag[0], integer_types):
+                        # the tag is parameterized, otherwise it is kept from
+                        # the typeref, to not be applied twice
                         self._tag   = tr._tag
                     self._cont  = tr._cont
                     self._root  = tr._root
                     self._ext   = tr._ext
-                    self._const = tr._const
+                    # copy the list of constraints, to not share it with the
+                    # parameterized type and its other instances
+                    self._const = list(tr._const) if tr._const is not None else None
                     #self._const = tr.get_const()
                     self._val   = tr._val
                     #
@@ -2325,7 +2484,14 @@ class ASN1Obj(object):
             #
             # 2.5) extract MODE_TYPE / OPEN_TYPE parameter
             else:
-                self.__parameterize_type(param_act)
+                pathes = self._pathes
+                self._pathes = [p for p in pathes if p[-1] == 'typeref']
+                if self._pathes:
+                    self.__parameterize_type(param_act)
+                # dummy type used as a contained subtype within a constraint
+                self.__parameterize_type_set(param_act,
+                    [p for p in pathes if p[-1] != 'typeref'])
+                self._pathes = pathes
             #
             if _DEBUG_PARAM:
                 logger.debug('_parameterize({0}): {1}.{2}'.format(
@@ -2368,6 +2534,20 @@ class ASN1Obj(object):
         if hasattr(self, '_ced_path'):
             del self._ced_path
     
+    def __parameterize_set_getref(self, vals, ind):
+        # returns the ASN1RefSet to the formal parameter currently processed
+        # within vals, or None if it was already replaced
+        # WNG: previous parameters may have shifted values within vals
+        isref = lambda v: isinstance(v, ASN1RefSet) and \
+                          isinstance(v.called, ASN1RefParam) and \
+                          v.called.name == self._Gov._name
+        if ind < len(vals) and isref(vals[ind]):
+            return vals[ind]
+        for v in vals:
+            if isref(v):
+                return v
+        return None
+    
     def __parameterize_set_comp_empty(self, ext=False):
         for path in self._pathes:
             #
@@ -2389,10 +2569,9 @@ class ASN1Obj(object):
             # 3) keep track of the ASN1RefSet when __parameterize_set_comp()
             # is called for the 1st time from __parameterize_set()
             # and remove it from self
-            ref = val[path[-2]][path[-1]]
-            if isinstance(ref, ASN1RefSet):
-                assert( isinstance(ref.called, ASN1RefParam) )
-                del val[path[-2]][path[-1]]
+            ref = self.__parameterize_set_getref(val[path[-2]], path[-1])
+            if ref is not None:
+                del val[path[-2]][val[path[-2]].index(ref)]
             #
             if ext and val['ext'] is None:
                 val['ext'] = []
@@ -2440,16 +2619,15 @@ class ASN1Obj(object):
             # 2.3) keep track of the ASN1RefSet when __parameterize_set_comp()
             # is called for the 1st time from __parameterize_set()
             # and remove it from self
-            ref = val[path[-2]][path[-1]]
-            if isinstance(ref, ASN1RefSet):
-                assert( isinstance(ref.called, ASN1RefParam) )
+            ref = self.__parameterize_set_getref(val[path[-2]], path[-1])
+            if ref is not None:
                 if ref.ced_path:
                     # it will be required to select internal field inside the 
                     # actual parameter, which is a set of values of CLASS
                     self._ced_path = ref.ced_path[:]
                 else:
                     self._ced_path = []
-                del val[path[-2]][path[-1]]
+                del val[path[-2]][val[path[-2]].index(ref)]
             #
             # 2.4) create a proxy object that will parse the textual set component 
             # of values
@@ -2515,7 +2693,10 @@ class ASN1Obj(object):
                     if v not in val[dom]:
                         val[dom].append(v)
             #
-            if objval['ext']:
+            if objval['ext'] is not None and \
+            ObjProxy._type in (TYPE_CLASS, TYPE_TYPEIDENT, TYPE_ABSSYNT):
+                # only an object set passes its extension marker and extensions
+                # on (X.681 12.5), a set of values does not (X.680 51.3.3, 52.4)
                 if val['ext'] is None:
                     val['ext'] = []
                 for v in objval['ext']:
@@ -2524,7 +2705,7 @@ class ASN1Obj(object):
                         if isinstance(v, ASN1RefSet) and isinstance(v.called, ASN1RefParam):
                             # this is easy to handle
                             val['ext'].append( ASN1RefSet(ASN1RefParam(v.called.name),
-                                                          c.ced_path + self._ced_path) )
+                                                          v.ced_path + self._ced_path) )
                         else:
                             # try to select subfield into the value
                             o = ObjProxy
@@ -2659,16 +2840,19 @@ class ASN1Obj(object):
             #
             if path[0] == 'val':
                 path = path[1:]
-            if path[0] in ('root', 'ext') and GLOBAL.COMP['NS']['setdisp']:
+            if path[:1] in (['root'], ['ext']) and GLOBAL.COMP['NS']['setdisp']:
                 assert( len(path) >= 2 )
                 if path_cur:
-                    path_full = path_root[:1-len(path_cur)] + path[2:]
+                    path_full = path_root[:len(path_root)+1-len(path_cur)] + path[2:]
                 else:
                     path_full = path_root + path[2:]
-                GLOBAL.COMP['NS']['setpar'].append(path_full)
+                # keep track of the domain and index of the value within the
+                # dispatched set, and of the depth of the referrer inside it
+                GLOBAL.COMP['NS']['setpar'].append( (path_full, path[0], path[1],
+                                                     len(path)-2) )
             else:
                 if path_cur:
-                    path_full = path_root[:1-len(path_cur)] + path
+                    path_full = path_root[:len(path_root)+1-len(path_cur)] + path
                 else:
                     path_full = path_root + path
             param_loc['ref'].append( path_full )
@@ -2847,7 +3031,7 @@ class ASN1Obj(object):
                 # just select it
                 ObjOpen = self.select(path[:-1])
                 assert( isinstance(ObjOpen, ASN1Obj) )
-                assert( ObjOpen._type == TYPE_OPEN )
+                assert( ObjOpen._type in (TYPE_OPEN, TYPE_CLASS) )
             #
             # 4) parse the new object
             Obj = ASN1Obj(name=ObjOpen._name, mode=ObjOpen._mode)
@@ -2862,6 +3046,13 @@ class ASN1Obj(object):
             if rest:
                 raise(ASN1ProcTextErr('{0}: remaining textual definition, {1}'\
                       .format(self.fullname(), rest)))
+            #
+            if Obj._type == TYPE_CLASS and Obj._mode == MODE_TYPE and \
+            self._type == TYPE_CLASS and len(path) == 3 and path[0] == 'cont' and \
+            ObjOpen._name[0].islower():
+                # a lower-case field of a class governed by a class is an
+                # object field (X.681, 9.2)
+                Obj._mode = MODE_VALUE
             #
             ClassRef = None
             # 5) select internal part of Obj if required
@@ -2894,8 +3085,29 @@ class ASN1Obj(object):
                     self.select_set(path[:-1], Obj.resolve())
                 else:
                     # this is a special case, were the new object will be assigned
-                    # during the proc.asnobj_compile() function
+                    # during the proc.asnobj_compile() function or ASN1Obj.resolve()
+                    # the tag of the parameterized type is kept, e.g. [1] Payload
+                    tr = self.get_typeref()
+                    tag_tr = False
+                    if tr is not None and tr._tag is not None \
+                    and isinstance(tr._tag[0], integer_types):
+                        if Obj._tag is None:
+                            Obj._tag = tr._tag[:]
+                            tag_tr = True
+                        elif self._tag is not None and self._tag[2] == TAG_IMPLICIT:
+                            # X.680 31.2.7: the implicit tag of self replaces
+                            # the tag of the parameterized type, and keeps its mode
+                            Obj._tag = [self._tag[0], self._tag[1], tr._tag[2]]
+                        else:
+                            # 2 tags would be required within a single object
+                            raise(ASN1NotSuppErr('{0}: explicit tag or tagged actual '\
+                                  'parameter for the tagged dummy reference of {1}'\
+                                  .format(self.fullname(), tr._name)))
                     self._new = Obj.resolve()
+                    if tag_tr:
+                        # the tag comes from the type referenced, self is not
+                        # textually tagged (X.680 25.2)
+                        self._new._tag_tr = True
                 Obj._parent = ObjOpen._parent
             #
             # 9) transfer references from Obj to self
@@ -2915,6 +3127,49 @@ class ASN1Obj(object):
             logger.debug('    referrers: {0!r}'.format(self._pathes))
             logger.debug('    objects  : {0!r}'.format(objects))
     
+    def __parameterize_type_set(self, typedef, pathes):
+        # the dummy type is a contained subtype (X.680 51.3) in a set of values:
+        # it is replaced by the set of values of the actual type, parsed with
+        # the type of the object owning the constraint
+        Gov = self._Gov
+        passthrough = self._params_loc and typedef in self._params_loc
+        for path in pathes:
+            if path[0] == 'param' or len(path) < 3:
+                raise(ASN1NotSuppErr('{0}: formal parameter type parameterization, {1}'\
+                      .format(self.fullname(), path)))
+            assert( path[-2] in ('root', 'ext') )
+            if not passthrough:
+                Proxy = ASN1Obj(name=Gov._name, mode=MODE_SET,
+                                type=self.__parameterize_type_set_owner(path))
+                Proxy._text_def = typedef
+                self._Gov = Proxy.resolve()
+            self._pathes = [path]
+            self.__parameterize_set_comp(typedef)
+        self._Gov = Gov
+    
+    def __parameterize_type_set_owner(self, path):
+        # returns the type of the values in the set at path, walking through
+        # the components selected within WITH COMPONENTS constraints
+        Obj, cur, const = self, self, None
+        for tok in path[:-2]:
+            if isinstance(cur, ASN1Obj):
+                Obj = cur
+                cur = cur[tok]
+            elif isinstance(cur, dict) and '_abs' in cur:
+                Obj = Obj.get_cont()[tok]
+                cur = cur[tok]
+            else:
+                cur = cur[tok]
+            if isinstance(cur, dict) and 'keys' in cur and 'type' in cur:
+                const = cur
+        if isinstance(cur, ASN1Obj):
+            Obj = cur
+        if const is not None and const['type'] == CONST_SIZE:
+            return TYPE_INT
+        if Obj._type is None:
+            return Obj.get_refchain()[-1]._type
+        return Obj._type
+    
     def __parameterize_transfer_obj(self, OldObj, NewObj, clone=False, ClassRef=None):
         # transfer existing flags, constraints and tag from OldObj to NewObj
         cloned = False
@@ -2926,7 +3181,12 @@ class ASN1Obj(object):
             NewObj._flag = OldObj._flag
         #
         if OldObj._tag:
-            assert(NewObj._tag is None)
+            if NewObj._tag is not None:
+                # X.680 31.2.7: the tag of the dummy is explicit, hence 2 tags
+                # would be required within a single object
+                raise(ASN1NotSuppErr('{0}: tagged actual parameter for a tagged '\
+                      'dummy reference, the actual type must be given a name'\
+                      .format(self.fullname())))
             if clone and not cloned:
                 NewObj = NewObj.copy()
                 cloned = True
@@ -2937,7 +3197,8 @@ class ASN1Obj(object):
                 if not cloned:
                     NewObj = NewObj.copy()
                     cloned = True
-                NewObj._const = NewObj._const[:]
+            # never extend a list of constraints shared with another object
+            NewObj._const = NewObj._const[:]
             for const in reversed(OldObj._const):
                 # in case of table constraint, need to regenerate ClassRef
                 if ClassRef is not None and const['type'] == CONST_TABLE:
@@ -3012,6 +3273,11 @@ class ASN1Obj(object):
             else:
                 # named offset is an integer value
                 self._cont[name] = int(m.group(3))
+        # X.680 19.5 and 22.3: named values / bits must be distinct
+        vals = [v for v in self._cont.values() if v is not None]
+        if len(set(vals)) != len(vals):
+            raise(ASN1ProcTextErr('{0}: duplicated value in {1} named values'\
+                  .format(self.fullname(), self._type)))
         return rest
     
     def _parse_cont_enum(self, text):
@@ -3085,9 +3351,7 @@ class ASN1Obj(object):
         else:
             ext = self._ext
         for ident in self._cont.keys():
-            if ident in ext:
-                break
-            else:
+            if ident not in ext:
                 self._root.append(ident)
         # for SEQUENCE, SET and CLASS (and also REAL, EXTERNAL and EMBEDDED PDV
         # which have hidden content), build the list of optional content in 
@@ -3123,6 +3387,9 @@ class ASN1Obj(object):
         # 1) on the root part
         indused = [self._cont[ident] for ident in self._root if \
                    self._cont[ident] is not None]
+        if len(set(indused)) != len(indused):
+            raise(ASN1ProcTextErr('{0}: duplicated value in ENUMERATED root'\
+                  .format(self.fullname())))
         ind = 0
         while ind in indused:
             ind += 1
@@ -3149,6 +3416,8 @@ class ASN1Obj(object):
                     raise(ASN1ProcTextErr(
                           '{0}: invalid numbering of extension {1}, {2}'\
                           .format(self.fullname(), ident, self._cont[ident])))
+                else:
+                    indused.append(self._cont[ident])
     
     def __parse_cont_enum_reorder(self):
         # reorder the _cont ASN1Dict according to the enum numbering
@@ -3242,27 +3511,41 @@ class ASN1Obj(object):
         # (try to) apply automatic tagging first
         if GLOBAL.COMP['NS']['tag'] == TAG_AUTO:
             # if self is a SEQUENCE / SET / CHOICE
-            # and at least 1 of the 3 first components is manually tagged,
-            # then automatic tag does not apply...
+            # and at least 1 component is manually tagged,
+            # then automatic tag does not apply (X.680 25.3 and 29.2)
             not_auto = False
             if self._type in (TYPE_SEQ, TYPE_SET, TYPE_CHOICE):
-                for Comp in list(self._cont.values())[:3]:
-                    if Comp._tag is not None:
+                for Comp in self._cont.values():
+                    if Comp._tag is not None and not hasattr(Comp, '_tag_tr'):
                         not_auto = True
                         break
             #
             if not not_auto:
-                # automatic tagging from 0
+                # automatic tagging from 0, root components first, including
+                # those after a 2nd extension marker, then extension additions
+                # (X.680 25.10)
                 t = 0
                 t_used = []
-                for Comp in self._cont.values():
-                    if Comp._tag is not None:
+                ext = self._ext or ()
+                for Comp in [C for n, C in self._cont.items() if n not in ext] + \
+                            [C for n, C in self._cont.items() if n in ext]:
+                    if hasattr(Comp, '_tag_tr'):
+                        # the automatic tag, implicit, replaces the tag of the
+                        # parameterized type and keeps its mode (X.680 31.2.7)
+                        Comp._tag = [t, TAG_CONTEXT_SPEC, Comp._tag[2]]
+                        del Comp._tag_tr
+                        t += 1
+                    elif Comp._tag is not None:
                         # manually tagged
                         t_used.append(Comp._tag[0])
                         while t in t_used:
                             t += 1
                     else:
-                        if Comp._type in (TYPE_CHOICE, TYPE_OPEN):
+                        if Comp._get_type_untagged() in (TYPE_CHOICE, TYPE_OPEN) \
+                        or (isinstance(Comp._typeref, ASN1RefType) and \
+                            isinstance(Comp._typeref.called, ASN1RefParam)):
+                            # X.680 25.10 NOTE 1 and 31.2.7: explicit only for
+                            # untagged CHOICE / OPEN / DummyReference
                             Comp._tag = [t, TAG_CONTEXT_SPEC, TAG_EXPLICIT]
                         else:
                             Comp._tag = [t, TAG_CONTEXT_SPEC, TAG_IMPLICIT]
@@ -3299,49 +3582,50 @@ class ASN1Obj(object):
         #
         elif self._type == TYPE_SEQ:
             # for SEQUENCE, verifies that all optional successive root components 
-            # have distinct tags
-            prev_tag = None
+            # and the component following them have distinct tags (X.680 25.6.1)
+            run_tags, run_open = None, False
             for ident in self._cont:
-                Comp, err = self._cont[ident], False
-                if Comp.is_opt() or prev_tag is not None:
-                    tag = Comp.get_tag()
+                Comp = self._cont[ident]
+                if Comp.is_opt() or run_tags is not None:
+                    tag, untagged = Comp.get_tag(), False
                     if tag is None:
                         tag = Comp.get_tag_univ()
                     if tag is None:
                         # untagged CHOICE / OPEN / ANY
                         if Comp._type == TYPE_CHOICE:
                             tag = Comp.__choice_expand_tags()
-                        else:
-                            logger.warning('{0}.{1}, untagged OPEN / ANY in SEQUENCE with {2}'\
+                        elif isinstance(Comp._typeref, ASN1RefType) and \
+                        isinstance(Comp._typeref.called, ASN1RefParam):
+                            # a DummyReference is not an open type: its tag
+                            # depends on the actual parameter
+                            pass
+                        elif Comp._type == TYPE_ANY:
+                            # legacy ANY (X.208), not part of X.680
+                            logger.warning('{0}.{1}, untagged ANY in SEQUENCE with {2}'\
                                            .format(GLOBAL.COMP['NS']['mod'], self.fullname(), ident))
-                    #
-                    if prev_tag is not None:
-                        if isinstance(prev_tag, set):
-                            if isinstance(tag, set):
-                                inter = prev_tag.intersection(tag)
-                                if inter:
-                                    err = True
-                            elif isinstance(tag, list):
-                                if tuple(tag) in prev_tag:
-                                    err = True
-                        elif isinstance(prev_tag, list):
-                            if isinstance(tag, set):
-                                inter = tag.intersection(tuple(prev_tag))
-                                if inter:
-                                    err = True
-                            elif isinstance(tag, list):
-                                if tag == prev_tag:
-                                    err = True 
-                        if err:
-                            raise(ASN1ProcTextErr('{0}: duplicate tag in SEQUENCE with {1}, {2!r}'\
-                                  .format(self.fullname(), ident, tag)))
                         else:
-                            prev_tag = tag
+                            untagged = True
+                    if isinstance(tag, set):
+                        tags = tag
+                    elif isinstance(tag, list):
+                        tags = set([tuple(tag)])
                     else:
-                        prev_tag = tag
+                        tags = set()
+                    if run_tags is None:
+                        run_tags = set()
+                    elif run_tags.intersection(tags):
+                        raise(ASN1ProcTextErr('{0}: duplicate tag in SEQUENCE with {1}, {2!r}'\
+                              .format(self.fullname(), ident, tag)))
+                    elif untagged or run_open:
+                        # X.681 14.2 b): an untagged open type has an indeterminate
+                        # tag, which cannot be distinct from the other ones
+                        raise(ASN1ProcTextErr('{0}: untagged OPEN in SEQUENCE '\
+                              'without distinct tags with {1}'.format(self.fullname(), ident)))
+                    run_tags.update(tags)
+                    run_open = run_open or untagged
                 #
                 if not Comp.is_opt():
-                    prev_tag = None
+                    run_tags, run_open = None, False
     
     def __choice_expand_tags(self):
         tag_db = set()
@@ -3393,9 +3677,23 @@ class ASN1Obj(object):
         return rest
     
     def __parse_cont_comps(self, comps, parent_type, extgroup=False):
+        if not extgroup:
+            self._at_defer = []
+            self.__parse_cont_comps_all(comps, parent_type)
+            # check table constraint references to components following them
+            at_defer = self._at_defer
+            del self._at_defer
+            for Comp, path, at_name in at_defer:
+                Comp._check_at_path(self, path, at_name)
+        else:
+            self.__parse_cont_comps_all(comps, parent_type, extgroup)
+    
+    def __parse_cont_comps_all(self, comps, parent_type, extgroup=False):
         if not hasattr(self, '_compof_id'):
             self._compof_id = 0
         groupid = 0
+        # components after a 2nd extension marker belong to the root (X.680 25.1)
+        ext_end = False
         for comp in comps:
             # 1) get standard ASN.1 component name
             m = SYNT_RE_IDENT.match(comp)
@@ -3417,7 +3715,7 @@ class ASN1Obj(object):
                 _path_trunc(2)
                 #
                 self._cont[name] = Comp.resolve()
-                if self._ext is not None:
+                if self._ext is not None and not ext_end:
                     # extended component
                     self._ext.append(name)
             #
@@ -3426,7 +3724,7 @@ class ASN1Obj(object):
                 # lookup typeref and copy its components into C
                 cont_len = len(self._cont)
                 comp_t = self.__parse_cont_expand_compof(comp[13:].strip())
-                if self._ext is not None:
+                if self._ext is not None and not ext_end:
                     self._ext.extend(\
                         [name for name in list(self._cont.keys())[cont_len:]])
             #
@@ -3435,16 +3733,23 @@ class ASN1Obj(object):
                 name = '...'
                 if self._ext is None:
                     self._ext = []
+                elif not ext_end:
+                    # extension end marker, following components are part of the root
+                    ext_end = True
                 else:
-                    # this multiple extension markers actually exist in some
-                    # ASN.1 spec (e.g. in ITU-T X series specs)
-                    logger.debug('{0}.{1}, multiple extension markers'\
-                                 .format(GLOBAL.COMP['NS']['mod'], self.fullname()))
-                    pass
+                    raise(ASN1ProcTextErr('{0}: more than 2 extension markers'\
+                          .format(self.fullname())))
                 comp_t = comp[3:].strip()
+                if comp_t[:1] == '!':
+                    # X.680 53.4: ExceptionSpec, ignored
+                    if not comp_t[1:].strip():
+                        raise(ASN1ProcTextErr(
+                              '{0}: missing exception identification, {1}'\
+                              .format(self.fullname(), comp)))
+                    comp_t = ''
             #
             # 4) get group of options
-            elif not extgroup and self._ext is not None and \
+            elif not extgroup and self._ext is not None and not ext_end and \
             comp[:2] == '[[' and comp[-2:] == ']]':
                 og_text = comp[2:-2]
                 # some specs have a dummy integer to identify the spec version
@@ -3514,10 +3819,14 @@ class ASN1Obj(object):
         # 3) ensure the SEQUENCE / SET to be expanded has the correct type and mode
         if CompOf._type != self._type or CompOf._mode != MODE_TYPE:
             raise(ASN1ProcTextErr('{0}: invalid COMPONENT OF definition, {1}'\
-                  .format(self.fullname(), Comp._text_def)))
+                  .format(self.fullname(), CompOf._text_def)))
         #
         # 4) insert copies of components of CompOf into the content
+        # X.680 25.5: extension additions are not included
+        compof_ext = CompOf.get_ext() or []
         for (compof_name, CompOfObj) in CompOf.get_cont().items():
+            if compof_name in compof_ext:
+                continue
             if compof_name in self._cont:
                 raise(ASN1ProcTextErr('{0}: duplicated component name, {1}'\
                       .format(self.fullname(), compof_name)))
@@ -3939,8 +4248,14 @@ class ASN1Obj(object):
         text, text_const = extract_parenth(text)
         if text_const is None:
             return text
+        text_const = norm_set_ops(text_const)
         const = {'text': text_const}
         m = SYNT_RE_CONST_DISPATCH.match(text_const)
+        if m is None and text_const[:1] == '(':
+            # parenthesized union of WITH COMPONENTS constraints (X.680 50.1)
+            m = SYNT_RE_CONST_DISPATCH.match(text_const.lstrip('( '))
+            if m is not None and not m.group(4):
+                m = None
         if m is None:
             if not text_const:
                 raise(ASN1ProcTextErr('{0}: invalid empty constraint'\
@@ -3950,6 +4265,9 @@ class ASN1Obj(object):
             const['text'][0:1] == '{':
                 # table constraint for CLASS.&field
                 self._parse_const_table(const)
+            elif self._type == TYPE_INSTOF and const['text'][0:1] == '{':
+                # simple table constraint for INSTANCE OF (X.682 A.2)
+                self._parse_const_instof(const)
             else:
                 # (set of) value(s)
                 self._parse_const_val(const)
@@ -3980,7 +4298,7 @@ class ASN1Obj(object):
             self._parse_const_containing(const)
         elif m.group(9):
             # ENCODED BY
-            self._parse_const_encodedby(const)
+            self._parse_const_encodeby(const)
         elif m.group(10):
             # CONSTRAINED BY
             self._parse_const_userconst(const)
@@ -4021,8 +4339,61 @@ class ASN1Obj(object):
             else:
                 self.parse_set(text)
         else:
+            self._set_ref_last = None
             self.parse_set(const['text'])
+            m = re.match(r'^[A-Z][a-zA-Z0-9\-]*\s*(,\s*\.\.\.)?$', const['text'])
+            if m and getattr(self, '_set_ref_last', None) is not None:
+                # a contained subtype which is a value set reference brings the
+                # SIZE constraint of its governor, which is PER-visible, without
+                # its extension marker and extension additions (X.680 16.8,
+                # 52.4), and which is made extensible by an outer extension
+                # marker only (X.691 10.3.9)
+                for c in self._set_ref_last.get_const():
+                    if c['type'] == CONST_SIZE:
+                        c = dict(c)
+                        if const['ext'] is not None:
+                            c['ext'] = []
+                        else:
+                            c['ext'] = None
+                        self._const.append(c)
+            del self._set_ref_last
         _path_trunc(2)
+        #
+        # X.680 51.3.2: a contained subtype which is not a set of values
+        # applies the constraints of the contained type
+        if hasattr(self, '_const_inc'):
+            Incs = self._const_inc
+            del self._const_inc
+            if not const['excl'] and not const['root'] and not const['ext'] \
+            and len(Incs) == 1:
+                # X.680 52.4: the extension marker and extension additions of
+                # the contained type are not inherited, the newly defined type
+                # is extensible only with an outer extension marker
+                consts_inc = []
+                for c in Incs[0].get_const():
+                    c = dict(c)
+                    if 'ext' in c:
+                        if const['ext'] is not None:
+                            c['ext'] = []
+                        else:
+                            c['ext'] = None
+                    consts_inc.append(c)
+                self._const[const_index:const_index+1] = consts_inc
+            else:
+                logger.warning('{0}.{1}, unprocessed set of values from contained '\
+                               'subtype, {2}'.format(GLOBAL.COMP['NS']['mod'],
+                               self.fullname(), const['text']))
+    
+    def _parse_const_instof(self, const):
+        # X.682 A.4: INSTANCE OF CLASS ({ObjSet}) corresponds to the SEQUENCE
+        # {type-id CLASS.&id ({ObjSet}), value [0] CLASS.&Type ({ObjSet}{@.type-id})}
+        # the table is parsed here, and applied to the components of the
+        # SEQUENCE in get_typeref()
+        Proxy = ASN1Obj(name='type-id', mode=MODE_TYPE)
+        Proxy._typeref = ASN1RefClassField(called=self._typeref.called, ced_path=['id'])
+        Proxy._parse_const_table(const)
+        self._const.append(const)
+        self._ref.update(Proxy._ref)
     
     def _parse_const_table(self, const):
         const_index = len(self._const)
@@ -4082,10 +4453,26 @@ class ASN1Obj(object):
             at_name = at_name[1:].split('.')
             # ensure the chain of at_name items matches with the content
             if at_name[0] == '':
-                # path starting with . is relative
-                const['at'] = ['..'] + at_name[1:]
-                parent = self._parent
+                # path starting with . is relative (X.682 10.10 b): it starts
+                # from the innermost textually enclosing SET or SEQUENCE, going
+                # upwards by one level (SET, SET OF, SEQUENCE, SEQUENCE OF or
+                # CHOICE) for each additional "."
                 at_name = at_name[1:]
+                lvl, parent = 1, self._parent
+                while parent is not None and parent._type not in (TYPE_SEQ, TYPE_SET):
+                    lvl += 1
+                    parent = parent._parent
+                while at_name[:1] == [''] and parent is not None:
+                    del at_name[0]
+                    lvl += 1
+                    parent = parent._parent
+                if parent is None or \
+                parent._type not in (TYPE_SEQ, TYPE_SET, TYPE_CHOICE):
+                    # X.682 10.8
+                    raise(ASN1ProcTextErr(
+                          '{0}: invalid parent for table constraint reference, {1}'\
+                          .format(self.fullname(), const['text'])))
+                const['at'] = ['..'] * lvl + at_name
             else:
                 # complete path starting from the root object:
                 # count the number of parent until the root object
@@ -4096,13 +4483,7 @@ class ASN1Obj(object):
                     obj = obj._parent
                 const['at'] = ['..'] * lvl + at_name
                 parent = obj
-            for atn in at_name:
-                if parent is None or parent._cont is None or atn not in parent._cont:
-                    raise(ASN1ProcTextErr(
-                          '{0}: undefined field reference for table constraint, {1}'\
-                          .format(self.fullname(), at_name)))
-                else:
-                    parent = parent._cont[atn]
+            self._check_at_path(parent, at_name, at_name)
         #
         # 5) get exception case "!" optionally
         if text[0:1] == '!':
@@ -4111,6 +4492,20 @@ class ASN1Obj(object):
             logger.info('{0}.{1}, unprocessed table constraint exception'.format(GLOBAL.COMP['NS']['mod'], self.fullname()))
         elif text:
             raise(ASN1ProcTextErr('{0}: remaining text for table constraint, {1}'.format(self.fullname(), text)))
+    
+    def _check_at_path(self, parent, path, at_name):
+        for i, atn in enumerate(path):
+            if parent is not None and parent._cont is not None and atn in parent._cont:
+                parent = parent._cont[atn]
+            elif parent is not None and getattr(parent, '_at_defer', None) is not None:
+                # X.682 10.10: the component referenced can follow the one
+                # being parsed, the check is made once the parent is parsed
+                parent._at_defer.append( (self, path[i:], at_name) )
+                return
+            else:
+                raise(ASN1ProcTextErr(
+                      '{0}: undefined field reference for table constraint, {1}'\
+                      .format(self.fullname(), at_name)))
     
     def _parse_const_size(self, const):
         const_index = len(self._const)
@@ -4136,6 +4531,19 @@ class ASN1Obj(object):
         _path_stack(['val'])
         ObjProxy.parse_set(text)
         assert( isinstance(ObjProxy._val, dict) )
+        # X.680 50.1: union of SIZE constraints, e.g. SIZE (1..2) | SIZE (4)
+        while rest[:1] == '|' and rest[1:].strip()[:4] == 'SIZE':
+            rest, text = extract_parenth(rest[1:].strip()[4:].strip())
+            if not text:
+                raise(ASN1ProcTextErr('{0}: invalid SIZE constraint, no size defined, {1}'\
+                      .format(self.fullname(), const['text'])))
+            ObjUnion = ASN1Obj(name=ObjProxy._name, mode=MODE_SET, type=TYPE_INT)
+            ObjUnion.parse_set(text)
+            if ObjUnion._ref or ObjProxy._val['ext'] is not None \
+            or ObjUnion._val['ext'] is not None:
+                raise(ASN1NotSuppErr('{0}: union of SIZE constraints, {1}'\
+                      .format(self.fullname(), const['text'])))
+            ObjProxy._val['root'].extend(ObjUnion._val['root'])
         _path_pop()
         _path_trunc(2)
         #
@@ -4159,12 +4567,67 @@ class ASN1Obj(object):
             rest = rest[m.end():].lstrip()
         elif rest[0:1] == '^':
             # intersection with a 2nd constraint
-            self._parse_const('(%s)' % rest[1:].lstrip())
+            self._parse_const_inter(const_index, rest[1:].lstrip())
             # this is a hack, and this is bad
             rest = ''
         if rest:
             raise(ASN1ProcTextErr('{0}: remaining text for SIZE constraint, {1}'\
                  .format(self.fullname(), rest)))
+    
+    def _parse_const_inter(self, const_index, text):
+        # parses the constraint(s) intersected with the one at const_index
+        ext = False
+        coma_off = search_top_lvl_sep(text, ',')
+        if coma_off and text[coma_off[-1]+1:].strip() == '...':
+            # an extension marker at the outer level of the intersection makes
+            # the whole constraint extensible (X.680 50.4)
+            text = text[:coma_off[-1]].rstrip()
+            ext = True
+        cont_len = len(self._const)
+        self._parse_const('(%s)' % text)
+        for const in self._const[cont_len:]:
+            # keep track that this constraint is intersected with the previous one,
+            # so that they are handled as a single constraint
+            const['inter'] = True
+        if ext:
+            for const in self._const[const_index:]:
+                if 'ext' in const and const['ext'] is None:
+                    const['ext'] = []
+    
+    def __parse_const_alphabet_split(self, vals, const_index, dom):
+        # decompose strings into single chars, keeping ranges and references
+        # to formal parameters as is
+        ret, ind_map = [], {}
+        for i, v in enumerate(vals):
+            if isinstance(v, ASN1Ref):
+                ind_map[i] = len(ret)
+                ret.append(v)
+            elif isinstance(v, ASN1Range):
+                if self._type in self._RANGE_STR_ALPHA and \
+                isinstance(v.lb, str_types) and isinstance(v.ub, str_types):
+                    # X.680 43.5, 43.6 and 51.4.4: the range goes over the
+                    # canonical order of the characters of the type, which
+                    # are not contiguous code points
+                    chars = [c for c in self._RANGE_STR_ALPHA[self._type] \
+                             if v.lb <= c <= v.ub]
+                    if not chars:
+                        raise(ASN1ProcTextErr('{0}: no {1} character in range {2!r}'\
+                              .format(self.fullname(), self._type, v)))
+                    ret.extend(chars)
+                else:
+                    ret.append(v)
+            elif len(v) == 1:
+                ret.append(v)
+            else:
+                ret.extend(v)
+        # referrers to formal parameters need to be re-indexed
+        if ind_map and GLOBAL.COMP['NS']['par']:
+            path_pref = _path_root() + ['const', const_index, dom]
+            for par in GLOBAL.COMP['NS']['par'].values():
+                for path in par['ref']:
+                    if path[:-1] == path_pref and path[-1] in ind_map:
+                        path[-1] = ind_map[path[-1]]
+        return ret
     
     def _parse_const_alphabet(self, const):
         const_index = len(self._const)
@@ -4196,22 +4659,12 @@ class ASN1Obj(object):
         # WNG: some specs use FROM ("abcd"), some other FROM ("a"|"b"|"c"|"d")...
         # 3) transfer the parsed set of values from ObjProxy to self
         if ObjProxy._val['root']:
-            rv = []
-            for v in ObjProxy._val['root']:
-                if isinstance(v, ASN1Range) or len(v) == 1:
-                    rv.append(v)
-                else:
-                    # decompose the string into single char if needed
-                    [rv.append(c) for c in v]
+            rv = self.__parse_const_alphabet_split(ObjProxy._val['root'],
+                                                   const_index, 'root')
             self.select_set(['const', const_index, 'root'], rv)
         if ObjProxy._val['ext'] is not None:
-            ev = []
-            for v in ObjProxy._val['ext']:
-                if isinstance(v, ASN1Range) or len(v) == 1:
-                    ev.append(v)
-                else:
-                    # decompose the string into single char if needed
-                    [ev.append(c) for c in v]
+            ev = self.__parse_const_alphabet_split(ObjProxy._val['ext'],
+                                                   const_index, 'ext')
             self.select_set(['const', const_index, 'ext'], ev)
         #
         # 4) transfer references from ObjProxy to self
@@ -4228,7 +4681,7 @@ class ASN1Obj(object):
             rest = rest[m.end():].lstrip()
         elif rest[0:1] == '^':
             # intersection with a 2nd constraint
-            self._parse_const('(%s)' % rest[1:].lstrip())
+            self._parse_const_inter(const_index, rest[1:].lstrip())
             # this is a hack, and this is bad
             rest = ''
         if rest:
@@ -4459,11 +4912,7 @@ class ASN1Obj(object):
                 else:
                     ind_prev = ind
         if not partial:
-            # ensure all mandatory components have been constrained
-            if not all([ident in done for ident in self.get_root_mand()]):
-                raise(ASN1ProcTextErr(
-                      '{0}: missing mandatory components in WITH COMPONENTS'\
-                      .format(self.fullname())))
+            # mandatory components do not need to be listed (X.680 51.8.7)
             for ident in self.get_root_opt():
                 # all OPTIONAL / DEFAULT components not listed in done are 
                 # considered ABSENT
@@ -4491,6 +4940,14 @@ class ASN1Obj(object):
         const['keys'] = []
         # TODO
         logger.info('{0}.{1}, unprocessed PATTERN constraint'.format(GLOBAL.COMP['NS']['mod'], self.fullname()))
+        # the pattern is either a character string or a value reference
+        text = const['text'][7:].strip()
+        if text[0:1] == '"':
+            rest, val = extract_charstr(text)
+        else:
+            m = re.match(_RE_IDENT, text)
+            rest = text[m.end():].strip() if m else ''
+        self._parse_const_rest(const_index, rest)
     
     def _parse_const_property(self, const):
         const_index = len(self._const)
@@ -4525,7 +4982,7 @@ class ASN1Obj(object):
             ObjProxy.parse_value(text_enc)
             assert( ObjProxy._val is not None )
             _path_pop()
-            _path_trunc(2)
+            _path_trunc(3)
             #
             # 3) transfer the parsed OID value from ObjProxy to self
             const['enc'] = ObjProxy._val
@@ -4562,11 +5019,26 @@ class ASN1Obj(object):
     def _parse_const_encodeby(self, const):
         const_index = len(self._const)
         self._const.append(const)
-        const['type'] = CONST_ENCODEBY
+        const['type'] = CONST_ENCODE_BY
         const['keys'] = ['enc']
         const['enc'] = None
-        # TODO
-        logger.info('{0}.{1}, unprocessed ENCODE BY constraint'.format(GLOBAL.COMP['NS']['mod'], self.fullname()))
+        # X.682 11.1: standalone ENCODED BY Value, the value being an OID
+        if self._type not in (TYPE_OCT_STR, TYPE_BIT_STR):
+            raise(ASN1ProcTextErr('{0}: ENCODED BY constraint on {1}'\
+                  .format(self.fullname(), self._type)))
+        text_enc = const['text'][10:].strip()
+        ObjProxy = ASN1Obj(name='_enc_{0}'.format(self._name),
+                           mode=MODE_VALUE,
+                           type=TYPE_OID)
+        _path_ext(['const', const_index, 'enc'])
+        _path_stack(['val'])
+        ObjProxy.parse_value(text_enc)
+        assert( ObjProxy._val is not None )
+        _path_pop()
+        _path_trunc(3)
+        const['enc'] = ObjProxy._val
+        if ObjProxy._ref:
+            self._ref.update( ObjProxy._ref )
     
     def _parse_const_userconst(self, const):
         const_index = len(self._const)
@@ -4577,6 +5049,18 @@ class ASN1Obj(object):
         const['exc'] = None
         # TODO
         logger.info('{0}.{1}, unprocessed CONSTRAINED BY constraint'.format(GLOBAL.COMP['NS']['mod'], self.fullname()))
+        rest, val = extract_curlybrack(const['text'][14:])
+        if val is not None:
+            self._parse_const_rest(const_index, rest)
+    
+    def _parse_const_rest(self, const_index, rest):
+        # parses the text remaining after an unprocessed constraint, which can
+        # be intersected with another constraint
+        if rest[0:1] == '^':
+            self._parse_const_inter(const_index, rest[1:].lstrip())
+        elif rest and not SYNT_RE_CONST_EXT.match(rest):
+            logger.warning('{0}.{1}, remaining text after constraint, {2}'\
+                           .format(GLOBAL.COMP['NS']['mod'], self.fullname(), rest))
     
     
     #--------------------------------------------------------------------------#
@@ -4609,6 +5093,7 @@ class ASN1Obj(object):
                 # get the ref to the external module and identifier
                 valmod = m.group(2)
                 ident  = m.group(3)
+                self._chk_ext_ref(valmod, ident)
         else:
             valmod = None
             ident  = m.group(1)
@@ -5175,28 +5660,32 @@ class ASN1Obj(object):
     
     def _parse_value_str_univ(self, text):
         """
-        parses the UniversalString object value
+        parses the UniversalString, UTF8String and BMPString object value
         
         value is a string (Python str) or code-point (4 uint8 tuples)
         """
         try:
             text = self._parse_value_str(text)
         except ASN1ProcTextErr:
-            # try with the code-point notation {W, X, Y, Z}
+            # try with the code-point notation {W, X, Y, Z} (X.680 41.8)
             m = SYNT_RE_UNIVSTR.match(text)
             if m:
+                quad = list(map(int, m.groups()))
+                if self._type == TYPE_STR_BMP and (quad[0] or quad[1]):
+                    raise(ASN1ProcTextErr('{0}: invalid {1} value, {2}'\
+                          .format(self.fullname(), self._type, text)))
                 # convert to a std Python str
                 try:
-                    val = pack('>BBBB', *map(int, m.groups())).decode('utf-32-be')
+                    val = pack('>BBBB', *quad).decode('utf-32-be')
                 except Exception:
-                    raise(ASN1ProcTextErr('{0}: invalid UniversalString value, {2}'\
-                          .format(self.fullname(), text)))
+                    raise(ASN1ProcTextErr('{0}: invalid {1} value, {2}'\
+                          .format(self.fullname(), self._type, text)))
                 else:
                     self.select_set(_path_cur(), val)
                     return text[m.end():].strip()
             else:
-                raise(ASN1ProcTextErr('{0}: invalid UniversalString value, {2}'\
-                      .format(self.fullname(), text)))
+                raise(ASN1ProcTextErr('{0}: invalid {1} value, {2}'\
+                      .format(self.fullname(), self._type, text)))
         else:
             return text
     
@@ -5611,33 +6100,47 @@ class ASN1Obj(object):
                                   for i in range(len(coma_offsets)-1)]))
         cont = self.get_cont()
         #
-        # 2) iterate over each field and parse the associated 'value'
+        # 2) map each setting to its field: X.681 11.5, field settings can
+        # appear in any order
+        settings = {}
+        for text in values:
+            if not text:
+                continue
+            m = re.match(r'&([a-zA-Z0-9\-]{1,})', text)
+            if not m or m.group(1) not in cont:
+                raise(ASN1ProcTextErr('{0}: invalid field setting, {1}'\
+                      .format(self.fullname(), text)))
+            if m.group(1) in settings:
+                raise(ASN1ProcTextErr('{0}: duplicated field setting, {1}'\
+                      .format(self.fullname(), m.group(1))))
+            settings[m.group(1)] = text[m.end():].strip()
+        #
+        # 3) iterate over each field and parse the associated 'value'
         # can be a value, a set of values, or an object definition
-        ind = 0
-        for field_name in cont:
+        # fields whose type is given by another field are processed last
+        fields_dep = [f for f in cont if isinstance(cont[f]._typeref, ASN1RefClassIntern)]
+        for field_name in [f for f in cont if f not in fields_dep] + fields_dep:
             Field = cont[field_name]
-            text = values[ind]
-            m = re.match('&%s' % field_name, text)
-            #
-            if not m:
-                # 2.1) value not there
+            if field_name not in settings:
+                # 3.1) value not there
                 if not Field.is_opt():
                     # field is not optional
                     raise(ASN1ProcTextErr('{0}: missing mandatory value for {1}'\
                           .format(self.fullname(), field_name)))
-            #
             else:
-                # 2.2) value there
-                text = text[m.end():].strip()
-                text = self.__parse_value_class_field(Field, text, vals)
+                # 3.2) value there
+                text = self.__parse_value_class_field(Field, settings[field_name], vals)
                 if text:
                     raise(ASN1ProcTextErr(
                           '{0}, field {1}: remaining textual definition, {2}'\
                           .format(self.fullname(), field_name, text)))
-            #  
-            ind += 1 
-            if ind > len(values):
-                break
+        #
+        # 4) keep values in the order of the class fields
+        if fields_dep:
+            items = [(f, vals[f]) for f in cont if f in vals]
+            vals.clear()
+            for (f, v) in items:
+                vals[f] = v
     
     def __parse_value_class_field(self, Field, text, vals):
         if Field._mode != MODE_TYPE:
@@ -5647,8 +6150,13 @@ class ASN1Obj(object):
             # the textual value(s)
             if isinstance(Field._typeref, ASN1RefClassIntern):
                 # Field type is a local reference to a MODE_TYPE object
+                # X.681 9.8: the type field can be selected through a chain
+                # of object fields
                 try:
-                    ObjProxy = vals[Field._typeref.ced_path[-1]].copy()
+                    ObjProxy = vals
+                    for p in Field._typeref.ced_path:
+                        ObjProxy = ObjProxy[p]
+                    ObjProxy = ObjProxy.copy()
                 except KeyError:
                     raise(ASN1ProcTextErr(
                           '{0}, field {1}: requires OPEN type field {2}, not yet defined'\
@@ -5793,7 +6301,11 @@ class ASN1Obj(object):
         # 
         # 1) split the textual values
         try:
-            text_val = extract_set(text)
+            text_val = extract_set(norm_set_ops(text))
+            # X.680 50.1 NOTE 3: parenthesized unions of elements
+            text_val['root'] = _flatten_parenth_union(text_val['root'])
+            if text_val['ext'] is not None:
+                text_val['ext'] = _flatten_parenth_union(text_val['ext'])
         except ASN1Err as err:
             raise(ASN1ProcTextErr('{0}: {1}'.format(self.fullname(), err)))
         #
@@ -5814,84 +6326,130 @@ class ASN1Obj(object):
         if dom == 'ext':
             val['ext'] = []
         for rv in text_val['root']:
-            # configure the current path
-            self.__parse_set_comp_path_config(val, dom)
-            # parse each root component
-            if self._type == TYPE_OPEN:
-                rest = self.__parse_set_comp_open(rv, val, dom)
-            else:
-                len_val = len(val[dom])
-                rest = self._parse_set_comp(rv, val, dom)
-                # in case the set component just parsed is a single value,
-                # we need to check for potential deduplication here,
-                # because parse_value() is used and cannot implement such control
-                if len(val[dom]) >= 2 and len(val[dom]) == len_val + 1 \
-                and val[dom][-1] in val[dom][:-1]:
-                    if _DEBUG_SET_VAL:
-                        logger.debug('{0}.{1}, duplicated value in {2} set: {3}'.format(
-                                     GLOBAL.COMP['NS']['mod'], self.fullname(), dom,
-                                     repr(val[dom][-1]).replace('\n', '')))
-                    del val[dom][-1]
-            # 
-            self.__parse_set_comp_path_unconfig()
-            val = self.__parse_set_track_val(val)
-            #
-            if rest[:6] == 'EXCEPT':
-                logger.warning('{0}.{1}, ignoring set exclusion, {2}'.format(
-                               GLOBAL.COMP['NS']['mod'], self.fullname(), rest))
-                rest = ''
-            elif rest:
-                raise(ASN1ProcTextErr('{0}: remaining textual set definition, {1}'.format(self.fullname(), rest)))
+            val = self.__parse_set_elem(rv, val, dom, len(text_val['root']) == 1)
         #
         # 4) collect values in the extension domain
-        if text_val['ext'] is None:
-            return
-        dom = 'ext'
-        if val['ext'] is None:
-            val['ext'] = []
-        for ev in text_val['ext']:
-            # configure the current path
-            self.__parse_set_comp_path_config(val, dom)
-            # parse each extended component
-            if self._type == TYPE_OPEN:
-                rest = self.__parse_set_comp_open(ev, val, dom)
+        if text_val['ext'] is not None:
+            dom = 'ext'
+            if val['ext'] is None:
+                val['ext'] = []
+            for ev in text_val['ext']:
+                val = self.__parse_set_elem(ev, val, dom, False)
+        #
+        # 5) X.680 50.5: values determined to be root values are not extension
+        # additions (unless references to parameters are to be resolved later)
+        if val['ext'] and val['root'] and not GLOBAL.COMP['NS']['par'] and \
+        not any([isinstance(v, ASN1Ref) for v in val['ext']]):
+            root = val['root']
+            if self._type == TYPE_CLASS:
+                # objects are identified by their UNIQUE fields (X.681 9.5)
+                cont = self.get_cont()
+                uniq = [] if cont is None else \
+                       [f for f in cont if cont[f]._flag and FLAG_UNIQ in cont[f]._flag]
+                if uniq:
+                    key  = lambda v: tuple([repr(v.get(f)) for f in uniq]) \
+                                     if isinstance(v, dict) else repr(v)
+                    root = set([key(v) for v in root])
+                    val['ext'] = [v for v in val['ext'] if key(v) not in root]
             else:
-                len_val = len(val[dom])
-                rest = self._parse_set_comp(ev, val, dom)
-                # in case the set component just parsed is a single value,
-                # we need to check for potential deduplication here,
-                # because parse_value() is used and cannot implement such control
-                if len(val[dom]) >= 2 and len(val[dom]) == len_val + 1 \
-                and val[dom][-1] in val[dom][:-1]:
-                    if _DEBUG_SET_VAL:
-                        logger.debug('{0}.{1}, duplicated value in {2} set: {3}'.format(
-                                     GLOBAL.COMP['NS']['mod'], self.fullname(), dom,
-                                     repr(val[dom][-1]).replace('\n', '')))
-                    del val[dom][-1]
-            #
-            self.__parse_set_comp_path_unconfig()
-            val = self.__parse_set_track_val(val)
-            #
-            if rest[:6] == 'EXCEPT':
-                logger.warning('{0}.{1}, ignoring set exclusion, {2}'.format(
-                               GLOBAL.COMP['NS']['mod'], self.fullname(), rest))
-                rest = ''
-            elif rest:
-                raise(ASN1ProcTextErr('{0}: remaining textual set definition, {1}'.format(self.fullname(), rest)))
+                val['ext'] = [v for v in val['ext'] if v not in root]
+    
+    def __parse_set_elem(self, text, val, dom, single, dedup=True):
+        # parses a single element of a set (i.e. between "|"), followed by
+        # potential intersections ("^") and exclusion ("EXCEPT", X.680 50.1)
+        # single: True when the element is the only one of the root set
+        #
+        len_val = len(val[dom])
+        val, rest = self.__parse_set_comp_cfg(text, val, dom, dedup)
+        excl = []
+        while rest:
+            if rest[:1] == '^':
+                # intersection, the resulting values are dispatched in val
+                vals_a = val[dom][len_val:]
+                val, rest = self.__parse_set_comp_cfg(rest[1:].strip(), val, dom, False)
+                vals_b = val[dom][len_val+len(vals_a):]
+                del val[dom][len_val:]
+                if self.__parse_set_isref(vals_a + vals_b):
+                    raise(ASN1NotSuppErr('{0}: intersection of references in a set, {1}'\
+                          .format(self.fullname(), text)))
+                S = ASN1Set({'root': vals_a, 'ext': None}).intersect(
+                    ASN1Set({'root': vals_b, 'ext': None}))
+                val[dom].extend(S.root)
+            elif rest[:6] == 'EXCEPT':
+                # exclusion, not PER-visible (X.691 10.3.21), the excluded
+                # values are kept apart
+                len_excl = len(val[dom])
+                val, rest = self.__parse_set_comp_cfg(rest[6:].strip(), val, dom, False)
+                vals_b = val[dom][len_excl:]
+                del val[dom][len_excl:]
+                if not single or dom != 'root' or self.__parse_set_isref(vals_b):
+                    logger.warning('{0}.{1}, ignoring set exclusion, EXCEPT {2}'.format(
+                                   GLOBAL.COMP['NS']['mod'], self.fullname(), vals_b))
+                else:
+                    excl.extend(vals_b)
+            else:
+                raise(ASN1ProcTextErr('{0}: remaining textual set definition, {1}'\
+                      .format(self.fullname(), rest)))
+        if excl:
+            val['except'] = excl
+        return val
+    
+    def __parse_set_isref(self, vals):
+        return any([isinstance(v, (ASN1Ref, ASN1Obj)) for v in vals])
+    
+    def __parse_set_comp_cfg(self, text, val, dom, dedup=True):
+        if text[:1] == '(' and self._type != TYPE_OPEN:
+            # X.680 50.5: parenthesized set of elements, its values are all
+            # dispatched in val
+            rest, inner = extract_parenth(text)
+            if inner:
+                inner_val = extract_set(inner)
+                if inner_val['ext'] is not None:
+                    raise(ASN1NotSuppErr('{0}: extension marker within a '\
+                          'parenthesized set, {1}'.format(self.fullname(), text)))
+                for elt in inner_val['root']:
+                    val = self.__parse_set_elem(elt, val, dom, False, dedup)
+                return val, rest.strip()
+        # configure the current path
+        path_ext = self.__parse_set_comp_path_config(val, dom)
+        # parse the component
+        if self._type == TYPE_OPEN:
+            rest = self.__parse_set_comp_open(text, val, dom)
+        else:
+            len_val = len(val[dom])
+            rest = self._parse_set_comp(text, val, dom)
+            # in case the set component just parsed is a single value,
+            # we need to check for potential deduplication here,
+            # because parse_value() is used and cannot implement such control
+            if dedup and len(val[dom]) >= 2 and len(val[dom]) == len_val + 1 \
+            and val[dom][-1] in val[dom][:-1]:
+                if _DEBUG_SET_VAL:
+                    logger.debug('{0}.{1}, duplicated value in {2} set: {3}'.format(
+                                 GLOBAL.COMP['NS']['mod'], self.fullname(), dom,
+                                 repr(val[dom][-1]).replace('\n', '')))
+                del val[dom][-1]
+        #
+        self.__parse_set_comp_path_unconfig(path_ext)
+        return self.__parse_set_track_val(val), rest.strip()
     
     def __parse_set_comp_path_config(self, val, dom):
         _path = [dom, len(val[dom])]
-        if GLOBAL.COMP['NS']['setdisp']:
+        cur = _path_cur()
+        if GLOBAL.COMP['NS']['setdisp'] and len(cur) >= 2 and cur[-2] in ('root', 'ext'):
             # if setdisp is set, this means we need to dispatch a set of values
             # inside the current path which is already configured with the right depth,
             # only the domain (root / ext) and indexing needs to be updated
+            # (unless a nested set is parsed on a new path, e.g. a SIZE constraint
+            # within a contained subtype)
             _path_trunc(2)
             _path_ext(_path)
+            return False
         else:
             _path_ext(_path)
+            return True
     
-    def __parse_set_comp_path_unconfig(self):
-        if not GLOBAL.COMP['NS']['setdisp']:
+    def __parse_set_comp_path_unconfig(self, ext):
+        if ext:
             _path_trunc(2)
     
     def __parse_set_track_val(self, val):
@@ -5986,8 +6544,12 @@ class ASN1Obj(object):
                                   .format(self.fullname(), '.&'.join(idents[:-1]), idents[-1])))
                     assert( idents[-1] == ident_last )
                     #
-                    # 3.3.2) ensure the parameter gov has the same type as self
-                    self.__parse_set_ref_typechk(Gov, '.&'.join(idents))
+                    # 3.3.2) ensure the parameter gov has the same type as self,
+                    # unless it is a dummy type in a contained subtype (X.680 51.3),
+                    # which gets the set of values of the actual type
+                    if len(idents) > 1 or Gov._mode != MODE_TYPE \
+                    or Gov._type != TYPE_OPEN:
+                        self.__parse_set_ref_typechk(Gov, '.&'.join(idents))
                     # 
                     # 3.3.3) build the path selected in the called reference in case of 
                     # MyClass.&MySet.&MySubSet
@@ -6021,22 +6583,42 @@ class ASN1Obj(object):
                     #
                     # 3.4.3) extract its set of values
                     ObjProxy_val = ObjProxy.get_val()
+                    if GLOBAL.COMP['NS']['setdisp'] == 1:
+                        # keep track of the referenced set, for its SIZE constraint
+                        # to be applied to self (X.680 16.8)
+                        self._set_ref_last = ObjProxy
                     if ObjProxy_val is None:
                         # in this case, the set of values is actually defined from 
                         # a value constraint, not from straight values
                         # WNG: this is currently only supported for non-parameterized 
                         # TYPE_INT object
-                        objval = ObjProxy.__parse_set_from_const()
+                        objval = ObjProxy.__parse_set_from_const(
+                                     alpha=self._name[:7] == '_alpha_')
+                        if objval is None:
+                            # the contained subtype is not a set of values
+                            # (e.g. a SIZE constraint): keep its constraints
+                            # for _parse_const_val()
+                            if not hasattr(self, '_const_inc'):
+                                self._const_inc = []
+                            self._const_inc.append(ObjProxy)
+                            objval = {'root': [], 'ext': None}
                     else:
                         objval = ObjProxy_val
                     #
                     # 3.4.4) dispatch the root / ext values from objval into self within val
+                    if objval['ext'] is not None and \
+                    self._type not in (TYPE_CLASS, TYPE_TYPEIDENT, TYPE_ABSSYNT):
+                        # an object set inherits the extension marker and the
+                        # extensions of a referenced object set (X.681 12.5),
+                        # whereas a set of values does not (X.680 51.3.3, 52.4)
+                        objval = {'root': objval['root'], 'ext': None}
                     if objval['root']:
-                        self.__parse_set_insert(val[dom], objval['root'], dom)
-                    if objval['ext']:
+                        self.__parse_set_insert(val[dom], objval['root'], dom, 'root')
+                    if objval['ext'] is not None:
                         if val['ext'] is None:
                             val['ext'] = []
-                        self.__parse_set_insert(val['ext'], objval['ext'], 'ext')
+                        self.__parse_set_insert(val['ext'], objval['ext'], 'ext', 'ext')
+                    GLOBAL.COMP['NS']['setpar'] = []
                     #
                     # 3.4.5) transfer references from ObjProxy to self
                     # WNG: in case the set is only a typeref, we don't want to
@@ -6064,33 +6646,34 @@ class ASN1Obj(object):
         (isinstance(mode_exp, (tuple, list)) and obj._mode not in mode_exp):
             raise(ASN1ProcTextErr(
                   '{0}: set identifier {1}, mode mismatch, {2} instead of {3!r}'\
-                  .format(self.fullname(), ident, mode_exp)))
+                  .format(self.fullname(), ident, obj._mode, mode_exp)))
         elif (isinstance(type_exp, str_types) and obj._type != type_exp) or \
         (isinstance(type_exp, (tuple, list)) and obj._type not in type_exp):
             raise(ASN1ProcTextErr(
                   '{0}: set identifier {1}, type mismatch, {2} instead of {3!r}'\
                   .format(self.fullname(), ident, obj._type, type_exp)))
     
-    def __parse_set_insert(self, val, objval, dom):
-        # In case of parameter pass-through, referrers re-indexing may be required
-        # 1) get all values that are an ASN1RefSet referring to a formal parameter
-        ref = [v for v in objval if isinstance(v, ASN1RefSet) and \
-                                    isinstance(v.called, ASN1RefParam)]
-        assert( len(ref) == len(GLOBAL.COMP['NS']['setpar']) )
+    def __parse_set_insert(self, val, objval, dom, dom_src):
+        # In case of parameter pass-through, referrers re-indexing may be required:
+        # each referrer points to a value (or inside a value) of objval, which
+        # is in the domain dom_src of the dispatched set
+        setpar = [sp for sp in GLOBAL.COMP['NS']['setpar'] if sp[1] == dom_src]
         #
-        # 2) insert all values  1 by 1 from objval into val (self)
+        # insert all values 1 by 1 from objval into val (self)
         # and rewrite the root / ext domain and indexing into the val set
-        for v in objval:
+        for ind, v in enumerate(objval):
             # deduplicate values within v
             if v not in val:
                 val.append(v)
-                if v in ref:
-                    ind = ref.index(v)
-                    GLOBAL.COMP['NS']['setpar'][ind][-2] = dom
-                    GLOBAL.COMP['NS']['setpar'][ind][-1] = len(val)-1
-        GLOBAL.COMP['NS']['setpar'] = []
+                for path, _, ind_src, depth in setpar:
+                    if ind_src == ind:
+                        path[-2-depth] = dom
+                        path[-1-depth] = len(val)-1
     
     def _parse_value_or_range(self, text):
+        # the value or range ends before a set operator (X.680 50.1)
+        off = find_set_op(text)
+        text, text_op = text[:off].rstrip(), text[off:]
         # check for the range marker ".."
         m = re.search(r'[^.]\.\.[^.]', text)
         if m:
@@ -6116,16 +6699,22 @@ class ASN1Obj(object):
                 ub_incl = True
             self.select_set(_path_cur(), ra)
             # set value to boundaries
-            if self._type != TYPE_INT or text_lb != 'MIN':
-                # keeps None for lb for TYPE_INT
+            if self._type in ASN1Range._TYPE_STR and text_lb == 'MIN':
+                # X.680 51.4.2, MIN: smallest char of the parent alphabet
+                ra.lb = self._RANGE_STR_MINMAX[self._type][0]
+            elif self._type not in (TYPE_INT, TYPE_REAL) or text_lb != 'MIN':
+                # keeps None for lb for TYPE_INT, MINUS-INFINITY for TYPE_REAL
                 _path_ext(['lb'])
                 rest = self.parse_value(text_lb)
                 _path_trunc(1)
                 if rest:
                     raise(ASN1ProcTextErr('{0}: invalid range lower bound, {1}'\
                           .format(self.fullname(), text_lb)))
-            if self._type != TYPE_INT or text_ub != 'MAX':
-                # keeps None for ub for TYPE_INT
+            if self._type in ASN1Range._TYPE_STR and text_ub == 'MAX':
+                ra.ub = self._RANGE_STR_MINMAX[self._type][1]
+                text = ''
+            elif self._type not in (TYPE_INT, TYPE_REAL) or text_ub != 'MAX':
+                # keeps None for ub for TYPE_INT, PLUS-INFINITY for TYPE_REAL
                 _path_ext(['ub'])
                 text = self.parse_value(text_ub)
                 _path_trunc(1)
@@ -6136,23 +6725,28 @@ class ASN1Obj(object):
                 if not lb_incl:
                     ra.lb_incl = False
                 if not ub_incl:
-                    ra.ub_uncl = False
+                    ra.ub_incl = False
             else:
                 if not lb_incl:
                     # increment lower bound
-                    if ra.lb is not None:
+                    if isinstance(ra.lb, str_types):
+                        ra.lb = chr(ord(ra.lb) + 1)
+                    elif ra.lb is not None:
                         ra.lb += 1
                 if not ub_incl:
                     # decrement higher bound
-                    if ra.ub is not None:
+                    if isinstance(ra.ub, str_types):
+                        ra.ub = chr(ord(ra.ub) - 1)
+                    elif ra.ub is not None:
                         ra.ub -= 1
         else:
             text = self.parse_value(text)
         #
-        return text
+        return (text + ' ' + text_op).strip()
     
-    def __parse_set_from_const(self):
+    def __parse_set_from_const(self, alpha=False):
         # extraction of set of values from constraints of MODE_TYPE object
+        # alpha: True when the set is the permitted alphabet of a FROM constraint
         # 
         # 1) set extraction from INTEGER constraints
         if self._type == TYPE_INT:
@@ -6179,11 +6773,32 @@ class ASN1Obj(object):
                     set_int = set_int.intersect(set_loc)
             return {'root': set_int.root, 'ext': set_int.ext}
         #
-        # 2) otherwise unsupported, but stays nice, do not raise...
-        else:
-            logger.warning('{0}.{1}, unprocessed set of values from constraint, {1}'\
+        # 1bis) contained subtype within a permitted alphabet constraint
+        # (X.680 51.7.3): characters permitted by the contained subtype
+        elif alpha and self._type in TYPE_STRINGS:
+            consts = self.get_const()
+            consts_alpha = [c for c in consts if c['type'] == CONST_ALPHABET]
+            if consts_alpha:
+                set_alpha = ASN1Set(d={'root': consts_alpha[0]['root'],
+                                       'ext': consts_alpha[0]['ext']})
+                for const in consts_alpha[1:]:
+                    set_alpha = set_alpha.intersect(
+                                ASN1Set(d={'root': const['root'], 'ext': const['ext']}))
+                return {'root': set_alpha.root, 'ext': set_alpha.ext}
+            chars = set()
+            for const in consts:
+                if const['type'] == CONST_VAL and not const['excl'] and \
+                all([isinstance(v, str_types) for v in const['root']]):
+                    chars.update(''.join(const['root']))
+            if chars:
+                return {'root': sorted(chars), 'ext': None}
+            logger.warning('{0}.{1}, unprocessed permitted alphabet from constraint, {2}'\
                            .format(GLOBAL.COMP['NS']['mod'], self.fullname(), self._text_def))
             return {'root': [], 'ext': None}
+        #
+        # 2) otherwise, the constraints of the contained subtype are kept as is
+        else:
+            return None
     
     def __parse_set_comp_open(self, text, val, dom):
         # specific case for OPEN TYPE: an ASN.1 set defined between { and }

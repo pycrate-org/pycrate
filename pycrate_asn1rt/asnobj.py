@@ -37,6 +37,64 @@ from .codecs  import *
 from .codecs  import _with_json
 
 
+class JerNum(object):
+    """JSON number returned by _to_jval() and to be emitted by to_jer() with 
+    the exact text in the attribute txt, for numbers that a Python int or float
+    cannot represent exactly
+    """
+    __slots__ = ('txt', )
+    
+    def __init__(self, txt):
+        self.txt = txt
+    
+    def __repr__(self):
+        return self.txt
+
+if _with_json:
+    
+    from json import JSONEncoder
+    from os   import urandom
+    
+    class _JerEnc(JSONEncoder):
+        # JSON encoder emitting JerNum as raw JSON numbers
+        # json provides no way to emit a raw token: each one is first encoded
+        # as a string starting with a token which is drawn at random for each
+        # encoding, so that no value being encoded can contain it
+        
+        _NUM_RE = r'"%s([-+0-9.eE]+)"'
+        
+        def __init__(self):
+            JSONEncoder.__init__(self, sort_keys=True, indent=1)
+            self._tok = None
+        
+        def default(self, obj):
+            if isinstance(obj, JerNum):
+                if self._tok is None:
+                    self._tok = '#%s#' % hexlify(urandom(16)).decode('ascii')
+                return self._tok + obj.txt
+            return JSONEncoder.default(self, obj)
+        
+        def encode(self, obj):
+            txt = JSONEncoder.encode(self, obj)
+            if self._tok is not None:
+                txt = re.sub(self._NUM_RE % self._tok, r'\1', txt)
+            return txt
+    
+    class JerFloat(float):
+        """float decoded from a JSON number, keeping its textual representation
+        in the attribute txt, for exact REAL values
+        """
+        pass
+    
+    def _jer_float(txt):
+        f = JerFloat(txt)
+        f.txt = txt
+        return f
+    
+    from json import JSONDecoder
+    _JerDec = JSONDecoder(parse_float=_jer_float)
+
+
 ASN1Obj_docstring = """
 Common object attributes:
     
@@ -126,6 +184,28 @@ Attributes used at run-time:
 """
 
 class ASN1Obj(Element):
+    """Parent class of all ASN.1 objects, see ASN1Obj_docstring for their
+attributes
+
+Verification options are class attributes, to be set on the class itself, e.g.
+ASN1Obj._SAFE_BNDTAB = False: they apply to all ASN.1 objects, until they are
+set back. See also doc/asn1rt_options.md.
+
+    - _SAFE_INIT (default True): verify objects when initializing a module
+    - _SAFE_VAL (default True): verify a value when setting it
+    - _SAFE_BND (default True): verify a value against the constraints of its
+        type
+    - _SAFE_BNDTAB (default True): verify a value against its table
+        constraint, when setting it and when decoding it. This includes the
+        value that the row selected by a component relation constraint gives
+        to a fixed-type value field (X.682 10.6), unless the object set is
+        extensible; pycrate up to 0.8.1 and Erlang/OTP asn1 do not verify it.
+            C ::= CLASS { &id INTEGER UNIQUE, &number INTEGER }
+            E C ::= { { &id 7, &number 11 } }
+            Use ::= SEQUENCE { id C.&id ({E}), number C.&number ({E}{@.id}) }
+            BER (AUTOMATIC TAGS), {id 7, number 11}: 300680010781010b
+            300680010781010c: rejected (True), {id 7, number 12} (False)
+    """
     
     # this enables object verification during Python module initialization
     _SAFE_INIT   = True
@@ -134,6 +214,7 @@ class ASN1Obj(Element):
     # this enables object's constraints verification when using set_val()
     _SAFE_BND    = True
     # this enables object's table constraint verification when using set_val()
+    # and when decoding, see the class docstring
     _SAFE_BNDTAB = True
     
     #--------------------------------------------------------------------------#
@@ -157,6 +238,7 @@ class ASN1Obj(Element):
     _val     = None
     
     _const_val    = None
+    _const_val_excl = None
     # _const_sz is only defined for types which can have a SIZE constraint
     #_const_sz     = None
     # _const_alpha is only defined for _String subtypes
@@ -251,6 +333,9 @@ class ASN1Obj(Element):
                   .format(self.fullname(), val)))
     
     def _safechk_val_real(self, val):
+        if val in ((1, None, None), (-1, None, None), (0, None, None), (0, None, -1)):
+            # special values: PLUS-INFINITY, MINUS-INFINITY, NOT-A-NUMBER, minus zero
+            return
         if not isinstance(val, tuple) or len(val) != 3 or \
         not isinstance(val[0], integer_types) or \
         val[1] not in (2, 10) or \
@@ -336,20 +421,56 @@ class ASN1Obj(Element):
         val not in self._const_val:
             raise(ASN1ObjErr('{0}: {1} value out of constraint, {2!r}'\
                   .format(self.fullname(), self.TYPE, val)))
+        if self._const_val_excl is not None and val in self._const_val_excl:
+            # X.680 50.1, excluded value
+            raise(ASN1ObjErr('{0}: {1} value excluded by constraint, {2!r}'\
+                  .format(self.fullname(), self.TYPE, val)))
         if self._SAFE_BNDTAB and self._const_tab and self._const_tab_at:
             # check val against a constraint defined within the table constraint
             const_val_type, const_val = self._get_tab_obj()
             if const_val_type == CLASET_NONE:
                 logger.info('%s._safechk_bnd: %s, unable to retrieve a defined object' % (
                             self.__class__.__name__, self._name))
-            elif self._mode == MODE_VALUE and const_val_type == CLASET_UNIQ:
-                if val != const_val:
+            elif self._mode != MODE_SET and const_val_type == CLASET_UNIQ:
+                # X.682 10.6 b): the selected row gives a single value, or a
+                # set of values for a value set field
+                if self._const_tab._val.ext is not None:
+                    # the table constraint is extensible: another version
+                    # of the object set can hold another row, an unexpected
+                    # value is hence not an error (X.680 clause 6 and 7.3)
+                    pass
+                elif isinstance(const_val, ASN1Set):
+                    if val not in const_val:
+                        raise(ASN1ObjErr('{0}: value out of table constraint, {1!r}'\
+                              .format(self.fullname(), val)))
+                elif val != const_val:
                     raise(ASN1ObjErr('{0}: value out of table constraint, {1!r}'\
                           .format(self.fullname(), val)))
             elif self._mode == MODE_SET or const_val_type == CLASET_MULT:
                 if val not in const_val:
                     raise(ASN1ObjErr('{0}: value out of table constraint, {1!r}'\
                           .format(self.fullname(), val)))
+    
+    def _get_tab_field(self, claval):
+        # _const_tab_id can be a tuple, when the field is selected through
+        # link fields (X.681 13.2 b) and 14.1), e.g. C.&obj.&Type
+        if isinstance(self._const_tab_id, tuple):
+            for name in self._const_tab_id:
+                try:
+                    claval = claval[name]
+                except (TypeError, IndexError):
+                    raise(KeyError(name))
+            return claval
+        else:
+            return claval[self._const_tab_id]
+    
+    def _has_tab_field(self, claval):
+        try:
+            self._get_tab_field(claval)
+        except KeyError:
+            return False
+        else:
+            return True
     
     def _get_tab_obj(self):
         ret = (CLASET_NONE, None)
@@ -359,11 +480,11 @@ class ASN1Obj(Element):
         except Exception:
             return ret
         cla_val_type, cla_val = self._const_tab.get(IndIdent, IndVal)
-        if cla_val_type == CLASET_UNIQ and self._const_tab_id in cla_val:
-            return (CLASET_UNIQ, cla_val[self._const_tab_id])
+        if cla_val_type == CLASET_UNIQ and self._has_tab_field(cla_val):
+            return (CLASET_UNIQ, self._get_tab_field(cla_val))
         elif cla_val_type == CLASET_MULT:
             # filter cla_val for the given tab_id
-            cla_val = [val[self._const_tab_id] for val in cla_val if self._const_tab_id in val]
+            cla_val = [self._get_tab_field(val) for val in cla_val if self._has_tab_field(val)]
             if len(cla_val) > 1:
                 return (CLASET_MULT, cla_val)
             elif cla_val:
@@ -383,7 +504,7 @@ class ASN1Obj(Element):
                   .format(self.fullname(), IndVal, IndIdent)))
         else:
             try:
-                return claval[self._const_tab_id]
+                return self._get_tab_field(claval)
             except KeyError:
                 raise(ASN1ObjErr('{0}: non-existent ident {1} within table constraint value'\
                       .format(self.fullname(), self._const_tab_id)))
@@ -402,7 +523,7 @@ class ASN1Obj(Element):
             ret = []
             for claval in clavals:
                 try:
-                    ret.append( claval[self._const_tab_id] )
+                    ret.append( self._get_tab_field(claval) )
                 except KeyError:
                     pass
             return ret
@@ -414,8 +535,12 @@ class ASN1Obj(Element):
     def fullname(self):
         name = [self._name]
         obj = self
-        while obj._parent is not None:
+        # the component of a recursive type can become its own parent while
+        # it is processed: stop at the first object met a second time
+        seen = {id(obj)}
+        while obj._parent is not None and id(obj._parent) not in seen:
             obj = obj._parent
+            seen.add(id(obj))
             name.append(obj._name)
         return '.'.join(reversed(name))
     
@@ -557,6 +682,11 @@ class ASN1Obj(Element):
         """
         if self._typeref is None:
             return None
+        elif self._tr is not None:
+            # resolved at init time within the object's own specification, whereas
+            # the ASN1Ref lookup goes through GLOBAL, where a specification loaded
+            # later may have replaced a module with the same name
+            return self._tr
         else:
             return self._typeref.get()
     
@@ -568,7 +698,7 @@ class ASN1Obj(Element):
         """
         tl, obj = [], self
         while obj._typeref is not None:
-            par = obj._typeref.get()
+            par = obj.get_typeref()
             if par is None:
                 # something went wrong
                 break
@@ -583,7 +713,7 @@ class ASN1Obj(Element):
         """
         tl, obj = [], self
         while obj._typeref is not None:
-            par = obj._typeref.get()
+            par = obj.get_typeref()
             if par is None:
                 # something went wrong
                 break
@@ -1268,11 +1398,12 @@ class ASN1Obj(Element):
     def set_val(self, val):
         """sets the given value `val' into self
         """
-        self._val = val
+        # check the value before setting it, to keep the previous one on error
         if self._SAFE_VAL:
-            self._safechk_val(self._val)
+            self._safechk_val(val)
         if self._SAFE_BND:
-            self._safechk_bnd(self._val)
+            self._safechk_bnd(val)
+        self._val = val
     
     def unset_val(self):
         """reset internal values corresponding to self._val and its impacted 
@@ -1384,8 +1515,8 @@ class ASN1Obj(Element):
         if off1 == off0:
             # char was not consumed at all (all decoded values were implicit)
             # hence a null byte must be consumed for outer decoding
-            null = char.get_bytes(8)
-            assert( null == b'\0' )
+            # (completion bits are not checked, as when realigning)
+            char.get_bytes(8)
         elif (off1 - off0) % 8:
             # realignement required for outer decoding
             char.forward(8 - ((off1 - off0)%8))
@@ -1411,22 +1542,26 @@ class ASN1Obj(Element):
         if self._param:
             raise(ASN1ObjErr('Parameterized object cannot be used for decoding'))
         ASN1CodecPER.ALIGNED = True
+        off_lvl = len(ASN1CodecPER._off)
         ASN1CodecPER._off.append(0)
-        if isinstance(buf, bytes_types):
-            char = Charpy(buf)
-        else:
-            char = buf
-            assert( char.len_bit() % 8 == 0 )
-        self._from_per(char)
-        if ASN1CodecPER._off[-1] == 0:
-            # char was not consumed at all (all decoded values were implicit)
-            # hence a null byte must be consumed
-            null = char.get_bytes(8)
-            assert( null == b'\0' )
-        elif ASN1CodecPER._off[-1] % 8:
-            # realignement required for outer decoding
-            char.forward(8 - (ASN1CodecPER._off[-1]%8))
-        del ASN1CodecPER._off[-1]
+        try:
+            if isinstance(buf, bytes_types):
+                char = Charpy(buf)
+            else:
+                char = buf
+                assert( char.len_bit() % 8 == 0 )
+            self._from_per(char)
+            if ASN1CodecPER._off[-1] == 0:
+                # char was not consumed at all (all decoded values were implicit)
+                # hence a null byte must be consumed
+                # (completion bits are not checked, as when realigning)
+                char.get_bytes(8)
+            elif ASN1CodecPER._off[-1] % 8:
+                # realignement required for outer decoding
+                char.forward(8 - (ASN1CodecPER._off[-1]%8))
+        finally:
+            # restore the APER offset stack, also when the encoding or decoding fails
+            del ASN1CodecPER._off[off_lvl:]
         if self._SAFE_BND:
             self._safechk_bnd(self._val)
     
@@ -1437,11 +1572,15 @@ class ASN1Obj(Element):
         if val is not None:
             self.set_val(val)
         if self._val is not None:
+            off_lvl = len(ASN1CodecPER._off)
             ASN1CodecPER._off.append(0)
-            ret = pack_val(*self._to_per())[0]
-            if not ret:
-                ret = b'\0'
-            del ASN1CodecPER._off[-1]
+            try:
+                ret = pack_val(*self._to_per())[0]
+                if not ret:
+                    ret = b'\0'
+            finally:
+                # restore the APER offset stack, also when the encoding or decoding fails
+                del ASN1CodecPER._off[off_lvl:]
             return ret
         else:
             return None
@@ -1470,16 +1609,15 @@ class ASN1Obj(Element):
         if off1 == off0:
             # char was not consumed at all (all decoded values were implicit)
             # hence a null byte must be consumed
+            # (completion bits are not checked, as when realigning)
             pad = Uint('P', val=0, bl=8, rep=REPR_BIN)
             pad._from_char(char)
             self._struct.append(pad)
-            assert( pad() == 0 )
         elif (off1 - off0) % 8:
             # realignment required for outer decoding
             pad = Uint('P', val=0, bl=(8-((off1 - off0)%8)), rep=REPR_BIN)
             pad._from_char(char)
             self._struct.append(pad)
-            assert( pad() == 0 )
         if self._SAFE_BND:
             self._safechk_bnd(self._val)
     
@@ -1504,27 +1642,30 @@ class ASN1Obj(Element):
         if self._param:
             raise(ASN1ObjErr('Parameterized object cannot be used for decoding'))
         ASN1CodecPER.ALIGNED = True
+        off_lvl = len(ASN1CodecPER._off)
         ASN1CodecPER._off.append(0)
-        if isinstance(buf, bytes_types):
-            char = Charpy(buf)
-        else:
-            char = buf
-            assert( char.len_bit() % 8 == 0 )
-        self._from_per_ws(char)
-        if ASN1CodecPER._off[-1] == 0:
-            # char was not consumed at all (all decoded values were implicit)
-            # hence a null byte must be consumed
-            pad = Uint('P', val=0, bl=8, rep=REPR_BIN)
-            pad._from_char(char)
-            self._struct.append(pad)
-            assert( pad() == 0 )
-        elif ASN1CodecPER._off[-1] % 8:
-            # realignement required for outer decoding
-            pad = Uint('P', val=0, bl=(8 - (ASN1CodecPER._off[-1]%8)), rep=REPR_BIN)
-            pad._from_char(char)
-            self._struct.append(pad)
-            assert( pad() == 0 )
-        del ASN1CodecPER._off[-1]
+        try:
+            if isinstance(buf, bytes_types):
+                char = Charpy(buf)
+            else:
+                char = buf
+                assert( char.len_bit() % 8 == 0 )
+            self._from_per_ws(char)
+            if ASN1CodecPER._off[-1] == 0:
+                # char was not consumed at all (all decoded values were implicit)
+                # hence a null byte must be consumed
+                # (completion bits are not checked, as when realigning)
+                pad = Uint('P', val=0, bl=8, rep=REPR_BIN)
+                pad._from_char(char)
+                self._struct.append(pad)
+            elif ASN1CodecPER._off[-1] % 8:
+                # realignement required for outer decoding
+                pad = Uint('P', val=0, bl=(8 - (ASN1CodecPER._off[-1]%8)), rep=REPR_BIN)
+                pad._from_char(char)
+                self._struct.append(pad)
+        finally:
+            # restore the APER offset stack, also when the encoding or decoding fails
+            del ASN1CodecPER._off[off_lvl:]
         if self._SAFE_BND:
             self._safechk_bnd(self._val)
     
@@ -1535,13 +1676,17 @@ class ASN1Obj(Element):
         if val is not None:
             self.set_val(val)
         if self._val is not None:
+            off_lvl = len(ASN1CodecPER._off)
             ASN1CodecPER._off.append(0)
-            _struct = self._to_per_ws()
-            if ASN1CodecPER._off[-1] == 0:
-                _struct.append( Uint('P', val=0, bl=8, rep=REPR_BIN) )
-            elif ASN1CodecPER._off[-1] % 8:
-                _struct.append( Uint('P', val=0, bl=(8-(ASN1CodecPER._off[-1]%8)), rep=REPR_BIN) )
-            del ASN1CodecPER._off[-1]
+            try:
+                _struct = self._to_per_ws()
+                if ASN1CodecPER._off[-1] == 0:
+                    _struct.append( Uint('P', val=0, bl=8, rep=REPR_BIN) )
+                elif ASN1CodecPER._off[-1] % 8:
+                    _struct.append( Uint('P', val=0, bl=(8-(ASN1CodecPER._off[-1]%8)), rep=REPR_BIN) )
+            finally:
+                # restore the APER offset stack, also when the encoding or decoding fails
+                del ASN1CodecPER._off[off_lvl:]
             return _struct.to_bytes()
         else:
             return None
@@ -1606,6 +1751,14 @@ class ASN1Obj(Element):
                 raise(ASN1BERDecodeErr('{0}: invalid tag class / pc / value, {1!r}'\
                       .format(self.fullname(), (cl, pc, tval))))
             tlv = tlv[4]
+            if t != self._tagc[-1]:
+                # explicit tag: a single inner TLV, with a potential EOC marker
+                n = len(tlv)
+                if lval == -1 and n and tlv[-1][0:4] == [0, 0, 0, 0]:
+                    n -= 1
+                if n != 1:
+                    raise(ASN1BERDecodeErr('{0}: invalid number of TLV within explicit tag, {1}'\
+                          .format(self.fullname(), n)))
         if pc == 0:
             # 2a) decode primitive content value
             # here, tlv is actually a 2-tuple with the value boundaries
@@ -1713,6 +1866,14 @@ class ASN1Obj(Element):
                       .format(self.fullname(), (cl, pc, tval))))
             # select the value as a new inner tlv
             tlv = tlv[6]
+            if t != self._tagc[-1]:
+                # explicit tag: a single inner TLV, with a potential EOC marker
+                n = len(tlv)
+                if lval == -1 and n and tlv[-1][1:4] == [0, 0, 0] and tlv[-1][5] == 0:
+                    n -= 1
+                if n != 1:
+                    raise(ASN1BERDecodeErr('{0}: invalid number of TLV within explicit tag, {1}'\
+                          .format(self.fullname(), n)))
             if lval == -1:
                 # keep track of the End-Of-Content marker
                 TL.append( (Tag, Len, tlv[-1][0], tlv[-1][4]) )
@@ -1850,9 +2011,11 @@ class ASN1Obj(Element):
         ASN1CodecBER.ENC_OSTR_FRAG  = 1000
         ASN1CodecBER.ENC_TIME_CANON = True
         ASN1CodecBER.ENC_DEF_CANON  = True
-        ret = self.from_ber(buf)
-        _restore_ber_params()
-        return ret
+        ASN1CodecBER.ENC_CANON      = True
+        try:
+            return self.from_ber(buf)
+        finally:
+            _restore_ber_params()
     
     def to_cer(self, val=None):
         if self._param:
@@ -1866,9 +2029,11 @@ class ASN1Obj(Element):
         ASN1CodecBER.ENC_OSTR_FRAG  = 1000
         ASN1CodecBER.ENC_TIME_CANON = True
         ASN1CodecBER.ENC_DEF_CANON  = True
-        ret = self.to_ber(val)
-        _restore_ber_params()
-        return ret
+        ASN1CodecBER.ENC_CANON      = True
+        try:
+            return self.to_ber(val)
+        finally:
+            _restore_ber_params()
     
     # methods generating complete transfer structure in _struct attributes
     
@@ -1884,9 +2049,11 @@ class ASN1Obj(Element):
         ASN1CodecBER.ENC_OSTR_FRAG  = 1000
         ASN1CodecBER.ENC_TIME_CANON = True
         ASN1CodecBER.ENC_DEF_CANON  = True
-        ret = self.from_ber_ws(buf)
-        _restore_ber_params()
-        return ret
+        ASN1CodecBER.ENC_CANON      = True
+        try:
+            return self.from_ber_ws(buf)
+        finally:
+            _restore_ber_params()
     
     def to_cer_ws(self, val=None):
         if self._param:
@@ -1900,9 +2067,11 @@ class ASN1Obj(Element):
         ASN1CodecBER.ENC_OSTR_FRAG  = 1000
         ASN1CodecBER.ENC_TIME_CANON = True
         ASN1CodecBER.ENC_DEF_CANON  = True
-        ret = self.to_ber_ws(val)
-        _restore_ber_params()
-        return ret
+        ASN1CodecBER.ENC_CANON      = True
+        try:
+            return self.to_ber_ws(val)
+        finally:
+            _restore_ber_params()
     
     ###
     # conversion between internal value and ASN.1 DER encoding
@@ -1921,9 +2090,11 @@ class ASN1Obj(Element):
         ASN1CodecBER.ENC_OSTR_FRAG  = 0
         ASN1CodecBER.ENC_TIME_CANON = True
         ASN1CodecBER.ENC_DEF_CANON  = True
-        ret = self.from_ber(buf)
-        _restore_ber_params()
-        return ret
+        ASN1CodecBER.ENC_CANON      = True
+        try:
+            return self.from_ber(buf)
+        finally:
+            _restore_ber_params()
     
     def to_der(self, val=None):
         if self._param:
@@ -1937,9 +2108,11 @@ class ASN1Obj(Element):
         ASN1CodecBER.ENC_OSTR_FRAG  = 0
         ASN1CodecBER.ENC_TIME_CANON = True
         ASN1CodecBER.ENC_DEF_CANON  = True
-        ret = self.to_ber(val)
-        _restore_ber_params()
-        return ret
+        ASN1CodecBER.ENC_CANON      = True
+        try:
+            return self.to_ber(val)
+        finally:
+            _restore_ber_params()
     
     # methods generating complete transfer structure in _struct attributes
     
@@ -1955,9 +2128,11 @@ class ASN1Obj(Element):
         ASN1CodecBER.ENC_OSTR_FRAG  = 0
         ASN1CodecBER.ENC_TIME_CANON = True
         ASN1CodecBER.ENC_DEF_CANON  = True
-        ret = self.from_ber_ws(buf)
-        _restore_ber_params()
-        return ret
+        ASN1CodecBER.ENC_CANON      = True
+        try:
+            return self.from_ber_ws(buf)
+        finally:
+            _restore_ber_params()
     
     def to_der_ws(self, val=None):
         if self._param:
@@ -1971,9 +2146,11 @@ class ASN1Obj(Element):
         ASN1CodecBER.ENC_OSTR_FRAG  = 0
         ASN1CodecBER.ENC_TIME_CANON = True
         ASN1CodecBER.ENC_DEF_CANON  = True
-        ret = self.to_ber_ws(val)
-        _restore_ber_params()
-        return ret
+        ASN1CodecBER.ENC_CANON      = True
+        try:
+            return self.to_ber_ws(val)
+        finally:
+            _restore_ber_params()
     
     ###
     # convert internal value to ASN.1 GSER encoding
@@ -1999,8 +2176,9 @@ class ASN1Obj(Element):
             if self._param:
                 raise(ASN1ObjErr('Parameterized object cannot be used for decoding'))
             try:
-                val = JsonDec.decode(txt)
-            except JSONDecodeError as err:
+                val = _JerDec.decode(txt)
+            except ValueError as err:
+                # JSONDecodeError, or a number with too many digits
                 raise(ASN1JERDecodeErr('{0}: invalid json, {1}'\
                       .format(self.fullname(), err)))
             self._from_jval(val)
@@ -2017,7 +2195,7 @@ class ASN1Obj(Element):
                 self.set_val(val)
             if self._val is not None:
                 val = self._to_jval()
-                return JsonEnc.encode(val)
+                return _JerEnc().encode(val)
             else:
                 return None
         
@@ -2076,11 +2254,8 @@ class ASN1Obj(Element):
         if val is not None:
             self.set_val(val)
         if self._val is not None:
-            ret = pack_val(*self._to_oer())[0]
-            if ret:
-                return ret
-            else:
-                return b'\0'
+            # an empty encoding is valid in OER (X.696 8.5.2)
+            return pack_val(*self._to_oer())[0]
         else:
             return None
 
@@ -2091,12 +2266,8 @@ class ASN1Obj(Element):
         if val is not None:
             self.set_val(val)
         if self._val is not None:
-            _struct = self._to_oer_ws()
-            ret = _struct.to_bytes()
-            if ret:
-                return ret
-            else:
-                return b'\0'
+            # an empty encoding is valid in OER (X.696 8.5.2)
+            return self._to_oer_ws().to_bytes()
         else:
             return None
 
@@ -2113,11 +2284,8 @@ class ASN1Obj(Element):
         if val is not None:
             self.set_val(val)
         if self._val is not None:
-            ret = pack_val(*self._to_oer())[0]
-            if ret:
-                return ret
-            else:
-                return b'\0'
+            # an empty encoding is valid in OER (X.696 8.5.2)
+            return pack_val(*self._to_oer())[0]
         else:
             return None
 
@@ -2128,12 +2296,8 @@ class ASN1Obj(Element):
         if val is not None:
             self.set_val(val)
         if self._val is not None:
-            _struct = self._to_oer_ws()
-            ret = _struct.to_bytes()
-            if ret:
-                return ret
-            else:
-                return b'\0'
+            # an empty encoding is valid in OER (X.696 8.5.2)
+            return self._to_oer_ws().to_bytes()
         else:
             return None
 
@@ -2147,6 +2311,7 @@ def _save_ber_params():
     global __ber_enc_ostr_frag
     global __ber_enc_time_canon
     global __ber_enc_def_canon
+    global __ber_enc_canon
     __ber_enc_llong      = ASN1CodecBER.ENC_LLONG
     __ber_enc_lundef     = ASN1CodecBER.ENC_LUNDEF
     __ber_enc_booltrue   = ASN1CodecBER.ENC_BOOLTRUE
@@ -2155,6 +2320,7 @@ def _save_ber_params():
     __ber_enc_ostr_frag  = ASN1CodecBER.ENC_OSTR_FRAG
     __ber_enc_time_canon = ASN1CodecBER.ENC_TIME_CANON
     __ber_enc_def_canon  = ASN1CodecBER.ENC_DEF_CANON
+    __ber_enc_canon      = ASN1CodecBER.ENC_CANON
 
 def _restore_ber_params():
     global __ber_enc_llong
@@ -2165,6 +2331,7 @@ def _restore_ber_params():
     global __ber_enc_ostr_frag
     global __ber_enc_time_canon
     global __ber_enc_def_canon
+    global __ber_enc_canon
     ASN1CodecBER.ENC_LLONG      = __ber_enc_llong
     ASN1CodecBER.ENC_LUNDEF     = __ber_enc_lundef
     ASN1CodecBER.ENC_BOOLTRUE   = __ber_enc_booltrue
@@ -2173,4 +2340,5 @@ def _restore_ber_params():
     ASN1CodecBER.ENC_OSTR_FRAG  = __ber_enc_ostr_frag
     ASN1CodecBER.ENC_TIME_CANON = __ber_enc_time_canon
     ASN1CodecBER.ENC_DEF_CANON  = __ber_enc_def_canon
+    ASN1CodecBER.ENC_CANON      = __ber_enc_canon
 

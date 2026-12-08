@@ -9,7 +9,7 @@
 		{ 0 | 1	< Channel Request Description : < Channel Request Description IE > >}
 		{ 0 | 1	< PFI : bit(7) > }
 		{ 0 | 1 < EPD A/N Extension length index : bit (6) >
-				< bit (val(EPD A/N Extension length index))
+				< bit (val(EPD A/N Extension length index) + 1)	-- expanded_EPDAN_extension_length(), without DLDC configuration
 				& { < EPD A/N Extension Info > ! { bit** = <no string> }} > }
 		< EGPRS Ack/Nack Description : < EGPRS Ack/Nack Description IE >>
 		<padding bits > ;

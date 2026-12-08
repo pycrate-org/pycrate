@@ -8193,7 +8193,7 @@ class OMA_LPPE:
     #-----< OMA-LPPe-CharArray >-----#
     OMA_LPPe_CharArray = STR_VIS(name='OMA-LPPe-CharArray', mode=MODE_TYPE)
     OMA_LPPe_CharArray._const_sz = ASN1Set(rv=[], rr=[ASN1RangeInt(lb=1, ub=31)], ev=None, er=[])
-    OMA_LPPe_CharArray._const_alpha = ASN1Set(rv=['.', '-'], rr=[ASN1RangeStr(lb='a', ub='z'), ASN1RangeStr(lb='A', ub='Z'), ASN1RangeStr(lb='0', ub='9')], ev=None, er=[])
+    OMA_LPPe_CharArray._const_alpha = ASN1Set(rv=['.', '-'], rr=[ASN1RangeStr(lb='0', ub='9'), ASN1RangeStr(lb='A', ub='Z'), ASN1RangeStr(lb='a', ub='z')], ev=None, er=[])
     
     #-----< OMA-LPPe-CivicLocation >-----#
     OMA_LPPe_CivicLocation = SEQ(name='OMA-LPPe-CivicLocation', mode=MODE_TYPE)
@@ -8569,7 +8569,7 @@ class OMA_LPPE:
     OMA_LPPe_MapDataReferenceElement = SEQ(name='OMA-LPPe-MapDataReferenceElement', mode=MODE_TYPE)
     _OMA_LPPe_MapDataReferenceElement_mapDataUrl = CHOICE(name='mapDataUrl', mode=MODE_TYPE, tag=(0, TAG_CONTEXT_SPEC, TAG_EXPLICIT))
     __OMA_LPPe_MapDataReferenceElement_mapDataUrl_mapDataUrl = STR_VIS(name='mapDataUrl', mode=MODE_TYPE, tag=(0, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefType(('OMA-LPPE', 'OMA-LPPe-Uri')))
-    __OMA_LPPe_MapDataReferenceElement_mapDataUrl_mapDataUrl._const_alpha = ASN1Set(rv=[':', '/', '?', '#', '[', ']', '@', '!', '$', '&', "'", '(', ')', '*', '+', ',', ';', '=', '-', '.', '_', '~'], rr=[ASN1RangeStr(lb='a', ub='z'), ASN1RangeStr(lb='A', ub='Z'), ASN1RangeStr(lb='0', ub='9')], ev=None, er=[])
+    __OMA_LPPe_MapDataReferenceElement_mapDataUrl_mapDataUrl._const_alpha = ASN1Set(rv=[':', '/', '?', '#', '[', ']', '@', '!', '$', '&', "'", '(', ')', '*', '+', ',', ';', '=', '-', '.', '_', '~'], rr=[ASN1RangeStr(lb='0', ub='9'), ASN1RangeStr(lb='A', ub='Z'), ASN1RangeStr(lb='a', ub='z')], ev=None, er=[])
     __OMA_LPPe_MapDataReferenceElement_mapDataUrl_mapDataRef = SEQ(name='mapDataRef', mode=MODE_TYPE, tag=(1, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefType(('OMA-LPPE', 'OMA-LPPe-MapDataReference')))
     _OMA_LPPe_MapDataReferenceElement_mapDataUrl._cont = ASN1Dict([
         ('mapDataUrl', __OMA_LPPe_MapDataReferenceElement_mapDataUrl_mapDataUrl),
@@ -8757,7 +8757,7 @@ class OMA_LPPE:
     
     #-----< OMA-LPPe-Uri >-----#
     OMA_LPPe_Uri = STR_VIS(name='OMA-LPPe-Uri', mode=MODE_TYPE)
-    OMA_LPPe_Uri._const_alpha = ASN1Set(rv=[':', '/', '?', '#', '[', ']', '@', '!', '$', '&', "'", '(', ')', '*', '+', ',', ';', '=', '-', '.', '_', '~'], rr=[ASN1RangeStr(lb='a', ub='z'), ASN1RangeStr(lb='A', ub='Z'), ASN1RangeStr(lb='0', ub='9')], ev=None, er=[])
+    OMA_LPPe_Uri._const_alpha = ASN1Set(rv=[':', '/', '?', '#', '[', ']', '@', '!', '$', '&', "'", '(', ')', '*', '+', ',', ';', '=', '-', '.', '_', '~'], rr=[ASN1RangeStr(lb='0', ub='9'), ASN1RangeStr(lb='A', ub='Z'), ASN1RangeStr(lb='a', ub='z')], ev=None, er=[])
     
     #-----< OMA-LPPe-ver1-1-BroadcastSystemID >-----#
     OMA_LPPe_ver1_1_BroadcastSystemID = CHOICE(name='OMA-LPPe-ver1-1-BroadcastSystemID', mode=MODE_TYPE)
@@ -9023,7 +9023,7 @@ class OMA_LPPE:
     _OMA_LPPe_NonStandard_VendorOrOperatorID_encodedID = INT(name='encodedID', mode=MODE_TYPE, tag=(0, TAG_CONTEXT_SPEC, TAG_IMPLICIT))
     _OMA_LPPe_NonStandard_VendorOrOperatorID_encodedID._const_val = ASN1Set(rv=[], rr=[ASN1RangeInt(lb=0, ub=65535)], ev=None, er=[])
     _OMA_LPPe_NonStandard_VendorOrOperatorID_visibleIdentification = STR_VIS(name='visibleIdentification', mode=MODE_TYPE, tag=(1, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefType(('OMA-LPPE', 'OMA-LPPe-CharArray')), opt=True)
-    _OMA_LPPe_NonStandard_VendorOrOperatorID_visibleIdentification._const_alpha = ASN1Set(rv=['.', '-'], rr=[ASN1RangeStr(lb='a', ub='z'), ASN1RangeStr(lb='A', ub='Z'), ASN1RangeStr(lb='0', ub='9')], ev=None, er=[])
+    _OMA_LPPe_NonStandard_VendorOrOperatorID_visibleIdentification._const_alpha = ASN1Set(rv=['.', '-'], rr=[ASN1RangeStr(lb='0', ub='9'), ASN1RangeStr(lb='A', ub='Z'), ASN1RangeStr(lb='a', ub='z')], ev=None, er=[])
     OMA_LPPe_NonStandard_VendorOrOperatorID._cont = ASN1Dict([
         ('encodedID', _OMA_LPPe_NonStandard_VendorOrOperatorID_encodedID),
         ('visibleIdentification', _OMA_LPPe_NonStandard_VendorOrOperatorID_visibleIdentification),
@@ -11689,9 +11689,9 @@ class OMA_LPPE:
     OMA_LPPe_AGNSS_AntennaDescription = SEQ(name='OMA-LPPe-AGNSS-AntennaDescription', mode=MODE_TYPE)
     _OMA_LPPe_AGNSS_AntennaDescription_antennaDescription = CHOICE(name='antennaDescription', mode=MODE_TYPE, tag=(0, TAG_CONTEXT_SPEC, TAG_EXPLICIT))
     __OMA_LPPe_AGNSS_AntennaDescription_antennaDescription_igsAntennaName = STR_VIS(name='igsAntennaName', mode=MODE_TYPE, tag=(0, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefType(('OMA-LPPE', 'OMA-LPPe-CharArray')))
-    __OMA_LPPe_AGNSS_AntennaDescription_antennaDescription_igsAntennaName._const_alpha = ASN1Set(rv=['.', '-'], rr=[ASN1RangeStr(lb='a', ub='z'), ASN1RangeStr(lb='A', ub='Z'), ASN1RangeStr(lb='0', ub='9')], ev=None, er=[])
+    __OMA_LPPe_AGNSS_AntennaDescription_antennaDescription_igsAntennaName._const_alpha = ASN1Set(rv=['.', '-'], rr=[ASN1RangeStr(lb='0', ub='9'), ASN1RangeStr(lb='A', ub='Z'), ASN1RangeStr(lb='a', ub='z')], ev=None, er=[])
     __OMA_LPPe_AGNSS_AntennaDescription_antennaDescription_proprietaryName = STR_VIS(name='proprietaryName', mode=MODE_TYPE, tag=(1, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefType(('OMA-LPPE', 'OMA-LPPe-CharArray')))
-    __OMA_LPPe_AGNSS_AntennaDescription_antennaDescription_proprietaryName._const_alpha = ASN1Set(rv=['.', '-'], rr=[ASN1RangeStr(lb='a', ub='z'), ASN1RangeStr(lb='A', ub='Z'), ASN1RangeStr(lb='0', ub='9')], ev=None, er=[])
+    __OMA_LPPe_AGNSS_AntennaDescription_antennaDescription_proprietaryName._const_alpha = ASN1Set(rv=['.', '-'], rr=[ASN1RangeStr(lb='0', ub='9'), ASN1RangeStr(lb='A', ub='Z'), ASN1RangeStr(lb='a', ub='z')], ev=None, er=[])
     _OMA_LPPe_AGNSS_AntennaDescription_antennaDescription._cont = ASN1Dict([
         ('igsAntennaName', __OMA_LPPe_AGNSS_AntennaDescription_antennaDescription_igsAntennaName),
         ('proprietaryName', __OMA_LPPe_AGNSS_AntennaDescription_antennaDescription_proprietaryName),
@@ -11700,7 +11700,7 @@ class OMA_LPPE:
     _OMA_LPPe_AGNSS_AntennaDescription_antennaSetupID = INT(name='antennaSetupID', mode=MODE_TYPE, tag=(1, TAG_CONTEXT_SPEC, TAG_IMPLICIT), opt=True)
     _OMA_LPPe_AGNSS_AntennaDescription_antennaSetupID._const_val = ASN1Set(rv=[], rr=[ASN1RangeInt(lb=0, ub=255)], ev=None, er=[])
     _OMA_LPPe_AGNSS_AntennaDescription_antennaSerialNumber = STR_VIS(name='antennaSerialNumber', mode=MODE_TYPE, tag=(2, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefType(('OMA-LPPE', 'OMA-LPPe-CharArray')), opt=True)
-    _OMA_LPPe_AGNSS_AntennaDescription_antennaSerialNumber._const_alpha = ASN1Set(rv=['.', '-'], rr=[ASN1RangeStr(lb='a', ub='z'), ASN1RangeStr(lb='A', ub='Z'), ASN1RangeStr(lb='0', ub='9')], ev=None, er=[])
+    _OMA_LPPe_AGNSS_AntennaDescription_antennaSerialNumber._const_alpha = ASN1Set(rv=['.', '-'], rr=[ASN1RangeStr(lb='0', ub='9'), ASN1RangeStr(lb='A', ub='Z'), ASN1RangeStr(lb='a', ub='z')], ev=None, er=[])
     OMA_LPPe_AGNSS_AntennaDescription._cont = ASN1Dict([
         ('antennaDescription', _OMA_LPPe_AGNSS_AntennaDescription_antennaDescription),
         ('antennaSetupID', _OMA_LPPe_AGNSS_AntennaDescription_antennaSetupID),
