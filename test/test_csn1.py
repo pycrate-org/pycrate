@@ -1025,6 +1025,34 @@ def test_csn1dir_psi16_drx_coeff():
     assert( o.to_bytes() == unhexlify('000091a136d5e6d68b') )
 
 
+def test_csn1_lref_restore_on_error():
+    # the buffer length set for a length-limited object must be restored when
+    # its decoding fails and an enclosing object recovers from the error
+    from pycrate_core.charpy import Charpy
+    from pycrate_csn1.csnobj import CSN1List, CSN1Alt, CSN1Bit, CSN1Val
+    lim = lambda: CSN1List(name='lim', lref=4, list=[CSN1Bit(name='x', bit=8)])
+    for o, val, cur in (
+            # null alternative taken after the failure (issue #222)
+            (CSN1List(name='t', list=[
+                CSN1Alt(name='a', alt={'': ('', [lim()]), None: ('', [])}),
+                CSN1Bit(name='y', bit=8)]),
+             [[], 0xab], 8),
+            # truncated list (issue #109)
+            (CSN1List(name='t', list=[
+                CSN1List(name='tr', trunc=True, list=[CSN1Bit(name='w', bit=2), lim()]),
+                CSN1Bit(name='y', bit=8)]),
+             [[2], 0xaf], 10),
+            # end of an indefinite repetition
+            (CSN1List(name='t', list=[
+                CSN1List(name='rep', num=-1, list=[CSN1Val(name='', val='1'), lim()]),
+                CSN1Bit(name='y', bit=8)]),
+             [[], 0xab], 8)):
+        char = Charpy(b'\xab\xcd')
+        o._from_char(char)
+        assert( o.get_val() == val )
+        assert( char._cur == cur and char._len_bit == 16 )
+
+
 def test_perf_csn1():
     
     print('[+] CSN.1 MS network capability decoding and re-encoding')

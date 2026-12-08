@@ -298,20 +298,32 @@ class CSN1Obj(Element):
         if self._par is None:
             root_obj = _root_obj
             _root_obj = self
-        #
-        if self._lref is not None:
-            if isinstance(self._lref, integer_types):
-                # static shortage of the char buffer
-                lref = self._lref
+        try:
+            if self._lref is not None:
+                if isinstance(self._lref, integer_types):
+                    # static shortage of the char buffer
+                    lref = self._lref
+                else:
+                    # dynamic shortage of the char buffer
+                    lref = self._resolve_ref(self._lref)
+                char_lb = char._len_bit
+                if char._cur + lref > char_lb:
+                    # the length-limited part is longer than the buffer
+                    raise(CSN1NoCharErr())
+                char._len_bit = char._cur + lref
+                try:
+                    self._from_char_rep(char)
+                finally:
+                    # restore the original char buffer length, also when the
+                    # error is recovered by an enclosing object
+                    char._len_bit = char_lb
             else:
-                # dynamic shortage of the char buffer
-                lref = self._resolve_ref(self._lref)
-            char_lb = char._len_bit
-            if char._cur + lref > char_lb:
-                # the length-limited part is longer than the buffer
-                raise(CSN1NoCharErr())
-            char._len_bit = char._cur + lref
-        #
+                self._from_char_rep(char)
+        finally:
+            if self._par is None:
+                _root_obj = root_obj
+    
+    def _from_char_rep(self, char):
         if isinstance(self._num, tuple):
             # dynamic number of repetitions
             num = self._resolve_ref(self._num)
@@ -352,11 +364,6 @@ class CSN1Obj(Element):
             # skip the remaining bits of the length-limited buffer, which are
             # not described by the object (e.g. extensions from a later release)
             char._cur = char._len_bit
-            # restore the original char buffer length
-            char._len_bit = char_lb
-        #
-        if self._par is None:
-            _root_obj = root_obj
     
     def _to_pack(self):
         # TODO: ultimately, this offset reset could be removed...
