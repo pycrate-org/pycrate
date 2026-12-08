@@ -53,6 +53,8 @@ from test.test_crypto import *
 from test.test_gmr1   import *
 from test.test_sedebugmux  import *
 from test.test_efc    import *
+from test.test_s1ap   import test_s1ap
+from test.test_tcapmap import test_tcapmap
 from pycrate_asn1c.specdir import ASN_SPECS
 from pycrate_asn1c.asnproc import (
     compile_text,
@@ -328,6 +330,12 @@ class TestPycrate(unittest.TestCase):
         test_diameter()
         test_pfcp()
         test_bssap()
+    
+    # real captures of S1AP and TCAP-MAP
+    def test_captures(self):
+        print('[<>] testing S1AP and TCAP-MAP captures')
+        test_s1ap()
+        test_tcapmap()
     
     # regression tests for CSN.1, csn1dir, PFCP, NAS and bundled ASN.1 specs
     def test_regressions_csn1_proto(self):
