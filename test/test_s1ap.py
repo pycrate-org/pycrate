@@ -3,13 +3,13 @@
 # -*- coding: UTF-8 -*-
 #/**
 # * S1AP test utility
-# * Script to test pycrate decoding/re-encoding for APER
-# * Script is using tshark json pipe input which was generated from real pcap
+# * Test of pycrate decoding / re-encoding for APER
+# * The test is using tshark json pipe input which was generated from real pcap
 # *
 # * Usage:
 # * Use any s1ap pcap (trace.pcap)
 # * ./tshark -T ek -x -j s1ap -r trace.pcap > trace.json
-# * python test_s1ap.py
+# * python test_s1ap.py [trace.json]
 # *
 # * Copyright 2017 Martin Kacer, H21 lab
 # *
@@ -43,87 +43,51 @@
 #*/
 
 import sys
-import time
-import random
-import traceback
-import binascii
 import os
+import re
+from binascii import hexlify, unhexlify
+
 from pycrate_asn1dir import S1AP
 
-# Global options to control the script behavior
-option_print_verbose = True       # print verbose decoding output
-option_fuzzing_messages = False    # fuzz messages before pycrate decoding
-option_reencode = True             # re-encode into hex and compare with the hex input
-#
+
+S1AP_CAPTURES = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'res', 's1ap_pcapr.json')
 
 
-with open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'res', 's1ap_pcapr.json')) as f:
-    lines = f.readlines()
-    for s in lines:
+def read_captures(path, key):
+    """returns the list of distinct hex strings for `key' in the tshark json
+    output at `path', in their order of appearance
+    """
+    with open(path) as fd:
+        caps = re.findall('"%s": "([0-9a-fA-F]*)"' % key, fd.read())
+    return [cap for i, cap in enumerate(caps) if cap and cap not in caps[:i]]
 
-        i = s.find('"s1ap_raw": "')
-        ln = len('"s1ap_raw": "')
-        if (i > 0):
-            #print(s[i:])
-            subs = s[i+ln:]
-            l = subs.find('"')
-            s1ap_hex = subs[0:l]
-            
-            if (option_print_verbose):
-                print("HEX  IN: " +  s1ap_hex)
-            
-            # fuzzing of messages
-            if (option_fuzzing_messages):
-                for i in range (0, 1):
-                    if s1ap_hex != '':
-                        s1ap_hex_f = s1ap_hex
-                        position = int(random.randint(0, len(s1ap_hex_f))/2)
-                        position = position * 2
-                        s1ap_hex_f = s1ap_hex_f[:position] + format(random.randint(0, 255), '02x') + s1ap_hex_f[position + 2:]
-                        s1ap_hex = s1ap_hex_f
-                    
-                    if (option_print_verbose):
-                        print("FUZZ IN: " + s1ap_hex)
-            
-            try:
-                # decode using pycrate
-                s1ap = S1AP.S1AP_PDU_Descriptions.S1AP_PDU
-                s1ap.from_aper(binascii.unhexlify(s1ap_hex))
-                
-                s1ap_decoded = s1ap.get_val()
-                # verbose output
-                if (option_print_verbose):
-                    print(s1ap_decoded)
-                    print(s1ap.to_asn1())
-                # 
-                
-                # re-encode using pycrate
-                if (option_reencode == True):
-                    s1ap.set_val(s1ap_decoded)
-                    s1ap_hex_out = str(binascii.hexlify(s1ap.to_aper()))
-                    if (option_print_verbose):
-                        print("HEX OUT:" + s1ap_hex_out)
-                    
-                    # decode again and try to check diff
-                    s1ap_reencoded = S1AP.S1AP_PDU_Descriptions.S1AP_PDU
-                    s1ap_reencoded.from_aper(binascii.unhexlify(s1ap_hex))
-                    s1ap_decoded = str(s1ap.get_val())
-                    s1ap_reencoded_decoded = str(s1ap.get_val())
-                    if (s1ap_decoded != s1ap_reencoded_decoded):
-                        print("!!!!!!! Re-encoding error begin !!!!!!!")
-                        print("ENCODED  IN: " + s1ap_hex)
-                        print("RE-RENCODED: " + s1ap_hex_out)
-                        print(s1ap_decoded)
-                        print(s1ap_reencoded_decoded)
-                        print("!!!!!!! Re-encoding error end !!!!!!!")
-                    #
-                                                    
-                #
-                
-            except Exception as err:
-                print("!!!!!!! Exception begin !!!!!!!")
-                print(err)
-                traceback.print_exc()
-                print("!!!!!!! Exception end !!!!!!!")
-            
 
+def test_s1ap(path=S1AP_CAPTURES, verbose=False):
+    # every capture must be decoded and re-encoded to the same bytes
+    pdu  = S1AP.S1AP_PDU_Descriptions.S1AP_PDU
+    caps = read_captures(path, 's1ap_raw')
+    assert( path != S1AP_CAPTURES or len(caps) == 47 )
+    fail = []
+    for i, cap in enumerate(caps):
+        buf = unhexlify(cap)
+        try:
+            pdu.from_aper(buf)
+            val = pdu.get_val()
+            if verbose:
+                print(pdu.to_asn1())
+            pdu.set_val(val)
+            ret = pdu.to_aper()
+        except Exception as err:
+            fail.append('capture %i, %s: %r' % (i, cap, err))
+        else:
+            if ret != buf:
+                fail.append('capture %i, %s: re-encoded to %s'
+                            % (i, cap, hexlify(ret).decode()))
+    assert( not fail ), '\n'.join(fail)
+
+
+if __name__ == '__main__':
+    if len(sys.argv) > 1:
+        test_s1ap(sys.argv[1], verbose=True)
+    else:
+        test_s1ap(verbose=True)
