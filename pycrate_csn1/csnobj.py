@@ -578,6 +578,15 @@ class CSN1Bit(CSN1Obj):
         - dic : dictionnary for value representation
         - excl: None or list of excluded values, as bit strings
         - val : uint (type CSN1T_UINT) or bit string (type CSN1T_BSTR)
+    
+    option, to be set on the class itself (it applies to all CSN.1 objects):
+        - _SAFE_EXCL (default True): a value excluded in the CSN.1 definition
+            (exclude ...) is refused when decoding, raising
+            CSN1InvalidValueErr; setting CSN1Bit._SAFE_EXCL to False disables
+            this verification, as in pycrate up to 0.8.1.
+            E.g. TS 44.018 9.1.21a, Notification/FACCH, whose <NAS Type4 LV>
+            starts with <Length: bit (8) exclude 00000000>, for the bits
+            00000100 1 00000000 00 0: rejected (True), decoded (False)
     """
     
     _bit  = 1
@@ -585,9 +594,8 @@ class CSN1Bit(CSN1Obj):
     _dic  = None
     _excl = None
     
-    # a value excluded in the CSN.1 definition (exclude ...) is refused when 
-    # decoding, e.g. the 0 length of an empty type 4 IE value in <NAS Type4 LV>
-    # setting CSN1Bit._SAFE_EXCL to False disables this verification
+    # refuse a value excluded in the CSN.1 definition when decoding, see the
+    # class docstring
     _SAFE_EXCL = True
     
     def __init__(self, **kw):

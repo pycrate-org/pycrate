@@ -184,6 +184,28 @@ Attributes used at run-time:
 """
 
 class ASN1Obj(Element):
+    """Parent class of all ASN.1 objects, see ASN1Obj_docstring for their
+attributes
+
+Verification options are class attributes, to be set on the class itself, e.g.
+ASN1Obj._SAFE_BNDTAB = False: they apply to all ASN.1 objects, until they are
+set back. See also doc/asn1rt_options.md.
+
+    - _SAFE_INIT (default True): verify objects when initializing a module
+    - _SAFE_VAL (default True): verify a value when setting it
+    - _SAFE_BND (default True): verify a value against the constraints of its
+        type
+    - _SAFE_BNDTAB (default True): verify a value against its table
+        constraint, when setting it and when decoding it. This includes the
+        value that the row selected by a component relation constraint gives
+        to a fixed-type value field (X.682 10.6), unless the object set is
+        extensible; pycrate up to 0.8.1 and Erlang/OTP asn1 do not verify it.
+            C ::= CLASS { &id INTEGER UNIQUE, &number INTEGER }
+            E C ::= { { &id 7, &number 11 } }
+            Use ::= SEQUENCE { id C.&id ({E}), number C.&number ({E}{@.id}) }
+            BER (AUTOMATIC TAGS), {id 7, number 11}: 300680010781010b
+            300680010781010c: rejected (True), {id 7, number 12} (False)
+    """
     
     # this enables object verification during Python module initialization
     _SAFE_INIT   = True
@@ -192,6 +214,7 @@ class ASN1Obj(Element):
     # this enables object's constraints verification when using set_val()
     _SAFE_BND    = True
     # this enables object's table constraint verification when using set_val()
+    # and when decoding, see the class docstring
     _SAFE_BNDTAB = True
     
     #--------------------------------------------------------------------------#

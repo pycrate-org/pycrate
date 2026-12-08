@@ -294,6 +294,7 @@ class TestPycrate(unittest.TestCase):
         test_jer_bit_string_ext_size()
         test_jer_empty_bit_str()
         test_per_bit_str_frag()
+        test_codec_options()
         test_rrc3g()
         test_lteran()
         test_nrran()

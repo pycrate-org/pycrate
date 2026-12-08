@@ -4565,3 +4565,168 @@ def test_typeref_shared_module_name():
     assert( GLOBAL.MOD['TCAPMessages']['TCMessage'] is not TCMsg )
     assert( M.get_typeref() is M._tr is TCMsg )
     assert( M.get_typeref_list()[0] is TCMsg )
+
+
+# examples of doc/asn1rt_options.md and of the docstrings of ASN1CodecPER,
+# ASN1CodecBER and CSN1Bit, checked by test_codec_options()
+_CODEC_OPTIONS_MOD = '''Codec-Options DEFINITIONS AUTOMATIC TAGS ::= BEGIN
+Oct ::= SEQUENCE { f BOOLEAN, a OCTET STRING (SIZE(0..8)), b BOOLEAN }
+Ch ::= CHOICE { q [5] BOOLEAN, p [1] BOOLEAN }
+N10 ::= NumericString (FROM("0123456789")) (SIZE(3))
+Status ::= ENUMERATED { a, b, c }
+Root ::= SEQUENCE { key BOOLEAN, status Status DEFAULT b }
+Inner ::= SEQUENCE { a BOOLEAN, b BOOLEAN }
+Outer ::= SEQUENCE { x BIT STRING (CONTAINING Inner) }
+I ::= INTEGER
+P ::= PrintableString
+R ::= REAL
+N ::= NumericString
+C ::= CLASS { &id INTEGER UNIQUE, &number INTEGER }
+E C ::= { { &id 7, &number 11 } }
+Use ::= SEQUENCE { id C.&id ({E}), number C.&number ({E}{@.id}) }
+END'''
+
+# option, default, other PER settings, type, value, method, encoding with the
+# default, encoding with the option switched
+_CODEC_OPTIONS_PER = (
+    ('ALIGN_ZERO_LEN', True, {}, 'Oct', {'f': True, 'a': b'', 'b': True}, 'aper', '8080', '84'),
+    ('CHOICE_IDX_TEXTUAL', False, {}, 'Ch', ('p', True), 'uper', '40', 'c0'),
+    ('CHOICE_IDX_TEXTUAL', False, {}, 'Ch', ('p', True), 'aper', '40', 'c0'),
+    ('NUMSTR_FROM_LEGACY', False, {}, 'N10', '019', 'uper', '0190', '12a0'),
+    ('NUMSTR_FROM_LEGACY', False, {}, 'N10', '019', 'aper', '0190', '12a0'),
+    ('NUMSTR_FROM_LEGACY', False, {}, 'N10', '123', 'uper', '1230', '2340'),
+    ('ENC_DEF_SIMPLE', False, {'CANONICAL': False}, 'Root', {'key': True, 'status': 'b'}, 'uper', '40', 'd0'),
+    ('ENC_CONT_BSTR_PAD', False, {}, 'Outer', {'x': ('Inner', {'a': True, 'b': False})}, 'uper', '0280', '0880'),
+    )
+
+# option, type, encoding rejected by default, value decoded with the option disabled
+_CODEC_OPTIONS_BER = (
+    ('DEC_INT_STRICT', 'I', '02020000', 0),
+    ('DEC_STR_STRICT', 'P', '130140', '@'),
+    ('DEC_REAL_STRICT', 'R', '0903800000', (0, 2, 0)),
+    ('DEC_STR_FRAG_STRICT', 'N', '32081202303012023030', '0000'),
+    )
+
+# CSN1Bit._SAFE_EXCL: bits of a Notification/FACCH message (TS 44.018 9.1.21a)
+# with a <NAS Type4 LV> field of 0 value octet
+_CODEC_OPTIONS_CSN1 = '00000100 1 00000000 00 0'
+
+
+def test_codec_options():
+    import os
+    from pycrate_asn1rt.codecs import ASN1CodecPER, ASN1CodecBER
+    from pycrate_asn1rt.asnobj import ASN1Obj
+    from pycrate_core.charpy   import Charpy
+    from pycrate_csn1.csnobj   import CSN1Bit
+    from pycrate_csn1.utils    import CSN1InvalidValueErr
+    from pycrate_csn1dir.notification_facch import notification_facch
+    Mod = _compile_mod(_CODEC_OPTIONS_MOD)
+    shown = []
+    #
+    # PER options: the encoding depends on the setting, and is decoded back
+    # to the value with the same setting
+    for opt, default, other, tname, val, rule, enc_def, enc_alt in _CODEC_OPTIONS_PER:
+        assert( getattr(ASN1CodecPER, opt) is default )
+        Obj = getattr(Mod, tname)
+        saved = dict([(name, getattr(ASN1CodecPER, name)) for name in other])
+        try:
+            for name, setting in other.items():
+                setattr(ASN1CodecPER, name, setting)
+            for setting, enc in ((default, enc_def), (not default, enc_alt)):
+                setattr(ASN1CodecPER, opt, setting)
+                for ws in ('', '_ws'):
+                    Obj.set_val(val)
+                    assert( getattr(Obj, 'to_' + rule + ws)() == unhexlify(enc) )
+                    getattr(Obj, 'from_' + rule + ws)(unhexlify(enc))
+                    assert( Obj.get_val() == val )
+                shown.append(enc)
+        finally:
+            setattr(ASN1CodecPER, opt, default)
+            for name, setting in saved.items():
+                setattr(ASN1CodecPER, name, setting)
+    # a decoder cannot tell which setting was used by the encoder
+    ASN1CodecPER.CHOICE_IDX_TEXTUAL = True
+    try:
+        Mod.Ch.from_uper(unhexlify('40'))
+        assert( Mod.Ch.get_val() == ('q', True) )
+    finally:
+        ASN1CodecPER.CHOICE_IDX_TEXTUAL = False
+    ASN1CodecPER.ALIGN_ZERO_LEN = False
+    try:
+        Mod.Oct.from_aper(unhexlify('8080'))
+        assert( Mod.Oct.get_val() == {'f': True, 'a': b'', 'b': False} )
+    finally:
+        ASN1CodecPER.ALIGN_ZERO_LEN = True
+    # "123" with NUMSTR_FROM_LEGACY enabled
+    Mod.N10.from_uper(unhexlify('2340'))
+    assert( Mod.N10.get_val() == '234' )
+    shown.extend(('1230', '2340'))
+    #
+    # BER options: the encoding is rejected by default
+    for opt, tname, enc, val in _CODEC_OPTIONS_BER:
+        assert( getattr(ASN1CodecBER, opt) is True )
+        Obj = getattr(Mod, tname)
+        _ber_dec_err(Obj, enc)
+        setattr(ASN1CodecBER, opt, False)
+        try:
+            assert( _ber_dec(Obj, enc) == val )
+        finally:
+            setattr(ASN1CodecBER, opt, True)
+        shown.append(enc)
+    #
+    # ASN1Obj._SAFE_BNDTAB: value differing from the one of the row selected
+    # in an object set which is not extensible
+    assert( ASN1Obj._SAFE_BNDTAB is True )
+    for meth in ('from_ber', 'from_ber_ws'):
+        try:
+            getattr(Mod.Use, meth)(unhexlify('300680010781010c'))
+        except ASN1ObjErr:
+            pass
+        else:
+            assert()
+    ASN1Obj._SAFE_BNDTAB = False
+    try:
+        assert( _ber_dec(Mod.Use, '300680010781010c') == {'id': 7, 'number': 12} )
+    finally:
+        ASN1Obj._SAFE_BNDTAB = True
+    assert( _ber_dec(Mod.Use, '300680010781010b') == {'id': 7, 'number': 11} )
+    shown.extend(('300680010781010c', '300680010781010b'))
+    #
+    # CSN1Bit._SAFE_EXCL
+    assert( CSN1Bit._SAFE_EXCL is True )
+    bits = _CODEC_OPTIONS_CSN1.replace(' ', '')
+    char = Charpy()
+    char.set_uint(int(bits, 2), len(bits))
+    Msg = notification_facch.clone()
+    try:
+        Msg.from_bytes(char)
+    except CSN1InvalidValueErr:
+        pass
+    else:
+        assert()
+    CSN1Bit._SAFE_EXCL = False
+    try:
+        char = Charpy()
+        char.set_uint(int(bits, 2), len(bits))
+        Msg = notification_facch.clone()
+        Msg.from_bytes(char)
+    finally:
+        CSN1Bit._SAFE_EXCL = True
+    assert( Msg.bin() == bits )
+    shown.append(_CODEC_OPTIONS_CSN1)
+    #
+    # every option and encoding above is given in the documentation
+    path = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))),
+                        'doc', 'asn1rt_options.md')
+    docs = [(ASN1CodecPER.__doc__ or '') + (ASN1CodecBER.__doc__ or '') + \
+            (ASN1Obj.__doc__ or '') + (CSN1Bit.__doc__ or '')]
+    if os.path.exists(path):
+        with open(path, encoding='utf-8') as fd:
+            docs.append(fd.read())
+    names = [ent[0] for ent in _CODEC_OPTIONS_PER + _CODEC_OPTIONS_BER] + ['_SAFE_BNDTAB', '_SAFE_EXCL']
+    for doc in docs:
+        for text in names + shown:
+            assert( text in doc ), text
+        # the ASN.1 types of the examples are those compiled here
+        for line in _CODEC_OPTIONS_MOD.split('\n')[1:-1]:
+            assert( line in doc ), line
