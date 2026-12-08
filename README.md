@@ -287,6 +287,8 @@ pycrate_asn1rt
 
 This subdirectory contains the ASN.1 runtime, that is loaded and used by the ASN.1 modules compiled with the compiler in *pycrate_asn1c*.
 It supports the PER encoding rules (aligned and not, canonical also), and the BER, CER, DER, OER and JER encoding rules.
+The options of the codecs (e.g. to reproduce the PER encoding of other implementations, or to accept BER encodings
+which are not strictly valid) are described in [doc/asn1rt_options.md](doc/asn1rt_options.md).
 
 
 pycrate_csn1
@@ -294,6 +296,7 @@ pycrate_csn1
 
 This subdirectory contains a CSN.1 to Python translater in the file *trans.py*,
 and a CSN.1 runtime in the file *csnobj.py*, in order to encode and decode CSN.1 structures translated to Python objects.
+Its option is described in [doc/asn1rt_options.md](doc/asn1rt_options.md), too.
 
 
 pycrate_csn1dir

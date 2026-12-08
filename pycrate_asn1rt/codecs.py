@@ -45,52 +45,110 @@ class ASN1CodecASN(ASN1Codec):
 
 
 class ASN1CodecPER(ASN1Codec):
+    """PER codec (ITU-T X.691), aligned and unaligned variants
+
+Options are class attributes, to be set on the class itself, e.g.
+ASN1CodecPER.ALIGN_ZERO_LEN = False: they apply to all ASN.1 objects, until
+they are set back. See also doc/asn1rt_options.md.
+
+The clause numbers are those of the 2008 and later editions of X.691. The
+ASN.1 types of the examples are defined in a module with AUTOMATIC TAGS.
+
+Options changing the encoding produced and the encoding expected: a decoder
+cannot tell which setting was used by the encoder, both peers must hence
+agree on it.
+
+    - ALIGN_ZERO_LEN (default True), APER only:
+        when a length determinant encodes a zero length, the padding to an
+        octet boundary is still added, as if the empty contents was
+        octet-aligned. This is what asn1c, Erlang/OTP asn1 and pycrate up to
+        0.8.1 do. When disabled, there is no such padding, as X.691 11.9.3.3
+        reads ('If "n" is zero there shall be no further addition to the
+        field-list'), which is not interoperable with these implementations.
+            Oct ::= SEQUENCE { f BOOLEAN, a OCTET STRING (SIZE(0..8)), b BOOLEAN }
+            {f TRUE, a ''H, b TRUE}, APER: 8080 (True), 84 (False)
+    
+    - CHOICE_IDX_TEXTUAL (default False):
+        the index of a root alternative of a CHOICE follows the canonical
+        order of the tags of the alternatives (X.691 23.2: "taking the
+        alternatives in the canonical order specified in Rec. ITU-T X.680 |
+        ISO/IEC 8824-1, 8.6"), as asn1c does. When enabled, it follows their
+        textual order, as Erlang/OTP asn1 and pycrate up to 0.8.1 do. This
+        only matters for a CHOICE whose root alternatives are not defined in
+        the order of their tags, and has no effect on SET components.
+            Ch ::= CHOICE { q [5] BOOLEAN, p [1] BOOLEAN }
+            p: TRUE, UPER and APER: 40 (False), c0 (True)
+    
+    - NUMSTR_FROM_LEGACY (default False):
+        the characters of a NumericString with a permitted alphabet (FROM)
+        are encoded with their index in this alphabet (X.691 30.5.4 b): "The
+        first is assigned the value zero and the next in canonical order is
+        assigned a value that is one greater than the value assigned to the
+        previous character", and its NOTE: "Item a) above can never apply to
+        a constrained or unconstrained NumericString character, which always
+        encodes into four bits or less using b)"), as Erlang/OTP asn1 does.
+        When enabled, characters encoded in 4 bits (alphabet of 9 to 16
+        characters, and of 5 to 8 characters in APER) take the values they
+        have in the unconstrained type instead (space: 0, "0" to "9": 1 to
+        10), as asn1c and pycrate up to 0.8.1 do.
+            N10 ::= NumericString (FROM("0123456789")) (SIZE(3))
+            "019", UPER and APER: 0190 (False), 12a0 (True)
+            "123", UPER and APER: 1230 (False), 2340 (True)
+
+Options changing the encoding produced only, both forms being decoded:
+
+    - ENC_DEF_SIMPLE (default False), only when CANONICAL is disabled:
+        with BASIC-PER, a component of a simple type equal to its DEFAULT
+        value is not encoded (X.691 19.5: "encodings of components marked
+        DEFAULT shall always be absent if the value to be encoded is the
+        default value of a simple type"). When enabled, it is encoded, as
+        pycrate up to 0.8.1 does when CANONICAL is disabled.
+            Status ::= ENUMERATED { a, b, c }
+            Root ::= SEQUENCE { key BOOLEAN, status Status DEFAULT b }
+            {key TRUE, status b}, UPER, CANONICAL disabled: 40 (False), d0 (True)
+    
+    - ENC_CONT_BSTR_PAD (default False), UPER only:
+        the encoding of a value contained in a BIT STRING (CONTAINING) is not
+        padded to an octet boundary (X.691 11.1.3.2: "No padding bits shall
+        be appended"). When enabled, it is padded as a top-level encoding
+        (X.691 11.1.3.1), as Erlang/OTP asn1 and pycrate up to 0.8.1 do.
+            Inner ::= SEQUENCE { a BOOLEAN, b BOOLEAN }
+            Outer ::= SEQUENCE { x BIT STRING (CONTAINING Inner) }
+            {x {a TRUE, b FALSE}}, UPER: 0280 (False), 0880 (True)
+
+Other options:
+
+    - ALIGNED (default False): aligned (APER) or unaligned (UPER) variant,
+        set by the to_aper() / to_uper() / from_aper() / from_uper() methods
+    - CANONICAL (default True): CANONICAL-PER, DEFAULT values are not encoded
+    - GET_DEFVAL (default True): return DEFAULT values absent from the encoding
+    - DEC_MAXL (default 1M): maximum length of a fragmented value to decode
+    """
     
     ALIGNED = False # True: aligned PER (APER), False: unaligned PER (UPER)
     
-    # with APER, when a length determinant encodes a zero length, the padding
-    # to an octet boundary is still added when encoding, and expected when
-    # decoding, as if the (empty) content was octet-aligned: this is what
-    # asn1c, Erlang/OTP asn1 and the former versions of pycrate do;
-    # read literally, X.691 11.9.3.3 has no such padding (if "n" is zero there
-    # shall be no further addition to the field-list): disabling this follows
-    # it, and is not interoperable with the implementations above
+    # pad after a length determinant encoding a zero length (APER), see the
+    # class docstring
     ALIGN_ZERO_LEN = True
     
-    # the index of a CHOICE root alternative follows the canonical order of
-    # the alternatives' tags (X.691 23.2: "taking the alternatives in the
-    # canonical order specified in Rec. ITU-T X.680 | ISO/IEC 8824-1, 8.6");
-    # enabling this uses their textual (definition) order instead, as
-    # Erlang/OTP asn1 and the former versions of pycrate do: both differ only
-    # for a CHOICE whose root alternatives are not defined in tag order
+    # index CHOICE root alternatives in their textual order instead of the
+    # canonical order of their tags, see the class docstring
     CHOICE_IDX_TEXTUAL = False
     
-    # the characters of a NumericString with a permitted alphabet (FROM) are
-    # encoded with their index in this alphabet (X.691 30.5.4 b): "The first
-    # is assigned the value zero and the next in canonical order is assigned a
-    # value that is one greater", and its NOTE: a NumericString "always
-    # encodes into four bits or less using b)"), as Erlang/OTP asn1 does;
-    # enabling this encodes them, when they take 4 bits, with the values of
-    # the unconstrained NumericString instead (space: 0, "0" to "9": 1 to 10),
-    # as asn1c and the former versions of pycrate do
+    # encode the characters of a NumericString with a permitted alphabet with
+    # their values in the unconstrained type, see the class docstring
     NUMSTR_FROM_LEGACY = False
     
     # canonicity is used to decide wether to encode default values or not in 
     # constructed object
     CANONICAL = True
     
-    # with BASIC-PER (CANONICAL disabled), a component of a simple type equal
-    # to its DEFAULT value is not encoded either (X.691 19.5), only composite
-    # types being encoded at the sender's option;
-    # this enables encoding such simple type components anyway, e.g. to
-    # reproduce encodings from some equipments
+    # with BASIC-PER (CANONICAL disabled), encode a component of a simple type
+    # equal to its DEFAULT value anyway, see the class docstring
     ENC_DEF_SIMPLE = False
     
-    # with UPER, the encoding of a value contained in a BIT STRING is not
-    # padded to an octet boundary, and an empty one is a single 0 bit
-    # (X.691 11.1.3.2);
-    # this enables padding it to an octet boundary anyway, as a top-level
-    # encoding (X.691 11.1.3.1), e.g. to reproduce encodings from some equipments
+    # with UPER, pad the encoding of a value contained in a BIT STRING to an
+    # octet boundary anyway, see the class docstring
     ENC_CONT_BSTR_PAD = False
     
     # this is used to return default values, even when absent from the transfer syntax
@@ -1106,6 +1164,60 @@ class ASN1CodecPER(ASN1Codec):
 
 
 class ASN1CodecBER(ASN1Codec):
+    """BER, CER and DER codec (ITU-T X.690)
+
+Options are class attributes, to be set on the class itself, e.g.
+ASN1CodecBER.DEC_INT_STRICT = False: they apply to all ASN.1 objects, until
+they are set back. See also doc/asn1rt_options.md.
+
+Options of the decoder: each makes it reject (default, True) or accept (False)
+encodings forbidden by X.690, that pycrate up to 0.8.1 and Erlang/OTP asn1
+accept. They have no effect on the encoder.
+
+    - DEC_INT_STRICT (default True):
+        reject an INTEGER or ENUMERATED value whose contents octets are not
+        minimal, i.e. start with 9 bits all 0 or all 1 (X.690 8.3.2).
+        Disabling it accepts e.g. fixed-width integers.
+            I ::= INTEGER
+            02020000: rejected (True), 0 (False)
+    
+    - DEC_STR_STRICT (default True):
+        reject a NumericString, PrintableString, VisibleString, IA5String,
+        UTCTime or GeneralizedTime value with a character out of the
+        character set of its type (X.680 clause 41). Disabling it accepts
+        e.g. PrintableString values with * @ _ or & found in X.509
+        certificates.
+            P ::= PrintableString
+            130140: rejected (True), "@" (False)
+    
+    - DEC_REAL_STRICT (default True):
+        reject REAL contents octets that are complete but forbidden: a
+        special value followed by further octets (X.690 8.5.9), a binary
+        encoding with a zero mantissa (X.690 8.5.2) or with an exponent in
+        the long form starting with 9 bits all 0 or all 1 (X.690 8.5.7.4 d).
+        This applies to PER and OER too, which hold the same contents octets.
+            R ::= REAL
+            0903800000: rejected (True), (0, 2, 0) (False)
+    
+    - DEC_STR_FRAG_STRICT (default True):
+        reject a constructed restricted character string with segments that
+        are not OCTET STRING ones (X.690 8.23.3 to 8.23.5). Disabling it also accepts
+        segments with the tag of the character string type, as emitted by
+        pycrate up to 0.8.1 for strings fragmented with ENC_OSTR_FRAG or in
+        CER.
+            N ::= NumericString
+            32081202303012023030: rejected (True), "0000" (False)
+
+Other options of the decoder:
+
+    - DEC_MAXT, DEC_MAXL (default 32): maximum number of bytes of a tag and of
+        a length
+    - DEC_REALNULL (default (0, 2, 0)): value of a REAL without contents octets
+
+Options of the encoder, see the comments in the source: ENC_LLONG, ENC_LUNDEF,
+ENC_BOOLTRUE, ENC_REALNR and ENC_REALNR*, ENC_OID_LEXT, ENC_TAG_LEXT,
+ENC_BSTR_FRAG, ENC_OSTR_FRAG, ENC_TIME_CANON, ENC_DEF_CANON, ENC_CANON.
+    """
     
     # maximum number of bytes the decoder accepts for a tag integral value
     DEC_MAXT = 32
@@ -1114,10 +1226,7 @@ class ASN1CodecBER(ASN1Codec):
     DEC_MAXL = 32
     
     # make the decoder reject an INTEGER or ENUMERATED value whose contents
-    # octets are not minimal, i.e. start with 9 bits all 0 or all 1
-    # (X.690 8.3.2)
-    # DEC_INT_STRICT = False makes the decoder accept them, as some equipments
-    # emit fixed-width integers
+    # octets are not minimal (X.690 8.3.2), see the class docstring
     DEC_INT_STRICT = True
     
     # force the encoder to use the long format of the length if ENC_LLONG > 0
@@ -1140,12 +1249,7 @@ class ASN1CodecBER(ASN1Codec):
     DEC_REALNULL = (0, 2, 0)
     
     # make the decoder reject REAL contents octets that are complete but
-    # forbidden: a special value followed by further octets (X.690 8.5.9),
-    # a binary encoding with a zero mantissa (X.690 8.5.2), or with an
-    # exponent in the long form starting with 9 bits all 0 or all 1
-    # (X.690 8.5.7.4 d)
-    # DEC_REAL_STRICT = False makes the decoder accept them
-    # This applies to PER and OER too, which hold the same contents octets.
+    # forbidden (X.690 8.5), in PER and OER too, see the class docstring
     DEC_REAL_STRICT = True
     
     # force the encoder to a given Number Representation for REAL base 10 encoding
@@ -1177,21 +1281,17 @@ class ASN1CodecBER(ASN1Codec):
     ENC_BSTR_FRAG = 0
     ENC_OSTR_FRAG = 0
     
-    # make the decoder reject a NumericString, PrintableString, VisibleString,
-    # IA5String, UTCTime or GeneralizedTime value with a character out of the
-    # character set of its type (X.680 clause 41)
-    # DEC_STR_STRICT = False makes the decoder accept it, e.g. for
-    # PrintableString values with * @ _ or & found in X.509 certificates
+    # make the decoder reject a restricted character string or time value
+    # with a character out of the character set of its type (X.680 clause 41),
+    # see the class docstring
     DEC_STR_STRICT = True
     
     # force the encoder to produce canonical time representation
     ENC_TIME_CANON = False
     
     # make the decoder reject a constructed restricted character string with
-    # segments that are not OCTET STRING ones (X.690 8.23.3 to 8.23.5)
-    # DEC_STR_FRAG_STRICT = False makes the decoder also accept segments with
-    # the tag of the character string type, as emitted by pycrate up to 0.8.1
-    # for strings fragmented with ENC_OSTR_FRAG or in CER
+    # segments that are not OCTET STRING ones (X.690 8.23.3 to 8.23.5), see
+    # the class docstring
     DEC_STR_FRAG_STRICT = True
     
     # force the encoder not to encode DEFAULT values within SEQUENCE / SET
