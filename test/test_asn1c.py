@@ -1101,3 +1101,26 @@ c1 CONCRETE ::= { &item k1 }
 END''' % (frm, frm))
             self.assertEqual(GLOBAL.MOD['M']['CONCRETE']._cont['item']._mode, 'VALUE')
             self.assertEqual(dict(GLOBAL.MOD['M']['c1']._val['item']), {'id': 5})
+
+    def test_tag_mode_forward_refs_and_dummies(self):
+        # issues 98, 178: X.680 31.2.7 and 25.10 NOTE 1, an automatic tag is
+        # implicit on a tagged CHOICE and explicit on an untagged one, whether
+        # the CHOICE is defined before or after its use, or through another
+        # reference ; it is explicit on a DummyReference, whatever its name
+        m = _gen('''M DEFINITIONS AUTOMATIC TAGS ::= BEGIN
+Q ::= SEQUENCE { t OCTET STRING, r R }
+R ::= [65] CHOICE { ok SEQUENCE { dummy INTEGER }, err INTEGER }
+Q2 ::= SEQUENCE { t OCTET STRING, r R2 }
+R2 ::= R3
+R3 ::= CHOICE { ok SEQUENCE { dummy INTEGER }, err INTEGER }
+Box{D} ::= SEQUENCE { v D }
+T ::= Box{INTEGER}
+Box2{Dd} ::= SEQUENCE { v Dd }
+T2 ::= Box2{INTEGER}
+END''').M
+        val = {'t': b'\x01', 'r': ('err', 1)}
+        # r is [1], replacing [65] which is explicit as it tags a CHOICE
+        self.assertEqual(m.Q.to_ber(val), bytes.fromhex('3008800101a103810101'))
+        self.assertEqual(m.Q2.to_ber(val), bytes.fromhex('3008800101a103810101'))
+        for T in (m.T, m.T2):
+            self.assertEqual(T.to_ber({'v': 1}), bytes.fromhex('3005a003020101'))
