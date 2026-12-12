@@ -36,6 +36,9 @@ from .setobj  import *
 from .codecs  import *
 from .codecs  import _with_json
 
+# sentinel for getattr(), as a BER encoding option can be set to None
+_NOATTR = object()
+
 
 ASN1Obj_docstring = """
 Common object attributes:
@@ -1608,16 +1611,20 @@ class ASN1Obj(Element):
         'TIME_CANON',
         )
     
+    # names of the ASN1CodecBER global and object local attributes for each
+    # BER encoding option, built once as the lookup is done for every object
+    _BER_ENC_ATTRS = tuple(('ENC_%s' % arg, '_BER_ENC_%s' % arg) for arg in _BER_ENC_ARGS)
+    
     def __to_ber_codec_set(self):
         ber_enc_args = {}
-        for arg in self._BER_ENC_ARGS:
-            attr_g, attr_l = 'ENC_%s' % arg, '_BER_ENC_%s' % arg
-            if hasattr(self, attr_l):
+        for attr_g, attr_l in self._BER_ENC_ATTRS:
+            val = getattr(self, attr_l, _NOATTR)
+            if val is not _NOATTR:
                 # save the global attribute for restoration
                 # after object has been encoded
                 ber_enc_args[attr_g] = getattr(ASN1CodecBER, attr_g)
                 # set the global attribute to the object's local value
-                setattr(ASN1CodecBER, attr_g, getattr(self, attr_l))
+                setattr(ASN1CodecBER, attr_g, val)
         return ber_enc_args
     
     def __to_ber_codec_unset(self, ber_enc_args):
