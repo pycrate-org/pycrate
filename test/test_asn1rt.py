@@ -2187,6 +2187,42 @@ def test_rt_base():
     _test_rt_base()
 
 
+def test_rt_recursive():
+    # recursive types
+    sys.path.insert(0, '')
+    from test import test_asn1rt_rec_mod
+    Mod = GLOBAL.MOD['Test-Asn1rt-Rec']
+    #
+    # an open type following the recursion, constrained by a table with the
+    # value of a component preceding the recursion: the component holding this
+    # value is shared by all levels, and is set by the inner ones meanwhile
+    TList = Mod['TList']
+    for val, encs, jer in (
+        ({'id': 1, 'next': {'id': 2, 'val': ('BOOLEAN', True)}, 'val': ('INTEGER', 5)}, {
+          'uper': '808080408060004140',
+          'aper': '80010100010201800105',
+          'ber' : '3012800101a108800102a2030101ffa203020105',
+          'der' : '3012800101a108800102a2030101ffa203020105',
+          'oer' : '80010100010201ff0105'},
+          '{"id": 1, "next": {"id": 2, "val": true}, "val": 5}'),
+        ({'id': 2, 'next': {'id': 1, 'next': {'id': 2, 'val': ('BOOLEAN', False)},
+                            'val': ('INTEGER', 200)}, 'val': ('BOOLEAN', True)}, {
+          'uper': '80814040402040200039003000',
+          'aper': '800102800101000102010001c80180',
+          'ber' : '301d800102a113800101a108800102a203010100a204020200c8a2030101ff',
+          'der' : '301d800102a113800101a108800102a203010100a204020200c8a2030101ff',
+          'oer' : '800102800101000102010001c801ff'},
+          '{"id": 2, "next": {"id": 1, "next": {"id": 2, "val": false}, "val": 200}, "val": true}'),
+        ):
+        for dec, buf in encs.items():
+            for sfx in ('', '_ws'):
+                getattr(TList, 'from_' + dec + sfx)(unhexlify(buf))
+                assert( TList._val == val )
+        if _with_json:
+            TList.from_jer(jer)
+            assert( TList._val == val )
+
+
 pkts_rrc3g = tuple(map(unhexlify, (
     # PagingType1 (PCCH)
     '4455c803999055c601b95855aa06b09e',

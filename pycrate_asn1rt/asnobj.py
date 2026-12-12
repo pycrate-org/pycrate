@@ -900,13 +900,23 @@ class ASN1Obj(Element):
     
     def _get_val_by_path(self, path):
         # this is used for solving table constraint lookups
-        obj = self
+        #
+        # the value of a component is taken from the one of its enclosing
+        # object when available, as with a recursive type, the component
+        # object can hold the value of another level meanwhile; constructed
+        # objects being decoded hold their value decoded so far
+        obj, val = self, self._val
         for p in path:
             if p == '..':
                 obj = obj._parent
+                val = obj._val
             else:
+                if isinstance(val, dict) and p in val:
+                    val = val[p]
+                else:
+                    val = obj._cont[p]._val
                 obj = obj._cont[p]
-        return obj._val
+        return val
     
     def get_root(self):
         """

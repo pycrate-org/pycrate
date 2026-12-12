@@ -831,6 +831,7 @@ class _CONSTRUCT(ASN1Obj):
                 # component present in the encoding
                 _par = Comp._parent
                 Comp._parent = self
+                self._val = val # value decoded so far, for table constraint lookups
                 Comp._from_per_ws(char)
                 GEN.append(Comp._struct)
                 val[ident] = Comp._val
@@ -887,6 +888,7 @@ class _CONSTRUCT(ASN1Obj):
                             Comp = self._cont[ext]
                             _par = Comp._parent
                             Comp._parent = self
+                            self._val = val # value decoded so far, for table constraint lookups
                             ext_val, _gen = ASN1CodecPER.decode_unconst_open_ws(char, wrapped=Comp)
                             Comp._parent = _par
                             val[ext] = ext_val
@@ -937,6 +939,7 @@ class _CONSTRUCT(ASN1Obj):
                 # component present in the encoding
                 _par = Comp._parent
                 Comp._parent = self
+                self._val = val # value decoded so far, for table constraint lookups
                 Comp._from_per(char)
                 val[ident] = Comp._val
                 Comp._parent = _par
@@ -981,6 +984,7 @@ class _CONSTRUCT(ASN1Obj):
                             Comp = self._cont[ext]
                             _par = Comp._parent
                             Comp._parent = self
+                            self._val = val # value decoded so far, for table constraint lookups
                             val[ext] = ASN1CodecPER.decode_unconst_open(char, wrapped=Comp)
                             Comp._parent = _par
                     else:
@@ -1272,6 +1276,7 @@ class _CONSTRUCT(ASN1Obj):
                 if ident in val:
                     _par = Comp._parent
                     Comp._parent = self
+                    self._val = sval # value decoded so far, for table constraint lookups
                     Comp._from_jval( val[ident] )
                     Comp._parent = _par
                     sval[ident] = Comp._val
@@ -1604,6 +1609,7 @@ class _CONSTRUCT(ASN1Obj):
                 # component present in the encoding
                 _par = Comp._parent
                 Comp._parent = self
+                self._val = val # value decoded so far, for table constraint lookups
                 Comp._from_oer(char)
                 val[ident] = Comp._val
                 Comp._parent = _par
@@ -1641,6 +1647,7 @@ class _CONSTRUCT(ASN1Obj):
                             Comp = self._cont[ext]
                             _par = Comp._parent
                             Comp._parent = self
+                            self._val = val # value decoded so far, for table constraint lookups
                             Comp.from_oer(ASN1CodecOER.decode_open_type(char))
                             val[ext] = Comp._val
                             Comp._parent = _par
@@ -1695,6 +1702,7 @@ class _CONSTRUCT(ASN1Obj):
                 # component present in the encoding
                 _par = Comp._parent
                 Comp._parent = self
+                self._val = val # value decoded so far, for table constraint lookups
                 Comp._from_oer_ws(char)
                 val[ident] = Comp._val
                 GEN.append(Comp._struct)
@@ -1740,6 +1748,7 @@ class _CONSTRUCT(ASN1Obj):
                             Comp = self._cont[ext]
                             _par = Comp._parent
                             Comp._parent = self
+                            self._val = val # value decoded so far, for table constraint lookups
                             val_bytes, _struct = ASN1CodecOER.decode_open_type_ws(char)
                             Comp.from_oer(val_bytes)
                             val[ext] = Comp._val
@@ -1962,6 +1971,7 @@ Specific attributes:
                 # 3) decode the current component
                 _par = Comp._parent
                 Comp._parent = self
+                self._val = sval # value decoded so far, for table constraint lookups
                 Comp._from_ber_ws(char, [tlv[ind]])
                 Comp._parent = _par
                 sval[Comp._name] = Comp._val
@@ -2070,6 +2080,7 @@ Specific attributes:
                 # 3) decode the current component
                 _par = Comp._parent
                 Comp._parent = self
+                self._val = sval # value decoded so far, for table constraint lookups
                 Comp._from_ber(char, [tlv[ind]])
                 Comp._parent = _par
                 sval[Comp._name] = Comp._val
@@ -2341,6 +2352,7 @@ Specific attributes:
                     Comp = self._cont[path]
                     _par = Comp._parent
                     Comp._parent = self
+                    self._val = sval # value decoded so far, for table constraint lookups
                     # decode it
                     Comp._from_ber_ws(char, [comp_tlv])
                     # restore parent and set value
@@ -2424,6 +2436,7 @@ Specific attributes:
                     Comp = self._cont[path]
                     _par = Comp._parent
                     Comp._parent = self
+                    self._val = sval # value decoded so far, for table constraint lookups
                     # decode it
                     Comp._from_ber(char, [comp_tlv])
                     # restore parent and set value
