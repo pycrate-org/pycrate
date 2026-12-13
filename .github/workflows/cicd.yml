@@ -73,19 +73,20 @@ jobs:
     # a push to the master branch of pycrate would be compared with itself
     if: ${{ github.event_name != 'push' || github.repository != 'pycrate-org/pycrate' || github.ref != 'refs/heads/master' }}
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 45
     env:
       # base of the runs which are not pull requests
       UPSTREAM: 'https://github.com/pycrate-org/pycrate.git'
       # the benchmarks run only when these differ from the base
       PERF_PATHS: 'pycrate_asn1rt pycrate_core test/bench_asn1rt.py'
-      # rounds of interleaved base / head runs, the fastest of each case is kept
-      ROUNDS: 3
-      # measurements per case and duration of each, in seconds: short ones keep
-      # the job within about 10 minutes, the per codec means staying within 2%
-      # between runs of the same code
-      REPEAT: 3
-      TIME: '0.01'
+      # rounds of base and head runs, in alternate order so that neither side
+      # always runs after the other (an even number keeps it balanced); the
+      # fastest of each case is kept
+      ROUNDS: 2
+      # measurements per case and duration of each, in seconds, long enough for
+      # the shared runners, the job taking about 15 to 20 minutes
+      REPEAT: 5
+      TIME: '0.02'
       # the job fails when the geometric mean of the speedups of the head against
       # the base (base time / head time) is below these, overall or for a single
       # codec: 0.91x is about 10% slower, 0.87x about 15% slower
@@ -137,10 +138,14 @@ jobs:
         run: |
           mkdir -p bench
           for i in $(seq "$ROUNDS"); do
-            python test/bench_asn1rt.py --root "$RUNNER_TEMP/base" --time "$TIME" --repeat "$REPEAT" \
-              -o "bench/base-$i.json" > "bench/base-$i.log"
-            python test/bench_asn1rt.py --root . --time "$TIME" --repeat "$REPEAT" \
-              -o "bench/head-$i.json" > "bench/head-$i.log"
+            # base first in odd rounds, head first in even ones
+            if [ $((i % 2)) -eq 1 ]; then ORDER='base head'; else ORDER='head base'; fi
+            for side in $ORDER; do
+              if [ "$side" = base ]; then ROOT="$RUNNER_TEMP/base"; else ROOT=.; fi
+              echo "round $i: $side"
+              python test/bench_asn1rt.py --root "$ROOT" --time "$TIME" --repeat "$REPEAT" \
+                -o "bench/$side-$i.json" > "bench/$side-$i.log"
+            done
           done
       - name: compare
         if: ${{ steps.changes.outputs.run == 'true' }}
