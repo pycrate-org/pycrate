@@ -36,6 +36,9 @@ from .setobj  import *
 from .codecs  import *
 from .codecs  import _with_json
 
+# sentinel for getattr(), as a BER encoding option can be set to None
+_NOATTR = object()
+
 
 ASN1Obj_docstring = """
 Common object attributes:
@@ -251,6 +254,9 @@ class ASN1Obj(Element):
                   .format(self.fullname(), val)))
     
     def _safechk_val_real(self, val):
+        if val in ((1, None, None), (-1, None, None), (0, None, None), (0, None, -1)):
+            # special values: PLUS-INFINITY, MINUS-INFINITY, NOT-A-NUMBER, minus zero
+            return
         if not isinstance(val, tuple) or len(val) != 3 or \
         not isinstance(val[0], integer_types) or \
         val[1] not in (2, 10) or \
@@ -414,8 +420,12 @@ class ASN1Obj(Element):
     def fullname(self):
         name = [self._name]
         obj = self
-        while obj._parent is not None:
+        # the component of a recursive type can become its own parent while
+        # it is processed: stop at the first object met a second time
+        seen = {id(obj)}
+        while obj._parent is not None and id(obj._parent) not in seen:
             obj = obj._parent
+            seen.add(id(obj))
             name.append(obj._name)
         return '.'.join(reversed(name))
     
@@ -900,13 +910,23 @@ class ASN1Obj(Element):
     
     def _get_val_by_path(self, path):
         # this is used for solving table constraint lookups
-        obj = self
+        #
+        # the value of a component is taken from the one of its enclosing
+        # object when available, as with a recursive type, the component
+        # object can hold the value of another level meanwhile; constructed
+        # objects being decoded hold their value decoded so far
+        obj, val = self, self._val
         for p in path:
             if p == '..':
                 obj = obj._parent
+                val = obj._val
             else:
+                if isinstance(val, dict) and p in val:
+                    val = val[p]
+                else:
+                    val = obj._cont[p]._val
                 obj = obj._cont[p]
-        return obj._val
+        return val
     
     def get_root(self):
         """
@@ -1329,6 +1349,22 @@ class ASN1Obj(Element):
     # encoding / decoding methods
     #--------------------------------------------------------------------------#
     
+    def _encode_comp(self, Comp, val, enc, *args):
+        """encodes val with the component Comp, calling enc(*args), from within
+        the encoder of self
+        
+        With a recursive type, Comp can be self, or contain self: encoding the
+        component sets the value of the inner levels to self, hence the value
+        of self is given back afterwards. Comp has self as parent meanwhile,
+        for table constraint lookups.
+        """
+        _val, _par = self._val, Comp._parent
+        Comp._val, Comp._parent = val, self
+        try:
+            return enc(*args)
+        finally:
+            self._val, Comp._parent = _val, _par
+    
     ###
     # conversion between internal value and ASN.1 syntax
     ###
@@ -1575,16 +1611,20 @@ class ASN1Obj(Element):
         'TIME_CANON',
         )
     
+    # names of the ASN1CodecBER global and object local attributes for each
+    # BER encoding option, built once as the lookup is done for every object
+    _BER_ENC_ATTRS = tuple(('ENC_%s' % arg, '_BER_ENC_%s' % arg) for arg in _BER_ENC_ARGS)
+    
     def __to_ber_codec_set(self):
         ber_enc_args = {}
-        for arg in self._BER_ENC_ARGS:
-            attr_g, attr_l = 'ENC_%s' % arg, '_BER_ENC_%s' % arg
-            if hasattr(self, attr_l):
+        for attr_g, attr_l in self._BER_ENC_ATTRS:
+            val = getattr(self, attr_l, _NOATTR)
+            if val is not _NOATTR:
                 # save the global attribute for restoration
                 # after object has been encoded
                 ber_enc_args[attr_g] = getattr(ASN1CodecBER, attr_g)
                 # set the global attribute to the object's local value
-                setattr(ASN1CodecBER, attr_g, getattr(self, attr_l))
+                setattr(ASN1CodecBER, attr_g, val)
         return ber_enc_args
     
     def __to_ber_codec_unset(self, ber_enc_args):
