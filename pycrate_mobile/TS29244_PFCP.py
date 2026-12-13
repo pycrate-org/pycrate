@@ -58,6 +58,7 @@ __all__ = [
     'ERR_PFCP_BUF_INVALID',
     'ERR_PFCP_TYPE_NONEXIST',
     'parse_PFCP',
+    'parse_PFCP_bundle',
     ]
 
 
@@ -97,7 +98,7 @@ def strip_name(s):
     # change 3GPP starting str with TGPP
     s = re.sub('^3G', 'TG', s)
     # remove unneeded chars
-    s = re.sub('[\s\(\)\'-/]', '', s).strip()
+    s = re.sub(r'[\s\(\)\'-/]', '', s).strip()
     #
     #s = s.replace('Request', 'Req').replace('Response', 'Resp')
     return s
@@ -1901,9 +1902,9 @@ class DownlinkDataReport(PFCPIEs):
 # IE Type: 80
 class UsageReportSessionReportReq(PFCPIEs):
     MAND = (
-        PFCPIEType.DownlinkDataServiceInformation.value,
-        PFCPIEType.DLDataPacketsSize.value,
-        PFCPIEType.DataStatus.value
+        PFCPIEType.URRID.value,
+        PFCPIEType.URSEQN.value,
+        PFCPIEType.UsageReportTrigger.value
         )
     OPT  = (
         PFCPIEType.StartTime.value,
@@ -2632,14 +2633,30 @@ class DLBufferingDuration(_Timer):
 # this is an Uint, of the length indicated in the length prefix... life is such dangerous !
 class DLBufferingSuggestedPacketCount(Uint):
     
+    def __init__(self, *args, **kwargs):
+        Uint.__init__(self, *args, **kwargs)
+        if self._val is not None:
+            self.set_val(self._val)
+    
     # to get it properly working with pycrate_core, we need to set the bit length
     # when a value is set
     def set_val(self, val):
-        self._bl = val.bit_length()
+        self._bl = max(8, val.bit_length())
         if self._bl % 8:
             # need to increase the bl to the next multiple of 8 bits
             self._bl += 8 - (self._bl % 8)
         Uint.set_val(self, val)
+    
+    # when decoding, the value is encoded with the number of octets given by
+    # the IE length, or takes the whole buffer when decoded out of an IE
+    def _from_char(self, char):
+        if self.get_trans():
+            return
+        if self._blauto is not None:
+            self._bl = self._blauto()
+        else:
+            self._bl = char.len_bit()
+        Uint._from_char(self, char)
 
 
 #------------------------------------------------------------------------------#
@@ -3420,7 +3437,8 @@ class NodeReportType(Envelope):
 # IE Type: 103
 class RemoteGTPUPeer(Envelope):
     _GEN = (
-        Uint('spare', bl=4),
+        Uint('spare', bl=3),
+        Uint('RTS', bl=1),
         Uint('NI', bl=1),
         Uint('DI', bl=1),
         Uint('V4', bl=1),
@@ -3429,6 +3447,7 @@ class RemoteGTPUPeer(Envelope):
         IPAddr('IPv6Addr', bl=128),
         _LU16V('DestinationInterface'),
         _LU16V('NetworkInstance'),
+        Uint32('RecoveryTimestamp'),
         Buf('ext', val=b'', rep=REPR_HEX)
         )
     
@@ -3438,6 +3457,7 @@ class RemoteGTPUPeer(Envelope):
         self['IPv6Addr'].set_transauto(lambda: False if self['V6'].get_val() else True)
         self['DestinationInterface'].set_transauto(lambda: False if self['DI'].get_val() else True)
         self['NetworkInstance'].set_transauto(lambda: False if self['NI'].get_val() else True)
+        self['RecoveryTimestamp'].set_transauto(lambda: False if self['RTS'].get_val() else True)
 
 
 #------------------------------------------------------------------------------#
@@ -3744,7 +3764,7 @@ class _VLANTAG(Envelope):
         Uint('PCP', bl=1),
         Uint('CVID_MSB', bl=4),
         Uint('DEIFlag', bl=1),
-        Uint('PCPValue', bl=1),
+        Uint('PCPValue', bl=3),
         Uint8('CVID_LSB'),
         Buf('ext', val=b'', rep=REPR_HEX)
         )
@@ -5474,7 +5494,7 @@ class PFCPHdr(Envelope):
         Alt('MPSel', GEN={
             0 : Uint8('spare'),
             1 : Envelope('MP', GEN=(
-                    Uint('MsgPriority', bl=4, dic={0:'lowest priority', 15:'highest priority'}),
+                    Uint('MsgPriority', bl=4, dic={0:'highest priority', 15:'lowest priority'}),
                     Uint('spare', bl=4)
                     ))},
             sel=lambda self: self.get_env()['MP'].get_val()
@@ -6098,6 +6118,33 @@ def parse_PFCP(buf):
         else:
             return Msg, ERR_PFCP_MAND_IE_MISS
     else:
-        # TODO: support piggy-backed PFCP message (FO flag)
+        # bundled PFCP messages (FO flag) are returned by parse_PFCP_bundle()
         return Msg, 0
+
+
+def parse_PFCP_bundle(buf):
+    """parses the buffer `buf' for PFCP messages bundled one after the other
+    according to the FO (Follow On) flag of their header (TS 29.244, 6.5 and 7.2.2)
+    and returns a list of 2-tuples, one per message:
+    - PFCP message structure, or None if parsing failed
+    - parsing error code, 0 if parsing succeeded, > 0 otherwise
+    
+    parsing stops after the 1st message that cannot be parsed, or after the 1st
+    message with the FO flag unset
+    """
+    ret = []
+    while True:
+        if len(buf) < 8:
+            ret.append( (None, ERR_PFCP_BUF_TOO_SHORT) )
+            break
+        msg_len = 4 + int.from_bytes(buf[2:4], 'big')
+        if msg_len > len(buf):
+            ret.append( (None, ERR_PFCP_BUF_TOO_SHORT) )
+            break
+        Msg, err = parse_PFCP(buf[:msg_len])
+        ret.append( (Msg, err) )
+        if Msg is None or not buf[0] & 0x04:
+            break
+        buf = buf[msg_len:]
+    return ret
 

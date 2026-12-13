@@ -27,6 +27,6 @@
 -- from 11.2.10	Packet Paging Request
 < CN Domain Identity IE > ::= bit (2) ;
 
--- from TS 24.008, 10.5.5.6
-< CN Domain Specific DRX Cycle Length Coefficient IE > ::= bit (4) ;
+-- from TS 44.118, 9.3.16
+< CN Domain Specific DRX Cycle Length Coefficient IE > ::= bit (2) ;
 

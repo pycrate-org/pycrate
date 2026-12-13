@@ -152,7 +152,9 @@ def init_modules(*args, **kwargs):
                         ext = Obj._ext
                     for name, Comp in Obj._cont.items():
                         if name in ext:
-                            break
+                            # root components may also follow an extension end
+                            # marker (X.680 25.1)
+                            continue
                         if Comp._opt or Comp._def is not None:
                             Obj._root_opt.append(name)
                         else:
@@ -196,6 +198,10 @@ def init_modules(*args, **kwargs):
                         GSeq._root_mand = [i for i in idents if Obj._cont[i]._opt is False and \
                                                                 Obj._cont[i]._def is None]
                         GSeq._root_opt  = [i for i in idents if i not in GSeq._root_mand]
+                        if Obj.TYPE == TYPE_SET:
+                            # an extension addition group is encoded as a SEQUENCE
+                            # (X.691 19.9), keeping its components in textual order
+                            GSeq._root_canon = idents
                         # add a specific attribute
                         GSeq._gext = True
                         Obj._ext_group_obj[gid] = GSeq
@@ -224,6 +230,13 @@ def init_modules(*args, **kwargs):
             try:
                 # resolve cross-reference
                 Obj._tr = get_typeref(Obj, GLOB)
+                # parameterized objects are not initialized, but their own
+                # typeref is required to bind attributes through them
+                tr = Obj._tr
+                while tr is not None and tr._param and tr._typeref is not None \
+                and tr._tr is None:
+                    tr._tr = get_typeref(tr, GLOB)
+                    tr = tr._tr
             except:
                 pass
             else:
@@ -248,11 +261,24 @@ def init_modules(*args, **kwargs):
         elif Obj.TYPE == TYPE_CHOICE:
             # set an ASN1Dict of tags: objects for the content
             Obj._cont_tags = get_cont_tags_dict(Obj)
+            # PER indexes the root alternatives in the canonical order of
+            # their tags (X.691 23.2)
+            try:
+                Obj._root_canon = get_cont_tags_canon(Obj)
+            except Exception:
+                logger.warning('init_modules: %s, unable to order the root alternatives '\
+                               'by tag, PER encodes the CHOICE with their textual order'\
+                               % Obj.fullname())
+                Obj._root_canon = Obj._root
         elif Obj.TYPE == TYPE_SET:
             # set an ASN1Dict of tags: objects for the content
             Obj._cont_tags = get_cont_tags_dict(Obj)
             # add the canonical list of root components according to their tag
             Obj._root_canon = get_cont_tags_canon(Obj)
+            # PER and OER encode a SET as a SEQUENCE with its root components
+            # in canonical order, hence also the presence bitmap (X.691 21.1)
+            if Obj._root_opt:
+                Obj._root_opt = [i for i in Obj._root_canon if i in Obj._root_opt]
         #
         # additionally, we make safe checks on all generated objects
         if Obj._SAFE_INIT:
@@ -411,6 +437,22 @@ def get_cont_tags_dict(Obj):
     return tagd
 
 
+def get_choice_root_tag_min(Obj):
+    """
+    returns the smallest tag of the root alternatives of the CHOICE Obj
+    """
+    tags = []
+    for ident in Obj._root:
+        Comp = Obj._cont[ident]
+        if Comp._tagc:
+            tags.append(Comp._tagc[0])
+        elif Comp.TYPE == TYPE_CHOICE:
+            tags.append(get_choice_root_tag_min(Comp))
+        else:
+            assert()
+    return min(tags)
+
+
 def get_cont_tags_canon(Obj):
     """
     returns the list of components in the canonical order of their tags
@@ -421,9 +463,9 @@ def get_cont_tags_canon(Obj):
         if not Comp._tagc:
             # untagged component
             if Comp.TYPE == TYPE_CHOICE:
-                cho_tags = get_cont_tags_dict(Comp)
-                # use the "lowest" tag of the dict to order it
-                cho_tag = sorted(cho_tags.keys())[0]
+                # use the "lowest" tag of the root alternatives to order it
+                # (X.680 8.6)
+                cho_tag = get_choice_root_tag_min(Comp)
                 if cho_tag in tagcan:
                     assert()
                 tagcan[cho_tag] = ident
@@ -442,9 +484,13 @@ def get_cont_tags_canon(Obj):
 def bind_attrs(Obj, *attrs):
     attr = attrs[0]
     if getattr(Obj, attr) is None:
-        tr = Obj._tr if (Obj._tr is not None and not Obj._tr._param) else None
-        # look recursively into typeref
+        tr = Obj._tr
+        # look recursively into typeref, through parameterized objects
+        # which do not hold any attribute
         while tr is not None:
+            if tr._param:
+                tr = tr._tr
+                continue
             try:
                 v = getattr(tr, attr)
             except Exception as err:
@@ -461,7 +507,7 @@ def bind_attrs(Obj, *attrs):
                         setattr(Obj, a, getattr(tr, a))
                 tr = None
             else:
-                tr = tr._tr if (tr._tr is not None and not tr._tr._param) else None
+                tr = tr._tr
 
 
 def bind_all_attrs(Obj):
@@ -469,6 +515,7 @@ def bind_all_attrs(Obj):
     # _cont, _root, _ext, _root_mand, _root_opt, _ext_ident, _ext_group, cont_tags
     # _const_val, _const_sz, _const_tab, _const_tab_id, _const_tab_at, _const_cont, _const_alpha
     bind_attrs(Obj, '_const_val')
+    bind_attrs(Obj, '_const_val_excl')
     bind_attrs(Obj, '_const_tab', '_const_tab_id', '_const_tab_at')
     if Obj.TYPE == TYPE_INT:
         bind_attrs(Obj, '_cont', '_cont_rev')

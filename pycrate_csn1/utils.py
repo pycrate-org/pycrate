@@ -169,6 +169,8 @@ def bitstr_to_uint(bitstr):
     return int(bitstr, 2)
 
 def uint_to_bitstr(uint, bl):
+    if bl == 0 and uint == 0:
+        return ''
     bs = bin(uint)[2:]
     if len(bs) < bl:
         return (bl-len(bs)) * '0' + bs

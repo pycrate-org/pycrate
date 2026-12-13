@@ -48,7 +48,7 @@
 			< Secondary DL TSC Set : bit (1) >
 			< Secondary DL TSC Value : bit (3) > }
 	}
-	< spare bit > ** } ;			-- Extension information may be truncated between released versions of the protocol.
+	< spare bit > ** } // ;			-- Extension information may be truncated between released versions of the protocol.
 
 < RLC Entity struct > ::=
 	< TFI : bit (5) >

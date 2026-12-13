@@ -104,6 +104,12 @@ Single value: Python 2-tuple
     _ASN_RE = re.compile(r'(?:\'([\s01]{0,})\'B)|(?:\'([\s0-9A-F]{0,})\'H)')
     
     def _get_val_obj(self, ref):
+        if self._TAB_LUT and self._const_tab and self._const_tab_at:
+            # the table constraint selects the actual object: types of different
+            # objects may share the same name, with distinct constraints
+            Obj = self._get_tab_val_obj(ref)
+            if Obj is not None:
+                return Obj
         const_tr = self._get_const_tr()
         if isinstance(ref, str_types):
             if ref in const_tr:
@@ -127,6 +133,64 @@ Single value: Python 2-tuple
         else:
             raise(ASN1ObjErr('{0}: invalid object reference, {1!r}'\
                   .format(self.fullname(), ref)))
+    
+    def _get_tab_val_obj(self, ref):
+        # returns the object selected by the table constraint and corresponding
+        # to ref, or None
+        try:
+            cla_val_type, cla_val = self._get_tab_obj()
+        except Exception:
+            return None
+        if cla_val_type == CLASET_UNIQ:
+            cla_val = [cla_val]
+        elif cla_val_type != CLASET_MULT:
+            return None
+        for O in cla_val:
+            if not isinstance(O, ASN1Obj):
+                continue
+            if O._typeref is not None:
+                if ref == O._typeref.called or ref == O._typeref.called[1]:
+                    return O
+            elif ref == O.TYPE:
+                return O
+        return None
+    
+    def _get_tab_obj_dec(self):
+        # table lookup when decoding: a component referenced by the table
+        # constraint can follow self in its SEQUENCE / SET (X.682 10.10), in
+        # which case it is not decoded yet and still holds the value of the
+        # previous PDU, which must not be used
+        # _dec_fwd is set in this case ; when both are components of the same
+        # SEQUENCE / SET, _dec_late is set too and self is decoded by its
+        # parent after its last component
+        self._dec_fwd, self._dec_late = False, False
+        try:
+            obj, comp, path = self, None, self._const_tab_at
+            for ident in path:
+                if ident != '..':
+                    break
+                obj, comp = obj._parent, obj
+            if comp is not None and obj.TYPE in (TYPE_SEQ, TYPE_SET):
+                if obj.TYPE == TYPE_SET and ident in obj._root_canon \
+                and comp._name in obj._root_canon:
+                    # SET components are decoded in their canonical order
+                    order = obj._root_canon
+                else:
+                    order = list(obj._cont)
+                if order.index(ident) > order.index(comp._name):
+                    self._dec_fwd  = True
+                    self._dec_late = comp is self and len(path) == 2
+                    return (CLASET_NONE, None)
+        except Exception:
+            pass
+        return self._get_tab_obj()
+    
+    def _get_tab_objs_all(self):
+        # returns all the objects that the table constraint can select
+        vals = self._const_tab._val.root
+        if self._const_tab._val.ext:
+            vals = vals + self._const_tab._val.ext
+        return [self._get_tab_field(v) for v in vals if self._has_tab_field(v)]
     
     def _get_const_tr(self):
         if hasattr(self, '__const_tr__'):
@@ -152,7 +216,13 @@ Single value: Python 2-tuple
             if self._TAB_LUT and self._const_tab and self._const_tab_at:
                 # collect all types from the table constraint
                 assert( hasattr(self, '_const_tab_id') )
-                for O in self._const_tab(self._const_tab_id)[::-1]:
+                if isinstance(self._const_tab_id, tuple):
+                    tab_objs = [self._get_tab_field(v) for v in \
+                                self._const_tab._val.root + (self._const_tab._val.ext or []) \
+                                if self._has_tab_field(v)]
+                else:
+                    tab_objs = self._const_tab(self._const_tab_id)
+                for O in tab_objs[::-1]:
                     if O._typeref is not None:
                         # put both complete module ref, and obj-only ref
                         const_tr[O._typeref.called] = O
@@ -253,7 +323,7 @@ Single value: Python 2-tuple
     def _from_per_ws(self, char):
         # try to get a defined object from a table constraint
         if self._TAB_LUT and self._const_tab and self._const_tab_at:
-            const_obj_type, const_obj = self._get_tab_obj()
+            const_obj_type, const_obj = self._get_tab_obj_dec()
             if const_obj_type == CLASET_NONE:
                 logger.info('OPEN._from_per_ws: %s, unable to retrieve a table-looked up object' % (self.fullname()))
                 Obj = None
@@ -289,7 +359,7 @@ Single value: Python 2-tuple
     def _from_per(self, char):
         # try to get a defined object from a table constraint
         if self._TAB_LUT and self._const_tab and self._const_tab_at:
-            const_obj_type, const_obj = self._get_tab_obj()
+            const_obj_type, const_obj = self._get_tab_obj_dec()
             if const_obj_type == CLASET_NONE:
                 logger.info('OPEN._from_per: %s, unable to retrieve a table-looked up object' % (self.fullname()))
                 Obj = None
@@ -355,15 +425,21 @@ Single value: Python 2-tuple
         if not isinstance(tlv, list):
             raise(ASN1BERDecodeErr('{0}: invalid OPEN / ANY primitive structure'\
                   .format(self.fullname())))
+        if not tlv or tlv[0][1:4] + [tlv[0][5]] == [0, 0, 0, 0]:
+            raise(ASN1BERDecodeErr('{0}: missing OPEN / ANY value'\
+                  .format(self.fullname())))
         # select the inner encoding
         tlv = tlv[0]
         Tag, cl, pc, tval, Len, lval = tlv[0:6]
         tag, Objs, obj_mult = (cl, tval), [], False
         # try to get a defined object from a table constraint
         if self._TAB_LUT and self._const_tab and self._const_tab_at:
-            const_obj_type, const_obj = self._get_tab_obj()
+            const_obj_type, const_obj = self._get_tab_obj_dec()
             if const_obj_type == CLASET_NONE:
                 logger.info('OPEN._decode_ber_cont_ws: %s, unable to retrieve a table-looked up object' % self.fullname())
+                if self._dec_fwd:
+                    # BER is self-describing: the tag selects the object
+                    Objs = get_obj_by_tag(self, tag, self._get_tab_objs_all())
             elif const_obj_type == CLASET_UNIQ:
                 Objs = [const_obj]
             else:
@@ -445,15 +521,21 @@ Single value: Python 2-tuple
         if not isinstance(tlv, list):
             raise(ASN1BERDecodeErr('{0}: invalid OPEN / ANY primitive structure'\
                   .format(self.fullname())))
+        if not tlv or tlv[0][0:4] == [0, 0, 0, 0]:
+            raise(ASN1BERDecodeErr('{0}: missing OPEN / ANY value'\
+                  .format(self.fullname())))
         # select the inner encoding
         tlv = tlv[0]
         cl, pc, tval, lval = tlv[0:4]
         tag, Objs, obj_mult = (cl, tval), [], False
         # try to get a defined object from a table constraint
         if self._TAB_LUT and self._const_tab and self._const_tab_at:
-            const_obj_type, const_obj = self._get_tab_obj()
+            const_obj_type, const_obj = self._get_tab_obj_dec()
             if const_obj_type == CLASET_NONE:
                 logger.info('OPEN._decode_ber_cont: %s, unable to retrieve a table-looked up object' % self.fullname())
+                if self._dec_fwd:
+                    # BER is self-describing: the tag selects the object
+                    Objs = get_obj_by_tag(self, tag, self._get_tab_objs_all())
             elif const_obj_type == CLASET_UNIQ:
                 Objs = [const_obj]
             else:
@@ -577,11 +659,22 @@ Single value: Python 2-tuple
     
     if _with_json:
         
+        def _from_jval_unk(self, val):
+            if isinstance(val, str_types):
+                try:
+                    self._val = ('_unk_004', unhexlify(val))
+                except TypeError:
+                    raise(ASN1JERDecodeErr('{0}: invalid json value, {1!r}'\
+                          .format(self.fullname(), val)))
+            else:
+                logger.info('OPEN._from_jval: %s, unknown value type, %r' % (self.fullname(), val))
+                self._val = ('_unk_004', val)
+        
         def _from_jval(self, val):
             # same as PER decodeing
             # try to get a defined object from a table constraint
             if self._TAB_LUT and self._const_tab and self._const_tab_at:
-                const_obj_type, const_obj = self._get_tab_obj()
+                const_obj_type, const_obj = self._get_tab_obj_dec()
                 if const_obj_type == CLASET_NONE:
                     logger.info('OPEN._from_jval: %s, unable to retrieve a table-looked up object' % self.fullname())
                     Obj = None
@@ -593,16 +686,11 @@ Single value: Python 2-tuple
             else:
                 Obj = None
             #
-            if Obj is None:
-                if isinstance(val, str_types):
-                    try:
-                        self._val = ('_unk_004', unhexlify(val))
-                    except TypeError:
-                        raise(ASN1JERDecodeErr('{0}: invalid json value, {1!r}'\
-                              .format(self.fullname(), val)))
-                else:
-                    logger.info('OPEN._from_jval: %s, unknown value type, %r' % (self.fullname(), val))
-                    self._val = ('_unk_004', val)
+            if Obj is None and self._dec_late:
+                # the json value is kept, to be decoded by the parent
+                self._val = ('_unk_004', val)
+            elif Obj is None:
+                self._from_jval_unk(val)
             else:
                 Obj._from_jval(val)
                 if Obj._typeref is not None:
@@ -630,7 +718,7 @@ Single value: Python 2-tuple
     def _from_oer(self, char):
         # try to get a defined object from a table constraint
         if self._TAB_LUT and self._const_tab and self._const_tab_at:
-            const_obj_type, const_obj = self._get_tab_obj()
+            const_obj_type, const_obj = self._get_tab_obj_dec()
             if const_obj_type == CLASET_NONE:
                 logger.info('OPEN._from_oer: %s, unable to retrieve a table-looked up object' % (self.fullname()))
                 Obj = None
@@ -664,7 +752,7 @@ Single value: Python 2-tuple
     def _from_oer_ws(self, char):
         # try to get a defined object from a table constraint
         if self._TAB_LUT and self._const_tab and self._const_tab_at:
-            const_obj_type, const_obj = self._get_tab_obj()
+            const_obj_type, const_obj = self._get_tab_obj_dec()
             if const_obj_type == CLASET_NONE:
                 logger.info('OPEN._from_oer_ws: %s, unable to retrieve a table-looked up object' % (self.fullname()))
                 Obj = None

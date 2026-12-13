@@ -57,7 +57,7 @@ rlc_entity_struct = CSN1List(name='rlc_entity_struct', list=[
     CSN1Ref(name='egprs_window_size', obj=egprs_window_size_ie)])}),
   CSN1Bit(name='pfi', bit=7)])
 
-extension_information = CSN1List(name='extension_information', list=[
+extension_information = CSN1List(name='extension_information', trunc=True, list=[
   CSN1List(list=[
     CSN1Alt(alt={
       '0': ('', [

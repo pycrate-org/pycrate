@@ -39,14 +39,29 @@ from test.test_media  import *
 from test.test_ether  import *
 from test.test_csn1   import *
 from test.test_asn1rt import *
+from test.test_asn1_spec_examples import TestX690Examples, TestX691Examples, \
+    TestX696Examples, TestX697Examples
 from test.test_mobile import *
-from test.test_pfcp   import TestPFCPFieldLayouts
+from test.test_pfcp   import TestPFCPFieldLayouts, TestPFCPRegressions
+from test.test_asn1c  import TestASN1C
+from test.test_asn1_conformance_vectors import TestETSIITSATSVectors
+from test.test_ref_pkits import TestNISTPKITSVectors
+from test.test_ref_rfc import TestRFC4134Examples, TestRFC9500Keys
+from test.test_ref_cits import TestEUCITSTrustLists, TestEtsiTs102941Compile
+from test.test_ref_ts48 import TestGSMATS48Profiles
+from test.test_xchk_asn1tools import TestAsn1toolsCrossCheck
+from test.test_xchk_asn1c import TestAsn1cCrossCheck
+from test.test_xchk_wycheproof import TestWycheproofECDSASig
+from test.test_3gpp_vectors import TestTS33501SUCIVectors, \
+    TestTS23003SUCINAIVectors, TestTS29503SUCISBAVectors
 from test.test_gsmrr  import *
 from test.test_sms    import *
 from test.test_crypto import *
 from test.test_gmr1   import *
 from test.test_sedebugmux  import *
 from test.test_efc    import *
+from test.test_s1ap   import test_s1ap
+from test.test_tcapmap import test_tcapmap
 from pycrate_asn1c.specdir import ASN_SPECS
 from pycrate_asn1c.asnproc import (
     compile_text,
@@ -68,6 +83,11 @@ ASN1Obj._SAFE_INIT = True
 TEST_ASN1C_ALL_COMP = False
 # enabling the loading of all ASN.1 modules from pycrate_asn1dir
 TEST_ASN1C_ALL_LOAD = False
+
+_RES = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'res')
+# generated modules are imported as the test_asn_todelete package, so the output
+# directory sits in the repository root, which is on sys.path for the test imports
+_ASN_OUT = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'test_asn_todelete')
 
 
 class TestPycrate(unittest.TestCase):
@@ -93,13 +113,13 @@ class TestPycrate(unittest.TestCase):
     # fmt_media objects
     def test_media(self):
         print('[<>] testing pycrate_media')
-        test_bmp('./test/res/bmp_test.bmp')
-        test_png('./test/res/xkcd_wireless_signal.png')
-        test_jpeg('./test/res/ESP8266.jpg')
-        test_tiff('./test/res/xkcd_phone_2.tiff')
-        test_gif('./test/res/nyancat.gif')
-        test_mp4('./test/res/Simulation_of_Kepler_Supernova_Explosion.mp4')
-        test_mp3('./test/res/snare.mp3')
+        test_bmp()
+        test_png()
+        test_jpeg()
+        test_tiff()
+        test_gif()
+        test_mp4()
+        test_mp3()
     
     # fmt_ip objects
     def test_ether(self):
@@ -110,16 +130,15 @@ class TestPycrate(unittest.TestCase):
     def test_asn1c(self, test_all_comp=TEST_ASN1C_ALL_COMP, test_all_load=TEST_ASN1C_ALL_LOAD):
         print('[<>] testing pycrate_asn1c')
         # create an "asn" dir for storing compiled specifications
-        if 'test_asn_todelete' not in os.listdir('.'):
-            os.mkdir('test_asn_todelete')
+        os.makedirs(_ASN_OUT, exist_ok=True)
         # compile and generate the Hardcore ASN.1 module
-        with open('./test/res/Hardcore.asn', 'r') as fd:
+        with open(os.path.join(_RES, 'Hardcore.asn'), 'r') as fd:
             asntext = fd.read()
-        with open('./test_asn_todelete/__init__.py', 'w') as fd_init:
+        with open(os.path.join(_ASN_OUT, '__init__.py'), 'w') as fd_init:
             fd_init.write('__all__ = [')
             compile_text(asntext)
-            generate_modules(PycrateGenerator, './test_asn_todelete/Hardcore.py')
-            generate_modules(JSONDepGraphGenerator, './test_asn_todelete/Hardcore.json')
+            generate_modules(PycrateGenerator, os.path.join(_ASN_OUT, 'Hardcore.py'))
+            generate_modules(JSONDepGraphGenerator, os.path.join(_ASN_OUT, 'Hardcore.json'))
             GLOBAL.clear()
             fd_init.write('\'Hardcore\', ')
             if test_all_comp:
@@ -127,11 +146,11 @@ class TestPycrate(unittest.TestCase):
                 # compile and generate all specifications from the asndir
                 for sn in ASN_SPECS:
                     compile_spec(shortname=sn)
-                    generate_modules(PycrateGenerator, './test_asn_todelete/%s.py' % sn)
+                    generate_modules(PycrateGenerator, os.path.join(_ASN_OUT, '%s.py' % sn))
                     GLOBAL.clear()
                     fd_init.write('\'%s\',' % sn)
             fd_init.write(']\n')
-        print('[<>] all ASN.1 modules generated to ./test_asn_todelete/')
+        print('[<>] all ASN.1 modules generated to %s' % _ASN_OUT)
         # load all specification
         print('[<>] loading all compiled module')
         importlib.import_module('test_asn_todelete.Hardcore')
@@ -150,8 +169,8 @@ class TestPycrate(unittest.TestCase):
                     print('  - loaded %s' % sn)
         # validate JSON
         print('[<>] checking JSON dependency graph')
-        with open('./test/res/Hardcore.json') as inj, \
-            open('./test_asn_todelete/Hardcore.json') as outj:
+        with open(os.path.join(_RES, 'Hardcore.json')) as inj, \
+            open(os.path.join(_ASN_OUT, 'Hardcore.json')) as outj:
             self.assertListEqual(list(inj), list(outj))
         print('[<>] all ASN.1 modules loaded successfully')
         GLOBAL.clear()
@@ -160,10 +179,9 @@ class TestPycrate(unittest.TestCase):
     def test_asn1c_imports(self):
         print('[<>] testing pycrate_asn1c complex IMPORTS')
         # create an "asn" dir for storing compiled specifications
-        if 'test_asn_todelete' not in os.listdir('.'):
-            os.mkdir('test_asn_todelete')
+        os.makedirs(_ASN_OUT, exist_ok=True)
         # compile and generate the Imports ASN.1 module
-        with open('./test/res/Imports.asn', 'r') as fd:
+        with open(os.path.join(_RES, 'Imports.asn'), 'r') as fd:
             asntext = fd.read()
         compile_text(asntext)
         # check various module variables
@@ -180,12 +198,12 @@ class TestPycrate(unittest.TestCase):
              'with': None})
         self.assertListEqual(GLOBAL.MOD['ImportModule2']['_imports_'], [])
         # generate JSON dependency graph
-        generate_modules(JSONDepGraphGenerator, './test_asn_todelete/Imports.json')
+        generate_modules(JSONDepGraphGenerator, os.path.join(_ASN_OUT, 'Imports.json'))
         GLOBAL.clear()
         # validate JSON dependency graph
         print('[<>] checking JSON dependency graph')
-        with open('./test/res/Imports.json') as inj, \
-            open('./test_asn_todelete/Imports.json') as outj:
+        with open(os.path.join(_RES, 'Imports.json')) as inj, \
+            open(os.path.join(_ASN_OUT, 'Imports.json')) as outj:
             self.assertListEqual(list(inj), list(outj))
         GLOBAL.clear()
 
@@ -193,7 +211,7 @@ class TestPycrate(unittest.TestCase):
     def test_asn1c_to_asn1(self):
         print('[<>] testing pycrate_asn1c _to_asn1() methods')
         # compile and generate the Hardcore ASN.1 module
-        with open('./test/res/Hardcore.asn', 'r') as fd:
+        with open(os.path.join(_RES, 'Hardcore.asn'), 'r') as fd:
             asntext = fd.read()
         compile_text(asntext)
 
@@ -227,8 +245,8 @@ class TestPycrate(unittest.TestCase):
             'gtim00': '2016062512+0200',
             'gtim01': '20160625124539.5290',
             'gtim02': '20160625124539.5290Z',  # fractional always '.'
-            # TODO: should _String._to_val() be doubling quotes or returning as-is?
-            'str00': '"abcd """"ABCD"""" efgh """"EFGH"""" \'test\' OK; go-there !"',
+            # X.680 12.14.1: doubled quotes, no spacing around the end of line
+            'str00': '"abcd ""ABCD"" efgh ""EFGH"" \'test\' OK;go-there !"',
         }.items():
             print(f'[<>]  check {var}={expect}')
             self.assertEqual(hc[var]._to_asn1(hc[var]._val), expect)
@@ -240,6 +258,50 @@ class TestPycrate(unittest.TestCase):
         print('[<>] testing pycrate_asn1rt')
         test_setobj_intersect()
         test_rt_base()
+        test_real()
+        test_rt_recursive()
+        test_rt_ext_align()
+        test_tag_auto()
+        test_tag_explicit()
+        test_ber_scan_tlv()
+        test_ber_seq_ext()
+        test_ber_set_ext()
+        test_ber_str_frag()
+        test_ber_codec_restore()
+        test_ber_encode_tlv()
+        test_der_set_of()
+        test_der_set_of_default()
+        test_der_set_ext()
+        test_der_set_untagged_choice()
+        test_der_named_bits()
+        test_ber_named_bits_size()
+        test_ber_explicit_single()
+        test_ber_choice_parent()
+        test_ber_bool_len()
+        test_ber_int_minimal()
+        test_ber_real_constructed()
+        test_ber_str_alpha()
+        test_ia5_del()
+        test_oer_null()
+        test_oer_empty()
+        test_oer_empty_seq()
+        test_oer_unk_ext()
+        test_oer_default()
+        test_oer_fixed_str()
+        test_oer_oid_struct()
+        test_oer_real()
+        test_ieee754()
+        test_real_order()
+        test_real_range()
+        test_real_range_minmax()
+        test_ber_real_invalid()
+        test_set_val_invalid()
+        test_per_completion_bits()
+        test_per_single_char_alpha()
+        test_jer_bit_string_ext_size()
+        test_jer_empty_bit_str()
+        test_per_bit_str_frag()
+        test_codec_options()
         test_rrc3g()
         test_lteran()
         test_nrran()
@@ -276,6 +338,45 @@ class TestPycrate(unittest.TestCase):
         test_diameter()
         test_pfcp()
         test_bssap()
+    
+    # real captures of S1AP and TCAP-MAP
+    def test_captures(self):
+        print('[<>] testing S1AP and TCAP-MAP captures')
+        test_s1ap()
+        test_tcapmap()
+    
+    # regression tests for CSN.1, csn1dir, PFCP, NAS and bundled ASN.1 specs
+    def test_regressions_csn1_proto(self):
+        print('[<>] testing regressions in csn1, csn1dir, mobile and asn1dir')
+        test_asn1dir_ocsp_crlreason()
+        test_asn1dir_efc_ac_import()
+        test_asn1dir_ansi_tcap_rejectproblem()
+        test_asn1dir_its_ieee1609_21()
+        test_no_invalid_escape()
+        test_csn1_zero_repetition()
+        test_csn1_trunc_restore_cursor()
+        test_csn1dir_generator_psi3_quater()
+        test_csn1dir_ipa_rest_octets()
+        test_csn1dir_si4_rest_octets_trunc()
+        test_csn1dir_dtm_ho_ps_rr2_trunc()
+        test_csn1dir_si18_container_count()
+        test_csn1dir_epdan_ext_length()
+        test_csn1dir_pulse_format_non_hopping()
+        test_csn1dir_rcvnpdunumlist_padding()
+        test_csn1dir_psi6_terminator()
+        test_csn1dir_container_repetition_pd()
+        test_csn1dir_mua2_n_pairs()
+        test_csn1_unprocessed_ref()
+        test_csn1dir_tbf_timeslot_allocation()
+        test_gmr1_csn1_cell_information_field()
+        test_csn1dir_nas_type4_lv_min_length()
+        test_csn1_zero_width_json()
+        test_csn1dir_emr_bitmap_end()
+        test_csn1dir_psi16_drx_coeff()
+        test_csn1_lref_restore_on_error()
+        test_nas_ie_from_json_optional()
+        test_nas_cag_info()
+        test_5gsid_suci_sba()
     
     # mobile / GSM RR
     def test_gsmrr(self):
@@ -318,14 +419,7 @@ class TestPycrate(unittest.TestCase):
 def test_perf_all():
     T0 = time.time()
     test_perf_core()
-    test_perf_media('./test/res/bmp_test.bmp',
-                    './test/res/xkcd_wireless_signal.png',
-                    './test/res/ESP8266.jpg',
-                    './test/res/xkcd_phone_2.tiff',
-                    './test/res/nyancat.gif',
-                    './test/res/Simulation_of_Kepler_Supernova_Explosion.mp4',
-                    './test/res/snare.mp3'
-                    )
+    test_perf_media()
     test_perf_ether()
     test_perf_asn1rt()
     test_perf_csn1()

@@ -40,7 +40,7 @@
 from pycrate_csn1.csnobj import *
 
 nas_type4_lv = CSN1List(name='nas_type4_lv', list=[
-  CSN1Bit(name='length', bit=8),
+  CSN1Bit(name='length', bit=8, excl=['00000000']),
   CSN1Bit(name='value', bit=([0], lambda x: 8 * x))])
 
 new_group_channel_description = CSN1List(name='new_group_channel_description', list=[

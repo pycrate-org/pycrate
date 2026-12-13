@@ -153,7 +153,7 @@ rtti_uplink_tbf_assignment_struct = CSN1List(name='rtti_uplink_tbf_assignment_st
   CSN1Alt(alt={
     '0': ('', []),
     '1': ('', [
-    CSN1Bit(name='tbf_uplink_pairs_allocation', bit=('# unresolved: N_PAIRS', lambda: 0))])}),
+    CSN1Bit(name='tbf_uplink_pairs_allocation', bit=([-1, -1, -1, 2], lambda x: x + 1))])}),
   CSN1Alt(alt={
     '0': ('', [
     CSN1Bit(name='usf_c1', bit=3),
@@ -163,7 +163,7 @@ rtti_uplink_tbf_assignment_struct = CSN1List(name='rtti_uplink_tbf_assignment_st
       CSN1Bit(name='usf_c2', bit=3)])})]),
     '1': ('', [
     CSN1Bit(name='usf', bit=3),
-    CSN1Alt(num=('# unresolved: N_PAIRS', lambda: 0), alt={
+    CSN1Alt(num=([-1, -1, -1, 2], lambda x: x), alt={
       '0': ('', []),
       '1': ('', [
       CSN1Bit(name='usf', bit=3)])}),
@@ -171,7 +171,7 @@ rtti_uplink_tbf_assignment_struct = CSN1List(name='rtti_uplink_tbf_assignment_st
       '0': ('', []),
       '1': ('', [
       CSN1Bit(name='usf_2', bit=3),
-      CSN1Alt(num=('# unresolved: N_PAIRS', lambda: 0), alt={
+      CSN1Alt(num=([-1, -1, -1, -1, 2], lambda x: x), alt={
         '0': ('', []),
         '1': ('', [
         CSN1Bit(name='usf_2', bit=3)])})])})])})])
@@ -222,6 +222,11 @@ btti_uplink_tbf_assignment_struct = CSN1List(name='btti_uplink_tbf_assignment_st
       '0': ('', []),
       '1': ('', [
       CSN1Bit(name='usf', bit=3)])})])})])
+
+# the RTTI Uplink TBF Assignment struct refers to N_PAIRS of the enclosing IE,
+# it is hence inlined instead of being referenced
+_rtti_uplink_tbf_assignment = rtti_uplink_tbf_assignment_struct.clone()
+_rtti_uplink_tbf_assignment._name = 'rtti_uplink_tbf_assignment'
 
 multiple_uplink_assignment_2_ie = CSN1List(name='multiple_uplink_assignment_2_ie', list=[
   CSN1Alt(alt={
@@ -289,7 +294,7 @@ multiple_uplink_assignment_2_ie = CSN1List(name='multiple_uplink_assignment_2_ie
     CSN1List(num=-1, list=[
       CSN1Val(name='', val='1'),
       CSN1Bit(name='rtti_usf_mode'),
-      CSN1Ref(name='rtti_uplink_tbf_assignment', obj=rtti_uplink_tbf_assignment_struct)]),
+      _rtti_uplink_tbf_assignment]),
     CSN1Val(name='', val='0')])}),
   CSN1Ref(name='uplink_egprs_level', obj=egprs_level_ie),
   CSN1Alt(alt={

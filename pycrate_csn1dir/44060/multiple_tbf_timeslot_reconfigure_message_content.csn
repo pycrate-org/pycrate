@@ -263,6 +263,7 @@
 	{ 0	< USF_ALLOCATION_C1 : bit (3) >
 		{ 0 | 1 < USF_ALLOCATION_C2 : bit (3) > } 		-- The same USF is valid on all timeslots assigned to the TBF
 														-- on the respective carriers
+	| 1													-- Different USF(s) assigned; see description in Table 11.2.29a.2
 		< USF_ALLOCATION : bit (3) >					
 		{ 0 | 1 < USF_ALLOCATION : bit (3) > } * (M-1) } ;	
 

@@ -3361,19 +3361,19 @@ class PCAP_IEs:
     ____AddPos_MeasuredResults_Element_type_barometricPressure_iE_Extensions__item_ = SEQ(name='_item_', mode=MODE_TYPE, typeref=ASN1RefType(('PCAP-Containers', 'ProtocolExtensionField')))
     _____AddPos_MeasuredResults_Element_type_barometricPressure_iE_Extensions__item__id = INT(name='id', mode=MODE_TYPE, tag=(0, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION'), ['id']))
     ______AddPos_MeasuredResults_Element_type_barometricPressure_iE_Extensions__item__id_tab = CLASS(name='_tab_PCAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION')))
-    ______AddPos_MeasuredResults_Element_type_barometricPressure_iE_Extensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ______AddPos_MeasuredResults_Element_type_barometricPressure_iE_Extensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     _____AddPos_MeasuredResults_Element_type_barometricPressure_iE_Extensions__item__id._const_tab = ______AddPos_MeasuredResults_Element_type_barometricPressure_iE_Extensions__item__id_tab
     _____AddPos_MeasuredResults_Element_type_barometricPressure_iE_Extensions__item__id._const_tab_at = None
     _____AddPos_MeasuredResults_Element_type_barometricPressure_iE_Extensions__item__id._const_tab_id = 'id'
     _____AddPos_MeasuredResults_Element_type_barometricPressure_iE_Extensions__item__criticality = ENUM(name='criticality', mode=MODE_TYPE, tag=(1, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION'), ['criticality']))
     ______AddPos_MeasuredResults_Element_type_barometricPressure_iE_Extensions__item__criticality_tab = CLASS(name='_tab_PCAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION')))
-    ______AddPos_MeasuredResults_Element_type_barometricPressure_iE_Extensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ______AddPos_MeasuredResults_Element_type_barometricPressure_iE_Extensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     _____AddPos_MeasuredResults_Element_type_barometricPressure_iE_Extensions__item__criticality._const_tab = ______AddPos_MeasuredResults_Element_type_barometricPressure_iE_Extensions__item__criticality_tab
     _____AddPos_MeasuredResults_Element_type_barometricPressure_iE_Extensions__item__criticality._const_tab_at = ('..', 'id')
     _____AddPos_MeasuredResults_Element_type_barometricPressure_iE_Extensions__item__criticality._const_tab_id = 'criticality'
     _____AddPos_MeasuredResults_Element_type_barometricPressure_iE_Extensions__item__extensionValue = OPEN(name='extensionValue', mode=MODE_TYPE, tag=(2, TAG_CONTEXT_SPEC, TAG_EXPLICIT), typeref=ASN1RefClassField(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION'), ['Extension']))
     ______AddPos_MeasuredResults_Element_type_barometricPressure_iE_Extensions__item__extensionValue_tab = CLASS(name='_tab_PCAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION')))
-    ______AddPos_MeasuredResults_Element_type_barometricPressure_iE_Extensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ______AddPos_MeasuredResults_Element_type_barometricPressure_iE_Extensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     _____AddPos_MeasuredResults_Element_type_barometricPressure_iE_Extensions__item__extensionValue._const_tab = ______AddPos_MeasuredResults_Element_type_barometricPressure_iE_Extensions__item__extensionValue_tab
     _____AddPos_MeasuredResults_Element_type_barometricPressure_iE_Extensions__item__extensionValue._const_tab_at = ('..', 'id')
     _____AddPos_MeasuredResults_Element_type_barometricPressure_iE_Extensions__item__extensionValue._const_tab_id = 'Extension'
@@ -3396,19 +3396,19 @@ class PCAP_IEs:
     ____AddPos_MeasuredResults_Element_type_wlan_iE_Extensions__item_ = SEQ(name='_item_', mode=MODE_TYPE, typeref=ASN1RefType(('PCAP-Containers', 'ProtocolExtensionField')))
     _____AddPos_MeasuredResults_Element_type_wlan_iE_Extensions__item__id = INT(name='id', mode=MODE_TYPE, tag=(0, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION'), ['id']))
     ______AddPos_MeasuredResults_Element_type_wlan_iE_Extensions__item__id_tab = CLASS(name='_tab_PCAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION')))
-    ______AddPos_MeasuredResults_Element_type_wlan_iE_Extensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ______AddPos_MeasuredResults_Element_type_wlan_iE_Extensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     _____AddPos_MeasuredResults_Element_type_wlan_iE_Extensions__item__id._const_tab = ______AddPos_MeasuredResults_Element_type_wlan_iE_Extensions__item__id_tab
     _____AddPos_MeasuredResults_Element_type_wlan_iE_Extensions__item__id._const_tab_at = None
     _____AddPos_MeasuredResults_Element_type_wlan_iE_Extensions__item__id._const_tab_id = 'id'
     _____AddPos_MeasuredResults_Element_type_wlan_iE_Extensions__item__criticality = ENUM(name='criticality', mode=MODE_TYPE, tag=(1, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION'), ['criticality']))
     ______AddPos_MeasuredResults_Element_type_wlan_iE_Extensions__item__criticality_tab = CLASS(name='_tab_PCAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION')))
-    ______AddPos_MeasuredResults_Element_type_wlan_iE_Extensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ______AddPos_MeasuredResults_Element_type_wlan_iE_Extensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     _____AddPos_MeasuredResults_Element_type_wlan_iE_Extensions__item__criticality._const_tab = ______AddPos_MeasuredResults_Element_type_wlan_iE_Extensions__item__criticality_tab
     _____AddPos_MeasuredResults_Element_type_wlan_iE_Extensions__item__criticality._const_tab_at = ('..', 'id')
     _____AddPos_MeasuredResults_Element_type_wlan_iE_Extensions__item__criticality._const_tab_id = 'criticality'
     _____AddPos_MeasuredResults_Element_type_wlan_iE_Extensions__item__extensionValue = OPEN(name='extensionValue', mode=MODE_TYPE, tag=(2, TAG_CONTEXT_SPEC, TAG_EXPLICIT), typeref=ASN1RefClassField(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION'), ['Extension']))
     ______AddPos_MeasuredResults_Element_type_wlan_iE_Extensions__item__extensionValue_tab = CLASS(name='_tab_PCAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION')))
-    ______AddPos_MeasuredResults_Element_type_wlan_iE_Extensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ______AddPos_MeasuredResults_Element_type_wlan_iE_Extensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     _____AddPos_MeasuredResults_Element_type_wlan_iE_Extensions__item__extensionValue._const_tab = ______AddPos_MeasuredResults_Element_type_wlan_iE_Extensions__item__extensionValue_tab
     _____AddPos_MeasuredResults_Element_type_wlan_iE_Extensions__item__extensionValue._const_tab_at = ('..', 'id')
     _____AddPos_MeasuredResults_Element_type_wlan_iE_Extensions__item__extensionValue._const_tab_id = 'Extension'
@@ -3431,19 +3431,19 @@ class PCAP_IEs:
     ____AddPos_MeasuredResults_Element_type_bt_iE_Extensions__item_ = SEQ(name='_item_', mode=MODE_TYPE, typeref=ASN1RefType(('PCAP-Containers', 'ProtocolExtensionField')))
     _____AddPos_MeasuredResults_Element_type_bt_iE_Extensions__item__id = INT(name='id', mode=MODE_TYPE, tag=(0, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION'), ['id']))
     ______AddPos_MeasuredResults_Element_type_bt_iE_Extensions__item__id_tab = CLASS(name='_tab_PCAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION')))
-    ______AddPos_MeasuredResults_Element_type_bt_iE_Extensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ______AddPos_MeasuredResults_Element_type_bt_iE_Extensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     _____AddPos_MeasuredResults_Element_type_bt_iE_Extensions__item__id._const_tab = ______AddPos_MeasuredResults_Element_type_bt_iE_Extensions__item__id_tab
     _____AddPos_MeasuredResults_Element_type_bt_iE_Extensions__item__id._const_tab_at = None
     _____AddPos_MeasuredResults_Element_type_bt_iE_Extensions__item__id._const_tab_id = 'id'
     _____AddPos_MeasuredResults_Element_type_bt_iE_Extensions__item__criticality = ENUM(name='criticality', mode=MODE_TYPE, tag=(1, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION'), ['criticality']))
     ______AddPos_MeasuredResults_Element_type_bt_iE_Extensions__item__criticality_tab = CLASS(name='_tab_PCAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION')))
-    ______AddPos_MeasuredResults_Element_type_bt_iE_Extensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ______AddPos_MeasuredResults_Element_type_bt_iE_Extensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     _____AddPos_MeasuredResults_Element_type_bt_iE_Extensions__item__criticality._const_tab = ______AddPos_MeasuredResults_Element_type_bt_iE_Extensions__item__criticality_tab
     _____AddPos_MeasuredResults_Element_type_bt_iE_Extensions__item__criticality._const_tab_at = ('..', 'id')
     _____AddPos_MeasuredResults_Element_type_bt_iE_Extensions__item__criticality._const_tab_id = 'criticality'
     _____AddPos_MeasuredResults_Element_type_bt_iE_Extensions__item__extensionValue = OPEN(name='extensionValue', mode=MODE_TYPE, tag=(2, TAG_CONTEXT_SPEC, TAG_EXPLICIT), typeref=ASN1RefClassField(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION'), ['Extension']))
     ______AddPos_MeasuredResults_Element_type_bt_iE_Extensions__item__extensionValue_tab = CLASS(name='_tab_PCAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION')))
-    ______AddPos_MeasuredResults_Element_type_bt_iE_Extensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ______AddPos_MeasuredResults_Element_type_bt_iE_Extensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     _____AddPos_MeasuredResults_Element_type_bt_iE_Extensions__item__extensionValue._const_tab = ______AddPos_MeasuredResults_Element_type_bt_iE_Extensions__item__extensionValue_tab
     _____AddPos_MeasuredResults_Element_type_bt_iE_Extensions__item__extensionValue._const_tab_at = ('..', 'id')
     _____AddPos_MeasuredResults_Element_type_bt_iE_Extensions__item__extensionValue._const_tab_id = 'Extension'
@@ -3466,19 +3466,19 @@ class PCAP_IEs:
     ____AddPos_MeasuredResults_Element_type_mbs_iE_Extensions__item_ = SEQ(name='_item_', mode=MODE_TYPE, typeref=ASN1RefType(('PCAP-Containers', 'ProtocolExtensionField')))
     _____AddPos_MeasuredResults_Element_type_mbs_iE_Extensions__item__id = INT(name='id', mode=MODE_TYPE, tag=(0, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION'), ['id']))
     ______AddPos_MeasuredResults_Element_type_mbs_iE_Extensions__item__id_tab = CLASS(name='_tab_PCAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION')))
-    ______AddPos_MeasuredResults_Element_type_mbs_iE_Extensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ______AddPos_MeasuredResults_Element_type_mbs_iE_Extensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     _____AddPos_MeasuredResults_Element_type_mbs_iE_Extensions__item__id._const_tab = ______AddPos_MeasuredResults_Element_type_mbs_iE_Extensions__item__id_tab
     _____AddPos_MeasuredResults_Element_type_mbs_iE_Extensions__item__id._const_tab_at = None
     _____AddPos_MeasuredResults_Element_type_mbs_iE_Extensions__item__id._const_tab_id = 'id'
     _____AddPos_MeasuredResults_Element_type_mbs_iE_Extensions__item__criticality = ENUM(name='criticality', mode=MODE_TYPE, tag=(1, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION'), ['criticality']))
     ______AddPos_MeasuredResults_Element_type_mbs_iE_Extensions__item__criticality_tab = CLASS(name='_tab_PCAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION')))
-    ______AddPos_MeasuredResults_Element_type_mbs_iE_Extensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ______AddPos_MeasuredResults_Element_type_mbs_iE_Extensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     _____AddPos_MeasuredResults_Element_type_mbs_iE_Extensions__item__criticality._const_tab = ______AddPos_MeasuredResults_Element_type_mbs_iE_Extensions__item__criticality_tab
     _____AddPos_MeasuredResults_Element_type_mbs_iE_Extensions__item__criticality._const_tab_at = ('..', 'id')
     _____AddPos_MeasuredResults_Element_type_mbs_iE_Extensions__item__criticality._const_tab_id = 'criticality'
     _____AddPos_MeasuredResults_Element_type_mbs_iE_Extensions__item__extensionValue = OPEN(name='extensionValue', mode=MODE_TYPE, tag=(2, TAG_CONTEXT_SPEC, TAG_EXPLICIT), typeref=ASN1RefClassField(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION'), ['Extension']))
     ______AddPos_MeasuredResults_Element_type_mbs_iE_Extensions__item__extensionValue_tab = CLASS(name='_tab_PCAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION')))
-    ______AddPos_MeasuredResults_Element_type_mbs_iE_Extensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ______AddPos_MeasuredResults_Element_type_mbs_iE_Extensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     _____AddPos_MeasuredResults_Element_type_mbs_iE_Extensions__item__extensionValue._const_tab = ______AddPos_MeasuredResults_Element_type_mbs_iE_Extensions__item__extensionValue_tab
     _____AddPos_MeasuredResults_Element_type_mbs_iE_Extensions__item__extensionValue._const_tab_at = ('..', 'id')
     _____AddPos_MeasuredResults_Element_type_mbs_iE_Extensions__item__extensionValue._const_tab_id = 'Extension'
@@ -3552,19 +3552,19 @@ class PCAP_IEs:
     __WLANMeasurementList_Element_iE_Extensions__item_ = SEQ(name='_item_', mode=MODE_TYPE, typeref=ASN1RefType(('PCAP-Containers', 'ProtocolExtensionField')))
     ___WLANMeasurementList_Element_iE_Extensions__item__id = INT(name='id', mode=MODE_TYPE, tag=(0, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION'), ['id']))
     ____WLANMeasurementList_Element_iE_Extensions__item__id_tab = CLASS(name='_tab_PCAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION')))
-    ____WLANMeasurementList_Element_iE_Extensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____WLANMeasurementList_Element_iE_Extensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___WLANMeasurementList_Element_iE_Extensions__item__id._const_tab = ____WLANMeasurementList_Element_iE_Extensions__item__id_tab
     ___WLANMeasurementList_Element_iE_Extensions__item__id._const_tab_at = None
     ___WLANMeasurementList_Element_iE_Extensions__item__id._const_tab_id = 'id'
     ___WLANMeasurementList_Element_iE_Extensions__item__criticality = ENUM(name='criticality', mode=MODE_TYPE, tag=(1, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION'), ['criticality']))
     ____WLANMeasurementList_Element_iE_Extensions__item__criticality_tab = CLASS(name='_tab_PCAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION')))
-    ____WLANMeasurementList_Element_iE_Extensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____WLANMeasurementList_Element_iE_Extensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___WLANMeasurementList_Element_iE_Extensions__item__criticality._const_tab = ____WLANMeasurementList_Element_iE_Extensions__item__criticality_tab
     ___WLANMeasurementList_Element_iE_Extensions__item__criticality._const_tab_at = ('..', 'id')
     ___WLANMeasurementList_Element_iE_Extensions__item__criticality._const_tab_id = 'criticality'
     ___WLANMeasurementList_Element_iE_Extensions__item__extensionValue = OPEN(name='extensionValue', mode=MODE_TYPE, tag=(2, TAG_CONTEXT_SPEC, TAG_EXPLICIT), typeref=ASN1RefClassField(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION'), ['Extension']))
     ____WLANMeasurementList_Element_iE_Extensions__item__extensionValue_tab = CLASS(name='_tab_PCAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION')))
-    ____WLANMeasurementList_Element_iE_Extensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____WLANMeasurementList_Element_iE_Extensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___WLANMeasurementList_Element_iE_Extensions__item__extensionValue._const_tab = ____WLANMeasurementList_Element_iE_Extensions__item__extensionValue_tab
     ___WLANMeasurementList_Element_iE_Extensions__item__extensionValue._const_tab_at = ('..', 'id')
     ___WLANMeasurementList_Element_iE_Extensions__item__extensionValue._const_tab_id = 'Extension'
@@ -3609,19 +3609,19 @@ class PCAP_IEs:
     __BTMeasurementList_Element_iE_Extensions__item_ = SEQ(name='_item_', mode=MODE_TYPE, typeref=ASN1RefType(('PCAP-Containers', 'ProtocolExtensionField')))
     ___BTMeasurementList_Element_iE_Extensions__item__id = INT(name='id', mode=MODE_TYPE, tag=(0, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION'), ['id']))
     ____BTMeasurementList_Element_iE_Extensions__item__id_tab = CLASS(name='_tab_PCAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION')))
-    ____BTMeasurementList_Element_iE_Extensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____BTMeasurementList_Element_iE_Extensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___BTMeasurementList_Element_iE_Extensions__item__id._const_tab = ____BTMeasurementList_Element_iE_Extensions__item__id_tab
     ___BTMeasurementList_Element_iE_Extensions__item__id._const_tab_at = None
     ___BTMeasurementList_Element_iE_Extensions__item__id._const_tab_id = 'id'
     ___BTMeasurementList_Element_iE_Extensions__item__criticality = ENUM(name='criticality', mode=MODE_TYPE, tag=(1, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION'), ['criticality']))
     ____BTMeasurementList_Element_iE_Extensions__item__criticality_tab = CLASS(name='_tab_PCAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION')))
-    ____BTMeasurementList_Element_iE_Extensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____BTMeasurementList_Element_iE_Extensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___BTMeasurementList_Element_iE_Extensions__item__criticality._const_tab = ____BTMeasurementList_Element_iE_Extensions__item__criticality_tab
     ___BTMeasurementList_Element_iE_Extensions__item__criticality._const_tab_at = ('..', 'id')
     ___BTMeasurementList_Element_iE_Extensions__item__criticality._const_tab_id = 'criticality'
     ___BTMeasurementList_Element_iE_Extensions__item__extensionValue = OPEN(name='extensionValue', mode=MODE_TYPE, tag=(2, TAG_CONTEXT_SPEC, TAG_EXPLICIT), typeref=ASN1RefClassField(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION'), ['Extension']))
     ____BTMeasurementList_Element_iE_Extensions__item__extensionValue_tab = CLASS(name='_tab_PCAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION')))
-    ____BTMeasurementList_Element_iE_Extensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____BTMeasurementList_Element_iE_Extensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___BTMeasurementList_Element_iE_Extensions__item__extensionValue._const_tab = ____BTMeasurementList_Element_iE_Extensions__item__extensionValue_tab
     ___BTMeasurementList_Element_iE_Extensions__item__extensionValue._const_tab_at = ('..', 'id')
     ___BTMeasurementList_Element_iE_Extensions__item__extensionValue._const_tab_id = 'Extension'
@@ -3662,19 +3662,19 @@ class PCAP_IEs:
     __MBSMeasurementList_Element_iE_Extensions__item_ = SEQ(name='_item_', mode=MODE_TYPE, typeref=ASN1RefType(('PCAP-Containers', 'ProtocolExtensionField')))
     ___MBSMeasurementList_Element_iE_Extensions__item__id = INT(name='id', mode=MODE_TYPE, tag=(0, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION'), ['id']))
     ____MBSMeasurementList_Element_iE_Extensions__item__id_tab = CLASS(name='_tab_PCAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION')))
-    ____MBSMeasurementList_Element_iE_Extensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____MBSMeasurementList_Element_iE_Extensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___MBSMeasurementList_Element_iE_Extensions__item__id._const_tab = ____MBSMeasurementList_Element_iE_Extensions__item__id_tab
     ___MBSMeasurementList_Element_iE_Extensions__item__id._const_tab_at = None
     ___MBSMeasurementList_Element_iE_Extensions__item__id._const_tab_id = 'id'
     ___MBSMeasurementList_Element_iE_Extensions__item__criticality = ENUM(name='criticality', mode=MODE_TYPE, tag=(1, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION'), ['criticality']))
     ____MBSMeasurementList_Element_iE_Extensions__item__criticality_tab = CLASS(name='_tab_PCAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION')))
-    ____MBSMeasurementList_Element_iE_Extensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____MBSMeasurementList_Element_iE_Extensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___MBSMeasurementList_Element_iE_Extensions__item__criticality._const_tab = ____MBSMeasurementList_Element_iE_Extensions__item__criticality_tab
     ___MBSMeasurementList_Element_iE_Extensions__item__criticality._const_tab_at = ('..', 'id')
     ___MBSMeasurementList_Element_iE_Extensions__item__criticality._const_tab_id = 'criticality'
     ___MBSMeasurementList_Element_iE_Extensions__item__extensionValue = OPEN(name='extensionValue', mode=MODE_TYPE, tag=(2, TAG_CONTEXT_SPEC, TAG_EXPLICIT), typeref=ASN1RefClassField(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION'), ['Extension']))
     ____MBSMeasurementList_Element_iE_Extensions__item__extensionValue_tab = CLASS(name='_tab_PCAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION')))
-    ____MBSMeasurementList_Element_iE_Extensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____MBSMeasurementList_Element_iE_Extensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___MBSMeasurementList_Element_iE_Extensions__item__extensionValue._const_tab = ____MBSMeasurementList_Element_iE_Extensions__item__extensionValue_tab
     ___MBSMeasurementList_Element_iE_Extensions__item__extensionValue._const_tab_at = ('..', 'id')
     ___MBSMeasurementList_Element_iE_Extensions__item__extensionValue._const_tab_id = 'Extension'
@@ -3713,19 +3713,19 @@ class PCAP_IEs:
     __AlmanacAndSatelliteHealthSIB_iE_Extensions__item_ = SEQ(name='_item_', mode=MODE_TYPE, typeref=ASN1RefType(('PCAP-Containers', 'ProtocolExtensionField')))
     ___AlmanacAndSatelliteHealthSIB_iE_Extensions__item__id = INT(name='id', mode=MODE_TYPE, tag=(0, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION'), ['id']))
     ____AlmanacAndSatelliteHealthSIB_iE_Extensions__item__id_tab = CLASS(name='_tab_PCAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION')))
-    ____AlmanacAndSatelliteHealthSIB_iE_Extensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____AlmanacAndSatelliteHealthSIB_iE_Extensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___AlmanacAndSatelliteHealthSIB_iE_Extensions__item__id._const_tab = ____AlmanacAndSatelliteHealthSIB_iE_Extensions__item__id_tab
     ___AlmanacAndSatelliteHealthSIB_iE_Extensions__item__id._const_tab_at = None
     ___AlmanacAndSatelliteHealthSIB_iE_Extensions__item__id._const_tab_id = 'id'
     ___AlmanacAndSatelliteHealthSIB_iE_Extensions__item__criticality = ENUM(name='criticality', mode=MODE_TYPE, tag=(1, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION'), ['criticality']))
     ____AlmanacAndSatelliteHealthSIB_iE_Extensions__item__criticality_tab = CLASS(name='_tab_PCAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION')))
-    ____AlmanacAndSatelliteHealthSIB_iE_Extensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____AlmanacAndSatelliteHealthSIB_iE_Extensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___AlmanacAndSatelliteHealthSIB_iE_Extensions__item__criticality._const_tab = ____AlmanacAndSatelliteHealthSIB_iE_Extensions__item__criticality_tab
     ___AlmanacAndSatelliteHealthSIB_iE_Extensions__item__criticality._const_tab_at = ('..', 'id')
     ___AlmanacAndSatelliteHealthSIB_iE_Extensions__item__criticality._const_tab_id = 'criticality'
     ___AlmanacAndSatelliteHealthSIB_iE_Extensions__item__extensionValue = OPEN(name='extensionValue', mode=MODE_TYPE, tag=(2, TAG_CONTEXT_SPEC, TAG_EXPLICIT), typeref=ASN1RefClassField(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION'), ['Extension']))
     ____AlmanacAndSatelliteHealthSIB_iE_Extensions__item__extensionValue_tab = CLASS(name='_tab_PCAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION')))
-    ____AlmanacAndSatelliteHealthSIB_iE_Extensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____AlmanacAndSatelliteHealthSIB_iE_Extensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___AlmanacAndSatelliteHealthSIB_iE_Extensions__item__extensionValue._const_tab = ____AlmanacAndSatelliteHealthSIB_iE_Extensions__item__extensionValue_tab
     ___AlmanacAndSatelliteHealthSIB_iE_Extensions__item__extensionValue._const_tab_at = ('..', 'id')
     ___AlmanacAndSatelliteHealthSIB_iE_Extensions__item__extensionValue._const_tab_id = 'Extension'
@@ -3813,7 +3813,7 @@ class PCAP_IEs:
     _____CellId_MeasuredResultsInfo_iE_Extensions__item__id_tab_val_Extension_2 = SEQ(name='Extension', mode=MODE_TYPE, typeref=ASN1RefType(('PCAP-IEs', 'RoundTripTimeInfoWithType1')))
     _____CellId_MeasuredResultsInfo_iE_Extensions__item__id_tab_val_Extension_3 = SEQ(name='Extension', mode=MODE_TYPE, typeref=ASN1RefType(('PCAP-IEs', 'AddMeasurementInfo')))
     _____CellId_MeasuredResultsInfo_iE_Extensions__item__id_tab_val_Extension_4 = SEQ(name='Extension', mode=MODE_TYPE, typeref=ASN1RefType(('PCAP-IEs', 'AngleOfArrivalLCR')))
-    ____CellId_MeasuredResultsInfo_iE_Extensions__item__id_tab._val = ASN1Set(rv=[dict([('id', 43), ('criticality', 'reject'), ('Extension', _____CellId_MeasuredResultsInfo_iE_Extensions__item__id_tab_val_Extension_0), ('presence', 'optional')]), dict([('id', 55), ('criticality', 'reject'), ('Extension', _____CellId_MeasuredResultsInfo_iE_Extensions__item__id_tab_val_Extension_1), ('presence', 'optional')]), dict([('id', 64), ('criticality', 'ignore'), ('Extension', _____CellId_MeasuredResultsInfo_iE_Extensions__item__id_tab_val_Extension_2), ('presence', 'optional')]), dict([('id', 67), ('criticality', 'ignore'), ('Extension', _____CellId_MeasuredResultsInfo_iE_Extensions__item__id_tab_val_Extension_3), ('presence', 'optional')]), dict([('id', 80), ('criticality', 'ignore'), ('Extension', _____CellId_MeasuredResultsInfo_iE_Extensions__item__id_tab_val_Extension_4), ('presence', 'optional')])], rr=[], ev=None, er=[])
+    ____CellId_MeasuredResultsInfo_iE_Extensions__item__id_tab._val = ASN1Set(rv=[dict([('id', 43), ('criticality', 'reject'), ('Extension', _____CellId_MeasuredResultsInfo_iE_Extensions__item__id_tab_val_Extension_0), ('presence', 'optional')]), dict([('id', 55), ('criticality', 'reject'), ('Extension', _____CellId_MeasuredResultsInfo_iE_Extensions__item__id_tab_val_Extension_1), ('presence', 'optional')]), dict([('id', 64), ('criticality', 'ignore'), ('Extension', _____CellId_MeasuredResultsInfo_iE_Extensions__item__id_tab_val_Extension_2), ('presence', 'optional')]), dict([('id', 67), ('criticality', 'ignore'), ('Extension', _____CellId_MeasuredResultsInfo_iE_Extensions__item__id_tab_val_Extension_3), ('presence', 'optional')]), dict([('id', 80), ('criticality', 'ignore'), ('Extension', _____CellId_MeasuredResultsInfo_iE_Extensions__item__id_tab_val_Extension_4), ('presence', 'optional')])], rr=[], ev=[], er=[])
     ___CellId_MeasuredResultsInfo_iE_Extensions__item__id._const_tab = ____CellId_MeasuredResultsInfo_iE_Extensions__item__id_tab
     ___CellId_MeasuredResultsInfo_iE_Extensions__item__id._const_tab_at = None
     ___CellId_MeasuredResultsInfo_iE_Extensions__item__id._const_tab_id = 'id'
@@ -3864,7 +3864,7 @@ class PCAP_IEs:
     ___RoundTripTimeInfo_iE_Extensions__item__id = INT(name='id', mode=MODE_TYPE, tag=(0, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION'), ['id']))
     ____RoundTripTimeInfo_iE_Extensions__item__id_tab = CLASS(name='_tab_PCAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION')))
     _____RoundTripTimeInfo_iE_Extensions__item__id_tab_val_Extension_0 = INT(name='Extension', mode=MODE_TYPE, typeref=ASN1RefType(('PCAP-IEs', 'ExtendedRoundTripTime')))
-    ____RoundTripTimeInfo_iE_Extensions__item__id_tab._val = ASN1Set(rv=[dict([('id', 56), ('criticality', 'ignore'), ('Extension', _____RoundTripTimeInfo_iE_Extensions__item__id_tab_val_Extension_0), ('presence', 'optional')])], rr=[], ev=None, er=[])
+    ____RoundTripTimeInfo_iE_Extensions__item__id_tab._val = ASN1Set(rv=[dict([('id', 56), ('criticality', 'ignore'), ('Extension', _____RoundTripTimeInfo_iE_Extensions__item__id_tab_val_Extension_0), ('presence', 'optional')])], rr=[], ev=[], er=[])
     ___RoundTripTimeInfo_iE_Extensions__item__id._const_tab = ____RoundTripTimeInfo_iE_Extensions__item__id_tab
     ___RoundTripTimeInfo_iE_Extensions__item__id._const_tab_at = None
     ___RoundTripTimeInfo_iE_Extensions__item__id._const_tab_id = 'id'
@@ -3906,19 +3906,19 @@ class PCAP_IEs:
     __RoundTripTimeInfoWithType1_iE_Extensions__item_ = SEQ(name='_item_', mode=MODE_TYPE, typeref=ASN1RefType(('PCAP-Containers', 'ProtocolExtensionField')))
     ___RoundTripTimeInfoWithType1_iE_Extensions__item__id = INT(name='id', mode=MODE_TYPE, tag=(0, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION'), ['id']))
     ____RoundTripTimeInfoWithType1_iE_Extensions__item__id_tab = CLASS(name='_tab_PCAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION')))
-    ____RoundTripTimeInfoWithType1_iE_Extensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____RoundTripTimeInfoWithType1_iE_Extensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___RoundTripTimeInfoWithType1_iE_Extensions__item__id._const_tab = ____RoundTripTimeInfoWithType1_iE_Extensions__item__id_tab
     ___RoundTripTimeInfoWithType1_iE_Extensions__item__id._const_tab_at = None
     ___RoundTripTimeInfoWithType1_iE_Extensions__item__id._const_tab_id = 'id'
     ___RoundTripTimeInfoWithType1_iE_Extensions__item__criticality = ENUM(name='criticality', mode=MODE_TYPE, tag=(1, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION'), ['criticality']))
     ____RoundTripTimeInfoWithType1_iE_Extensions__item__criticality_tab = CLASS(name='_tab_PCAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION')))
-    ____RoundTripTimeInfoWithType1_iE_Extensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____RoundTripTimeInfoWithType1_iE_Extensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___RoundTripTimeInfoWithType1_iE_Extensions__item__criticality._const_tab = ____RoundTripTimeInfoWithType1_iE_Extensions__item__criticality_tab
     ___RoundTripTimeInfoWithType1_iE_Extensions__item__criticality._const_tab_at = ('..', 'id')
     ___RoundTripTimeInfoWithType1_iE_Extensions__item__criticality._const_tab_id = 'criticality'
     ___RoundTripTimeInfoWithType1_iE_Extensions__item__extensionValue = OPEN(name='extensionValue', mode=MODE_TYPE, tag=(2, TAG_CONTEXT_SPEC, TAG_EXPLICIT), typeref=ASN1RefClassField(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION'), ['Extension']))
     ____RoundTripTimeInfoWithType1_iE_Extensions__item__extensionValue_tab = CLASS(name='_tab_PCAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION')))
-    ____RoundTripTimeInfoWithType1_iE_Extensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____RoundTripTimeInfoWithType1_iE_Extensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___RoundTripTimeInfoWithType1_iE_Extensions__item__extensionValue._const_tab = ____RoundTripTimeInfoWithType1_iE_Extensions__item__extensionValue_tab
     ___RoundTripTimeInfoWithType1_iE_Extensions__item__extensionValue._const_tab_at = ('..', 'id')
     ___RoundTripTimeInfoWithType1_iE_Extensions__item__extensionValue._const_tab_id = 'Extension'
@@ -3962,19 +3962,19 @@ class PCAP_IEs:
     __UE_PositioningMeasQuality_iE_Extensions__item_ = SEQ(name='_item_', mode=MODE_TYPE, typeref=ASN1RefType(('PCAP-Containers', 'ProtocolExtensionField')))
     ___UE_PositioningMeasQuality_iE_Extensions__item__id = INT(name='id', mode=MODE_TYPE, tag=(0, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION'), ['id']))
     ____UE_PositioningMeasQuality_iE_Extensions__item__id_tab = CLASS(name='_tab_PCAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION')))
-    ____UE_PositioningMeasQuality_iE_Extensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____UE_PositioningMeasQuality_iE_Extensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___UE_PositioningMeasQuality_iE_Extensions__item__id._const_tab = ____UE_PositioningMeasQuality_iE_Extensions__item__id_tab
     ___UE_PositioningMeasQuality_iE_Extensions__item__id._const_tab_at = None
     ___UE_PositioningMeasQuality_iE_Extensions__item__id._const_tab_id = 'id'
     ___UE_PositioningMeasQuality_iE_Extensions__item__criticality = ENUM(name='criticality', mode=MODE_TYPE, tag=(1, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION'), ['criticality']))
     ____UE_PositioningMeasQuality_iE_Extensions__item__criticality_tab = CLASS(name='_tab_PCAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION')))
-    ____UE_PositioningMeasQuality_iE_Extensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____UE_PositioningMeasQuality_iE_Extensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___UE_PositioningMeasQuality_iE_Extensions__item__criticality._const_tab = ____UE_PositioningMeasQuality_iE_Extensions__item__criticality_tab
     ___UE_PositioningMeasQuality_iE_Extensions__item__criticality._const_tab_at = ('..', 'id')
     ___UE_PositioningMeasQuality_iE_Extensions__item__criticality._const_tab_id = 'criticality'
     ___UE_PositioningMeasQuality_iE_Extensions__item__extensionValue = OPEN(name='extensionValue', mode=MODE_TYPE, tag=(2, TAG_CONTEXT_SPEC, TAG_EXPLICIT), typeref=ASN1RefClassField(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION'), ['Extension']))
     ____UE_PositioningMeasQuality_iE_Extensions__item__extensionValue_tab = CLASS(name='_tab_PCAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION')))
-    ____UE_PositioningMeasQuality_iE_Extensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____UE_PositioningMeasQuality_iE_Extensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___UE_PositioningMeasQuality_iE_Extensions__item__extensionValue._const_tab = ____UE_PositioningMeasQuality_iE_Extensions__item__extensionValue_tab
     ___UE_PositioningMeasQuality_iE_Extensions__item__extensionValue._const_tab_at = ('..', 'id')
     ___UE_PositioningMeasQuality_iE_Extensions__item__extensionValue._const_tab_id = 'Extension'
@@ -4014,19 +4014,19 @@ class PCAP_IEs:
     __UTRANAccessPointPositionAltitude_iE_Extensions__item_ = SEQ(name='_item_', mode=MODE_TYPE, typeref=ASN1RefType(('PCAP-Containers', 'ProtocolExtensionField')))
     ___UTRANAccessPointPositionAltitude_iE_Extensions__item__id = INT(name='id', mode=MODE_TYPE, tag=(0, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION'), ['id']))
     ____UTRANAccessPointPositionAltitude_iE_Extensions__item__id_tab = CLASS(name='_tab_PCAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION')))
-    ____UTRANAccessPointPositionAltitude_iE_Extensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____UTRANAccessPointPositionAltitude_iE_Extensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___UTRANAccessPointPositionAltitude_iE_Extensions__item__id._const_tab = ____UTRANAccessPointPositionAltitude_iE_Extensions__item__id_tab
     ___UTRANAccessPointPositionAltitude_iE_Extensions__item__id._const_tab_at = None
     ___UTRANAccessPointPositionAltitude_iE_Extensions__item__id._const_tab_id = 'id'
     ___UTRANAccessPointPositionAltitude_iE_Extensions__item__criticality = ENUM(name='criticality', mode=MODE_TYPE, tag=(1, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION'), ['criticality']))
     ____UTRANAccessPointPositionAltitude_iE_Extensions__item__criticality_tab = CLASS(name='_tab_PCAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION')))
-    ____UTRANAccessPointPositionAltitude_iE_Extensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____UTRANAccessPointPositionAltitude_iE_Extensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___UTRANAccessPointPositionAltitude_iE_Extensions__item__criticality._const_tab = ____UTRANAccessPointPositionAltitude_iE_Extensions__item__criticality_tab
     ___UTRANAccessPointPositionAltitude_iE_Extensions__item__criticality._const_tab_at = ('..', 'id')
     ___UTRANAccessPointPositionAltitude_iE_Extensions__item__criticality._const_tab_id = 'criticality'
     ___UTRANAccessPointPositionAltitude_iE_Extensions__item__extensionValue = OPEN(name='extensionValue', mode=MODE_TYPE, tag=(2, TAG_CONTEXT_SPEC, TAG_EXPLICIT), typeref=ASN1RefClassField(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION'), ['Extension']))
     ____UTRANAccessPointPositionAltitude_iE_Extensions__item__extensionValue_tab = CLASS(name='_tab_PCAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION')))
-    ____UTRANAccessPointPositionAltitude_iE_Extensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____UTRANAccessPointPositionAltitude_iE_Extensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___UTRANAccessPointPositionAltitude_iE_Extensions__item__extensionValue._const_tab = ____UTRANAccessPointPositionAltitude_iE_Extensions__item__extensionValue_tab
     ___UTRANAccessPointPositionAltitude_iE_Extensions__item__extensionValue._const_tab_at = ('..', 'id')
     ___UTRANAccessPointPositionAltitude_iE_Extensions__item__extensionValue._const_tab_id = 'Extension'
@@ -4057,19 +4057,19 @@ class PCAP_IEs:
     __RxTimingDeviationInfo_iE_Extensions__item_ = SEQ(name='_item_', mode=MODE_TYPE, typeref=ASN1RefType(('PCAP-Containers', 'ProtocolExtensionField')))
     ___RxTimingDeviationInfo_iE_Extensions__item__id = INT(name='id', mode=MODE_TYPE, tag=(0, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION'), ['id']))
     ____RxTimingDeviationInfo_iE_Extensions__item__id_tab = CLASS(name='_tab_PCAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION')))
-    ____RxTimingDeviationInfo_iE_Extensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____RxTimingDeviationInfo_iE_Extensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___RxTimingDeviationInfo_iE_Extensions__item__id._const_tab = ____RxTimingDeviationInfo_iE_Extensions__item__id_tab
     ___RxTimingDeviationInfo_iE_Extensions__item__id._const_tab_at = None
     ___RxTimingDeviationInfo_iE_Extensions__item__id._const_tab_id = 'id'
     ___RxTimingDeviationInfo_iE_Extensions__item__criticality = ENUM(name='criticality', mode=MODE_TYPE, tag=(1, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION'), ['criticality']))
     ____RxTimingDeviationInfo_iE_Extensions__item__criticality_tab = CLASS(name='_tab_PCAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION')))
-    ____RxTimingDeviationInfo_iE_Extensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____RxTimingDeviationInfo_iE_Extensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___RxTimingDeviationInfo_iE_Extensions__item__criticality._const_tab = ____RxTimingDeviationInfo_iE_Extensions__item__criticality_tab
     ___RxTimingDeviationInfo_iE_Extensions__item__criticality._const_tab_at = ('..', 'id')
     ___RxTimingDeviationInfo_iE_Extensions__item__criticality._const_tab_id = 'criticality'
     ___RxTimingDeviationInfo_iE_Extensions__item__extensionValue = OPEN(name='extensionValue', mode=MODE_TYPE, tag=(2, TAG_CONTEXT_SPEC, TAG_EXPLICIT), typeref=ASN1RefClassField(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION'), ['Extension']))
     ____RxTimingDeviationInfo_iE_Extensions__item__extensionValue_tab = CLASS(name='_tab_PCAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION')))
-    ____RxTimingDeviationInfo_iE_Extensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____RxTimingDeviationInfo_iE_Extensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___RxTimingDeviationInfo_iE_Extensions__item__extensionValue._const_tab = ____RxTimingDeviationInfo_iE_Extensions__item__extensionValue_tab
     ___RxTimingDeviationInfo_iE_Extensions__item__extensionValue._const_tab_at = ('..', 'id')
     ___RxTimingDeviationInfo_iE_Extensions__item__extensionValue._const_tab_id = 'Extension'
@@ -4101,7 +4101,7 @@ class PCAP_IEs:
     ___RxTimingDeviationLCRInfo_iE_Extensions__item__id = INT(name='id', mode=MODE_TYPE, tag=(0, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION'), ['id']))
     ____RxTimingDeviationLCRInfo_iE_Extensions__item__id_tab = CLASS(name='_tab_PCAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION')))
     _____RxTimingDeviationLCRInfo_iE_Extensions__item__id_tab_val_Extension_0 = INT(name='Extension', mode=MODE_TYPE, typeref=ASN1RefType(('PCAP-IEs', 'ExtendedTimingAdvanceLCR')))
-    ____RxTimingDeviationLCRInfo_iE_Extensions__item__id_tab._val = ASN1Set(rv=[dict([('id', 81), ('criticality', 'ignore'), ('Extension', _____RxTimingDeviationLCRInfo_iE_Extensions__item__id_tab_val_Extension_0), ('presence', 'optional')])], rr=[], ev=None, er=[])
+    ____RxTimingDeviationLCRInfo_iE_Extensions__item__id_tab._val = ASN1Set(rv=[dict([('id', 81), ('criticality', 'ignore'), ('Extension', _____RxTimingDeviationLCRInfo_iE_Extensions__item__id_tab_val_Extension_0), ('presence', 'optional')])], rr=[], ev=[], er=[])
     ___RxTimingDeviationLCRInfo_iE_Extensions__item__id._const_tab = ____RxTimingDeviationLCRInfo_iE_Extensions__item__id_tab
     ___RxTimingDeviationLCRInfo_iE_Extensions__item__id._const_tab_at = None
     ___RxTimingDeviationLCRInfo_iE_Extensions__item__id._const_tab_id = 'id'
@@ -4145,19 +4145,19 @@ class PCAP_IEs:
     __RxTimingDeviation768Info_iE_Extensions__item_ = SEQ(name='_item_', mode=MODE_TYPE, typeref=ASN1RefType(('PCAP-Containers', 'ProtocolExtensionField')))
     ___RxTimingDeviation768Info_iE_Extensions__item__id = INT(name='id', mode=MODE_TYPE, tag=(0, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION'), ['id']))
     ____RxTimingDeviation768Info_iE_Extensions__item__id_tab = CLASS(name='_tab_PCAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION')))
-    ____RxTimingDeviation768Info_iE_Extensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____RxTimingDeviation768Info_iE_Extensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___RxTimingDeviation768Info_iE_Extensions__item__id._const_tab = ____RxTimingDeviation768Info_iE_Extensions__item__id_tab
     ___RxTimingDeviation768Info_iE_Extensions__item__id._const_tab_at = None
     ___RxTimingDeviation768Info_iE_Extensions__item__id._const_tab_id = 'id'
     ___RxTimingDeviation768Info_iE_Extensions__item__criticality = ENUM(name='criticality', mode=MODE_TYPE, tag=(1, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION'), ['criticality']))
     ____RxTimingDeviation768Info_iE_Extensions__item__criticality_tab = CLASS(name='_tab_PCAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION')))
-    ____RxTimingDeviation768Info_iE_Extensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____RxTimingDeviation768Info_iE_Extensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___RxTimingDeviation768Info_iE_Extensions__item__criticality._const_tab = ____RxTimingDeviation768Info_iE_Extensions__item__criticality_tab
     ___RxTimingDeviation768Info_iE_Extensions__item__criticality._const_tab_at = ('..', 'id')
     ___RxTimingDeviation768Info_iE_Extensions__item__criticality._const_tab_id = 'criticality'
     ___RxTimingDeviation768Info_iE_Extensions__item__extensionValue = OPEN(name='extensionValue', mode=MODE_TYPE, tag=(2, TAG_CONTEXT_SPEC, TAG_EXPLICIT), typeref=ASN1RefClassField(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION'), ['Extension']))
     ____RxTimingDeviation768Info_iE_Extensions__item__extensionValue_tab = CLASS(name='_tab_PCAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION')))
-    ____RxTimingDeviation768Info_iE_Extensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____RxTimingDeviation768Info_iE_Extensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___RxTimingDeviation768Info_iE_Extensions__item__extensionValue._const_tab = ____RxTimingDeviation768Info_iE_Extensions__item__extensionValue_tab
     ___RxTimingDeviation768Info_iE_Extensions__item__extensionValue._const_tab_at = ('..', 'id')
     ___RxTimingDeviation768Info_iE_Extensions__item__extensionValue._const_tab_id = 'Extension'
@@ -4188,19 +4188,19 @@ class PCAP_IEs:
     __RxTimingDeviation384extInfo_iE_Extensions__item_ = SEQ(name='_item_', mode=MODE_TYPE, typeref=ASN1RefType(('PCAP-Containers', 'ProtocolExtensionField')))
     ___RxTimingDeviation384extInfo_iE_Extensions__item__id = INT(name='id', mode=MODE_TYPE, tag=(0, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION'), ['id']))
     ____RxTimingDeviation384extInfo_iE_Extensions__item__id_tab = CLASS(name='_tab_PCAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION')))
-    ____RxTimingDeviation384extInfo_iE_Extensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____RxTimingDeviation384extInfo_iE_Extensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___RxTimingDeviation384extInfo_iE_Extensions__item__id._const_tab = ____RxTimingDeviation384extInfo_iE_Extensions__item__id_tab
     ___RxTimingDeviation384extInfo_iE_Extensions__item__id._const_tab_at = None
     ___RxTimingDeviation384extInfo_iE_Extensions__item__id._const_tab_id = 'id'
     ___RxTimingDeviation384extInfo_iE_Extensions__item__criticality = ENUM(name='criticality', mode=MODE_TYPE, tag=(1, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION'), ['criticality']))
     ____RxTimingDeviation384extInfo_iE_Extensions__item__criticality_tab = CLASS(name='_tab_PCAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION')))
-    ____RxTimingDeviation384extInfo_iE_Extensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____RxTimingDeviation384extInfo_iE_Extensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___RxTimingDeviation384extInfo_iE_Extensions__item__criticality._const_tab = ____RxTimingDeviation384extInfo_iE_Extensions__item__criticality_tab
     ___RxTimingDeviation384extInfo_iE_Extensions__item__criticality._const_tab_at = ('..', 'id')
     ___RxTimingDeviation384extInfo_iE_Extensions__item__criticality._const_tab_id = 'criticality'
     ___RxTimingDeviation384extInfo_iE_Extensions__item__extensionValue = OPEN(name='extensionValue', mode=MODE_TYPE, tag=(2, TAG_CONTEXT_SPEC, TAG_EXPLICIT), typeref=ASN1RefClassField(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION'), ['Extension']))
     ____RxTimingDeviation384extInfo_iE_Extensions__item__extensionValue_tab = CLASS(name='_tab_PCAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION')))
-    ____RxTimingDeviation384extInfo_iE_Extensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____RxTimingDeviation384extInfo_iE_Extensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___RxTimingDeviation384extInfo_iE_Extensions__item__extensionValue._const_tab = ____RxTimingDeviation384extInfo_iE_Extensions__item__extensionValue_tab
     ___RxTimingDeviation384extInfo_iE_Extensions__item__extensionValue._const_tab_at = ('..', 'id')
     ___RxTimingDeviation384extInfo_iE_Extensions__item__extensionValue._const_tab_id = 'Extension'
@@ -4231,19 +4231,19 @@ class PCAP_IEs:
     __AddMeasurementInfo_iE_Extensions__item_ = SEQ(name='_item_', mode=MODE_TYPE, typeref=ASN1RefType(('PCAP-Containers', 'ProtocolExtensionField')))
     ___AddMeasurementInfo_iE_Extensions__item__id = INT(name='id', mode=MODE_TYPE, tag=(0, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION'), ['id']))
     ____AddMeasurementInfo_iE_Extensions__item__id_tab = CLASS(name='_tab_PCAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION')))
-    ____AddMeasurementInfo_iE_Extensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____AddMeasurementInfo_iE_Extensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___AddMeasurementInfo_iE_Extensions__item__id._const_tab = ____AddMeasurementInfo_iE_Extensions__item__id_tab
     ___AddMeasurementInfo_iE_Extensions__item__id._const_tab_at = None
     ___AddMeasurementInfo_iE_Extensions__item__id._const_tab_id = 'id'
     ___AddMeasurementInfo_iE_Extensions__item__criticality = ENUM(name='criticality', mode=MODE_TYPE, tag=(1, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION'), ['criticality']))
     ____AddMeasurementInfo_iE_Extensions__item__criticality_tab = CLASS(name='_tab_PCAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION')))
-    ____AddMeasurementInfo_iE_Extensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____AddMeasurementInfo_iE_Extensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___AddMeasurementInfo_iE_Extensions__item__criticality._const_tab = ____AddMeasurementInfo_iE_Extensions__item__criticality_tab
     ___AddMeasurementInfo_iE_Extensions__item__criticality._const_tab_at = ('..', 'id')
     ___AddMeasurementInfo_iE_Extensions__item__criticality._const_tab_id = 'criticality'
     ___AddMeasurementInfo_iE_Extensions__item__extensionValue = OPEN(name='extensionValue', mode=MODE_TYPE, tag=(2, TAG_CONTEXT_SPEC, TAG_EXPLICIT), typeref=ASN1RefClassField(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION'), ['Extension']))
     ____AddMeasurementInfo_iE_Extensions__item__extensionValue_tab = CLASS(name='_tab_PCAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION')))
-    ____AddMeasurementInfo_iE_Extensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____AddMeasurementInfo_iE_Extensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___AddMeasurementInfo_iE_Extensions__item__extensionValue._const_tab = ____AddMeasurementInfo_iE_Extensions__item__extensionValue_tab
     ___AddMeasurementInfo_iE_Extensions__item__extensionValue._const_tab_at = ('..', 'id')
     ___AddMeasurementInfo_iE_Extensions__item__extensionValue._const_tab_id = 'Extension'
@@ -4274,19 +4274,19 @@ class PCAP_IEs:
     __AngleOfArrivalLCR_iE_Extensions__item_ = SEQ(name='_item_', mode=MODE_TYPE, typeref=ASN1RefType(('PCAP-Containers', 'ProtocolExtensionField')))
     ___AngleOfArrivalLCR_iE_Extensions__item__id = INT(name='id', mode=MODE_TYPE, tag=(0, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION'), ['id']))
     ____AngleOfArrivalLCR_iE_Extensions__item__id_tab = CLASS(name='_tab_PCAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION')))
-    ____AngleOfArrivalLCR_iE_Extensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____AngleOfArrivalLCR_iE_Extensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___AngleOfArrivalLCR_iE_Extensions__item__id._const_tab = ____AngleOfArrivalLCR_iE_Extensions__item__id_tab
     ___AngleOfArrivalLCR_iE_Extensions__item__id._const_tab_at = None
     ___AngleOfArrivalLCR_iE_Extensions__item__id._const_tab_id = 'id'
     ___AngleOfArrivalLCR_iE_Extensions__item__criticality = ENUM(name='criticality', mode=MODE_TYPE, tag=(1, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION'), ['criticality']))
     ____AngleOfArrivalLCR_iE_Extensions__item__criticality_tab = CLASS(name='_tab_PCAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION')))
-    ____AngleOfArrivalLCR_iE_Extensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____AngleOfArrivalLCR_iE_Extensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___AngleOfArrivalLCR_iE_Extensions__item__criticality._const_tab = ____AngleOfArrivalLCR_iE_Extensions__item__criticality_tab
     ___AngleOfArrivalLCR_iE_Extensions__item__criticality._const_tab_at = ('..', 'id')
     ___AngleOfArrivalLCR_iE_Extensions__item__criticality._const_tab_id = 'criticality'
     ___AngleOfArrivalLCR_iE_Extensions__item__extensionValue = OPEN(name='extensionValue', mode=MODE_TYPE, tag=(2, TAG_CONTEXT_SPEC, TAG_EXPLICIT), typeref=ASN1RefClassField(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION'), ['Extension']))
     ____AngleOfArrivalLCR_iE_Extensions__item__extensionValue_tab = CLASS(name='_tab_PCAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION')))
-    ____AngleOfArrivalLCR_iE_Extensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____AngleOfArrivalLCR_iE_Extensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___AngleOfArrivalLCR_iE_Extensions__item__extensionValue._const_tab = ____AngleOfArrivalLCR_iE_Extensions__item__extensionValue_tab
     ___AngleOfArrivalLCR_iE_Extensions__item__extensionValue._const_tab_at = ('..', 'id')
     ___AngleOfArrivalLCR_iE_Extensions__item__extensionValue._const_tab_id = 'Extension'
@@ -4375,19 +4375,19 @@ class PCAP_IEs:
     __CellId_IRATMeasuredResultsInfoList_iE_Extenstions__item_ = SEQ(name='_item_', mode=MODE_TYPE, typeref=ASN1RefType(('PCAP-Containers', 'ProtocolExtensionField')))
     ___CellId_IRATMeasuredResultsInfoList_iE_Extenstions__item__id = INT(name='id', mode=MODE_TYPE, tag=(0, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION'), ['id']))
     ____CellId_IRATMeasuredResultsInfoList_iE_Extenstions__item__id_tab = CLASS(name='_tab_PCAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION')))
-    ____CellId_IRATMeasuredResultsInfoList_iE_Extenstions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____CellId_IRATMeasuredResultsInfoList_iE_Extenstions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___CellId_IRATMeasuredResultsInfoList_iE_Extenstions__item__id._const_tab = ____CellId_IRATMeasuredResultsInfoList_iE_Extenstions__item__id_tab
     ___CellId_IRATMeasuredResultsInfoList_iE_Extenstions__item__id._const_tab_at = None
     ___CellId_IRATMeasuredResultsInfoList_iE_Extenstions__item__id._const_tab_id = 'id'
     ___CellId_IRATMeasuredResultsInfoList_iE_Extenstions__item__criticality = ENUM(name='criticality', mode=MODE_TYPE, tag=(1, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION'), ['criticality']))
     ____CellId_IRATMeasuredResultsInfoList_iE_Extenstions__item__criticality_tab = CLASS(name='_tab_PCAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION')))
-    ____CellId_IRATMeasuredResultsInfoList_iE_Extenstions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____CellId_IRATMeasuredResultsInfoList_iE_Extenstions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___CellId_IRATMeasuredResultsInfoList_iE_Extenstions__item__criticality._const_tab = ____CellId_IRATMeasuredResultsInfoList_iE_Extenstions__item__criticality_tab
     ___CellId_IRATMeasuredResultsInfoList_iE_Extenstions__item__criticality._const_tab_at = ('..', 'id')
     ___CellId_IRATMeasuredResultsInfoList_iE_Extenstions__item__criticality._const_tab_id = 'criticality'
     ___CellId_IRATMeasuredResultsInfoList_iE_Extenstions__item__extensionValue = OPEN(name='extensionValue', mode=MODE_TYPE, tag=(2, TAG_CONTEXT_SPEC, TAG_EXPLICIT), typeref=ASN1RefClassField(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION'), ['Extension']))
     ____CellId_IRATMeasuredResultsInfoList_iE_Extenstions__item__extensionValue_tab = CLASS(name='_tab_PCAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION')))
-    ____CellId_IRATMeasuredResultsInfoList_iE_Extenstions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____CellId_IRATMeasuredResultsInfoList_iE_Extenstions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___CellId_IRATMeasuredResultsInfoList_iE_Extenstions__item__extensionValue._const_tab = ____CellId_IRATMeasuredResultsInfoList_iE_Extenstions__item__extensionValue_tab
     ___CellId_IRATMeasuredResultsInfoList_iE_Extenstions__item__extensionValue._const_tab_at = ('..', 'id')
     ___CellId_IRATMeasuredResultsInfoList_iE_Extenstions__item__extensionValue._const_tab_id = 'Extension'
@@ -4424,19 +4424,19 @@ class PCAP_IEs:
     __GERAN_MeasuredResultsInfo_iE_Extenstions__item_ = SEQ(name='_item_', mode=MODE_TYPE, typeref=ASN1RefType(('PCAP-Containers', 'ProtocolExtensionField')))
     ___GERAN_MeasuredResultsInfo_iE_Extenstions__item__id = INT(name='id', mode=MODE_TYPE, tag=(0, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION'), ['id']))
     ____GERAN_MeasuredResultsInfo_iE_Extenstions__item__id_tab = CLASS(name='_tab_PCAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION')))
-    ____GERAN_MeasuredResultsInfo_iE_Extenstions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____GERAN_MeasuredResultsInfo_iE_Extenstions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___GERAN_MeasuredResultsInfo_iE_Extenstions__item__id._const_tab = ____GERAN_MeasuredResultsInfo_iE_Extenstions__item__id_tab
     ___GERAN_MeasuredResultsInfo_iE_Extenstions__item__id._const_tab_at = None
     ___GERAN_MeasuredResultsInfo_iE_Extenstions__item__id._const_tab_id = 'id'
     ___GERAN_MeasuredResultsInfo_iE_Extenstions__item__criticality = ENUM(name='criticality', mode=MODE_TYPE, tag=(1, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION'), ['criticality']))
     ____GERAN_MeasuredResultsInfo_iE_Extenstions__item__criticality_tab = CLASS(name='_tab_PCAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION')))
-    ____GERAN_MeasuredResultsInfo_iE_Extenstions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____GERAN_MeasuredResultsInfo_iE_Extenstions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___GERAN_MeasuredResultsInfo_iE_Extenstions__item__criticality._const_tab = ____GERAN_MeasuredResultsInfo_iE_Extenstions__item__criticality_tab
     ___GERAN_MeasuredResultsInfo_iE_Extenstions__item__criticality._const_tab_at = ('..', 'id')
     ___GERAN_MeasuredResultsInfo_iE_Extenstions__item__criticality._const_tab_id = 'criticality'
     ___GERAN_MeasuredResultsInfo_iE_Extenstions__item__extensionValue = OPEN(name='extensionValue', mode=MODE_TYPE, tag=(2, TAG_CONTEXT_SPEC, TAG_EXPLICIT), typeref=ASN1RefClassField(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION'), ['Extension']))
     ____GERAN_MeasuredResultsInfo_iE_Extenstions__item__extensionValue_tab = CLASS(name='_tab_PCAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION')))
-    ____GERAN_MeasuredResultsInfo_iE_Extenstions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____GERAN_MeasuredResultsInfo_iE_Extenstions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___GERAN_MeasuredResultsInfo_iE_Extenstions__item__extensionValue._const_tab = ____GERAN_MeasuredResultsInfo_iE_Extenstions__item__extensionValue_tab
     ___GERAN_MeasuredResultsInfo_iE_Extenstions__item__extensionValue._const_tab_at = ('..', 'id')
     ___GERAN_MeasuredResultsInfo_iE_Extenstions__item__extensionValue._const_tab_id = 'Extension'
@@ -4471,19 +4471,19 @@ class PCAP_IEs:
     __GERANCellGlobalID_iE_Extenstions__item_ = SEQ(name='_item_', mode=MODE_TYPE, typeref=ASN1RefType(('PCAP-Containers', 'ProtocolExtensionField')))
     ___GERANCellGlobalID_iE_Extenstions__item__id = INT(name='id', mode=MODE_TYPE, tag=(0, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION'), ['id']))
     ____GERANCellGlobalID_iE_Extenstions__item__id_tab = CLASS(name='_tab_PCAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION')))
-    ____GERANCellGlobalID_iE_Extenstions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____GERANCellGlobalID_iE_Extenstions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___GERANCellGlobalID_iE_Extenstions__item__id._const_tab = ____GERANCellGlobalID_iE_Extenstions__item__id_tab
     ___GERANCellGlobalID_iE_Extenstions__item__id._const_tab_at = None
     ___GERANCellGlobalID_iE_Extenstions__item__id._const_tab_id = 'id'
     ___GERANCellGlobalID_iE_Extenstions__item__criticality = ENUM(name='criticality', mode=MODE_TYPE, tag=(1, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION'), ['criticality']))
     ____GERANCellGlobalID_iE_Extenstions__item__criticality_tab = CLASS(name='_tab_PCAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION')))
-    ____GERANCellGlobalID_iE_Extenstions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____GERANCellGlobalID_iE_Extenstions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___GERANCellGlobalID_iE_Extenstions__item__criticality._const_tab = ____GERANCellGlobalID_iE_Extenstions__item__criticality_tab
     ___GERANCellGlobalID_iE_Extenstions__item__criticality._const_tab_at = ('..', 'id')
     ___GERANCellGlobalID_iE_Extenstions__item__criticality._const_tab_id = 'criticality'
     ___GERANCellGlobalID_iE_Extenstions__item__extensionValue = OPEN(name='extensionValue', mode=MODE_TYPE, tag=(2, TAG_CONTEXT_SPEC, TAG_EXPLICIT), typeref=ASN1RefClassField(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION'), ['Extension']))
     ____GERANCellGlobalID_iE_Extenstions__item__extensionValue_tab = CLASS(name='_tab_PCAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION')))
-    ____GERANCellGlobalID_iE_Extenstions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____GERANCellGlobalID_iE_Extenstions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___GERANCellGlobalID_iE_Extenstions__item__extensionValue._const_tab = ____GERANCellGlobalID_iE_Extenstions__item__extensionValue_tab
     ___GERANCellGlobalID_iE_Extenstions__item__extensionValue._const_tab_at = ('..', 'id')
     ___GERANCellGlobalID_iE_Extenstions__item__extensionValue._const_tab_id = 'Extension'
@@ -4549,7 +4549,7 @@ class PCAP_IEs:
     ___CellIDPositioning_iE_Extensions__item__id = INT(name='id', mode=MODE_TYPE, tag=(0, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION'), ['id']))
     ____CellIDPositioning_iE_Extensions__item__id_tab = CLASS(name='_tab_PCAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION')))
     _____CellIDPositioning_iE_Extensions__item__id_tab_val_Extension_0 = SEQ(name='Extension', mode=MODE_TYPE, typeref=ASN1RefType(('PCAP-IEs', 'RequestedCellIDGERANMeasurements')))
-    ____CellIDPositioning_iE_Extensions__item__id_tab._val = ASN1Set(rv=[dict([('id', 124), ('criticality', 'reject'), ('Extension', _____CellIDPositioning_iE_Extensions__item__id_tab_val_Extension_0), ('presence', 'optional')])], rr=[], ev=None, er=[])
+    ____CellIDPositioning_iE_Extensions__item__id_tab._val = ASN1Set(rv=[dict([('id', 124), ('criticality', 'reject'), ('Extension', _____CellIDPositioning_iE_Extensions__item__id_tab_val_Extension_0), ('presence', 'optional')])], rr=[], ev=[], er=[])
     ___CellIDPositioning_iE_Extensions__item__id._const_tab = ____CellIDPositioning_iE_Extensions__item__id_tab
     ___CellIDPositioning_iE_Extensions__item__id._const_tab_at = None
     ___CellIDPositioning_iE_Extensions__item__id._const_tab_id = 'id'
@@ -4592,19 +4592,19 @@ class PCAP_IEs:
     ___RequestedCellIDMeasurements_fdd_iE_Extensions__item_ = SEQ(name='_item_', mode=MODE_TYPE, typeref=ASN1RefType(('PCAP-Containers', 'ProtocolExtensionField')))
     ____RequestedCellIDMeasurements_fdd_iE_Extensions__item__id = INT(name='id', mode=MODE_TYPE, tag=(0, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION'), ['id']))
     _____RequestedCellIDMeasurements_fdd_iE_Extensions__item__id_tab = CLASS(name='_tab_PCAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION')))
-    _____RequestedCellIDMeasurements_fdd_iE_Extensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    _____RequestedCellIDMeasurements_fdd_iE_Extensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ____RequestedCellIDMeasurements_fdd_iE_Extensions__item__id._const_tab = _____RequestedCellIDMeasurements_fdd_iE_Extensions__item__id_tab
     ____RequestedCellIDMeasurements_fdd_iE_Extensions__item__id._const_tab_at = None
     ____RequestedCellIDMeasurements_fdd_iE_Extensions__item__id._const_tab_id = 'id'
     ____RequestedCellIDMeasurements_fdd_iE_Extensions__item__criticality = ENUM(name='criticality', mode=MODE_TYPE, tag=(1, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION'), ['criticality']))
     _____RequestedCellIDMeasurements_fdd_iE_Extensions__item__criticality_tab = CLASS(name='_tab_PCAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION')))
-    _____RequestedCellIDMeasurements_fdd_iE_Extensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    _____RequestedCellIDMeasurements_fdd_iE_Extensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ____RequestedCellIDMeasurements_fdd_iE_Extensions__item__criticality._const_tab = _____RequestedCellIDMeasurements_fdd_iE_Extensions__item__criticality_tab
     ____RequestedCellIDMeasurements_fdd_iE_Extensions__item__criticality._const_tab_at = ('..', 'id')
     ____RequestedCellIDMeasurements_fdd_iE_Extensions__item__criticality._const_tab_id = 'criticality'
     ____RequestedCellIDMeasurements_fdd_iE_Extensions__item__extensionValue = OPEN(name='extensionValue', mode=MODE_TYPE, tag=(2, TAG_CONTEXT_SPEC, TAG_EXPLICIT), typeref=ASN1RefClassField(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION'), ['Extension']))
     _____RequestedCellIDMeasurements_fdd_iE_Extensions__item__extensionValue_tab = CLASS(name='_tab_PCAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION')))
-    _____RequestedCellIDMeasurements_fdd_iE_Extensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    _____RequestedCellIDMeasurements_fdd_iE_Extensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ____RequestedCellIDMeasurements_fdd_iE_Extensions__item__extensionValue._const_tab = _____RequestedCellIDMeasurements_fdd_iE_Extensions__item__extensionValue_tab
     ____RequestedCellIDMeasurements_fdd_iE_Extensions__item__extensionValue._const_tab_at = ('..', 'id')
     ____RequestedCellIDMeasurements_fdd_iE_Extensions__item__extensionValue._const_tab_id = 'Extension'
@@ -4637,19 +4637,19 @@ class PCAP_IEs:
     ___RequestedCellIDMeasurements_tdd_iE_Extensions__item_ = SEQ(name='_item_', mode=MODE_TYPE, typeref=ASN1RefType(('PCAP-Containers', 'ProtocolExtensionField')))
     ____RequestedCellIDMeasurements_tdd_iE_Extensions__item__id = INT(name='id', mode=MODE_TYPE, tag=(0, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION'), ['id']))
     _____RequestedCellIDMeasurements_tdd_iE_Extensions__item__id_tab = CLASS(name='_tab_PCAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION')))
-    _____RequestedCellIDMeasurements_tdd_iE_Extensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    _____RequestedCellIDMeasurements_tdd_iE_Extensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ____RequestedCellIDMeasurements_tdd_iE_Extensions__item__id._const_tab = _____RequestedCellIDMeasurements_tdd_iE_Extensions__item__id_tab
     ____RequestedCellIDMeasurements_tdd_iE_Extensions__item__id._const_tab_at = None
     ____RequestedCellIDMeasurements_tdd_iE_Extensions__item__id._const_tab_id = 'id'
     ____RequestedCellIDMeasurements_tdd_iE_Extensions__item__criticality = ENUM(name='criticality', mode=MODE_TYPE, tag=(1, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION'), ['criticality']))
     _____RequestedCellIDMeasurements_tdd_iE_Extensions__item__criticality_tab = CLASS(name='_tab_PCAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION')))
-    _____RequestedCellIDMeasurements_tdd_iE_Extensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    _____RequestedCellIDMeasurements_tdd_iE_Extensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ____RequestedCellIDMeasurements_tdd_iE_Extensions__item__criticality._const_tab = _____RequestedCellIDMeasurements_tdd_iE_Extensions__item__criticality_tab
     ____RequestedCellIDMeasurements_tdd_iE_Extensions__item__criticality._const_tab_at = ('..', 'id')
     ____RequestedCellIDMeasurements_tdd_iE_Extensions__item__criticality._const_tab_id = 'criticality'
     ____RequestedCellIDMeasurements_tdd_iE_Extensions__item__extensionValue = OPEN(name='extensionValue', mode=MODE_TYPE, tag=(2, TAG_CONTEXT_SPEC, TAG_EXPLICIT), typeref=ASN1RefClassField(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION'), ['Extension']))
     _____RequestedCellIDMeasurements_tdd_iE_Extensions__item__extensionValue_tab = CLASS(name='_tab_PCAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION')))
-    _____RequestedCellIDMeasurements_tdd_iE_Extensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    _____RequestedCellIDMeasurements_tdd_iE_Extensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ____RequestedCellIDMeasurements_tdd_iE_Extensions__item__extensionValue._const_tab = _____RequestedCellIDMeasurements_tdd_iE_Extensions__item__extensionValue_tab
     ____RequestedCellIDMeasurements_tdd_iE_Extensions__item__extensionValue._const_tab_at = ('..', 'id')
     ____RequestedCellIDMeasurements_tdd_iE_Extensions__item__extensionValue._const_tab_id = 'Extension'
@@ -4693,19 +4693,19 @@ class PCAP_IEs:
     __RequestedCellIDGERANMeasurements_iE_Extensions__item_ = SEQ(name='_item_', mode=MODE_TYPE, typeref=ASN1RefType(('PCAP-Containers', 'ProtocolExtensionField')))
     ___RequestedCellIDGERANMeasurements_iE_Extensions__item__id = INT(name='id', mode=MODE_TYPE, tag=(0, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION'), ['id']))
     ____RequestedCellIDGERANMeasurements_iE_Extensions__item__id_tab = CLASS(name='_tab_PCAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION')))
-    ____RequestedCellIDGERANMeasurements_iE_Extensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____RequestedCellIDGERANMeasurements_iE_Extensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___RequestedCellIDGERANMeasurements_iE_Extensions__item__id._const_tab = ____RequestedCellIDGERANMeasurements_iE_Extensions__item__id_tab
     ___RequestedCellIDGERANMeasurements_iE_Extensions__item__id._const_tab_at = None
     ___RequestedCellIDGERANMeasurements_iE_Extensions__item__id._const_tab_id = 'id'
     ___RequestedCellIDGERANMeasurements_iE_Extensions__item__criticality = ENUM(name='criticality', mode=MODE_TYPE, tag=(1, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION'), ['criticality']))
     ____RequestedCellIDGERANMeasurements_iE_Extensions__item__criticality_tab = CLASS(name='_tab_PCAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION')))
-    ____RequestedCellIDGERANMeasurements_iE_Extensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____RequestedCellIDGERANMeasurements_iE_Extensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___RequestedCellIDGERANMeasurements_iE_Extensions__item__criticality._const_tab = ____RequestedCellIDGERANMeasurements_iE_Extensions__item__criticality_tab
     ___RequestedCellIDGERANMeasurements_iE_Extensions__item__criticality._const_tab_at = ('..', 'id')
     ___RequestedCellIDGERANMeasurements_iE_Extensions__item__criticality._const_tab_id = 'criticality'
     ___RequestedCellIDGERANMeasurements_iE_Extensions__item__extensionValue = OPEN(name='extensionValue', mode=MODE_TYPE, tag=(2, TAG_CONTEXT_SPEC, TAG_EXPLICIT), typeref=ASN1RefClassField(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION'), ['Extension']))
     ____RequestedCellIDGERANMeasurements_iE_Extensions__item__extensionValue_tab = CLASS(name='_tab_PCAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION')))
-    ____RequestedCellIDGERANMeasurements_iE_Extensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____RequestedCellIDGERANMeasurements_iE_Extensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___RequestedCellIDGERANMeasurements_iE_Extensions__item__extensionValue._const_tab = ____RequestedCellIDGERANMeasurements_iE_Extensions__item__extensionValue_tab
     ___RequestedCellIDGERANMeasurements_iE_Extensions__item__extensionValue._const_tab_at = ('..', 'id')
     ___RequestedCellIDGERANMeasurements_iE_Extensions__item__extensionValue._const_tab_id = 'Extension'
@@ -4743,19 +4743,19 @@ class PCAP_IEs:
     __CriticalityDiagnostics_iE_Extensions__item_ = SEQ(name='_item_', mode=MODE_TYPE, typeref=ASN1RefType(('PCAP-Containers', 'ProtocolExtensionField')))
     ___CriticalityDiagnostics_iE_Extensions__item__id = INT(name='id', mode=MODE_TYPE, tag=(0, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION'), ['id']))
     ____CriticalityDiagnostics_iE_Extensions__item__id_tab = CLASS(name='_tab_PCAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION')))
-    ____CriticalityDiagnostics_iE_Extensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____CriticalityDiagnostics_iE_Extensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___CriticalityDiagnostics_iE_Extensions__item__id._const_tab = ____CriticalityDiagnostics_iE_Extensions__item__id_tab
     ___CriticalityDiagnostics_iE_Extensions__item__id._const_tab_at = None
     ___CriticalityDiagnostics_iE_Extensions__item__id._const_tab_id = 'id'
     ___CriticalityDiagnostics_iE_Extensions__item__criticality = ENUM(name='criticality', mode=MODE_TYPE, tag=(1, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION'), ['criticality']))
     ____CriticalityDiagnostics_iE_Extensions__item__criticality_tab = CLASS(name='_tab_PCAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION')))
-    ____CriticalityDiagnostics_iE_Extensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____CriticalityDiagnostics_iE_Extensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___CriticalityDiagnostics_iE_Extensions__item__criticality._const_tab = ____CriticalityDiagnostics_iE_Extensions__item__criticality_tab
     ___CriticalityDiagnostics_iE_Extensions__item__criticality._const_tab_at = ('..', 'id')
     ___CriticalityDiagnostics_iE_Extensions__item__criticality._const_tab_id = 'criticality'
     ___CriticalityDiagnostics_iE_Extensions__item__extensionValue = OPEN(name='extensionValue', mode=MODE_TYPE, tag=(2, TAG_CONTEXT_SPEC, TAG_EXPLICIT), typeref=ASN1RefClassField(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION'), ['Extension']))
     ____CriticalityDiagnostics_iE_Extensions__item__extensionValue_tab = CLASS(name='_tab_PCAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION')))
-    ____CriticalityDiagnostics_iE_Extensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____CriticalityDiagnostics_iE_Extensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___CriticalityDiagnostics_iE_Extensions__item__extensionValue._const_tab = ____CriticalityDiagnostics_iE_Extensions__item__extensionValue_tab
     ___CriticalityDiagnostics_iE_Extensions__item__extensionValue._const_tab_at = ('..', 'id')
     ___CriticalityDiagnostics_iE_Extensions__item__extensionValue._const_tab_id = 'Extension'
@@ -4789,19 +4789,19 @@ class PCAP_IEs:
     ___CriticalityDiagnostics_IE_List__item__iE_Extensions__item_ = SEQ(name='_item_', mode=MODE_TYPE, typeref=ASN1RefType(('PCAP-Containers', 'ProtocolExtensionField')))
     ____CriticalityDiagnostics_IE_List__item__iE_Extensions__item__id = INT(name='id', mode=MODE_TYPE, tag=(0, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION'), ['id']))
     _____CriticalityDiagnostics_IE_List__item__iE_Extensions__item__id_tab = CLASS(name='_tab_PCAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION')))
-    _____CriticalityDiagnostics_IE_List__item__iE_Extensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    _____CriticalityDiagnostics_IE_List__item__iE_Extensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ____CriticalityDiagnostics_IE_List__item__iE_Extensions__item__id._const_tab = _____CriticalityDiagnostics_IE_List__item__iE_Extensions__item__id_tab
     ____CriticalityDiagnostics_IE_List__item__iE_Extensions__item__id._const_tab_at = None
     ____CriticalityDiagnostics_IE_List__item__iE_Extensions__item__id._const_tab_id = 'id'
     ____CriticalityDiagnostics_IE_List__item__iE_Extensions__item__criticality = ENUM(name='criticality', mode=MODE_TYPE, tag=(1, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION'), ['criticality']))
     _____CriticalityDiagnostics_IE_List__item__iE_Extensions__item__criticality_tab = CLASS(name='_tab_PCAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION')))
-    _____CriticalityDiagnostics_IE_List__item__iE_Extensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    _____CriticalityDiagnostics_IE_List__item__iE_Extensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ____CriticalityDiagnostics_IE_List__item__iE_Extensions__item__criticality._const_tab = _____CriticalityDiagnostics_IE_List__item__iE_Extensions__item__criticality_tab
     ____CriticalityDiagnostics_IE_List__item__iE_Extensions__item__criticality._const_tab_at = ('..', 'id')
     ____CriticalityDiagnostics_IE_List__item__iE_Extensions__item__criticality._const_tab_id = 'criticality'
     ____CriticalityDiagnostics_IE_List__item__iE_Extensions__item__extensionValue = OPEN(name='extensionValue', mode=MODE_TYPE, tag=(2, TAG_CONTEXT_SPEC, TAG_EXPLICIT), typeref=ASN1RefClassField(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION'), ['Extension']))
     _____CriticalityDiagnostics_IE_List__item__iE_Extensions__item__extensionValue_tab = CLASS(name='_tab_PCAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION')))
-    _____CriticalityDiagnostics_IE_List__item__iE_Extensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    _____CriticalityDiagnostics_IE_List__item__iE_Extensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ____CriticalityDiagnostics_IE_List__item__iE_Extensions__item__extensionValue._const_tab = _____CriticalityDiagnostics_IE_List__item__iE_Extensions__item__extensionValue_tab
     ____CriticalityDiagnostics_IE_List__item__iE_Extensions__item__extensionValue._const_tab_at = ('..', 'id')
     ____CriticalityDiagnostics_IE_List__item__iE_Extensions__item__extensionValue._const_tab_id = 'Extension'
@@ -4852,19 +4852,19 @@ class PCAP_IEs:
     __DGPSCorrections_iE_Extensions__item_ = SEQ(name='_item_', mode=MODE_TYPE, typeref=ASN1RefType(('PCAP-Containers', 'ProtocolExtensionField')))
     ___DGPSCorrections_iE_Extensions__item__id = INT(name='id', mode=MODE_TYPE, tag=(0, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION'), ['id']))
     ____DGPSCorrections_iE_Extensions__item__id_tab = CLASS(name='_tab_PCAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION')))
-    ____DGPSCorrections_iE_Extensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____DGPSCorrections_iE_Extensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___DGPSCorrections_iE_Extensions__item__id._const_tab = ____DGPSCorrections_iE_Extensions__item__id_tab
     ___DGPSCorrections_iE_Extensions__item__id._const_tab_at = None
     ___DGPSCorrections_iE_Extensions__item__id._const_tab_id = 'id'
     ___DGPSCorrections_iE_Extensions__item__criticality = ENUM(name='criticality', mode=MODE_TYPE, tag=(1, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION'), ['criticality']))
     ____DGPSCorrections_iE_Extensions__item__criticality_tab = CLASS(name='_tab_PCAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION')))
-    ____DGPSCorrections_iE_Extensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____DGPSCorrections_iE_Extensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___DGPSCorrections_iE_Extensions__item__criticality._const_tab = ____DGPSCorrections_iE_Extensions__item__criticality_tab
     ___DGPSCorrections_iE_Extensions__item__criticality._const_tab_at = ('..', 'id')
     ___DGPSCorrections_iE_Extensions__item__criticality._const_tab_id = 'criticality'
     ___DGPSCorrections_iE_Extensions__item__extensionValue = OPEN(name='extensionValue', mode=MODE_TYPE, tag=(2, TAG_CONTEXT_SPEC, TAG_EXPLICIT), typeref=ASN1RefClassField(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION'), ['Extension']))
     ____DGPSCorrections_iE_Extensions__item__extensionValue_tab = CLASS(name='_tab_PCAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION')))
-    ____DGPSCorrections_iE_Extensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____DGPSCorrections_iE_Extensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___DGPSCorrections_iE_Extensions__item__extensionValue._const_tab = ____DGPSCorrections_iE_Extensions__item__extensionValue_tab
     ___DGPSCorrections_iE_Extensions__item__extensionValue._const_tab_at = ('..', 'id')
     ___DGPSCorrections_iE_Extensions__item__extensionValue._const_tab_id = 'Extension'
@@ -4913,7 +4913,7 @@ class PCAP_IEs:
     ___DGPS_CorrectionSatInfo_iE_Extensions__item__id = INT(name='id', mode=MODE_TYPE, tag=(0, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION'), ['id']))
     ____DGPS_CorrectionSatInfo_iE_Extensions__item__id_tab = CLASS(name='_tab_PCAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION')))
     _____DGPS_CorrectionSatInfo_iE_Extensions__item__id_tab_val_Extension_0 = SEQ(name='Extension', mode=MODE_TYPE, typeref=ASN1RefType(('PCAP-IEs', 'DGNSS-ValidityPeriod')))
-    ____DGPS_CorrectionSatInfo_iE_Extensions__item__id_tab._val = ASN1Set(rv=[dict([('id', 118), ('criticality', 'ignore'), ('Extension', _____DGPS_CorrectionSatInfo_iE_Extensions__item__id_tab_val_Extension_0), ('presence', 'optional')])], rr=[], ev=None, er=[])
+    ____DGPS_CorrectionSatInfo_iE_Extensions__item__id_tab._val = ASN1Set(rv=[dict([('id', 118), ('criticality', 'ignore'), ('Extension', _____DGPS_CorrectionSatInfo_iE_Extensions__item__id_tab_val_Extension_0), ('presence', 'optional')])], rr=[], ev=[], er=[])
     ___DGPS_CorrectionSatInfo_iE_Extensions__item__id._const_tab = ____DGPS_CorrectionSatInfo_iE_Extensions__item__id_tab
     ___DGPS_CorrectionSatInfo_iE_Extensions__item__id._const_tab_at = None
     ___DGPS_CorrectionSatInfo_iE_Extensions__item__id._const_tab_id = 'id'
@@ -4956,19 +4956,19 @@ class PCAP_IEs:
     __DGNSS_ValidityPeriod_iE_Extensions__item_ = SEQ(name='_item_', mode=MODE_TYPE, typeref=ASN1RefType(('PCAP-Containers', 'ProtocolExtensionField')))
     ___DGNSS_ValidityPeriod_iE_Extensions__item__id = INT(name='id', mode=MODE_TYPE, tag=(0, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION'), ['id']))
     ____DGNSS_ValidityPeriod_iE_Extensions__item__id_tab = CLASS(name='_tab_PCAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION')))
-    ____DGNSS_ValidityPeriod_iE_Extensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____DGNSS_ValidityPeriod_iE_Extensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___DGNSS_ValidityPeriod_iE_Extensions__item__id._const_tab = ____DGNSS_ValidityPeriod_iE_Extensions__item__id_tab
     ___DGNSS_ValidityPeriod_iE_Extensions__item__id._const_tab_at = None
     ___DGNSS_ValidityPeriod_iE_Extensions__item__id._const_tab_id = 'id'
     ___DGNSS_ValidityPeriod_iE_Extensions__item__criticality = ENUM(name='criticality', mode=MODE_TYPE, tag=(1, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION'), ['criticality']))
     ____DGNSS_ValidityPeriod_iE_Extensions__item__criticality_tab = CLASS(name='_tab_PCAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION')))
-    ____DGNSS_ValidityPeriod_iE_Extensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____DGNSS_ValidityPeriod_iE_Extensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___DGNSS_ValidityPeriod_iE_Extensions__item__criticality._const_tab = ____DGNSS_ValidityPeriod_iE_Extensions__item__criticality_tab
     ___DGNSS_ValidityPeriod_iE_Extensions__item__criticality._const_tab_at = ('..', 'id')
     ___DGNSS_ValidityPeriod_iE_Extensions__item__criticality._const_tab_id = 'criticality'
     ___DGNSS_ValidityPeriod_iE_Extensions__item__extensionValue = OPEN(name='extensionValue', mode=MODE_TYPE, tag=(2, TAG_CONTEXT_SPEC, TAG_EXPLICIT), typeref=ASN1RefClassField(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION'), ['Extension']))
     ____DGNSS_ValidityPeriod_iE_Extensions__item__extensionValue_tab = CLASS(name='_tab_PCAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION')))
-    ____DGNSS_ValidityPeriod_iE_Extensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____DGNSS_ValidityPeriod_iE_Extensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___DGNSS_ValidityPeriod_iE_Extensions__item__extensionValue._const_tab = ____DGNSS_ValidityPeriod_iE_Extensions__item__extensionValue_tab
     ___DGNSS_ValidityPeriod_iE_Extensions__item__extensionValue._const_tab_at = ('..', 'id')
     ___DGNSS_ValidityPeriod_iE_Extensions__item__extensionValue._const_tab_id = 'Extension'
@@ -5055,19 +5055,19 @@ class PCAP_IEs:
     __GeographicalCoordinates_iE_Extensions__item_ = SEQ(name='_item_', mode=MODE_TYPE, typeref=ASN1RefType(('PCAP-Containers', 'ProtocolExtensionField')))
     ___GeographicalCoordinates_iE_Extensions__item__id = INT(name='id', mode=MODE_TYPE, tag=(0, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION'), ['id']))
     ____GeographicalCoordinates_iE_Extensions__item__id_tab = CLASS(name='_tab_PCAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION')))
-    ____GeographicalCoordinates_iE_Extensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____GeographicalCoordinates_iE_Extensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___GeographicalCoordinates_iE_Extensions__item__id._const_tab = ____GeographicalCoordinates_iE_Extensions__item__id_tab
     ___GeographicalCoordinates_iE_Extensions__item__id._const_tab_at = None
     ___GeographicalCoordinates_iE_Extensions__item__id._const_tab_id = 'id'
     ___GeographicalCoordinates_iE_Extensions__item__criticality = ENUM(name='criticality', mode=MODE_TYPE, tag=(1, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION'), ['criticality']))
     ____GeographicalCoordinates_iE_Extensions__item__criticality_tab = CLASS(name='_tab_PCAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION')))
-    ____GeographicalCoordinates_iE_Extensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____GeographicalCoordinates_iE_Extensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___GeographicalCoordinates_iE_Extensions__item__criticality._const_tab = ____GeographicalCoordinates_iE_Extensions__item__criticality_tab
     ___GeographicalCoordinates_iE_Extensions__item__criticality._const_tab_at = ('..', 'id')
     ___GeographicalCoordinates_iE_Extensions__item__criticality._const_tab_id = 'criticality'
     ___GeographicalCoordinates_iE_Extensions__item__extensionValue = OPEN(name='extensionValue', mode=MODE_TYPE, tag=(2, TAG_CONTEXT_SPEC, TAG_EXPLICIT), typeref=ASN1RefClassField(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION'), ['Extension']))
     ____GeographicalCoordinates_iE_Extensions__item__extensionValue_tab = CLASS(name='_tab_PCAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION')))
-    ____GeographicalCoordinates_iE_Extensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____GeographicalCoordinates_iE_Extensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___GeographicalCoordinates_iE_Extensions__item__extensionValue._const_tab = ____GeographicalCoordinates_iE_Extensions__item__extensionValue_tab
     ___GeographicalCoordinates_iE_Extensions__item__extensionValue._const_tab_at = ('..', 'id')
     ___GeographicalCoordinates_iE_Extensions__item__extensionValue._const_tab_id = 'Extension'
@@ -5121,19 +5121,19 @@ class PCAP_IEs:
     __GA_EllipsoidArc_iE_Extensions__item_ = SEQ(name='_item_', mode=MODE_TYPE, typeref=ASN1RefType(('PCAP-Containers', 'ProtocolExtensionField')))
     ___GA_EllipsoidArc_iE_Extensions__item__id = INT(name='id', mode=MODE_TYPE, tag=(0, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION'), ['id']))
     ____GA_EllipsoidArc_iE_Extensions__item__id_tab = CLASS(name='_tab_PCAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION')))
-    ____GA_EllipsoidArc_iE_Extensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____GA_EllipsoidArc_iE_Extensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___GA_EllipsoidArc_iE_Extensions__item__id._const_tab = ____GA_EllipsoidArc_iE_Extensions__item__id_tab
     ___GA_EllipsoidArc_iE_Extensions__item__id._const_tab_at = None
     ___GA_EllipsoidArc_iE_Extensions__item__id._const_tab_id = 'id'
     ___GA_EllipsoidArc_iE_Extensions__item__criticality = ENUM(name='criticality', mode=MODE_TYPE, tag=(1, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION'), ['criticality']))
     ____GA_EllipsoidArc_iE_Extensions__item__criticality_tab = CLASS(name='_tab_PCAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION')))
-    ____GA_EllipsoidArc_iE_Extensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____GA_EllipsoidArc_iE_Extensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___GA_EllipsoidArc_iE_Extensions__item__criticality._const_tab = ____GA_EllipsoidArc_iE_Extensions__item__criticality_tab
     ___GA_EllipsoidArc_iE_Extensions__item__criticality._const_tab_at = ('..', 'id')
     ___GA_EllipsoidArc_iE_Extensions__item__criticality._const_tab_id = 'criticality'
     ___GA_EllipsoidArc_iE_Extensions__item__extensionValue = OPEN(name='extensionValue', mode=MODE_TYPE, tag=(2, TAG_CONTEXT_SPEC, TAG_EXPLICIT), typeref=ASN1RefClassField(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION'), ['Extension']))
     ____GA_EllipsoidArc_iE_Extensions__item__extensionValue_tab = CLASS(name='_tab_PCAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION')))
-    ____GA_EllipsoidArc_iE_Extensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____GA_EllipsoidArc_iE_Extensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___GA_EllipsoidArc_iE_Extensions__item__extensionValue._const_tab = ____GA_EllipsoidArc_iE_Extensions__item__extensionValue_tab
     ___GA_EllipsoidArc_iE_Extensions__item__extensionValue._const_tab_at = ('..', 'id')
     ___GA_EllipsoidArc_iE_Extensions__item__extensionValue._const_tab_id = 'Extension'
@@ -5167,19 +5167,19 @@ class PCAP_IEs:
     __GA_Point_iE_Extensions__item_ = SEQ(name='_item_', mode=MODE_TYPE, typeref=ASN1RefType(('PCAP-Containers', 'ProtocolExtensionField')))
     ___GA_Point_iE_Extensions__item__id = INT(name='id', mode=MODE_TYPE, tag=(0, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION'), ['id']))
     ____GA_Point_iE_Extensions__item__id_tab = CLASS(name='_tab_PCAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION')))
-    ____GA_Point_iE_Extensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____GA_Point_iE_Extensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___GA_Point_iE_Extensions__item__id._const_tab = ____GA_Point_iE_Extensions__item__id_tab
     ___GA_Point_iE_Extensions__item__id._const_tab_at = None
     ___GA_Point_iE_Extensions__item__id._const_tab_id = 'id'
     ___GA_Point_iE_Extensions__item__criticality = ENUM(name='criticality', mode=MODE_TYPE, tag=(1, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION'), ['criticality']))
     ____GA_Point_iE_Extensions__item__criticality_tab = CLASS(name='_tab_PCAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION')))
-    ____GA_Point_iE_Extensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____GA_Point_iE_Extensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___GA_Point_iE_Extensions__item__criticality._const_tab = ____GA_Point_iE_Extensions__item__criticality_tab
     ___GA_Point_iE_Extensions__item__criticality._const_tab_at = ('..', 'id')
     ___GA_Point_iE_Extensions__item__criticality._const_tab_id = 'criticality'
     ___GA_Point_iE_Extensions__item__extensionValue = OPEN(name='extensionValue', mode=MODE_TYPE, tag=(2, TAG_CONTEXT_SPEC, TAG_EXPLICIT), typeref=ASN1RefClassField(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION'), ['Extension']))
     ____GA_Point_iE_Extensions__item__extensionValue_tab = CLASS(name='_tab_PCAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION')))
-    ____GA_Point_iE_Extensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____GA_Point_iE_Extensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___GA_Point_iE_Extensions__item__extensionValue._const_tab = ____GA_Point_iE_Extensions__item__extensionValue_tab
     ___GA_Point_iE_Extensions__item__extensionValue._const_tab_at = ('..', 'id')
     ___GA_Point_iE_Extensions__item__extensionValue._const_tab_id = 'Extension'
@@ -5209,19 +5209,19 @@ class PCAP_IEs:
     __GA_PointWithAltitude_iE_Extensions__item_ = SEQ(name='_item_', mode=MODE_TYPE, typeref=ASN1RefType(('PCAP-Containers', 'ProtocolExtensionField')))
     ___GA_PointWithAltitude_iE_Extensions__item__id = INT(name='id', mode=MODE_TYPE, tag=(0, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION'), ['id']))
     ____GA_PointWithAltitude_iE_Extensions__item__id_tab = CLASS(name='_tab_PCAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION')))
-    ____GA_PointWithAltitude_iE_Extensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____GA_PointWithAltitude_iE_Extensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___GA_PointWithAltitude_iE_Extensions__item__id._const_tab = ____GA_PointWithAltitude_iE_Extensions__item__id_tab
     ___GA_PointWithAltitude_iE_Extensions__item__id._const_tab_at = None
     ___GA_PointWithAltitude_iE_Extensions__item__id._const_tab_id = 'id'
     ___GA_PointWithAltitude_iE_Extensions__item__criticality = ENUM(name='criticality', mode=MODE_TYPE, tag=(1, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION'), ['criticality']))
     ____GA_PointWithAltitude_iE_Extensions__item__criticality_tab = CLASS(name='_tab_PCAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION')))
-    ____GA_PointWithAltitude_iE_Extensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____GA_PointWithAltitude_iE_Extensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___GA_PointWithAltitude_iE_Extensions__item__criticality._const_tab = ____GA_PointWithAltitude_iE_Extensions__item__criticality_tab
     ___GA_PointWithAltitude_iE_Extensions__item__criticality._const_tab_at = ('..', 'id')
     ___GA_PointWithAltitude_iE_Extensions__item__criticality._const_tab_id = 'criticality'
     ___GA_PointWithAltitude_iE_Extensions__item__extensionValue = OPEN(name='extensionValue', mode=MODE_TYPE, tag=(2, TAG_CONTEXT_SPEC, TAG_EXPLICIT), typeref=ASN1RefClassField(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION'), ['Extension']))
     ____GA_PointWithAltitude_iE_Extensions__item__extensionValue_tab = CLASS(name='_tab_PCAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION')))
-    ____GA_PointWithAltitude_iE_Extensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____GA_PointWithAltitude_iE_Extensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___GA_PointWithAltitude_iE_Extensions__item__extensionValue._const_tab = ____GA_PointWithAltitude_iE_Extensions__item__extensionValue_tab
     ___GA_PointWithAltitude_iE_Extensions__item__extensionValue._const_tab_at = ('..', 'id')
     ___GA_PointWithAltitude_iE_Extensions__item__extensionValue._const_tab_id = 'Extension'
@@ -5257,19 +5257,19 @@ class PCAP_IEs:
     __GA_PointWithAltitudeAndUncertaintyEllipsoid_iE_Extensions__item_ = SEQ(name='_item_', mode=MODE_TYPE, typeref=ASN1RefType(('PCAP-Containers', 'ProtocolExtensionField')))
     ___GA_PointWithAltitudeAndUncertaintyEllipsoid_iE_Extensions__item__id = INT(name='id', mode=MODE_TYPE, tag=(0, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION'), ['id']))
     ____GA_PointWithAltitudeAndUncertaintyEllipsoid_iE_Extensions__item__id_tab = CLASS(name='_tab_PCAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION')))
-    ____GA_PointWithAltitudeAndUncertaintyEllipsoid_iE_Extensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____GA_PointWithAltitudeAndUncertaintyEllipsoid_iE_Extensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___GA_PointWithAltitudeAndUncertaintyEllipsoid_iE_Extensions__item__id._const_tab = ____GA_PointWithAltitudeAndUncertaintyEllipsoid_iE_Extensions__item__id_tab
     ___GA_PointWithAltitudeAndUncertaintyEllipsoid_iE_Extensions__item__id._const_tab_at = None
     ___GA_PointWithAltitudeAndUncertaintyEllipsoid_iE_Extensions__item__id._const_tab_id = 'id'
     ___GA_PointWithAltitudeAndUncertaintyEllipsoid_iE_Extensions__item__criticality = ENUM(name='criticality', mode=MODE_TYPE, tag=(1, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION'), ['criticality']))
     ____GA_PointWithAltitudeAndUncertaintyEllipsoid_iE_Extensions__item__criticality_tab = CLASS(name='_tab_PCAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION')))
-    ____GA_PointWithAltitudeAndUncertaintyEllipsoid_iE_Extensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____GA_PointWithAltitudeAndUncertaintyEllipsoid_iE_Extensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___GA_PointWithAltitudeAndUncertaintyEllipsoid_iE_Extensions__item__criticality._const_tab = ____GA_PointWithAltitudeAndUncertaintyEllipsoid_iE_Extensions__item__criticality_tab
     ___GA_PointWithAltitudeAndUncertaintyEllipsoid_iE_Extensions__item__criticality._const_tab_at = ('..', 'id')
     ___GA_PointWithAltitudeAndUncertaintyEllipsoid_iE_Extensions__item__criticality._const_tab_id = 'criticality'
     ___GA_PointWithAltitudeAndUncertaintyEllipsoid_iE_Extensions__item__extensionValue = OPEN(name='extensionValue', mode=MODE_TYPE, tag=(2, TAG_CONTEXT_SPEC, TAG_EXPLICIT), typeref=ASN1RefClassField(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION'), ['Extension']))
     ____GA_PointWithAltitudeAndUncertaintyEllipsoid_iE_Extensions__item__extensionValue_tab = CLASS(name='_tab_PCAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION')))
-    ____GA_PointWithAltitudeAndUncertaintyEllipsoid_iE_Extensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____GA_PointWithAltitudeAndUncertaintyEllipsoid_iE_Extensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___GA_PointWithAltitudeAndUncertaintyEllipsoid_iE_Extensions__item__extensionValue._const_tab = ____GA_PointWithAltitudeAndUncertaintyEllipsoid_iE_Extensions__item__extensionValue_tab
     ___GA_PointWithAltitudeAndUncertaintyEllipsoid_iE_Extensions__item__extensionValue._const_tab_at = ('..', 'id')
     ___GA_PointWithAltitudeAndUncertaintyEllipsoid_iE_Extensions__item__extensionValue._const_tab_id = 'Extension'
@@ -5304,19 +5304,19 @@ class PCAP_IEs:
     __GA_PointWithUnCertainty_iE_Extensions__item_ = SEQ(name='_item_', mode=MODE_TYPE, typeref=ASN1RefType(('PCAP-Containers', 'ProtocolExtensionField')))
     ___GA_PointWithUnCertainty_iE_Extensions__item__id = INT(name='id', mode=MODE_TYPE, tag=(0, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION'), ['id']))
     ____GA_PointWithUnCertainty_iE_Extensions__item__id_tab = CLASS(name='_tab_PCAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION')))
-    ____GA_PointWithUnCertainty_iE_Extensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____GA_PointWithUnCertainty_iE_Extensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___GA_PointWithUnCertainty_iE_Extensions__item__id._const_tab = ____GA_PointWithUnCertainty_iE_Extensions__item__id_tab
     ___GA_PointWithUnCertainty_iE_Extensions__item__id._const_tab_at = None
     ___GA_PointWithUnCertainty_iE_Extensions__item__id._const_tab_id = 'id'
     ___GA_PointWithUnCertainty_iE_Extensions__item__criticality = ENUM(name='criticality', mode=MODE_TYPE, tag=(1, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION'), ['criticality']))
     ____GA_PointWithUnCertainty_iE_Extensions__item__criticality_tab = CLASS(name='_tab_PCAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION')))
-    ____GA_PointWithUnCertainty_iE_Extensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____GA_PointWithUnCertainty_iE_Extensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___GA_PointWithUnCertainty_iE_Extensions__item__criticality._const_tab = ____GA_PointWithUnCertainty_iE_Extensions__item__criticality_tab
     ___GA_PointWithUnCertainty_iE_Extensions__item__criticality._const_tab_at = ('..', 'id')
     ___GA_PointWithUnCertainty_iE_Extensions__item__criticality._const_tab_id = 'criticality'
     ___GA_PointWithUnCertainty_iE_Extensions__item__extensionValue = OPEN(name='extensionValue', mode=MODE_TYPE, tag=(2, TAG_CONTEXT_SPEC, TAG_EXPLICIT), typeref=ASN1RefClassField(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION'), ['Extension']))
     ____GA_PointWithUnCertainty_iE_Extensions__item__extensionValue_tab = CLASS(name='_tab_PCAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION')))
-    ____GA_PointWithUnCertainty_iE_Extensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____GA_PointWithUnCertainty_iE_Extensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___GA_PointWithUnCertainty_iE_Extensions__item__extensionValue._const_tab = ____GA_PointWithUnCertainty_iE_Extensions__item__extensionValue_tab
     ___GA_PointWithUnCertainty_iE_Extensions__item__extensionValue._const_tab_at = ('..', 'id')
     ___GA_PointWithUnCertainty_iE_Extensions__item__extensionValue._const_tab_id = 'Extension'
@@ -5349,19 +5349,19 @@ class PCAP_IEs:
     __GA_PointWithUnCertaintyEllipse_iE_Extensions__item_ = SEQ(name='_item_', mode=MODE_TYPE, typeref=ASN1RefType(('PCAP-Containers', 'ProtocolExtensionField')))
     ___GA_PointWithUnCertaintyEllipse_iE_Extensions__item__id = INT(name='id', mode=MODE_TYPE, tag=(0, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION'), ['id']))
     ____GA_PointWithUnCertaintyEllipse_iE_Extensions__item__id_tab = CLASS(name='_tab_PCAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION')))
-    ____GA_PointWithUnCertaintyEllipse_iE_Extensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____GA_PointWithUnCertaintyEllipse_iE_Extensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___GA_PointWithUnCertaintyEllipse_iE_Extensions__item__id._const_tab = ____GA_PointWithUnCertaintyEllipse_iE_Extensions__item__id_tab
     ___GA_PointWithUnCertaintyEllipse_iE_Extensions__item__id._const_tab_at = None
     ___GA_PointWithUnCertaintyEllipse_iE_Extensions__item__id._const_tab_id = 'id'
     ___GA_PointWithUnCertaintyEllipse_iE_Extensions__item__criticality = ENUM(name='criticality', mode=MODE_TYPE, tag=(1, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION'), ['criticality']))
     ____GA_PointWithUnCertaintyEllipse_iE_Extensions__item__criticality_tab = CLASS(name='_tab_PCAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION')))
-    ____GA_PointWithUnCertaintyEllipse_iE_Extensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____GA_PointWithUnCertaintyEllipse_iE_Extensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___GA_PointWithUnCertaintyEllipse_iE_Extensions__item__criticality._const_tab = ____GA_PointWithUnCertaintyEllipse_iE_Extensions__item__criticality_tab
     ___GA_PointWithUnCertaintyEllipse_iE_Extensions__item__criticality._const_tab_at = ('..', 'id')
     ___GA_PointWithUnCertaintyEllipse_iE_Extensions__item__criticality._const_tab_id = 'criticality'
     ___GA_PointWithUnCertaintyEllipse_iE_Extensions__item__extensionValue = OPEN(name='extensionValue', mode=MODE_TYPE, tag=(2, TAG_CONTEXT_SPEC, TAG_EXPLICIT), typeref=ASN1RefClassField(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION'), ['Extension']))
     ____GA_PointWithUnCertaintyEllipse_iE_Extensions__item__extensionValue_tab = CLASS(name='_tab_PCAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION')))
-    ____GA_PointWithUnCertaintyEllipse_iE_Extensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____GA_PointWithUnCertaintyEllipse_iE_Extensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___GA_PointWithUnCertaintyEllipse_iE_Extensions__item__extensionValue._const_tab = ____GA_PointWithUnCertaintyEllipse_iE_Extensions__item__extensionValue_tab
     ___GA_PointWithUnCertaintyEllipse_iE_Extensions__item__extensionValue._const_tab_at = ('..', 'id')
     ___GA_PointWithUnCertaintyEllipse_iE_Extensions__item__extensionValue._const_tab_id = 'Extension'
@@ -5393,19 +5393,19 @@ class PCAP_IEs:
     ___GA_Polygon__item__iE_Extensions__item_ = SEQ(name='_item_', mode=MODE_TYPE, typeref=ASN1RefType(('PCAP-Containers', 'ProtocolExtensionField')))
     ____GA_Polygon__item__iE_Extensions__item__id = INT(name='id', mode=MODE_TYPE, tag=(0, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION'), ['id']))
     _____GA_Polygon__item__iE_Extensions__item__id_tab = CLASS(name='_tab_PCAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION')))
-    _____GA_Polygon__item__iE_Extensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    _____GA_Polygon__item__iE_Extensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ____GA_Polygon__item__iE_Extensions__item__id._const_tab = _____GA_Polygon__item__iE_Extensions__item__id_tab
     ____GA_Polygon__item__iE_Extensions__item__id._const_tab_at = None
     ____GA_Polygon__item__iE_Extensions__item__id._const_tab_id = 'id'
     ____GA_Polygon__item__iE_Extensions__item__criticality = ENUM(name='criticality', mode=MODE_TYPE, tag=(1, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION'), ['criticality']))
     _____GA_Polygon__item__iE_Extensions__item__criticality_tab = CLASS(name='_tab_PCAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION')))
-    _____GA_Polygon__item__iE_Extensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    _____GA_Polygon__item__iE_Extensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ____GA_Polygon__item__iE_Extensions__item__criticality._const_tab = _____GA_Polygon__item__iE_Extensions__item__criticality_tab
     ____GA_Polygon__item__iE_Extensions__item__criticality._const_tab_at = ('..', 'id')
     ____GA_Polygon__item__iE_Extensions__item__criticality._const_tab_id = 'criticality'
     ____GA_Polygon__item__iE_Extensions__item__extensionValue = OPEN(name='extensionValue', mode=MODE_TYPE, tag=(2, TAG_CONTEXT_SPEC, TAG_EXPLICIT), typeref=ASN1RefClassField(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION'), ['Extension']))
     _____GA_Polygon__item__iE_Extensions__item__extensionValue_tab = CLASS(name='_tab_PCAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION')))
-    _____GA_Polygon__item__iE_Extensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    _____GA_Polygon__item__iE_Extensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ____GA_Polygon__item__iE_Extensions__item__extensionValue._const_tab = _____GA_Polygon__item__iE_Extensions__item__extensionValue_tab
     ____GA_Polygon__item__iE_Extensions__item__extensionValue._const_tab_at = ('..', 'id')
     ____GA_Polygon__item__iE_Extensions__item__extensionValue._const_tab_id = 'Extension'
@@ -5454,7 +5454,7 @@ class PCAP_IEs:
     ____UE_PositionEstimateInfo_iE_Extensions__item__id_tab = CLASS(name='_tab_PCAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION')))
     _____UE_PositionEstimateInfo_iE_Extensions__item__id_tab_val_Extension_0 = SEQ(name='Extension', mode=MODE_TYPE, typeref=ASN1RefType(('PCAP-IEs', 'GPSReferenceTimeUncertainty')))
     _____UE_PositionEstimateInfo_iE_Extensions__item__id_tab_val_Extension_1 = SEQ(name='Extension', mode=MODE_TYPE, typeref=ASN1RefType(('PCAP-IEs', 'PositionDataUEbased')))
-    ____UE_PositionEstimateInfo_iE_Extensions__item__id_tab._val = ASN1Set(rv=[dict([('id', 85), ('criticality', 'ignore'), ('Extension', _____UE_PositionEstimateInfo_iE_Extensions__item__id_tab_val_Extension_0), ('presence', 'optional')]), dict([('id', 98), ('criticality', 'ignore'), ('Extension', _____UE_PositionEstimateInfo_iE_Extensions__item__id_tab_val_Extension_1), ('presence', 'optional')])], rr=[], ev=None, er=[])
+    ____UE_PositionEstimateInfo_iE_Extensions__item__id_tab._val = ASN1Set(rv=[dict([('id', 85), ('criticality', 'ignore'), ('Extension', _____UE_PositionEstimateInfo_iE_Extensions__item__id_tab_val_Extension_0), ('presence', 'optional')]), dict([('id', 98), ('criticality', 'ignore'), ('Extension', _____UE_PositionEstimateInfo_iE_Extensions__item__id_tab_val_Extension_1), ('presence', 'optional')])], rr=[], ev=[], er=[])
     ___UE_PositionEstimateInfo_iE_Extensions__item__id._const_tab = ____UE_PositionEstimateInfo_iE_Extensions__item__id_tab
     ___UE_PositionEstimateInfo_iE_Extensions__item__id._const_tab_at = None
     ___UE_PositionEstimateInfo_iE_Extensions__item__id._const_tab_id = 'id'
@@ -5542,19 +5542,19 @@ class PCAP_IEs:
     __Cell_Timing_iE_Extensions__item_ = SEQ(name='_item_', mode=MODE_TYPE, typeref=ASN1RefType(('PCAP-Containers', 'ProtocolExtensionField')))
     ___Cell_Timing_iE_Extensions__item__id = INT(name='id', mode=MODE_TYPE, tag=(0, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION'), ['id']))
     ____Cell_Timing_iE_Extensions__item__id_tab = CLASS(name='_tab_PCAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION')))
-    ____Cell_Timing_iE_Extensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____Cell_Timing_iE_Extensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___Cell_Timing_iE_Extensions__item__id._const_tab = ____Cell_Timing_iE_Extensions__item__id_tab
     ___Cell_Timing_iE_Extensions__item__id._const_tab_at = None
     ___Cell_Timing_iE_Extensions__item__id._const_tab_id = 'id'
     ___Cell_Timing_iE_Extensions__item__criticality = ENUM(name='criticality', mode=MODE_TYPE, tag=(1, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION'), ['criticality']))
     ____Cell_Timing_iE_Extensions__item__criticality_tab = CLASS(name='_tab_PCAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION')))
-    ____Cell_Timing_iE_Extensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____Cell_Timing_iE_Extensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___Cell_Timing_iE_Extensions__item__criticality._const_tab = ____Cell_Timing_iE_Extensions__item__criticality_tab
     ___Cell_Timing_iE_Extensions__item__criticality._const_tab_at = ('..', 'id')
     ___Cell_Timing_iE_Extensions__item__criticality._const_tab_id = 'criticality'
     ___Cell_Timing_iE_Extensions__item__extensionValue = OPEN(name='extensionValue', mode=MODE_TYPE, tag=(2, TAG_CONTEXT_SPEC, TAG_EXPLICIT), typeref=ASN1RefClassField(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION'), ['Extension']))
     ____Cell_Timing_iE_Extensions__item__extensionValue_tab = CLASS(name='_tab_PCAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION')))
-    ____Cell_Timing_iE_Extensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____Cell_Timing_iE_Extensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___Cell_Timing_iE_Extensions__item__extensionValue._const_tab = ____Cell_Timing_iE_Extensions__item__extensionValue_tab
     ___Cell_Timing_iE_Extensions__item__extensionValue._const_tab_at = ('..', 'id')
     ___Cell_Timing_iE_Extensions__item__extensionValue._const_tab_id = 'Extension'
@@ -5586,19 +5586,19 @@ class PCAP_IEs:
     __GANSS_Reference_Time_Only_iE_Extensions__item_ = SEQ(name='_item_', mode=MODE_TYPE, typeref=ASN1RefType(('PCAP-Containers', 'ProtocolExtensionField')))
     ___GANSS_Reference_Time_Only_iE_Extensions__item__id = INT(name='id', mode=MODE_TYPE, tag=(0, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION'), ['id']))
     ____GANSS_Reference_Time_Only_iE_Extensions__item__id_tab = CLASS(name='_tab_PCAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION')))
-    ____GANSS_Reference_Time_Only_iE_Extensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____GANSS_Reference_Time_Only_iE_Extensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___GANSS_Reference_Time_Only_iE_Extensions__item__id._const_tab = ____GANSS_Reference_Time_Only_iE_Extensions__item__id_tab
     ___GANSS_Reference_Time_Only_iE_Extensions__item__id._const_tab_at = None
     ___GANSS_Reference_Time_Only_iE_Extensions__item__id._const_tab_id = 'id'
     ___GANSS_Reference_Time_Only_iE_Extensions__item__criticality = ENUM(name='criticality', mode=MODE_TYPE, tag=(1, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION'), ['criticality']))
     ____GANSS_Reference_Time_Only_iE_Extensions__item__criticality_tab = CLASS(name='_tab_PCAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION')))
-    ____GANSS_Reference_Time_Only_iE_Extensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____GANSS_Reference_Time_Only_iE_Extensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___GANSS_Reference_Time_Only_iE_Extensions__item__criticality._const_tab = ____GANSS_Reference_Time_Only_iE_Extensions__item__criticality_tab
     ___GANSS_Reference_Time_Only_iE_Extensions__item__criticality._const_tab_at = ('..', 'id')
     ___GANSS_Reference_Time_Only_iE_Extensions__item__criticality._const_tab_id = 'criticality'
     ___GANSS_Reference_Time_Only_iE_Extensions__item__extensionValue = OPEN(name='extensionValue', mode=MODE_TYPE, tag=(2, TAG_CONTEXT_SPEC, TAG_EXPLICIT), typeref=ASN1RefClassField(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION'), ['Extension']))
     ____GANSS_Reference_Time_Only_iE_Extensions__item__extensionValue_tab = CLASS(name='_tab_PCAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION')))
-    ____GANSS_Reference_Time_Only_iE_Extensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____GANSS_Reference_Time_Only_iE_Extensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___GANSS_Reference_Time_Only_iE_Extensions__item__extensionValue._const_tab = ____GANSS_Reference_Time_Only_iE_Extensions__item__extensionValue_tab
     ___GANSS_Reference_Time_Only_iE_Extensions__item__extensionValue._const_tab_at = ('..', 'id')
     ___GANSS_Reference_Time_Only_iE_Extensions__item__extensionValue._const_tab_id = 'Extension'
@@ -5629,19 +5629,19 @@ class PCAP_IEs:
     __PositionDataUEbased_iE_Extensions__item_ = SEQ(name='_item_', mode=MODE_TYPE, typeref=ASN1RefType(('PCAP-Containers', 'ProtocolExtensionField')))
     ___PositionDataUEbased_iE_Extensions__item__id = INT(name='id', mode=MODE_TYPE, tag=(0, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION'), ['id']))
     ____PositionDataUEbased_iE_Extensions__item__id_tab = CLASS(name='_tab_PCAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION')))
-    ____PositionDataUEbased_iE_Extensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____PositionDataUEbased_iE_Extensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___PositionDataUEbased_iE_Extensions__item__id._const_tab = ____PositionDataUEbased_iE_Extensions__item__id_tab
     ___PositionDataUEbased_iE_Extensions__item__id._const_tab_at = None
     ___PositionDataUEbased_iE_Extensions__item__id._const_tab_id = 'id'
     ___PositionDataUEbased_iE_Extensions__item__criticality = ENUM(name='criticality', mode=MODE_TYPE, tag=(1, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION'), ['criticality']))
     ____PositionDataUEbased_iE_Extensions__item__criticality_tab = CLASS(name='_tab_PCAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION')))
-    ____PositionDataUEbased_iE_Extensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____PositionDataUEbased_iE_Extensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___PositionDataUEbased_iE_Extensions__item__criticality._const_tab = ____PositionDataUEbased_iE_Extensions__item__criticality_tab
     ___PositionDataUEbased_iE_Extensions__item__criticality._const_tab_at = ('..', 'id')
     ___PositionDataUEbased_iE_Extensions__item__criticality._const_tab_id = 'criticality'
     ___PositionDataUEbased_iE_Extensions__item__extensionValue = OPEN(name='extensionValue', mode=MODE_TYPE, tag=(2, TAG_CONTEXT_SPEC, TAG_EXPLICIT), typeref=ASN1RefClassField(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION'), ['Extension']))
     ____PositionDataUEbased_iE_Extensions__item__extensionValue_tab = CLASS(name='_tab_PCAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION')))
-    ____PositionDataUEbased_iE_Extensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____PositionDataUEbased_iE_Extensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___PositionDataUEbased_iE_Extensions__item__extensionValue._const_tab = ____PositionDataUEbased_iE_Extensions__item__extensionValue_tab
     ___PositionDataUEbased_iE_Extensions__item__extensionValue._const_tab_at = ('..', 'id')
     ___PositionDataUEbased_iE_Extensions__item__extensionValue._const_tab_id = 'Extension'
@@ -5673,7 +5673,7 @@ class PCAP_IEs:
     ____PositionData_iE_Extensions__item__id_tab = CLASS(name='_tab_PCAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION')))
     _____PositionData_iE_Extensions__item__id_tab_val_Extension_0 = SEQ_OF(name='Extension', mode=MODE_TYPE, typeref=ASN1RefType(('PCAP-IEs', 'GANSS-PositioningDataSet')))
     _____PositionData_iE_Extensions__item__id_tab_val_Extension_1 = SEQ_OF(name='Extension', mode=MODE_TYPE, typeref=ASN1RefType(('PCAP-IEs', 'Additional-PositioningDataSet')))
-    ____PositionData_iE_Extensions__item__id_tab._val = ASN1Set(rv=[dict([('id', 74), ('criticality', 'ignore'), ('Extension', _____PositionData_iE_Extensions__item__id_tab_val_Extension_0), ('presence', 'optional')]), dict([('id', 139), ('criticality', 'ignore'), ('Extension', _____PositionData_iE_Extensions__item__id_tab_val_Extension_1), ('presence', 'optional')])], rr=[], ev=None, er=[])
+    ____PositionData_iE_Extensions__item__id_tab._val = ASN1Set(rv=[dict([('id', 74), ('criticality', 'ignore'), ('Extension', _____PositionData_iE_Extensions__item__id_tab_val_Extension_0), ('presence', 'optional')]), dict([('id', 139), ('criticality', 'ignore'), ('Extension', _____PositionData_iE_Extensions__item__id_tab_val_Extension_1), ('presence', 'optional')])], rr=[], ev=[], er=[])
     ___PositionData_iE_Extensions__item__id._const_tab = ____PositionData_iE_Extensions__item__id_tab
     ___PositionData_iE_Extensions__item__id._const_tab_at = None
     ___PositionData_iE_Extensions__item__id._const_tab_id = 'id'
@@ -5752,7 +5752,7 @@ class PCAP_IEs:
     _____GPS_AcquisitionAssistance_iE_Extensions__item__id_tab_val_Extension_0 = SEQ(name='Extension', mode=MODE_TYPE, typeref=ASN1RefType(('PCAP-IEs', 'UTRAN-GPSReferenceTime')))
     _____GPS_AcquisitionAssistance_iE_Extensions__item__id_tab_val_Extension_1 = SEQ(name='Extension', mode=MODE_TYPE, typeref=ASN1RefType(('PCAP-IEs', 'GPSReferenceTimeUncertainty')))
     _____GPS_AcquisitionAssistance_iE_Extensions__item__id_tab_val_Extension_2 = INT(name='Extension', mode=MODE_TYPE, typeref=ASN1RefType(('PCAP-IEs', 'Confidence')))
-    ____GPS_AcquisitionAssistance_iE_Extensions__item__id_tab._val = ASN1Set(rv=[dict([('id', 46), ('criticality', 'ignore'), ('Extension', _____GPS_AcquisitionAssistance_iE_Extensions__item__id_tab_val_Extension_0), ('presence', 'optional')]), dict([('id', 85), ('criticality', 'ignore'), ('Extension', _____GPS_AcquisitionAssistance_iE_Extensions__item__id_tab_val_Extension_1), ('presence', 'optional')]), dict([('id', 135), ('criticality', 'ignore'), ('Extension', _____GPS_AcquisitionAssistance_iE_Extensions__item__id_tab_val_Extension_2), ('presence', 'optional')])], rr=[], ev=None, er=[])
+    ____GPS_AcquisitionAssistance_iE_Extensions__item__id_tab._val = ASN1Set(rv=[dict([('id', 46), ('criticality', 'ignore'), ('Extension', _____GPS_AcquisitionAssistance_iE_Extensions__item__id_tab_val_Extension_0), ('presence', 'optional')]), dict([('id', 85), ('criticality', 'ignore'), ('Extension', _____GPS_AcquisitionAssistance_iE_Extensions__item__id_tab_val_Extension_1), ('presence', 'optional')]), dict([('id', 135), ('criticality', 'ignore'), ('Extension', _____GPS_AcquisitionAssistance_iE_Extensions__item__id_tab_val_Extension_2), ('presence', 'optional')])], rr=[], ev=[], er=[])
     ___GPS_AcquisitionAssistance_iE_Extensions__item__id._const_tab = ____GPS_AcquisitionAssistance_iE_Extensions__item__id_tab
     ___GPS_AcquisitionAssistance_iE_Extensions__item__id._const_tab_at = None
     ___GPS_AcquisitionAssistance_iE_Extensions__item__id._const_tab_id = 'id'
@@ -5812,7 +5812,7 @@ class PCAP_IEs:
     ___AcquisitionSatInfo_iE_Extensions__item__id = INT(name='id', mode=MODE_TYPE, tag=(0, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION'), ['id']))
     ____AcquisitionSatInfo_iE_Extensions__item__id_tab = CLASS(name='_tab_PCAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION')))
     _____AcquisitionSatInfo_iE_Extensions__item__id_tab_val_Extension_0 = SEQ(name='Extension', mode=MODE_TYPE, typeref=ASN1RefType(('PCAP-IEs', 'ExtraDopplerInfoExtension')))
-    ____AcquisitionSatInfo_iE_Extensions__item__id_tab._val = ASN1Set(rv=[dict([('id', 136), ('criticality', 'ignore'), ('Extension', _____AcquisitionSatInfo_iE_Extensions__item__id_tab_val_Extension_0), ('presence', 'optional')])], rr=[], ev=None, er=[])
+    ____AcquisitionSatInfo_iE_Extensions__item__id_tab._val = ASN1Set(rv=[dict([('id', 136), ('criticality', 'ignore'), ('Extension', _____AcquisitionSatInfo_iE_Extensions__item__id_tab_val_Extension_0), ('presence', 'optional')])], rr=[], ev=[], er=[])
     ___AcquisitionSatInfo_iE_Extensions__item__id._const_tab = ____AcquisitionSatInfo_iE_Extensions__item__id_tab
     ___AcquisitionSatInfo_iE_Extensions__item__id._const_tab_at = None
     ___AcquisitionSatInfo_iE_Extensions__item__id._const_tab_id = 'id'
@@ -5859,19 +5859,19 @@ class PCAP_IEs:
     __ExtraDopplerInfo_iE_Extensions__item_ = SEQ(name='_item_', mode=MODE_TYPE, typeref=ASN1RefType(('PCAP-Containers', 'ProtocolExtensionField')))
     ___ExtraDopplerInfo_iE_Extensions__item__id = INT(name='id', mode=MODE_TYPE, tag=(0, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION'), ['id']))
     ____ExtraDopplerInfo_iE_Extensions__item__id_tab = CLASS(name='_tab_PCAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION')))
-    ____ExtraDopplerInfo_iE_Extensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____ExtraDopplerInfo_iE_Extensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___ExtraDopplerInfo_iE_Extensions__item__id._const_tab = ____ExtraDopplerInfo_iE_Extensions__item__id_tab
     ___ExtraDopplerInfo_iE_Extensions__item__id._const_tab_at = None
     ___ExtraDopplerInfo_iE_Extensions__item__id._const_tab_id = 'id'
     ___ExtraDopplerInfo_iE_Extensions__item__criticality = ENUM(name='criticality', mode=MODE_TYPE, tag=(1, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION'), ['criticality']))
     ____ExtraDopplerInfo_iE_Extensions__item__criticality_tab = CLASS(name='_tab_PCAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION')))
-    ____ExtraDopplerInfo_iE_Extensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____ExtraDopplerInfo_iE_Extensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___ExtraDopplerInfo_iE_Extensions__item__criticality._const_tab = ____ExtraDopplerInfo_iE_Extensions__item__criticality_tab
     ___ExtraDopplerInfo_iE_Extensions__item__criticality._const_tab_at = ('..', 'id')
     ___ExtraDopplerInfo_iE_Extensions__item__criticality._const_tab_id = 'criticality'
     ___ExtraDopplerInfo_iE_Extensions__item__extensionValue = OPEN(name='extensionValue', mode=MODE_TYPE, tag=(2, TAG_CONTEXT_SPEC, TAG_EXPLICIT), typeref=ASN1RefClassField(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION'), ['Extension']))
     ____ExtraDopplerInfo_iE_Extensions__item__extensionValue_tab = CLASS(name='_tab_PCAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION')))
-    ____ExtraDopplerInfo_iE_Extensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____ExtraDopplerInfo_iE_Extensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___ExtraDopplerInfo_iE_Extensions__item__extensionValue._const_tab = ____ExtraDopplerInfo_iE_Extensions__item__extensionValue_tab
     ___ExtraDopplerInfo_iE_Extensions__item__extensionValue._const_tab_at = ('..', 'id')
     ___ExtraDopplerInfo_iE_Extensions__item__extensionValue._const_tab_id = 'Extension'
@@ -5903,19 +5903,19 @@ class PCAP_IEs:
     __ExtraDopplerInfoExtension_iE_Extensions__item_ = SEQ(name='_item_', mode=MODE_TYPE, typeref=ASN1RefType(('PCAP-Containers', 'ProtocolExtensionField')))
     ___ExtraDopplerInfoExtension_iE_Extensions__item__id = INT(name='id', mode=MODE_TYPE, tag=(0, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION'), ['id']))
     ____ExtraDopplerInfoExtension_iE_Extensions__item__id_tab = CLASS(name='_tab_PCAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION')))
-    ____ExtraDopplerInfoExtension_iE_Extensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____ExtraDopplerInfoExtension_iE_Extensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___ExtraDopplerInfoExtension_iE_Extensions__item__id._const_tab = ____ExtraDopplerInfoExtension_iE_Extensions__item__id_tab
     ___ExtraDopplerInfoExtension_iE_Extensions__item__id._const_tab_at = None
     ___ExtraDopplerInfoExtension_iE_Extensions__item__id._const_tab_id = 'id'
     ___ExtraDopplerInfoExtension_iE_Extensions__item__criticality = ENUM(name='criticality', mode=MODE_TYPE, tag=(1, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION'), ['criticality']))
     ____ExtraDopplerInfoExtension_iE_Extensions__item__criticality_tab = CLASS(name='_tab_PCAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION')))
-    ____ExtraDopplerInfoExtension_iE_Extensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____ExtraDopplerInfoExtension_iE_Extensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___ExtraDopplerInfoExtension_iE_Extensions__item__criticality._const_tab = ____ExtraDopplerInfoExtension_iE_Extensions__item__criticality_tab
     ___ExtraDopplerInfoExtension_iE_Extensions__item__criticality._const_tab_at = ('..', 'id')
     ___ExtraDopplerInfoExtension_iE_Extensions__item__criticality._const_tab_id = 'criticality'
     ___ExtraDopplerInfoExtension_iE_Extensions__item__extensionValue = OPEN(name='extensionValue', mode=MODE_TYPE, tag=(2, TAG_CONTEXT_SPEC, TAG_EXPLICIT), typeref=ASN1RefClassField(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION'), ['Extension']))
     ____ExtraDopplerInfoExtension_iE_Extensions__item__extensionValue_tab = CLASS(name='_tab_PCAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION')))
-    ____ExtraDopplerInfoExtension_iE_Extensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____ExtraDopplerInfoExtension_iE_Extensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___ExtraDopplerInfoExtension_iE_Extensions__item__extensionValue._const_tab = ____ExtraDopplerInfoExtension_iE_Extensions__item__extensionValue_tab
     ___ExtraDopplerInfoExtension_iE_Extensions__item__extensionValue._const_tab_at = ('..', 'id')
     ___ExtraDopplerInfoExtension_iE_Extensions__item__extensionValue._const_tab_id = 'Extension'
@@ -5964,7 +5964,7 @@ class PCAP_IEs:
     ___AzimuthAndElevation_iE_Extensions__item__id = INT(name='id', mode=MODE_TYPE, tag=(0, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION'), ['id']))
     ____AzimuthAndElevation_iE_Extensions__item__id_tab = CLASS(name='_tab_PCAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION')))
     _____AzimuthAndElevation_iE_Extensions__item__id_tab_val_Extension_0 = SEQ(name='Extension', mode=MODE_TYPE, typeref=ASN1RefType(('PCAP-IEs', 'AzimuthAndElevationLSB')))
-    ____AzimuthAndElevation_iE_Extensions__item__id_tab._val = ASN1Set(rv=[dict([('id', 119), ('criticality', 'ignore'), ('Extension', _____AzimuthAndElevation_iE_Extensions__item__id_tab_val_Extension_0), ('presence', 'optional')])], rr=[], ev=None, er=[])
+    ____AzimuthAndElevation_iE_Extensions__item__id_tab._val = ASN1Set(rv=[dict([('id', 119), ('criticality', 'ignore'), ('Extension', _____AzimuthAndElevation_iE_Extensions__item__id_tab_val_Extension_0), ('presence', 'optional')])], rr=[], ev=[], er=[])
     ___AzimuthAndElevation_iE_Extensions__item__id._const_tab = ____AzimuthAndElevation_iE_Extensions__item__id_tab
     ___AzimuthAndElevation_iE_Extensions__item__id._const_tab_at = None
     ___AzimuthAndElevation_iE_Extensions__item__id._const_tab_id = 'id'
@@ -6006,19 +6006,19 @@ class PCAP_IEs:
     __AzimuthAndElevationLSB_iE_Extensions__item_ = SEQ(name='_item_', mode=MODE_TYPE, typeref=ASN1RefType(('PCAP-Containers', 'ProtocolExtensionField')))
     ___AzimuthAndElevationLSB_iE_Extensions__item__id = INT(name='id', mode=MODE_TYPE, tag=(0, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION'), ['id']))
     ____AzimuthAndElevationLSB_iE_Extensions__item__id_tab = CLASS(name='_tab_PCAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION')))
-    ____AzimuthAndElevationLSB_iE_Extensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____AzimuthAndElevationLSB_iE_Extensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___AzimuthAndElevationLSB_iE_Extensions__item__id._const_tab = ____AzimuthAndElevationLSB_iE_Extensions__item__id_tab
     ___AzimuthAndElevationLSB_iE_Extensions__item__id._const_tab_at = None
     ___AzimuthAndElevationLSB_iE_Extensions__item__id._const_tab_id = 'id'
     ___AzimuthAndElevationLSB_iE_Extensions__item__criticality = ENUM(name='criticality', mode=MODE_TYPE, tag=(1, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION'), ['criticality']))
     ____AzimuthAndElevationLSB_iE_Extensions__item__criticality_tab = CLASS(name='_tab_PCAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION')))
-    ____AzimuthAndElevationLSB_iE_Extensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____AzimuthAndElevationLSB_iE_Extensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___AzimuthAndElevationLSB_iE_Extensions__item__criticality._const_tab = ____AzimuthAndElevationLSB_iE_Extensions__item__criticality_tab
     ___AzimuthAndElevationLSB_iE_Extensions__item__criticality._const_tab_at = ('..', 'id')
     ___AzimuthAndElevationLSB_iE_Extensions__item__criticality._const_tab_id = 'criticality'
     ___AzimuthAndElevationLSB_iE_Extensions__item__extensionValue = OPEN(name='extensionValue', mode=MODE_TYPE, tag=(2, TAG_CONTEXT_SPEC, TAG_EXPLICIT), typeref=ASN1RefClassField(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION'), ['Extension']))
     ____AzimuthAndElevationLSB_iE_Extensions__item__extensionValue_tab = CLASS(name='_tab_PCAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION')))
-    ____AzimuthAndElevationLSB_iE_Extensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____AzimuthAndElevationLSB_iE_Extensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___AzimuthAndElevationLSB_iE_Extensions__item__extensionValue._const_tab = ____AzimuthAndElevationLSB_iE_Extensions__item__extensionValue_tab
     ___AzimuthAndElevationLSB_iE_Extensions__item__extensionValue._const_tab_at = ('..', 'id')
     ___AzimuthAndElevationLSB_iE_Extensions__item__extensionValue._const_tab_id = 'Extension'
@@ -6061,19 +6061,19 @@ class PCAP_IEs:
     __AuxInfoGANSS_ID1_element_ie_Extensions__item_ = SEQ(name='_item_', mode=MODE_TYPE, typeref=ASN1RefType(('PCAP-Containers', 'ProtocolExtensionField')))
     ___AuxInfoGANSS_ID1_element_ie_Extensions__item__id = INT(name='id', mode=MODE_TYPE, tag=(0, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION'), ['id']))
     ____AuxInfoGANSS_ID1_element_ie_Extensions__item__id_tab = CLASS(name='_tab_PCAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION')))
-    ____AuxInfoGANSS_ID1_element_ie_Extensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____AuxInfoGANSS_ID1_element_ie_Extensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___AuxInfoGANSS_ID1_element_ie_Extensions__item__id._const_tab = ____AuxInfoGANSS_ID1_element_ie_Extensions__item__id_tab
     ___AuxInfoGANSS_ID1_element_ie_Extensions__item__id._const_tab_at = None
     ___AuxInfoGANSS_ID1_element_ie_Extensions__item__id._const_tab_id = 'id'
     ___AuxInfoGANSS_ID1_element_ie_Extensions__item__criticality = ENUM(name='criticality', mode=MODE_TYPE, tag=(1, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION'), ['criticality']))
     ____AuxInfoGANSS_ID1_element_ie_Extensions__item__criticality_tab = CLASS(name='_tab_PCAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION')))
-    ____AuxInfoGANSS_ID1_element_ie_Extensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____AuxInfoGANSS_ID1_element_ie_Extensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___AuxInfoGANSS_ID1_element_ie_Extensions__item__criticality._const_tab = ____AuxInfoGANSS_ID1_element_ie_Extensions__item__criticality_tab
     ___AuxInfoGANSS_ID1_element_ie_Extensions__item__criticality._const_tab_at = ('..', 'id')
     ___AuxInfoGANSS_ID1_element_ie_Extensions__item__criticality._const_tab_id = 'criticality'
     ___AuxInfoGANSS_ID1_element_ie_Extensions__item__extensionValue = OPEN(name='extensionValue', mode=MODE_TYPE, tag=(2, TAG_CONTEXT_SPEC, TAG_EXPLICIT), typeref=ASN1RefClassField(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION'), ['Extension']))
     ____AuxInfoGANSS_ID1_element_ie_Extensions__item__extensionValue_tab = CLASS(name='_tab_PCAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION')))
-    ____AuxInfoGANSS_ID1_element_ie_Extensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____AuxInfoGANSS_ID1_element_ie_Extensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___AuxInfoGANSS_ID1_element_ie_Extensions__item__extensionValue._const_tab = ____AuxInfoGANSS_ID1_element_ie_Extensions__item__extensionValue_tab
     ___AuxInfoGANSS_ID1_element_ie_Extensions__item__extensionValue._const_tab_at = ('..', 'id')
     ___AuxInfoGANSS_ID1_element_ie_Extensions__item__extensionValue._const_tab_id = 'Extension'
@@ -6114,19 +6114,19 @@ class PCAP_IEs:
     __AuxInfoGANSS_ID3_element_ie_Extensions__item_ = SEQ(name='_item_', mode=MODE_TYPE, typeref=ASN1RefType(('PCAP-Containers', 'ProtocolExtensionField')))
     ___AuxInfoGANSS_ID3_element_ie_Extensions__item__id = INT(name='id', mode=MODE_TYPE, tag=(0, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION'), ['id']))
     ____AuxInfoGANSS_ID3_element_ie_Extensions__item__id_tab = CLASS(name='_tab_PCAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION')))
-    ____AuxInfoGANSS_ID3_element_ie_Extensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____AuxInfoGANSS_ID3_element_ie_Extensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___AuxInfoGANSS_ID3_element_ie_Extensions__item__id._const_tab = ____AuxInfoGANSS_ID3_element_ie_Extensions__item__id_tab
     ___AuxInfoGANSS_ID3_element_ie_Extensions__item__id._const_tab_at = None
     ___AuxInfoGANSS_ID3_element_ie_Extensions__item__id._const_tab_id = 'id'
     ___AuxInfoGANSS_ID3_element_ie_Extensions__item__criticality = ENUM(name='criticality', mode=MODE_TYPE, tag=(1, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION'), ['criticality']))
     ____AuxInfoGANSS_ID3_element_ie_Extensions__item__criticality_tab = CLASS(name='_tab_PCAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION')))
-    ____AuxInfoGANSS_ID3_element_ie_Extensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____AuxInfoGANSS_ID3_element_ie_Extensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___AuxInfoGANSS_ID3_element_ie_Extensions__item__criticality._const_tab = ____AuxInfoGANSS_ID3_element_ie_Extensions__item__criticality_tab
     ___AuxInfoGANSS_ID3_element_ie_Extensions__item__criticality._const_tab_at = ('..', 'id')
     ___AuxInfoGANSS_ID3_element_ie_Extensions__item__criticality._const_tab_id = 'criticality'
     ___AuxInfoGANSS_ID3_element_ie_Extensions__item__extensionValue = OPEN(name='extensionValue', mode=MODE_TYPE, tag=(2, TAG_CONTEXT_SPEC, TAG_EXPLICIT), typeref=ASN1RefClassField(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION'), ['Extension']))
     ____AuxInfoGANSS_ID3_element_ie_Extensions__item__extensionValue_tab = CLASS(name='_tab_PCAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION')))
-    ____AuxInfoGANSS_ID3_element_ie_Extensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____AuxInfoGANSS_ID3_element_ie_Extensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___AuxInfoGANSS_ID3_element_ie_Extensions__item__extensionValue._const_tab = ____AuxInfoGANSS_ID3_element_ie_Extensions__item__extensionValue_tab
     ___AuxInfoGANSS_ID3_element_ie_Extensions__item__extensionValue._const_tab_at = ('..', 'id')
     ___AuxInfoGANSS_ID3_element_ie_Extensions__item__extensionValue._const_tab_id = 'Extension'
@@ -6186,19 +6186,19 @@ class PCAP_IEs:
     __CNAVclockModel_ie_Extensions__item_ = SEQ(name='_item_', mode=MODE_TYPE, typeref=ASN1RefType(('PCAP-Containers', 'ProtocolExtensionField')))
     ___CNAVclockModel_ie_Extensions__item__id = INT(name='id', mode=MODE_TYPE, tag=(0, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION'), ['id']))
     ____CNAVclockModel_ie_Extensions__item__id_tab = CLASS(name='_tab_PCAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION')))
-    ____CNAVclockModel_ie_Extensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____CNAVclockModel_ie_Extensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___CNAVclockModel_ie_Extensions__item__id._const_tab = ____CNAVclockModel_ie_Extensions__item__id_tab
     ___CNAVclockModel_ie_Extensions__item__id._const_tab_at = None
     ___CNAVclockModel_ie_Extensions__item__id._const_tab_id = 'id'
     ___CNAVclockModel_ie_Extensions__item__criticality = ENUM(name='criticality', mode=MODE_TYPE, tag=(1, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION'), ['criticality']))
     ____CNAVclockModel_ie_Extensions__item__criticality_tab = CLASS(name='_tab_PCAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION')))
-    ____CNAVclockModel_ie_Extensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____CNAVclockModel_ie_Extensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___CNAVclockModel_ie_Extensions__item__criticality._const_tab = ____CNAVclockModel_ie_Extensions__item__criticality_tab
     ___CNAVclockModel_ie_Extensions__item__criticality._const_tab_at = ('..', 'id')
     ___CNAVclockModel_ie_Extensions__item__criticality._const_tab_id = 'criticality'
     ___CNAVclockModel_ie_Extensions__item__extensionValue = OPEN(name='extensionValue', mode=MODE_TYPE, tag=(2, TAG_CONTEXT_SPEC, TAG_EXPLICIT), typeref=ASN1RefClassField(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION'), ['Extension']))
     ____CNAVclockModel_ie_Extensions__item__extensionValue_tab = CLASS(name='_tab_PCAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION')))
-    ____CNAVclockModel_ie_Extensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____CNAVclockModel_ie_Extensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___CNAVclockModel_ie_Extensions__item__extensionValue._const_tab = ____CNAVclockModel_ie_Extensions__item__extensionValue_tab
     ___CNAVclockModel_ie_Extensions__item__extensionValue._const_tab_at = ('..', 'id')
     ___CNAVclockModel_ie_Extensions__item__extensionValue._const_tab_id = 'Extension'
@@ -6244,19 +6244,19 @@ class PCAP_IEs:
     __DeltaUT1_ie_Extensions__item_ = SEQ(name='_item_', mode=MODE_TYPE, typeref=ASN1RefType(('PCAP-Containers', 'ProtocolExtensionField')))
     ___DeltaUT1_ie_Extensions__item__id = INT(name='id', mode=MODE_TYPE, tag=(0, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION'), ['id']))
     ____DeltaUT1_ie_Extensions__item__id_tab = CLASS(name='_tab_PCAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION')))
-    ____DeltaUT1_ie_Extensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____DeltaUT1_ie_Extensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___DeltaUT1_ie_Extensions__item__id._const_tab = ____DeltaUT1_ie_Extensions__item__id_tab
     ___DeltaUT1_ie_Extensions__item__id._const_tab_at = None
     ___DeltaUT1_ie_Extensions__item__id._const_tab_id = 'id'
     ___DeltaUT1_ie_Extensions__item__criticality = ENUM(name='criticality', mode=MODE_TYPE, tag=(1, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION'), ['criticality']))
     ____DeltaUT1_ie_Extensions__item__criticality_tab = CLASS(name='_tab_PCAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION')))
-    ____DeltaUT1_ie_Extensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____DeltaUT1_ie_Extensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___DeltaUT1_ie_Extensions__item__criticality._const_tab = ____DeltaUT1_ie_Extensions__item__criticality_tab
     ___DeltaUT1_ie_Extensions__item__criticality._const_tab_at = ('..', 'id')
     ___DeltaUT1_ie_Extensions__item__criticality._const_tab_id = 'criticality'
     ___DeltaUT1_ie_Extensions__item__extensionValue = OPEN(name='extensionValue', mode=MODE_TYPE, tag=(2, TAG_CONTEXT_SPEC, TAG_EXPLICIT), typeref=ASN1RefClassField(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION'), ['Extension']))
     ____DeltaUT1_ie_Extensions__item__extensionValue_tab = CLASS(name='_tab_PCAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION')))
-    ____DeltaUT1_ie_Extensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____DeltaUT1_ie_Extensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___DeltaUT1_ie_Extensions__item__extensionValue._const_tab = ____DeltaUT1_ie_Extensions__item__extensionValue_tab
     ___DeltaUT1_ie_Extensions__item__extensionValue._const_tab_at = ('..', 'id')
     ___DeltaUT1_ie_Extensions__item__extensionValue._const_tab_id = 'Extension'
@@ -6288,19 +6288,19 @@ class PCAP_IEs:
     __DGANSS_Corrections_ie_Extensions__item_ = SEQ(name='_item_', mode=MODE_TYPE, typeref=ASN1RefType(('PCAP-Containers', 'ProtocolExtensionField')))
     ___DGANSS_Corrections_ie_Extensions__item__id = INT(name='id', mode=MODE_TYPE, tag=(0, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION'), ['id']))
     ____DGANSS_Corrections_ie_Extensions__item__id_tab = CLASS(name='_tab_PCAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION')))
-    ____DGANSS_Corrections_ie_Extensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____DGANSS_Corrections_ie_Extensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___DGANSS_Corrections_ie_Extensions__item__id._const_tab = ____DGANSS_Corrections_ie_Extensions__item__id_tab
     ___DGANSS_Corrections_ie_Extensions__item__id._const_tab_at = None
     ___DGANSS_Corrections_ie_Extensions__item__id._const_tab_id = 'id'
     ___DGANSS_Corrections_ie_Extensions__item__criticality = ENUM(name='criticality', mode=MODE_TYPE, tag=(1, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION'), ['criticality']))
     ____DGANSS_Corrections_ie_Extensions__item__criticality_tab = CLASS(name='_tab_PCAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION')))
-    ____DGANSS_Corrections_ie_Extensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____DGANSS_Corrections_ie_Extensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___DGANSS_Corrections_ie_Extensions__item__criticality._const_tab = ____DGANSS_Corrections_ie_Extensions__item__criticality_tab
     ___DGANSS_Corrections_ie_Extensions__item__criticality._const_tab_at = ('..', 'id')
     ___DGANSS_Corrections_ie_Extensions__item__criticality._const_tab_id = 'criticality'
     ___DGANSS_Corrections_ie_Extensions__item__extensionValue = OPEN(name='extensionValue', mode=MODE_TYPE, tag=(2, TAG_CONTEXT_SPEC, TAG_EXPLICIT), typeref=ASN1RefClassField(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION'), ['Extension']))
     ____DGANSS_Corrections_ie_Extensions__item__extensionValue_tab = CLASS(name='_tab_PCAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION')))
-    ____DGANSS_Corrections_ie_Extensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____DGANSS_Corrections_ie_Extensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___DGANSS_Corrections_ie_Extensions__item__extensionValue._const_tab = ____DGANSS_Corrections_ie_Extensions__item__extensionValue_tab
     ___DGANSS_Corrections_ie_Extensions__item__extensionValue._const_tab_at = ('..', 'id')
     ___DGANSS_Corrections_ie_Extensions__item__extensionValue._const_tab_id = 'Extension'
@@ -6338,19 +6338,19 @@ class PCAP_IEs:
     __DGANSS_InformationItem_ie_Extensions__item_ = SEQ(name='_item_', mode=MODE_TYPE, typeref=ASN1RefType(('PCAP-Containers', 'ProtocolExtensionField')))
     ___DGANSS_InformationItem_ie_Extensions__item__id = INT(name='id', mode=MODE_TYPE, tag=(0, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION'), ['id']))
     ____DGANSS_InformationItem_ie_Extensions__item__id_tab = CLASS(name='_tab_PCAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION')))
-    ____DGANSS_InformationItem_ie_Extensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____DGANSS_InformationItem_ie_Extensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___DGANSS_InformationItem_ie_Extensions__item__id._const_tab = ____DGANSS_InformationItem_ie_Extensions__item__id_tab
     ___DGANSS_InformationItem_ie_Extensions__item__id._const_tab_at = None
     ___DGANSS_InformationItem_ie_Extensions__item__id._const_tab_id = 'id'
     ___DGANSS_InformationItem_ie_Extensions__item__criticality = ENUM(name='criticality', mode=MODE_TYPE, tag=(1, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION'), ['criticality']))
     ____DGANSS_InformationItem_ie_Extensions__item__criticality_tab = CLASS(name='_tab_PCAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION')))
-    ____DGANSS_InformationItem_ie_Extensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____DGANSS_InformationItem_ie_Extensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___DGANSS_InformationItem_ie_Extensions__item__criticality._const_tab = ____DGANSS_InformationItem_ie_Extensions__item__criticality_tab
     ___DGANSS_InformationItem_ie_Extensions__item__criticality._const_tab_at = ('..', 'id')
     ___DGANSS_InformationItem_ie_Extensions__item__criticality._const_tab_id = 'criticality'
     ___DGANSS_InformationItem_ie_Extensions__item__extensionValue = OPEN(name='extensionValue', mode=MODE_TYPE, tag=(2, TAG_CONTEXT_SPEC, TAG_EXPLICIT), typeref=ASN1RefClassField(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION'), ['Extension']))
     ____DGANSS_InformationItem_ie_Extensions__item__extensionValue_tab = CLASS(name='_tab_PCAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION')))
-    ____DGANSS_InformationItem_ie_Extensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____DGANSS_InformationItem_ie_Extensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___DGANSS_InformationItem_ie_Extensions__item__extensionValue._const_tab = ____DGANSS_InformationItem_ie_Extensions__item__extensionValue_tab
     ___DGANSS_InformationItem_ie_Extensions__item__extensionValue._const_tab_at = ('..', 'id')
     ___DGANSS_InformationItem_ie_Extensions__item__extensionValue._const_tab_id = 'Extension'
@@ -6396,7 +6396,7 @@ class PCAP_IEs:
     ___DGANSS_SignalInformationItem_ie_Extensions__item__id = INT(name='id', mode=MODE_TYPE, tag=(0, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION'), ['id']))
     ____DGANSS_SignalInformationItem_ie_Extensions__item__id_tab = CLASS(name='_tab_PCAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION')))
     _____DGANSS_SignalInformationItem_ie_Extensions__item__id_tab_val_Extension_0 = SEQ(name='Extension', mode=MODE_TYPE, typeref=ASN1RefType(('PCAP-IEs', 'DGNSS-ValidityPeriod')))
-    ____DGANSS_SignalInformationItem_ie_Extensions__item__id_tab._val = ASN1Set(rv=[dict([('id', 118), ('criticality', 'ignore'), ('Extension', _____DGANSS_SignalInformationItem_ie_Extensions__item__id_tab_val_Extension_0), ('presence', 'optional')])], rr=[], ev=None, er=[])
+    ____DGANSS_SignalInformationItem_ie_Extensions__item__id_tab._val = ASN1Set(rv=[dict([('id', 118), ('criticality', 'ignore'), ('Extension', _____DGANSS_SignalInformationItem_ie_Extensions__item__id_tab_val_Extension_0), ('presence', 'optional')])], rr=[], ev=[], er=[])
     ___DGANSS_SignalInformationItem_ie_Extensions__item__id._const_tab = ____DGANSS_SignalInformationItem_ie_Extensions__item__id_tab
     ___DGANSS_SignalInformationItem_ie_Extensions__item__id._const_tab_at = None
     ___DGANSS_SignalInformationItem_ie_Extensions__item__id._const_tab_id = 'id'
@@ -6472,19 +6472,19 @@ class PCAP_IEs:
     __GANSS_Additional_Ionospheric_Model_ie_Extensions__item_ = SEQ(name='_item_', mode=MODE_TYPE, typeref=ASN1RefType(('PCAP-Containers', 'ProtocolExtensionField')))
     ___GANSS_Additional_Ionospheric_Model_ie_Extensions__item__id = INT(name='id', mode=MODE_TYPE, tag=(0, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION'), ['id']))
     ____GANSS_Additional_Ionospheric_Model_ie_Extensions__item__id_tab = CLASS(name='_tab_PCAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION')))
-    ____GANSS_Additional_Ionospheric_Model_ie_Extensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____GANSS_Additional_Ionospheric_Model_ie_Extensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___GANSS_Additional_Ionospheric_Model_ie_Extensions__item__id._const_tab = ____GANSS_Additional_Ionospheric_Model_ie_Extensions__item__id_tab
     ___GANSS_Additional_Ionospheric_Model_ie_Extensions__item__id._const_tab_at = None
     ___GANSS_Additional_Ionospheric_Model_ie_Extensions__item__id._const_tab_id = 'id'
     ___GANSS_Additional_Ionospheric_Model_ie_Extensions__item__criticality = ENUM(name='criticality', mode=MODE_TYPE, tag=(1, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION'), ['criticality']))
     ____GANSS_Additional_Ionospheric_Model_ie_Extensions__item__criticality_tab = CLASS(name='_tab_PCAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION')))
-    ____GANSS_Additional_Ionospheric_Model_ie_Extensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____GANSS_Additional_Ionospheric_Model_ie_Extensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___GANSS_Additional_Ionospheric_Model_ie_Extensions__item__criticality._const_tab = ____GANSS_Additional_Ionospheric_Model_ie_Extensions__item__criticality_tab
     ___GANSS_Additional_Ionospheric_Model_ie_Extensions__item__criticality._const_tab_at = ('..', 'id')
     ___GANSS_Additional_Ionospheric_Model_ie_Extensions__item__criticality._const_tab_id = 'criticality'
     ___GANSS_Additional_Ionospheric_Model_ie_Extensions__item__extensionValue = OPEN(name='extensionValue', mode=MODE_TYPE, tag=(2, TAG_CONTEXT_SPEC, TAG_EXPLICIT), typeref=ASN1RefClassField(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION'), ['Extension']))
     ____GANSS_Additional_Ionospheric_Model_ie_Extensions__item__extensionValue_tab = CLASS(name='_tab_PCAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION')))
-    ____GANSS_Additional_Ionospheric_Model_ie_Extensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____GANSS_Additional_Ionospheric_Model_ie_Extensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___GANSS_Additional_Ionospheric_Model_ie_Extensions__item__extensionValue._const_tab = ____GANSS_Additional_Ionospheric_Model_ie_Extensions__item__extensionValue_tab
     ___GANSS_Additional_Ionospheric_Model_ie_Extensions__item__extensionValue._const_tab_at = ('..', 'id')
     ___GANSS_Additional_Ionospheric_Model_ie_Extensions__item__extensionValue._const_tab_id = 'Extension'
@@ -6517,19 +6517,19 @@ class PCAP_IEs:
     __GANSS_Additional_Navigation_Models_ie_Extensions__item_ = SEQ(name='_item_', mode=MODE_TYPE, typeref=ASN1RefType(('PCAP-Containers', 'ProtocolExtensionField')))
     ___GANSS_Additional_Navigation_Models_ie_Extensions__item__id = INT(name='id', mode=MODE_TYPE, tag=(0, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION'), ['id']))
     ____GANSS_Additional_Navigation_Models_ie_Extensions__item__id_tab = CLASS(name='_tab_PCAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION')))
-    ____GANSS_Additional_Navigation_Models_ie_Extensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____GANSS_Additional_Navigation_Models_ie_Extensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___GANSS_Additional_Navigation_Models_ie_Extensions__item__id._const_tab = ____GANSS_Additional_Navigation_Models_ie_Extensions__item__id_tab
     ___GANSS_Additional_Navigation_Models_ie_Extensions__item__id._const_tab_at = None
     ___GANSS_Additional_Navigation_Models_ie_Extensions__item__id._const_tab_id = 'id'
     ___GANSS_Additional_Navigation_Models_ie_Extensions__item__criticality = ENUM(name='criticality', mode=MODE_TYPE, tag=(1, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION'), ['criticality']))
     ____GANSS_Additional_Navigation_Models_ie_Extensions__item__criticality_tab = CLASS(name='_tab_PCAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION')))
-    ____GANSS_Additional_Navigation_Models_ie_Extensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____GANSS_Additional_Navigation_Models_ie_Extensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___GANSS_Additional_Navigation_Models_ie_Extensions__item__criticality._const_tab = ____GANSS_Additional_Navigation_Models_ie_Extensions__item__criticality_tab
     ___GANSS_Additional_Navigation_Models_ie_Extensions__item__criticality._const_tab_at = ('..', 'id')
     ___GANSS_Additional_Navigation_Models_ie_Extensions__item__criticality._const_tab_id = 'criticality'
     ___GANSS_Additional_Navigation_Models_ie_Extensions__item__extensionValue = OPEN(name='extensionValue', mode=MODE_TYPE, tag=(2, TAG_CONTEXT_SPEC, TAG_EXPLICIT), typeref=ASN1RefClassField(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION'), ['Extension']))
     ____GANSS_Additional_Navigation_Models_ie_Extensions__item__extensionValue_tab = CLASS(name='_tab_PCAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION')))
-    ____GANSS_Additional_Navigation_Models_ie_Extensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____GANSS_Additional_Navigation_Models_ie_Extensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___GANSS_Additional_Navigation_Models_ie_Extensions__item__extensionValue._const_tab = ____GANSS_Additional_Navigation_Models_ie_Extensions__item__extensionValue_tab
     ___GANSS_Additional_Navigation_Models_ie_Extensions__item__extensionValue._const_tab_at = ('..', 'id')
     ___GANSS_Additional_Navigation_Models_ie_Extensions__item__extensionValue._const_tab_id = 'Extension'
@@ -6579,19 +6579,19 @@ class PCAP_IEs:
     __GANSS_ALM_BDSKeplericanset_ie_Extensions__item_ = SEQ(name='_item_', mode=MODE_TYPE, typeref=ASN1RefType(('PCAP-Containers', 'ProtocolExtensionField')))
     ___GANSS_ALM_BDSKeplericanset_ie_Extensions__item__id = INT(name='id', mode=MODE_TYPE, tag=(0, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION'), ['id']))
     ____GANSS_ALM_BDSKeplericanset_ie_Extensions__item__id_tab = CLASS(name='_tab_PCAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION')))
-    ____GANSS_ALM_BDSKeplericanset_ie_Extensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____GANSS_ALM_BDSKeplericanset_ie_Extensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___GANSS_ALM_BDSKeplericanset_ie_Extensions__item__id._const_tab = ____GANSS_ALM_BDSKeplericanset_ie_Extensions__item__id_tab
     ___GANSS_ALM_BDSKeplericanset_ie_Extensions__item__id._const_tab_at = None
     ___GANSS_ALM_BDSKeplericanset_ie_Extensions__item__id._const_tab_id = 'id'
     ___GANSS_ALM_BDSKeplericanset_ie_Extensions__item__criticality = ENUM(name='criticality', mode=MODE_TYPE, tag=(1, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION'), ['criticality']))
     ____GANSS_ALM_BDSKeplericanset_ie_Extensions__item__criticality_tab = CLASS(name='_tab_PCAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION')))
-    ____GANSS_ALM_BDSKeplericanset_ie_Extensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____GANSS_ALM_BDSKeplericanset_ie_Extensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___GANSS_ALM_BDSKeplericanset_ie_Extensions__item__criticality._const_tab = ____GANSS_ALM_BDSKeplericanset_ie_Extensions__item__criticality_tab
     ___GANSS_ALM_BDSKeplericanset_ie_Extensions__item__criticality._const_tab_at = ('..', 'id')
     ___GANSS_ALM_BDSKeplericanset_ie_Extensions__item__criticality._const_tab_id = 'criticality'
     ___GANSS_ALM_BDSKeplericanset_ie_Extensions__item__extensionValue = OPEN(name='extensionValue', mode=MODE_TYPE, tag=(2, TAG_CONTEXT_SPEC, TAG_EXPLICIT), typeref=ASN1RefClassField(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION'), ['Extension']))
     ____GANSS_ALM_BDSKeplericanset_ie_Extensions__item__extensionValue_tab = CLASS(name='_tab_PCAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION')))
-    ____GANSS_ALM_BDSKeplericanset_ie_Extensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____GANSS_ALM_BDSKeplericanset_ie_Extensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___GANSS_ALM_BDSKeplericanset_ie_Extensions__item__extensionValue._const_tab = ____GANSS_ALM_BDSKeplericanset_ie_Extensions__item__extensionValue_tab
     ___GANSS_ALM_BDSKeplericanset_ie_Extensions__item__extensionValue._const_tab_at = ('..', 'id')
     ___GANSS_ALM_BDSKeplericanset_ie_Extensions__item__extensionValue._const_tab_id = 'Extension'
@@ -6649,19 +6649,19 @@ class PCAP_IEs:
     __Satellite_Information_BDS_KP_Item_ie_Extensions__item_ = SEQ(name='_item_', mode=MODE_TYPE, typeref=ASN1RefType(('PCAP-Containers', 'ProtocolExtensionField')))
     ___Satellite_Information_BDS_KP_Item_ie_Extensions__item__id = INT(name='id', mode=MODE_TYPE, tag=(0, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION'), ['id']))
     ____Satellite_Information_BDS_KP_Item_ie_Extensions__item__id_tab = CLASS(name='_tab_PCAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION')))
-    ____Satellite_Information_BDS_KP_Item_ie_Extensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____Satellite_Information_BDS_KP_Item_ie_Extensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___Satellite_Information_BDS_KP_Item_ie_Extensions__item__id._const_tab = ____Satellite_Information_BDS_KP_Item_ie_Extensions__item__id_tab
     ___Satellite_Information_BDS_KP_Item_ie_Extensions__item__id._const_tab_at = None
     ___Satellite_Information_BDS_KP_Item_ie_Extensions__item__id._const_tab_id = 'id'
     ___Satellite_Information_BDS_KP_Item_ie_Extensions__item__criticality = ENUM(name='criticality', mode=MODE_TYPE, tag=(1, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION'), ['criticality']))
     ____Satellite_Information_BDS_KP_Item_ie_Extensions__item__criticality_tab = CLASS(name='_tab_PCAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION')))
-    ____Satellite_Information_BDS_KP_Item_ie_Extensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____Satellite_Information_BDS_KP_Item_ie_Extensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___Satellite_Information_BDS_KP_Item_ie_Extensions__item__criticality._const_tab = ____Satellite_Information_BDS_KP_Item_ie_Extensions__item__criticality_tab
     ___Satellite_Information_BDS_KP_Item_ie_Extensions__item__criticality._const_tab_at = ('..', 'id')
     ___Satellite_Information_BDS_KP_Item_ie_Extensions__item__criticality._const_tab_id = 'criticality'
     ___Satellite_Information_BDS_KP_Item_ie_Extensions__item__extensionValue = OPEN(name='extensionValue', mode=MODE_TYPE, tag=(2, TAG_CONTEXT_SPEC, TAG_EXPLICIT), typeref=ASN1RefClassField(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION'), ['Extension']))
     ____Satellite_Information_BDS_KP_Item_ie_Extensions__item__extensionValue_tab = CLASS(name='_tab_PCAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION')))
-    ____Satellite_Information_BDS_KP_Item_ie_Extensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____Satellite_Information_BDS_KP_Item_ie_Extensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___Satellite_Information_BDS_KP_Item_ie_Extensions__item__extensionValue._const_tab = ____Satellite_Information_BDS_KP_Item_ie_Extensions__item__extensionValue_tab
     ___Satellite_Information_BDS_KP_Item_ie_Extensions__item__extensionValue._const_tab_at = ('..', 'id')
     ___Satellite_Information_BDS_KP_Item_ie_Extensions__item__extensionValue._const_tab_id = 'Extension'
@@ -6701,19 +6701,19 @@ class PCAP_IEs:
     __GANSS_ALM_ECEFsbasAlmanacSet_ie_Extensions__item_ = SEQ(name='_item_', mode=MODE_TYPE, typeref=ASN1RefType(('PCAP-Containers', 'ProtocolExtensionField')))
     ___GANSS_ALM_ECEFsbasAlmanacSet_ie_Extensions__item__id = INT(name='id', mode=MODE_TYPE, tag=(0, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION'), ['id']))
     ____GANSS_ALM_ECEFsbasAlmanacSet_ie_Extensions__item__id_tab = CLASS(name='_tab_PCAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION')))
-    ____GANSS_ALM_ECEFsbasAlmanacSet_ie_Extensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____GANSS_ALM_ECEFsbasAlmanacSet_ie_Extensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___GANSS_ALM_ECEFsbasAlmanacSet_ie_Extensions__item__id._const_tab = ____GANSS_ALM_ECEFsbasAlmanacSet_ie_Extensions__item__id_tab
     ___GANSS_ALM_ECEFsbasAlmanacSet_ie_Extensions__item__id._const_tab_at = None
     ___GANSS_ALM_ECEFsbasAlmanacSet_ie_Extensions__item__id._const_tab_id = 'id'
     ___GANSS_ALM_ECEFsbasAlmanacSet_ie_Extensions__item__criticality = ENUM(name='criticality', mode=MODE_TYPE, tag=(1, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION'), ['criticality']))
     ____GANSS_ALM_ECEFsbasAlmanacSet_ie_Extensions__item__criticality_tab = CLASS(name='_tab_PCAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION')))
-    ____GANSS_ALM_ECEFsbasAlmanacSet_ie_Extensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____GANSS_ALM_ECEFsbasAlmanacSet_ie_Extensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___GANSS_ALM_ECEFsbasAlmanacSet_ie_Extensions__item__criticality._const_tab = ____GANSS_ALM_ECEFsbasAlmanacSet_ie_Extensions__item__criticality_tab
     ___GANSS_ALM_ECEFsbasAlmanacSet_ie_Extensions__item__criticality._const_tab_at = ('..', 'id')
     ___GANSS_ALM_ECEFsbasAlmanacSet_ie_Extensions__item__criticality._const_tab_id = 'criticality'
     ___GANSS_ALM_ECEFsbasAlmanacSet_ie_Extensions__item__extensionValue = OPEN(name='extensionValue', mode=MODE_TYPE, tag=(2, TAG_CONTEXT_SPEC, TAG_EXPLICIT), typeref=ASN1RefClassField(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION'), ['Extension']))
     ____GANSS_ALM_ECEFsbasAlmanacSet_ie_Extensions__item__extensionValue_tab = CLASS(name='_tab_PCAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION')))
-    ____GANSS_ALM_ECEFsbasAlmanacSet_ie_Extensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____GANSS_ALM_ECEFsbasAlmanacSet_ie_Extensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___GANSS_ALM_ECEFsbasAlmanacSet_ie_Extensions__item__extensionValue._const_tab = ____GANSS_ALM_ECEFsbasAlmanacSet_ie_Extensions__item__extensionValue_tab
     ___GANSS_ALM_ECEFsbasAlmanacSet_ie_Extensions__item__extensionValue._const_tab_at = ('..', 'id')
     ___GANSS_ALM_ECEFsbasAlmanacSet_ie_Extensions__item__extensionValue._const_tab_id = 'Extension'
@@ -6742,19 +6742,19 @@ class PCAP_IEs:
     __GANSS_ALM_GlonassAlmanacSet_ie_Extensions__item_ = SEQ(name='_item_', mode=MODE_TYPE, typeref=ASN1RefType(('PCAP-Containers', 'ProtocolExtensionField')))
     ___GANSS_ALM_GlonassAlmanacSet_ie_Extensions__item__id = INT(name='id', mode=MODE_TYPE, tag=(0, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION'), ['id']))
     ____GANSS_ALM_GlonassAlmanacSet_ie_Extensions__item__id_tab = CLASS(name='_tab_PCAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION')))
-    ____GANSS_ALM_GlonassAlmanacSet_ie_Extensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____GANSS_ALM_GlonassAlmanacSet_ie_Extensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___GANSS_ALM_GlonassAlmanacSet_ie_Extensions__item__id._const_tab = ____GANSS_ALM_GlonassAlmanacSet_ie_Extensions__item__id_tab
     ___GANSS_ALM_GlonassAlmanacSet_ie_Extensions__item__id._const_tab_at = None
     ___GANSS_ALM_GlonassAlmanacSet_ie_Extensions__item__id._const_tab_id = 'id'
     ___GANSS_ALM_GlonassAlmanacSet_ie_Extensions__item__criticality = ENUM(name='criticality', mode=MODE_TYPE, tag=(1, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION'), ['criticality']))
     ____GANSS_ALM_GlonassAlmanacSet_ie_Extensions__item__criticality_tab = CLASS(name='_tab_PCAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION')))
-    ____GANSS_ALM_GlonassAlmanacSet_ie_Extensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____GANSS_ALM_GlonassAlmanacSet_ie_Extensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___GANSS_ALM_GlonassAlmanacSet_ie_Extensions__item__criticality._const_tab = ____GANSS_ALM_GlonassAlmanacSet_ie_Extensions__item__criticality_tab
     ___GANSS_ALM_GlonassAlmanacSet_ie_Extensions__item__criticality._const_tab_at = ('..', 'id')
     ___GANSS_ALM_GlonassAlmanacSet_ie_Extensions__item__criticality._const_tab_id = 'criticality'
     ___GANSS_ALM_GlonassAlmanacSet_ie_Extensions__item__extensionValue = OPEN(name='extensionValue', mode=MODE_TYPE, tag=(2, TAG_CONTEXT_SPEC, TAG_EXPLICIT), typeref=ASN1RefClassField(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION'), ['Extension']))
     ____GANSS_ALM_GlonassAlmanacSet_ie_Extensions__item__extensionValue_tab = CLASS(name='_tab_PCAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION')))
-    ____GANSS_ALM_GlonassAlmanacSet_ie_Extensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____GANSS_ALM_GlonassAlmanacSet_ie_Extensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___GANSS_ALM_GlonassAlmanacSet_ie_Extensions__item__extensionValue._const_tab = ____GANSS_ALM_GlonassAlmanacSet_ie_Extensions__item__extensionValue_tab
     ___GANSS_ALM_GlonassAlmanacSet_ie_Extensions__item__extensionValue._const_tab_at = ('..', 'id')
     ___GANSS_ALM_GlonassAlmanacSet_ie_Extensions__item__extensionValue._const_tab_id = 'Extension'
@@ -6785,19 +6785,19 @@ class PCAP_IEs:
     __GANSS_ALM_MidiAlmanacSet_ie_Extensions__item_ = SEQ(name='_item_', mode=MODE_TYPE, typeref=ASN1RefType(('PCAP-Containers', 'ProtocolExtensionField')))
     ___GANSS_ALM_MidiAlmanacSet_ie_Extensions__item__id = INT(name='id', mode=MODE_TYPE, tag=(0, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION'), ['id']))
     ____GANSS_ALM_MidiAlmanacSet_ie_Extensions__item__id_tab = CLASS(name='_tab_PCAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION')))
-    ____GANSS_ALM_MidiAlmanacSet_ie_Extensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____GANSS_ALM_MidiAlmanacSet_ie_Extensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___GANSS_ALM_MidiAlmanacSet_ie_Extensions__item__id._const_tab = ____GANSS_ALM_MidiAlmanacSet_ie_Extensions__item__id_tab
     ___GANSS_ALM_MidiAlmanacSet_ie_Extensions__item__id._const_tab_at = None
     ___GANSS_ALM_MidiAlmanacSet_ie_Extensions__item__id._const_tab_id = 'id'
     ___GANSS_ALM_MidiAlmanacSet_ie_Extensions__item__criticality = ENUM(name='criticality', mode=MODE_TYPE, tag=(1, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION'), ['criticality']))
     ____GANSS_ALM_MidiAlmanacSet_ie_Extensions__item__criticality_tab = CLASS(name='_tab_PCAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION')))
-    ____GANSS_ALM_MidiAlmanacSet_ie_Extensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____GANSS_ALM_MidiAlmanacSet_ie_Extensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___GANSS_ALM_MidiAlmanacSet_ie_Extensions__item__criticality._const_tab = ____GANSS_ALM_MidiAlmanacSet_ie_Extensions__item__criticality_tab
     ___GANSS_ALM_MidiAlmanacSet_ie_Extensions__item__criticality._const_tab_at = ('..', 'id')
     ___GANSS_ALM_MidiAlmanacSet_ie_Extensions__item__criticality._const_tab_id = 'criticality'
     ___GANSS_ALM_MidiAlmanacSet_ie_Extensions__item__extensionValue = OPEN(name='extensionValue', mode=MODE_TYPE, tag=(2, TAG_CONTEXT_SPEC, TAG_EXPLICIT), typeref=ASN1RefClassField(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION'), ['Extension']))
     ____GANSS_ALM_MidiAlmanacSet_ie_Extensions__item__extensionValue_tab = CLASS(name='_tab_PCAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION')))
-    ____GANSS_ALM_MidiAlmanacSet_ie_Extensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____GANSS_ALM_MidiAlmanacSet_ie_Extensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___GANSS_ALM_MidiAlmanacSet_ie_Extensions__item__extensionValue._const_tab = ____GANSS_ALM_MidiAlmanacSet_ie_Extensions__item__extensionValue_tab
     ___GANSS_ALM_MidiAlmanacSet_ie_Extensions__item__extensionValue._const_tab_at = ('..', 'id')
     ___GANSS_ALM_MidiAlmanacSet_ie_Extensions__item__extensionValue._const_tab_id = 'Extension'
@@ -6829,19 +6829,19 @@ class PCAP_IEs:
     __GANSS_ALM_NAVKeplerianSet_ie_Extensions__item_ = SEQ(name='_item_', mode=MODE_TYPE, typeref=ASN1RefType(('PCAP-Containers', 'ProtocolExtensionField')))
     ___GANSS_ALM_NAVKeplerianSet_ie_Extensions__item__id = INT(name='id', mode=MODE_TYPE, tag=(0, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION'), ['id']))
     ____GANSS_ALM_NAVKeplerianSet_ie_Extensions__item__id_tab = CLASS(name='_tab_PCAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION')))
-    ____GANSS_ALM_NAVKeplerianSet_ie_Extensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____GANSS_ALM_NAVKeplerianSet_ie_Extensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___GANSS_ALM_NAVKeplerianSet_ie_Extensions__item__id._const_tab = ____GANSS_ALM_NAVKeplerianSet_ie_Extensions__item__id_tab
     ___GANSS_ALM_NAVKeplerianSet_ie_Extensions__item__id._const_tab_at = None
     ___GANSS_ALM_NAVKeplerianSet_ie_Extensions__item__id._const_tab_id = 'id'
     ___GANSS_ALM_NAVKeplerianSet_ie_Extensions__item__criticality = ENUM(name='criticality', mode=MODE_TYPE, tag=(1, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION'), ['criticality']))
     ____GANSS_ALM_NAVKeplerianSet_ie_Extensions__item__criticality_tab = CLASS(name='_tab_PCAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION')))
-    ____GANSS_ALM_NAVKeplerianSet_ie_Extensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____GANSS_ALM_NAVKeplerianSet_ie_Extensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___GANSS_ALM_NAVKeplerianSet_ie_Extensions__item__criticality._const_tab = ____GANSS_ALM_NAVKeplerianSet_ie_Extensions__item__criticality_tab
     ___GANSS_ALM_NAVKeplerianSet_ie_Extensions__item__criticality._const_tab_at = ('..', 'id')
     ___GANSS_ALM_NAVKeplerianSet_ie_Extensions__item__criticality._const_tab_id = 'criticality'
     ___GANSS_ALM_NAVKeplerianSet_ie_Extensions__item__extensionValue = OPEN(name='extensionValue', mode=MODE_TYPE, tag=(2, TAG_CONTEXT_SPEC, TAG_EXPLICIT), typeref=ASN1RefClassField(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION'), ['Extension']))
     ____GANSS_ALM_NAVKeplerianSet_ie_Extensions__item__extensionValue_tab = CLASS(name='_tab_PCAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION')))
-    ____GANSS_ALM_NAVKeplerianSet_ie_Extensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____GANSS_ALM_NAVKeplerianSet_ie_Extensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___GANSS_ALM_NAVKeplerianSet_ie_Extensions__item__extensionValue._const_tab = ____GANSS_ALM_NAVKeplerianSet_ie_Extensions__item__extensionValue_tab
     ___GANSS_ALM_NAVKeplerianSet_ie_Extensions__item__extensionValue._const_tab_at = ('..', 'id')
     ___GANSS_ALM_NAVKeplerianSet_ie_Extensions__item__extensionValue._const_tab_id = 'Extension'
@@ -6873,19 +6873,19 @@ class PCAP_IEs:
     __GANSS_ALM_ReducedKeplerianSet_ie_Extensions__item_ = SEQ(name='_item_', mode=MODE_TYPE, typeref=ASN1RefType(('PCAP-Containers', 'ProtocolExtensionField')))
     ___GANSS_ALM_ReducedKeplerianSet_ie_Extensions__item__id = INT(name='id', mode=MODE_TYPE, tag=(0, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION'), ['id']))
     ____GANSS_ALM_ReducedKeplerianSet_ie_Extensions__item__id_tab = CLASS(name='_tab_PCAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION')))
-    ____GANSS_ALM_ReducedKeplerianSet_ie_Extensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____GANSS_ALM_ReducedKeplerianSet_ie_Extensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___GANSS_ALM_ReducedKeplerianSet_ie_Extensions__item__id._const_tab = ____GANSS_ALM_ReducedKeplerianSet_ie_Extensions__item__id_tab
     ___GANSS_ALM_ReducedKeplerianSet_ie_Extensions__item__id._const_tab_at = None
     ___GANSS_ALM_ReducedKeplerianSet_ie_Extensions__item__id._const_tab_id = 'id'
     ___GANSS_ALM_ReducedKeplerianSet_ie_Extensions__item__criticality = ENUM(name='criticality', mode=MODE_TYPE, tag=(1, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION'), ['criticality']))
     ____GANSS_ALM_ReducedKeplerianSet_ie_Extensions__item__criticality_tab = CLASS(name='_tab_PCAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION')))
-    ____GANSS_ALM_ReducedKeplerianSet_ie_Extensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____GANSS_ALM_ReducedKeplerianSet_ie_Extensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___GANSS_ALM_ReducedKeplerianSet_ie_Extensions__item__criticality._const_tab = ____GANSS_ALM_ReducedKeplerianSet_ie_Extensions__item__criticality_tab
     ___GANSS_ALM_ReducedKeplerianSet_ie_Extensions__item__criticality._const_tab_at = ('..', 'id')
     ___GANSS_ALM_ReducedKeplerianSet_ie_Extensions__item__criticality._const_tab_id = 'criticality'
     ___GANSS_ALM_ReducedKeplerianSet_ie_Extensions__item__extensionValue = OPEN(name='extensionValue', mode=MODE_TYPE, tag=(2, TAG_CONTEXT_SPEC, TAG_EXPLICIT), typeref=ASN1RefClassField(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION'), ['Extension']))
     ____GANSS_ALM_ReducedKeplerianSet_ie_Extensions__item__extensionValue_tab = CLASS(name='_tab_PCAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION')))
-    ____GANSS_ALM_ReducedKeplerianSet_ie_Extensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____GANSS_ALM_ReducedKeplerianSet_ie_Extensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___GANSS_ALM_ReducedKeplerianSet_ie_Extensions__item__extensionValue._const_tab = ____GANSS_ALM_ReducedKeplerianSet_ie_Extensions__item__extensionValue_tab
     ___GANSS_ALM_ReducedKeplerianSet_ie_Extensions__item__extensionValue._const_tab_at = ('..', 'id')
     ___GANSS_ALM_ReducedKeplerianSet_ie_Extensions__item__extensionValue._const_tab_id = 'Extension'
@@ -6918,7 +6918,7 @@ class PCAP_IEs:
     ___GANSS_AlmanacAndSatelliteHealth_ie_Extensions__item__id = INT(name='id', mode=MODE_TYPE, tag=(0, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION'), ['id']))
     ____GANSS_AlmanacAndSatelliteHealth_ie_Extensions__item__id_tab = CLASS(name='_tab_PCAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION')))
     _____GANSS_AlmanacAndSatelliteHealth_ie_Extensions__item__id_tab_val_Extension_0 = BOOL(name='Extension', mode=MODE_TYPE, typeref=ASN1RefType(('PCAP-IEs', 'CompleteAlmanacProvided')))
-    ____GANSS_AlmanacAndSatelliteHealth_ie_Extensions__item__id_tab._val = ASN1Set(rv=[dict([('id', 120), ('criticality', 'ignore'), ('Extension', _____GANSS_AlmanacAndSatelliteHealth_ie_Extensions__item__id_tab_val_Extension_0), ('presence', 'optional')])], rr=[], ev=None, er=[])
+    ____GANSS_AlmanacAndSatelliteHealth_ie_Extensions__item__id_tab._val = ASN1Set(rv=[dict([('id', 120), ('criticality', 'ignore'), ('Extension', _____GANSS_AlmanacAndSatelliteHealth_ie_Extensions__item__id_tab_val_Extension_0), ('presence', 'optional')])], rr=[], ev=[], er=[])
     ___GANSS_AlmanacAndSatelliteHealth_ie_Extensions__item__id._const_tab = ____GANSS_AlmanacAndSatelliteHealth_ie_Extensions__item__id_tab
     ___GANSS_AlmanacAndSatelliteHealth_ie_Extensions__item__id._const_tab_at = None
     ___GANSS_AlmanacAndSatelliteHealth_ie_Extensions__item__id._const_tab_id = 'id'
@@ -7020,7 +7020,7 @@ class PCAP_IEs:
     ___GANSS_AzimuthAndElevation_ie_Extensions__item__id = INT(name='id', mode=MODE_TYPE, tag=(0, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION'), ['id']))
     ____GANSS_AzimuthAndElevation_ie_Extensions__item__id_tab = CLASS(name='_tab_PCAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION')))
     _____GANSS_AzimuthAndElevation_ie_Extensions__item__id_tab_val_Extension_0 = SEQ(name='Extension', mode=MODE_TYPE, typeref=ASN1RefType(('PCAP-IEs', 'AzimuthAndElevationLSB')))
-    ____GANSS_AzimuthAndElevation_ie_Extensions__item__id_tab._val = ASN1Set(rv=[dict([('id', 119), ('criticality', 'ignore'), ('Extension', _____GANSS_AzimuthAndElevation_ie_Extensions__item__id_tab_val_Extension_0), ('presence', 'optional')])], rr=[], ev=None, er=[])
+    ____GANSS_AzimuthAndElevation_ie_Extensions__item__id_tab._val = ASN1Set(rv=[dict([('id', 119), ('criticality', 'ignore'), ('Extension', _____GANSS_AzimuthAndElevation_ie_Extensions__item__id_tab_val_Extension_0), ('presence', 'optional')])], rr=[], ev=[], er=[])
     ___GANSS_AzimuthAndElevation_ie_Extensions__item__id._const_tab = ____GANSS_AzimuthAndElevation_ie_Extensions__item__id_tab
     ___GANSS_AzimuthAndElevation_ie_Extensions__item__id._const_tab_at = None
     ___GANSS_AzimuthAndElevation_ie_Extensions__item__id._const_tab_id = 'id'
@@ -7069,7 +7069,7 @@ class PCAP_IEs:
     ____GANSS_CommonAssistanceData_ie_Extensions__item__id_tab = CLASS(name='_tab_PCAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION')))
     _____GANSS_CommonAssistanceData_ie_Extensions__item__id_tab_val_Extension_0 = SEQ(name='Extension', mode=MODE_TYPE, typeref=ASN1RefType(('PCAP-IEs', 'GANSS-Additional-Ionospheric-Model')))
     _____GANSS_CommonAssistanceData_ie_Extensions__item__id_tab_val_Extension_1 = SEQ(name='Extension', mode=MODE_TYPE, typeref=ASN1RefType(('PCAP-IEs', 'GANSS-Earth-Orientation-Parameters')))
-    ____GANSS_CommonAssistanceData_ie_Extensions__item__id_tab._val = ASN1Set(rv=[dict([('id', 88), ('criticality', 'ignore'), ('Extension', _____GANSS_CommonAssistanceData_ie_Extensions__item__id_tab_val_Extension_0), ('presence', 'optional')]), dict([('id', 89), ('criticality', 'ignore'), ('Extension', _____GANSS_CommonAssistanceData_ie_Extensions__item__id_tab_val_Extension_1), ('presence', 'optional')])], rr=[], ev=None, er=[])
+    ____GANSS_CommonAssistanceData_ie_Extensions__item__id_tab._val = ASN1Set(rv=[dict([('id', 88), ('criticality', 'ignore'), ('Extension', _____GANSS_CommonAssistanceData_ie_Extensions__item__id_tab_val_Extension_0), ('presence', 'optional')]), dict([('id', 89), ('criticality', 'ignore'), ('Extension', _____GANSS_CommonAssistanceData_ie_Extensions__item__id_tab_val_Extension_1), ('presence', 'optional')])], rr=[], ev=[], er=[])
     ___GANSS_CommonAssistanceData_ie_Extensions__item__id._const_tab = ____GANSS_CommonAssistanceData_ie_Extensions__item__id_tab
     ___GANSS_CommonAssistanceData_ie_Extensions__item__id._const_tab_at = None
     ___GANSS_CommonAssistanceData_ie_Extensions__item__id._const_tab_id = 'id'
@@ -7112,19 +7112,19 @@ class PCAP_IEs:
     __GANSS_Data_Bit_Assistance_ie_Extensions__item_ = SEQ(name='_item_', mode=MODE_TYPE, typeref=ASN1RefType(('PCAP-Containers', 'ProtocolExtensionField')))
     ___GANSS_Data_Bit_Assistance_ie_Extensions__item__id = INT(name='id', mode=MODE_TYPE, tag=(0, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION'), ['id']))
     ____GANSS_Data_Bit_Assistance_ie_Extensions__item__id_tab = CLASS(name='_tab_PCAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION')))
-    ____GANSS_Data_Bit_Assistance_ie_Extensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____GANSS_Data_Bit_Assistance_ie_Extensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___GANSS_Data_Bit_Assistance_ie_Extensions__item__id._const_tab = ____GANSS_Data_Bit_Assistance_ie_Extensions__item__id_tab
     ___GANSS_Data_Bit_Assistance_ie_Extensions__item__id._const_tab_at = None
     ___GANSS_Data_Bit_Assistance_ie_Extensions__item__id._const_tab_id = 'id'
     ___GANSS_Data_Bit_Assistance_ie_Extensions__item__criticality = ENUM(name='criticality', mode=MODE_TYPE, tag=(1, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION'), ['criticality']))
     ____GANSS_Data_Bit_Assistance_ie_Extensions__item__criticality_tab = CLASS(name='_tab_PCAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION')))
-    ____GANSS_Data_Bit_Assistance_ie_Extensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____GANSS_Data_Bit_Assistance_ie_Extensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___GANSS_Data_Bit_Assistance_ie_Extensions__item__criticality._const_tab = ____GANSS_Data_Bit_Assistance_ie_Extensions__item__criticality_tab
     ___GANSS_Data_Bit_Assistance_ie_Extensions__item__criticality._const_tab_at = ('..', 'id')
     ___GANSS_Data_Bit_Assistance_ie_Extensions__item__criticality._const_tab_id = 'criticality'
     ___GANSS_Data_Bit_Assistance_ie_Extensions__item__extensionValue = OPEN(name='extensionValue', mode=MODE_TYPE, tag=(2, TAG_CONTEXT_SPEC, TAG_EXPLICIT), typeref=ASN1RefClassField(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION'), ['Extension']))
     ____GANSS_Data_Bit_Assistance_ie_Extensions__item__extensionValue_tab = CLASS(name='_tab_PCAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION')))
-    ____GANSS_Data_Bit_Assistance_ie_Extensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____GANSS_Data_Bit_Assistance_ie_Extensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___GANSS_Data_Bit_Assistance_ie_Extensions__item__extensionValue._const_tab = ____GANSS_Data_Bit_Assistance_ie_Extensions__item__extensionValue_tab
     ___GANSS_Data_Bit_Assistance_ie_Extensions__item__extensionValue._const_tab_at = ('..', 'id')
     ___GANSS_Data_Bit_Assistance_ie_Extensions__item__extensionValue._const_tab_id = 'Extension'
@@ -7162,19 +7162,19 @@ class PCAP_IEs:
     __GANSS_DataBitAssistanceItem_ie_Extensions__item_ = SEQ(name='_item_', mode=MODE_TYPE, typeref=ASN1RefType(('PCAP-Containers', 'ProtocolExtensionField')))
     ___GANSS_DataBitAssistanceItem_ie_Extensions__item__id = INT(name='id', mode=MODE_TYPE, tag=(0, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION'), ['id']))
     ____GANSS_DataBitAssistanceItem_ie_Extensions__item__id_tab = CLASS(name='_tab_PCAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION')))
-    ____GANSS_DataBitAssistanceItem_ie_Extensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____GANSS_DataBitAssistanceItem_ie_Extensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___GANSS_DataBitAssistanceItem_ie_Extensions__item__id._const_tab = ____GANSS_DataBitAssistanceItem_ie_Extensions__item__id_tab
     ___GANSS_DataBitAssistanceItem_ie_Extensions__item__id._const_tab_at = None
     ___GANSS_DataBitAssistanceItem_ie_Extensions__item__id._const_tab_id = 'id'
     ___GANSS_DataBitAssistanceItem_ie_Extensions__item__criticality = ENUM(name='criticality', mode=MODE_TYPE, tag=(1, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION'), ['criticality']))
     ____GANSS_DataBitAssistanceItem_ie_Extensions__item__criticality_tab = CLASS(name='_tab_PCAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION')))
-    ____GANSS_DataBitAssistanceItem_ie_Extensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____GANSS_DataBitAssistanceItem_ie_Extensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___GANSS_DataBitAssistanceItem_ie_Extensions__item__criticality._const_tab = ____GANSS_DataBitAssistanceItem_ie_Extensions__item__criticality_tab
     ___GANSS_DataBitAssistanceItem_ie_Extensions__item__criticality._const_tab_at = ('..', 'id')
     ___GANSS_DataBitAssistanceItem_ie_Extensions__item__criticality._const_tab_id = 'criticality'
     ___GANSS_DataBitAssistanceItem_ie_Extensions__item__extensionValue = OPEN(name='extensionValue', mode=MODE_TYPE, tag=(2, TAG_CONTEXT_SPEC, TAG_EXPLICIT), typeref=ASN1RefClassField(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION'), ['Extension']))
     ____GANSS_DataBitAssistanceItem_ie_Extensions__item__extensionValue_tab = CLASS(name='_tab_PCAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION')))
-    ____GANSS_DataBitAssistanceItem_ie_Extensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____GANSS_DataBitAssistanceItem_ie_Extensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___GANSS_DataBitAssistanceItem_ie_Extensions__item__extensionValue._const_tab = ____GANSS_DataBitAssistanceItem_ie_Extensions__item__extensionValue_tab
     ___GANSS_DataBitAssistanceItem_ie_Extensions__item__extensionValue._const_tab_at = ('..', 'id')
     ___GANSS_DataBitAssistanceItem_ie_Extensions__item__extensionValue._const_tab_id = 'Extension'
@@ -7212,19 +7212,19 @@ class PCAP_IEs:
     __GANSS_DataBitAssistanceSgnItem_ie_Extensions__item_ = SEQ(name='_item_', mode=MODE_TYPE, typeref=ASN1RefType(('PCAP-Containers', 'ProtocolExtensionField')))
     ___GANSS_DataBitAssistanceSgnItem_ie_Extensions__item__id = INT(name='id', mode=MODE_TYPE, tag=(0, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION'), ['id']))
     ____GANSS_DataBitAssistanceSgnItem_ie_Extensions__item__id_tab = CLASS(name='_tab_PCAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION')))
-    ____GANSS_DataBitAssistanceSgnItem_ie_Extensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____GANSS_DataBitAssistanceSgnItem_ie_Extensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___GANSS_DataBitAssistanceSgnItem_ie_Extensions__item__id._const_tab = ____GANSS_DataBitAssistanceSgnItem_ie_Extensions__item__id_tab
     ___GANSS_DataBitAssistanceSgnItem_ie_Extensions__item__id._const_tab_at = None
     ___GANSS_DataBitAssistanceSgnItem_ie_Extensions__item__id._const_tab_id = 'id'
     ___GANSS_DataBitAssistanceSgnItem_ie_Extensions__item__criticality = ENUM(name='criticality', mode=MODE_TYPE, tag=(1, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION'), ['criticality']))
     ____GANSS_DataBitAssistanceSgnItem_ie_Extensions__item__criticality_tab = CLASS(name='_tab_PCAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION')))
-    ____GANSS_DataBitAssistanceSgnItem_ie_Extensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____GANSS_DataBitAssistanceSgnItem_ie_Extensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___GANSS_DataBitAssistanceSgnItem_ie_Extensions__item__criticality._const_tab = ____GANSS_DataBitAssistanceSgnItem_ie_Extensions__item__criticality_tab
     ___GANSS_DataBitAssistanceSgnItem_ie_Extensions__item__criticality._const_tab_at = ('..', 'id')
     ___GANSS_DataBitAssistanceSgnItem_ie_Extensions__item__criticality._const_tab_id = 'criticality'
     ___GANSS_DataBitAssistanceSgnItem_ie_Extensions__item__extensionValue = OPEN(name='extensionValue', mode=MODE_TYPE, tag=(2, TAG_CONTEXT_SPEC, TAG_EXPLICIT), typeref=ASN1RefClassField(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION'), ['Extension']))
     ____GANSS_DataBitAssistanceSgnItem_ie_Extensions__item__extensionValue_tab = CLASS(name='_tab_PCAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION')))
-    ____GANSS_DataBitAssistanceSgnItem_ie_Extensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____GANSS_DataBitAssistanceSgnItem_ie_Extensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___GANSS_DataBitAssistanceSgnItem_ie_Extensions__item__extensionValue._const_tab = ____GANSS_DataBitAssistanceSgnItem_ie_Extensions__item__extensionValue_tab
     ___GANSS_DataBitAssistanceSgnItem_ie_Extensions__item__extensionValue._const_tab_at = ('..', 'id')
     ___GANSS_DataBitAssistanceSgnItem_ie_Extensions__item__extensionValue._const_tab_id = 'Extension'
@@ -7267,19 +7267,19 @@ class PCAP_IEs:
     __GANSS_Earth_Orientation_Parameters_ie_Extensions__item_ = SEQ(name='_item_', mode=MODE_TYPE, typeref=ASN1RefType(('PCAP-Containers', 'ProtocolExtensionField')))
     ___GANSS_Earth_Orientation_Parameters_ie_Extensions__item__id = INT(name='id', mode=MODE_TYPE, tag=(0, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION'), ['id']))
     ____GANSS_Earth_Orientation_Parameters_ie_Extensions__item__id_tab = CLASS(name='_tab_PCAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION')))
-    ____GANSS_Earth_Orientation_Parameters_ie_Extensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____GANSS_Earth_Orientation_Parameters_ie_Extensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___GANSS_Earth_Orientation_Parameters_ie_Extensions__item__id._const_tab = ____GANSS_Earth_Orientation_Parameters_ie_Extensions__item__id_tab
     ___GANSS_Earth_Orientation_Parameters_ie_Extensions__item__id._const_tab_at = None
     ___GANSS_Earth_Orientation_Parameters_ie_Extensions__item__id._const_tab_id = 'id'
     ___GANSS_Earth_Orientation_Parameters_ie_Extensions__item__criticality = ENUM(name='criticality', mode=MODE_TYPE, tag=(1, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION'), ['criticality']))
     ____GANSS_Earth_Orientation_Parameters_ie_Extensions__item__criticality_tab = CLASS(name='_tab_PCAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION')))
-    ____GANSS_Earth_Orientation_Parameters_ie_Extensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____GANSS_Earth_Orientation_Parameters_ie_Extensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___GANSS_Earth_Orientation_Parameters_ie_Extensions__item__criticality._const_tab = ____GANSS_Earth_Orientation_Parameters_ie_Extensions__item__criticality_tab
     ___GANSS_Earth_Orientation_Parameters_ie_Extensions__item__criticality._const_tab_at = ('..', 'id')
     ___GANSS_Earth_Orientation_Parameters_ie_Extensions__item__criticality._const_tab_id = 'criticality'
     ___GANSS_Earth_Orientation_Parameters_ie_Extensions__item__extensionValue = OPEN(name='extensionValue', mode=MODE_TYPE, tag=(2, TAG_CONTEXT_SPEC, TAG_EXPLICIT), typeref=ASN1RefClassField(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION'), ['Extension']))
     ____GANSS_Earth_Orientation_Parameters_ie_Extensions__item__extensionValue_tab = CLASS(name='_tab_PCAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION')))
-    ____GANSS_Earth_Orientation_Parameters_ie_Extensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____GANSS_Earth_Orientation_Parameters_ie_Extensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___GANSS_Earth_Orientation_Parameters_ie_Extensions__item__extensionValue._const_tab = ____GANSS_Earth_Orientation_Parameters_ie_Extensions__item__extensionValue_tab
     ___GANSS_Earth_Orientation_Parameters_ie_Extensions__item__extensionValue._const_tab_at = ('..', 'id')
     ___GANSS_Earth_Orientation_Parameters_ie_Extensions__item__extensionValue._const_tab_id = 'Extension'
@@ -7318,19 +7318,19 @@ class PCAP_IEs:
     __GANSS_ExtraDoppler_ie_Extensions__item_ = SEQ(name='_item_', mode=MODE_TYPE, typeref=ASN1RefType(('PCAP-Containers', 'ProtocolExtensionField')))
     ___GANSS_ExtraDoppler_ie_Extensions__item__id = INT(name='id', mode=MODE_TYPE, tag=(0, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION'), ['id']))
     ____GANSS_ExtraDoppler_ie_Extensions__item__id_tab = CLASS(name='_tab_PCAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION')))
-    ____GANSS_ExtraDoppler_ie_Extensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____GANSS_ExtraDoppler_ie_Extensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___GANSS_ExtraDoppler_ie_Extensions__item__id._const_tab = ____GANSS_ExtraDoppler_ie_Extensions__item__id_tab
     ___GANSS_ExtraDoppler_ie_Extensions__item__id._const_tab_at = None
     ___GANSS_ExtraDoppler_ie_Extensions__item__id._const_tab_id = 'id'
     ___GANSS_ExtraDoppler_ie_Extensions__item__criticality = ENUM(name='criticality', mode=MODE_TYPE, tag=(1, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION'), ['criticality']))
     ____GANSS_ExtraDoppler_ie_Extensions__item__criticality_tab = CLASS(name='_tab_PCAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION')))
-    ____GANSS_ExtraDoppler_ie_Extensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____GANSS_ExtraDoppler_ie_Extensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___GANSS_ExtraDoppler_ie_Extensions__item__criticality._const_tab = ____GANSS_ExtraDoppler_ie_Extensions__item__criticality_tab
     ___GANSS_ExtraDoppler_ie_Extensions__item__criticality._const_tab_at = ('..', 'id')
     ___GANSS_ExtraDoppler_ie_Extensions__item__criticality._const_tab_id = 'criticality'
     ___GANSS_ExtraDoppler_ie_Extensions__item__extensionValue = OPEN(name='extensionValue', mode=MODE_TYPE, tag=(2, TAG_CONTEXT_SPEC, TAG_EXPLICIT), typeref=ASN1RefClassField(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION'), ['Extension']))
     ____GANSS_ExtraDoppler_ie_Extensions__item__extensionValue_tab = CLASS(name='_tab_PCAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION')))
-    ____GANSS_ExtraDoppler_ie_Extensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____GANSS_ExtraDoppler_ie_Extensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___GANSS_ExtraDoppler_ie_Extensions__item__extensionValue._const_tab = ____GANSS_ExtraDoppler_ie_Extensions__item__extensionValue_tab
     ___GANSS_ExtraDoppler_ie_Extensions__item__extensionValue._const_tab_at = ('..', 'id')
     ___GANSS_ExtraDoppler_ie_Extensions__item__extensionValue._const_tab_id = 'Extension'
@@ -7364,19 +7364,19 @@ class PCAP_IEs:
     __GANSS_ExtraDopplerExtension_ie_Extensions__item_ = SEQ(name='_item_', mode=MODE_TYPE, typeref=ASN1RefType(('PCAP-Containers', 'ProtocolExtensionField')))
     ___GANSS_ExtraDopplerExtension_ie_Extensions__item__id = INT(name='id', mode=MODE_TYPE, tag=(0, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION'), ['id']))
     ____GANSS_ExtraDopplerExtension_ie_Extensions__item__id_tab = CLASS(name='_tab_PCAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION')))
-    ____GANSS_ExtraDopplerExtension_ie_Extensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____GANSS_ExtraDopplerExtension_ie_Extensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___GANSS_ExtraDopplerExtension_ie_Extensions__item__id._const_tab = ____GANSS_ExtraDopplerExtension_ie_Extensions__item__id_tab
     ___GANSS_ExtraDopplerExtension_ie_Extensions__item__id._const_tab_at = None
     ___GANSS_ExtraDopplerExtension_ie_Extensions__item__id._const_tab_id = 'id'
     ___GANSS_ExtraDopplerExtension_ie_Extensions__item__criticality = ENUM(name='criticality', mode=MODE_TYPE, tag=(1, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION'), ['criticality']))
     ____GANSS_ExtraDopplerExtension_ie_Extensions__item__criticality_tab = CLASS(name='_tab_PCAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION')))
-    ____GANSS_ExtraDopplerExtension_ie_Extensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____GANSS_ExtraDopplerExtension_ie_Extensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___GANSS_ExtraDopplerExtension_ie_Extensions__item__criticality._const_tab = ____GANSS_ExtraDopplerExtension_ie_Extensions__item__criticality_tab
     ___GANSS_ExtraDopplerExtension_ie_Extensions__item__criticality._const_tab_at = ('..', 'id')
     ___GANSS_ExtraDopplerExtension_ie_Extensions__item__criticality._const_tab_id = 'criticality'
     ___GANSS_ExtraDopplerExtension_ie_Extensions__item__extensionValue = OPEN(name='extensionValue', mode=MODE_TYPE, tag=(2, TAG_CONTEXT_SPEC, TAG_EXPLICIT), typeref=ASN1RefClassField(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION'), ['Extension']))
     ____GANSS_ExtraDopplerExtension_ie_Extensions__item__extensionValue_tab = CLASS(name='_tab_PCAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION')))
-    ____GANSS_ExtraDopplerExtension_ie_Extensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____GANSS_ExtraDopplerExtension_ie_Extensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___GANSS_ExtraDopplerExtension_ie_Extensions__item__extensionValue._const_tab = ____GANSS_ExtraDopplerExtension_ie_Extensions__item__extensionValue_tab
     ___GANSS_ExtraDopplerExtension_ie_Extensions__item__extensionValue._const_tab_at = ('..', 'id')
     ___GANSS_ExtraDopplerExtension_ie_Extensions__item__extensionValue._const_tab_id = 'Extension'
@@ -7427,7 +7427,7 @@ class PCAP_IEs:
     _____GANSSGenericAssistanceData_ie_Extensions__item__id_tab_val_Extension_4 = ENUM(name='Extension', mode=MODE_TYPE, typeref=ASN1RefType(('PCAP-IEs', 'GANSS-SBAS-ID')))
     _____GANSSGenericAssistanceData_ie_Extensions__item__id_tab_val_Extension_5 = SEQ(name='Extension', mode=MODE_TYPE, typeref=ASN1RefType(('PCAP-IEs', 'BDS-Ionospheric-Grid-Model')))
     _____GANSSGenericAssistanceData_ie_Extensions__item__id_tab_val_Extension_6 = SEQ(name='Extension', mode=MODE_TYPE, typeref=ASN1RefType(('PCAP-IEs', 'DBDS-Correction-Information')))
-    ____GANSSGenericAssistanceData_ie_Extensions__item__id_tab._val = ASN1Set(rv=[dict([('id', 90), ('criticality', 'ignore'), ('Extension', _____GANSSGenericAssistanceData_ie_Extensions__item__id_tab_val_Extension_0), ('presence', 'optional')]), dict([('id', 91), ('criticality', 'ignore'), ('Extension', _____GANSSGenericAssistanceData_ie_Extensions__item__id_tab_val_Extension_1), ('presence', 'optional')]), dict([('id', 92), ('criticality', 'ignore'), ('Extension', _____GANSSGenericAssistanceData_ie_Extensions__item__id_tab_val_Extension_2), ('presence', 'optional')]), dict([('id', 93), ('criticality', 'ignore'), ('Extension', _____GANSSGenericAssistanceData_ie_Extensions__item__id_tab_val_Extension_3), ('presence', 'optional')]), dict([('id', 94), ('criticality', 'ignore'), ('Extension', _____GANSSGenericAssistanceData_ie_Extensions__item__id_tab_val_Extension_4), ('presence', 'optional')]), dict([('id', 131), ('criticality', 'ignore'), ('Extension', _____GANSSGenericAssistanceData_ie_Extensions__item__id_tab_val_Extension_5), ('presence', 'optional')]), dict([('id', 132), ('criticality', 'ignore'), ('Extension', _____GANSSGenericAssistanceData_ie_Extensions__item__id_tab_val_Extension_6), ('presence', 'optional')])], rr=[], ev=None, er=[])
+    ____GANSSGenericAssistanceData_ie_Extensions__item__id_tab._val = ASN1Set(rv=[dict([('id', 90), ('criticality', 'ignore'), ('Extension', _____GANSSGenericAssistanceData_ie_Extensions__item__id_tab_val_Extension_0), ('presence', 'optional')]), dict([('id', 91), ('criticality', 'ignore'), ('Extension', _____GANSSGenericAssistanceData_ie_Extensions__item__id_tab_val_Extension_1), ('presence', 'optional')]), dict([('id', 92), ('criticality', 'ignore'), ('Extension', _____GANSSGenericAssistanceData_ie_Extensions__item__id_tab_val_Extension_2), ('presence', 'optional')]), dict([('id', 93), ('criticality', 'ignore'), ('Extension', _____GANSSGenericAssistanceData_ie_Extensions__item__id_tab_val_Extension_3), ('presence', 'optional')]), dict([('id', 94), ('criticality', 'ignore'), ('Extension', _____GANSSGenericAssistanceData_ie_Extensions__item__id_tab_val_Extension_4), ('presence', 'optional')]), dict([('id', 131), ('criticality', 'ignore'), ('Extension', _____GANSSGenericAssistanceData_ie_Extensions__item__id_tab_val_Extension_5), ('presence', 'optional')]), dict([('id', 132), ('criticality', 'ignore'), ('Extension', _____GANSSGenericAssistanceData_ie_Extensions__item__id_tab_val_Extension_6), ('presence', 'optional')])], rr=[], ev=[], er=[])
     ___GANSSGenericAssistanceData_ie_Extensions__item__id._const_tab = ____GANSSGenericAssistanceData_ie_Extensions__item__id_tab
     ___GANSSGenericAssistanceData_ie_Extensions__item__id._const_tab_at = None
     ___GANSSGenericAssistanceData_ie_Extensions__item__id._const_tab_id = 'id'
@@ -7480,19 +7480,19 @@ class PCAP_IEs:
     __BDS_Ionospheric_Grid_Model_ie_Extensions__item_ = SEQ(name='_item_', mode=MODE_TYPE, typeref=ASN1RefType(('PCAP-Containers', 'ProtocolExtensionField')))
     ___BDS_Ionospheric_Grid_Model_ie_Extensions__item__id = INT(name='id', mode=MODE_TYPE, tag=(0, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION'), ['id']))
     ____BDS_Ionospheric_Grid_Model_ie_Extensions__item__id_tab = CLASS(name='_tab_PCAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION')))
-    ____BDS_Ionospheric_Grid_Model_ie_Extensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____BDS_Ionospheric_Grid_Model_ie_Extensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___BDS_Ionospheric_Grid_Model_ie_Extensions__item__id._const_tab = ____BDS_Ionospheric_Grid_Model_ie_Extensions__item__id_tab
     ___BDS_Ionospheric_Grid_Model_ie_Extensions__item__id._const_tab_at = None
     ___BDS_Ionospheric_Grid_Model_ie_Extensions__item__id._const_tab_id = 'id'
     ___BDS_Ionospheric_Grid_Model_ie_Extensions__item__criticality = ENUM(name='criticality', mode=MODE_TYPE, tag=(1, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION'), ['criticality']))
     ____BDS_Ionospheric_Grid_Model_ie_Extensions__item__criticality_tab = CLASS(name='_tab_PCAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION')))
-    ____BDS_Ionospheric_Grid_Model_ie_Extensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____BDS_Ionospheric_Grid_Model_ie_Extensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___BDS_Ionospheric_Grid_Model_ie_Extensions__item__criticality._const_tab = ____BDS_Ionospheric_Grid_Model_ie_Extensions__item__criticality_tab
     ___BDS_Ionospheric_Grid_Model_ie_Extensions__item__criticality._const_tab_at = ('..', 'id')
     ___BDS_Ionospheric_Grid_Model_ie_Extensions__item__criticality._const_tab_id = 'criticality'
     ___BDS_Ionospheric_Grid_Model_ie_Extensions__item__extensionValue = OPEN(name='extensionValue', mode=MODE_TYPE, tag=(2, TAG_CONTEXT_SPEC, TAG_EXPLICIT), typeref=ASN1RefClassField(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION'), ['Extension']))
     ____BDS_Ionospheric_Grid_Model_ie_Extensions__item__extensionValue_tab = CLASS(name='_tab_PCAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION')))
-    ____BDS_Ionospheric_Grid_Model_ie_Extensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____BDS_Ionospheric_Grid_Model_ie_Extensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___BDS_Ionospheric_Grid_Model_ie_Extensions__item__extensionValue._const_tab = ____BDS_Ionospheric_Grid_Model_ie_Extensions__item__extensionValue_tab
     ___BDS_Ionospheric_Grid_Model_ie_Extensions__item__extensionValue._const_tab_at = ('..', 'id')
     ___BDS_Ionospheric_Grid_Model_ie_Extensions__item__extensionValue._const_tab_id = 'Extension'
@@ -7532,19 +7532,19 @@ class PCAP_IEs:
     ___BDS_Ionospheric_Grid_Information__item__ie_Extensions__item_ = SEQ(name='_item_', mode=MODE_TYPE, typeref=ASN1RefType(('PCAP-Containers', 'ProtocolExtensionField')))
     ____BDS_Ionospheric_Grid_Information__item__ie_Extensions__item__id = INT(name='id', mode=MODE_TYPE, tag=(0, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION'), ['id']))
     _____BDS_Ionospheric_Grid_Information__item__ie_Extensions__item__id_tab = CLASS(name='_tab_PCAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION')))
-    _____BDS_Ionospheric_Grid_Information__item__ie_Extensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    _____BDS_Ionospheric_Grid_Information__item__ie_Extensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ____BDS_Ionospheric_Grid_Information__item__ie_Extensions__item__id._const_tab = _____BDS_Ionospheric_Grid_Information__item__ie_Extensions__item__id_tab
     ____BDS_Ionospheric_Grid_Information__item__ie_Extensions__item__id._const_tab_at = None
     ____BDS_Ionospheric_Grid_Information__item__ie_Extensions__item__id._const_tab_id = 'id'
     ____BDS_Ionospheric_Grid_Information__item__ie_Extensions__item__criticality = ENUM(name='criticality', mode=MODE_TYPE, tag=(1, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION'), ['criticality']))
     _____BDS_Ionospheric_Grid_Information__item__ie_Extensions__item__criticality_tab = CLASS(name='_tab_PCAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION')))
-    _____BDS_Ionospheric_Grid_Information__item__ie_Extensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    _____BDS_Ionospheric_Grid_Information__item__ie_Extensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ____BDS_Ionospheric_Grid_Information__item__ie_Extensions__item__criticality._const_tab = _____BDS_Ionospheric_Grid_Information__item__ie_Extensions__item__criticality_tab
     ____BDS_Ionospheric_Grid_Information__item__ie_Extensions__item__criticality._const_tab_at = ('..', 'id')
     ____BDS_Ionospheric_Grid_Information__item__ie_Extensions__item__criticality._const_tab_id = 'criticality'
     ____BDS_Ionospheric_Grid_Information__item__ie_Extensions__item__extensionValue = OPEN(name='extensionValue', mode=MODE_TYPE, tag=(2, TAG_CONTEXT_SPEC, TAG_EXPLICIT), typeref=ASN1RefClassField(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION'), ['Extension']))
     _____BDS_Ionospheric_Grid_Information__item__ie_Extensions__item__extensionValue_tab = CLASS(name='_tab_PCAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION')))
-    _____BDS_Ionospheric_Grid_Information__item__ie_Extensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    _____BDS_Ionospheric_Grid_Information__item__ie_Extensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ____BDS_Ionospheric_Grid_Information__item__ie_Extensions__item__extensionValue._const_tab = _____BDS_Ionospheric_Grid_Information__item__ie_Extensions__item__extensionValue_tab
     ____BDS_Ionospheric_Grid_Information__item__ie_Extensions__item__extensionValue._const_tab_at = ('..', 'id')
     ____BDS_Ionospheric_Grid_Information__item__ie_Extensions__item__extensionValue._const_tab_id = 'Extension'
@@ -7578,19 +7578,19 @@ class PCAP_IEs:
     __DBDS_Correction_Information_ie_Extensions__item_ = SEQ(name='_item_', mode=MODE_TYPE, typeref=ASN1RefType(('PCAP-Containers', 'ProtocolExtensionField')))
     ___DBDS_Correction_Information_ie_Extensions__item__id = INT(name='id', mode=MODE_TYPE, tag=(0, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION'), ['id']))
     ____DBDS_Correction_Information_ie_Extensions__item__id_tab = CLASS(name='_tab_PCAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION')))
-    ____DBDS_Correction_Information_ie_Extensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____DBDS_Correction_Information_ie_Extensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___DBDS_Correction_Information_ie_Extensions__item__id._const_tab = ____DBDS_Correction_Information_ie_Extensions__item__id_tab
     ___DBDS_Correction_Information_ie_Extensions__item__id._const_tab_at = None
     ___DBDS_Correction_Information_ie_Extensions__item__id._const_tab_id = 'id'
     ___DBDS_Correction_Information_ie_Extensions__item__criticality = ENUM(name='criticality', mode=MODE_TYPE, tag=(1, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION'), ['criticality']))
     ____DBDS_Correction_Information_ie_Extensions__item__criticality_tab = CLASS(name='_tab_PCAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION')))
-    ____DBDS_Correction_Information_ie_Extensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____DBDS_Correction_Information_ie_Extensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___DBDS_Correction_Information_ie_Extensions__item__criticality._const_tab = ____DBDS_Correction_Information_ie_Extensions__item__criticality_tab
     ___DBDS_Correction_Information_ie_Extensions__item__criticality._const_tab_at = ('..', 'id')
     ___DBDS_Correction_Information_ie_Extensions__item__criticality._const_tab_id = 'criticality'
     ___DBDS_Correction_Information_ie_Extensions__item__extensionValue = OPEN(name='extensionValue', mode=MODE_TYPE, tag=(2, TAG_CONTEXT_SPEC, TAG_EXPLICIT), typeref=ASN1RefClassField(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION'), ['Extension']))
     ____DBDS_Correction_Information_ie_Extensions__item__extensionValue_tab = CLASS(name='_tab_PCAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION')))
-    ____DBDS_Correction_Information_ie_Extensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____DBDS_Correction_Information_ie_Extensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___DBDS_Correction_Information_ie_Extensions__item__extensionValue._const_tab = ____DBDS_Correction_Information_ie_Extensions__item__extensionValue_tab
     ___DBDS_Correction_Information_ie_Extensions__item__extensionValue._const_tab_at = ('..', 'id')
     ___DBDS_Correction_Information_ie_Extensions__item__extensionValue._const_tab_id = 'Extension'
@@ -7622,19 +7622,19 @@ class PCAP_IEs:
     ___DBDS_Information__item__ie_Extensions__item_ = SEQ(name='_item_', mode=MODE_TYPE, typeref=ASN1RefType(('PCAP-Containers', 'ProtocolExtensionField')))
     ____DBDS_Information__item__ie_Extensions__item__id = INT(name='id', mode=MODE_TYPE, tag=(0, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION'), ['id']))
     _____DBDS_Information__item__ie_Extensions__item__id_tab = CLASS(name='_tab_PCAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION')))
-    _____DBDS_Information__item__ie_Extensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    _____DBDS_Information__item__ie_Extensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ____DBDS_Information__item__ie_Extensions__item__id._const_tab = _____DBDS_Information__item__ie_Extensions__item__id_tab
     ____DBDS_Information__item__ie_Extensions__item__id._const_tab_at = None
     ____DBDS_Information__item__ie_Extensions__item__id._const_tab_id = 'id'
     ____DBDS_Information__item__ie_Extensions__item__criticality = ENUM(name='criticality', mode=MODE_TYPE, tag=(1, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION'), ['criticality']))
     _____DBDS_Information__item__ie_Extensions__item__criticality_tab = CLASS(name='_tab_PCAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION')))
-    _____DBDS_Information__item__ie_Extensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    _____DBDS_Information__item__ie_Extensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ____DBDS_Information__item__ie_Extensions__item__criticality._const_tab = _____DBDS_Information__item__ie_Extensions__item__criticality_tab
     ____DBDS_Information__item__ie_Extensions__item__criticality._const_tab_at = ('..', 'id')
     ____DBDS_Information__item__ie_Extensions__item__criticality._const_tab_id = 'criticality'
     ____DBDS_Information__item__ie_Extensions__item__extensionValue = OPEN(name='extensionValue', mode=MODE_TYPE, tag=(2, TAG_CONTEXT_SPEC, TAG_EXPLICIT), typeref=ASN1RefClassField(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION'), ['Extension']))
     _____DBDS_Information__item__ie_Extensions__item__extensionValue_tab = CLASS(name='_tab_PCAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION')))
-    _____DBDS_Information__item__ie_Extensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    _____DBDS_Information__item__ie_Extensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ____DBDS_Information__item__ie_Extensions__item__extensionValue._const_tab = _____DBDS_Information__item__ie_Extensions__item__extensionValue_tab
     ____DBDS_Information__item__ie_Extensions__item__extensionValue._const_tab_at = ('..', 'id')
     ____DBDS_Information__item__ie_Extensions__item__extensionValue._const_tab_id = 'Extension'
@@ -7674,19 +7674,19 @@ class PCAP_IEs:
     ___DGANSS_Signal_Information__item__ie_Extensions__item_ = SEQ(name='_item_', mode=MODE_TYPE, typeref=ASN1RefType(('PCAP-Containers', 'ProtocolExtensionField')))
     ____DGANSS_Signal_Information__item__ie_Extensions__item__id = INT(name='id', mode=MODE_TYPE, tag=(0, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION'), ['id']))
     _____DGANSS_Signal_Information__item__ie_Extensions__item__id_tab = CLASS(name='_tab_PCAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION')))
-    _____DGANSS_Signal_Information__item__ie_Extensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    _____DGANSS_Signal_Information__item__ie_Extensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ____DGANSS_Signal_Information__item__ie_Extensions__item__id._const_tab = _____DGANSS_Signal_Information__item__ie_Extensions__item__id_tab
     ____DGANSS_Signal_Information__item__ie_Extensions__item__id._const_tab_at = None
     ____DGANSS_Signal_Information__item__ie_Extensions__item__id._const_tab_id = 'id'
     ____DGANSS_Signal_Information__item__ie_Extensions__item__criticality = ENUM(name='criticality', mode=MODE_TYPE, tag=(1, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION'), ['criticality']))
     _____DGANSS_Signal_Information__item__ie_Extensions__item__criticality_tab = CLASS(name='_tab_PCAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION')))
-    _____DGANSS_Signal_Information__item__ie_Extensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    _____DGANSS_Signal_Information__item__ie_Extensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ____DGANSS_Signal_Information__item__ie_Extensions__item__criticality._const_tab = _____DGANSS_Signal_Information__item__ie_Extensions__item__criticality_tab
     ____DGANSS_Signal_Information__item__ie_Extensions__item__criticality._const_tab_at = ('..', 'id')
     ____DGANSS_Signal_Information__item__ie_Extensions__item__criticality._const_tab_id = 'criticality'
     ____DGANSS_Signal_Information__item__ie_Extensions__item__extensionValue = OPEN(name='extensionValue', mode=MODE_TYPE, tag=(2, TAG_CONTEXT_SPEC, TAG_EXPLICIT), typeref=ASN1RefClassField(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION'), ['Extension']))
     _____DGANSS_Signal_Information__item__ie_Extensions__item__extensionValue_tab = CLASS(name='_tab_PCAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION')))
-    _____DGANSS_Signal_Information__item__ie_Extensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    _____DGANSS_Signal_Information__item__ie_Extensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ____DGANSS_Signal_Information__item__ie_Extensions__item__extensionValue._const_tab = _____DGANSS_Signal_Information__item__ie_Extensions__item__extensionValue_tab
     ____DGANSS_Signal_Information__item__ie_Extensions__item__extensionValue._const_tab_at = ('..', 'id')
     ____DGANSS_Signal_Information__item__ie_Extensions__item__extensionValue._const_tab_id = 'Extension'
@@ -7722,19 +7722,19 @@ class PCAP_IEs:
     ___GANSS_GenericMeasurementInfo__item__ie_Extensions__item_ = SEQ(name='_item_', mode=MODE_TYPE, typeref=ASN1RefType(('PCAP-Containers', 'ProtocolExtensionField')))
     ____GANSS_GenericMeasurementInfo__item__ie_Extensions__item__id = INT(name='id', mode=MODE_TYPE, tag=(0, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION'), ['id']))
     _____GANSS_GenericMeasurementInfo__item__ie_Extensions__item__id_tab = CLASS(name='_tab_PCAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION')))
-    _____GANSS_GenericMeasurementInfo__item__ie_Extensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    _____GANSS_GenericMeasurementInfo__item__ie_Extensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ____GANSS_GenericMeasurementInfo__item__ie_Extensions__item__id._const_tab = _____GANSS_GenericMeasurementInfo__item__ie_Extensions__item__id_tab
     ____GANSS_GenericMeasurementInfo__item__ie_Extensions__item__id._const_tab_at = None
     ____GANSS_GenericMeasurementInfo__item__ie_Extensions__item__id._const_tab_id = 'id'
     ____GANSS_GenericMeasurementInfo__item__ie_Extensions__item__criticality = ENUM(name='criticality', mode=MODE_TYPE, tag=(1, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION'), ['criticality']))
     _____GANSS_GenericMeasurementInfo__item__ie_Extensions__item__criticality_tab = CLASS(name='_tab_PCAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION')))
-    _____GANSS_GenericMeasurementInfo__item__ie_Extensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    _____GANSS_GenericMeasurementInfo__item__ie_Extensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ____GANSS_GenericMeasurementInfo__item__ie_Extensions__item__criticality._const_tab = _____GANSS_GenericMeasurementInfo__item__ie_Extensions__item__criticality_tab
     ____GANSS_GenericMeasurementInfo__item__ie_Extensions__item__criticality._const_tab_at = ('..', 'id')
     ____GANSS_GenericMeasurementInfo__item__ie_Extensions__item__criticality._const_tab_id = 'criticality'
     ____GANSS_GenericMeasurementInfo__item__ie_Extensions__item__extensionValue = OPEN(name='extensionValue', mode=MODE_TYPE, tag=(2, TAG_CONTEXT_SPEC, TAG_EXPLICIT), typeref=ASN1RefClassField(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION'), ['Extension']))
     _____GANSS_GenericMeasurementInfo__item__ie_Extensions__item__extensionValue_tab = CLASS(name='_tab_PCAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION')))
-    _____GANSS_GenericMeasurementInfo__item__ie_Extensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    _____GANSS_GenericMeasurementInfo__item__ie_Extensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ____GANSS_GenericMeasurementInfo__item__ie_Extensions__item__extensionValue._const_tab = _____GANSS_GenericMeasurementInfo__item__ie_Extensions__item__extensionValue_tab
     ____GANSS_GenericMeasurementInfo__item__ie_Extensions__item__extensionValue._const_tab_at = ('..', 'id')
     ____GANSS_GenericMeasurementInfo__item__ie_Extensions__item__extensionValue._const_tab_id = 'Extension'
@@ -7767,19 +7767,19 @@ class PCAP_IEs:
     __GANSSID_ie_Extensions__item_ = SEQ(name='_item_', mode=MODE_TYPE, typeref=ASN1RefType(('PCAP-Containers', 'ProtocolExtensionField')))
     ___GANSSID_ie_Extensions__item__id = INT(name='id', mode=MODE_TYPE, tag=(0, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION'), ['id']))
     ____GANSSID_ie_Extensions__item__id_tab = CLASS(name='_tab_PCAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION')))
-    ____GANSSID_ie_Extensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____GANSSID_ie_Extensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___GANSSID_ie_Extensions__item__id._const_tab = ____GANSSID_ie_Extensions__item__id_tab
     ___GANSSID_ie_Extensions__item__id._const_tab_at = None
     ___GANSSID_ie_Extensions__item__id._const_tab_id = 'id'
     ___GANSSID_ie_Extensions__item__criticality = ENUM(name='criticality', mode=MODE_TYPE, tag=(1, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION'), ['criticality']))
     ____GANSSID_ie_Extensions__item__criticality_tab = CLASS(name='_tab_PCAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION')))
-    ____GANSSID_ie_Extensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____GANSSID_ie_Extensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___GANSSID_ie_Extensions__item__criticality._const_tab = ____GANSSID_ie_Extensions__item__criticality_tab
     ___GANSSID_ie_Extensions__item__criticality._const_tab_at = ('..', 'id')
     ___GANSSID_ie_Extensions__item__criticality._const_tab_id = 'criticality'
     ___GANSSID_ie_Extensions__item__extensionValue = OPEN(name='extensionValue', mode=MODE_TYPE, tag=(2, TAG_CONTEXT_SPEC, TAG_EXPLICIT), typeref=ASN1RefClassField(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION'), ['Extension']))
     ____GANSSID_ie_Extensions__item__extensionValue_tab = CLASS(name='_tab_PCAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION')))
-    ____GANSSID_ie_Extensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____GANSSID_ie_Extensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___GANSSID_ie_Extensions__item__extensionValue._const_tab = ____GANSSID_ie_Extensions__item__extensionValue_tab
     ___GANSSID_ie_Extensions__item__extensionValue._const_tab_at = ('..', 'id')
     ___GANSSID_ie_Extensions__item__extensionValue._const_tab_id = 'Extension'
@@ -7813,7 +7813,7 @@ class PCAP_IEs:
     ____GANSSMeasurementSignalList__item__ie_Extensions__item__id = INT(name='id', mode=MODE_TYPE, tag=(0, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION'), ['id']))
     _____GANSSMeasurementSignalList__item__ie_Extensions__item__id_tab = CLASS(name='_tab_PCAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION')))
     ______GANSSMeasurementSignalList__item__ie_Extensions__item__id_tab_val_Extension_0 = SEQ(name='Extension', mode=MODE_TYPE, typeref=ASN1RefType(('PCAP-IEs', 'GanssCodePhaseAmbiguityExt')))
-    _____GANSSMeasurementSignalList__item__ie_Extensions__item__id_tab._val = ASN1Set(rv=[dict([('id', 99), ('criticality', 'ignore'), ('Extension', ______GANSSMeasurementSignalList__item__ie_Extensions__item__id_tab_val_Extension_0), ('presence', 'optional')])], rr=[], ev=None, er=[])
+    _____GANSSMeasurementSignalList__item__ie_Extensions__item__id_tab._val = ASN1Set(rv=[dict([('id', 99), ('criticality', 'ignore'), ('Extension', ______GANSSMeasurementSignalList__item__ie_Extensions__item__id_tab_val_Extension_0), ('presence', 'optional')])], rr=[], ev=[], er=[])
     ____GANSSMeasurementSignalList__item__ie_Extensions__item__id._const_tab = _____GANSSMeasurementSignalList__item__ie_Extensions__item__id_tab
     ____GANSSMeasurementSignalList__item__ie_Extensions__item__id._const_tab_at = None
     ____GANSSMeasurementSignalList__item__ie_Extensions__item__id._const_tab_id = 'id'
@@ -7856,19 +7856,19 @@ class PCAP_IEs:
     __GanssCodePhaseAmbiguityExt_ie_Extensions__item_ = SEQ(name='_item_', mode=MODE_TYPE, typeref=ASN1RefType(('PCAP-Containers', 'ProtocolExtensionField')))
     ___GanssCodePhaseAmbiguityExt_ie_Extensions__item__id = INT(name='id', mode=MODE_TYPE, tag=(0, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION'), ['id']))
     ____GanssCodePhaseAmbiguityExt_ie_Extensions__item__id_tab = CLASS(name='_tab_PCAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION')))
-    ____GanssCodePhaseAmbiguityExt_ie_Extensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____GanssCodePhaseAmbiguityExt_ie_Extensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___GanssCodePhaseAmbiguityExt_ie_Extensions__item__id._const_tab = ____GanssCodePhaseAmbiguityExt_ie_Extensions__item__id_tab
     ___GanssCodePhaseAmbiguityExt_ie_Extensions__item__id._const_tab_at = None
     ___GanssCodePhaseAmbiguityExt_ie_Extensions__item__id._const_tab_id = 'id'
     ___GanssCodePhaseAmbiguityExt_ie_Extensions__item__criticality = ENUM(name='criticality', mode=MODE_TYPE, tag=(1, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION'), ['criticality']))
     ____GanssCodePhaseAmbiguityExt_ie_Extensions__item__criticality_tab = CLASS(name='_tab_PCAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION')))
-    ____GanssCodePhaseAmbiguityExt_ie_Extensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____GanssCodePhaseAmbiguityExt_ie_Extensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___GanssCodePhaseAmbiguityExt_ie_Extensions__item__criticality._const_tab = ____GanssCodePhaseAmbiguityExt_ie_Extensions__item__criticality_tab
     ___GanssCodePhaseAmbiguityExt_ie_Extensions__item__criticality._const_tab_at = ('..', 'id')
     ___GanssCodePhaseAmbiguityExt_ie_Extensions__item__criticality._const_tab_id = 'criticality'
     ___GanssCodePhaseAmbiguityExt_ie_Extensions__item__extensionValue = OPEN(name='extensionValue', mode=MODE_TYPE, tag=(2, TAG_CONTEXT_SPEC, TAG_EXPLICIT), typeref=ASN1RefClassField(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION'), ['Extension']))
     ____GanssCodePhaseAmbiguityExt_ie_Extensions__item__extensionValue_tab = CLASS(name='_tab_PCAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION')))
-    ____GanssCodePhaseAmbiguityExt_ie_Extensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____GanssCodePhaseAmbiguityExt_ie_Extensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___GanssCodePhaseAmbiguityExt_ie_Extensions__item__extensionValue._const_tab = ____GanssCodePhaseAmbiguityExt_ie_Extensions__item__extensionValue_tab
     ___GanssCodePhaseAmbiguityExt_ie_Extensions__item__extensionValue._const_tab_at = ('..', 'id')
     ___GanssCodePhaseAmbiguityExt_ie_Extensions__item__extensionValue._const_tab_id = 'Extension'
@@ -7903,19 +7903,19 @@ class PCAP_IEs:
     __GANSS_Ionospheric_Model_ie_Extensions__item_ = SEQ(name='_item_', mode=MODE_TYPE, typeref=ASN1RefType(('PCAP-Containers', 'ProtocolExtensionField')))
     ___GANSS_Ionospheric_Model_ie_Extensions__item__id = INT(name='id', mode=MODE_TYPE, tag=(0, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION'), ['id']))
     ____GANSS_Ionospheric_Model_ie_Extensions__item__id_tab = CLASS(name='_tab_PCAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION')))
-    ____GANSS_Ionospheric_Model_ie_Extensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____GANSS_Ionospheric_Model_ie_Extensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___GANSS_Ionospheric_Model_ie_Extensions__item__id._const_tab = ____GANSS_Ionospheric_Model_ie_Extensions__item__id_tab
     ___GANSS_Ionospheric_Model_ie_Extensions__item__id._const_tab_at = None
     ___GANSS_Ionospheric_Model_ie_Extensions__item__id._const_tab_id = 'id'
     ___GANSS_Ionospheric_Model_ie_Extensions__item__criticality = ENUM(name='criticality', mode=MODE_TYPE, tag=(1, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION'), ['criticality']))
     ____GANSS_Ionospheric_Model_ie_Extensions__item__criticality_tab = CLASS(name='_tab_PCAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION')))
-    ____GANSS_Ionospheric_Model_ie_Extensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____GANSS_Ionospheric_Model_ie_Extensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___GANSS_Ionospheric_Model_ie_Extensions__item__criticality._const_tab = ____GANSS_Ionospheric_Model_ie_Extensions__item__criticality_tab
     ___GANSS_Ionospheric_Model_ie_Extensions__item__criticality._const_tab_at = ('..', 'id')
     ___GANSS_Ionospheric_Model_ie_Extensions__item__criticality._const_tab_id = 'criticality'
     ___GANSS_Ionospheric_Model_ie_Extensions__item__extensionValue = OPEN(name='extensionValue', mode=MODE_TYPE, tag=(2, TAG_CONTEXT_SPEC, TAG_EXPLICIT), typeref=ASN1RefClassField(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION'), ['Extension']))
     ____GANSS_Ionospheric_Model_ie_Extensions__item__extensionValue_tab = CLASS(name='_tab_PCAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION')))
-    ____GANSS_Ionospheric_Model_ie_Extensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____GANSS_Ionospheric_Model_ie_Extensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___GANSS_Ionospheric_Model_ie_Extensions__item__extensionValue._const_tab = ____GANSS_Ionospheric_Model_ie_Extensions__item__extensionValue_tab
     ___GANSS_Ionospheric_Model_ie_Extensions__item__extensionValue._const_tab_at = ('..', 'id')
     ___GANSS_Ionospheric_Model_ie_Extensions__item__extensionValue._const_tab_id = 'Extension'
@@ -7951,19 +7951,19 @@ class PCAP_IEs:
     __GANSS_IonosphereRegionalStormFlags_ie_Extensions__item_ = SEQ(name='_item_', mode=MODE_TYPE, typeref=ASN1RefType(('PCAP-Containers', 'ProtocolExtensionField')))
     ___GANSS_IonosphereRegionalStormFlags_ie_Extensions__item__id = INT(name='id', mode=MODE_TYPE, tag=(0, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION'), ['id']))
     ____GANSS_IonosphereRegionalStormFlags_ie_Extensions__item__id_tab = CLASS(name='_tab_PCAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION')))
-    ____GANSS_IonosphereRegionalStormFlags_ie_Extensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____GANSS_IonosphereRegionalStormFlags_ie_Extensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___GANSS_IonosphereRegionalStormFlags_ie_Extensions__item__id._const_tab = ____GANSS_IonosphereRegionalStormFlags_ie_Extensions__item__id_tab
     ___GANSS_IonosphereRegionalStormFlags_ie_Extensions__item__id._const_tab_at = None
     ___GANSS_IonosphereRegionalStormFlags_ie_Extensions__item__id._const_tab_id = 'id'
     ___GANSS_IonosphereRegionalStormFlags_ie_Extensions__item__criticality = ENUM(name='criticality', mode=MODE_TYPE, tag=(1, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION'), ['criticality']))
     ____GANSS_IonosphereRegionalStormFlags_ie_Extensions__item__criticality_tab = CLASS(name='_tab_PCAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION')))
-    ____GANSS_IonosphereRegionalStormFlags_ie_Extensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____GANSS_IonosphereRegionalStormFlags_ie_Extensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___GANSS_IonosphereRegionalStormFlags_ie_Extensions__item__criticality._const_tab = ____GANSS_IonosphereRegionalStormFlags_ie_Extensions__item__criticality_tab
     ___GANSS_IonosphereRegionalStormFlags_ie_Extensions__item__criticality._const_tab_at = ('..', 'id')
     ___GANSS_IonosphereRegionalStormFlags_ie_Extensions__item__criticality._const_tab_id = 'criticality'
     ___GANSS_IonosphereRegionalStormFlags_ie_Extensions__item__extensionValue = OPEN(name='extensionValue', mode=MODE_TYPE, tag=(2, TAG_CONTEXT_SPEC, TAG_EXPLICIT), typeref=ASN1RefClassField(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION'), ['Extension']))
     ____GANSS_IonosphereRegionalStormFlags_ie_Extensions__item__extensionValue_tab = CLASS(name='_tab_PCAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION')))
-    ____GANSS_IonosphereRegionalStormFlags_ie_Extensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____GANSS_IonosphereRegionalStormFlags_ie_Extensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___GANSS_IonosphereRegionalStormFlags_ie_Extensions__item__extensionValue._const_tab = ____GANSS_IonosphereRegionalStormFlags_ie_Extensions__item__extensionValue_tab
     ___GANSS_IonosphereRegionalStormFlags_ie_Extensions__item__extensionValue._const_tab_at = ('..', 'id')
     ___GANSS_IonosphereRegionalStormFlags_ie_Extensions__item__extensionValue._const_tab_id = 'Extension'
@@ -8000,19 +8000,19 @@ class PCAP_IEs:
     __GANSS_KeplerianParametersAlm_ie_Extensions__item_ = SEQ(name='_item_', mode=MODE_TYPE, typeref=ASN1RefType(('PCAP-Containers', 'ProtocolExtensionField')))
     ___GANSS_KeplerianParametersAlm_ie_Extensions__item__id = INT(name='id', mode=MODE_TYPE, tag=(0, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION'), ['id']))
     ____GANSS_KeplerianParametersAlm_ie_Extensions__item__id_tab = CLASS(name='_tab_PCAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION')))
-    ____GANSS_KeplerianParametersAlm_ie_Extensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____GANSS_KeplerianParametersAlm_ie_Extensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___GANSS_KeplerianParametersAlm_ie_Extensions__item__id._const_tab = ____GANSS_KeplerianParametersAlm_ie_Extensions__item__id_tab
     ___GANSS_KeplerianParametersAlm_ie_Extensions__item__id._const_tab_at = None
     ___GANSS_KeplerianParametersAlm_ie_Extensions__item__id._const_tab_id = 'id'
     ___GANSS_KeplerianParametersAlm_ie_Extensions__item__criticality = ENUM(name='criticality', mode=MODE_TYPE, tag=(1, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION'), ['criticality']))
     ____GANSS_KeplerianParametersAlm_ie_Extensions__item__criticality_tab = CLASS(name='_tab_PCAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION')))
-    ____GANSS_KeplerianParametersAlm_ie_Extensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____GANSS_KeplerianParametersAlm_ie_Extensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___GANSS_KeplerianParametersAlm_ie_Extensions__item__criticality._const_tab = ____GANSS_KeplerianParametersAlm_ie_Extensions__item__criticality_tab
     ___GANSS_KeplerianParametersAlm_ie_Extensions__item__criticality._const_tab_at = ('..', 'id')
     ___GANSS_KeplerianParametersAlm_ie_Extensions__item__criticality._const_tab_id = 'criticality'
     ___GANSS_KeplerianParametersAlm_ie_Extensions__item__extensionValue = OPEN(name='extensionValue', mode=MODE_TYPE, tag=(2, TAG_CONTEXT_SPEC, TAG_EXPLICIT), typeref=ASN1RefClassField(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION'), ['Extension']))
     ____GANSS_KeplerianParametersAlm_ie_Extensions__item__extensionValue_tab = CLASS(name='_tab_PCAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION')))
-    ____GANSS_KeplerianParametersAlm_ie_Extensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____GANSS_KeplerianParametersAlm_ie_Extensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___GANSS_KeplerianParametersAlm_ie_Extensions__item__extensionValue._const_tab = ____GANSS_KeplerianParametersAlm_ie_Extensions__item__extensionValue_tab
     ___GANSS_KeplerianParametersAlm_ie_Extensions__item__extensionValue._const_tab_at = ('..', 'id')
     ___GANSS_KeplerianParametersAlm_ie_Extensions__item__extensionValue._const_tab_id = 'Extension'
@@ -8074,19 +8074,19 @@ class PCAP_IEs:
     __GANSS_KeplerianParametersOrb_ie_Extensions__item_ = SEQ(name='_item_', mode=MODE_TYPE, typeref=ASN1RefType(('PCAP-Containers', 'ProtocolExtensionField')))
     ___GANSS_KeplerianParametersOrb_ie_Extensions__item__id = INT(name='id', mode=MODE_TYPE, tag=(0, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION'), ['id']))
     ____GANSS_KeplerianParametersOrb_ie_Extensions__item__id_tab = CLASS(name='_tab_PCAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION')))
-    ____GANSS_KeplerianParametersOrb_ie_Extensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____GANSS_KeplerianParametersOrb_ie_Extensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___GANSS_KeplerianParametersOrb_ie_Extensions__item__id._const_tab = ____GANSS_KeplerianParametersOrb_ie_Extensions__item__id_tab
     ___GANSS_KeplerianParametersOrb_ie_Extensions__item__id._const_tab_at = None
     ___GANSS_KeplerianParametersOrb_ie_Extensions__item__id._const_tab_id = 'id'
     ___GANSS_KeplerianParametersOrb_ie_Extensions__item__criticality = ENUM(name='criticality', mode=MODE_TYPE, tag=(1, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION'), ['criticality']))
     ____GANSS_KeplerianParametersOrb_ie_Extensions__item__criticality_tab = CLASS(name='_tab_PCAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION')))
-    ____GANSS_KeplerianParametersOrb_ie_Extensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____GANSS_KeplerianParametersOrb_ie_Extensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___GANSS_KeplerianParametersOrb_ie_Extensions__item__criticality._const_tab = ____GANSS_KeplerianParametersOrb_ie_Extensions__item__criticality_tab
     ___GANSS_KeplerianParametersOrb_ie_Extensions__item__criticality._const_tab_at = ('..', 'id')
     ___GANSS_KeplerianParametersOrb_ie_Extensions__item__criticality._const_tab_id = 'criticality'
     ___GANSS_KeplerianParametersOrb_ie_Extensions__item__extensionValue = OPEN(name='extensionValue', mode=MODE_TYPE, tag=(2, TAG_CONTEXT_SPEC, TAG_EXPLICIT), typeref=ASN1RefClassField(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION'), ['Extension']))
     ____GANSS_KeplerianParametersOrb_ie_Extensions__item__extensionValue_tab = CLASS(name='_tab_PCAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION')))
-    ____GANSS_KeplerianParametersOrb_ie_Extensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____GANSS_KeplerianParametersOrb_ie_Extensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___GANSS_KeplerianParametersOrb_ie_Extensions__item__extensionValue._const_tab = ____GANSS_KeplerianParametersOrb_ie_Extensions__item__extensionValue_tab
     ___GANSS_KeplerianParametersOrb_ie_Extensions__item__extensionValue._const_tab_at = ('..', 'id')
     ___GANSS_KeplerianParametersOrb_ie_Extensions__item__extensionValue._const_tab_id = 'Extension'
@@ -8155,7 +8155,7 @@ class PCAP_IEs:
     ___GANSS_MeasurementParametersItem_ie_Extensions__item__id = INT(name='id', mode=MODE_TYPE, tag=(0, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION'), ['id']))
     ____GANSS_MeasurementParametersItem_ie_Extensions__item__id_tab = CLASS(name='_tab_PCAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION')))
     _____GANSS_MeasurementParametersItem_ie_Extensions__item__id_tab_val_Extension_0 = SEQ(name='Extension', mode=MODE_TYPE, typeref=ASN1RefType(('PCAP-IEs', 'GanssIntegerCodePhaseExt')))
-    ____GANSS_MeasurementParametersItem_ie_Extensions__item__id_tab._val = ASN1Set(rv=[dict([('id', 100), ('criticality', 'ignore'), ('Extension', _____GANSS_MeasurementParametersItem_ie_Extensions__item__id_tab_val_Extension_0), ('presence', 'optional')])], rr=[], ev=None, er=[])
+    ____GANSS_MeasurementParametersItem_ie_Extensions__item__id_tab._val = ASN1Set(rv=[dict([('id', 100), ('criticality', 'ignore'), ('Extension', _____GANSS_MeasurementParametersItem_ie_Extensions__item__id_tab_val_Extension_0), ('presence', 'optional')])], rr=[], ev=[], er=[])
     ___GANSS_MeasurementParametersItem_ie_Extensions__item__id._const_tab = ____GANSS_MeasurementParametersItem_ie_Extensions__item__id_tab
     ___GANSS_MeasurementParametersItem_ie_Extensions__item__id._const_tab_at = None
     ___GANSS_MeasurementParametersItem_ie_Extensions__item__id._const_tab_id = 'id'
@@ -8202,19 +8202,19 @@ class PCAP_IEs:
     __GanssIntegerCodePhaseExt_ie_Extensions__item_ = SEQ(name='_item_', mode=MODE_TYPE, typeref=ASN1RefType(('PCAP-Containers', 'ProtocolExtensionField')))
     ___GanssIntegerCodePhaseExt_ie_Extensions__item__id = INT(name='id', mode=MODE_TYPE, tag=(0, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION'), ['id']))
     ____GanssIntegerCodePhaseExt_ie_Extensions__item__id_tab = CLASS(name='_tab_PCAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION')))
-    ____GanssIntegerCodePhaseExt_ie_Extensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____GanssIntegerCodePhaseExt_ie_Extensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___GanssIntegerCodePhaseExt_ie_Extensions__item__id._const_tab = ____GanssIntegerCodePhaseExt_ie_Extensions__item__id_tab
     ___GanssIntegerCodePhaseExt_ie_Extensions__item__id._const_tab_at = None
     ___GanssIntegerCodePhaseExt_ie_Extensions__item__id._const_tab_id = 'id'
     ___GanssIntegerCodePhaseExt_ie_Extensions__item__criticality = ENUM(name='criticality', mode=MODE_TYPE, tag=(1, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION'), ['criticality']))
     ____GanssIntegerCodePhaseExt_ie_Extensions__item__criticality_tab = CLASS(name='_tab_PCAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION')))
-    ____GanssIntegerCodePhaseExt_ie_Extensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____GanssIntegerCodePhaseExt_ie_Extensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___GanssIntegerCodePhaseExt_ie_Extensions__item__criticality._const_tab = ____GanssIntegerCodePhaseExt_ie_Extensions__item__criticality_tab
     ___GanssIntegerCodePhaseExt_ie_Extensions__item__criticality._const_tab_at = ('..', 'id')
     ___GanssIntegerCodePhaseExt_ie_Extensions__item__criticality._const_tab_id = 'criticality'
     ___GanssIntegerCodePhaseExt_ie_Extensions__item__extensionValue = OPEN(name='extensionValue', mode=MODE_TYPE, tag=(2, TAG_CONTEXT_SPEC, TAG_EXPLICIT), typeref=ASN1RefClassField(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION'), ['Extension']))
     ____GanssIntegerCodePhaseExt_ie_Extensions__item__extensionValue_tab = CLASS(name='_tab_PCAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION')))
-    ____GanssIntegerCodePhaseExt_ie_Extensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____GanssIntegerCodePhaseExt_ie_Extensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___GanssIntegerCodePhaseExt_ie_Extensions__item__extensionValue._const_tab = ____GanssIntegerCodePhaseExt_ie_Extensions__item__extensionValue_tab
     ___GanssIntegerCodePhaseExt_ie_Extensions__item__extensionValue._const_tab_at = ('..', 'id')
     ___GanssIntegerCodePhaseExt_ie_Extensions__item__extensionValue._const_tab_id = 'Extension'
@@ -8257,19 +8257,19 @@ class PCAP_IEs:
     __GANSS_MeasuredResults_ie_Extensions__item_ = SEQ(name='_item_', mode=MODE_TYPE, typeref=ASN1RefType(('PCAP-Containers', 'ProtocolExtensionField')))
     ___GANSS_MeasuredResults_ie_Extensions__item__id = INT(name='id', mode=MODE_TYPE, tag=(0, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION'), ['id']))
     ____GANSS_MeasuredResults_ie_Extensions__item__id_tab = CLASS(name='_tab_PCAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION')))
-    ____GANSS_MeasuredResults_ie_Extensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____GANSS_MeasuredResults_ie_Extensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___GANSS_MeasuredResults_ie_Extensions__item__id._const_tab = ____GANSS_MeasuredResults_ie_Extensions__item__id_tab
     ___GANSS_MeasuredResults_ie_Extensions__item__id._const_tab_at = None
     ___GANSS_MeasuredResults_ie_Extensions__item__id._const_tab_id = 'id'
     ___GANSS_MeasuredResults_ie_Extensions__item__criticality = ENUM(name='criticality', mode=MODE_TYPE, tag=(1, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION'), ['criticality']))
     ____GANSS_MeasuredResults_ie_Extensions__item__criticality_tab = CLASS(name='_tab_PCAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION')))
-    ____GANSS_MeasuredResults_ie_Extensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____GANSS_MeasuredResults_ie_Extensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___GANSS_MeasuredResults_ie_Extensions__item__criticality._const_tab = ____GANSS_MeasuredResults_ie_Extensions__item__criticality_tab
     ___GANSS_MeasuredResults_ie_Extensions__item__criticality._const_tab_at = ('..', 'id')
     ___GANSS_MeasuredResults_ie_Extensions__item__criticality._const_tab_id = 'criticality'
     ___GANSS_MeasuredResults_ie_Extensions__item__extensionValue = OPEN(name='extensionValue', mode=MODE_TYPE, tag=(2, TAG_CONTEXT_SPEC, TAG_EXPLICIT), typeref=ASN1RefClassField(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION'), ['Extension']))
     ____GANSS_MeasuredResults_ie_Extensions__item__extensionValue_tab = CLASS(name='_tab_PCAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION')))
-    ____GANSS_MeasuredResults_ie_Extensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____GANSS_MeasuredResults_ie_Extensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___GANSS_MeasuredResults_ie_Extensions__item__extensionValue._const_tab = ____GANSS_MeasuredResults_ie_Extensions__item__extensionValue_tab
     ___GANSS_MeasuredResults_ie_Extensions__item__extensionValue._const_tab_at = ('..', 'id')
     ___GANSS_MeasuredResults_ie_Extensions__item__extensionValue._const_tab_id = 'Extension'
@@ -8302,19 +8302,19 @@ class PCAP_IEs:
     __GANSS_Navigation_Model_ie_Extensions__item_ = SEQ(name='_item_', mode=MODE_TYPE, typeref=ASN1RefType(('PCAP-Containers', 'ProtocolExtensionField')))
     ___GANSS_Navigation_Model_ie_Extensions__item__id = INT(name='id', mode=MODE_TYPE, tag=(0, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION'), ['id']))
     ____GANSS_Navigation_Model_ie_Extensions__item__id_tab = CLASS(name='_tab_PCAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION')))
-    ____GANSS_Navigation_Model_ie_Extensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____GANSS_Navigation_Model_ie_Extensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___GANSS_Navigation_Model_ie_Extensions__item__id._const_tab = ____GANSS_Navigation_Model_ie_Extensions__item__id_tab
     ___GANSS_Navigation_Model_ie_Extensions__item__id._const_tab_at = None
     ___GANSS_Navigation_Model_ie_Extensions__item__id._const_tab_id = 'id'
     ___GANSS_Navigation_Model_ie_Extensions__item__criticality = ENUM(name='criticality', mode=MODE_TYPE, tag=(1, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION'), ['criticality']))
     ____GANSS_Navigation_Model_ie_Extensions__item__criticality_tab = CLASS(name='_tab_PCAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION')))
-    ____GANSS_Navigation_Model_ie_Extensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____GANSS_Navigation_Model_ie_Extensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___GANSS_Navigation_Model_ie_Extensions__item__criticality._const_tab = ____GANSS_Navigation_Model_ie_Extensions__item__criticality_tab
     ___GANSS_Navigation_Model_ie_Extensions__item__criticality._const_tab_at = ('..', 'id')
     ___GANSS_Navigation_Model_ie_Extensions__item__criticality._const_tab_id = 'criticality'
     ___GANSS_Navigation_Model_ie_Extensions__item__extensionValue = OPEN(name='extensionValue', mode=MODE_TYPE, tag=(2, TAG_CONTEXT_SPEC, TAG_EXPLICIT), typeref=ASN1RefClassField(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION'), ['Extension']))
     ____GANSS_Navigation_Model_ie_Extensions__item__extensionValue_tab = CLASS(name='_tab_PCAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION')))
-    ____GANSS_Navigation_Model_ie_Extensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____GANSS_Navigation_Model_ie_Extensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___GANSS_Navigation_Model_ie_Extensions__item__extensionValue._const_tab = ____GANSS_Navigation_Model_ie_Extensions__item__extensionValue_tab
     ___GANSS_Navigation_Model_ie_Extensions__item__extensionValue._const_tab_at = ('..', 'id')
     ___GANSS_Navigation_Model_ie_Extensions__item__extensionValue._const_tab_id = 'Extension'
@@ -8361,19 +8361,19 @@ class PCAP_IEs:
     __GANSS_RealTimeInformationItem_ie_Extensions__item_ = SEQ(name='_item_', mode=MODE_TYPE, typeref=ASN1RefType(('PCAP-Containers', 'ProtocolExtensionField')))
     ___GANSS_RealTimeInformationItem_ie_Extensions__item__id = INT(name='id', mode=MODE_TYPE, tag=(0, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION'), ['id']))
     ____GANSS_RealTimeInformationItem_ie_Extensions__item__id_tab = CLASS(name='_tab_PCAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION')))
-    ____GANSS_RealTimeInformationItem_ie_Extensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____GANSS_RealTimeInformationItem_ie_Extensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___GANSS_RealTimeInformationItem_ie_Extensions__item__id._const_tab = ____GANSS_RealTimeInformationItem_ie_Extensions__item__id_tab
     ___GANSS_RealTimeInformationItem_ie_Extensions__item__id._const_tab_at = None
     ___GANSS_RealTimeInformationItem_ie_Extensions__item__id._const_tab_id = 'id'
     ___GANSS_RealTimeInformationItem_ie_Extensions__item__criticality = ENUM(name='criticality', mode=MODE_TYPE, tag=(1, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION'), ['criticality']))
     ____GANSS_RealTimeInformationItem_ie_Extensions__item__criticality_tab = CLASS(name='_tab_PCAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION')))
-    ____GANSS_RealTimeInformationItem_ie_Extensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____GANSS_RealTimeInformationItem_ie_Extensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___GANSS_RealTimeInformationItem_ie_Extensions__item__criticality._const_tab = ____GANSS_RealTimeInformationItem_ie_Extensions__item__criticality_tab
     ___GANSS_RealTimeInformationItem_ie_Extensions__item__criticality._const_tab_at = ('..', 'id')
     ___GANSS_RealTimeInformationItem_ie_Extensions__item__criticality._const_tab_id = 'criticality'
     ___GANSS_RealTimeInformationItem_ie_Extensions__item__extensionValue = OPEN(name='extensionValue', mode=MODE_TYPE, tag=(2, TAG_CONTEXT_SPEC, TAG_EXPLICIT), typeref=ASN1RefClassField(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION'), ['Extension']))
     ____GANSS_RealTimeInformationItem_ie_Extensions__item__extensionValue_tab = CLASS(name='_tab_PCAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION')))
-    ____GANSS_RealTimeInformationItem_ie_Extensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____GANSS_RealTimeInformationItem_ie_Extensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___GANSS_RealTimeInformationItem_ie_Extensions__item__extensionValue._const_tab = ____GANSS_RealTimeInformationItem_ie_Extensions__item__extensionValue_tab
     ___GANSS_RealTimeInformationItem_ie_Extensions__item__extensionValue._const_tab_at = ('..', 'id')
     ___GANSS_RealTimeInformationItem_ie_Extensions__item__extensionValue._const_tab_id = 'Extension'
@@ -8403,19 +8403,19 @@ class PCAP_IEs:
     __GANSS_Reference_Location_iE_Extensions__item_ = SEQ(name='_item_', mode=MODE_TYPE, typeref=ASN1RefType(('PCAP-Containers', 'ProtocolExtensionField')))
     ___GANSS_Reference_Location_iE_Extensions__item__id = INT(name='id', mode=MODE_TYPE, tag=(0, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION'), ['id']))
     ____GANSS_Reference_Location_iE_Extensions__item__id_tab = CLASS(name='_tab_PCAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION')))
-    ____GANSS_Reference_Location_iE_Extensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____GANSS_Reference_Location_iE_Extensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___GANSS_Reference_Location_iE_Extensions__item__id._const_tab = ____GANSS_Reference_Location_iE_Extensions__item__id_tab
     ___GANSS_Reference_Location_iE_Extensions__item__id._const_tab_at = None
     ___GANSS_Reference_Location_iE_Extensions__item__id._const_tab_id = 'id'
     ___GANSS_Reference_Location_iE_Extensions__item__criticality = ENUM(name='criticality', mode=MODE_TYPE, tag=(1, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION'), ['criticality']))
     ____GANSS_Reference_Location_iE_Extensions__item__criticality_tab = CLASS(name='_tab_PCAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION')))
-    ____GANSS_Reference_Location_iE_Extensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____GANSS_Reference_Location_iE_Extensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___GANSS_Reference_Location_iE_Extensions__item__criticality._const_tab = ____GANSS_Reference_Location_iE_Extensions__item__criticality_tab
     ___GANSS_Reference_Location_iE_Extensions__item__criticality._const_tab_at = ('..', 'id')
     ___GANSS_Reference_Location_iE_Extensions__item__criticality._const_tab_id = 'criticality'
     ___GANSS_Reference_Location_iE_Extensions__item__extensionValue = OPEN(name='extensionValue', mode=MODE_TYPE, tag=(2, TAG_CONTEXT_SPEC, TAG_EXPLICIT), typeref=ASN1RefClassField(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION'), ['Extension']))
     ____GANSS_Reference_Location_iE_Extensions__item__extensionValue_tab = CLASS(name='_tab_PCAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION')))
-    ____GANSS_Reference_Location_iE_Extensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____GANSS_Reference_Location_iE_Extensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___GANSS_Reference_Location_iE_Extensions__item__extensionValue._const_tab = ____GANSS_Reference_Location_iE_Extensions__item__extensionValue_tab
     ___GANSS_Reference_Location_iE_Extensions__item__extensionValue._const_tab_at = ('..', 'id')
     ___GANSS_Reference_Location_iE_Extensions__item__extensionValue._const_tab_id = 'Extension'
@@ -8446,7 +8446,7 @@ class PCAP_IEs:
     ___GANSS_ReferenceMeasurementInfo_ie_Extensions__item__id = INT(name='id', mode=MODE_TYPE, tag=(0, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION'), ['id']))
     ____GANSS_ReferenceMeasurementInfo_ie_Extensions__item__id_tab = CLASS(name='_tab_PCAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION')))
     _____GANSS_ReferenceMeasurementInfo_ie_Extensions__item__id_tab_val_Extension_0 = INT(name='Extension', mode=MODE_TYPE, typeref=ASN1RefType(('PCAP-IEs', 'Confidence')))
-    ____GANSS_ReferenceMeasurementInfo_ie_Extensions__item__id_tab._val = ASN1Set(rv=[dict([('id', 137), ('criticality', 'ignore'), ('Extension', _____GANSS_ReferenceMeasurementInfo_ie_Extensions__item__id_tab_val_Extension_0), ('presence', 'optional')])], rr=[], ev=None, er=[])
+    ____GANSS_ReferenceMeasurementInfo_ie_Extensions__item__id_tab._val = ASN1Set(rv=[dict([('id', 137), ('criticality', 'ignore'), ('Extension', _____GANSS_ReferenceMeasurementInfo_ie_Extensions__item__id_tab_val_Extension_0), ('presence', 'optional')])], rr=[], ev=[], er=[])
     ___GANSS_ReferenceMeasurementInfo_ie_Extensions__item__id._const_tab = ____GANSS_ReferenceMeasurementInfo_ie_Extensions__item__id_tab
     ___GANSS_ReferenceMeasurementInfo_ie_Extensions__item__id._const_tab_at = None
     ___GANSS_ReferenceMeasurementInfo_ie_Extensions__item__id._const_tab_id = 'id'
@@ -8494,7 +8494,7 @@ class PCAP_IEs:
     ___GANSS_Reference_Time_ie_Extensions__item__id = INT(name='id', mode=MODE_TYPE, tag=(0, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION'), ['id']))
     ____GANSS_Reference_Time_ie_Extensions__item__id_tab = CLASS(name='_tab_PCAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION')))
     _____GANSS_Reference_Time_ie_Extensions__item__id_tab_val_Extension_0 = INT(name='Extension', mode=MODE_TYPE, typeref=ASN1RefType(('PCAP-IEs', 'GANSS-Day-Cycle')))
-    ____GANSS_Reference_Time_ie_Extensions__item__id_tab._val = ASN1Set(rv=[dict([('id', 122), ('criticality', 'ignore'), ('Extension', _____GANSS_Reference_Time_ie_Extensions__item__id_tab_val_Extension_0), ('presence', 'optional')])], rr=[], ev=None, er=[])
+    ____GANSS_Reference_Time_ie_Extensions__item__id_tab._val = ASN1Set(rv=[dict([('id', 122), ('criticality', 'ignore'), ('Extension', _____GANSS_Reference_Time_ie_Extensions__item__id_tab_val_Extension_0), ('presence', 'optional')])], rr=[], ev=[], er=[])
     ___GANSS_Reference_Time_ie_Extensions__item__id._const_tab = ____GANSS_Reference_Time_ie_Extensions__item__id_tab
     ___GANSS_Reference_Time_ie_Extensions__item__id._const_tab_at = None
     ___GANSS_Reference_Time_ie_Extensions__item__id._const_tab_id = 'id'
@@ -8545,19 +8545,19 @@ class PCAP_IEs:
     __GANSS_ReferenceTimeOnly_ie_Extensions__item_ = SEQ(name='_item_', mode=MODE_TYPE, typeref=ASN1RefType(('PCAP-Containers', 'ProtocolExtensionField')))
     ___GANSS_ReferenceTimeOnly_ie_Extensions__item__id = INT(name='id', mode=MODE_TYPE, tag=(0, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION'), ['id']))
     ____GANSS_ReferenceTimeOnly_ie_Extensions__item__id_tab = CLASS(name='_tab_PCAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION')))
-    ____GANSS_ReferenceTimeOnly_ie_Extensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____GANSS_ReferenceTimeOnly_ie_Extensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___GANSS_ReferenceTimeOnly_ie_Extensions__item__id._const_tab = ____GANSS_ReferenceTimeOnly_ie_Extensions__item__id_tab
     ___GANSS_ReferenceTimeOnly_ie_Extensions__item__id._const_tab_at = None
     ___GANSS_ReferenceTimeOnly_ie_Extensions__item__id._const_tab_id = 'id'
     ___GANSS_ReferenceTimeOnly_ie_Extensions__item__criticality = ENUM(name='criticality', mode=MODE_TYPE, tag=(1, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION'), ['criticality']))
     ____GANSS_ReferenceTimeOnly_ie_Extensions__item__criticality_tab = CLASS(name='_tab_PCAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION')))
-    ____GANSS_ReferenceTimeOnly_ie_Extensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____GANSS_ReferenceTimeOnly_ie_Extensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___GANSS_ReferenceTimeOnly_ie_Extensions__item__criticality._const_tab = ____GANSS_ReferenceTimeOnly_ie_Extensions__item__criticality_tab
     ___GANSS_ReferenceTimeOnly_ie_Extensions__item__criticality._const_tab_at = ('..', 'id')
     ___GANSS_ReferenceTimeOnly_ie_Extensions__item__criticality._const_tab_id = 'criticality'
     ___GANSS_ReferenceTimeOnly_ie_Extensions__item__extensionValue = OPEN(name='extensionValue', mode=MODE_TYPE, tag=(2, TAG_CONTEXT_SPEC, TAG_EXPLICIT), typeref=ASN1RefClassField(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION'), ['Extension']))
     ____GANSS_ReferenceTimeOnly_ie_Extensions__item__extensionValue_tab = CLASS(name='_tab_PCAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION')))
-    ____GANSS_ReferenceTimeOnly_ie_Extensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____GANSS_ReferenceTimeOnly_ie_Extensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___GANSS_ReferenceTimeOnly_ie_Extensions__item__extensionValue._const_tab = ____GANSS_ReferenceTimeOnly_ie_Extensions__item__extensionValue_tab
     ___GANSS_ReferenceTimeOnly_ie_Extensions__item__extensionValue._const_tab_at = ('..', 'id')
     ___GANSS_ReferenceTimeOnly_ie_Extensions__item__extensionValue._const_tab_id = 'Extension'
@@ -8601,19 +8601,19 @@ class PCAP_IEs:
     __GANSS_SatelliteClockModelItem_ie_Extensions__item_ = SEQ(name='_item_', mode=MODE_TYPE, typeref=ASN1RefType(('PCAP-Containers', 'ProtocolExtensionField')))
     ___GANSS_SatelliteClockModelItem_ie_Extensions__item__id = INT(name='id', mode=MODE_TYPE, tag=(0, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION'), ['id']))
     ____GANSS_SatelliteClockModelItem_ie_Extensions__item__id_tab = CLASS(name='_tab_PCAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION')))
-    ____GANSS_SatelliteClockModelItem_ie_Extensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____GANSS_SatelliteClockModelItem_ie_Extensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___GANSS_SatelliteClockModelItem_ie_Extensions__item__id._const_tab = ____GANSS_SatelliteClockModelItem_ie_Extensions__item__id_tab
     ___GANSS_SatelliteClockModelItem_ie_Extensions__item__id._const_tab_at = None
     ___GANSS_SatelliteClockModelItem_ie_Extensions__item__id._const_tab_id = 'id'
     ___GANSS_SatelliteClockModelItem_ie_Extensions__item__criticality = ENUM(name='criticality', mode=MODE_TYPE, tag=(1, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION'), ['criticality']))
     ____GANSS_SatelliteClockModelItem_ie_Extensions__item__criticality_tab = CLASS(name='_tab_PCAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION')))
-    ____GANSS_SatelliteClockModelItem_ie_Extensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____GANSS_SatelliteClockModelItem_ie_Extensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___GANSS_SatelliteClockModelItem_ie_Extensions__item__criticality._const_tab = ____GANSS_SatelliteClockModelItem_ie_Extensions__item__criticality_tab
     ___GANSS_SatelliteClockModelItem_ie_Extensions__item__criticality._const_tab_at = ('..', 'id')
     ___GANSS_SatelliteClockModelItem_ie_Extensions__item__criticality._const_tab_id = 'criticality'
     ___GANSS_SatelliteClockModelItem_ie_Extensions__item__extensionValue = OPEN(name='extensionValue', mode=MODE_TYPE, tag=(2, TAG_CONTEXT_SPEC, TAG_EXPLICIT), typeref=ASN1RefClassField(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION'), ['Extension']))
     ____GANSS_SatelliteClockModelItem_ie_Extensions__item__extensionValue_tab = CLASS(name='_tab_PCAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION')))
-    ____GANSS_SatelliteClockModelItem_ie_Extensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____GANSS_SatelliteClockModelItem_ie_Extensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___GANSS_SatelliteClockModelItem_ie_Extensions__item__extensionValue._const_tab = ____GANSS_SatelliteClockModelItem_ie_Extensions__item__extensionValue_tab
     ___GANSS_SatelliteClockModelItem_ie_Extensions__item__extensionValue._const_tab_at = ('..', 'id')
     ___GANSS_SatelliteClockModelItem_ie_Extensions__item__extensionValue._const_tab_id = 'Extension'
@@ -8666,7 +8666,7 @@ class PCAP_IEs:
     ___GANSS_SatelliteInformationItem_ie_Extensions__item__id = INT(name='id', mode=MODE_TYPE, tag=(0, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION'), ['id']))
     ____GANSS_SatelliteInformationItem_ie_Extensions__item__id_tab = CLASS(name='_tab_PCAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION')))
     _____GANSS_SatelliteInformationItem_ie_Extensions__item__id_tab_val_Extension_0 = SEQ(name='Extension', mode=MODE_TYPE, typeref=ASN1RefType(('PCAP-IEs', 'GANSS-ExtraDopplerExtension')))
-    ____GANSS_SatelliteInformationItem_ie_Extensions__item__id_tab._val = ASN1Set(rv=[dict([('id', 138), ('criticality', 'ignore'), ('Extension', _____GANSS_SatelliteInformationItem_ie_Extensions__item__id_tab_val_Extension_0), ('presence', 'optional')])], rr=[], ev=None, er=[])
+    ____GANSS_SatelliteInformationItem_ie_Extensions__item__id_tab._val = ASN1Set(rv=[dict([('id', 138), ('criticality', 'ignore'), ('Extension', _____GANSS_SatelliteInformationItem_ie_Extensions__item__id_tab_val_Extension_0), ('presence', 'optional')])], rr=[], ev=[], er=[])
     ___GANSS_SatelliteInformationItem_ie_Extensions__item__id._const_tab = ____GANSS_SatelliteInformationItem_ie_Extensions__item__id_tab
     ___GANSS_SatelliteInformationItem_ie_Extensions__item__id._const_tab_at = None
     ___GANSS_SatelliteInformationItem_ie_Extensions__item__id._const_tab_id = 'id'
@@ -8739,19 +8739,19 @@ class PCAP_IEs:
     __GANSS_SatelliteInformationKPItem_ie_Extensions__item_ = SEQ(name='_item_', mode=MODE_TYPE, typeref=ASN1RefType(('PCAP-Containers', 'ProtocolExtensionField')))
     ___GANSS_SatelliteInformationKPItem_ie_Extensions__item__id = INT(name='id', mode=MODE_TYPE, tag=(0, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION'), ['id']))
     ____GANSS_SatelliteInformationKPItem_ie_Extensions__item__id_tab = CLASS(name='_tab_PCAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION')))
-    ____GANSS_SatelliteInformationKPItem_ie_Extensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____GANSS_SatelliteInformationKPItem_ie_Extensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___GANSS_SatelliteInformationKPItem_ie_Extensions__item__id._const_tab = ____GANSS_SatelliteInformationKPItem_ie_Extensions__item__id_tab
     ___GANSS_SatelliteInformationKPItem_ie_Extensions__item__id._const_tab_at = None
     ___GANSS_SatelliteInformationKPItem_ie_Extensions__item__id._const_tab_id = 'id'
     ___GANSS_SatelliteInformationKPItem_ie_Extensions__item__criticality = ENUM(name='criticality', mode=MODE_TYPE, tag=(1, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION'), ['criticality']))
     ____GANSS_SatelliteInformationKPItem_ie_Extensions__item__criticality_tab = CLASS(name='_tab_PCAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION')))
-    ____GANSS_SatelliteInformationKPItem_ie_Extensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____GANSS_SatelliteInformationKPItem_ie_Extensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___GANSS_SatelliteInformationKPItem_ie_Extensions__item__criticality._const_tab = ____GANSS_SatelliteInformationKPItem_ie_Extensions__item__criticality_tab
     ___GANSS_SatelliteInformationKPItem_ie_Extensions__item__criticality._const_tab_at = ('..', 'id')
     ___GANSS_SatelliteInformationKPItem_ie_Extensions__item__criticality._const_tab_id = 'criticality'
     ___GANSS_SatelliteInformationKPItem_ie_Extensions__item__extensionValue = OPEN(name='extensionValue', mode=MODE_TYPE, tag=(2, TAG_CONTEXT_SPEC, TAG_EXPLICIT), typeref=ASN1RefClassField(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION'), ['Extension']))
     ____GANSS_SatelliteInformationKPItem_ie_Extensions__item__extensionValue_tab = CLASS(name='_tab_PCAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION')))
-    ____GANSS_SatelliteInformationKPItem_ie_Extensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____GANSS_SatelliteInformationKPItem_ie_Extensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___GANSS_SatelliteInformationKPItem_ie_Extensions__item__extensionValue._const_tab = ____GANSS_SatelliteInformationKPItem_ie_Extensions__item__extensionValue_tab
     ___GANSS_SatelliteInformationKPItem_ie_Extensions__item__extensionValue._const_tab_at = ('..', 'id')
     ___GANSS_SatelliteInformationKPItem_ie_Extensions__item__extensionValue._const_tab_id = 'Extension'
@@ -8822,19 +8822,19 @@ class PCAP_IEs:
     __GANSS_SAT_Info_Almanac_GLOkp_ie_Extensions__item_ = SEQ(name='_item_', mode=MODE_TYPE, typeref=ASN1RefType(('PCAP-Containers', 'ProtocolExtensionField')))
     ___GANSS_SAT_Info_Almanac_GLOkp_ie_Extensions__item__id = INT(name='id', mode=MODE_TYPE, tag=(0, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION'), ['id']))
     ____GANSS_SAT_Info_Almanac_GLOkp_ie_Extensions__item__id_tab = CLASS(name='_tab_PCAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION')))
-    ____GANSS_SAT_Info_Almanac_GLOkp_ie_Extensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____GANSS_SAT_Info_Almanac_GLOkp_ie_Extensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___GANSS_SAT_Info_Almanac_GLOkp_ie_Extensions__item__id._const_tab = ____GANSS_SAT_Info_Almanac_GLOkp_ie_Extensions__item__id_tab
     ___GANSS_SAT_Info_Almanac_GLOkp_ie_Extensions__item__id._const_tab_at = None
     ___GANSS_SAT_Info_Almanac_GLOkp_ie_Extensions__item__id._const_tab_id = 'id'
     ___GANSS_SAT_Info_Almanac_GLOkp_ie_Extensions__item__criticality = ENUM(name='criticality', mode=MODE_TYPE, tag=(1, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION'), ['criticality']))
     ____GANSS_SAT_Info_Almanac_GLOkp_ie_Extensions__item__criticality_tab = CLASS(name='_tab_PCAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION')))
-    ____GANSS_SAT_Info_Almanac_GLOkp_ie_Extensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____GANSS_SAT_Info_Almanac_GLOkp_ie_Extensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___GANSS_SAT_Info_Almanac_GLOkp_ie_Extensions__item__criticality._const_tab = ____GANSS_SAT_Info_Almanac_GLOkp_ie_Extensions__item__criticality_tab
     ___GANSS_SAT_Info_Almanac_GLOkp_ie_Extensions__item__criticality._const_tab_at = ('..', 'id')
     ___GANSS_SAT_Info_Almanac_GLOkp_ie_Extensions__item__criticality._const_tab_id = 'criticality'
     ___GANSS_SAT_Info_Almanac_GLOkp_ie_Extensions__item__extensionValue = OPEN(name='extensionValue', mode=MODE_TYPE, tag=(2, TAG_CONTEXT_SPEC, TAG_EXPLICIT), typeref=ASN1RefClassField(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION'), ['Extension']))
     ____GANSS_SAT_Info_Almanac_GLOkp_ie_Extensions__item__extensionValue_tab = CLASS(name='_tab_PCAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION')))
-    ____GANSS_SAT_Info_Almanac_GLOkp_ie_Extensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____GANSS_SAT_Info_Almanac_GLOkp_ie_Extensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___GANSS_SAT_Info_Almanac_GLOkp_ie_Extensions__item__extensionValue._const_tab = ____GANSS_SAT_Info_Almanac_GLOkp_ie_Extensions__item__extensionValue_tab
     ___GANSS_SAT_Info_Almanac_GLOkp_ie_Extensions__item__extensionValue._const_tab_at = ('..', 'id')
     ___GANSS_SAT_Info_Almanac_GLOkp_ie_Extensions__item__extensionValue._const_tab_id = 'Extension'
@@ -8906,19 +8906,19 @@ class PCAP_IEs:
     __GANSS_SAT_Info_Almanac_MIDIkp_ie_Extensions__item_ = SEQ(name='_item_', mode=MODE_TYPE, typeref=ASN1RefType(('PCAP-Containers', 'ProtocolExtensionField')))
     ___GANSS_SAT_Info_Almanac_MIDIkp_ie_Extensions__item__id = INT(name='id', mode=MODE_TYPE, tag=(0, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION'), ['id']))
     ____GANSS_SAT_Info_Almanac_MIDIkp_ie_Extensions__item__id_tab = CLASS(name='_tab_PCAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION')))
-    ____GANSS_SAT_Info_Almanac_MIDIkp_ie_Extensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____GANSS_SAT_Info_Almanac_MIDIkp_ie_Extensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___GANSS_SAT_Info_Almanac_MIDIkp_ie_Extensions__item__id._const_tab = ____GANSS_SAT_Info_Almanac_MIDIkp_ie_Extensions__item__id_tab
     ___GANSS_SAT_Info_Almanac_MIDIkp_ie_Extensions__item__id._const_tab_at = None
     ___GANSS_SAT_Info_Almanac_MIDIkp_ie_Extensions__item__id._const_tab_id = 'id'
     ___GANSS_SAT_Info_Almanac_MIDIkp_ie_Extensions__item__criticality = ENUM(name='criticality', mode=MODE_TYPE, tag=(1, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION'), ['criticality']))
     ____GANSS_SAT_Info_Almanac_MIDIkp_ie_Extensions__item__criticality_tab = CLASS(name='_tab_PCAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION')))
-    ____GANSS_SAT_Info_Almanac_MIDIkp_ie_Extensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____GANSS_SAT_Info_Almanac_MIDIkp_ie_Extensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___GANSS_SAT_Info_Almanac_MIDIkp_ie_Extensions__item__criticality._const_tab = ____GANSS_SAT_Info_Almanac_MIDIkp_ie_Extensions__item__criticality_tab
     ___GANSS_SAT_Info_Almanac_MIDIkp_ie_Extensions__item__criticality._const_tab_at = ('..', 'id')
     ___GANSS_SAT_Info_Almanac_MIDIkp_ie_Extensions__item__criticality._const_tab_id = 'criticality'
     ___GANSS_SAT_Info_Almanac_MIDIkp_ie_Extensions__item__extensionValue = OPEN(name='extensionValue', mode=MODE_TYPE, tag=(2, TAG_CONTEXT_SPEC, TAG_EXPLICIT), typeref=ASN1RefClassField(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION'), ['Extension']))
     ____GANSS_SAT_Info_Almanac_MIDIkp_ie_Extensions__item__extensionValue_tab = CLASS(name='_tab_PCAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION')))
-    ____GANSS_SAT_Info_Almanac_MIDIkp_ie_Extensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____GANSS_SAT_Info_Almanac_MIDIkp_ie_Extensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___GANSS_SAT_Info_Almanac_MIDIkp_ie_Extensions__item__extensionValue._const_tab = ____GANSS_SAT_Info_Almanac_MIDIkp_ie_Extensions__item__extensionValue_tab
     ___GANSS_SAT_Info_Almanac_MIDIkp_ie_Extensions__item__extensionValue._const_tab_at = ('..', 'id')
     ___GANSS_SAT_Info_Almanac_MIDIkp_ie_Extensions__item__extensionValue._const_tab_id = 'Extension'
@@ -8986,19 +8986,19 @@ class PCAP_IEs:
     __GANSS_SAT_Info_Almanac_NAVkp_ie_Extensions__item_ = SEQ(name='_item_', mode=MODE_TYPE, typeref=ASN1RefType(('PCAP-Containers', 'ProtocolExtensionField')))
     ___GANSS_SAT_Info_Almanac_NAVkp_ie_Extensions__item__id = INT(name='id', mode=MODE_TYPE, tag=(0, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION'), ['id']))
     ____GANSS_SAT_Info_Almanac_NAVkp_ie_Extensions__item__id_tab = CLASS(name='_tab_PCAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION')))
-    ____GANSS_SAT_Info_Almanac_NAVkp_ie_Extensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____GANSS_SAT_Info_Almanac_NAVkp_ie_Extensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___GANSS_SAT_Info_Almanac_NAVkp_ie_Extensions__item__id._const_tab = ____GANSS_SAT_Info_Almanac_NAVkp_ie_Extensions__item__id_tab
     ___GANSS_SAT_Info_Almanac_NAVkp_ie_Extensions__item__id._const_tab_at = None
     ___GANSS_SAT_Info_Almanac_NAVkp_ie_Extensions__item__id._const_tab_id = 'id'
     ___GANSS_SAT_Info_Almanac_NAVkp_ie_Extensions__item__criticality = ENUM(name='criticality', mode=MODE_TYPE, tag=(1, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION'), ['criticality']))
     ____GANSS_SAT_Info_Almanac_NAVkp_ie_Extensions__item__criticality_tab = CLASS(name='_tab_PCAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION')))
-    ____GANSS_SAT_Info_Almanac_NAVkp_ie_Extensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____GANSS_SAT_Info_Almanac_NAVkp_ie_Extensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___GANSS_SAT_Info_Almanac_NAVkp_ie_Extensions__item__criticality._const_tab = ____GANSS_SAT_Info_Almanac_NAVkp_ie_Extensions__item__criticality_tab
     ___GANSS_SAT_Info_Almanac_NAVkp_ie_Extensions__item__criticality._const_tab_at = ('..', 'id')
     ___GANSS_SAT_Info_Almanac_NAVkp_ie_Extensions__item__criticality._const_tab_id = 'criticality'
     ___GANSS_SAT_Info_Almanac_NAVkp_ie_Extensions__item__extensionValue = OPEN(name='extensionValue', mode=MODE_TYPE, tag=(2, TAG_CONTEXT_SPEC, TAG_EXPLICIT), typeref=ASN1RefClassField(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION'), ['Extension']))
     ____GANSS_SAT_Info_Almanac_NAVkp_ie_Extensions__item__extensionValue_tab = CLASS(name='_tab_PCAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION')))
-    ____GANSS_SAT_Info_Almanac_NAVkp_ie_Extensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____GANSS_SAT_Info_Almanac_NAVkp_ie_Extensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___GANSS_SAT_Info_Almanac_NAVkp_ie_Extensions__item__extensionValue._const_tab = ____GANSS_SAT_Info_Almanac_NAVkp_ie_Extensions__item__extensionValue_tab
     ___GANSS_SAT_Info_Almanac_NAVkp_ie_Extensions__item__extensionValue._const_tab_at = ('..', 'id')
     ___GANSS_SAT_Info_Almanac_NAVkp_ie_Extensions__item__extensionValue._const_tab_id = 'Extension'
@@ -9056,19 +9056,19 @@ class PCAP_IEs:
     __GANSS_SAT_Info_Almanac_REDkp_ie_Extensions__item_ = SEQ(name='_item_', mode=MODE_TYPE, typeref=ASN1RefType(('PCAP-Containers', 'ProtocolExtensionField')))
     ___GANSS_SAT_Info_Almanac_REDkp_ie_Extensions__item__id = INT(name='id', mode=MODE_TYPE, tag=(0, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION'), ['id']))
     ____GANSS_SAT_Info_Almanac_REDkp_ie_Extensions__item__id_tab = CLASS(name='_tab_PCAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION')))
-    ____GANSS_SAT_Info_Almanac_REDkp_ie_Extensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____GANSS_SAT_Info_Almanac_REDkp_ie_Extensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___GANSS_SAT_Info_Almanac_REDkp_ie_Extensions__item__id._const_tab = ____GANSS_SAT_Info_Almanac_REDkp_ie_Extensions__item__id_tab
     ___GANSS_SAT_Info_Almanac_REDkp_ie_Extensions__item__id._const_tab_at = None
     ___GANSS_SAT_Info_Almanac_REDkp_ie_Extensions__item__id._const_tab_id = 'id'
     ___GANSS_SAT_Info_Almanac_REDkp_ie_Extensions__item__criticality = ENUM(name='criticality', mode=MODE_TYPE, tag=(1, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION'), ['criticality']))
     ____GANSS_SAT_Info_Almanac_REDkp_ie_Extensions__item__criticality_tab = CLASS(name='_tab_PCAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION')))
-    ____GANSS_SAT_Info_Almanac_REDkp_ie_Extensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____GANSS_SAT_Info_Almanac_REDkp_ie_Extensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___GANSS_SAT_Info_Almanac_REDkp_ie_Extensions__item__criticality._const_tab = ____GANSS_SAT_Info_Almanac_REDkp_ie_Extensions__item__criticality_tab
     ___GANSS_SAT_Info_Almanac_REDkp_ie_Extensions__item__criticality._const_tab_at = ('..', 'id')
     ___GANSS_SAT_Info_Almanac_REDkp_ie_Extensions__item__criticality._const_tab_id = 'criticality'
     ___GANSS_SAT_Info_Almanac_REDkp_ie_Extensions__item__extensionValue = OPEN(name='extensionValue', mode=MODE_TYPE, tag=(2, TAG_CONTEXT_SPEC, TAG_EXPLICIT), typeref=ASN1RefClassField(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION'), ['Extension']))
     ____GANSS_SAT_Info_Almanac_REDkp_ie_Extensions__item__extensionValue_tab = CLASS(name='_tab_PCAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION')))
-    ____GANSS_SAT_Info_Almanac_REDkp_ie_Extensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____GANSS_SAT_Info_Almanac_REDkp_ie_Extensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___GANSS_SAT_Info_Almanac_REDkp_ie_Extensions__item__extensionValue._const_tab = ____GANSS_SAT_Info_Almanac_REDkp_ie_Extensions__item__extensionValue_tab
     ___GANSS_SAT_Info_Almanac_REDkp_ie_Extensions__item__extensionValue._const_tab_at = ('..', 'id')
     ___GANSS_SAT_Info_Almanac_REDkp_ie_Extensions__item__extensionValue._const_tab_id = 'Extension'
@@ -9128,19 +9128,19 @@ class PCAP_IEs:
     __GANSS_SAT_Info_Almanac_SBASecef_ie_Extensions__item_ = SEQ(name='_item_', mode=MODE_TYPE, typeref=ASN1RefType(('PCAP-Containers', 'ProtocolExtensionField')))
     ___GANSS_SAT_Info_Almanac_SBASecef_ie_Extensions__item__id = INT(name='id', mode=MODE_TYPE, tag=(0, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION'), ['id']))
     ____GANSS_SAT_Info_Almanac_SBASecef_ie_Extensions__item__id_tab = CLASS(name='_tab_PCAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION')))
-    ____GANSS_SAT_Info_Almanac_SBASecef_ie_Extensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____GANSS_SAT_Info_Almanac_SBASecef_ie_Extensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___GANSS_SAT_Info_Almanac_SBASecef_ie_Extensions__item__id._const_tab = ____GANSS_SAT_Info_Almanac_SBASecef_ie_Extensions__item__id_tab
     ___GANSS_SAT_Info_Almanac_SBASecef_ie_Extensions__item__id._const_tab_at = None
     ___GANSS_SAT_Info_Almanac_SBASecef_ie_Extensions__item__id._const_tab_id = 'id'
     ___GANSS_SAT_Info_Almanac_SBASecef_ie_Extensions__item__criticality = ENUM(name='criticality', mode=MODE_TYPE, tag=(1, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION'), ['criticality']))
     ____GANSS_SAT_Info_Almanac_SBASecef_ie_Extensions__item__criticality_tab = CLASS(name='_tab_PCAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION')))
-    ____GANSS_SAT_Info_Almanac_SBASecef_ie_Extensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____GANSS_SAT_Info_Almanac_SBASecef_ie_Extensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___GANSS_SAT_Info_Almanac_SBASecef_ie_Extensions__item__criticality._const_tab = ____GANSS_SAT_Info_Almanac_SBASecef_ie_Extensions__item__criticality_tab
     ___GANSS_SAT_Info_Almanac_SBASecef_ie_Extensions__item__criticality._const_tab_at = ('..', 'id')
     ___GANSS_SAT_Info_Almanac_SBASecef_ie_Extensions__item__criticality._const_tab_id = 'criticality'
     ___GANSS_SAT_Info_Almanac_SBASecef_ie_Extensions__item__extensionValue = OPEN(name='extensionValue', mode=MODE_TYPE, tag=(2, TAG_CONTEXT_SPEC, TAG_EXPLICIT), typeref=ASN1RefClassField(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION'), ['Extension']))
     ____GANSS_SAT_Info_Almanac_SBASecef_ie_Extensions__item__extensionValue_tab = CLASS(name='_tab_PCAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION')))
-    ____GANSS_SAT_Info_Almanac_SBASecef_ie_Extensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____GANSS_SAT_Info_Almanac_SBASecef_ie_Extensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___GANSS_SAT_Info_Almanac_SBASecef_ie_Extensions__item__extensionValue._const_tab = ____GANSS_SAT_Info_Almanac_SBASecef_ie_Extensions__item__extensionValue_tab
     ___GANSS_SAT_Info_Almanac_SBASecef_ie_Extensions__item__extensionValue._const_tab_at = ('..', 'id')
     ___GANSS_SAT_Info_Almanac_SBASecef_ie_Extensions__item__extensionValue._const_tab_id = 'Extension'
@@ -9186,19 +9186,19 @@ class PCAP_IEs:
     ___Ganss_Sat_Info_AddNavList__item__ie_Extensions__item_ = SEQ(name='_item_', mode=MODE_TYPE, typeref=ASN1RefType(('PCAP-Containers', 'ProtocolExtensionField')))
     ____Ganss_Sat_Info_AddNavList__item__ie_Extensions__item__id = INT(name='id', mode=MODE_TYPE, tag=(0, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION'), ['id']))
     _____Ganss_Sat_Info_AddNavList__item__ie_Extensions__item__id_tab = CLASS(name='_tab_PCAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION')))
-    _____Ganss_Sat_Info_AddNavList__item__ie_Extensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    _____Ganss_Sat_Info_AddNavList__item__ie_Extensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ____Ganss_Sat_Info_AddNavList__item__ie_Extensions__item__id._const_tab = _____Ganss_Sat_Info_AddNavList__item__ie_Extensions__item__id_tab
     ____Ganss_Sat_Info_AddNavList__item__ie_Extensions__item__id._const_tab_at = None
     ____Ganss_Sat_Info_AddNavList__item__ie_Extensions__item__id._const_tab_id = 'id'
     ____Ganss_Sat_Info_AddNavList__item__ie_Extensions__item__criticality = ENUM(name='criticality', mode=MODE_TYPE, tag=(1, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION'), ['criticality']))
     _____Ganss_Sat_Info_AddNavList__item__ie_Extensions__item__criticality_tab = CLASS(name='_tab_PCAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION')))
-    _____Ganss_Sat_Info_AddNavList__item__ie_Extensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    _____Ganss_Sat_Info_AddNavList__item__ie_Extensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ____Ganss_Sat_Info_AddNavList__item__ie_Extensions__item__criticality._const_tab = _____Ganss_Sat_Info_AddNavList__item__ie_Extensions__item__criticality_tab
     ____Ganss_Sat_Info_AddNavList__item__ie_Extensions__item__criticality._const_tab_at = ('..', 'id')
     ____Ganss_Sat_Info_AddNavList__item__ie_Extensions__item__criticality._const_tab_id = 'criticality'
     ____Ganss_Sat_Info_AddNavList__item__ie_Extensions__item__extensionValue = OPEN(name='extensionValue', mode=MODE_TYPE, tag=(2, TAG_CONTEXT_SPEC, TAG_EXPLICIT), typeref=ASN1RefClassField(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION'), ['Extension']))
     _____Ganss_Sat_Info_AddNavList__item__ie_Extensions__item__extensionValue_tab = CLASS(name='_tab_PCAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION')))
-    _____Ganss_Sat_Info_AddNavList__item__ie_Extensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    _____Ganss_Sat_Info_AddNavList__item__ie_Extensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ____Ganss_Sat_Info_AddNavList__item__ie_Extensions__item__extensionValue._const_tab = _____Ganss_Sat_Info_AddNavList__item__ie_Extensions__item__extensionValue_tab
     ____Ganss_Sat_Info_AddNavList__item__ie_Extensions__item__extensionValue._const_tab_at = ('..', 'id')
     ____Ganss_Sat_Info_AddNavList__item__ie_Extensions__item__extensionValue._const_tab_id = 'Extension'
@@ -9241,19 +9241,19 @@ class PCAP_IEs:
     ___GANSS_Sat_Info_Nav__item__ie_Extensions__item_ = SEQ(name='_item_', mode=MODE_TYPE, typeref=ASN1RefType(('PCAP-Containers', 'ProtocolExtensionField')))
     ____GANSS_Sat_Info_Nav__item__ie_Extensions__item__id = INT(name='id', mode=MODE_TYPE, tag=(0, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION'), ['id']))
     _____GANSS_Sat_Info_Nav__item__ie_Extensions__item__id_tab = CLASS(name='_tab_PCAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION')))
-    _____GANSS_Sat_Info_Nav__item__ie_Extensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    _____GANSS_Sat_Info_Nav__item__ie_Extensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ____GANSS_Sat_Info_Nav__item__ie_Extensions__item__id._const_tab = _____GANSS_Sat_Info_Nav__item__ie_Extensions__item__id_tab
     ____GANSS_Sat_Info_Nav__item__ie_Extensions__item__id._const_tab_at = None
     ____GANSS_Sat_Info_Nav__item__ie_Extensions__item__id._const_tab_id = 'id'
     ____GANSS_Sat_Info_Nav__item__ie_Extensions__item__criticality = ENUM(name='criticality', mode=MODE_TYPE, tag=(1, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION'), ['criticality']))
     _____GANSS_Sat_Info_Nav__item__ie_Extensions__item__criticality_tab = CLASS(name='_tab_PCAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION')))
-    _____GANSS_Sat_Info_Nav__item__ie_Extensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    _____GANSS_Sat_Info_Nav__item__ie_Extensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ____GANSS_Sat_Info_Nav__item__ie_Extensions__item__criticality._const_tab = _____GANSS_Sat_Info_Nav__item__ie_Extensions__item__criticality_tab
     ____GANSS_Sat_Info_Nav__item__ie_Extensions__item__criticality._const_tab_at = ('..', 'id')
     ____GANSS_Sat_Info_Nav__item__ie_Extensions__item__criticality._const_tab_id = 'criticality'
     ____GANSS_Sat_Info_Nav__item__ie_Extensions__item__extensionValue = OPEN(name='extensionValue', mode=MODE_TYPE, tag=(2, TAG_CONTEXT_SPEC, TAG_EXPLICIT), typeref=ASN1RefClassField(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION'), ['Extension']))
     _____GANSS_Sat_Info_Nav__item__ie_Extensions__item__extensionValue_tab = CLASS(name='_tab_PCAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION')))
-    _____GANSS_Sat_Info_Nav__item__ie_Extensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    _____GANSS_Sat_Info_Nav__item__ie_Extensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ____GANSS_Sat_Info_Nav__item__ie_Extensions__item__extensionValue._const_tab = _____GANSS_Sat_Info_Nav__item__ie_Extensions__item__extensionValue_tab
     ____GANSS_Sat_Info_Nav__item__ie_Extensions__item__extensionValue._const_tab_at = ('..', 'id')
     ____GANSS_Sat_Info_Nav__item__ie_Extensions__item__extensionValue._const_tab_id = 'Extension'
@@ -9289,19 +9289,19 @@ class PCAP_IEs:
     __GANSS_SignalID_ie_Extensions__item_ = SEQ(name='_item_', mode=MODE_TYPE, typeref=ASN1RefType(('PCAP-Containers', 'ProtocolExtensionField')))
     ___GANSS_SignalID_ie_Extensions__item__id = INT(name='id', mode=MODE_TYPE, tag=(0, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION'), ['id']))
     ____GANSS_SignalID_ie_Extensions__item__id_tab = CLASS(name='_tab_PCAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION')))
-    ____GANSS_SignalID_ie_Extensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____GANSS_SignalID_ie_Extensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___GANSS_SignalID_ie_Extensions__item__id._const_tab = ____GANSS_SignalID_ie_Extensions__item__id_tab
     ___GANSS_SignalID_ie_Extensions__item__id._const_tab_at = None
     ___GANSS_SignalID_ie_Extensions__item__id._const_tab_id = 'id'
     ___GANSS_SignalID_ie_Extensions__item__criticality = ENUM(name='criticality', mode=MODE_TYPE, tag=(1, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION'), ['criticality']))
     ____GANSS_SignalID_ie_Extensions__item__criticality_tab = CLASS(name='_tab_PCAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION')))
-    ____GANSS_SignalID_ie_Extensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____GANSS_SignalID_ie_Extensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___GANSS_SignalID_ie_Extensions__item__criticality._const_tab = ____GANSS_SignalID_ie_Extensions__item__criticality_tab
     ___GANSS_SignalID_ie_Extensions__item__criticality._const_tab_at = ('..', 'id')
     ___GANSS_SignalID_ie_Extensions__item__criticality._const_tab_id = 'criticality'
     ___GANSS_SignalID_ie_Extensions__item__extensionValue = OPEN(name='extensionValue', mode=MODE_TYPE, tag=(2, TAG_CONTEXT_SPEC, TAG_EXPLICIT), typeref=ASN1RefClassField(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION'), ['Extension']))
     ____GANSS_SignalID_ie_Extensions__item__extensionValue_tab = CLASS(name='_tab_PCAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION')))
-    ____GANSS_SignalID_ie_Extensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____GANSS_SignalID_ie_Extensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___GANSS_SignalID_ie_Extensions__item__extensionValue._const_tab = ____GANSS_SignalID_ie_Extensions__item__extensionValue_tab
     ___GANSS_SignalID_ie_Extensions__item__extensionValue._const_tab_at = ('..', 'id')
     ___GANSS_SignalID_ie_Extensions__item__extensionValue._const_tab_id = 'Extension'
@@ -9348,7 +9348,7 @@ class PCAP_IEs:
     ___GANSS_Time_Model_ie_Extensions__item__id = INT(name='id', mode=MODE_TYPE, tag=(0, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION'), ['id']))
     ____GANSS_Time_Model_ie_Extensions__item__id_tab = CLASS(name='_tab_PCAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION')))
     _____GANSS_Time_Model_ie_Extensions__item__id_tab_val_Extension_0 = INT(name='Extension', mode=MODE_TYPE, typeref=ASN1RefType(('PCAP-IEs', 'GANSS-Delta-T')))
-    ____GANSS_Time_Model_ie_Extensions__item__id_tab._val = ASN1Set(rv=[dict([('id', 123), ('criticality', 'ignore'), ('Extension', _____GANSS_Time_Model_ie_Extensions__item__id_tab_val_Extension_0), ('presence', 'optional')])], rr=[], ev=None, er=[])
+    ____GANSS_Time_Model_ie_Extensions__item__id_tab._val = ASN1Set(rv=[dict([('id', 123), ('criticality', 'ignore'), ('Extension', _____GANSS_Time_Model_ie_Extensions__item__id_tab_val_Extension_0), ('presence', 'optional')])], rr=[], ev=[], er=[])
     ___GANSS_Time_Model_ie_Extensions__item__id._const_tab = ____GANSS_Time_Model_ie_Extensions__item__id_tab
     ___GANSS_Time_Model_ie_Extensions__item__id._const_tab_at = None
     ___GANSS_Time_Model_ie_Extensions__item__id._const_tab_id = 'id'
@@ -9401,19 +9401,19 @@ class PCAP_IEs:
     __GANSS_UTRAN_TRU_ie_Extensions__item_ = SEQ(name='_item_', mode=MODE_TYPE, typeref=ASN1RefType(('PCAP-Containers', 'ProtocolExtensionField')))
     ___GANSS_UTRAN_TRU_ie_Extensions__item__id = INT(name='id', mode=MODE_TYPE, tag=(0, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION'), ['id']))
     ____GANSS_UTRAN_TRU_ie_Extensions__item__id_tab = CLASS(name='_tab_PCAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION')))
-    ____GANSS_UTRAN_TRU_ie_Extensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____GANSS_UTRAN_TRU_ie_Extensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___GANSS_UTRAN_TRU_ie_Extensions__item__id._const_tab = ____GANSS_UTRAN_TRU_ie_Extensions__item__id_tab
     ___GANSS_UTRAN_TRU_ie_Extensions__item__id._const_tab_at = None
     ___GANSS_UTRAN_TRU_ie_Extensions__item__id._const_tab_id = 'id'
     ___GANSS_UTRAN_TRU_ie_Extensions__item__criticality = ENUM(name='criticality', mode=MODE_TYPE, tag=(1, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION'), ['criticality']))
     ____GANSS_UTRAN_TRU_ie_Extensions__item__criticality_tab = CLASS(name='_tab_PCAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION')))
-    ____GANSS_UTRAN_TRU_ie_Extensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____GANSS_UTRAN_TRU_ie_Extensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___GANSS_UTRAN_TRU_ie_Extensions__item__criticality._const_tab = ____GANSS_UTRAN_TRU_ie_Extensions__item__criticality_tab
     ___GANSS_UTRAN_TRU_ie_Extensions__item__criticality._const_tab_at = ('..', 'id')
     ___GANSS_UTRAN_TRU_ie_Extensions__item__criticality._const_tab_id = 'criticality'
     ___GANSS_UTRAN_TRU_ie_Extensions__item__extensionValue = OPEN(name='extensionValue', mode=MODE_TYPE, tag=(2, TAG_CONTEXT_SPEC, TAG_EXPLICIT), typeref=ASN1RefClassField(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION'), ['Extension']))
     ____GANSS_UTRAN_TRU_ie_Extensions__item__extensionValue_tab = CLASS(name='_tab_PCAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION')))
-    ____GANSS_UTRAN_TRU_ie_Extensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____GANSS_UTRAN_TRU_ie_Extensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___GANSS_UTRAN_TRU_ie_Extensions__item__extensionValue._const_tab = ____GANSS_UTRAN_TRU_ie_Extensions__item__extensionValue_tab
     ___GANSS_UTRAN_TRU_ie_Extensions__item__extensionValue._const_tab_at = ('..', 'id')
     ___GANSS_UTRAN_TRU_ie_Extensions__item__extensionValue._const_tab_id = 'Extension'
@@ -9458,19 +9458,19 @@ class PCAP_IEs:
     __GANSS_UTC_Model_ie_Extensions__item_ = SEQ(name='_item_', mode=MODE_TYPE, typeref=ASN1RefType(('PCAP-Containers', 'ProtocolExtensionField')))
     ___GANSS_UTC_Model_ie_Extensions__item__id = INT(name='id', mode=MODE_TYPE, tag=(0, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION'), ['id']))
     ____GANSS_UTC_Model_ie_Extensions__item__id_tab = CLASS(name='_tab_PCAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION')))
-    ____GANSS_UTC_Model_ie_Extensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____GANSS_UTC_Model_ie_Extensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___GANSS_UTC_Model_ie_Extensions__item__id._const_tab = ____GANSS_UTC_Model_ie_Extensions__item__id_tab
     ___GANSS_UTC_Model_ie_Extensions__item__id._const_tab_at = None
     ___GANSS_UTC_Model_ie_Extensions__item__id._const_tab_id = 'id'
     ___GANSS_UTC_Model_ie_Extensions__item__criticality = ENUM(name='criticality', mode=MODE_TYPE, tag=(1, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION'), ['criticality']))
     ____GANSS_UTC_Model_ie_Extensions__item__criticality_tab = CLASS(name='_tab_PCAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION')))
-    ____GANSS_UTC_Model_ie_Extensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____GANSS_UTC_Model_ie_Extensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___GANSS_UTC_Model_ie_Extensions__item__criticality._const_tab = ____GANSS_UTC_Model_ie_Extensions__item__criticality_tab
     ___GANSS_UTC_Model_ie_Extensions__item__criticality._const_tab_at = ('..', 'id')
     ___GANSS_UTC_Model_ie_Extensions__item__criticality._const_tab_id = 'criticality'
     ___GANSS_UTC_Model_ie_Extensions__item__extensionValue = OPEN(name='extensionValue', mode=MODE_TYPE, tag=(2, TAG_CONTEXT_SPEC, TAG_EXPLICIT), typeref=ASN1RefClassField(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION'), ['Extension']))
     ____GANSS_UTC_Model_ie_Extensions__item__extensionValue_tab = CLASS(name='_tab_PCAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION')))
-    ____GANSS_UTC_Model_ie_Extensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____GANSS_UTC_Model_ie_Extensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___GANSS_UTC_Model_ie_Extensions__item__extensionValue._const_tab = ____GANSS_UTC_Model_ie_Extensions__item__extensionValue_tab
     ___GANSS_UTC_Model_ie_Extensions__item__extensionValue._const_tab_at = ('..', 'id')
     ___GANSS_UTC_Model_ie_Extensions__item__extensionValue._const_tab_id = 'Extension'
@@ -9516,19 +9516,19 @@ class PCAP_IEs:
     __GLONASSclockModel_ie_Extensions__item_ = SEQ(name='_item_', mode=MODE_TYPE, typeref=ASN1RefType(('PCAP-Containers', 'ProtocolExtensionField')))
     ___GLONASSclockModel_ie_Extensions__item__id = INT(name='id', mode=MODE_TYPE, tag=(0, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION'), ['id']))
     ____GLONASSclockModel_ie_Extensions__item__id_tab = CLASS(name='_tab_PCAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION')))
-    ____GLONASSclockModel_ie_Extensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____GLONASSclockModel_ie_Extensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___GLONASSclockModel_ie_Extensions__item__id._const_tab = ____GLONASSclockModel_ie_Extensions__item__id_tab
     ___GLONASSclockModel_ie_Extensions__item__id._const_tab_at = None
     ___GLONASSclockModel_ie_Extensions__item__id._const_tab_id = 'id'
     ___GLONASSclockModel_ie_Extensions__item__criticality = ENUM(name='criticality', mode=MODE_TYPE, tag=(1, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION'), ['criticality']))
     ____GLONASSclockModel_ie_Extensions__item__criticality_tab = CLASS(name='_tab_PCAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION')))
-    ____GLONASSclockModel_ie_Extensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____GLONASSclockModel_ie_Extensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___GLONASSclockModel_ie_Extensions__item__criticality._const_tab = ____GLONASSclockModel_ie_Extensions__item__criticality_tab
     ___GLONASSclockModel_ie_Extensions__item__criticality._const_tab_at = ('..', 'id')
     ___GLONASSclockModel_ie_Extensions__item__criticality._const_tab_id = 'criticality'
     ___GLONASSclockModel_ie_Extensions__item__extensionValue = OPEN(name='extensionValue', mode=MODE_TYPE, tag=(2, TAG_CONTEXT_SPEC, TAG_EXPLICIT), typeref=ASN1RefClassField(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION'), ['Extension']))
     ____GLONASSclockModel_ie_Extensions__item__extensionValue_tab = CLASS(name='_tab_PCAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION')))
-    ____GLONASSclockModel_ie_Extensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____GLONASSclockModel_ie_Extensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___GLONASSclockModel_ie_Extensions__item__extensionValue._const_tab = ____GLONASSclockModel_ie_Extensions__item__extensionValue_tab
     ___GLONASSclockModel_ie_Extensions__item__extensionValue._const_tab_at = ('..', 'id')
     ___GLONASSclockModel_ie_Extensions__item__extensionValue._const_tab_id = 'Extension'
@@ -9568,19 +9568,19 @@ class PCAP_IEs:
     __NAVclockModel_ie_Extensions__item_ = SEQ(name='_item_', mode=MODE_TYPE, typeref=ASN1RefType(('PCAP-Containers', 'ProtocolExtensionField')))
     ___NAVclockModel_ie_Extensions__item__id = INT(name='id', mode=MODE_TYPE, tag=(0, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION'), ['id']))
     ____NAVclockModel_ie_Extensions__item__id_tab = CLASS(name='_tab_PCAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION')))
-    ____NAVclockModel_ie_Extensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____NAVclockModel_ie_Extensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___NAVclockModel_ie_Extensions__item__id._const_tab = ____NAVclockModel_ie_Extensions__item__id_tab
     ___NAVclockModel_ie_Extensions__item__id._const_tab_at = None
     ___NAVclockModel_ie_Extensions__item__id._const_tab_id = 'id'
     ___NAVclockModel_ie_Extensions__item__criticality = ENUM(name='criticality', mode=MODE_TYPE, tag=(1, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION'), ['criticality']))
     ____NAVclockModel_ie_Extensions__item__criticality_tab = CLASS(name='_tab_PCAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION')))
-    ____NAVclockModel_ie_Extensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____NAVclockModel_ie_Extensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___NAVclockModel_ie_Extensions__item__criticality._const_tab = ____NAVclockModel_ie_Extensions__item__criticality_tab
     ___NAVclockModel_ie_Extensions__item__criticality._const_tab_at = ('..', 'id')
     ___NAVclockModel_ie_Extensions__item__criticality._const_tab_id = 'criticality'
     ___NAVclockModel_ie_Extensions__item__extensionValue = OPEN(name='extensionValue', mode=MODE_TYPE, tag=(2, TAG_CONTEXT_SPEC, TAG_EXPLICIT), typeref=ASN1RefClassField(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION'), ['Extension']))
     ____NAVclockModel_ie_Extensions__item__extensionValue_tab = CLASS(name='_tab_PCAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION')))
-    ____NAVclockModel_ie_Extensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____NAVclockModel_ie_Extensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___NAVclockModel_ie_Extensions__item__extensionValue._const_tab = ____NAVclockModel_ie_Extensions__item__extensionValue_tab
     ___NAVclockModel_ie_Extensions__item__extensionValue._const_tab_at = ('..', 'id')
     ___NAVclockModel_ie_Extensions__item__extensionValue._const_tab_id = 'Extension'
@@ -9650,19 +9650,19 @@ class PCAP_IEs:
     __NavModel_CNAVKeplerianSet_ie_Extensions__item_ = SEQ(name='_item_', mode=MODE_TYPE, typeref=ASN1RefType(('PCAP-Containers', 'ProtocolExtensionField')))
     ___NavModel_CNAVKeplerianSet_ie_Extensions__item__id = INT(name='id', mode=MODE_TYPE, tag=(0, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION'), ['id']))
     ____NavModel_CNAVKeplerianSet_ie_Extensions__item__id_tab = CLASS(name='_tab_PCAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION')))
-    ____NavModel_CNAVKeplerianSet_ie_Extensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____NavModel_CNAVKeplerianSet_ie_Extensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___NavModel_CNAVKeplerianSet_ie_Extensions__item__id._const_tab = ____NavModel_CNAVKeplerianSet_ie_Extensions__item__id_tab
     ___NavModel_CNAVKeplerianSet_ie_Extensions__item__id._const_tab_at = None
     ___NavModel_CNAVKeplerianSet_ie_Extensions__item__id._const_tab_id = 'id'
     ___NavModel_CNAVKeplerianSet_ie_Extensions__item__criticality = ENUM(name='criticality', mode=MODE_TYPE, tag=(1, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION'), ['criticality']))
     ____NavModel_CNAVKeplerianSet_ie_Extensions__item__criticality_tab = CLASS(name='_tab_PCAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION')))
-    ____NavModel_CNAVKeplerianSet_ie_Extensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____NavModel_CNAVKeplerianSet_ie_Extensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___NavModel_CNAVKeplerianSet_ie_Extensions__item__criticality._const_tab = ____NavModel_CNAVKeplerianSet_ie_Extensions__item__criticality_tab
     ___NavModel_CNAVKeplerianSet_ie_Extensions__item__criticality._const_tab_at = ('..', 'id')
     ___NavModel_CNAVKeplerianSet_ie_Extensions__item__criticality._const_tab_id = 'criticality'
     ___NavModel_CNAVKeplerianSet_ie_Extensions__item__extensionValue = OPEN(name='extensionValue', mode=MODE_TYPE, tag=(2, TAG_CONTEXT_SPEC, TAG_EXPLICIT), typeref=ASN1RefClassField(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION'), ['Extension']))
     ____NavModel_CNAVKeplerianSet_ie_Extensions__item__extensionValue_tab = CLASS(name='_tab_PCAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION')))
-    ____NavModel_CNAVKeplerianSet_ie_Extensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____NavModel_CNAVKeplerianSet_ie_Extensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___NavModel_CNAVKeplerianSet_ie_Extensions__item__extensionValue._const_tab = ____NavModel_CNAVKeplerianSet_ie_Extensions__item__extensionValue_tab
     ___NavModel_CNAVKeplerianSet_ie_Extensions__item__extensionValue._const_tab_at = ('..', 'id')
     ___NavModel_CNAVKeplerianSet_ie_Extensions__item__extensionValue._const_tab_id = 'Extension'
@@ -9734,19 +9734,19 @@ class PCAP_IEs:
     __NavModel_GLONASSecef_ie_Extensions__item_ = SEQ(name='_item_', mode=MODE_TYPE, typeref=ASN1RefType(('PCAP-Containers', 'ProtocolExtensionField')))
     ___NavModel_GLONASSecef_ie_Extensions__item__id = INT(name='id', mode=MODE_TYPE, tag=(0, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION'), ['id']))
     ____NavModel_GLONASSecef_ie_Extensions__item__id_tab = CLASS(name='_tab_PCAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION')))
-    ____NavModel_GLONASSecef_ie_Extensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____NavModel_GLONASSecef_ie_Extensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___NavModel_GLONASSecef_ie_Extensions__item__id._const_tab = ____NavModel_GLONASSecef_ie_Extensions__item__id_tab
     ___NavModel_GLONASSecef_ie_Extensions__item__id._const_tab_at = None
     ___NavModel_GLONASSecef_ie_Extensions__item__id._const_tab_id = 'id'
     ___NavModel_GLONASSecef_ie_Extensions__item__criticality = ENUM(name='criticality', mode=MODE_TYPE, tag=(1, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION'), ['criticality']))
     ____NavModel_GLONASSecef_ie_Extensions__item__criticality_tab = CLASS(name='_tab_PCAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION')))
-    ____NavModel_GLONASSecef_ie_Extensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____NavModel_GLONASSecef_ie_Extensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___NavModel_GLONASSecef_ie_Extensions__item__criticality._const_tab = ____NavModel_GLONASSecef_ie_Extensions__item__criticality_tab
     ___NavModel_GLONASSecef_ie_Extensions__item__criticality._const_tab_at = ('..', 'id')
     ___NavModel_GLONASSecef_ie_Extensions__item__criticality._const_tab_id = 'criticality'
     ___NavModel_GLONASSecef_ie_Extensions__item__extensionValue = OPEN(name='extensionValue', mode=MODE_TYPE, tag=(2, TAG_CONTEXT_SPEC, TAG_EXPLICIT), typeref=ASN1RefClassField(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION'), ['Extension']))
     ____NavModel_GLONASSecef_ie_Extensions__item__extensionValue_tab = CLASS(name='_tab_PCAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION')))
-    ____NavModel_GLONASSecef_ie_Extensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____NavModel_GLONASSecef_ie_Extensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___NavModel_GLONASSecef_ie_Extensions__item__extensionValue._const_tab = ____NavModel_GLONASSecef_ie_Extensions__item__extensionValue_tab
     ___NavModel_GLONASSecef_ie_Extensions__item__extensionValue._const_tab_at = ('..', 'id')
     ___NavModel_GLONASSecef_ie_Extensions__item__extensionValue._const_tab_id = 'Extension'
@@ -9822,19 +9822,19 @@ class PCAP_IEs:
     __NavModel_NAVKeplerianSet_ie_Extensions__item_ = SEQ(name='_item_', mode=MODE_TYPE, typeref=ASN1RefType(('PCAP-Containers', 'ProtocolExtensionField')))
     ___NavModel_NAVKeplerianSet_ie_Extensions__item__id = INT(name='id', mode=MODE_TYPE, tag=(0, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION'), ['id']))
     ____NavModel_NAVKeplerianSet_ie_Extensions__item__id_tab = CLASS(name='_tab_PCAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION')))
-    ____NavModel_NAVKeplerianSet_ie_Extensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____NavModel_NAVKeplerianSet_ie_Extensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___NavModel_NAVKeplerianSet_ie_Extensions__item__id._const_tab = ____NavModel_NAVKeplerianSet_ie_Extensions__item__id_tab
     ___NavModel_NAVKeplerianSet_ie_Extensions__item__id._const_tab_at = None
     ___NavModel_NAVKeplerianSet_ie_Extensions__item__id._const_tab_id = 'id'
     ___NavModel_NAVKeplerianSet_ie_Extensions__item__criticality = ENUM(name='criticality', mode=MODE_TYPE, tag=(1, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION'), ['criticality']))
     ____NavModel_NAVKeplerianSet_ie_Extensions__item__criticality_tab = CLASS(name='_tab_PCAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION')))
-    ____NavModel_NAVKeplerianSet_ie_Extensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____NavModel_NAVKeplerianSet_ie_Extensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___NavModel_NAVKeplerianSet_ie_Extensions__item__criticality._const_tab = ____NavModel_NAVKeplerianSet_ie_Extensions__item__criticality_tab
     ___NavModel_NAVKeplerianSet_ie_Extensions__item__criticality._const_tab_at = ('..', 'id')
     ___NavModel_NAVKeplerianSet_ie_Extensions__item__criticality._const_tab_id = 'criticality'
     ___NavModel_NAVKeplerianSet_ie_Extensions__item__extensionValue = OPEN(name='extensionValue', mode=MODE_TYPE, tag=(2, TAG_CONTEXT_SPEC, TAG_EXPLICIT), typeref=ASN1RefClassField(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION'), ['Extension']))
     ____NavModel_NAVKeplerianSet_ie_Extensions__item__extensionValue_tab = CLASS(name='_tab_PCAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION')))
-    ____NavModel_NAVKeplerianSet_ie_Extensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____NavModel_NAVKeplerianSet_ie_Extensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___NavModel_NAVKeplerianSet_ie_Extensions__item__extensionValue._const_tab = ____NavModel_NAVKeplerianSet_ie_Extensions__item__extensionValue_tab
     ___NavModel_NAVKeplerianSet_ie_Extensions__item__extensionValue._const_tab_at = ('..', 'id')
     ___NavModel_NAVKeplerianSet_ie_Extensions__item__extensionValue._const_tab_id = 'Extension'
@@ -9901,19 +9901,19 @@ class PCAP_IEs:
     __NavModel_SBASecef_ie_Extensions__item_ = SEQ(name='_item_', mode=MODE_TYPE, typeref=ASN1RefType(('PCAP-Containers', 'ProtocolExtensionField')))
     ___NavModel_SBASecef_ie_Extensions__item__id = INT(name='id', mode=MODE_TYPE, tag=(0, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION'), ['id']))
     ____NavModel_SBASecef_ie_Extensions__item__id_tab = CLASS(name='_tab_PCAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION')))
-    ____NavModel_SBASecef_ie_Extensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____NavModel_SBASecef_ie_Extensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___NavModel_SBASecef_ie_Extensions__item__id._const_tab = ____NavModel_SBASecef_ie_Extensions__item__id_tab
     ___NavModel_SBASecef_ie_Extensions__item__id._const_tab_at = None
     ___NavModel_SBASecef_ie_Extensions__item__id._const_tab_id = 'id'
     ___NavModel_SBASecef_ie_Extensions__item__criticality = ENUM(name='criticality', mode=MODE_TYPE, tag=(1, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION'), ['criticality']))
     ____NavModel_SBASecef_ie_Extensions__item__criticality_tab = CLASS(name='_tab_PCAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION')))
-    ____NavModel_SBASecef_ie_Extensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____NavModel_SBASecef_ie_Extensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___NavModel_SBASecef_ie_Extensions__item__criticality._const_tab = ____NavModel_SBASecef_ie_Extensions__item__criticality_tab
     ___NavModel_SBASecef_ie_Extensions__item__criticality._const_tab_at = ('..', 'id')
     ___NavModel_SBASecef_ie_Extensions__item__criticality._const_tab_id = 'criticality'
     ___NavModel_SBASecef_ie_Extensions__item__extensionValue = OPEN(name='extensionValue', mode=MODE_TYPE, tag=(2, TAG_CONTEXT_SPEC, TAG_EXPLICIT), typeref=ASN1RefClassField(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION'), ['Extension']))
     ____NavModel_SBASecef_ie_Extensions__item__extensionValue_tab = CLASS(name='_tab_PCAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION')))
-    ____NavModel_SBASecef_ie_Extensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____NavModel_SBASecef_ie_Extensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___NavModel_SBASecef_ie_Extensions__item__extensionValue._const_tab = ____NavModel_SBASecef_ie_Extensions__item__extensionValue_tab
     ___NavModel_SBASecef_ie_Extensions__item__extensionValue._const_tab_at = ('..', 'id')
     ___NavModel_SBASecef_ie_Extensions__item__extensionValue._const_tab_id = 'Extension'
@@ -9987,19 +9987,19 @@ class PCAP_IEs:
     __NavModel_BDSKeplerianSet_ie_Extensions__item_ = SEQ(name='_item_', mode=MODE_TYPE, typeref=ASN1RefType(('PCAP-Containers', 'ProtocolExtensionField')))
     ___NavModel_BDSKeplerianSet_ie_Extensions__item__id = INT(name='id', mode=MODE_TYPE, tag=(0, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION'), ['id']))
     ____NavModel_BDSKeplerianSet_ie_Extensions__item__id_tab = CLASS(name='_tab_PCAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION')))
-    ____NavModel_BDSKeplerianSet_ie_Extensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____NavModel_BDSKeplerianSet_ie_Extensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___NavModel_BDSKeplerianSet_ie_Extensions__item__id._const_tab = ____NavModel_BDSKeplerianSet_ie_Extensions__item__id_tab
     ___NavModel_BDSKeplerianSet_ie_Extensions__item__id._const_tab_at = None
     ___NavModel_BDSKeplerianSet_ie_Extensions__item__id._const_tab_id = 'id'
     ___NavModel_BDSKeplerianSet_ie_Extensions__item__criticality = ENUM(name='criticality', mode=MODE_TYPE, tag=(1, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION'), ['criticality']))
     ____NavModel_BDSKeplerianSet_ie_Extensions__item__criticality_tab = CLASS(name='_tab_PCAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION')))
-    ____NavModel_BDSKeplerianSet_ie_Extensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____NavModel_BDSKeplerianSet_ie_Extensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___NavModel_BDSKeplerianSet_ie_Extensions__item__criticality._const_tab = ____NavModel_BDSKeplerianSet_ie_Extensions__item__criticality_tab
     ___NavModel_BDSKeplerianSet_ie_Extensions__item__criticality._const_tab_at = ('..', 'id')
     ___NavModel_BDSKeplerianSet_ie_Extensions__item__criticality._const_tab_id = 'criticality'
     ___NavModel_BDSKeplerianSet_ie_Extensions__item__extensionValue = OPEN(name='extensionValue', mode=MODE_TYPE, tag=(2, TAG_CONTEXT_SPEC, TAG_EXPLICIT), typeref=ASN1RefClassField(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION'), ['Extension']))
     ____NavModel_BDSKeplerianSet_ie_Extensions__item__extensionValue_tab = CLASS(name='_tab_PCAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION')))
-    ____NavModel_BDSKeplerianSet_ie_Extensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____NavModel_BDSKeplerianSet_ie_Extensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___NavModel_BDSKeplerianSet_ie_Extensions__item__extensionValue._const_tab = ____NavModel_BDSKeplerianSet_ie_Extensions__item__extensionValue_tab
     ___NavModel_BDSKeplerianSet_ie_Extensions__item__extensionValue._const_tab_at = ('..', 'id')
     ___NavModel_BDSKeplerianSet_ie_Extensions__item__extensionValue._const_tab_id = 'Extension'
@@ -10050,19 +10050,19 @@ class PCAP_IEs:
     __SBASclockModel_ie_Extensions__item_ = SEQ(name='_item_', mode=MODE_TYPE, typeref=ASN1RefType(('PCAP-Containers', 'ProtocolExtensionField')))
     ___SBASclockModel_ie_Extensions__item__id = INT(name='id', mode=MODE_TYPE, tag=(0, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION'), ['id']))
     ____SBASclockModel_ie_Extensions__item__id_tab = CLASS(name='_tab_PCAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION')))
-    ____SBASclockModel_ie_Extensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____SBASclockModel_ie_Extensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___SBASclockModel_ie_Extensions__item__id._const_tab = ____SBASclockModel_ie_Extensions__item__id_tab
     ___SBASclockModel_ie_Extensions__item__id._const_tab_at = None
     ___SBASclockModel_ie_Extensions__item__id._const_tab_id = 'id'
     ___SBASclockModel_ie_Extensions__item__criticality = ENUM(name='criticality', mode=MODE_TYPE, tag=(1, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION'), ['criticality']))
     ____SBASclockModel_ie_Extensions__item__criticality_tab = CLASS(name='_tab_PCAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION')))
-    ____SBASclockModel_ie_Extensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____SBASclockModel_ie_Extensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___SBASclockModel_ie_Extensions__item__criticality._const_tab = ____SBASclockModel_ie_Extensions__item__criticality_tab
     ___SBASclockModel_ie_Extensions__item__criticality._const_tab_at = ('..', 'id')
     ___SBASclockModel_ie_Extensions__item__criticality._const_tab_id = 'criticality'
     ___SBASclockModel_ie_Extensions__item__extensionValue = OPEN(name='extensionValue', mode=MODE_TYPE, tag=(2, TAG_CONTEXT_SPEC, TAG_EXPLICIT), typeref=ASN1RefClassField(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION'), ['Extension']))
     ____SBASclockModel_ie_Extensions__item__extensionValue_tab = CLASS(name='_tab_PCAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION')))
-    ____SBASclockModel_ie_Extensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____SBASclockModel_ie_Extensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___SBASclockModel_ie_Extensions__item__extensionValue._const_tab = ____SBASclockModel_ie_Extensions__item__extensionValue_tab
     ___SBASclockModel_ie_Extensions__item__extensionValue._const_tab_at = ('..', 'id')
     ___SBASclockModel_ie_Extensions__item__extensionValue._const_tab_id = 'Extension'
@@ -10104,19 +10104,19 @@ class PCAP_IEs:
     __BDSClockModel_ie_Extensions__item_ = SEQ(name='_item_', mode=MODE_TYPE, typeref=ASN1RefType(('PCAP-Containers', 'ProtocolExtensionField')))
     ___BDSClockModel_ie_Extensions__item__id = INT(name='id', mode=MODE_TYPE, tag=(0, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION'), ['id']))
     ____BDSClockModel_ie_Extensions__item__id_tab = CLASS(name='_tab_PCAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION')))
-    ____BDSClockModel_ie_Extensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____BDSClockModel_ie_Extensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___BDSClockModel_ie_Extensions__item__id._const_tab = ____BDSClockModel_ie_Extensions__item__id_tab
     ___BDSClockModel_ie_Extensions__item__id._const_tab_at = None
     ___BDSClockModel_ie_Extensions__item__id._const_tab_id = 'id'
     ___BDSClockModel_ie_Extensions__item__criticality = ENUM(name='criticality', mode=MODE_TYPE, tag=(1, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION'), ['criticality']))
     ____BDSClockModel_ie_Extensions__item__criticality_tab = CLASS(name='_tab_PCAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION')))
-    ____BDSClockModel_ie_Extensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____BDSClockModel_ie_Extensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___BDSClockModel_ie_Extensions__item__criticality._const_tab = ____BDSClockModel_ie_Extensions__item__criticality_tab
     ___BDSClockModel_ie_Extensions__item__criticality._const_tab_at = ('..', 'id')
     ___BDSClockModel_ie_Extensions__item__criticality._const_tab_id = 'criticality'
     ___BDSClockModel_ie_Extensions__item__extensionValue = OPEN(name='extensionValue', mode=MODE_TYPE, tag=(2, TAG_CONTEXT_SPEC, TAG_EXPLICIT), typeref=ASN1RefClassField(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION'), ['Extension']))
     ____BDSClockModel_ie_Extensions__item__extensionValue_tab = CLASS(name='_tab_PCAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION')))
-    ____BDSClockModel_ie_Extensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____BDSClockModel_ie_Extensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___BDSClockModel_ie_Extensions__item__extensionValue._const_tab = ____BDSClockModel_ie_Extensions__item__extensionValue_tab
     ___BDSClockModel_ie_Extensions__item__extensionValue._const_tab_at = ('..', 'id')
     ___BDSClockModel_ie_Extensions__item__extensionValue._const_tab_id = 'Extension'
@@ -10167,19 +10167,19 @@ class PCAP_IEs:
     __UTCmodelSet1_ie_Extensions__item_ = SEQ(name='_item_', mode=MODE_TYPE, typeref=ASN1RefType(('PCAP-Containers', 'ProtocolExtensionField')))
     ___UTCmodelSet1_ie_Extensions__item__id = INT(name='id', mode=MODE_TYPE, tag=(0, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION'), ['id']))
     ____UTCmodelSet1_ie_Extensions__item__id_tab = CLASS(name='_tab_PCAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION')))
-    ____UTCmodelSet1_ie_Extensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____UTCmodelSet1_ie_Extensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___UTCmodelSet1_ie_Extensions__item__id._const_tab = ____UTCmodelSet1_ie_Extensions__item__id_tab
     ___UTCmodelSet1_ie_Extensions__item__id._const_tab_at = None
     ___UTCmodelSet1_ie_Extensions__item__id._const_tab_id = 'id'
     ___UTCmodelSet1_ie_Extensions__item__criticality = ENUM(name='criticality', mode=MODE_TYPE, tag=(1, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION'), ['criticality']))
     ____UTCmodelSet1_ie_Extensions__item__criticality_tab = CLASS(name='_tab_PCAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION')))
-    ____UTCmodelSet1_ie_Extensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____UTCmodelSet1_ie_Extensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___UTCmodelSet1_ie_Extensions__item__criticality._const_tab = ____UTCmodelSet1_ie_Extensions__item__criticality_tab
     ___UTCmodelSet1_ie_Extensions__item__criticality._const_tab_at = ('..', 'id')
     ___UTCmodelSet1_ie_Extensions__item__criticality._const_tab_id = 'criticality'
     ___UTCmodelSet1_ie_Extensions__item__extensionValue = OPEN(name='extensionValue', mode=MODE_TYPE, tag=(2, TAG_CONTEXT_SPEC, TAG_EXPLICIT), typeref=ASN1RefClassField(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION'), ['Extension']))
     ____UTCmodelSet1_ie_Extensions__item__extensionValue_tab = CLASS(name='_tab_PCAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION')))
-    ____UTCmodelSet1_ie_Extensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____UTCmodelSet1_ie_Extensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___UTCmodelSet1_ie_Extensions__item__extensionValue._const_tab = ____UTCmodelSet1_ie_Extensions__item__extensionValue_tab
     ___UTCmodelSet1_ie_Extensions__item__extensionValue._const_tab_at = ('..', 'id')
     ___UTCmodelSet1_ie_Extensions__item__extensionValue._const_tab_id = 'Extension'
@@ -10222,19 +10222,19 @@ class PCAP_IEs:
     __UTCmodelSet2_ie_Extensions__item_ = SEQ(name='_item_', mode=MODE_TYPE, typeref=ASN1RefType(('PCAP-Containers', 'ProtocolExtensionField')))
     ___UTCmodelSet2_ie_Extensions__item__id = INT(name='id', mode=MODE_TYPE, tag=(0, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION'), ['id']))
     ____UTCmodelSet2_ie_Extensions__item__id_tab = CLASS(name='_tab_PCAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION')))
-    ____UTCmodelSet2_ie_Extensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____UTCmodelSet2_ie_Extensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___UTCmodelSet2_ie_Extensions__item__id._const_tab = ____UTCmodelSet2_ie_Extensions__item__id_tab
     ___UTCmodelSet2_ie_Extensions__item__id._const_tab_at = None
     ___UTCmodelSet2_ie_Extensions__item__id._const_tab_id = 'id'
     ___UTCmodelSet2_ie_Extensions__item__criticality = ENUM(name='criticality', mode=MODE_TYPE, tag=(1, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION'), ['criticality']))
     ____UTCmodelSet2_ie_Extensions__item__criticality_tab = CLASS(name='_tab_PCAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION')))
-    ____UTCmodelSet2_ie_Extensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____UTCmodelSet2_ie_Extensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___UTCmodelSet2_ie_Extensions__item__criticality._const_tab = ____UTCmodelSet2_ie_Extensions__item__criticality_tab
     ___UTCmodelSet2_ie_Extensions__item__criticality._const_tab_at = ('..', 'id')
     ___UTCmodelSet2_ie_Extensions__item__criticality._const_tab_id = 'criticality'
     ___UTCmodelSet2_ie_Extensions__item__extensionValue = OPEN(name='extensionValue', mode=MODE_TYPE, tag=(2, TAG_CONTEXT_SPEC, TAG_EXPLICIT), typeref=ASN1RefClassField(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION'), ['Extension']))
     ____UTCmodelSet2_ie_Extensions__item__extensionValue_tab = CLASS(name='_tab_PCAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION')))
-    ____UTCmodelSet2_ie_Extensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____UTCmodelSet2_ie_Extensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___UTCmodelSet2_ie_Extensions__item__extensionValue._const_tab = ____UTCmodelSet2_ie_Extensions__item__extensionValue_tab
     ___UTCmodelSet2_ie_Extensions__item__extensionValue._const_tab_at = ('..', 'id')
     ___UTCmodelSet2_ie_Extensions__item__extensionValue._const_tab_id = 'Extension'
@@ -10283,19 +10283,19 @@ class PCAP_IEs:
     __UTCmodelSet3_ie_Extensions__item_ = SEQ(name='_item_', mode=MODE_TYPE, typeref=ASN1RefType(('PCAP-Containers', 'ProtocolExtensionField')))
     ___UTCmodelSet3_ie_Extensions__item__id = INT(name='id', mode=MODE_TYPE, tag=(0, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION'), ['id']))
     ____UTCmodelSet3_ie_Extensions__item__id_tab = CLASS(name='_tab_PCAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION')))
-    ____UTCmodelSet3_ie_Extensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____UTCmodelSet3_ie_Extensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___UTCmodelSet3_ie_Extensions__item__id._const_tab = ____UTCmodelSet3_ie_Extensions__item__id_tab
     ___UTCmodelSet3_ie_Extensions__item__id._const_tab_at = None
     ___UTCmodelSet3_ie_Extensions__item__id._const_tab_id = 'id'
     ___UTCmodelSet3_ie_Extensions__item__criticality = ENUM(name='criticality', mode=MODE_TYPE, tag=(1, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION'), ['criticality']))
     ____UTCmodelSet3_ie_Extensions__item__criticality_tab = CLASS(name='_tab_PCAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION')))
-    ____UTCmodelSet3_ie_Extensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____UTCmodelSet3_ie_Extensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___UTCmodelSet3_ie_Extensions__item__criticality._const_tab = ____UTCmodelSet3_ie_Extensions__item__criticality_tab
     ___UTCmodelSet3_ie_Extensions__item__criticality._const_tab_at = ('..', 'id')
     ___UTCmodelSet3_ie_Extensions__item__criticality._const_tab_id = 'criticality'
     ___UTCmodelSet3_ie_Extensions__item__extensionValue = OPEN(name='extensionValue', mode=MODE_TYPE, tag=(2, TAG_CONTEXT_SPEC, TAG_EXPLICIT), typeref=ASN1RefClassField(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION'), ['Extension']))
     ____UTCmodelSet3_ie_Extensions__item__extensionValue_tab = CLASS(name='_tab_PCAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION')))
-    ____UTCmodelSet3_ie_Extensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____UTCmodelSet3_ie_Extensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___UTCmodelSet3_ie_Extensions__item__extensionValue._const_tab = ____UTCmodelSet3_ie_Extensions__item__extensionValue_tab
     ___UTCmodelSet3_ie_Extensions__item__extensionValue._const_tab_at = ('..', 'id')
     ___UTCmodelSet3_ie_Extensions__item__extensionValue._const_tab_id = 'Extension'
@@ -10347,19 +10347,19 @@ class PCAP_IEs:
     __UTCmodelSet4_ie_Extensions__item_ = SEQ(name='_item_', mode=MODE_TYPE, typeref=ASN1RefType(('PCAP-Containers', 'ProtocolExtensionField')))
     ___UTCmodelSet4_ie_Extensions__item__id = INT(name='id', mode=MODE_TYPE, tag=(0, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION'), ['id']))
     ____UTCmodelSet4_ie_Extensions__item__id_tab = CLASS(name='_tab_PCAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION')))
-    ____UTCmodelSet4_ie_Extensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____UTCmodelSet4_ie_Extensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___UTCmodelSet4_ie_Extensions__item__id._const_tab = ____UTCmodelSet4_ie_Extensions__item__id_tab
     ___UTCmodelSet4_ie_Extensions__item__id._const_tab_at = None
     ___UTCmodelSet4_ie_Extensions__item__id._const_tab_id = 'id'
     ___UTCmodelSet4_ie_Extensions__item__criticality = ENUM(name='criticality', mode=MODE_TYPE, tag=(1, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION'), ['criticality']))
     ____UTCmodelSet4_ie_Extensions__item__criticality_tab = CLASS(name='_tab_PCAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION')))
-    ____UTCmodelSet4_ie_Extensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____UTCmodelSet4_ie_Extensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___UTCmodelSet4_ie_Extensions__item__criticality._const_tab = ____UTCmodelSet4_ie_Extensions__item__criticality_tab
     ___UTCmodelSet4_ie_Extensions__item__criticality._const_tab_at = ('..', 'id')
     ___UTCmodelSet4_ie_Extensions__item__criticality._const_tab_id = 'criticality'
     ___UTCmodelSet4_ie_Extensions__item__extensionValue = OPEN(name='extensionValue', mode=MODE_TYPE, tag=(2, TAG_CONTEXT_SPEC, TAG_EXPLICIT), typeref=ASN1RefClassField(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION'), ['Extension']))
     ____UTCmodelSet4_ie_Extensions__item__extensionValue_tab = CLASS(name='_tab_PCAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION')))
-    ____UTCmodelSet4_ie_Extensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____UTCmodelSet4_ie_Extensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___UTCmodelSet4_ie_Extensions__item__extensionValue._const_tab = ____UTCmodelSet4_ie_Extensions__item__extensionValue_tab
     ___UTCmodelSet4_ie_Extensions__item__extensionValue._const_tab_at = ('..', 'id')
     ___UTCmodelSet4_ie_Extensions__item__extensionValue._const_tab_id = 'Extension'
@@ -10399,19 +10399,19 @@ class PCAP_IEs:
     __UTRAN_GANSSReferenceTimeDL_ie_Extensions__item_ = SEQ(name='_item_', mode=MODE_TYPE, typeref=ASN1RefType(('PCAP-Containers', 'ProtocolExtensionField')))
     ___UTRAN_GANSSReferenceTimeDL_ie_Extensions__item__id = INT(name='id', mode=MODE_TYPE, tag=(0, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION'), ['id']))
     ____UTRAN_GANSSReferenceTimeDL_ie_Extensions__item__id_tab = CLASS(name='_tab_PCAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION')))
-    ____UTRAN_GANSSReferenceTimeDL_ie_Extensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____UTRAN_GANSSReferenceTimeDL_ie_Extensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___UTRAN_GANSSReferenceTimeDL_ie_Extensions__item__id._const_tab = ____UTRAN_GANSSReferenceTimeDL_ie_Extensions__item__id_tab
     ___UTRAN_GANSSReferenceTimeDL_ie_Extensions__item__id._const_tab_at = None
     ___UTRAN_GANSSReferenceTimeDL_ie_Extensions__item__id._const_tab_id = 'id'
     ___UTRAN_GANSSReferenceTimeDL_ie_Extensions__item__criticality = ENUM(name='criticality', mode=MODE_TYPE, tag=(1, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION'), ['criticality']))
     ____UTRAN_GANSSReferenceTimeDL_ie_Extensions__item__criticality_tab = CLASS(name='_tab_PCAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION')))
-    ____UTRAN_GANSSReferenceTimeDL_ie_Extensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____UTRAN_GANSSReferenceTimeDL_ie_Extensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___UTRAN_GANSSReferenceTimeDL_ie_Extensions__item__criticality._const_tab = ____UTRAN_GANSSReferenceTimeDL_ie_Extensions__item__criticality_tab
     ___UTRAN_GANSSReferenceTimeDL_ie_Extensions__item__criticality._const_tab_at = ('..', 'id')
     ___UTRAN_GANSSReferenceTimeDL_ie_Extensions__item__criticality._const_tab_id = 'criticality'
     ___UTRAN_GANSSReferenceTimeDL_ie_Extensions__item__extensionValue = OPEN(name='extensionValue', mode=MODE_TYPE, tag=(2, TAG_CONTEXT_SPEC, TAG_EXPLICIT), typeref=ASN1RefClassField(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION'), ['Extension']))
     ____UTRAN_GANSSReferenceTimeDL_ie_Extensions__item__extensionValue_tab = CLASS(name='_tab_PCAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION')))
-    ____UTRAN_GANSSReferenceTimeDL_ie_Extensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____UTRAN_GANSSReferenceTimeDL_ie_Extensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___UTRAN_GANSSReferenceTimeDL_ie_Extensions__item__extensionValue._const_tab = ____UTRAN_GANSSReferenceTimeDL_ie_Extensions__item__extensionValue_tab
     ___UTRAN_GANSSReferenceTimeDL_ie_Extensions__item__extensionValue._const_tab_at = ('..', 'id')
     ___UTRAN_GANSSReferenceTimeDL_ie_Extensions__item__extensionValue._const_tab_id = 'Extension'
@@ -10449,19 +10449,19 @@ class PCAP_IEs:
     __UTRAN_GANSSReferenceTimeUL_ie_Extensions__item_ = SEQ(name='_item_', mode=MODE_TYPE, typeref=ASN1RefType(('PCAP-Containers', 'ProtocolExtensionField')))
     ___UTRAN_GANSSReferenceTimeUL_ie_Extensions__item__id = INT(name='id', mode=MODE_TYPE, tag=(0, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION'), ['id']))
     ____UTRAN_GANSSReferenceTimeUL_ie_Extensions__item__id_tab = CLASS(name='_tab_PCAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION')))
-    ____UTRAN_GANSSReferenceTimeUL_ie_Extensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____UTRAN_GANSSReferenceTimeUL_ie_Extensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___UTRAN_GANSSReferenceTimeUL_ie_Extensions__item__id._const_tab = ____UTRAN_GANSSReferenceTimeUL_ie_Extensions__item__id_tab
     ___UTRAN_GANSSReferenceTimeUL_ie_Extensions__item__id._const_tab_at = None
     ___UTRAN_GANSSReferenceTimeUL_ie_Extensions__item__id._const_tab_id = 'id'
     ___UTRAN_GANSSReferenceTimeUL_ie_Extensions__item__criticality = ENUM(name='criticality', mode=MODE_TYPE, tag=(1, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION'), ['criticality']))
     ____UTRAN_GANSSReferenceTimeUL_ie_Extensions__item__criticality_tab = CLASS(name='_tab_PCAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION')))
-    ____UTRAN_GANSSReferenceTimeUL_ie_Extensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____UTRAN_GANSSReferenceTimeUL_ie_Extensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___UTRAN_GANSSReferenceTimeUL_ie_Extensions__item__criticality._const_tab = ____UTRAN_GANSSReferenceTimeUL_ie_Extensions__item__criticality_tab
     ___UTRAN_GANSSReferenceTimeUL_ie_Extensions__item__criticality._const_tab_at = ('..', 'id')
     ___UTRAN_GANSSReferenceTimeUL_ie_Extensions__item__criticality._const_tab_id = 'criticality'
     ___UTRAN_GANSSReferenceTimeUL_ie_Extensions__item__extensionValue = OPEN(name='extensionValue', mode=MODE_TYPE, tag=(2, TAG_CONTEXT_SPEC, TAG_EXPLICIT), typeref=ASN1RefClassField(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION'), ['Extension']))
     ____UTRAN_GANSSReferenceTimeUL_ie_Extensions__item__extensionValue_tab = CLASS(name='_tab_PCAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION')))
-    ____UTRAN_GANSSReferenceTimeUL_ie_Extensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____UTRAN_GANSSReferenceTimeUL_ie_Extensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___UTRAN_GANSSReferenceTimeUL_ie_Extensions__item__extensionValue._const_tab = ____UTRAN_GANSSReferenceTimeUL_ie_Extensions__item__extensionValue_tab
     ___UTRAN_GANSSReferenceTimeUL_ie_Extensions__item__extensionValue._const_tab_at = ('..', 'id')
     ___UTRAN_GANSSReferenceTimeUL_ie_Extensions__item__extensionValue._const_tab_id = 'Extension'
@@ -10499,7 +10499,7 @@ class PCAP_IEs:
     ___GPS_AlmanacAndSatelliteHealth_iE_Extensions__item__id = INT(name='id', mode=MODE_TYPE, tag=(0, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION'), ['id']))
     ____GPS_AlmanacAndSatelliteHealth_iE_Extensions__item__id_tab = CLASS(name='_tab_PCAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION')))
     _____GPS_AlmanacAndSatelliteHealth_iE_Extensions__item__id_tab_val_Extension_0 = BOOL(name='Extension', mode=MODE_TYPE, typeref=ASN1RefType(('PCAP-IEs', 'CompleteAlmanacProvided')))
-    ____GPS_AlmanacAndSatelliteHealth_iE_Extensions__item__id_tab._val = ASN1Set(rv=[dict([('id', 120), ('criticality', 'ignore'), ('Extension', _____GPS_AlmanacAndSatelliteHealth_iE_Extensions__item__id_tab_val_Extension_0), ('presence', 'optional')])], rr=[], ev=None, er=[])
+    ____GPS_AlmanacAndSatelliteHealth_iE_Extensions__item__id_tab._val = ASN1Set(rv=[dict([('id', 120), ('criticality', 'ignore'), ('Extension', _____GPS_AlmanacAndSatelliteHealth_iE_Extensions__item__id_tab_val_Extension_0), ('presence', 'optional')])], rr=[], ev=[], er=[])
     ___GPS_AlmanacAndSatelliteHealth_iE_Extensions__item__id._const_tab = ____GPS_AlmanacAndSatelliteHealth_iE_Extensions__item__id_tab
     ___GPS_AlmanacAndSatelliteHealth_iE_Extensions__item__id._const_tab_at = None
     ___GPS_AlmanacAndSatelliteHealth_iE_Extensions__item__id._const_tab_id = 'id'
@@ -10573,19 +10573,19 @@ class PCAP_IEs:
     __AlmanacSatInfo_iE_Extensions__item_ = SEQ(name='_item_', mode=MODE_TYPE, typeref=ASN1RefType(('PCAP-Containers', 'ProtocolExtensionField')))
     ___AlmanacSatInfo_iE_Extensions__item__id = INT(name='id', mode=MODE_TYPE, tag=(0, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION'), ['id']))
     ____AlmanacSatInfo_iE_Extensions__item__id_tab = CLASS(name='_tab_PCAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION')))
-    ____AlmanacSatInfo_iE_Extensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____AlmanacSatInfo_iE_Extensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___AlmanacSatInfo_iE_Extensions__item__id._const_tab = ____AlmanacSatInfo_iE_Extensions__item__id_tab
     ___AlmanacSatInfo_iE_Extensions__item__id._const_tab_at = None
     ___AlmanacSatInfo_iE_Extensions__item__id._const_tab_id = 'id'
     ___AlmanacSatInfo_iE_Extensions__item__criticality = ENUM(name='criticality', mode=MODE_TYPE, tag=(1, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION'), ['criticality']))
     ____AlmanacSatInfo_iE_Extensions__item__criticality_tab = CLASS(name='_tab_PCAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION')))
-    ____AlmanacSatInfo_iE_Extensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____AlmanacSatInfo_iE_Extensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___AlmanacSatInfo_iE_Extensions__item__criticality._const_tab = ____AlmanacSatInfo_iE_Extensions__item__criticality_tab
     ___AlmanacSatInfo_iE_Extensions__item__criticality._const_tab_at = ('..', 'id')
     ___AlmanacSatInfo_iE_Extensions__item__criticality._const_tab_id = 'criticality'
     ___AlmanacSatInfo_iE_Extensions__item__extensionValue = OPEN(name='extensionValue', mode=MODE_TYPE, tag=(2, TAG_CONTEXT_SPEC, TAG_EXPLICIT), typeref=ASN1RefClassField(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION'), ['Extension']))
     ____AlmanacSatInfo_iE_Extensions__item__extensionValue_tab = CLASS(name='_tab_PCAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION')))
-    ____AlmanacSatInfo_iE_Extensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____AlmanacSatInfo_iE_Extensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___AlmanacSatInfo_iE_Extensions__item__extensionValue._const_tab = ____AlmanacSatInfo_iE_Extensions__item__extensionValue_tab
     ___AlmanacSatInfo_iE_Extensions__item__extensionValue._const_tab_at = ('..', 'id')
     ___AlmanacSatInfo_iE_Extensions__item__extensionValue._const_tab_id = 'Extension'
@@ -10682,19 +10682,19 @@ class PCAP_IEs:
     __GPS_ClockAndEphemerisParameters_iE_Extensions__item_ = SEQ(name='_item_', mode=MODE_TYPE, typeref=ASN1RefType(('PCAP-Containers', 'ProtocolExtensionField')))
     ___GPS_ClockAndEphemerisParameters_iE_Extensions__item__id = INT(name='id', mode=MODE_TYPE, tag=(0, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION'), ['id']))
     ____GPS_ClockAndEphemerisParameters_iE_Extensions__item__id_tab = CLASS(name='_tab_PCAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION')))
-    ____GPS_ClockAndEphemerisParameters_iE_Extensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____GPS_ClockAndEphemerisParameters_iE_Extensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___GPS_ClockAndEphemerisParameters_iE_Extensions__item__id._const_tab = ____GPS_ClockAndEphemerisParameters_iE_Extensions__item__id_tab
     ___GPS_ClockAndEphemerisParameters_iE_Extensions__item__id._const_tab_at = None
     ___GPS_ClockAndEphemerisParameters_iE_Extensions__item__id._const_tab_id = 'id'
     ___GPS_ClockAndEphemerisParameters_iE_Extensions__item__criticality = ENUM(name='criticality', mode=MODE_TYPE, tag=(1, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION'), ['criticality']))
     ____GPS_ClockAndEphemerisParameters_iE_Extensions__item__criticality_tab = CLASS(name='_tab_PCAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION')))
-    ____GPS_ClockAndEphemerisParameters_iE_Extensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____GPS_ClockAndEphemerisParameters_iE_Extensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___GPS_ClockAndEphemerisParameters_iE_Extensions__item__criticality._const_tab = ____GPS_ClockAndEphemerisParameters_iE_Extensions__item__criticality_tab
     ___GPS_ClockAndEphemerisParameters_iE_Extensions__item__criticality._const_tab_at = ('..', 'id')
     ___GPS_ClockAndEphemerisParameters_iE_Extensions__item__criticality._const_tab_id = 'criticality'
     ___GPS_ClockAndEphemerisParameters_iE_Extensions__item__extensionValue = OPEN(name='extensionValue', mode=MODE_TYPE, tag=(2, TAG_CONTEXT_SPEC, TAG_EXPLICIT), typeref=ASN1RefClassField(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION'), ['Extension']))
     ____GPS_ClockAndEphemerisParameters_iE_Extensions__item__extensionValue_tab = CLASS(name='_tab_PCAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION')))
-    ____GPS_ClockAndEphemerisParameters_iE_Extensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____GPS_ClockAndEphemerisParameters_iE_Extensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___GPS_ClockAndEphemerisParameters_iE_Extensions__item__extensionValue._const_tab = ____GPS_ClockAndEphemerisParameters_iE_Extensions__item__extensionValue_tab
     ___GPS_ClockAndEphemerisParameters_iE_Extensions__item__extensionValue._const_tab_at = ('..', 'id')
     ___GPS_ClockAndEphemerisParameters_iE_Extensions__item__extensionValue._const_tab_id = 'Extension'
@@ -10784,19 +10784,19 @@ class PCAP_IEs:
     __GPS_Ionospheric_Model_iE_Extensions__item_ = SEQ(name='_item_', mode=MODE_TYPE, typeref=ASN1RefType(('PCAP-Containers', 'ProtocolExtensionField')))
     ___GPS_Ionospheric_Model_iE_Extensions__item__id = INT(name='id', mode=MODE_TYPE, tag=(0, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION'), ['id']))
     ____GPS_Ionospheric_Model_iE_Extensions__item__id_tab = CLASS(name='_tab_PCAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION')))
-    ____GPS_Ionospheric_Model_iE_Extensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____GPS_Ionospheric_Model_iE_Extensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___GPS_Ionospheric_Model_iE_Extensions__item__id._const_tab = ____GPS_Ionospheric_Model_iE_Extensions__item__id_tab
     ___GPS_Ionospheric_Model_iE_Extensions__item__id._const_tab_at = None
     ___GPS_Ionospheric_Model_iE_Extensions__item__id._const_tab_id = 'id'
     ___GPS_Ionospheric_Model_iE_Extensions__item__criticality = ENUM(name='criticality', mode=MODE_TYPE, tag=(1, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION'), ['criticality']))
     ____GPS_Ionospheric_Model_iE_Extensions__item__criticality_tab = CLASS(name='_tab_PCAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION')))
-    ____GPS_Ionospheric_Model_iE_Extensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____GPS_Ionospheric_Model_iE_Extensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___GPS_Ionospheric_Model_iE_Extensions__item__criticality._const_tab = ____GPS_Ionospheric_Model_iE_Extensions__item__criticality_tab
     ___GPS_Ionospheric_Model_iE_Extensions__item__criticality._const_tab_at = ('..', 'id')
     ___GPS_Ionospheric_Model_iE_Extensions__item__criticality._const_tab_id = 'criticality'
     ___GPS_Ionospheric_Model_iE_Extensions__item__extensionValue = OPEN(name='extensionValue', mode=MODE_TYPE, tag=(2, TAG_CONTEXT_SPEC, TAG_EXPLICIT), typeref=ASN1RefClassField(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION'), ['Extension']))
     ____GPS_Ionospheric_Model_iE_Extensions__item__extensionValue_tab = CLASS(name='_tab_PCAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION')))
-    ____GPS_Ionospheric_Model_iE_Extensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____GPS_Ionospheric_Model_iE_Extensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___GPS_Ionospheric_Model_iE_Extensions__item__extensionValue._const_tab = ____GPS_Ionospheric_Model_iE_Extensions__item__extensionValue_tab
     ___GPS_Ionospheric_Model_iE_Extensions__item__extensionValue._const_tab_at = ('..', 'id')
     ___GPS_Ionospheric_Model_iE_Extensions__item__extensionValue._const_tab_id = 'Extension'
@@ -10842,7 +10842,7 @@ class PCAP_IEs:
     ____GPS_MeasuredResults_iE_Extensions__item__id_tab = CLASS(name='_tab_PCAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION')))
     _____GPS_MeasuredResults_iE_Extensions__item__id_tab_val_Extension_0 = SEQ(name='Extension', mode=MODE_TYPE, typeref=ASN1RefType(('PCAP-IEs', 'UTRAN-GPSReferenceTimeResult')))
     _____GPS_MeasuredResults_iE_Extensions__item__id_tab_val_Extension_1 = SEQ(name='Extension', mode=MODE_TYPE, typeref=ASN1RefType(('PCAP-IEs', 'GPSReferenceTimeUncertainty')))
-    ____GPS_MeasuredResults_iE_Extensions__item__id_tab._val = ASN1Set(rv=[dict([('id', 47), ('criticality', 'ignore'), ('Extension', _____GPS_MeasuredResults_iE_Extensions__item__id_tab_val_Extension_0), ('presence', 'optional')]), dict([('id', 85), ('criticality', 'ignore'), ('Extension', _____GPS_MeasuredResults_iE_Extensions__item__id_tab_val_Extension_1), ('presence', 'optional')])], rr=[], ev=None, er=[])
+    ____GPS_MeasuredResults_iE_Extensions__item__id_tab._val = ASN1Set(rv=[dict([('id', 47), ('criticality', 'ignore'), ('Extension', _____GPS_MeasuredResults_iE_Extensions__item__id_tab_val_Extension_0), ('presence', 'optional')]), dict([('id', 85), ('criticality', 'ignore'), ('Extension', _____GPS_MeasuredResults_iE_Extensions__item__id_tab_val_Extension_1), ('presence', 'optional')])], rr=[], ev=[], er=[])
     ___GPS_MeasuredResults_iE_Extensions__item__id._const_tab = ____GPS_MeasuredResults_iE_Extensions__item__id_tab
     ___GPS_MeasuredResults_iE_Extensions__item__id._const_tab_at = None
     ___GPS_MeasuredResults_iE_Extensions__item__id._const_tab_id = 'id'
@@ -10900,19 +10900,19 @@ class PCAP_IEs:
     __GPS_MeasurementParam_iE_Extensions__item_ = SEQ(name='_item_', mode=MODE_TYPE, typeref=ASN1RefType(('PCAP-Containers', 'ProtocolExtensionField')))
     ___GPS_MeasurementParam_iE_Extensions__item__id = INT(name='id', mode=MODE_TYPE, tag=(0, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION'), ['id']))
     ____GPS_MeasurementParam_iE_Extensions__item__id_tab = CLASS(name='_tab_PCAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION')))
-    ____GPS_MeasurementParam_iE_Extensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____GPS_MeasurementParam_iE_Extensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___GPS_MeasurementParam_iE_Extensions__item__id._const_tab = ____GPS_MeasurementParam_iE_Extensions__item__id_tab
     ___GPS_MeasurementParam_iE_Extensions__item__id._const_tab_at = None
     ___GPS_MeasurementParam_iE_Extensions__item__id._const_tab_id = 'id'
     ___GPS_MeasurementParam_iE_Extensions__item__criticality = ENUM(name='criticality', mode=MODE_TYPE, tag=(1, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION'), ['criticality']))
     ____GPS_MeasurementParam_iE_Extensions__item__criticality_tab = CLASS(name='_tab_PCAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION')))
-    ____GPS_MeasurementParam_iE_Extensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____GPS_MeasurementParam_iE_Extensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___GPS_MeasurementParam_iE_Extensions__item__criticality._const_tab = ____GPS_MeasurementParam_iE_Extensions__item__criticality_tab
     ___GPS_MeasurementParam_iE_Extensions__item__criticality._const_tab_at = ('..', 'id')
     ___GPS_MeasurementParam_iE_Extensions__item__criticality._const_tab_id = 'criticality'
     ___GPS_MeasurementParam_iE_Extensions__item__extensionValue = OPEN(name='extensionValue', mode=MODE_TYPE, tag=(2, TAG_CONTEXT_SPEC, TAG_EXPLICIT), typeref=ASN1RefClassField(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION'), ['Extension']))
     ____GPS_MeasurementParam_iE_Extensions__item__extensionValue_tab = CLASS(name='_tab_PCAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION')))
-    ____GPS_MeasurementParam_iE_Extensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____GPS_MeasurementParam_iE_Extensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___GPS_MeasurementParam_iE_Extensions__item__extensionValue._const_tab = ____GPS_MeasurementParam_iE_Extensions__item__extensionValue_tab
     ___GPS_MeasurementParam_iE_Extensions__item__extensionValue._const_tab_at = ('..', 'id')
     ___GPS_MeasurementParam_iE_Extensions__item__extensionValue._const_tab_id = 'Extension'
@@ -10961,19 +10961,19 @@ class PCAP_IEs:
     __NavigationModelSatInfo_iE_Extensions__item_ = SEQ(name='_item_', mode=MODE_TYPE, typeref=ASN1RefType(('PCAP-Containers', 'ProtocolExtensionField')))
     ___NavigationModelSatInfo_iE_Extensions__item__id = INT(name='id', mode=MODE_TYPE, tag=(0, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION'), ['id']))
     ____NavigationModelSatInfo_iE_Extensions__item__id_tab = CLASS(name='_tab_PCAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION')))
-    ____NavigationModelSatInfo_iE_Extensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____NavigationModelSatInfo_iE_Extensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___NavigationModelSatInfo_iE_Extensions__item__id._const_tab = ____NavigationModelSatInfo_iE_Extensions__item__id_tab
     ___NavigationModelSatInfo_iE_Extensions__item__id._const_tab_at = None
     ___NavigationModelSatInfo_iE_Extensions__item__id._const_tab_id = 'id'
     ___NavigationModelSatInfo_iE_Extensions__item__criticality = ENUM(name='criticality', mode=MODE_TYPE, tag=(1, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION'), ['criticality']))
     ____NavigationModelSatInfo_iE_Extensions__item__criticality_tab = CLASS(name='_tab_PCAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION')))
-    ____NavigationModelSatInfo_iE_Extensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____NavigationModelSatInfo_iE_Extensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___NavigationModelSatInfo_iE_Extensions__item__criticality._const_tab = ____NavigationModelSatInfo_iE_Extensions__item__criticality_tab
     ___NavigationModelSatInfo_iE_Extensions__item__criticality._const_tab_at = ('..', 'id')
     ___NavigationModelSatInfo_iE_Extensions__item__criticality._const_tab_id = 'criticality'
     ___NavigationModelSatInfo_iE_Extensions__item__extensionValue = OPEN(name='extensionValue', mode=MODE_TYPE, tag=(2, TAG_CONTEXT_SPEC, TAG_EXPLICIT), typeref=ASN1RefClassField(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION'), ['Extension']))
     ____NavigationModelSatInfo_iE_Extensions__item__extensionValue_tab = CLASS(name='_tab_PCAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION')))
-    ____NavigationModelSatInfo_iE_Extensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____NavigationModelSatInfo_iE_Extensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___NavigationModelSatInfo_iE_Extensions__item__extensionValue._const_tab = ____NavigationModelSatInfo_iE_Extensions__item__extensionValue_tab
     ___NavigationModelSatInfo_iE_Extensions__item__extensionValue._const_tab_at = ('..', 'id')
     ___NavigationModelSatInfo_iE_Extensions__item__extensionValue._const_tab_id = 'Extension'
@@ -11029,19 +11029,19 @@ class PCAP_IEs:
     __GPS_ReferenceLocation_iE_Extensions__item_ = SEQ(name='_item_', mode=MODE_TYPE, typeref=ASN1RefType(('PCAP-Containers', 'ProtocolExtensionField')))
     ___GPS_ReferenceLocation_iE_Extensions__item__id = INT(name='id', mode=MODE_TYPE, tag=(0, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION'), ['id']))
     ____GPS_ReferenceLocation_iE_Extensions__item__id_tab = CLASS(name='_tab_PCAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION')))
-    ____GPS_ReferenceLocation_iE_Extensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____GPS_ReferenceLocation_iE_Extensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___GPS_ReferenceLocation_iE_Extensions__item__id._const_tab = ____GPS_ReferenceLocation_iE_Extensions__item__id_tab
     ___GPS_ReferenceLocation_iE_Extensions__item__id._const_tab_at = None
     ___GPS_ReferenceLocation_iE_Extensions__item__id._const_tab_id = 'id'
     ___GPS_ReferenceLocation_iE_Extensions__item__criticality = ENUM(name='criticality', mode=MODE_TYPE, tag=(1, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION'), ['criticality']))
     ____GPS_ReferenceLocation_iE_Extensions__item__criticality_tab = CLASS(name='_tab_PCAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION')))
-    ____GPS_ReferenceLocation_iE_Extensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____GPS_ReferenceLocation_iE_Extensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___GPS_ReferenceLocation_iE_Extensions__item__criticality._const_tab = ____GPS_ReferenceLocation_iE_Extensions__item__criticality_tab
     ___GPS_ReferenceLocation_iE_Extensions__item__criticality._const_tab_at = ('..', 'id')
     ___GPS_ReferenceLocation_iE_Extensions__item__criticality._const_tab_id = 'criticality'
     ___GPS_ReferenceLocation_iE_Extensions__item__extensionValue = OPEN(name='extensionValue', mode=MODE_TYPE, tag=(2, TAG_CONTEXT_SPEC, TAG_EXPLICIT), typeref=ASN1RefClassField(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION'), ['Extension']))
     ____GPS_ReferenceLocation_iE_Extensions__item__extensionValue_tab = CLASS(name='_tab_PCAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION')))
-    ____GPS_ReferenceLocation_iE_Extensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____GPS_ReferenceLocation_iE_Extensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___GPS_ReferenceLocation_iE_Extensions__item__extensionValue._const_tab = ____GPS_ReferenceLocation_iE_Extensions__item__extensionValue_tab
     ___GPS_ReferenceLocation_iE_Extensions__item__extensionValue._const_tab_at = ('..', 'id')
     ___GPS_ReferenceLocation_iE_Extensions__item__extensionValue._const_tab_id = 'Extension'
@@ -11079,7 +11079,7 @@ class PCAP_IEs:
     _____GPS_ReferenceTime_iE_Extensions__item__id_tab_val_Extension_2 = ENUM(name='Extension', mode=MODE_TYPE, typeref=ASN1RefType(('PCAP-IEs', 'UTRAN-GPS-DriftRate')))
     _____GPS_ReferenceTime_iE_Extensions__item__id_tab_val_Extension_3 = SEQ(name='Extension', mode=MODE_TYPE, typeref=ASN1RefType(('PCAP-IEs', 'GPSReferenceTimeUncertainty')))
     _____GPS_ReferenceTime_iE_Extensions__item__id_tab_val_Extension_4 = INT(name='Extension', mode=MODE_TYPE, typeref=ASN1RefType(('PCAP-IEs', 'GPS-Week-Cycle')))
-    ____GPS_ReferenceTime_iE_Extensions__item__id_tab._val = ASN1Set(rv=[dict([('id', 46), ('criticality', 'ignore'), ('Extension', _____GPS_ReferenceTime_iE_Extensions__item__id_tab_val_Extension_0), ('presence', 'optional')]), dict([('id', 3), ('criticality', 'ignore'), ('Extension', _____GPS_ReferenceTime_iE_Extensions__item__id_tab_val_Extension_1), ('presence', 'optional')]), dict([('id', 48), ('criticality', 'ignore'), ('Extension', _____GPS_ReferenceTime_iE_Extensions__item__id_tab_val_Extension_2), ('presence', 'optional')]), dict([('id', 85), ('criticality', 'ignore'), ('Extension', _____GPS_ReferenceTime_iE_Extensions__item__id_tab_val_Extension_3), ('presence', 'optional')]), dict([('id', 121), ('criticality', 'ignore'), ('Extension', _____GPS_ReferenceTime_iE_Extensions__item__id_tab_val_Extension_4), ('presence', 'optional')])], rr=[], ev=None, er=[])
+    ____GPS_ReferenceTime_iE_Extensions__item__id_tab._val = ASN1Set(rv=[dict([('id', 46), ('criticality', 'ignore'), ('Extension', _____GPS_ReferenceTime_iE_Extensions__item__id_tab_val_Extension_0), ('presence', 'optional')]), dict([('id', 3), ('criticality', 'ignore'), ('Extension', _____GPS_ReferenceTime_iE_Extensions__item__id_tab_val_Extension_1), ('presence', 'optional')]), dict([('id', 48), ('criticality', 'ignore'), ('Extension', _____GPS_ReferenceTime_iE_Extensions__item__id_tab_val_Extension_2), ('presence', 'optional')]), dict([('id', 85), ('criticality', 'ignore'), ('Extension', _____GPS_ReferenceTime_iE_Extensions__item__id_tab_val_Extension_3), ('presence', 'optional')]), dict([('id', 121), ('criticality', 'ignore'), ('Extension', _____GPS_ReferenceTime_iE_Extensions__item__id_tab_val_Extension_4), ('presence', 'optional')])], rr=[], ev=[], er=[])
     ___GPS_ReferenceTime_iE_Extensions__item__id._const_tab = ____GPS_ReferenceTime_iE_Extensions__item__id_tab
     ___GPS_ReferenceTime_iE_Extensions__item__id._const_tab_at = None
     ___GPS_ReferenceTime_iE_Extensions__item__id._const_tab_id = 'id'
@@ -11140,19 +11140,19 @@ class PCAP_IEs:
     __GPS_TOW_Assist_iE_Extensions__item_ = SEQ(name='_item_', mode=MODE_TYPE, typeref=ASN1RefType(('PCAP-Containers', 'ProtocolExtensionField')))
     ___GPS_TOW_Assist_iE_Extensions__item__id = INT(name='id', mode=MODE_TYPE, tag=(0, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION'), ['id']))
     ____GPS_TOW_Assist_iE_Extensions__item__id_tab = CLASS(name='_tab_PCAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION')))
-    ____GPS_TOW_Assist_iE_Extensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____GPS_TOW_Assist_iE_Extensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___GPS_TOW_Assist_iE_Extensions__item__id._const_tab = ____GPS_TOW_Assist_iE_Extensions__item__id_tab
     ___GPS_TOW_Assist_iE_Extensions__item__id._const_tab_at = None
     ___GPS_TOW_Assist_iE_Extensions__item__id._const_tab_id = 'id'
     ___GPS_TOW_Assist_iE_Extensions__item__criticality = ENUM(name='criticality', mode=MODE_TYPE, tag=(1, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION'), ['criticality']))
     ____GPS_TOW_Assist_iE_Extensions__item__criticality_tab = CLASS(name='_tab_PCAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION')))
-    ____GPS_TOW_Assist_iE_Extensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____GPS_TOW_Assist_iE_Extensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___GPS_TOW_Assist_iE_Extensions__item__criticality._const_tab = ____GPS_TOW_Assist_iE_Extensions__item__criticality_tab
     ___GPS_TOW_Assist_iE_Extensions__item__criticality._const_tab_at = ('..', 'id')
     ___GPS_TOW_Assist_iE_Extensions__item__criticality._const_tab_id = 'criticality'
     ___GPS_TOW_Assist_iE_Extensions__item__extensionValue = OPEN(name='extensionValue', mode=MODE_TYPE, tag=(2, TAG_CONTEXT_SPEC, TAG_EXPLICIT), typeref=ASN1RefClassField(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION'), ['Extension']))
     ____GPS_TOW_Assist_iE_Extensions__item__extensionValue_tab = CLASS(name='_tab_PCAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION')))
-    ____GPS_TOW_Assist_iE_Extensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____GPS_TOW_Assist_iE_Extensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___GPS_TOW_Assist_iE_Extensions__item__extensionValue._const_tab = ____GPS_TOW_Assist_iE_Extensions__item__extensionValue_tab
     ___GPS_TOW_Assist_iE_Extensions__item__extensionValue._const_tab_at = ('..', 'id')
     ___GPS_TOW_Assist_iE_Extensions__item__extensionValue._const_tab_id = 'Extension'
@@ -11191,19 +11191,19 @@ class PCAP_IEs:
     __GPSReferenceTimeUncertainty_iE_Extensions__item_ = SEQ(name='_item_', mode=MODE_TYPE, typeref=ASN1RefType(('PCAP-Containers', 'ProtocolExtensionField')))
     ___GPSReferenceTimeUncertainty_iE_Extensions__item__id = INT(name='id', mode=MODE_TYPE, tag=(0, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION'), ['id']))
     ____GPSReferenceTimeUncertainty_iE_Extensions__item__id_tab = CLASS(name='_tab_PCAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION')))
-    ____GPSReferenceTimeUncertainty_iE_Extensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____GPSReferenceTimeUncertainty_iE_Extensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___GPSReferenceTimeUncertainty_iE_Extensions__item__id._const_tab = ____GPSReferenceTimeUncertainty_iE_Extensions__item__id_tab
     ___GPSReferenceTimeUncertainty_iE_Extensions__item__id._const_tab_at = None
     ___GPSReferenceTimeUncertainty_iE_Extensions__item__id._const_tab_id = 'id'
     ___GPSReferenceTimeUncertainty_iE_Extensions__item__criticality = ENUM(name='criticality', mode=MODE_TYPE, tag=(1, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION'), ['criticality']))
     ____GPSReferenceTimeUncertainty_iE_Extensions__item__criticality_tab = CLASS(name='_tab_PCAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION')))
-    ____GPSReferenceTimeUncertainty_iE_Extensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____GPSReferenceTimeUncertainty_iE_Extensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___GPSReferenceTimeUncertainty_iE_Extensions__item__criticality._const_tab = ____GPSReferenceTimeUncertainty_iE_Extensions__item__criticality_tab
     ___GPSReferenceTimeUncertainty_iE_Extensions__item__criticality._const_tab_at = ('..', 'id')
     ___GPSReferenceTimeUncertainty_iE_Extensions__item__criticality._const_tab_id = 'criticality'
     ___GPSReferenceTimeUncertainty_iE_Extensions__item__extensionValue = OPEN(name='extensionValue', mode=MODE_TYPE, tag=(2, TAG_CONTEXT_SPEC, TAG_EXPLICIT), typeref=ASN1RefClassField(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION'), ['Extension']))
     ____GPSReferenceTimeUncertainty_iE_Extensions__item__extensionValue_tab = CLASS(name='_tab_PCAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION')))
-    ____GPSReferenceTimeUncertainty_iE_Extensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____GPSReferenceTimeUncertainty_iE_Extensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___GPSReferenceTimeUncertainty_iE_Extensions__item__extensionValue._const_tab = ____GPSReferenceTimeUncertainty_iE_Extensions__item__extensionValue_tab
     ___GPSReferenceTimeUncertainty_iE_Extensions__item__extensionValue._const_tab_at = ('..', 'id')
     ___GPSReferenceTimeUncertainty_iE_Extensions__item__extensionValue._const_tab_id = 'Extension'
@@ -11251,19 +11251,19 @@ class PCAP_IEs:
     __GPS_UTC_Model_iE_Extensions__item_ = SEQ(name='_item_', mode=MODE_TYPE, typeref=ASN1RefType(('PCAP-Containers', 'ProtocolExtensionField')))
     ___GPS_UTC_Model_iE_Extensions__item__id = INT(name='id', mode=MODE_TYPE, tag=(0, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION'), ['id']))
     ____GPS_UTC_Model_iE_Extensions__item__id_tab = CLASS(name='_tab_PCAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION')))
-    ____GPS_UTC_Model_iE_Extensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____GPS_UTC_Model_iE_Extensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___GPS_UTC_Model_iE_Extensions__item__id._const_tab = ____GPS_UTC_Model_iE_Extensions__item__id_tab
     ___GPS_UTC_Model_iE_Extensions__item__id._const_tab_at = None
     ___GPS_UTC_Model_iE_Extensions__item__id._const_tab_id = 'id'
     ___GPS_UTC_Model_iE_Extensions__item__criticality = ENUM(name='criticality', mode=MODE_TYPE, tag=(1, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION'), ['criticality']))
     ____GPS_UTC_Model_iE_Extensions__item__criticality_tab = CLASS(name='_tab_PCAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION')))
-    ____GPS_UTC_Model_iE_Extensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____GPS_UTC_Model_iE_Extensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___GPS_UTC_Model_iE_Extensions__item__criticality._const_tab = ____GPS_UTC_Model_iE_Extensions__item__criticality_tab
     ___GPS_UTC_Model_iE_Extensions__item__criticality._const_tab_at = ('..', 'id')
     ___GPS_UTC_Model_iE_Extensions__item__criticality._const_tab_id = 'criticality'
     ___GPS_UTC_Model_iE_Extensions__item__extensionValue = OPEN(name='extensionValue', mode=MODE_TYPE, tag=(2, TAG_CONTEXT_SPEC, TAG_EXPLICIT), typeref=ASN1RefClassField(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION'), ['Extension']))
     ____GPS_UTC_Model_iE_Extensions__item__extensionValue_tab = CLASS(name='_tab_PCAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION')))
-    ____GPS_UTC_Model_iE_Extensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____GPS_UTC_Model_iE_Extensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___GPS_UTC_Model_iE_Extensions__item__extensionValue._const_tab = ____GPS_UTC_Model_iE_Extensions__item__extensionValue_tab
     ___GPS_UTC_Model_iE_Extensions__item__extensionValue._const_tab_at = ('..', 'id')
     ___GPS_UTC_Model_iE_Extensions__item__extensionValue._const_tab_id = 'Extension'
@@ -11313,19 +11313,19 @@ class PCAP_IEs:
     __AdditionalGPSAssistDataRequired_iE_Extensions__item_ = SEQ(name='_item_', mode=MODE_TYPE, typeref=ASN1RefType(('PCAP-Containers', 'ProtocolExtensionField')))
     ___AdditionalGPSAssistDataRequired_iE_Extensions__item__id = INT(name='id', mode=MODE_TYPE, tag=(0, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION'), ['id']))
     ____AdditionalGPSAssistDataRequired_iE_Extensions__item__id_tab = CLASS(name='_tab_PCAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION')))
-    ____AdditionalGPSAssistDataRequired_iE_Extensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____AdditionalGPSAssistDataRequired_iE_Extensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___AdditionalGPSAssistDataRequired_iE_Extensions__item__id._const_tab = ____AdditionalGPSAssistDataRequired_iE_Extensions__item__id_tab
     ___AdditionalGPSAssistDataRequired_iE_Extensions__item__id._const_tab_at = None
     ___AdditionalGPSAssistDataRequired_iE_Extensions__item__id._const_tab_id = 'id'
     ___AdditionalGPSAssistDataRequired_iE_Extensions__item__criticality = ENUM(name='criticality', mode=MODE_TYPE, tag=(1, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION'), ['criticality']))
     ____AdditionalGPSAssistDataRequired_iE_Extensions__item__criticality_tab = CLASS(name='_tab_PCAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION')))
-    ____AdditionalGPSAssistDataRequired_iE_Extensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____AdditionalGPSAssistDataRequired_iE_Extensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___AdditionalGPSAssistDataRequired_iE_Extensions__item__criticality._const_tab = ____AdditionalGPSAssistDataRequired_iE_Extensions__item__criticality_tab
     ___AdditionalGPSAssistDataRequired_iE_Extensions__item__criticality._const_tab_at = ('..', 'id')
     ___AdditionalGPSAssistDataRequired_iE_Extensions__item__criticality._const_tab_id = 'criticality'
     ___AdditionalGPSAssistDataRequired_iE_Extensions__item__extensionValue = OPEN(name='extensionValue', mode=MODE_TYPE, tag=(2, TAG_CONTEXT_SPEC, TAG_EXPLICIT), typeref=ASN1RefClassField(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION'), ['Extension']))
     ____AdditionalGPSAssistDataRequired_iE_Extensions__item__extensionValue_tab = CLASS(name='_tab_PCAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION')))
-    ____AdditionalGPSAssistDataRequired_iE_Extensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____AdditionalGPSAssistDataRequired_iE_Extensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___AdditionalGPSAssistDataRequired_iE_Extensions__item__extensionValue._const_tab = ____AdditionalGPSAssistDataRequired_iE_Extensions__item__extensionValue_tab
     ___AdditionalGPSAssistDataRequired_iE_Extensions__item__extensionValue._const_tab_at = ('..', 'id')
     ___AdditionalGPSAssistDataRequired_iE_Extensions__item__extensionValue._const_tab_id = 'Extension'
@@ -11368,7 +11368,7 @@ class PCAP_IEs:
     ____AdditionalGanssAssistDataRequired_iE_Extensions__item__id_tab = CLASS(name='_tab_PCAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION')))
     _____AdditionalGanssAssistDataRequired_iE_Extensions__item__id_tab_val_Extension_0 = SEQ(name='Extension', mode=MODE_TYPE, typeref=ASN1RefType(('PCAP-IEs', 'GANSSReq-AddIonosphericModel')))
     _____AdditionalGanssAssistDataRequired_iE_Extensions__item__id_tab_val_Extension_1 = BOOL(name='Extension', mode=MODE_TYPE, typeref=ASN1RefType(('PCAP-IEs', 'GANSSReq-EarthOrientPara')))
-    ____AdditionalGanssAssistDataRequired_iE_Extensions__item__id_tab._val = ASN1Set(rv=[dict([('id', 103), ('criticality', 'ignore'), ('Extension', _____AdditionalGanssAssistDataRequired_iE_Extensions__item__id_tab_val_Extension_0), ('presence', 'optional')]), dict([('id', 104), ('criticality', 'ignore'), ('Extension', _____AdditionalGanssAssistDataRequired_iE_Extensions__item__id_tab_val_Extension_1), ('presence', 'optional')])], rr=[], ev=None, er=[])
+    ____AdditionalGanssAssistDataRequired_iE_Extensions__item__id_tab._val = ASN1Set(rv=[dict([('id', 103), ('criticality', 'ignore'), ('Extension', _____AdditionalGanssAssistDataRequired_iE_Extensions__item__id_tab_val_Extension_0), ('presence', 'optional')]), dict([('id', 104), ('criticality', 'ignore'), ('Extension', _____AdditionalGanssAssistDataRequired_iE_Extensions__item__id_tab_val_Extension_1), ('presence', 'optional')])], rr=[], ev=[], er=[])
     ___AdditionalGanssAssistDataRequired_iE_Extensions__item__id._const_tab = ____AdditionalGanssAssistDataRequired_iE_Extensions__item__id_tab
     ___AdditionalGanssAssistDataRequired_iE_Extensions__item__id._const_tab_at = None
     ___AdditionalGanssAssistDataRequired_iE_Extensions__item__id._const_tab_id = 'id'
@@ -11411,19 +11411,19 @@ class PCAP_IEs:
     __GANSSReq_AddIonosphericModel_iE_Extensions__item_ = SEQ(name='_item_', mode=MODE_TYPE, typeref=ASN1RefType(('PCAP-Containers', 'ProtocolExtensionField')))
     ___GANSSReq_AddIonosphericModel_iE_Extensions__item__id = INT(name='id', mode=MODE_TYPE, tag=(0, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION'), ['id']))
     ____GANSSReq_AddIonosphericModel_iE_Extensions__item__id_tab = CLASS(name='_tab_PCAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION')))
-    ____GANSSReq_AddIonosphericModel_iE_Extensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____GANSSReq_AddIonosphericModel_iE_Extensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___GANSSReq_AddIonosphericModel_iE_Extensions__item__id._const_tab = ____GANSSReq_AddIonosphericModel_iE_Extensions__item__id_tab
     ___GANSSReq_AddIonosphericModel_iE_Extensions__item__id._const_tab_at = None
     ___GANSSReq_AddIonosphericModel_iE_Extensions__item__id._const_tab_id = 'id'
     ___GANSSReq_AddIonosphericModel_iE_Extensions__item__criticality = ENUM(name='criticality', mode=MODE_TYPE, tag=(1, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION'), ['criticality']))
     ____GANSSReq_AddIonosphericModel_iE_Extensions__item__criticality_tab = CLASS(name='_tab_PCAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION')))
-    ____GANSSReq_AddIonosphericModel_iE_Extensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____GANSSReq_AddIonosphericModel_iE_Extensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___GANSSReq_AddIonosphericModel_iE_Extensions__item__criticality._const_tab = ____GANSSReq_AddIonosphericModel_iE_Extensions__item__criticality_tab
     ___GANSSReq_AddIonosphericModel_iE_Extensions__item__criticality._const_tab_at = ('..', 'id')
     ___GANSSReq_AddIonosphericModel_iE_Extensions__item__criticality._const_tab_id = 'criticality'
     ___GANSSReq_AddIonosphericModel_iE_Extensions__item__extensionValue = OPEN(name='extensionValue', mode=MODE_TYPE, tag=(2, TAG_CONTEXT_SPEC, TAG_EXPLICIT), typeref=ASN1RefClassField(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION'), ['Extension']))
     ____GANSSReq_AddIonosphericModel_iE_Extensions__item__extensionValue_tab = CLASS(name='_tab_PCAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION')))
-    ____GANSSReq_AddIonosphericModel_iE_Extensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____GANSSReq_AddIonosphericModel_iE_Extensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___GANSSReq_AddIonosphericModel_iE_Extensions__item__extensionValue._const_tab = ____GANSSReq_AddIonosphericModel_iE_Extensions__item__extensionValue_tab
     ___GANSSReq_AddIonosphericModel_iE_Extensions__item__extensionValue._const_tab_at = ('..', 'id')
     ___GANSSReq_AddIonosphericModel_iE_Extensions__item__extensionValue._const_tab_id = 'Extension'
@@ -11478,7 +11478,7 @@ class PCAP_IEs:
     _____GanssReqGenericData_iE_Extensions__item__id_tab_val_Extension_4 = SEQ(name='Extension', mode=MODE_TYPE, typeref=ASN1RefType(('PCAP-IEs', 'GANSS-AddADchoices')))
     _____GanssReqGenericData_iE_Extensions__item__id_tab_val_Extension_5 = BOOL(name='Extension', mode=MODE_TYPE, typeref=ASN1RefType(('PCAP-IEs', 'BDSIonosphericGridModel')))
     _____GanssReqGenericData_iE_Extensions__item__id_tab_val_Extension_6 = SEQ(name='Extension', mode=MODE_TYPE, typeref=ASN1RefType(('PCAP-IEs', 'DBDSCorrection')))
-    ____GanssReqGenericData_iE_Extensions__item__id_tab._val = ASN1Set(rv=[dict([('id', 105), ('criticality', 'ignore'), ('Extension', _____GanssReqGenericData_iE_Extensions__item__id_tab_val_Extension_0), ('presence', 'optional')]), dict([('id', 106), ('criticality', 'ignore'), ('Extension', _____GanssReqGenericData_iE_Extensions__item__id_tab_val_Extension_1), ('presence', 'optional')]), dict([('id', 107), ('criticality', 'ignore'), ('Extension', _____GanssReqGenericData_iE_Extensions__item__id_tab_val_Extension_2), ('presence', 'optional')]), dict([('id', 94), ('criticality', 'ignore'), ('Extension', _____GanssReqGenericData_iE_Extensions__item__id_tab_val_Extension_3), ('presence', 'optional')]), dict([('id', 116), ('criticality', 'ignore'), ('Extension', _____GanssReqGenericData_iE_Extensions__item__id_tab_val_Extension_4), ('presence', 'optional')]), dict([('id', 133), ('criticality', 'ignore'), ('Extension', _____GanssReqGenericData_iE_Extensions__item__id_tab_val_Extension_5), ('presence', 'optional')]), dict([('id', 134), ('criticality', 'ignore'), ('Extension', _____GanssReqGenericData_iE_Extensions__item__id_tab_val_Extension_6), ('presence', 'optional')])], rr=[], ev=None, er=[])
+    ____GanssReqGenericData_iE_Extensions__item__id_tab._val = ASN1Set(rv=[dict([('id', 105), ('criticality', 'ignore'), ('Extension', _____GanssReqGenericData_iE_Extensions__item__id_tab_val_Extension_0), ('presence', 'optional')]), dict([('id', 106), ('criticality', 'ignore'), ('Extension', _____GanssReqGenericData_iE_Extensions__item__id_tab_val_Extension_1), ('presence', 'optional')]), dict([('id', 107), ('criticality', 'ignore'), ('Extension', _____GanssReqGenericData_iE_Extensions__item__id_tab_val_Extension_2), ('presence', 'optional')]), dict([('id', 94), ('criticality', 'ignore'), ('Extension', _____GanssReqGenericData_iE_Extensions__item__id_tab_val_Extension_3), ('presence', 'optional')]), dict([('id', 116), ('criticality', 'ignore'), ('Extension', _____GanssReqGenericData_iE_Extensions__item__id_tab_val_Extension_4), ('presence', 'optional')]), dict([('id', 133), ('criticality', 'ignore'), ('Extension', _____GanssReqGenericData_iE_Extensions__item__id_tab_val_Extension_5), ('presence', 'optional')]), dict([('id', 134), ('criticality', 'ignore'), ('Extension', _____GanssReqGenericData_iE_Extensions__item__id_tab_val_Extension_6), ('presence', 'optional')])], rr=[], ev=[], er=[])
     ___GanssReqGenericData_iE_Extensions__item__id._const_tab = ____GanssReqGenericData_iE_Extensions__item__id_tab
     ___GanssReqGenericData_iE_Extensions__item__id._const_tab_at = None
     ___GanssReqGenericData_iE_Extensions__item__id._const_tab_id = 'id'
@@ -11535,19 +11535,19 @@ class PCAP_IEs:
     __DBDSCorrection_iE_Extensions__item_ = SEQ(name='_item_', mode=MODE_TYPE, typeref=ASN1RefType(('PCAP-Containers', 'ProtocolExtensionField')))
     ___DBDSCorrection_iE_Extensions__item__id = INT(name='id', mode=MODE_TYPE, tag=(0, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION'), ['id']))
     ____DBDSCorrection_iE_Extensions__item__id_tab = CLASS(name='_tab_PCAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION')))
-    ____DBDSCorrection_iE_Extensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____DBDSCorrection_iE_Extensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___DBDSCorrection_iE_Extensions__item__id._const_tab = ____DBDSCorrection_iE_Extensions__item__id_tab
     ___DBDSCorrection_iE_Extensions__item__id._const_tab_at = None
     ___DBDSCorrection_iE_Extensions__item__id._const_tab_id = 'id'
     ___DBDSCorrection_iE_Extensions__item__criticality = ENUM(name='criticality', mode=MODE_TYPE, tag=(1, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION'), ['criticality']))
     ____DBDSCorrection_iE_Extensions__item__criticality_tab = CLASS(name='_tab_PCAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION')))
-    ____DBDSCorrection_iE_Extensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____DBDSCorrection_iE_Extensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___DBDSCorrection_iE_Extensions__item__criticality._const_tab = ____DBDSCorrection_iE_Extensions__item__criticality_tab
     ___DBDSCorrection_iE_Extensions__item__criticality._const_tab_at = ('..', 'id')
     ___DBDSCorrection_iE_Extensions__item__criticality._const_tab_id = 'criticality'
     ___DBDSCorrection_iE_Extensions__item__extensionValue = OPEN(name='extensionValue', mode=MODE_TYPE, tag=(2, TAG_CONTEXT_SPEC, TAG_EXPLICIT), typeref=ASN1RefClassField(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION'), ['Extension']))
     ____DBDSCorrection_iE_Extensions__item__extensionValue_tab = CLASS(name='_tab_PCAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION')))
-    ____DBDSCorrection_iE_Extensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____DBDSCorrection_iE_Extensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___DBDSCorrection_iE_Extensions__item__extensionValue._const_tab = ____DBDSCorrection_iE_Extensions__item__extensionValue_tab
     ___DBDSCorrection_iE_Extensions__item__extensionValue._const_tab_at = ('..', 'id')
     ___DBDSCorrection_iE_Extensions__item__extensionValue._const_tab_id = 'Extension'
@@ -11592,19 +11592,19 @@ class PCAP_IEs:
     __GANSS_AddADchoices_iE_Extensions__item_ = SEQ(name='_item_', mode=MODE_TYPE, typeref=ASN1RefType(('PCAP-Containers', 'ProtocolExtensionField')))
     ___GANSS_AddADchoices_iE_Extensions__item__id = INT(name='id', mode=MODE_TYPE, tag=(0, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION'), ['id']))
     ____GANSS_AddADchoices_iE_Extensions__item__id_tab = CLASS(name='_tab_PCAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION')))
-    ____GANSS_AddADchoices_iE_Extensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____GANSS_AddADchoices_iE_Extensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___GANSS_AddADchoices_iE_Extensions__item__id._const_tab = ____GANSS_AddADchoices_iE_Extensions__item__id_tab
     ___GANSS_AddADchoices_iE_Extensions__item__id._const_tab_at = None
     ___GANSS_AddADchoices_iE_Extensions__item__id._const_tab_id = 'id'
     ___GANSS_AddADchoices_iE_Extensions__item__criticality = ENUM(name='criticality', mode=MODE_TYPE, tag=(1, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION'), ['criticality']))
     ____GANSS_AddADchoices_iE_Extensions__item__criticality_tab = CLASS(name='_tab_PCAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION')))
-    ____GANSS_AddADchoices_iE_Extensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____GANSS_AddADchoices_iE_Extensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___GANSS_AddADchoices_iE_Extensions__item__criticality._const_tab = ____GANSS_AddADchoices_iE_Extensions__item__criticality_tab
     ___GANSS_AddADchoices_iE_Extensions__item__criticality._const_tab_at = ('..', 'id')
     ___GANSS_AddADchoices_iE_Extensions__item__criticality._const_tab_id = 'criticality'
     ___GANSS_AddADchoices_iE_Extensions__item__extensionValue = OPEN(name='extensionValue', mode=MODE_TYPE, tag=(2, TAG_CONTEXT_SPEC, TAG_EXPLICIT), typeref=ASN1RefClassField(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION'), ['Extension']))
     ____GANSS_AddADchoices_iE_Extensions__item__extensionValue_tab = CLASS(name='_tab_PCAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION')))
-    ____GANSS_AddADchoices_iE_Extensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____GANSS_AddADchoices_iE_Extensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___GANSS_AddADchoices_iE_Extensions__item__extensionValue._const_tab = ____GANSS_AddADchoices_iE_Extensions__item__extensionValue_tab
     ___GANSS_AddADchoices_iE_Extensions__item__extensionValue._const_tab_at = ('..', 'id')
     ___GANSS_AddADchoices_iE_Extensions__item__extensionValue._const_tab_id = 'Extension'
@@ -11642,19 +11642,19 @@ class PCAP_IEs:
     __GanssDataBits_iE_Extensions__item_ = SEQ(name='_item_', mode=MODE_TYPE, typeref=ASN1RefType(('PCAP-Containers', 'ProtocolExtensionField')))
     ___GanssDataBits_iE_Extensions__item__id = INT(name='id', mode=MODE_TYPE, tag=(0, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION'), ['id']))
     ____GanssDataBits_iE_Extensions__item__id_tab = CLASS(name='_tab_PCAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION')))
-    ____GanssDataBits_iE_Extensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____GanssDataBits_iE_Extensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___GanssDataBits_iE_Extensions__item__id._const_tab = ____GanssDataBits_iE_Extensions__item__id_tab
     ___GanssDataBits_iE_Extensions__item__id._const_tab_at = None
     ___GanssDataBits_iE_Extensions__item__id._const_tab_id = 'id'
     ___GanssDataBits_iE_Extensions__item__criticality = ENUM(name='criticality', mode=MODE_TYPE, tag=(1, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION'), ['criticality']))
     ____GanssDataBits_iE_Extensions__item__criticality_tab = CLASS(name='_tab_PCAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION')))
-    ____GanssDataBits_iE_Extensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____GanssDataBits_iE_Extensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___GanssDataBits_iE_Extensions__item__criticality._const_tab = ____GanssDataBits_iE_Extensions__item__criticality_tab
     ___GanssDataBits_iE_Extensions__item__criticality._const_tab_at = ('..', 'id')
     ___GanssDataBits_iE_Extensions__item__criticality._const_tab_id = 'criticality'
     ___GanssDataBits_iE_Extensions__item__extensionValue = OPEN(name='extensionValue', mode=MODE_TYPE, tag=(2, TAG_CONTEXT_SPEC, TAG_EXPLICIT), typeref=ASN1RefClassField(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION'), ['Extension']))
     ____GanssDataBits_iE_Extensions__item__extensionValue_tab = CLASS(name='_tab_PCAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION')))
-    ____GanssDataBits_iE_Extensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____GanssDataBits_iE_Extensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___GanssDataBits_iE_Extensions__item__extensionValue._const_tab = ____GanssDataBits_iE_Extensions__item__extensionValue_tab
     ___GanssDataBits_iE_Extensions__item__extensionValue._const_tab_at = ('..', 'id')
     ___GanssDataBits_iE_Extensions__item__extensionValue._const_tab_id = 'Extension'
@@ -11692,19 +11692,19 @@ class PCAP_IEs:
     __ReqDataBitAssistanceList_iE_Extensions__item_ = SEQ(name='_item_', mode=MODE_TYPE, typeref=ASN1RefType(('PCAP-Containers', 'ProtocolExtensionField')))
     ___ReqDataBitAssistanceList_iE_Extensions__item__id = INT(name='id', mode=MODE_TYPE, tag=(0, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION'), ['id']))
     ____ReqDataBitAssistanceList_iE_Extensions__item__id_tab = CLASS(name='_tab_PCAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION')))
-    ____ReqDataBitAssistanceList_iE_Extensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____ReqDataBitAssistanceList_iE_Extensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___ReqDataBitAssistanceList_iE_Extensions__item__id._const_tab = ____ReqDataBitAssistanceList_iE_Extensions__item__id_tab
     ___ReqDataBitAssistanceList_iE_Extensions__item__id._const_tab_at = None
     ___ReqDataBitAssistanceList_iE_Extensions__item__id._const_tab_id = 'id'
     ___ReqDataBitAssistanceList_iE_Extensions__item__criticality = ENUM(name='criticality', mode=MODE_TYPE, tag=(1, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION'), ['criticality']))
     ____ReqDataBitAssistanceList_iE_Extensions__item__criticality_tab = CLASS(name='_tab_PCAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION')))
-    ____ReqDataBitAssistanceList_iE_Extensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____ReqDataBitAssistanceList_iE_Extensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___ReqDataBitAssistanceList_iE_Extensions__item__criticality._const_tab = ____ReqDataBitAssistanceList_iE_Extensions__item__criticality_tab
     ___ReqDataBitAssistanceList_iE_Extensions__item__criticality._const_tab_at = ('..', 'id')
     ___ReqDataBitAssistanceList_iE_Extensions__item__criticality._const_tab_id = 'criticality'
     ___ReqDataBitAssistanceList_iE_Extensions__item__extensionValue = OPEN(name='extensionValue', mode=MODE_TYPE, tag=(2, TAG_CONTEXT_SPEC, TAG_EXPLICIT), typeref=ASN1RefClassField(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION'), ['Extension']))
     ____ReqDataBitAssistanceList_iE_Extensions__item__extensionValue_tab = CLASS(name='_tab_PCAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION')))
-    ____ReqDataBitAssistanceList_iE_Extensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____ReqDataBitAssistanceList_iE_Extensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___ReqDataBitAssistanceList_iE_Extensions__item__extensionValue._const_tab = ____ReqDataBitAssistanceList_iE_Extensions__item__extensionValue_tab
     ___ReqDataBitAssistanceList_iE_Extensions__item__extensionValue._const_tab_at = ('..', 'id')
     ___ReqDataBitAssistanceList_iE_Extensions__item__extensionValue._const_tab_id = 'Extension'
@@ -11813,19 +11813,19 @@ class PCAP_IEs:
     __DganssCorrectionsReq_iE_Extensions__item_ = SEQ(name='_item_', mode=MODE_TYPE, typeref=ASN1RefType(('PCAP-Containers', 'ProtocolExtensionField')))
     ___DganssCorrectionsReq_iE_Extensions__item__id = INT(name='id', mode=MODE_TYPE, tag=(0, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION'), ['id']))
     ____DganssCorrectionsReq_iE_Extensions__item__id_tab = CLASS(name='_tab_PCAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION')))
-    ____DganssCorrectionsReq_iE_Extensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____DganssCorrectionsReq_iE_Extensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___DganssCorrectionsReq_iE_Extensions__item__id._const_tab = ____DganssCorrectionsReq_iE_Extensions__item__id_tab
     ___DganssCorrectionsReq_iE_Extensions__item__id._const_tab_at = None
     ___DganssCorrectionsReq_iE_Extensions__item__id._const_tab_id = 'id'
     ___DganssCorrectionsReq_iE_Extensions__item__criticality = ENUM(name='criticality', mode=MODE_TYPE, tag=(1, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION'), ['criticality']))
     ____DganssCorrectionsReq_iE_Extensions__item__criticality_tab = CLASS(name='_tab_PCAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION')))
-    ____DganssCorrectionsReq_iE_Extensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____DganssCorrectionsReq_iE_Extensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___DganssCorrectionsReq_iE_Extensions__item__criticality._const_tab = ____DganssCorrectionsReq_iE_Extensions__item__criticality_tab
     ___DganssCorrectionsReq_iE_Extensions__item__criticality._const_tab_at = ('..', 'id')
     ___DganssCorrectionsReq_iE_Extensions__item__criticality._const_tab_id = 'criticality'
     ___DganssCorrectionsReq_iE_Extensions__item__extensionValue = OPEN(name='extensionValue', mode=MODE_TYPE, tag=(2, TAG_CONTEXT_SPEC, TAG_EXPLICIT), typeref=ASN1RefClassField(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION'), ['Extension']))
     ____DganssCorrectionsReq_iE_Extensions__item__extensionValue_tab = CLASS(name='_tab_PCAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION')))
-    ____DganssCorrectionsReq_iE_Extensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____DganssCorrectionsReq_iE_Extensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___DganssCorrectionsReq_iE_Extensions__item__extensionValue._const_tab = ____DganssCorrectionsReq_iE_Extensions__item__extensionValue_tab
     ___DganssCorrectionsReq_iE_Extensions__item__extensionValue._const_tab_at = ('..', 'id')
     ___DganssCorrectionsReq_iE_Extensions__item__extensionValue._const_tab_id = 'Extension'
@@ -11855,19 +11855,19 @@ class PCAP_IEs:
     __Ganss_almanacAndSatelliteHealthReq_iE_Extensions__item_ = SEQ(name='_item_', mode=MODE_TYPE, typeref=ASN1RefType(('PCAP-Containers', 'ProtocolExtensionField')))
     ___Ganss_almanacAndSatelliteHealthReq_iE_Extensions__item__id = INT(name='id', mode=MODE_TYPE, tag=(0, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION'), ['id']))
     ____Ganss_almanacAndSatelliteHealthReq_iE_Extensions__item__id_tab = CLASS(name='_tab_PCAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION')))
-    ____Ganss_almanacAndSatelliteHealthReq_iE_Extensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____Ganss_almanacAndSatelliteHealthReq_iE_Extensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___Ganss_almanacAndSatelliteHealthReq_iE_Extensions__item__id._const_tab = ____Ganss_almanacAndSatelliteHealthReq_iE_Extensions__item__id_tab
     ___Ganss_almanacAndSatelliteHealthReq_iE_Extensions__item__id._const_tab_at = None
     ___Ganss_almanacAndSatelliteHealthReq_iE_Extensions__item__id._const_tab_id = 'id'
     ___Ganss_almanacAndSatelliteHealthReq_iE_Extensions__item__criticality = ENUM(name='criticality', mode=MODE_TYPE, tag=(1, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION'), ['criticality']))
     ____Ganss_almanacAndSatelliteHealthReq_iE_Extensions__item__criticality_tab = CLASS(name='_tab_PCAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION')))
-    ____Ganss_almanacAndSatelliteHealthReq_iE_Extensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____Ganss_almanacAndSatelliteHealthReq_iE_Extensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___Ganss_almanacAndSatelliteHealthReq_iE_Extensions__item__criticality._const_tab = ____Ganss_almanacAndSatelliteHealthReq_iE_Extensions__item__criticality_tab
     ___Ganss_almanacAndSatelliteHealthReq_iE_Extensions__item__criticality._const_tab_at = ('..', 'id')
     ___Ganss_almanacAndSatelliteHealthReq_iE_Extensions__item__criticality._const_tab_id = 'criticality'
     ___Ganss_almanacAndSatelliteHealthReq_iE_Extensions__item__extensionValue = OPEN(name='extensionValue', mode=MODE_TYPE, tag=(2, TAG_CONTEXT_SPEC, TAG_EXPLICIT), typeref=ASN1RefClassField(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION'), ['Extension']))
     ____Ganss_almanacAndSatelliteHealthReq_iE_Extensions__item__extensionValue_tab = CLASS(name='_tab_PCAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION')))
-    ____Ganss_almanacAndSatelliteHealthReq_iE_Extensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____Ganss_almanacAndSatelliteHealthReq_iE_Extensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___Ganss_almanacAndSatelliteHealthReq_iE_Extensions__item__extensionValue._const_tab = ____Ganss_almanacAndSatelliteHealthReq_iE_Extensions__item__extensionValue_tab
     ___Ganss_almanacAndSatelliteHealthReq_iE_Extensions__item__extensionValue._const_tab_at = ('..', 'id')
     ___Ganss_almanacAndSatelliteHealthReq_iE_Extensions__item__extensionValue._const_tab_id = 'Extension'
@@ -11906,7 +11906,7 @@ class PCAP_IEs:
     ____GANSSCommonDataReq_ie_Extensions__item__id_tab = CLASS(name='_tab_PCAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION')))
     _____GANSSCommonDataReq_ie_Extensions__item__id_tab_val_Extension_0 = SEQ(name='Extension', mode=MODE_TYPE, typeref=ASN1RefType(('PCAP-IEs', 'GANSS-AddIonoModelReq')))
     _____GANSSCommonDataReq_ie_Extensions__item__id_tab_val_Extension_1 = SEQ(name='Extension', mode=MODE_TYPE, typeref=ASN1RefType(('PCAP-IEs', 'GANSS-EarthOrientParaReq')))
-    ____GANSSCommonDataReq_ie_Extensions__item__id_tab._val = ASN1Set(rv=[dict([('id', 86), ('criticality', 'ignore'), ('Extension', _____GANSSCommonDataReq_ie_Extensions__item__id_tab_val_Extension_0), ('presence', 'optional')]), dict([('id', 87), ('criticality', 'ignore'), ('Extension', _____GANSSCommonDataReq_ie_Extensions__item__id_tab_val_Extension_1), ('presence', 'optional')])], rr=[], ev=None, er=[])
+    ____GANSSCommonDataReq_ie_Extensions__item__id_tab._val = ASN1Set(rv=[dict([('id', 86), ('criticality', 'ignore'), ('Extension', _____GANSSCommonDataReq_ie_Extensions__item__id_tab_val_Extension_0), ('presence', 'optional')]), dict([('id', 87), ('criticality', 'ignore'), ('Extension', _____GANSSCommonDataReq_ie_Extensions__item__id_tab_val_Extension_1), ('presence', 'optional')])], rr=[], ev=[], er=[])
     ___GANSSCommonDataReq_ie_Extensions__item__id._const_tab = ____GANSSCommonDataReq_ie_Extensions__item__id_tab
     ___GANSSCommonDataReq_ie_Extensions__item__id._const_tab_at = None
     ___GANSSCommonDataReq_ie_Extensions__item__id._const_tab_id = 'id'
@@ -11948,19 +11948,19 @@ class PCAP_IEs:
     __GANSS_AddIonoModelReq_iE_Extensions__item_ = SEQ(name='_item_', mode=MODE_TYPE, typeref=ASN1RefType(('PCAP-Containers', 'ProtocolExtensionField')))
     ___GANSS_AddIonoModelReq_iE_Extensions__item__id = INT(name='id', mode=MODE_TYPE, tag=(0, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION'), ['id']))
     ____GANSS_AddIonoModelReq_iE_Extensions__item__id_tab = CLASS(name='_tab_PCAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION')))
-    ____GANSS_AddIonoModelReq_iE_Extensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____GANSS_AddIonoModelReq_iE_Extensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___GANSS_AddIonoModelReq_iE_Extensions__item__id._const_tab = ____GANSS_AddIonoModelReq_iE_Extensions__item__id_tab
     ___GANSS_AddIonoModelReq_iE_Extensions__item__id._const_tab_at = None
     ___GANSS_AddIonoModelReq_iE_Extensions__item__id._const_tab_id = 'id'
     ___GANSS_AddIonoModelReq_iE_Extensions__item__criticality = ENUM(name='criticality', mode=MODE_TYPE, tag=(1, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION'), ['criticality']))
     ____GANSS_AddIonoModelReq_iE_Extensions__item__criticality_tab = CLASS(name='_tab_PCAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION')))
-    ____GANSS_AddIonoModelReq_iE_Extensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____GANSS_AddIonoModelReq_iE_Extensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___GANSS_AddIonoModelReq_iE_Extensions__item__criticality._const_tab = ____GANSS_AddIonoModelReq_iE_Extensions__item__criticality_tab
     ___GANSS_AddIonoModelReq_iE_Extensions__item__criticality._const_tab_at = ('..', 'id')
     ___GANSS_AddIonoModelReq_iE_Extensions__item__criticality._const_tab_id = 'criticality'
     ___GANSS_AddIonoModelReq_iE_Extensions__item__extensionValue = OPEN(name='extensionValue', mode=MODE_TYPE, tag=(2, TAG_CONTEXT_SPEC, TAG_EXPLICIT), typeref=ASN1RefClassField(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION'), ['Extension']))
     ____GANSS_AddIonoModelReq_iE_Extensions__item__extensionValue_tab = CLASS(name='_tab_PCAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION')))
-    ____GANSS_AddIonoModelReq_iE_Extensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____GANSS_AddIonoModelReq_iE_Extensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___GANSS_AddIonoModelReq_iE_Extensions__item__extensionValue._const_tab = ____GANSS_AddIonoModelReq_iE_Extensions__item__extensionValue_tab
     ___GANSS_AddIonoModelReq_iE_Extensions__item__extensionValue._const_tab_at = ('..', 'id')
     ___GANSS_AddIonoModelReq_iE_Extensions__item__extensionValue._const_tab_id = 'Extension'
@@ -11991,19 +11991,19 @@ class PCAP_IEs:
     __GANSS_EarthOrientParaReq_iE_Extensions__item_ = SEQ(name='_item_', mode=MODE_TYPE, typeref=ASN1RefType(('PCAP-Containers', 'ProtocolExtensionField')))
     ___GANSS_EarthOrientParaReq_iE_Extensions__item__id = INT(name='id', mode=MODE_TYPE, tag=(0, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION'), ['id']))
     ____GANSS_EarthOrientParaReq_iE_Extensions__item__id_tab = CLASS(name='_tab_PCAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION')))
-    ____GANSS_EarthOrientParaReq_iE_Extensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____GANSS_EarthOrientParaReq_iE_Extensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___GANSS_EarthOrientParaReq_iE_Extensions__item__id._const_tab = ____GANSS_EarthOrientParaReq_iE_Extensions__item__id_tab
     ___GANSS_EarthOrientParaReq_iE_Extensions__item__id._const_tab_at = None
     ___GANSS_EarthOrientParaReq_iE_Extensions__item__id._const_tab_id = 'id'
     ___GANSS_EarthOrientParaReq_iE_Extensions__item__criticality = ENUM(name='criticality', mode=MODE_TYPE, tag=(1, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION'), ['criticality']))
     ____GANSS_EarthOrientParaReq_iE_Extensions__item__criticality_tab = CLASS(name='_tab_PCAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION')))
-    ____GANSS_EarthOrientParaReq_iE_Extensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____GANSS_EarthOrientParaReq_iE_Extensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___GANSS_EarthOrientParaReq_iE_Extensions__item__criticality._const_tab = ____GANSS_EarthOrientParaReq_iE_Extensions__item__criticality_tab
     ___GANSS_EarthOrientParaReq_iE_Extensions__item__criticality._const_tab_at = ('..', 'id')
     ___GANSS_EarthOrientParaReq_iE_Extensions__item__criticality._const_tab_id = 'criticality'
     ___GANSS_EarthOrientParaReq_iE_Extensions__item__extensionValue = OPEN(name='extensionValue', mode=MODE_TYPE, tag=(2, TAG_CONTEXT_SPEC, TAG_EXPLICIT), typeref=ASN1RefClassField(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION'), ['Extension']))
     ____GANSS_EarthOrientParaReq_iE_Extensions__item__extensionValue_tab = CLASS(name='_tab_PCAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION')))
-    ____GANSS_EarthOrientParaReq_iE_Extensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____GANSS_EarthOrientParaReq_iE_Extensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___GANSS_EarthOrientParaReq_iE_Extensions__item__extensionValue._const_tab = ____GANSS_EarthOrientParaReq_iE_Extensions__item__extensionValue_tab
     ___GANSS_EarthOrientParaReq_iE_Extensions__item__extensionValue._const_tab_at = ('..', 'id')
     ___GANSS_EarthOrientParaReq_iE_Extensions__item__extensionValue._const_tab_id = 'Extension'
@@ -12080,19 +12080,19 @@ class PCAP_IEs:
     __AddNavigationModelsGANSS_iE_Extensions__item_ = SEQ(name='_item_', mode=MODE_TYPE, typeref=ASN1RefType(('PCAP-Containers', 'ProtocolExtensionField')))
     ___AddNavigationModelsGANSS_iE_Extensions__item__id = INT(name='id', mode=MODE_TYPE, tag=(0, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION'), ['id']))
     ____AddNavigationModelsGANSS_iE_Extensions__item__id_tab = CLASS(name='_tab_PCAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION')))
-    ____AddNavigationModelsGANSS_iE_Extensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____AddNavigationModelsGANSS_iE_Extensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___AddNavigationModelsGANSS_iE_Extensions__item__id._const_tab = ____AddNavigationModelsGANSS_iE_Extensions__item__id_tab
     ___AddNavigationModelsGANSS_iE_Extensions__item__id._const_tab_at = None
     ___AddNavigationModelsGANSS_iE_Extensions__item__id._const_tab_id = 'id'
     ___AddNavigationModelsGANSS_iE_Extensions__item__criticality = ENUM(name='criticality', mode=MODE_TYPE, tag=(1, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION'), ['criticality']))
     ____AddNavigationModelsGANSS_iE_Extensions__item__criticality_tab = CLASS(name='_tab_PCAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION')))
-    ____AddNavigationModelsGANSS_iE_Extensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____AddNavigationModelsGANSS_iE_Extensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___AddNavigationModelsGANSS_iE_Extensions__item__criticality._const_tab = ____AddNavigationModelsGANSS_iE_Extensions__item__criticality_tab
     ___AddNavigationModelsGANSS_iE_Extensions__item__criticality._const_tab_at = ('..', 'id')
     ___AddNavigationModelsGANSS_iE_Extensions__item__criticality._const_tab_id = 'criticality'
     ___AddNavigationModelsGANSS_iE_Extensions__item__extensionValue = OPEN(name='extensionValue', mode=MODE_TYPE, tag=(2, TAG_CONTEXT_SPEC, TAG_EXPLICIT), typeref=ASN1RefClassField(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION'), ['Extension']))
     ____AddNavigationModelsGANSS_iE_Extensions__item__extensionValue_tab = CLASS(name='_tab_PCAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION')))
-    ____AddNavigationModelsGANSS_iE_Extensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____AddNavigationModelsGANSS_iE_Extensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___AddNavigationModelsGANSS_iE_Extensions__item__extensionValue._const_tab = ____AddNavigationModelsGANSS_iE_Extensions__item__extensionValue_tab
     ___AddNavigationModelsGANSS_iE_Extensions__item__extensionValue._const_tab_at = ('..', 'id')
     ___AddNavigationModelsGANSS_iE_Extensions__item__extensionValue._const_tab_id = 'Extension'
@@ -12133,19 +12133,19 @@ class PCAP_IEs:
     __AddSatelliteRelatedDataGANSS_iE_Extensions__item_ = SEQ(name='_item_', mode=MODE_TYPE, typeref=ASN1RefType(('PCAP-Containers', 'ProtocolExtensionField')))
     ___AddSatelliteRelatedDataGANSS_iE_Extensions__item__id = INT(name='id', mode=MODE_TYPE, tag=(0, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION'), ['id']))
     ____AddSatelliteRelatedDataGANSS_iE_Extensions__item__id_tab = CLASS(name='_tab_PCAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION')))
-    ____AddSatelliteRelatedDataGANSS_iE_Extensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____AddSatelliteRelatedDataGANSS_iE_Extensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___AddSatelliteRelatedDataGANSS_iE_Extensions__item__id._const_tab = ____AddSatelliteRelatedDataGANSS_iE_Extensions__item__id_tab
     ___AddSatelliteRelatedDataGANSS_iE_Extensions__item__id._const_tab_at = None
     ___AddSatelliteRelatedDataGANSS_iE_Extensions__item__id._const_tab_id = 'id'
     ___AddSatelliteRelatedDataGANSS_iE_Extensions__item__criticality = ENUM(name='criticality', mode=MODE_TYPE, tag=(1, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION'), ['criticality']))
     ____AddSatelliteRelatedDataGANSS_iE_Extensions__item__criticality_tab = CLASS(name='_tab_PCAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION')))
-    ____AddSatelliteRelatedDataGANSS_iE_Extensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____AddSatelliteRelatedDataGANSS_iE_Extensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___AddSatelliteRelatedDataGANSS_iE_Extensions__item__criticality._const_tab = ____AddSatelliteRelatedDataGANSS_iE_Extensions__item__criticality_tab
     ___AddSatelliteRelatedDataGANSS_iE_Extensions__item__criticality._const_tab_at = ('..', 'id')
     ___AddSatelliteRelatedDataGANSS_iE_Extensions__item__criticality._const_tab_id = 'criticality'
     ___AddSatelliteRelatedDataGANSS_iE_Extensions__item__extensionValue = OPEN(name='extensionValue', mode=MODE_TYPE, tag=(2, TAG_CONTEXT_SPEC, TAG_EXPLICIT), typeref=ASN1RefClassField(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION'), ['Extension']))
     ____AddSatelliteRelatedDataGANSS_iE_Extensions__item__extensionValue_tab = CLASS(name='_tab_PCAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION')))
-    ____AddSatelliteRelatedDataGANSS_iE_Extensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____AddSatelliteRelatedDataGANSS_iE_Extensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___AddSatelliteRelatedDataGANSS_iE_Extensions__item__extensionValue._const_tab = ____AddSatelliteRelatedDataGANSS_iE_Extensions__item__extensionValue_tab
     ___AddSatelliteRelatedDataGANSS_iE_Extensions__item__extensionValue._const_tab_at = ('..', 'id')
     ___AddSatelliteRelatedDataGANSS_iE_Extensions__item__extensionValue._const_tab_id = 'Extension'
@@ -12182,19 +12182,19 @@ class PCAP_IEs:
     __DBDS_Corrections_iE_Extensions__item_ = SEQ(name='_item_', mode=MODE_TYPE, typeref=ASN1RefType(('PCAP-Containers', 'ProtocolExtensionField')))
     ___DBDS_Corrections_iE_Extensions__item__id = INT(name='id', mode=MODE_TYPE, tag=(0, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION'), ['id']))
     ____DBDS_Corrections_iE_Extensions__item__id_tab = CLASS(name='_tab_PCAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION')))
-    ____DBDS_Corrections_iE_Extensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____DBDS_Corrections_iE_Extensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___DBDS_Corrections_iE_Extensions__item__id._const_tab = ____DBDS_Corrections_iE_Extensions__item__id_tab
     ___DBDS_Corrections_iE_Extensions__item__id._const_tab_at = None
     ___DBDS_Corrections_iE_Extensions__item__id._const_tab_id = 'id'
     ___DBDS_Corrections_iE_Extensions__item__criticality = ENUM(name='criticality', mode=MODE_TYPE, tag=(1, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION'), ['criticality']))
     ____DBDS_Corrections_iE_Extensions__item__criticality_tab = CLASS(name='_tab_PCAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION')))
-    ____DBDS_Corrections_iE_Extensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____DBDS_Corrections_iE_Extensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___DBDS_Corrections_iE_Extensions__item__criticality._const_tab = ____DBDS_Corrections_iE_Extensions__item__criticality_tab
     ___DBDS_Corrections_iE_Extensions__item__criticality._const_tab_at = ('..', 'id')
     ___DBDS_Corrections_iE_Extensions__item__criticality._const_tab_id = 'criticality'
     ___DBDS_Corrections_iE_Extensions__item__extensionValue = OPEN(name='extensionValue', mode=MODE_TYPE, tag=(2, TAG_CONTEXT_SPEC, TAG_EXPLICIT), typeref=ASN1RefClassField(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION'), ['Extension']))
     ____DBDS_Corrections_iE_Extensions__item__extensionValue_tab = CLASS(name='_tab_PCAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION')))
-    ____DBDS_Corrections_iE_Extensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____DBDS_Corrections_iE_Extensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___DBDS_Corrections_iE_Extensions__item__extensionValue._const_tab = ____DBDS_Corrections_iE_Extensions__item__extensionValue_tab
     ___DBDS_Corrections_iE_Extensions__item__extensionValue._const_tab_at = ('..', 'id')
     ___DBDS_Corrections_iE_Extensions__item__extensionValue._const_tab_id = 'Extension'
@@ -12224,19 +12224,19 @@ class PCAP_IEs:
     __GANSS_AddUtcModelsReq_iE_Extensions__item_ = SEQ(name='_item_', mode=MODE_TYPE, typeref=ASN1RefType(('PCAP-Containers', 'ProtocolExtensionField')))
     ___GANSS_AddUtcModelsReq_iE_Extensions__item__id = INT(name='id', mode=MODE_TYPE, tag=(0, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION'), ['id']))
     ____GANSS_AddUtcModelsReq_iE_Extensions__item__id_tab = CLASS(name='_tab_PCAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION')))
-    ____GANSS_AddUtcModelsReq_iE_Extensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____GANSS_AddUtcModelsReq_iE_Extensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___GANSS_AddUtcModelsReq_iE_Extensions__item__id._const_tab = ____GANSS_AddUtcModelsReq_iE_Extensions__item__id_tab
     ___GANSS_AddUtcModelsReq_iE_Extensions__item__id._const_tab_at = None
     ___GANSS_AddUtcModelsReq_iE_Extensions__item__id._const_tab_id = 'id'
     ___GANSS_AddUtcModelsReq_iE_Extensions__item__criticality = ENUM(name='criticality', mode=MODE_TYPE, tag=(1, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION'), ['criticality']))
     ____GANSS_AddUtcModelsReq_iE_Extensions__item__criticality_tab = CLASS(name='_tab_PCAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION')))
-    ____GANSS_AddUtcModelsReq_iE_Extensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____GANSS_AddUtcModelsReq_iE_Extensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___GANSS_AddUtcModelsReq_iE_Extensions__item__criticality._const_tab = ____GANSS_AddUtcModelsReq_iE_Extensions__item__criticality_tab
     ___GANSS_AddUtcModelsReq_iE_Extensions__item__criticality._const_tab_at = ('..', 'id')
     ___GANSS_AddUtcModelsReq_iE_Extensions__item__criticality._const_tab_id = 'criticality'
     ___GANSS_AddUtcModelsReq_iE_Extensions__item__extensionValue = OPEN(name='extensionValue', mode=MODE_TYPE, tag=(2, TAG_CONTEXT_SPEC, TAG_EXPLICIT), typeref=ASN1RefClassField(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION'), ['Extension']))
     ____GANSS_AddUtcModelsReq_iE_Extensions__item__extensionValue_tab = CLASS(name='_tab_PCAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION')))
-    ____GANSS_AddUtcModelsReq_iE_Extensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____GANSS_AddUtcModelsReq_iE_Extensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___GANSS_AddUtcModelsReq_iE_Extensions__item__extensionValue._const_tab = ____GANSS_AddUtcModelsReq_iE_Extensions__item__extensionValue_tab
     ___GANSS_AddUtcModelsReq_iE_Extensions__item__extensionValue._const_tab_at = ('..', 'id')
     ___GANSS_AddUtcModelsReq_iE_Extensions__item__extensionValue._const_tab_id = 'Extension'
@@ -12265,19 +12265,19 @@ class PCAP_IEs:
     __GANSS_AuxInfoReq_iE_Extensions__item_ = SEQ(name='_item_', mode=MODE_TYPE, typeref=ASN1RefType(('PCAP-Containers', 'ProtocolExtensionField')))
     ___GANSS_AuxInfoReq_iE_Extensions__item__id = INT(name='id', mode=MODE_TYPE, tag=(0, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION'), ['id']))
     ____GANSS_AuxInfoReq_iE_Extensions__item__id_tab = CLASS(name='_tab_PCAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION')))
-    ____GANSS_AuxInfoReq_iE_Extensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____GANSS_AuxInfoReq_iE_Extensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___GANSS_AuxInfoReq_iE_Extensions__item__id._const_tab = ____GANSS_AuxInfoReq_iE_Extensions__item__id_tab
     ___GANSS_AuxInfoReq_iE_Extensions__item__id._const_tab_at = None
     ___GANSS_AuxInfoReq_iE_Extensions__item__id._const_tab_id = 'id'
     ___GANSS_AuxInfoReq_iE_Extensions__item__criticality = ENUM(name='criticality', mode=MODE_TYPE, tag=(1, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION'), ['criticality']))
     ____GANSS_AuxInfoReq_iE_Extensions__item__criticality_tab = CLASS(name='_tab_PCAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION')))
-    ____GANSS_AuxInfoReq_iE_Extensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____GANSS_AuxInfoReq_iE_Extensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___GANSS_AuxInfoReq_iE_Extensions__item__criticality._const_tab = ____GANSS_AuxInfoReq_iE_Extensions__item__criticality_tab
     ___GANSS_AuxInfoReq_iE_Extensions__item__criticality._const_tab_at = ('..', 'id')
     ___GANSS_AuxInfoReq_iE_Extensions__item__criticality._const_tab_id = 'criticality'
     ___GANSS_AuxInfoReq_iE_Extensions__item__extensionValue = OPEN(name='extensionValue', mode=MODE_TYPE, tag=(2, TAG_CONTEXT_SPEC, TAG_EXPLICIT), typeref=ASN1RefClassField(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION'), ['Extension']))
     ____GANSS_AuxInfoReq_iE_Extensions__item__extensionValue_tab = CLASS(name='_tab_PCAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION')))
-    ____GANSS_AuxInfoReq_iE_Extensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____GANSS_AuxInfoReq_iE_Extensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___GANSS_AuxInfoReq_iE_Extensions__item__extensionValue._const_tab = ____GANSS_AuxInfoReq_iE_Extensions__item__extensionValue_tab
     ___GANSS_AuxInfoReq_iE_Extensions__item__extensionValue._const_tab_at = ('..', 'id')
     ___GANSS_AuxInfoReq_iE_Extensions__item__extensionValue._const_tab_id = 'Extension'
@@ -12311,19 +12311,19 @@ class PCAP_IEs:
     __Ganss_utcModelReq_iE_Extensions__item_ = SEQ(name='_item_', mode=MODE_TYPE, typeref=ASN1RefType(('PCAP-Containers', 'ProtocolExtensionField')))
     ___Ganss_utcModelReq_iE_Extensions__item__id = INT(name='id', mode=MODE_TYPE, tag=(0, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION'), ['id']))
     ____Ganss_utcModelReq_iE_Extensions__item__id_tab = CLASS(name='_tab_PCAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION')))
-    ____Ganss_utcModelReq_iE_Extensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____Ganss_utcModelReq_iE_Extensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___Ganss_utcModelReq_iE_Extensions__item__id._const_tab = ____Ganss_utcModelReq_iE_Extensions__item__id_tab
     ___Ganss_utcModelReq_iE_Extensions__item__id._const_tab_at = None
     ___Ganss_utcModelReq_iE_Extensions__item__id._const_tab_id = 'id'
     ___Ganss_utcModelReq_iE_Extensions__item__criticality = ENUM(name='criticality', mode=MODE_TYPE, tag=(1, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION'), ['criticality']))
     ____Ganss_utcModelReq_iE_Extensions__item__criticality_tab = CLASS(name='_tab_PCAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION')))
-    ____Ganss_utcModelReq_iE_Extensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____Ganss_utcModelReq_iE_Extensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___Ganss_utcModelReq_iE_Extensions__item__criticality._const_tab = ____Ganss_utcModelReq_iE_Extensions__item__criticality_tab
     ___Ganss_utcModelReq_iE_Extensions__item__criticality._const_tab_at = ('..', 'id')
     ___Ganss_utcModelReq_iE_Extensions__item__criticality._const_tab_id = 'criticality'
     ___Ganss_utcModelReq_iE_Extensions__item__extensionValue = OPEN(name='extensionValue', mode=MODE_TYPE, tag=(2, TAG_CONTEXT_SPEC, TAG_EXPLICIT), typeref=ASN1RefClassField(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION'), ['Extension']))
     ____Ganss_utcModelReq_iE_Extensions__item__extensionValue_tab = CLASS(name='_tab_PCAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION')))
-    ____Ganss_utcModelReq_iE_Extensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____Ganss_utcModelReq_iE_Extensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___Ganss_utcModelReq_iE_Extensions__item__extensionValue._const_tab = ____Ganss_utcModelReq_iE_Extensions__item__extensionValue_tab
     ___Ganss_utcModelReq_iE_Extensions__item__extensionValue._const_tab_at = ('..', 'id')
     ___Ganss_utcModelReq_iE_Extensions__item__extensionValue._const_tab_id = 'Extension'
@@ -12352,19 +12352,19 @@ class PCAP_IEs:
     __Ganss_realTimeIntegrityReq_iE_Extensions__item_ = SEQ(name='_item_', mode=MODE_TYPE, typeref=ASN1RefType(('PCAP-Containers', 'ProtocolExtensionField')))
     ___Ganss_realTimeIntegrityReq_iE_Extensions__item__id = INT(name='id', mode=MODE_TYPE, tag=(0, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION'), ['id']))
     ____Ganss_realTimeIntegrityReq_iE_Extensions__item__id_tab = CLASS(name='_tab_PCAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION')))
-    ____Ganss_realTimeIntegrityReq_iE_Extensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____Ganss_realTimeIntegrityReq_iE_Extensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___Ganss_realTimeIntegrityReq_iE_Extensions__item__id._const_tab = ____Ganss_realTimeIntegrityReq_iE_Extensions__item__id_tab
     ___Ganss_realTimeIntegrityReq_iE_Extensions__item__id._const_tab_at = None
     ___Ganss_realTimeIntegrityReq_iE_Extensions__item__id._const_tab_id = 'id'
     ___Ganss_realTimeIntegrityReq_iE_Extensions__item__criticality = ENUM(name='criticality', mode=MODE_TYPE, tag=(1, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION'), ['criticality']))
     ____Ganss_realTimeIntegrityReq_iE_Extensions__item__criticality_tab = CLASS(name='_tab_PCAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION')))
-    ____Ganss_realTimeIntegrityReq_iE_Extensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____Ganss_realTimeIntegrityReq_iE_Extensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___Ganss_realTimeIntegrityReq_iE_Extensions__item__criticality._const_tab = ____Ganss_realTimeIntegrityReq_iE_Extensions__item__criticality_tab
     ___Ganss_realTimeIntegrityReq_iE_Extensions__item__criticality._const_tab_at = ('..', 'id')
     ___Ganss_realTimeIntegrityReq_iE_Extensions__item__criticality._const_tab_id = 'criticality'
     ___Ganss_realTimeIntegrityReq_iE_Extensions__item__extensionValue = OPEN(name='extensionValue', mode=MODE_TYPE, tag=(2, TAG_CONTEXT_SPEC, TAG_EXPLICIT), typeref=ASN1RefClassField(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION'), ['Extension']))
     ____Ganss_realTimeIntegrityReq_iE_Extensions__item__extensionValue_tab = CLASS(name='_tab_PCAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION')))
-    ____Ganss_realTimeIntegrityReq_iE_Extensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____Ganss_realTimeIntegrityReq_iE_Extensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___Ganss_realTimeIntegrityReq_iE_Extensions__item__extensionValue._const_tab = ____Ganss_realTimeIntegrityReq_iE_Extensions__item__extensionValue_tab
     ___Ganss_realTimeIntegrityReq_iE_Extensions__item__extensionValue._const_tab_at = ('..', 'id')
     ___Ganss_realTimeIntegrityReq_iE_Extensions__item__extensionValue._const_tab_id = 'Extension'
@@ -12393,19 +12393,19 @@ class PCAP_IEs:
     __Ganss_referenceMeasurementInfoReq_iE_Extensions__item_ = SEQ(name='_item_', mode=MODE_TYPE, typeref=ASN1RefType(('PCAP-Containers', 'ProtocolExtensionField')))
     ___Ganss_referenceMeasurementInfoReq_iE_Extensions__item__id = INT(name='id', mode=MODE_TYPE, tag=(0, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION'), ['id']))
     ____Ganss_referenceMeasurementInfoReq_iE_Extensions__item__id_tab = CLASS(name='_tab_PCAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION')))
-    ____Ganss_referenceMeasurementInfoReq_iE_Extensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____Ganss_referenceMeasurementInfoReq_iE_Extensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___Ganss_referenceMeasurementInfoReq_iE_Extensions__item__id._const_tab = ____Ganss_referenceMeasurementInfoReq_iE_Extensions__item__id_tab
     ___Ganss_referenceMeasurementInfoReq_iE_Extensions__item__id._const_tab_at = None
     ___Ganss_referenceMeasurementInfoReq_iE_Extensions__item__id._const_tab_id = 'id'
     ___Ganss_referenceMeasurementInfoReq_iE_Extensions__item__criticality = ENUM(name='criticality', mode=MODE_TYPE, tag=(1, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION'), ['criticality']))
     ____Ganss_referenceMeasurementInfoReq_iE_Extensions__item__criticality_tab = CLASS(name='_tab_PCAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION')))
-    ____Ganss_referenceMeasurementInfoReq_iE_Extensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____Ganss_referenceMeasurementInfoReq_iE_Extensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___Ganss_referenceMeasurementInfoReq_iE_Extensions__item__criticality._const_tab = ____Ganss_referenceMeasurementInfoReq_iE_Extensions__item__criticality_tab
     ___Ganss_referenceMeasurementInfoReq_iE_Extensions__item__criticality._const_tab_at = ('..', 'id')
     ___Ganss_referenceMeasurementInfoReq_iE_Extensions__item__criticality._const_tab_id = 'criticality'
     ___Ganss_referenceMeasurementInfoReq_iE_Extensions__item__extensionValue = OPEN(name='extensionValue', mode=MODE_TYPE, tag=(2, TAG_CONTEXT_SPEC, TAG_EXPLICIT), typeref=ASN1RefClassField(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION'), ['Extension']))
     ____Ganss_referenceMeasurementInfoReq_iE_Extensions__item__extensionValue_tab = CLASS(name='_tab_PCAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION')))
-    ____Ganss_referenceMeasurementInfoReq_iE_Extensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____Ganss_referenceMeasurementInfoReq_iE_Extensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___Ganss_referenceMeasurementInfoReq_iE_Extensions__item__extensionValue._const_tab = ____Ganss_referenceMeasurementInfoReq_iE_Extensions__item__extensionValue_tab
     ___Ganss_referenceMeasurementInfoReq_iE_Extensions__item__extensionValue._const_tab_at = ('..', 'id')
     ___Ganss_referenceMeasurementInfoReq_iE_Extensions__item__extensionValue._const_tab_id = 'Extension'
@@ -12436,19 +12436,19 @@ class PCAP_IEs:
     __Ganss_TimeModel_Gnss_Gnss_iE_Extensions__item_ = SEQ(name='_item_', mode=MODE_TYPE, typeref=ASN1RefType(('PCAP-Containers', 'ProtocolExtensionField')))
     ___Ganss_TimeModel_Gnss_Gnss_iE_Extensions__item__id = INT(name='id', mode=MODE_TYPE, tag=(0, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION'), ['id']))
     ____Ganss_TimeModel_Gnss_Gnss_iE_Extensions__item__id_tab = CLASS(name='_tab_PCAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION')))
-    ____Ganss_TimeModel_Gnss_Gnss_iE_Extensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____Ganss_TimeModel_Gnss_Gnss_iE_Extensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___Ganss_TimeModel_Gnss_Gnss_iE_Extensions__item__id._const_tab = ____Ganss_TimeModel_Gnss_Gnss_iE_Extensions__item__id_tab
     ___Ganss_TimeModel_Gnss_Gnss_iE_Extensions__item__id._const_tab_at = None
     ___Ganss_TimeModel_Gnss_Gnss_iE_Extensions__item__id._const_tab_id = 'id'
     ___Ganss_TimeModel_Gnss_Gnss_iE_Extensions__item__criticality = ENUM(name='criticality', mode=MODE_TYPE, tag=(1, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION'), ['criticality']))
     ____Ganss_TimeModel_Gnss_Gnss_iE_Extensions__item__criticality_tab = CLASS(name='_tab_PCAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION')))
-    ____Ganss_TimeModel_Gnss_Gnss_iE_Extensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____Ganss_TimeModel_Gnss_Gnss_iE_Extensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___Ganss_TimeModel_Gnss_Gnss_iE_Extensions__item__criticality._const_tab = ____Ganss_TimeModel_Gnss_Gnss_iE_Extensions__item__criticality_tab
     ___Ganss_TimeModel_Gnss_Gnss_iE_Extensions__item__criticality._const_tab_at = ('..', 'id')
     ___Ganss_TimeModel_Gnss_Gnss_iE_Extensions__item__criticality._const_tab_id = 'criticality'
     ___Ganss_TimeModel_Gnss_Gnss_iE_Extensions__item__extensionValue = OPEN(name='extensionValue', mode=MODE_TYPE, tag=(2, TAG_CONTEXT_SPEC, TAG_EXPLICIT), typeref=ASN1RefClassField(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION'), ['Extension']))
     ____Ganss_TimeModel_Gnss_Gnss_iE_Extensions__item__extensionValue_tab = CLASS(name='_tab_PCAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION')))
-    ____Ganss_TimeModel_Gnss_Gnss_iE_Extensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____Ganss_TimeModel_Gnss_Gnss_iE_Extensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___Ganss_TimeModel_Gnss_Gnss_iE_Extensions__item__extensionValue._const_tab = ____Ganss_TimeModel_Gnss_Gnss_iE_Extensions__item__extensionValue_tab
     ___Ganss_TimeModel_Gnss_Gnss_iE_Extensions__item__extensionValue._const_tab_at = ('..', 'id')
     ___Ganss_TimeModel_Gnss_Gnss_iE_Extensions__item__extensionValue._const_tab_id = 'Extension'
@@ -12486,19 +12486,19 @@ class PCAP_IEs:
     __UtcModel_iE_Extensions__item_ = SEQ(name='_item_', mode=MODE_TYPE, typeref=ASN1RefType(('PCAP-Containers', 'ProtocolExtensionField')))
     ___UtcModel_iE_Extensions__item__id = INT(name='id', mode=MODE_TYPE, tag=(0, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION'), ['id']))
     ____UtcModel_iE_Extensions__item__id_tab = CLASS(name='_tab_PCAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION')))
-    ____UtcModel_iE_Extensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____UtcModel_iE_Extensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___UtcModel_iE_Extensions__item__id._const_tab = ____UtcModel_iE_Extensions__item__id_tab
     ___UtcModel_iE_Extensions__item__id._const_tab_at = None
     ___UtcModel_iE_Extensions__item__id._const_tab_id = 'id'
     ___UtcModel_iE_Extensions__item__criticality = ENUM(name='criticality', mode=MODE_TYPE, tag=(1, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION'), ['criticality']))
     ____UtcModel_iE_Extensions__item__criticality_tab = CLASS(name='_tab_PCAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION')))
-    ____UtcModel_iE_Extensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____UtcModel_iE_Extensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___UtcModel_iE_Extensions__item__criticality._const_tab = ____UtcModel_iE_Extensions__item__criticality_tab
     ___UtcModel_iE_Extensions__item__criticality._const_tab_at = ('..', 'id')
     ___UtcModel_iE_Extensions__item__criticality._const_tab_id = 'criticality'
     ___UtcModel_iE_Extensions__item__extensionValue = OPEN(name='extensionValue', mode=MODE_TYPE, tag=(2, TAG_CONTEXT_SPEC, TAG_EXPLICIT), typeref=ASN1RefClassField(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION'), ['Extension']))
     ____UtcModel_iE_Extensions__item__extensionValue_tab = CLASS(name='_tab_PCAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION')))
-    ____UtcModel_iE_Extensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____UtcModel_iE_Extensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___UtcModel_iE_Extensions__item__extensionValue._const_tab = ____UtcModel_iE_Extensions__item__extensionValue_tab
     ___UtcModel_iE_Extensions__item__extensionValue._const_tab_at = ('..', 'id')
     ___UtcModel_iE_Extensions__item__extensionValue._const_tab_id = 'Extension'
@@ -12527,19 +12527,19 @@ class PCAP_IEs:
     __IonosphericModel_iE_Extensions__item_ = SEQ(name='_item_', mode=MODE_TYPE, typeref=ASN1RefType(('PCAP-Containers', 'ProtocolExtensionField')))
     ___IonosphericModel_iE_Extensions__item__id = INT(name='id', mode=MODE_TYPE, tag=(0, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION'), ['id']))
     ____IonosphericModel_iE_Extensions__item__id_tab = CLASS(name='_tab_PCAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION')))
-    ____IonosphericModel_iE_Extensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____IonosphericModel_iE_Extensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___IonosphericModel_iE_Extensions__item__id._const_tab = ____IonosphericModel_iE_Extensions__item__id_tab
     ___IonosphericModel_iE_Extensions__item__id._const_tab_at = None
     ___IonosphericModel_iE_Extensions__item__id._const_tab_id = 'id'
     ___IonosphericModel_iE_Extensions__item__criticality = ENUM(name='criticality', mode=MODE_TYPE, tag=(1, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION'), ['criticality']))
     ____IonosphericModel_iE_Extensions__item__criticality_tab = CLASS(name='_tab_PCAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION')))
-    ____IonosphericModel_iE_Extensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____IonosphericModel_iE_Extensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___IonosphericModel_iE_Extensions__item__criticality._const_tab = ____IonosphericModel_iE_Extensions__item__criticality_tab
     ___IonosphericModel_iE_Extensions__item__criticality._const_tab_at = ('..', 'id')
     ___IonosphericModel_iE_Extensions__item__criticality._const_tab_id = 'criticality'
     ___IonosphericModel_iE_Extensions__item__extensionValue = OPEN(name='extensionValue', mode=MODE_TYPE, tag=(2, TAG_CONTEXT_SPEC, TAG_EXPLICIT), typeref=ASN1RefClassField(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION'), ['Extension']))
     ____IonosphericModel_iE_Extensions__item__extensionValue_tab = CLASS(name='_tab_PCAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION')))
-    ____IonosphericModel_iE_Extensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____IonosphericModel_iE_Extensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___IonosphericModel_iE_Extensions__item__extensionValue._const_tab = ____IonosphericModel_iE_Extensions__item__extensionValue_tab
     ___IonosphericModel_iE_Extensions__item__extensionValue._const_tab_at = ('..', 'id')
     ___IonosphericModel_iE_Extensions__item__extensionValue._const_tab_id = 'Extension'
@@ -12569,19 +12569,19 @@ class PCAP_IEs:
     __NavigationModel_iE_Extensions__item_ = SEQ(name='_item_', mode=MODE_TYPE, typeref=ASN1RefType(('PCAP-Containers', 'ProtocolExtensionField')))
     ___NavigationModel_iE_Extensions__item__id = INT(name='id', mode=MODE_TYPE, tag=(0, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION'), ['id']))
     ____NavigationModel_iE_Extensions__item__id_tab = CLASS(name='_tab_PCAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION')))
-    ____NavigationModel_iE_Extensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____NavigationModel_iE_Extensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___NavigationModel_iE_Extensions__item__id._const_tab = ____NavigationModel_iE_Extensions__item__id_tab
     ___NavigationModel_iE_Extensions__item__id._const_tab_at = None
     ___NavigationModel_iE_Extensions__item__id._const_tab_id = 'id'
     ___NavigationModel_iE_Extensions__item__criticality = ENUM(name='criticality', mode=MODE_TYPE, tag=(1, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION'), ['criticality']))
     ____NavigationModel_iE_Extensions__item__criticality_tab = CLASS(name='_tab_PCAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION')))
-    ____NavigationModel_iE_Extensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____NavigationModel_iE_Extensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___NavigationModel_iE_Extensions__item__criticality._const_tab = ____NavigationModel_iE_Extensions__item__criticality_tab
     ___NavigationModel_iE_Extensions__item__criticality._const_tab_at = ('..', 'id')
     ___NavigationModel_iE_Extensions__item__criticality._const_tab_id = 'criticality'
     ___NavigationModel_iE_Extensions__item__extensionValue = OPEN(name='extensionValue', mode=MODE_TYPE, tag=(2, TAG_CONTEXT_SPEC, TAG_EXPLICIT), typeref=ASN1RefClassField(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION'), ['Extension']))
     ____NavigationModel_iE_Extensions__item__extensionValue_tab = CLASS(name='_tab_PCAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION')))
-    ____NavigationModel_iE_Extensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____NavigationModel_iE_Extensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___NavigationModel_iE_Extensions__item__extensionValue._const_tab = ____NavigationModel_iE_Extensions__item__extensionValue_tab
     ___NavigationModel_iE_Extensions__item__extensionValue._const_tab_at = ('..', 'id')
     ___NavigationModel_iE_Extensions__item__extensionValue._const_tab_id = 'Extension'
@@ -12617,19 +12617,19 @@ class PCAP_IEs:
     __NavModelAdditionalData_iE_Extensions__item_ = SEQ(name='_item_', mode=MODE_TYPE, typeref=ASN1RefType(('PCAP-Containers', 'ProtocolExtensionField')))
     ___NavModelAdditionalData_iE_Extensions__item__id = INT(name='id', mode=MODE_TYPE, tag=(0, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION'), ['id']))
     ____NavModelAdditionalData_iE_Extensions__item__id_tab = CLASS(name='_tab_PCAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION')))
-    ____NavModelAdditionalData_iE_Extensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____NavModelAdditionalData_iE_Extensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___NavModelAdditionalData_iE_Extensions__item__id._const_tab = ____NavModelAdditionalData_iE_Extensions__item__id_tab
     ___NavModelAdditionalData_iE_Extensions__item__id._const_tab_at = None
     ___NavModelAdditionalData_iE_Extensions__item__id._const_tab_id = 'id'
     ___NavModelAdditionalData_iE_Extensions__item__criticality = ENUM(name='criticality', mode=MODE_TYPE, tag=(1, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION'), ['criticality']))
     ____NavModelAdditionalData_iE_Extensions__item__criticality_tab = CLASS(name='_tab_PCAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION')))
-    ____NavModelAdditionalData_iE_Extensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____NavModelAdditionalData_iE_Extensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___NavModelAdditionalData_iE_Extensions__item__criticality._const_tab = ____NavModelAdditionalData_iE_Extensions__item__criticality_tab
     ___NavModelAdditionalData_iE_Extensions__item__criticality._const_tab_at = ('..', 'id')
     ___NavModelAdditionalData_iE_Extensions__item__criticality._const_tab_id = 'criticality'
     ___NavModelAdditionalData_iE_Extensions__item__extensionValue = OPEN(name='extensionValue', mode=MODE_TYPE, tag=(2, TAG_CONTEXT_SPEC, TAG_EXPLICIT), typeref=ASN1RefClassField(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION'), ['Extension']))
     ____NavModelAdditionalData_iE_Extensions__item__extensionValue_tab = CLASS(name='_tab_PCAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION')))
-    ____NavModelAdditionalData_iE_Extensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____NavModelAdditionalData_iE_Extensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___NavModelAdditionalData_iE_Extensions__item__extensionValue._const_tab = ____NavModelAdditionalData_iE_Extensions__item__extensionValue_tab
     ___NavModelAdditionalData_iE_Extensions__item__extensionValue._const_tab_at = ('..', 'id')
     ___NavModelAdditionalData_iE_Extensions__item__extensionValue._const_tab_id = 'Extension'
@@ -12670,19 +12670,19 @@ class PCAP_IEs:
     __SatelliteRelatedData_iE_Extensions__item_ = SEQ(name='_item_', mode=MODE_TYPE, typeref=ASN1RefType(('PCAP-Containers', 'ProtocolExtensionField')))
     ___SatelliteRelatedData_iE_Extensions__item__id = INT(name='id', mode=MODE_TYPE, tag=(0, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION'), ['id']))
     ____SatelliteRelatedData_iE_Extensions__item__id_tab = CLASS(name='_tab_PCAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION')))
-    ____SatelliteRelatedData_iE_Extensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____SatelliteRelatedData_iE_Extensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___SatelliteRelatedData_iE_Extensions__item__id._const_tab = ____SatelliteRelatedData_iE_Extensions__item__id_tab
     ___SatelliteRelatedData_iE_Extensions__item__id._const_tab_at = None
     ___SatelliteRelatedData_iE_Extensions__item__id._const_tab_id = 'id'
     ___SatelliteRelatedData_iE_Extensions__item__criticality = ENUM(name='criticality', mode=MODE_TYPE, tag=(1, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION'), ['criticality']))
     ____SatelliteRelatedData_iE_Extensions__item__criticality_tab = CLASS(name='_tab_PCAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION')))
-    ____SatelliteRelatedData_iE_Extensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____SatelliteRelatedData_iE_Extensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___SatelliteRelatedData_iE_Extensions__item__criticality._const_tab = ____SatelliteRelatedData_iE_Extensions__item__criticality_tab
     ___SatelliteRelatedData_iE_Extensions__item__criticality._const_tab_at = ('..', 'id')
     ___SatelliteRelatedData_iE_Extensions__item__criticality._const_tab_id = 'criticality'
     ___SatelliteRelatedData_iE_Extensions__item__extensionValue = OPEN(name='extensionValue', mode=MODE_TYPE, tag=(2, TAG_CONTEXT_SPEC, TAG_EXPLICIT), typeref=ASN1RefClassField(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION'), ['Extension']))
     ____SatelliteRelatedData_iE_Extensions__item__extensionValue_tab = CLASS(name='_tab_PCAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION')))
-    ____SatelliteRelatedData_iE_Extensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____SatelliteRelatedData_iE_Extensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___SatelliteRelatedData_iE_Extensions__item__extensionValue._const_tab = ____SatelliteRelatedData_iE_Extensions__item__extensionValue_tab
     ___SatelliteRelatedData_iE_Extensions__item__extensionValue._const_tab_at = ('..', 'id')
     ___SatelliteRelatedData_iE_Extensions__item__extensionValue._const_tab_id = 'Extension'
@@ -12718,19 +12718,19 @@ class PCAP_IEs:
     __NavigationModelGANSS_iE_Extensions__item_ = SEQ(name='_item_', mode=MODE_TYPE, typeref=ASN1RefType(('PCAP-Containers', 'ProtocolExtensionField')))
     ___NavigationModelGANSS_iE_Extensions__item__id = INT(name='id', mode=MODE_TYPE, tag=(0, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION'), ['id']))
     ____NavigationModelGANSS_iE_Extensions__item__id_tab = CLASS(name='_tab_PCAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION')))
-    ____NavigationModelGANSS_iE_Extensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____NavigationModelGANSS_iE_Extensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___NavigationModelGANSS_iE_Extensions__item__id._const_tab = ____NavigationModelGANSS_iE_Extensions__item__id_tab
     ___NavigationModelGANSS_iE_Extensions__item__id._const_tab_at = None
     ___NavigationModelGANSS_iE_Extensions__item__id._const_tab_id = 'id'
     ___NavigationModelGANSS_iE_Extensions__item__criticality = ENUM(name='criticality', mode=MODE_TYPE, tag=(1, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION'), ['criticality']))
     ____NavigationModelGANSS_iE_Extensions__item__criticality_tab = CLASS(name='_tab_PCAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION')))
-    ____NavigationModelGANSS_iE_Extensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____NavigationModelGANSS_iE_Extensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___NavigationModelGANSS_iE_Extensions__item__criticality._const_tab = ____NavigationModelGANSS_iE_Extensions__item__criticality_tab
     ___NavigationModelGANSS_iE_Extensions__item__criticality._const_tab_at = ('..', 'id')
     ___NavigationModelGANSS_iE_Extensions__item__criticality._const_tab_id = 'criticality'
     ___NavigationModelGANSS_iE_Extensions__item__extensionValue = OPEN(name='extensionValue', mode=MODE_TYPE, tag=(2, TAG_CONTEXT_SPEC, TAG_EXPLICIT), typeref=ASN1RefClassField(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION'), ['Extension']))
     ____NavigationModelGANSS_iE_Extensions__item__extensionValue_tab = CLASS(name='_tab_PCAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION')))
-    ____NavigationModelGANSS_iE_Extensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____NavigationModelGANSS_iE_Extensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___NavigationModelGANSS_iE_Extensions__item__extensionValue._const_tab = ____NavigationModelGANSS_iE_Extensions__item__extensionValue_tab
     ___NavigationModelGANSS_iE_Extensions__item__extensionValue._const_tab_at = ('..', 'id')
     ___NavigationModelGANSS_iE_Extensions__item__extensionValue._const_tab_id = 'Extension'
@@ -12771,19 +12771,19 @@ class PCAP_IEs:
     __SatelliteRelatedDataGANSS_iE_Extensions__item_ = SEQ(name='_item_', mode=MODE_TYPE, typeref=ASN1RefType(('PCAP-Containers', 'ProtocolExtensionField')))
     ___SatelliteRelatedDataGANSS_iE_Extensions__item__id = INT(name='id', mode=MODE_TYPE, tag=(0, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION'), ['id']))
     ____SatelliteRelatedDataGANSS_iE_Extensions__item__id_tab = CLASS(name='_tab_PCAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION')))
-    ____SatelliteRelatedDataGANSS_iE_Extensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____SatelliteRelatedDataGANSS_iE_Extensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___SatelliteRelatedDataGANSS_iE_Extensions__item__id._const_tab = ____SatelliteRelatedDataGANSS_iE_Extensions__item__id_tab
     ___SatelliteRelatedDataGANSS_iE_Extensions__item__id._const_tab_at = None
     ___SatelliteRelatedDataGANSS_iE_Extensions__item__id._const_tab_id = 'id'
     ___SatelliteRelatedDataGANSS_iE_Extensions__item__criticality = ENUM(name='criticality', mode=MODE_TYPE, tag=(1, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION'), ['criticality']))
     ____SatelliteRelatedDataGANSS_iE_Extensions__item__criticality_tab = CLASS(name='_tab_PCAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION')))
-    ____SatelliteRelatedDataGANSS_iE_Extensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____SatelliteRelatedDataGANSS_iE_Extensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___SatelliteRelatedDataGANSS_iE_Extensions__item__criticality._const_tab = ____SatelliteRelatedDataGANSS_iE_Extensions__item__criticality_tab
     ___SatelliteRelatedDataGANSS_iE_Extensions__item__criticality._const_tab_at = ('..', 'id')
     ___SatelliteRelatedDataGANSS_iE_Extensions__item__criticality._const_tab_id = 'criticality'
     ___SatelliteRelatedDataGANSS_iE_Extensions__item__extensionValue = OPEN(name='extensionValue', mode=MODE_TYPE, tag=(2, TAG_CONTEXT_SPEC, TAG_EXPLICIT), typeref=ASN1RefClassField(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION'), ['Extension']))
     ____SatelliteRelatedDataGANSS_iE_Extensions__item__extensionValue_tab = CLASS(name='_tab_PCAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION')))
-    ____SatelliteRelatedDataGANSS_iE_Extensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____SatelliteRelatedDataGANSS_iE_Extensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___SatelliteRelatedDataGANSS_iE_Extensions__item__extensionValue._const_tab = ____SatelliteRelatedDataGANSS_iE_Extensions__item__extensionValue_tab
     ___SatelliteRelatedDataGANSS_iE_Extensions__item__extensionValue._const_tab_at = ('..', 'id')
     ___SatelliteRelatedDataGANSS_iE_Extensions__item__extensionValue._const_tab_id = 'Extension'
@@ -12825,19 +12825,19 @@ class PCAP_IEs:
     __AlmanacAndSatelliteHealthSIB_InfoType_iE_Extensions__item_ = SEQ(name='_item_', mode=MODE_TYPE, typeref=ASN1RefType(('PCAP-Containers', 'ProtocolExtensionField')))
     ___AlmanacAndSatelliteHealthSIB_InfoType_iE_Extensions__item__id = INT(name='id', mode=MODE_TYPE, tag=(0, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION'), ['id']))
     ____AlmanacAndSatelliteHealthSIB_InfoType_iE_Extensions__item__id_tab = CLASS(name='_tab_PCAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION')))
-    ____AlmanacAndSatelliteHealthSIB_InfoType_iE_Extensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____AlmanacAndSatelliteHealthSIB_InfoType_iE_Extensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___AlmanacAndSatelliteHealthSIB_InfoType_iE_Extensions__item__id._const_tab = ____AlmanacAndSatelliteHealthSIB_InfoType_iE_Extensions__item__id_tab
     ___AlmanacAndSatelliteHealthSIB_InfoType_iE_Extensions__item__id._const_tab_at = None
     ___AlmanacAndSatelliteHealthSIB_InfoType_iE_Extensions__item__id._const_tab_id = 'id'
     ___AlmanacAndSatelliteHealthSIB_InfoType_iE_Extensions__item__criticality = ENUM(name='criticality', mode=MODE_TYPE, tag=(1, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION'), ['criticality']))
     ____AlmanacAndSatelliteHealthSIB_InfoType_iE_Extensions__item__criticality_tab = CLASS(name='_tab_PCAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION')))
-    ____AlmanacAndSatelliteHealthSIB_InfoType_iE_Extensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____AlmanacAndSatelliteHealthSIB_InfoType_iE_Extensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___AlmanacAndSatelliteHealthSIB_InfoType_iE_Extensions__item__criticality._const_tab = ____AlmanacAndSatelliteHealthSIB_InfoType_iE_Extensions__item__criticality_tab
     ___AlmanacAndSatelliteHealthSIB_InfoType_iE_Extensions__item__criticality._const_tab_at = ('..', 'id')
     ___AlmanacAndSatelliteHealthSIB_InfoType_iE_Extensions__item__criticality._const_tab_id = 'criticality'
     ___AlmanacAndSatelliteHealthSIB_InfoType_iE_Extensions__item__extensionValue = OPEN(name='extensionValue', mode=MODE_TYPE, tag=(2, TAG_CONTEXT_SPEC, TAG_EXPLICIT), typeref=ASN1RefClassField(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION'), ['Extension']))
     ____AlmanacAndSatelliteHealthSIB_InfoType_iE_Extensions__item__extensionValue_tab = CLASS(name='_tab_PCAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION')))
-    ____AlmanacAndSatelliteHealthSIB_InfoType_iE_Extensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____AlmanacAndSatelliteHealthSIB_InfoType_iE_Extensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___AlmanacAndSatelliteHealthSIB_InfoType_iE_Extensions__item__extensionValue._const_tab = ____AlmanacAndSatelliteHealthSIB_InfoType_iE_Extensions__item__extensionValue_tab
     ___AlmanacAndSatelliteHealthSIB_InfoType_iE_Extensions__item__extensionValue._const_tab_at = ('..', 'id')
     ___AlmanacAndSatelliteHealthSIB_InfoType_iE_Extensions__item__extensionValue._const_tab_id = 'Extension'
@@ -12876,19 +12876,19 @@ class PCAP_IEs:
     ___MessageStructure__item__iE_Extensions__item_ = SEQ(name='_item_', mode=MODE_TYPE, typeref=ASN1RefType(('PCAP-Containers', 'ProtocolExtensionField')))
     ____MessageStructure__item__iE_Extensions__item__id = INT(name='id', mode=MODE_TYPE, tag=(0, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION'), ['id']))
     _____MessageStructure__item__iE_Extensions__item__id_tab = CLASS(name='_tab_PCAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION')))
-    _____MessageStructure__item__iE_Extensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    _____MessageStructure__item__iE_Extensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ____MessageStructure__item__iE_Extensions__item__id._const_tab = _____MessageStructure__item__iE_Extensions__item__id_tab
     ____MessageStructure__item__iE_Extensions__item__id._const_tab_at = None
     ____MessageStructure__item__iE_Extensions__item__id._const_tab_id = 'id'
     ____MessageStructure__item__iE_Extensions__item__criticality = ENUM(name='criticality', mode=MODE_TYPE, tag=(1, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION'), ['criticality']))
     _____MessageStructure__item__iE_Extensions__item__criticality_tab = CLASS(name='_tab_PCAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION')))
-    _____MessageStructure__item__iE_Extensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    _____MessageStructure__item__iE_Extensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ____MessageStructure__item__iE_Extensions__item__criticality._const_tab = _____MessageStructure__item__iE_Extensions__item__criticality_tab
     ____MessageStructure__item__iE_Extensions__item__criticality._const_tab_at = ('..', 'id')
     ____MessageStructure__item__iE_Extensions__item__criticality._const_tab_id = 'criticality'
     ____MessageStructure__item__iE_Extensions__item__extensionValue = OPEN(name='extensionValue', mode=MODE_TYPE, tag=(2, TAG_CONTEXT_SPEC, TAG_EXPLICIT), typeref=ASN1RefClassField(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION'), ['Extension']))
     _____MessageStructure__item__iE_Extensions__item__extensionValue_tab = CLASS(name='_tab_PCAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION')))
-    _____MessageStructure__item__iE_Extensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    _____MessageStructure__item__iE_Extensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ____MessageStructure__item__iE_Extensions__item__extensionValue._const_tab = _____MessageStructure__item__iE_Extensions__item__extensionValue_tab
     ____MessageStructure__item__iE_Extensions__item__extensionValue._const_tab_at = ('..', 'id')
     ____MessageStructure__item__iE_Extensions__item__extensionValue._const_tab_id = 'Extension'
@@ -12924,19 +12924,19 @@ class PCAP_IEs:
     __MeasInstructionsUsed_iE_Extensions__item_ = SEQ(name='_item_', mode=MODE_TYPE, typeref=ASN1RefType(('PCAP-Containers', 'ProtocolExtensionField')))
     ___MeasInstructionsUsed_iE_Extensions__item__id = INT(name='id', mode=MODE_TYPE, tag=(0, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION'), ['id']))
     ____MeasInstructionsUsed_iE_Extensions__item__id_tab = CLASS(name='_tab_PCAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION')))
-    ____MeasInstructionsUsed_iE_Extensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____MeasInstructionsUsed_iE_Extensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___MeasInstructionsUsed_iE_Extensions__item__id._const_tab = ____MeasInstructionsUsed_iE_Extensions__item__id_tab
     ___MeasInstructionsUsed_iE_Extensions__item__id._const_tab_at = None
     ___MeasInstructionsUsed_iE_Extensions__item__id._const_tab_id = 'id'
     ___MeasInstructionsUsed_iE_Extensions__item__criticality = ENUM(name='criticality', mode=MODE_TYPE, tag=(1, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION'), ['criticality']))
     ____MeasInstructionsUsed_iE_Extensions__item__criticality_tab = CLASS(name='_tab_PCAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION')))
-    ____MeasInstructionsUsed_iE_Extensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____MeasInstructionsUsed_iE_Extensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___MeasInstructionsUsed_iE_Extensions__item__criticality._const_tab = ____MeasInstructionsUsed_iE_Extensions__item__criticality_tab
     ___MeasInstructionsUsed_iE_Extensions__item__criticality._const_tab_at = ('..', 'id')
     ___MeasInstructionsUsed_iE_Extensions__item__criticality._const_tab_id = 'criticality'
     ___MeasInstructionsUsed_iE_Extensions__item__extensionValue = OPEN(name='extensionValue', mode=MODE_TYPE, tag=(2, TAG_CONTEXT_SPEC, TAG_EXPLICIT), typeref=ASN1RefClassField(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION'), ['Extension']))
     ____MeasInstructionsUsed_iE_Extensions__item__extensionValue_tab = CLASS(name='_tab_PCAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION')))
-    ____MeasInstructionsUsed_iE_Extensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____MeasInstructionsUsed_iE_Extensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___MeasInstructionsUsed_iE_Extensions__item__extensionValue._const_tab = ____MeasInstructionsUsed_iE_Extensions__item__extensionValue_tab
     ___MeasInstructionsUsed_iE_Extensions__item__extensionValue._const_tab_at = ('..', 'id')
     ___MeasInstructionsUsed_iE_Extensions__item__extensionValue._const_tab_id = 'Extension'
@@ -12967,19 +12967,19 @@ class PCAP_IEs:
     __MeasurementValidity_iE_Extensions__item_ = SEQ(name='_item_', mode=MODE_TYPE, typeref=ASN1RefType(('PCAP-Containers', 'ProtocolExtensionField')))
     ___MeasurementValidity_iE_Extensions__item__id = INT(name='id', mode=MODE_TYPE, tag=(0, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION'), ['id']))
     ____MeasurementValidity_iE_Extensions__item__id_tab = CLASS(name='_tab_PCAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION')))
-    ____MeasurementValidity_iE_Extensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____MeasurementValidity_iE_Extensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___MeasurementValidity_iE_Extensions__item__id._const_tab = ____MeasurementValidity_iE_Extensions__item__id_tab
     ___MeasurementValidity_iE_Extensions__item__id._const_tab_at = None
     ___MeasurementValidity_iE_Extensions__item__id._const_tab_id = 'id'
     ___MeasurementValidity_iE_Extensions__item__criticality = ENUM(name='criticality', mode=MODE_TYPE, tag=(1, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION'), ['criticality']))
     ____MeasurementValidity_iE_Extensions__item__criticality_tab = CLASS(name='_tab_PCAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION')))
-    ____MeasurementValidity_iE_Extensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____MeasurementValidity_iE_Extensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___MeasurementValidity_iE_Extensions__item__criticality._const_tab = ____MeasurementValidity_iE_Extensions__item__criticality_tab
     ___MeasurementValidity_iE_Extensions__item__criticality._const_tab_at = ('..', 'id')
     ___MeasurementValidity_iE_Extensions__item__criticality._const_tab_id = 'criticality'
     ___MeasurementValidity_iE_Extensions__item__extensionValue = OPEN(name='extensionValue', mode=MODE_TYPE, tag=(2, TAG_CONTEXT_SPEC, TAG_EXPLICIT), typeref=ASN1RefClassField(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION'), ['Extension']))
     ____MeasurementValidity_iE_Extensions__item__extensionValue_tab = CLASS(name='_tab_PCAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION')))
-    ____MeasurementValidity_iE_Extensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____MeasurementValidity_iE_Extensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___MeasurementValidity_iE_Extensions__item__extensionValue._const_tab = ____MeasurementValidity_iE_Extensions__item__extensionValue_tab
     ___MeasurementValidity_iE_Extensions__item__extensionValue._const_tab_at = ('..', 'id')
     ___MeasurementValidity_iE_Extensions__item__extensionValue._const_tab_id = 'Extension'
@@ -13015,19 +13015,19 @@ class PCAP_IEs:
     __OTDOA_MeasurementGroup_iE_Extensions__item_ = SEQ(name='_item_', mode=MODE_TYPE, typeref=ASN1RefType(('PCAP-Containers', 'ProtocolExtensionField')))
     ___OTDOA_MeasurementGroup_iE_Extensions__item__id = INT(name='id', mode=MODE_TYPE, tag=(0, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION'), ['id']))
     ____OTDOA_MeasurementGroup_iE_Extensions__item__id_tab = CLASS(name='_tab_PCAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION')))
-    ____OTDOA_MeasurementGroup_iE_Extensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____OTDOA_MeasurementGroup_iE_Extensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___OTDOA_MeasurementGroup_iE_Extensions__item__id._const_tab = ____OTDOA_MeasurementGroup_iE_Extensions__item__id_tab
     ___OTDOA_MeasurementGroup_iE_Extensions__item__id._const_tab_at = None
     ___OTDOA_MeasurementGroup_iE_Extensions__item__id._const_tab_id = 'id'
     ___OTDOA_MeasurementGroup_iE_Extensions__item__criticality = ENUM(name='criticality', mode=MODE_TYPE, tag=(1, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION'), ['criticality']))
     ____OTDOA_MeasurementGroup_iE_Extensions__item__criticality_tab = CLASS(name='_tab_PCAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION')))
-    ____OTDOA_MeasurementGroup_iE_Extensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____OTDOA_MeasurementGroup_iE_Extensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___OTDOA_MeasurementGroup_iE_Extensions__item__criticality._const_tab = ____OTDOA_MeasurementGroup_iE_Extensions__item__criticality_tab
     ___OTDOA_MeasurementGroup_iE_Extensions__item__criticality._const_tab_at = ('..', 'id')
     ___OTDOA_MeasurementGroup_iE_Extensions__item__criticality._const_tab_id = 'criticality'
     ___OTDOA_MeasurementGroup_iE_Extensions__item__extensionValue = OPEN(name='extensionValue', mode=MODE_TYPE, tag=(2, TAG_CONTEXT_SPEC, TAG_EXPLICIT), typeref=ASN1RefClassField(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION'), ['Extension']))
     ____OTDOA_MeasurementGroup_iE_Extensions__item__extensionValue_tab = CLASS(name='_tab_PCAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION')))
-    ____OTDOA_MeasurementGroup_iE_Extensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____OTDOA_MeasurementGroup_iE_Extensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___OTDOA_MeasurementGroup_iE_Extensions__item__extensionValue._const_tab = ____OTDOA_MeasurementGroup_iE_Extensions__item__extensionValue_tab
     ___OTDOA_MeasurementGroup_iE_Extensions__item__extensionValue._const_tab_at = ('..', 'id')
     ___OTDOA_MeasurementGroup_iE_Extensions__item__extensionValue._const_tab_id = 'Extension'
@@ -13062,7 +13062,7 @@ class PCAP_IEs:
     ____OTDOA_ReferenceCellInfo_iE_Extensions__item__id_tab = CLASS(name='_tab_PCAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION')))
     _____OTDOA_ReferenceCellInfo_iE_Extensions__item__id_tab_val_Extension_0 = SEQ(name='Extension', mode=MODE_TYPE, typeref=ASN1RefType(('PCAP-IEs', 'TUTRANGANSSMeasurementValueInfo')))
     _____OTDOA_ReferenceCellInfo_iE_Extensions__item__id_tab_val_Extension_1 = SEQ(name='Extension', mode=MODE_TYPE, typeref=ASN1RefType(('PCAP-IEs', 'AdditionalMeasurementInforLCR')))
-    ____OTDOA_ReferenceCellInfo_iE_Extensions__item__id_tab._val = ASN1Set(rv=[dict([('id', 77), ('criticality', 'ignore'), ('Extension', _____OTDOA_ReferenceCellInfo_iE_Extensions__item__id_tab_val_Extension_0), ('presence', 'optional')]), dict([('id', 82), ('criticality', 'ignore'), ('Extension', _____OTDOA_ReferenceCellInfo_iE_Extensions__item__id_tab_val_Extension_1), ('presence', 'optional')])], rr=[], ev=None, er=[])
+    ____OTDOA_ReferenceCellInfo_iE_Extensions__item__id_tab._val = ASN1Set(rv=[dict([('id', 77), ('criticality', 'ignore'), ('Extension', _____OTDOA_ReferenceCellInfo_iE_Extensions__item__id_tab_val_Extension_0), ('presence', 'optional')]), dict([('id', 82), ('criticality', 'ignore'), ('Extension', _____OTDOA_ReferenceCellInfo_iE_Extensions__item__id_tab_val_Extension_1), ('presence', 'optional')])], rr=[], ev=[], er=[])
     ___OTDOA_ReferenceCellInfo_iE_Extensions__item__id._const_tab = ____OTDOA_ReferenceCellInfo_iE_Extensions__item__id_tab
     ___OTDOA_ReferenceCellInfo_iE_Extensions__item__id._const_tab_at = None
     ___OTDOA_ReferenceCellInfo_iE_Extensions__item__id._const_tab_id = 'id'
@@ -13103,19 +13103,19 @@ class PCAP_IEs:
     __OTDOA_ReferenceCellInfoSAS_centric_iE_Extensions__item_ = SEQ(name='_item_', mode=MODE_TYPE, typeref=ASN1RefType(('PCAP-Containers', 'ProtocolExtensionField')))
     ___OTDOA_ReferenceCellInfoSAS_centric_iE_Extensions__item__id = INT(name='id', mode=MODE_TYPE, tag=(0, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION'), ['id']))
     ____OTDOA_ReferenceCellInfoSAS_centric_iE_Extensions__item__id_tab = CLASS(name='_tab_PCAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION')))
-    ____OTDOA_ReferenceCellInfoSAS_centric_iE_Extensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____OTDOA_ReferenceCellInfoSAS_centric_iE_Extensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___OTDOA_ReferenceCellInfoSAS_centric_iE_Extensions__item__id._const_tab = ____OTDOA_ReferenceCellInfoSAS_centric_iE_Extensions__item__id_tab
     ___OTDOA_ReferenceCellInfoSAS_centric_iE_Extensions__item__id._const_tab_at = None
     ___OTDOA_ReferenceCellInfoSAS_centric_iE_Extensions__item__id._const_tab_id = 'id'
     ___OTDOA_ReferenceCellInfoSAS_centric_iE_Extensions__item__criticality = ENUM(name='criticality', mode=MODE_TYPE, tag=(1, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION'), ['criticality']))
     ____OTDOA_ReferenceCellInfoSAS_centric_iE_Extensions__item__criticality_tab = CLASS(name='_tab_PCAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION')))
-    ____OTDOA_ReferenceCellInfoSAS_centric_iE_Extensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____OTDOA_ReferenceCellInfoSAS_centric_iE_Extensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___OTDOA_ReferenceCellInfoSAS_centric_iE_Extensions__item__criticality._const_tab = ____OTDOA_ReferenceCellInfoSAS_centric_iE_Extensions__item__criticality_tab
     ___OTDOA_ReferenceCellInfoSAS_centric_iE_Extensions__item__criticality._const_tab_at = ('..', 'id')
     ___OTDOA_ReferenceCellInfoSAS_centric_iE_Extensions__item__criticality._const_tab_id = 'criticality'
     ___OTDOA_ReferenceCellInfoSAS_centric_iE_Extensions__item__extensionValue = OPEN(name='extensionValue', mode=MODE_TYPE, tag=(2, TAG_CONTEXT_SPEC, TAG_EXPLICIT), typeref=ASN1RefClassField(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION'), ['Extension']))
     ____OTDOA_ReferenceCellInfoSAS_centric_iE_Extensions__item__extensionValue_tab = CLASS(name='_tab_PCAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION')))
-    ____OTDOA_ReferenceCellInfoSAS_centric_iE_Extensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____OTDOA_ReferenceCellInfoSAS_centric_iE_Extensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___OTDOA_ReferenceCellInfoSAS_centric_iE_Extensions__item__extensionValue._const_tab = ____OTDOA_ReferenceCellInfoSAS_centric_iE_Extensions__item__extensionValue_tab
     ___OTDOA_ReferenceCellInfoSAS_centric_iE_Extensions__item__extensionValue._const_tab_at = ('..', 'id')
     ___OTDOA_ReferenceCellInfoSAS_centric_iE_Extensions__item__extensionValue._const_tab_id = 'Extension'
@@ -13152,19 +13152,19 @@ class PCAP_IEs:
     __OTDOA_NeighbourCellInfo_iE_Extensions__item_ = SEQ(name='_item_', mode=MODE_TYPE, typeref=ASN1RefType(('PCAP-Containers', 'ProtocolExtensionField')))
     ___OTDOA_NeighbourCellInfo_iE_Extensions__item__id = INT(name='id', mode=MODE_TYPE, tag=(0, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION'), ['id']))
     ____OTDOA_NeighbourCellInfo_iE_Extensions__item__id_tab = CLASS(name='_tab_PCAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION')))
-    ____OTDOA_NeighbourCellInfo_iE_Extensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____OTDOA_NeighbourCellInfo_iE_Extensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___OTDOA_NeighbourCellInfo_iE_Extensions__item__id._const_tab = ____OTDOA_NeighbourCellInfo_iE_Extensions__item__id_tab
     ___OTDOA_NeighbourCellInfo_iE_Extensions__item__id._const_tab_at = None
     ___OTDOA_NeighbourCellInfo_iE_Extensions__item__id._const_tab_id = 'id'
     ___OTDOA_NeighbourCellInfo_iE_Extensions__item__criticality = ENUM(name='criticality', mode=MODE_TYPE, tag=(1, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION'), ['criticality']))
     ____OTDOA_NeighbourCellInfo_iE_Extensions__item__criticality_tab = CLASS(name='_tab_PCAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION')))
-    ____OTDOA_NeighbourCellInfo_iE_Extensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____OTDOA_NeighbourCellInfo_iE_Extensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___OTDOA_NeighbourCellInfo_iE_Extensions__item__criticality._const_tab = ____OTDOA_NeighbourCellInfo_iE_Extensions__item__criticality_tab
     ___OTDOA_NeighbourCellInfo_iE_Extensions__item__criticality._const_tab_at = ('..', 'id')
     ___OTDOA_NeighbourCellInfo_iE_Extensions__item__criticality._const_tab_id = 'criticality'
     ___OTDOA_NeighbourCellInfo_iE_Extensions__item__extensionValue = OPEN(name='extensionValue', mode=MODE_TYPE, tag=(2, TAG_CONTEXT_SPEC, TAG_EXPLICIT), typeref=ASN1RefClassField(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION'), ['Extension']))
     ____OTDOA_NeighbourCellInfo_iE_Extensions__item__extensionValue_tab = CLASS(name='_tab_PCAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION')))
-    ____OTDOA_NeighbourCellInfo_iE_Extensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____OTDOA_NeighbourCellInfo_iE_Extensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___OTDOA_NeighbourCellInfo_iE_Extensions__item__extensionValue._const_tab = ____OTDOA_NeighbourCellInfo_iE_Extensions__item__extensionValue_tab
     ___OTDOA_NeighbourCellInfo_iE_Extensions__item__extensionValue._const_tab_at = ('..', 'id')
     ___OTDOA_NeighbourCellInfo_iE_Extensions__item__extensionValue._const_tab_id = 'Extension'
@@ -13209,7 +13209,7 @@ class PCAP_IEs:
     ___OTDOA_MeasuredResultsInfo_iE_Extensions__item__id = INT(name='id', mode=MODE_TYPE, tag=(0, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION'), ['id']))
     ____OTDOA_MeasuredResultsInfo_iE_Extensions__item__id_tab = CLASS(name='_tab_PCAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION')))
     _____OTDOA_MeasuredResultsInfo_iE_Extensions__item__id_tab_val_Extension_0 = SEQ(name='Extension', mode=MODE_TYPE, typeref=ASN1RefType(('PCAP-IEs', 'OTDOA-AddMeasuredResultsInfo')))
-    ____OTDOA_MeasuredResultsInfo_iE_Extensions__item__id_tab._val = ASN1Set(rv=[dict([('id', 49), ('criticality', 'ignore'), ('Extension', _____OTDOA_MeasuredResultsInfo_iE_Extensions__item__id_tab_val_Extension_0), ('presence', 'optional')])], rr=[], ev=None, er=[])
+    ____OTDOA_MeasuredResultsInfo_iE_Extensions__item__id_tab._val = ASN1Set(rv=[dict([('id', 49), ('criticality', 'ignore'), ('Extension', _____OTDOA_MeasuredResultsInfo_iE_Extensions__item__id_tab_val_Extension_0), ('presence', 'optional')])], rr=[], ev=[], er=[])
     ___OTDOA_MeasuredResultsInfo_iE_Extensions__item__id._const_tab = ____OTDOA_MeasuredResultsInfo_iE_Extensions__item__id_tab
     ___OTDOA_MeasuredResultsInfo_iE_Extensions__item__id._const_tab_at = None
     ___OTDOA_MeasuredResultsInfo_iE_Extensions__item__id._const_tab_id = 'id'
@@ -13248,19 +13248,19 @@ class PCAP_IEs:
     __OTDOA_AddMeasuredResultsInfo_iE_Extensions__item_ = SEQ(name='_item_', mode=MODE_TYPE, typeref=ASN1RefType(('PCAP-Containers', 'ProtocolExtensionField')))
     ___OTDOA_AddMeasuredResultsInfo_iE_Extensions__item__id = INT(name='id', mode=MODE_TYPE, tag=(0, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION'), ['id']))
     ____OTDOA_AddMeasuredResultsInfo_iE_Extensions__item__id_tab = CLASS(name='_tab_PCAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION')))
-    ____OTDOA_AddMeasuredResultsInfo_iE_Extensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____OTDOA_AddMeasuredResultsInfo_iE_Extensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___OTDOA_AddMeasuredResultsInfo_iE_Extensions__item__id._const_tab = ____OTDOA_AddMeasuredResultsInfo_iE_Extensions__item__id_tab
     ___OTDOA_AddMeasuredResultsInfo_iE_Extensions__item__id._const_tab_at = None
     ___OTDOA_AddMeasuredResultsInfo_iE_Extensions__item__id._const_tab_id = 'id'
     ___OTDOA_AddMeasuredResultsInfo_iE_Extensions__item__criticality = ENUM(name='criticality', mode=MODE_TYPE, tag=(1, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION'), ['criticality']))
     ____OTDOA_AddMeasuredResultsInfo_iE_Extensions__item__criticality_tab = CLASS(name='_tab_PCAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION')))
-    ____OTDOA_AddMeasuredResultsInfo_iE_Extensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____OTDOA_AddMeasuredResultsInfo_iE_Extensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___OTDOA_AddMeasuredResultsInfo_iE_Extensions__item__criticality._const_tab = ____OTDOA_AddMeasuredResultsInfo_iE_Extensions__item__criticality_tab
     ___OTDOA_AddMeasuredResultsInfo_iE_Extensions__item__criticality._const_tab_at = ('..', 'id')
     ___OTDOA_AddMeasuredResultsInfo_iE_Extensions__item__criticality._const_tab_id = 'criticality'
     ___OTDOA_AddMeasuredResultsInfo_iE_Extensions__item__extensionValue = OPEN(name='extensionValue', mode=MODE_TYPE, tag=(2, TAG_CONTEXT_SPEC, TAG_EXPLICIT), typeref=ASN1RefClassField(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION'), ['Extension']))
     ____OTDOA_AddMeasuredResultsInfo_iE_Extensions__item__extensionValue_tab = CLASS(name='_tab_PCAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION')))
-    ____OTDOA_AddMeasuredResultsInfo_iE_Extensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____OTDOA_AddMeasuredResultsInfo_iE_Extensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___OTDOA_AddMeasuredResultsInfo_iE_Extensions__item__extensionValue._const_tab = ____OTDOA_AddMeasuredResultsInfo_iE_Extensions__item__extensionValue_tab
     ___OTDOA_AddMeasuredResultsInfo_iE_Extensions__item__extensionValue._const_tab_at = ('..', 'id')
     ___OTDOA_AddMeasuredResultsInfo_iE_Extensions__item__extensionValue._const_tab_id = 'Extension'
@@ -13293,19 +13293,19 @@ class PCAP_IEs:
     __UE_SFNSFNTimeDifferenceType2Info_iE_Extensions__item_ = SEQ(name='_item_', mode=MODE_TYPE, typeref=ASN1RefType(('PCAP-Containers', 'ProtocolExtensionField')))
     ___UE_SFNSFNTimeDifferenceType2Info_iE_Extensions__item__id = INT(name='id', mode=MODE_TYPE, tag=(0, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION'), ['id']))
     ____UE_SFNSFNTimeDifferenceType2Info_iE_Extensions__item__id_tab = CLASS(name='_tab_PCAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION')))
-    ____UE_SFNSFNTimeDifferenceType2Info_iE_Extensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____UE_SFNSFNTimeDifferenceType2Info_iE_Extensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___UE_SFNSFNTimeDifferenceType2Info_iE_Extensions__item__id._const_tab = ____UE_SFNSFNTimeDifferenceType2Info_iE_Extensions__item__id_tab
     ___UE_SFNSFNTimeDifferenceType2Info_iE_Extensions__item__id._const_tab_at = None
     ___UE_SFNSFNTimeDifferenceType2Info_iE_Extensions__item__id._const_tab_id = 'id'
     ___UE_SFNSFNTimeDifferenceType2Info_iE_Extensions__item__criticality = ENUM(name='criticality', mode=MODE_TYPE, tag=(1, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION'), ['criticality']))
     ____UE_SFNSFNTimeDifferenceType2Info_iE_Extensions__item__criticality_tab = CLASS(name='_tab_PCAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION')))
-    ____UE_SFNSFNTimeDifferenceType2Info_iE_Extensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____UE_SFNSFNTimeDifferenceType2Info_iE_Extensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___UE_SFNSFNTimeDifferenceType2Info_iE_Extensions__item__criticality._const_tab = ____UE_SFNSFNTimeDifferenceType2Info_iE_Extensions__item__criticality_tab
     ___UE_SFNSFNTimeDifferenceType2Info_iE_Extensions__item__criticality._const_tab_at = ('..', 'id')
     ___UE_SFNSFNTimeDifferenceType2Info_iE_Extensions__item__criticality._const_tab_id = 'criticality'
     ___UE_SFNSFNTimeDifferenceType2Info_iE_Extensions__item__extensionValue = OPEN(name='extensionValue', mode=MODE_TYPE, tag=(2, TAG_CONTEXT_SPEC, TAG_EXPLICIT), typeref=ASN1RefClassField(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION'), ['Extension']))
     ____UE_SFNSFNTimeDifferenceType2Info_iE_Extensions__item__extensionValue_tab = CLASS(name='_tab_PCAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION')))
-    ____UE_SFNSFNTimeDifferenceType2Info_iE_Extensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____UE_SFNSFNTimeDifferenceType2Info_iE_Extensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___UE_SFNSFNTimeDifferenceType2Info_iE_Extensions__item__extensionValue._const_tab = ____UE_SFNSFNTimeDifferenceType2Info_iE_Extensions__item__extensionValue_tab
     ___UE_SFNSFNTimeDifferenceType2Info_iE_Extensions__item__extensionValue._const_tab_at = ('..', 'id')
     ___UE_SFNSFNTimeDifferenceType2Info_iE_Extensions__item__extensionValue._const_tab_id = 'Extension'
@@ -13340,7 +13340,7 @@ class PCAP_IEs:
     ___UC_ID_iE_Extensions__item__id = INT(name='id', mode=MODE_TYPE, tag=(0, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION'), ['id']))
     ____UC_ID_iE_Extensions__item__id_tab = CLASS(name='_tab_PCAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION')))
     _____UC_ID_iE_Extensions__item__id_tab_val_Extension_0 = INT(name='Extension', mode=MODE_TYPE, typeref=ASN1RefType(('PCAP-IEs', 'Extended-RNC-ID')))
-    ____UC_ID_iE_Extensions__item__id_tab._val = ASN1Set(rv=[dict([('id', 68), ('criticality', 'reject'), ('Extension', _____UC_ID_iE_Extensions__item__id_tab_val_Extension_0), ('presence', 'optional')])], rr=[], ev=None, er=[])
+    ____UC_ID_iE_Extensions__item__id_tab._val = ASN1Set(rv=[dict([('id', 68), ('criticality', 'reject'), ('Extension', _____UC_ID_iE_Extensions__item__id_tab_val_Extension_0), ('presence', 'optional')])], rr=[], ev=[], er=[])
     ___UC_ID_iE_Extensions__item__id._const_tab = ____UC_ID_iE_Extensions__item__id_tab
     ___UC_ID_iE_Extensions__item__id._const_tab_at = None
     ___UC_ID_iE_Extensions__item__id._const_tab_id = 'id'
@@ -13398,19 +13398,19 @@ class PCAP_IEs:
     __SFNSFNMeasurementValueInfo_iE_Extensions__item_ = SEQ(name='_item_', mode=MODE_TYPE, typeref=ASN1RefType(('PCAP-Containers', 'ProtocolExtensionField')))
     ___SFNSFNMeasurementValueInfo_iE_Extensions__item__id = INT(name='id', mode=MODE_TYPE, tag=(0, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION'), ['id']))
     ____SFNSFNMeasurementValueInfo_iE_Extensions__item__id_tab = CLASS(name='_tab_PCAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION')))
-    ____SFNSFNMeasurementValueInfo_iE_Extensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____SFNSFNMeasurementValueInfo_iE_Extensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___SFNSFNMeasurementValueInfo_iE_Extensions__item__id._const_tab = ____SFNSFNMeasurementValueInfo_iE_Extensions__item__id_tab
     ___SFNSFNMeasurementValueInfo_iE_Extensions__item__id._const_tab_at = None
     ___SFNSFNMeasurementValueInfo_iE_Extensions__item__id._const_tab_id = 'id'
     ___SFNSFNMeasurementValueInfo_iE_Extensions__item__criticality = ENUM(name='criticality', mode=MODE_TYPE, tag=(1, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION'), ['criticality']))
     ____SFNSFNMeasurementValueInfo_iE_Extensions__item__criticality_tab = CLASS(name='_tab_PCAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION')))
-    ____SFNSFNMeasurementValueInfo_iE_Extensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____SFNSFNMeasurementValueInfo_iE_Extensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___SFNSFNMeasurementValueInfo_iE_Extensions__item__criticality._const_tab = ____SFNSFNMeasurementValueInfo_iE_Extensions__item__criticality_tab
     ___SFNSFNMeasurementValueInfo_iE_Extensions__item__criticality._const_tab_at = ('..', 'id')
     ___SFNSFNMeasurementValueInfo_iE_Extensions__item__criticality._const_tab_id = 'criticality'
     ___SFNSFNMeasurementValueInfo_iE_Extensions__item__extensionValue = OPEN(name='extensionValue', mode=MODE_TYPE, tag=(2, TAG_CONTEXT_SPEC, TAG_EXPLICIT), typeref=ASN1RefClassField(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION'), ['Extension']))
     ____SFNSFNMeasurementValueInfo_iE_Extensions__item__extensionValue_tab = CLASS(name='_tab_PCAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION')))
-    ____SFNSFNMeasurementValueInfo_iE_Extensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____SFNSFNMeasurementValueInfo_iE_Extensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___SFNSFNMeasurementValueInfo_iE_Extensions__item__extensionValue._const_tab = ____SFNSFNMeasurementValueInfo_iE_Extensions__item__extensionValue_tab
     ___SFNSFNMeasurementValueInfo_iE_Extensions__item__extensionValue._const_tab_at = ('..', 'id')
     ___SFNSFNMeasurementValueInfo_iE_Extensions__item__extensionValue._const_tab_id = 'Extension'
@@ -13462,19 +13462,19 @@ class PCAP_IEs:
     __TUTRANGPSMeasurementValueInfo_iE_Extensions__item_ = SEQ(name='_item_', mode=MODE_TYPE, typeref=ASN1RefType(('PCAP-Containers', 'ProtocolExtensionField')))
     ___TUTRANGPSMeasurementValueInfo_iE_Extensions__item__id = INT(name='id', mode=MODE_TYPE, tag=(0, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION'), ['id']))
     ____TUTRANGPSMeasurementValueInfo_iE_Extensions__item__id_tab = CLASS(name='_tab_PCAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION')))
-    ____TUTRANGPSMeasurementValueInfo_iE_Extensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____TUTRANGPSMeasurementValueInfo_iE_Extensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___TUTRANGPSMeasurementValueInfo_iE_Extensions__item__id._const_tab = ____TUTRANGPSMeasurementValueInfo_iE_Extensions__item__id_tab
     ___TUTRANGPSMeasurementValueInfo_iE_Extensions__item__id._const_tab_at = None
     ___TUTRANGPSMeasurementValueInfo_iE_Extensions__item__id._const_tab_id = 'id'
     ___TUTRANGPSMeasurementValueInfo_iE_Extensions__item__criticality = ENUM(name='criticality', mode=MODE_TYPE, tag=(1, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION'), ['criticality']))
     ____TUTRANGPSMeasurementValueInfo_iE_Extensions__item__criticality_tab = CLASS(name='_tab_PCAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION')))
-    ____TUTRANGPSMeasurementValueInfo_iE_Extensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____TUTRANGPSMeasurementValueInfo_iE_Extensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___TUTRANGPSMeasurementValueInfo_iE_Extensions__item__criticality._const_tab = ____TUTRANGPSMeasurementValueInfo_iE_Extensions__item__criticality_tab
     ___TUTRANGPSMeasurementValueInfo_iE_Extensions__item__criticality._const_tab_at = ('..', 'id')
     ___TUTRANGPSMeasurementValueInfo_iE_Extensions__item__criticality._const_tab_id = 'criticality'
     ___TUTRANGPSMeasurementValueInfo_iE_Extensions__item__extensionValue = OPEN(name='extensionValue', mode=MODE_TYPE, tag=(2, TAG_CONTEXT_SPEC, TAG_EXPLICIT), typeref=ASN1RefClassField(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION'), ['Extension']))
     ____TUTRANGPSMeasurementValueInfo_iE_Extensions__item__extensionValue_tab = CLASS(name='_tab_PCAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION')))
-    ____TUTRANGPSMeasurementValueInfo_iE_Extensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____TUTRANGPSMeasurementValueInfo_iE_Extensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___TUTRANGPSMeasurementValueInfo_iE_Extensions__item__extensionValue._const_tab = ____TUTRANGPSMeasurementValueInfo_iE_Extensions__item__extensionValue_tab
     ___TUTRANGPSMeasurementValueInfo_iE_Extensions__item__extensionValue._const_tab_at = ('..', 'id')
     ___TUTRANGPSMeasurementValueInfo_iE_Extensions__item__extensionValue._const_tab_id = 'Extension'
@@ -13543,19 +13543,19 @@ class PCAP_IEs:
     __TUTRANGANSSMeasurementValueInfo_iE_Extensions__item_ = SEQ(name='_item_', mode=MODE_TYPE, typeref=ASN1RefType(('PCAP-Containers', 'ProtocolExtensionField')))
     ___TUTRANGANSSMeasurementValueInfo_iE_Extensions__item__id = INT(name='id', mode=MODE_TYPE, tag=(0, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION'), ['id']))
     ____TUTRANGANSSMeasurementValueInfo_iE_Extensions__item__id_tab = CLASS(name='_tab_PCAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION')))
-    ____TUTRANGANSSMeasurementValueInfo_iE_Extensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____TUTRANGANSSMeasurementValueInfo_iE_Extensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___TUTRANGANSSMeasurementValueInfo_iE_Extensions__item__id._const_tab = ____TUTRANGANSSMeasurementValueInfo_iE_Extensions__item__id_tab
     ___TUTRANGANSSMeasurementValueInfo_iE_Extensions__item__id._const_tab_at = None
     ___TUTRANGANSSMeasurementValueInfo_iE_Extensions__item__id._const_tab_id = 'id'
     ___TUTRANGANSSMeasurementValueInfo_iE_Extensions__item__criticality = ENUM(name='criticality', mode=MODE_TYPE, tag=(1, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION'), ['criticality']))
     ____TUTRANGANSSMeasurementValueInfo_iE_Extensions__item__criticality_tab = CLASS(name='_tab_PCAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION')))
-    ____TUTRANGANSSMeasurementValueInfo_iE_Extensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____TUTRANGANSSMeasurementValueInfo_iE_Extensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___TUTRANGANSSMeasurementValueInfo_iE_Extensions__item__criticality._const_tab = ____TUTRANGANSSMeasurementValueInfo_iE_Extensions__item__criticality_tab
     ___TUTRANGANSSMeasurementValueInfo_iE_Extensions__item__criticality._const_tab_at = ('..', 'id')
     ___TUTRANGANSSMeasurementValueInfo_iE_Extensions__item__criticality._const_tab_id = 'criticality'
     ___TUTRANGANSSMeasurementValueInfo_iE_Extensions__item__extensionValue = OPEN(name='extensionValue', mode=MODE_TYPE, tag=(2, TAG_CONTEXT_SPEC, TAG_EXPLICIT), typeref=ASN1RefClassField(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION'), ['Extension']))
     ____TUTRANGANSSMeasurementValueInfo_iE_Extensions__item__extensionValue_tab = CLASS(name='_tab_PCAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION')))
-    ____TUTRANGANSSMeasurementValueInfo_iE_Extensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____TUTRANGANSSMeasurementValueInfo_iE_Extensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___TUTRANGANSSMeasurementValueInfo_iE_Extensions__item__extensionValue._const_tab = ____TUTRANGANSSMeasurementValueInfo_iE_Extensions__item__extensionValue_tab
     ___TUTRANGANSSMeasurementValueInfo_iE_Extensions__item__extensionValue._const_tab_at = ('..', 'id')
     ___TUTRANGANSSMeasurementValueInfo_iE_Extensions__item__extensionValue._const_tab_id = 'Extension'
@@ -13603,19 +13603,19 @@ class PCAP_IEs:
     __AdditionalMeasurementInforLCR_iE_Extensions__item_ = SEQ(name='_item_', mode=MODE_TYPE, typeref=ASN1RefType(('PCAP-Containers', 'ProtocolExtensionField')))
     ___AdditionalMeasurementInforLCR_iE_Extensions__item__id = INT(name='id', mode=MODE_TYPE, tag=(0, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION'), ['id']))
     ____AdditionalMeasurementInforLCR_iE_Extensions__item__id_tab = CLASS(name='_tab_PCAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION')))
-    ____AdditionalMeasurementInforLCR_iE_Extensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____AdditionalMeasurementInforLCR_iE_Extensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___AdditionalMeasurementInforLCR_iE_Extensions__item__id._const_tab = ____AdditionalMeasurementInforLCR_iE_Extensions__item__id_tab
     ___AdditionalMeasurementInforLCR_iE_Extensions__item__id._const_tab_at = None
     ___AdditionalMeasurementInforLCR_iE_Extensions__item__id._const_tab_id = 'id'
     ___AdditionalMeasurementInforLCR_iE_Extensions__item__criticality = ENUM(name='criticality', mode=MODE_TYPE, tag=(1, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION'), ['criticality']))
     ____AdditionalMeasurementInforLCR_iE_Extensions__item__criticality_tab = CLASS(name='_tab_PCAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION')))
-    ____AdditionalMeasurementInforLCR_iE_Extensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____AdditionalMeasurementInforLCR_iE_Extensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___AdditionalMeasurementInforLCR_iE_Extensions__item__criticality._const_tab = ____AdditionalMeasurementInforLCR_iE_Extensions__item__criticality_tab
     ___AdditionalMeasurementInforLCR_iE_Extensions__item__criticality._const_tab_at = ('..', 'id')
     ___AdditionalMeasurementInforLCR_iE_Extensions__item__criticality._const_tab_id = 'criticality'
     ___AdditionalMeasurementInforLCR_iE_Extensions__item__extensionValue = OPEN(name='extensionValue', mode=MODE_TYPE, tag=(2, TAG_CONTEXT_SPEC, TAG_EXPLICIT), typeref=ASN1RefClassField(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION'), ['Extension']))
     ____AdditionalMeasurementInforLCR_iE_Extensions__item__extensionValue_tab = CLASS(name='_tab_PCAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION')))
-    ____AdditionalMeasurementInforLCR_iE_Extensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____AdditionalMeasurementInforLCR_iE_Extensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___AdditionalMeasurementInforLCR_iE_Extensions__item__extensionValue._const_tab = ____AdditionalMeasurementInforLCR_iE_Extensions__item__extensionValue_tab
     ___AdditionalMeasurementInforLCR_iE_Extensions__item__extensionValue._const_tab_at = ('..', 'id')
     ___AdditionalMeasurementInforLCR_iE_Extensions__item__extensionValue._const_tab_id = 'Extension'
@@ -13655,19 +13655,19 @@ class PCAP_IEs:
     __PeriodicPosCalcInfo_iE_Extensions__item_ = SEQ(name='_item_', mode=MODE_TYPE, typeref=ASN1RefType(('PCAP-Containers', 'ProtocolExtensionField')))
     ___PeriodicPosCalcInfo_iE_Extensions__item__id = INT(name='id', mode=MODE_TYPE, tag=(0, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION'), ['id']))
     ____PeriodicPosCalcInfo_iE_Extensions__item__id_tab = CLASS(name='_tab_PCAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION')))
-    ____PeriodicPosCalcInfo_iE_Extensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____PeriodicPosCalcInfo_iE_Extensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___PeriodicPosCalcInfo_iE_Extensions__item__id._const_tab = ____PeriodicPosCalcInfo_iE_Extensions__item__id_tab
     ___PeriodicPosCalcInfo_iE_Extensions__item__id._const_tab_at = None
     ___PeriodicPosCalcInfo_iE_Extensions__item__id._const_tab_id = 'id'
     ___PeriodicPosCalcInfo_iE_Extensions__item__criticality = ENUM(name='criticality', mode=MODE_TYPE, tag=(1, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION'), ['criticality']))
     ____PeriodicPosCalcInfo_iE_Extensions__item__criticality_tab = CLASS(name='_tab_PCAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION')))
-    ____PeriodicPosCalcInfo_iE_Extensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____PeriodicPosCalcInfo_iE_Extensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___PeriodicPosCalcInfo_iE_Extensions__item__criticality._const_tab = ____PeriodicPosCalcInfo_iE_Extensions__item__criticality_tab
     ___PeriodicPosCalcInfo_iE_Extensions__item__criticality._const_tab_at = ('..', 'id')
     ___PeriodicPosCalcInfo_iE_Extensions__item__criticality._const_tab_id = 'criticality'
     ___PeriodicPosCalcInfo_iE_Extensions__item__extensionValue = OPEN(name='extensionValue', mode=MODE_TYPE, tag=(2, TAG_CONTEXT_SPEC, TAG_EXPLICIT), typeref=ASN1RefClassField(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION'), ['Extension']))
     ____PeriodicPosCalcInfo_iE_Extensions__item__extensionValue_tab = CLASS(name='_tab_PCAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION')))
-    ____PeriodicPosCalcInfo_iE_Extensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____PeriodicPosCalcInfo_iE_Extensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___PeriodicPosCalcInfo_iE_Extensions__item__extensionValue._const_tab = ____PeriodicPosCalcInfo_iE_Extensions__item__extensionValue_tab
     ___PeriodicPosCalcInfo_iE_Extensions__item__extensionValue._const_tab_at = ('..', 'id')
     ___PeriodicPosCalcInfo_iE_Extensions__item__extensionValue._const_tab_id = 'Extension'
@@ -13701,19 +13701,19 @@ class PCAP_IEs:
     __PeriodicLocationInfo_iE_Extensions__item_ = SEQ(name='_item_', mode=MODE_TYPE, typeref=ASN1RefType(('PCAP-Containers', 'ProtocolExtensionField')))
     ___PeriodicLocationInfo_iE_Extensions__item__id = INT(name='id', mode=MODE_TYPE, tag=(0, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION'), ['id']))
     ____PeriodicLocationInfo_iE_Extensions__item__id_tab = CLASS(name='_tab_PCAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION')))
-    ____PeriodicLocationInfo_iE_Extensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____PeriodicLocationInfo_iE_Extensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___PeriodicLocationInfo_iE_Extensions__item__id._const_tab = ____PeriodicLocationInfo_iE_Extensions__item__id_tab
     ___PeriodicLocationInfo_iE_Extensions__item__id._const_tab_at = None
     ___PeriodicLocationInfo_iE_Extensions__item__id._const_tab_id = 'id'
     ___PeriodicLocationInfo_iE_Extensions__item__criticality = ENUM(name='criticality', mode=MODE_TYPE, tag=(1, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION'), ['criticality']))
     ____PeriodicLocationInfo_iE_Extensions__item__criticality_tab = CLASS(name='_tab_PCAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION')))
-    ____PeriodicLocationInfo_iE_Extensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____PeriodicLocationInfo_iE_Extensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___PeriodicLocationInfo_iE_Extensions__item__criticality._const_tab = ____PeriodicLocationInfo_iE_Extensions__item__criticality_tab
     ___PeriodicLocationInfo_iE_Extensions__item__criticality._const_tab_at = ('..', 'id')
     ___PeriodicLocationInfo_iE_Extensions__item__criticality._const_tab_id = 'criticality'
     ___PeriodicLocationInfo_iE_Extensions__item__extensionValue = OPEN(name='extensionValue', mode=MODE_TYPE, tag=(2, TAG_CONTEXT_SPEC, TAG_EXPLICIT), typeref=ASN1RefClassField(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION'), ['Extension']))
     ____PeriodicLocationInfo_iE_Extensions__item__extensionValue_tab = CLASS(name='_tab_PCAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION')))
-    ____PeriodicLocationInfo_iE_Extensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____PeriodicLocationInfo_iE_Extensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___PeriodicLocationInfo_iE_Extensions__item__extensionValue._const_tab = ____PeriodicLocationInfo_iE_Extensions__item__extensionValue_tab
     ___PeriodicLocationInfo_iE_Extensions__item__extensionValue._const_tab_at = ('..', 'id')
     ___PeriodicLocationInfo_iE_Extensions__item__extensionValue._const_tab_id = 'Extension'
@@ -13751,7 +13751,7 @@ class PCAP_IEs:
     ____PositioningMethod_iE_Extensions__item__id_tab = CLASS(name='_tab_PCAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION')))
     _____PositioningMethod_iE_Extensions__item__id_tab_val_Extension_0 = BIT_STR(name='Extension', mode=MODE_TYPE, typeref=ASN1RefType(('PCAP-IEs', 'GNSS-PositioningMethod')))
     _____PositioningMethod_iE_Extensions__item__id_tab_val_Extension_1 = BIT_STR(name='Extension', mode=MODE_TYPE, typeref=ASN1RefType(('PCAP-IEs', 'Additional-PositioningMethod')))
-    ____PositioningMethod_iE_Extensions__item__id_tab._val = ASN1Set(rv=[dict([('id', 75), ('criticality', 'ignore'), ('Extension', _____PositioningMethod_iE_Extensions__item__id_tab_val_Extension_0), ('presence', 'conditional')]), dict([('id', 140), ('criticality', 'ignore'), ('Extension', _____PositioningMethod_iE_Extensions__item__id_tab_val_Extension_1), ('presence', 'conditional')])], rr=[], ev=None, er=[])
+    ____PositioningMethod_iE_Extensions__item__id_tab._val = ASN1Set(rv=[dict([('id', 75), ('criticality', 'ignore'), ('Extension', _____PositioningMethod_iE_Extensions__item__id_tab_val_Extension_0), ('presence', 'conditional')]), dict([('id', 140), ('criticality', 'ignore'), ('Extension', _____PositioningMethod_iE_Extensions__item__id_tab_val_Extension_1), ('presence', 'conditional')])], rr=[], ev=[], er=[])
     ___PositioningMethod_iE_Extensions__item__id._const_tab = ____PositioningMethod_iE_Extensions__item__id_tab
     ___PositioningMethod_iE_Extensions__item__id._const_tab_at = None
     ___PositioningMethod_iE_Extensions__item__id._const_tab_id = 'id'
@@ -13811,19 +13811,19 @@ class PCAP_IEs:
     __RRCstateChange_iE_Extensions__item_ = SEQ(name='_item_', mode=MODE_TYPE, typeref=ASN1RefType(('PCAP-Containers', 'ProtocolExtensionField')))
     ___RRCstateChange_iE_Extensions__item__id = INT(name='id', mode=MODE_TYPE, tag=(0, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION'), ['id']))
     ____RRCstateChange_iE_Extensions__item__id_tab = CLASS(name='_tab_PCAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION')))
-    ____RRCstateChange_iE_Extensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____RRCstateChange_iE_Extensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___RRCstateChange_iE_Extensions__item__id._const_tab = ____RRCstateChange_iE_Extensions__item__id_tab
     ___RRCstateChange_iE_Extensions__item__id._const_tab_at = None
     ___RRCstateChange_iE_Extensions__item__id._const_tab_id = 'id'
     ___RRCstateChange_iE_Extensions__item__criticality = ENUM(name='criticality', mode=MODE_TYPE, tag=(1, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION'), ['criticality']))
     ____RRCstateChange_iE_Extensions__item__criticality_tab = CLASS(name='_tab_PCAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION')))
-    ____RRCstateChange_iE_Extensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____RRCstateChange_iE_Extensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___RRCstateChange_iE_Extensions__item__criticality._const_tab = ____RRCstateChange_iE_Extensions__item__criticality_tab
     ___RRCstateChange_iE_Extensions__item__criticality._const_tab_at = ('..', 'id')
     ___RRCstateChange_iE_Extensions__item__criticality._const_tab_id = 'criticality'
     ___RRCstateChange_iE_Extensions__item__extensionValue = OPEN(name='extensionValue', mode=MODE_TYPE, tag=(2, TAG_CONTEXT_SPEC, TAG_EXPLICIT), typeref=ASN1RefClassField(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION'), ['Extension']))
     ____RRCstateChange_iE_Extensions__item__extensionValue_tab = CLASS(name='_tab_PCAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION')))
-    ____RRCstateChange_iE_Extensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____RRCstateChange_iE_Extensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___RRCstateChange_iE_Extensions__item__extensionValue._const_tab = ____RRCstateChange_iE_Extensions__item__extensionValue_tab
     ___RRCstateChange_iE_Extensions__item__extensionValue._const_tab_at = ('..', 'id')
     ___RRCstateChange_iE_Extensions__item__extensionValue._const_tab_id = 'Extension'
@@ -13864,7 +13864,7 @@ class PCAP_IEs:
     _____RequestedDataValue_iE_Extensions__item__id_tab_val_Extension_0 = SEQ(name='Extension', mode=MODE_TYPE, typeref=ASN1RefType(('PCAP-IEs', 'GPS-ReferenceLocation')))
     _____RequestedDataValue_iE_Extensions__item__id_tab_val_Extension_1 = SEQ(name='Extension', mode=MODE_TYPE, typeref=ASN1RefType(('PCAP-IEs', 'GANSS-CommonAssistanceData')))
     _____RequestedDataValue_iE_Extensions__item__id_tab_val_Extension_2 = SEQ_OF(name='Extension', mode=MODE_TYPE, typeref=ASN1RefType(('PCAP-IEs', 'GANSS-GenericAssistanceDataList')))
-    ____RequestedDataValue_iE_Extensions__item__id_tab._val = ASN1Set(rv=[dict([('id', 50), ('criticality', 'ignore'), ('Extension', _____RequestedDataValue_iE_Extensions__item__id_tab_val_Extension_0), ('presence', 'optional')]), dict([('id', 69), ('criticality', 'ignore'), ('Extension', _____RequestedDataValue_iE_Extensions__item__id_tab_val_Extension_1), ('presence', 'optional')]), dict([('id', 70), ('criticality', 'ignore'), ('Extension', _____RequestedDataValue_iE_Extensions__item__id_tab_val_Extension_2), ('presence', 'optional')])], rr=[], ev=None, er=[])
+    ____RequestedDataValue_iE_Extensions__item__id_tab._val = ASN1Set(rv=[dict([('id', 50), ('criticality', 'ignore'), ('Extension', _____RequestedDataValue_iE_Extensions__item__id_tab_val_Extension_0), ('presence', 'optional')]), dict([('id', 69), ('criticality', 'ignore'), ('Extension', _____RequestedDataValue_iE_Extensions__item__id_tab_val_Extension_1), ('presence', 'optional')]), dict([('id', 70), ('criticality', 'ignore'), ('Extension', _____RequestedDataValue_iE_Extensions__item__id_tab_val_Extension_2), ('presence', 'optional')])], rr=[], ev=[], er=[])
     ___RequestedDataValue_iE_Extensions__item__id._const_tab = ____RequestedDataValue_iE_Extensions__item__id_tab
     ___RequestedDataValue_iE_Extensions__item__id._const_tab_at = None
     ___RequestedDataValue_iE_Extensions__item__id._const_tab_id = 'id'
@@ -13923,19 +13923,19 @@ class PCAP_IEs:
     __InformationAvailable_iE_Extensions__item_ = SEQ(name='_item_', mode=MODE_TYPE, typeref=ASN1RefType(('PCAP-Containers', 'ProtocolExtensionField')))
     ___InformationAvailable_iE_Extensions__item__id = INT(name='id', mode=MODE_TYPE, tag=(0, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION'), ['id']))
     ____InformationAvailable_iE_Extensions__item__id_tab = CLASS(name='_tab_PCAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION')))
-    ____InformationAvailable_iE_Extensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____InformationAvailable_iE_Extensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___InformationAvailable_iE_Extensions__item__id._const_tab = ____InformationAvailable_iE_Extensions__item__id_tab
     ___InformationAvailable_iE_Extensions__item__id._const_tab_at = None
     ___InformationAvailable_iE_Extensions__item__id._const_tab_id = 'id'
     ___InformationAvailable_iE_Extensions__item__criticality = ENUM(name='criticality', mode=MODE_TYPE, tag=(1, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION'), ['criticality']))
     ____InformationAvailable_iE_Extensions__item__criticality_tab = CLASS(name='_tab_PCAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION')))
-    ____InformationAvailable_iE_Extensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____InformationAvailable_iE_Extensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___InformationAvailable_iE_Extensions__item__criticality._const_tab = ____InformationAvailable_iE_Extensions__item__criticality_tab
     ___InformationAvailable_iE_Extensions__item__criticality._const_tab_at = ('..', 'id')
     ___InformationAvailable_iE_Extensions__item__criticality._const_tab_id = 'criticality'
     ___InformationAvailable_iE_Extensions__item__extensionValue = OPEN(name='extensionValue', mode=MODE_TYPE, tag=(2, TAG_CONTEXT_SPEC, TAG_EXPLICIT), typeref=ASN1RefClassField(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION'), ['Extension']))
     ____InformationAvailable_iE_Extensions__item__extensionValue_tab = CLASS(name='_tab_PCAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION')))
-    ____InformationAvailable_iE_Extensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____InformationAvailable_iE_Extensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___InformationAvailable_iE_Extensions__item__extensionValue._const_tab = ____InformationAvailable_iE_Extensions__item__extensionValue_tab
     ___InformationAvailable_iE_Extensions__item__extensionValue._const_tab_at = ('..', 'id')
     ___InformationAvailable_iE_Extensions__item__extensionValue._const_tab_id = 'Extension'
@@ -13969,19 +13969,19 @@ class PCAP_IEs:
     __RequestType_iE_Extensions__item_ = SEQ(name='_item_', mode=MODE_TYPE, typeref=ASN1RefType(('PCAP-Containers', 'ProtocolExtensionField')))
     ___RequestType_iE_Extensions__item__id = INT(name='id', mode=MODE_TYPE, tag=(0, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION'), ['id']))
     ____RequestType_iE_Extensions__item__id_tab = CLASS(name='_tab_PCAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION')))
-    ____RequestType_iE_Extensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____RequestType_iE_Extensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___RequestType_iE_Extensions__item__id._const_tab = ____RequestType_iE_Extensions__item__id_tab
     ___RequestType_iE_Extensions__item__id._const_tab_at = None
     ___RequestType_iE_Extensions__item__id._const_tab_id = 'id'
     ___RequestType_iE_Extensions__item__criticality = ENUM(name='criticality', mode=MODE_TYPE, tag=(1, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION'), ['criticality']))
     ____RequestType_iE_Extensions__item__criticality_tab = CLASS(name='_tab_PCAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION')))
-    ____RequestType_iE_Extensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____RequestType_iE_Extensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___RequestType_iE_Extensions__item__criticality._const_tab = ____RequestType_iE_Extensions__item__criticality_tab
     ___RequestType_iE_Extensions__item__criticality._const_tab_at = ('..', 'id')
     ___RequestType_iE_Extensions__item__criticality._const_tab_id = 'criticality'
     ___RequestType_iE_Extensions__item__extensionValue = OPEN(name='extensionValue', mode=MODE_TYPE, tag=(2, TAG_CONTEXT_SPEC, TAG_EXPLICIT), typeref=ASN1RefClassField(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION'), ['Extension']))
     ____RequestType_iE_Extensions__item__extensionValue_tab = CLASS(name='_tab_PCAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION')))
-    ____RequestType_iE_Extensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____RequestType_iE_Extensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___RequestType_iE_Extensions__item__extensionValue._const_tab = ____RequestType_iE_Extensions__item__extensionValue_tab
     ___RequestType_iE_Extensions__item__extensionValue._const_tab_at = ('..', 'id')
     ___RequestType_iE_Extensions__item__extensionValue._const_tab_id = 'Extension'
@@ -14044,7 +14044,7 @@ class PCAP_IEs:
     ____UE_PositioningCapability_iE_Extensions__item__id_tab = CLASS(name='_tab_PCAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION')))
     _____UE_PositioningCapability_iE_Extensions__item__id_tab_val_Extension_0 = SEQ_OF(name='Extension', mode=MODE_TYPE, typeref=ASN1RefType(('PCAP-IEs', 'NetworkAssistedGANSSSupport')))
     _____UE_PositioningCapability_iE_Extensions__item__id_tab_val_Extension_1 = SEQ_OF(name='Extension', mode=MODE_TYPE, typeref=ASN1RefType(('PCAP-IEs', 'AddPosSupport')))
-    ____UE_PositioningCapability_iE_Extensions__item__id_tab._val = ASN1Set(rv=[dict([('id', 76), ('criticality', 'ignore'), ('Extension', _____UE_PositioningCapability_iE_Extensions__item__id_tab_val_Extension_0), ('presence', 'optional')]), dict([('id', 142), ('criticality', 'ignore'), ('Extension', _____UE_PositioningCapability_iE_Extensions__item__id_tab_val_Extension_1), ('presence', 'optional')])], rr=[], ev=None, er=[])
+    ____UE_PositioningCapability_iE_Extensions__item__id_tab._val = ASN1Set(rv=[dict([('id', 76), ('criticality', 'ignore'), ('Extension', _____UE_PositioningCapability_iE_Extensions__item__id_tab_val_Extension_0), ('presence', 'optional')]), dict([('id', 142), ('criticality', 'ignore'), ('Extension', _____UE_PositioningCapability_iE_Extensions__item__id_tab_val_Extension_1), ('presence', 'optional')])], rr=[], ev=[], er=[])
     ___UE_PositioningCapability_iE_Extensions__item__id._const_tab = ____UE_PositioningCapability_iE_Extensions__item__id_tab
     ___UE_PositioningCapability_iE_Extensions__item__id._const_tab_at = None
     ___UE_PositioningCapability_iE_Extensions__item__id._const_tab_id = 'id'
@@ -14100,7 +14100,7 @@ class PCAP_IEs:
     ______NetworkAssistedGANSSSupport__item__iE_Extensions__item__id_tab_val_Extension_0 = SEQ(name='Extension', mode=MODE_TYPE, typeref=ASN1RefType(('PCAP-IEs', 'GANSS-SBAS-IDs')))
     ______NetworkAssistedGANSSSupport__item__iE_Extensions__item__id_tab_val_Extension_1 = SEQ(name='Extension', mode=MODE_TYPE, typeref=ASN1RefType(('PCAP-IEs', 'GANSS-Signal-IDs')))
     ______NetworkAssistedGANSSSupport__item__iE_Extensions__item__id_tab_val_Extension_2 = BOOL(name='Extension', mode=MODE_TYPE, typeref=ASN1RefType(('PCAP-IEs', 'SupportGANSSNonNativeADchoices')))
-    _____NetworkAssistedGANSSSupport__item__iE_Extensions__item__id_tab._val = ASN1Set(rv=[dict([('id', 95), ('criticality', 'ignore'), ('Extension', ______NetworkAssistedGANSSSupport__item__iE_Extensions__item__id_tab_val_Extension_0), ('presence', 'optional')]), dict([('id', 96), ('criticality', 'ignore'), ('Extension', ______NetworkAssistedGANSSSupport__item__iE_Extensions__item__id_tab_val_Extension_1), ('presence', 'optional')]), dict([('id', 97), ('criticality', 'ignore'), ('Extension', ______NetworkAssistedGANSSSupport__item__iE_Extensions__item__id_tab_val_Extension_2), ('presence', 'optional')])], rr=[], ev=None, er=[])
+    _____NetworkAssistedGANSSSupport__item__iE_Extensions__item__id_tab._val = ASN1Set(rv=[dict([('id', 95), ('criticality', 'ignore'), ('Extension', ______NetworkAssistedGANSSSupport__item__iE_Extensions__item__id_tab_val_Extension_0), ('presence', 'optional')]), dict([('id', 96), ('criticality', 'ignore'), ('Extension', ______NetworkAssistedGANSSSupport__item__iE_Extensions__item__id_tab_val_Extension_1), ('presence', 'optional')]), dict([('id', 97), ('criticality', 'ignore'), ('Extension', ______NetworkAssistedGANSSSupport__item__iE_Extensions__item__id_tab_val_Extension_2), ('presence', 'optional')])], rr=[], ev=[], er=[])
     ____NetworkAssistedGANSSSupport__item__iE_Extensions__item__id._const_tab = _____NetworkAssistedGANSSSupport__item__iE_Extensions__item__id_tab
     ____NetworkAssistedGANSSSupport__item__iE_Extensions__item__id._const_tab_at = None
     ____NetworkAssistedGANSSSupport__item__iE_Extensions__item__id._const_tab_id = 'id'
@@ -14172,19 +14172,19 @@ class PCAP_IEs:
     __GANSS_SBAS_IDs_iE_Extensions__item_ = SEQ(name='_item_', mode=MODE_TYPE, typeref=ASN1RefType(('PCAP-Containers', 'ProtocolExtensionField')))
     ___GANSS_SBAS_IDs_iE_Extensions__item__id = INT(name='id', mode=MODE_TYPE, tag=(0, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION'), ['id']))
     ____GANSS_SBAS_IDs_iE_Extensions__item__id_tab = CLASS(name='_tab_PCAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION')))
-    ____GANSS_SBAS_IDs_iE_Extensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____GANSS_SBAS_IDs_iE_Extensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___GANSS_SBAS_IDs_iE_Extensions__item__id._const_tab = ____GANSS_SBAS_IDs_iE_Extensions__item__id_tab
     ___GANSS_SBAS_IDs_iE_Extensions__item__id._const_tab_at = None
     ___GANSS_SBAS_IDs_iE_Extensions__item__id._const_tab_id = 'id'
     ___GANSS_SBAS_IDs_iE_Extensions__item__criticality = ENUM(name='criticality', mode=MODE_TYPE, tag=(1, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION'), ['criticality']))
     ____GANSS_SBAS_IDs_iE_Extensions__item__criticality_tab = CLASS(name='_tab_PCAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION')))
-    ____GANSS_SBAS_IDs_iE_Extensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____GANSS_SBAS_IDs_iE_Extensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___GANSS_SBAS_IDs_iE_Extensions__item__criticality._const_tab = ____GANSS_SBAS_IDs_iE_Extensions__item__criticality_tab
     ___GANSS_SBAS_IDs_iE_Extensions__item__criticality._const_tab_at = ('..', 'id')
     ___GANSS_SBAS_IDs_iE_Extensions__item__criticality._const_tab_id = 'criticality'
     ___GANSS_SBAS_IDs_iE_Extensions__item__extensionValue = OPEN(name='extensionValue', mode=MODE_TYPE, tag=(2, TAG_CONTEXT_SPEC, TAG_EXPLICIT), typeref=ASN1RefClassField(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION'), ['Extension']))
     ____GANSS_SBAS_IDs_iE_Extensions__item__extensionValue_tab = CLASS(name='_tab_PCAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION')))
-    ____GANSS_SBAS_IDs_iE_Extensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____GANSS_SBAS_IDs_iE_Extensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___GANSS_SBAS_IDs_iE_Extensions__item__extensionValue._const_tab = ____GANSS_SBAS_IDs_iE_Extensions__item__extensionValue_tab
     ___GANSS_SBAS_IDs_iE_Extensions__item__extensionValue._const_tab_at = ('..', 'id')
     ___GANSS_SBAS_IDs_iE_Extensions__item__extensionValue._const_tab_id = 'Extension'
@@ -14214,19 +14214,19 @@ class PCAP_IEs:
     __GANSS_Signal_IDs_iE_Extensions__item_ = SEQ(name='_item_', mode=MODE_TYPE, typeref=ASN1RefType(('PCAP-Containers', 'ProtocolExtensionField')))
     ___GANSS_Signal_IDs_iE_Extensions__item__id = INT(name='id', mode=MODE_TYPE, tag=(0, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION'), ['id']))
     ____GANSS_Signal_IDs_iE_Extensions__item__id_tab = CLASS(name='_tab_PCAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION')))
-    ____GANSS_Signal_IDs_iE_Extensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____GANSS_Signal_IDs_iE_Extensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___GANSS_Signal_IDs_iE_Extensions__item__id._const_tab = ____GANSS_Signal_IDs_iE_Extensions__item__id_tab
     ___GANSS_Signal_IDs_iE_Extensions__item__id._const_tab_at = None
     ___GANSS_Signal_IDs_iE_Extensions__item__id._const_tab_id = 'id'
     ___GANSS_Signal_IDs_iE_Extensions__item__criticality = ENUM(name='criticality', mode=MODE_TYPE, tag=(1, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION'), ['criticality']))
     ____GANSS_Signal_IDs_iE_Extensions__item__criticality_tab = CLASS(name='_tab_PCAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION')))
-    ____GANSS_Signal_IDs_iE_Extensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____GANSS_Signal_IDs_iE_Extensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___GANSS_Signal_IDs_iE_Extensions__item__criticality._const_tab = ____GANSS_Signal_IDs_iE_Extensions__item__criticality_tab
     ___GANSS_Signal_IDs_iE_Extensions__item__criticality._const_tab_at = ('..', 'id')
     ___GANSS_Signal_IDs_iE_Extensions__item__criticality._const_tab_id = 'criticality'
     ___GANSS_Signal_IDs_iE_Extensions__item__extensionValue = OPEN(name='extensionValue', mode=MODE_TYPE, tag=(2, TAG_CONTEXT_SPEC, TAG_EXPLICIT), typeref=ASN1RefClassField(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION'), ['Extension']))
     ____GANSS_Signal_IDs_iE_Extensions__item__extensionValue_tab = CLASS(name='_tab_PCAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION')))
-    ____GANSS_Signal_IDs_iE_Extensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____GANSS_Signal_IDs_iE_Extensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___GANSS_Signal_IDs_iE_Extensions__item__extensionValue._const_tab = ____GANSS_Signal_IDs_iE_Extensions__item__extensionValue_tab
     ___GANSS_Signal_IDs_iE_Extensions__item__extensionValue._const_tab_at = ('..', 'id')
     ___GANSS_Signal_IDs_iE_Extensions__item__extensionValue._const_tab_id = 'Extension'
@@ -14259,19 +14259,19 @@ class PCAP_IEs:
     __UTDOAPositioning_iE_Extensions__item_ = SEQ(name='_item_', mode=MODE_TYPE, typeref=ASN1RefType(('PCAP-Containers', 'ProtocolExtensionField')))
     ___UTDOAPositioning_iE_Extensions__item__id = INT(name='id', mode=MODE_TYPE, tag=(0, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION'), ['id']))
     ____UTDOAPositioning_iE_Extensions__item__id_tab = CLASS(name='_tab_PCAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION')))
-    ____UTDOAPositioning_iE_Extensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____UTDOAPositioning_iE_Extensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___UTDOAPositioning_iE_Extensions__item__id._const_tab = ____UTDOAPositioning_iE_Extensions__item__id_tab
     ___UTDOAPositioning_iE_Extensions__item__id._const_tab_at = None
     ___UTDOAPositioning_iE_Extensions__item__id._const_tab_id = 'id'
     ___UTDOAPositioning_iE_Extensions__item__criticality = ENUM(name='criticality', mode=MODE_TYPE, tag=(1, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION'), ['criticality']))
     ____UTDOAPositioning_iE_Extensions__item__criticality_tab = CLASS(name='_tab_PCAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION')))
-    ____UTDOAPositioning_iE_Extensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____UTDOAPositioning_iE_Extensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___UTDOAPositioning_iE_Extensions__item__criticality._const_tab = ____UTDOAPositioning_iE_Extensions__item__criticality_tab
     ___UTDOAPositioning_iE_Extensions__item__criticality._const_tab_at = ('..', 'id')
     ___UTDOAPositioning_iE_Extensions__item__criticality._const_tab_id = 'criticality'
     ___UTDOAPositioning_iE_Extensions__item__extensionValue = OPEN(name='extensionValue', mode=MODE_TYPE, tag=(2, TAG_CONTEXT_SPEC, TAG_EXPLICIT), typeref=ASN1RefClassField(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION'), ['Extension']))
     ____UTDOAPositioning_iE_Extensions__item__extensionValue_tab = CLASS(name='_tab_PCAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION')))
-    ____UTDOAPositioning_iE_Extensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____UTDOAPositioning_iE_Extensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___UTDOAPositioning_iE_Extensions__item__extensionValue._const_tab = ____UTDOAPositioning_iE_Extensions__item__extensionValue_tab
     ___UTDOAPositioning_iE_Extensions__item__extensionValue._const_tab_at = ('..', 'id')
     ___UTDOAPositioning_iE_Extensions__item__extensionValue._const_tab_id = 'Extension'
@@ -14315,19 +14315,19 @@ class PCAP_IEs:
     __GPSPositioning_iE_Extensions__item_ = SEQ(name='_item_', mode=MODE_TYPE, typeref=ASN1RefType(('PCAP-Containers', 'ProtocolExtensionField')))
     ___GPSPositioning_iE_Extensions__item__id = INT(name='id', mode=MODE_TYPE, tag=(0, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION'), ['id']))
     ____GPSPositioning_iE_Extensions__item__id_tab = CLASS(name='_tab_PCAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION')))
-    ____GPSPositioning_iE_Extensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____GPSPositioning_iE_Extensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___GPSPositioning_iE_Extensions__item__id._const_tab = ____GPSPositioning_iE_Extensions__item__id_tab
     ___GPSPositioning_iE_Extensions__item__id._const_tab_at = None
     ___GPSPositioning_iE_Extensions__item__id._const_tab_id = 'id'
     ___GPSPositioning_iE_Extensions__item__criticality = ENUM(name='criticality', mode=MODE_TYPE, tag=(1, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION'), ['criticality']))
     ____GPSPositioning_iE_Extensions__item__criticality_tab = CLASS(name='_tab_PCAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION')))
-    ____GPSPositioning_iE_Extensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____GPSPositioning_iE_Extensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___GPSPositioning_iE_Extensions__item__criticality._const_tab = ____GPSPositioning_iE_Extensions__item__criticality_tab
     ___GPSPositioning_iE_Extensions__item__criticality._const_tab_at = ('..', 'id')
     ___GPSPositioning_iE_Extensions__item__criticality._const_tab_id = 'criticality'
     ___GPSPositioning_iE_Extensions__item__extensionValue = OPEN(name='extensionValue', mode=MODE_TYPE, tag=(2, TAG_CONTEXT_SPEC, TAG_EXPLICIT), typeref=ASN1RefClassField(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION'), ['Extension']))
     ____GPSPositioning_iE_Extensions__item__extensionValue_tab = CLASS(name='_tab_PCAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION')))
-    ____GPSPositioning_iE_Extensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____GPSPositioning_iE_Extensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___GPSPositioning_iE_Extensions__item__extensionValue._const_tab = ____GPSPositioning_iE_Extensions__item__extensionValue_tab
     ___GPSPositioning_iE_Extensions__item__extensionValue._const_tab_at = ('..', 'id')
     ___GPSPositioning_iE_Extensions__item__extensionValue._const_tab_id = 'Extension'
@@ -14361,7 +14361,7 @@ class PCAP_IEs:
     ___GPSPositioningInstructions_iE_Extensions__item__id = INT(name='id', mode=MODE_TYPE, tag=(0, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION'), ['id']))
     ____GPSPositioningInstructions_iE_Extensions__item__id_tab = CLASS(name='_tab_PCAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION')))
     _____GPSPositioningInstructions_iE_Extensions__item__id_tab_val_Extension_0 = SEQ(name='Extension', mode=MODE_TYPE, typeref=ASN1RefType(('PCAP-IEs', 'MeasurementValidity')))
-    ____GPSPositioningInstructions_iE_Extensions__item__id_tab._val = ASN1Set(rv=[dict([('id', 63), ('criticality', 'ignore'), ('Extension', _____GPSPositioningInstructions_iE_Extensions__item__id_tab_val_Extension_0), ('presence', 'optional')])], rr=[], ev=None, er=[])
+    ____GPSPositioningInstructions_iE_Extensions__item__id_tab._val = ASN1Set(rv=[dict([('id', 63), ('criticality', 'ignore'), ('Extension', _____GPSPositioningInstructions_iE_Extensions__item__id_tab_val_Extension_0), ('presence', 'optional')])], rr=[], ev=[], er=[])
     ___GPSPositioningInstructions_iE_Extensions__item__id._const_tab = ____GPSPositioningInstructions_iE_Extensions__item__id_tab
     ___GPSPositioningInstructions_iE_Extensions__item__id._const_tab_at = None
     ___GPSPositioningInstructions_iE_Extensions__item__id._const_tab_id = 'id'
@@ -14403,19 +14403,19 @@ class PCAP_IEs:
     __GANSSPositioning_iE_Extensions__item_ = SEQ(name='_item_', mode=MODE_TYPE, typeref=ASN1RefType(('PCAP-Containers', 'ProtocolExtensionField')))
     ___GANSSPositioning_iE_Extensions__item__id = INT(name='id', mode=MODE_TYPE, tag=(0, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION'), ['id']))
     ____GANSSPositioning_iE_Extensions__item__id_tab = CLASS(name='_tab_PCAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION')))
-    ____GANSSPositioning_iE_Extensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____GANSSPositioning_iE_Extensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___GANSSPositioning_iE_Extensions__item__id._const_tab = ____GANSSPositioning_iE_Extensions__item__id_tab
     ___GANSSPositioning_iE_Extensions__item__id._const_tab_at = None
     ___GANSSPositioning_iE_Extensions__item__id._const_tab_id = 'id'
     ___GANSSPositioning_iE_Extensions__item__criticality = ENUM(name='criticality', mode=MODE_TYPE, tag=(1, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION'), ['criticality']))
     ____GANSSPositioning_iE_Extensions__item__criticality_tab = CLASS(name='_tab_PCAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION')))
-    ____GANSSPositioning_iE_Extensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____GANSSPositioning_iE_Extensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___GANSSPositioning_iE_Extensions__item__criticality._const_tab = ____GANSSPositioning_iE_Extensions__item__criticality_tab
     ___GANSSPositioning_iE_Extensions__item__criticality._const_tab_at = ('..', 'id')
     ___GANSSPositioning_iE_Extensions__item__criticality._const_tab_id = 'criticality'
     ___GANSSPositioning_iE_Extensions__item__extensionValue = OPEN(name='extensionValue', mode=MODE_TYPE, tag=(2, TAG_CONTEXT_SPEC, TAG_EXPLICIT), typeref=ASN1RefClassField(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION'), ['Extension']))
     ____GANSSPositioning_iE_Extensions__item__extensionValue_tab = CLASS(name='_tab_PCAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION')))
-    ____GANSSPositioning_iE_Extensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____GANSSPositioning_iE_Extensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___GANSSPositioning_iE_Extensions__item__extensionValue._const_tab = ____GANSSPositioning_iE_Extensions__item__extensionValue_tab
     ___GANSSPositioning_iE_Extensions__item__extensionValue._const_tab_at = ('..', 'id')
     ___GANSSPositioning_iE_Extensions__item__extensionValue._const_tab_id = 'Extension'
@@ -14453,7 +14453,7 @@ class PCAP_IEs:
     ____GANSS_PositioningInstructions_iE_Extensions__item__id_tab = CLASS(name='_tab_PCAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION')))
     _____GANSS_PositioningInstructions_iE_Extensions__item__id_tab_val_Extension_0 = BIT_STR(name='Extension', mode=MODE_TYPE, typeref=ASN1RefType(('PCAP-IEs', 'GANSScarrierPhaseRequested')))
     _____GANSS_PositioningInstructions_iE_Extensions__item__id_tab_val_Extension_1 = BIT_STR(name='Extension', mode=MODE_TYPE, typeref=ASN1RefType(('PCAP-IEs', 'GANSSMultiFreqMeasRequested')))
-    ____GANSS_PositioningInstructions_iE_Extensions__item__id_tab._val = ASN1Set(rv=[dict([('id', 101), ('criticality', 'ignore'), ('Extension', _____GANSS_PositioningInstructions_iE_Extensions__item__id_tab_val_Extension_0), ('presence', 'optional')]), dict([('id', 102), ('criticality', 'ignore'), ('Extension', _____GANSS_PositioningInstructions_iE_Extensions__item__id_tab_val_Extension_1), ('presence', 'optional')])], rr=[], ev=None, er=[])
+    ____GANSS_PositioningInstructions_iE_Extensions__item__id_tab._val = ASN1Set(rv=[dict([('id', 101), ('criticality', 'ignore'), ('Extension', _____GANSS_PositioningInstructions_iE_Extensions__item__id_tab_val_Extension_0), ('presence', 'optional')]), dict([('id', 102), ('criticality', 'ignore'), ('Extension', _____GANSS_PositioningInstructions_iE_Extensions__item__id_tab_val_Extension_1), ('presence', 'optional')])], rr=[], ev=[], er=[])
     ___GANSS_PositioningInstructions_iE_Extensions__item__id._const_tab = ____GANSS_PositioningInstructions_iE_Extensions__item__id_tab
     ___GANSS_PositioningInstructions_iE_Extensions__item__id._const_tab_at = None
     ___GANSS_PositioningInstructions_iE_Extensions__item__id._const_tab_id = 'id'
@@ -14504,19 +14504,19 @@ class PCAP_IEs:
     __OTDOAAssistanceData_iE_Extensions__item_ = SEQ(name='_item_', mode=MODE_TYPE, typeref=ASN1RefType(('PCAP-Containers', 'ProtocolExtensionField')))
     ___OTDOAAssistanceData_iE_Extensions__item__id = INT(name='id', mode=MODE_TYPE, tag=(0, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION'), ['id']))
     ____OTDOAAssistanceData_iE_Extensions__item__id_tab = CLASS(name='_tab_PCAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION')))
-    ____OTDOAAssistanceData_iE_Extensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____OTDOAAssistanceData_iE_Extensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___OTDOAAssistanceData_iE_Extensions__item__id._const_tab = ____OTDOAAssistanceData_iE_Extensions__item__id_tab
     ___OTDOAAssistanceData_iE_Extensions__item__id._const_tab_at = None
     ___OTDOAAssistanceData_iE_Extensions__item__id._const_tab_id = 'id'
     ___OTDOAAssistanceData_iE_Extensions__item__criticality = ENUM(name='criticality', mode=MODE_TYPE, tag=(1, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION'), ['criticality']))
     ____OTDOAAssistanceData_iE_Extensions__item__criticality_tab = CLASS(name='_tab_PCAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION')))
-    ____OTDOAAssistanceData_iE_Extensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____OTDOAAssistanceData_iE_Extensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___OTDOAAssistanceData_iE_Extensions__item__criticality._const_tab = ____OTDOAAssistanceData_iE_Extensions__item__criticality_tab
     ___OTDOAAssistanceData_iE_Extensions__item__criticality._const_tab_at = ('..', 'id')
     ___OTDOAAssistanceData_iE_Extensions__item__criticality._const_tab_id = 'criticality'
     ___OTDOAAssistanceData_iE_Extensions__item__extensionValue = OPEN(name='extensionValue', mode=MODE_TYPE, tag=(2, TAG_CONTEXT_SPEC, TAG_EXPLICIT), typeref=ASN1RefClassField(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION'), ['Extension']))
     ____OTDOAAssistanceData_iE_Extensions__item__extensionValue_tab = CLASS(name='_tab_PCAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION')))
-    ____OTDOAAssistanceData_iE_Extensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____OTDOAAssistanceData_iE_Extensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___OTDOAAssistanceData_iE_Extensions__item__extensionValue._const_tab = ____OTDOAAssistanceData_iE_Extensions__item__extensionValue_tab
     ___OTDOAAssistanceData_iE_Extensions__item__extensionValue._const_tab_at = ('..', 'id')
     ___OTDOAAssistanceData_iE_Extensions__item__extensionValue._const_tab_id = 'Extension'
@@ -14546,19 +14546,19 @@ class PCAP_IEs:
     __UE_Positioning_OTDOA_AssistanceData_iE_Extensions__item_ = SEQ(name='_item_', mode=MODE_TYPE, typeref=ASN1RefType(('PCAP-Containers', 'ProtocolExtensionField')))
     ___UE_Positioning_OTDOA_AssistanceData_iE_Extensions__item__id = INT(name='id', mode=MODE_TYPE, tag=(0, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION'), ['id']))
     ____UE_Positioning_OTDOA_AssistanceData_iE_Extensions__item__id_tab = CLASS(name='_tab_PCAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION')))
-    ____UE_Positioning_OTDOA_AssistanceData_iE_Extensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____UE_Positioning_OTDOA_AssistanceData_iE_Extensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___UE_Positioning_OTDOA_AssistanceData_iE_Extensions__item__id._const_tab = ____UE_Positioning_OTDOA_AssistanceData_iE_Extensions__item__id_tab
     ___UE_Positioning_OTDOA_AssistanceData_iE_Extensions__item__id._const_tab_at = None
     ___UE_Positioning_OTDOA_AssistanceData_iE_Extensions__item__id._const_tab_id = 'id'
     ___UE_Positioning_OTDOA_AssistanceData_iE_Extensions__item__criticality = ENUM(name='criticality', mode=MODE_TYPE, tag=(1, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION'), ['criticality']))
     ____UE_Positioning_OTDOA_AssistanceData_iE_Extensions__item__criticality_tab = CLASS(name='_tab_PCAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION')))
-    ____UE_Positioning_OTDOA_AssistanceData_iE_Extensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____UE_Positioning_OTDOA_AssistanceData_iE_Extensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___UE_Positioning_OTDOA_AssistanceData_iE_Extensions__item__criticality._const_tab = ____UE_Positioning_OTDOA_AssistanceData_iE_Extensions__item__criticality_tab
     ___UE_Positioning_OTDOA_AssistanceData_iE_Extensions__item__criticality._const_tab_at = ('..', 'id')
     ___UE_Positioning_OTDOA_AssistanceData_iE_Extensions__item__criticality._const_tab_id = 'criticality'
     ___UE_Positioning_OTDOA_AssistanceData_iE_Extensions__item__extensionValue = OPEN(name='extensionValue', mode=MODE_TYPE, tag=(2, TAG_CONTEXT_SPEC, TAG_EXPLICIT), typeref=ASN1RefClassField(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION'), ['Extension']))
     ____UE_Positioning_OTDOA_AssistanceData_iE_Extensions__item__extensionValue_tab = CLASS(name='_tab_PCAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION')))
-    ____UE_Positioning_OTDOA_AssistanceData_iE_Extensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____UE_Positioning_OTDOA_AssistanceData_iE_Extensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___UE_Positioning_OTDOA_AssistanceData_iE_Extensions__item__extensionValue._const_tab = ____UE_Positioning_OTDOA_AssistanceData_iE_Extensions__item__extensionValue_tab
     ___UE_Positioning_OTDOA_AssistanceData_iE_Extensions__item__extensionValue._const_tab_at = ('..', 'id')
     ___UE_Positioning_OTDOA_AssistanceData_iE_Extensions__item__extensionValue._const_tab_id = 'Extension'
@@ -14631,7 +14631,7 @@ class PCAP_IEs:
     _____UE_Positioning_OTDOA_ReferenceCellInfo_iE_Extensions__item__id_tab_val_Extension_1 = INT(name='Extension', mode=MODE_TYPE, typeref=ASN1RefType(('PCAP-IEs', 'TimingAdvanceLCR-R7')))
     _____UE_Positioning_OTDOA_ReferenceCellInfo_iE_Extensions__item__id_tab_val_Extension_2 = INT(name='Extension', mode=MODE_TYPE, typeref=ASN1RefType(('PCAP-IEs', 'RxTimingDeviationLCR')))
     _____UE_Positioning_OTDOA_ReferenceCellInfo_iE_Extensions__item__id_tab_val_Extension_3 = SEQ(name='Extension', mode=MODE_TYPE, typeref=ASN1RefType(('PCAP-IEs', 'AngleOfArrivalLCR')))
-    ____UE_Positioning_OTDOA_ReferenceCellInfo_iE_Extensions__item__id_tab._val = ASN1Set(rv=[dict([('id', 56), ('criticality', 'ignore'), ('Extension', _____UE_Positioning_OTDOA_ReferenceCellInfo_iE_Extensions__item__id_tab_val_Extension_0), ('presence', 'optional')]), dict([('id', 83), ('criticality', 'ignore'), ('Extension', _____UE_Positioning_OTDOA_ReferenceCellInfo_iE_Extensions__item__id_tab_val_Extension_1), ('presence', 'optional')]), dict([('id', 84), ('criticality', 'ignore'), ('Extension', _____UE_Positioning_OTDOA_ReferenceCellInfo_iE_Extensions__item__id_tab_val_Extension_2), ('presence', 'optional')]), dict([('id', 80), ('criticality', 'ignore'), ('Extension', _____UE_Positioning_OTDOA_ReferenceCellInfo_iE_Extensions__item__id_tab_val_Extension_3), ('presence', 'optional')])], rr=[], ev=None, er=[])
+    ____UE_Positioning_OTDOA_ReferenceCellInfo_iE_Extensions__item__id_tab._val = ASN1Set(rv=[dict([('id', 56), ('criticality', 'ignore'), ('Extension', _____UE_Positioning_OTDOA_ReferenceCellInfo_iE_Extensions__item__id_tab_val_Extension_0), ('presence', 'optional')]), dict([('id', 83), ('criticality', 'ignore'), ('Extension', _____UE_Positioning_OTDOA_ReferenceCellInfo_iE_Extensions__item__id_tab_val_Extension_1), ('presence', 'optional')]), dict([('id', 84), ('criticality', 'ignore'), ('Extension', _____UE_Positioning_OTDOA_ReferenceCellInfo_iE_Extensions__item__id_tab_val_Extension_2), ('presence', 'optional')]), dict([('id', 80), ('criticality', 'ignore'), ('Extension', _____UE_Positioning_OTDOA_ReferenceCellInfo_iE_Extensions__item__id_tab_val_Extension_3), ('presence', 'optional')])], rr=[], ev=[], er=[])
     ___UE_Positioning_OTDOA_ReferenceCellInfo_iE_Extensions__item__id._const_tab = ____UE_Positioning_OTDOA_ReferenceCellInfo_iE_Extensions__item__id_tab
     ___UE_Positioning_OTDOA_ReferenceCellInfo_iE_Extensions__item__id._const_tab_at = None
     ___UE_Positioning_OTDOA_ReferenceCellInfo_iE_Extensions__item__id._const_tab_id = 'id'
@@ -14710,19 +14710,19 @@ class PCAP_IEs:
     __UE_Positioning_IPDL_Parameters_iE_Extensions__item_ = SEQ(name='_item_', mode=MODE_TYPE, typeref=ASN1RefType(('PCAP-Containers', 'ProtocolExtensionField')))
     ___UE_Positioning_IPDL_Parameters_iE_Extensions__item__id = INT(name='id', mode=MODE_TYPE, tag=(0, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION'), ['id']))
     ____UE_Positioning_IPDL_Parameters_iE_Extensions__item__id_tab = CLASS(name='_tab_PCAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION')))
-    ____UE_Positioning_IPDL_Parameters_iE_Extensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____UE_Positioning_IPDL_Parameters_iE_Extensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___UE_Positioning_IPDL_Parameters_iE_Extensions__item__id._const_tab = ____UE_Positioning_IPDL_Parameters_iE_Extensions__item__id_tab
     ___UE_Positioning_IPDL_Parameters_iE_Extensions__item__id._const_tab_at = None
     ___UE_Positioning_IPDL_Parameters_iE_Extensions__item__id._const_tab_id = 'id'
     ___UE_Positioning_IPDL_Parameters_iE_Extensions__item__criticality = ENUM(name='criticality', mode=MODE_TYPE, tag=(1, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION'), ['criticality']))
     ____UE_Positioning_IPDL_Parameters_iE_Extensions__item__criticality_tab = CLASS(name='_tab_PCAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION')))
-    ____UE_Positioning_IPDL_Parameters_iE_Extensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____UE_Positioning_IPDL_Parameters_iE_Extensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___UE_Positioning_IPDL_Parameters_iE_Extensions__item__criticality._const_tab = ____UE_Positioning_IPDL_Parameters_iE_Extensions__item__criticality_tab
     ___UE_Positioning_IPDL_Parameters_iE_Extensions__item__criticality._const_tab_at = ('..', 'id')
     ___UE_Positioning_IPDL_Parameters_iE_Extensions__item__criticality._const_tab_id = 'criticality'
     ___UE_Positioning_IPDL_Parameters_iE_Extensions__item__extensionValue = OPEN(name='extensionValue', mode=MODE_TYPE, tag=(2, TAG_CONTEXT_SPEC, TAG_EXPLICIT), typeref=ASN1RefClassField(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION'), ['Extension']))
     ____UE_Positioning_IPDL_Parameters_iE_Extensions__item__extensionValue_tab = CLASS(name='_tab_PCAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION')))
-    ____UE_Positioning_IPDL_Parameters_iE_Extensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____UE_Positioning_IPDL_Parameters_iE_Extensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___UE_Positioning_IPDL_Parameters_iE_Extensions__item__extensionValue._const_tab = ____UE_Positioning_IPDL_Parameters_iE_Extensions__item__extensionValue_tab
     ___UE_Positioning_IPDL_Parameters_iE_Extensions__item__extensionValue._const_tab_at = ('..', 'id')
     ___UE_Positioning_IPDL_Parameters_iE_Extensions__item__extensionValue._const_tab_id = 'Extension'
@@ -14767,19 +14767,19 @@ class PCAP_IEs:
     __BurstModeParameters_iE_Extensions__item_ = SEQ(name='_item_', mode=MODE_TYPE, typeref=ASN1RefType(('PCAP-Containers', 'ProtocolExtensionField')))
     ___BurstModeParameters_iE_Extensions__item__id = INT(name='id', mode=MODE_TYPE, tag=(0, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION'), ['id']))
     ____BurstModeParameters_iE_Extensions__item__id_tab = CLASS(name='_tab_PCAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION')))
-    ____BurstModeParameters_iE_Extensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____BurstModeParameters_iE_Extensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___BurstModeParameters_iE_Extensions__item__id._const_tab = ____BurstModeParameters_iE_Extensions__item__id_tab
     ___BurstModeParameters_iE_Extensions__item__id._const_tab_at = None
     ___BurstModeParameters_iE_Extensions__item__id._const_tab_id = 'id'
     ___BurstModeParameters_iE_Extensions__item__criticality = ENUM(name='criticality', mode=MODE_TYPE, tag=(1, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION'), ['criticality']))
     ____BurstModeParameters_iE_Extensions__item__criticality_tab = CLASS(name='_tab_PCAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION')))
-    ____BurstModeParameters_iE_Extensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____BurstModeParameters_iE_Extensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___BurstModeParameters_iE_Extensions__item__criticality._const_tab = ____BurstModeParameters_iE_Extensions__item__criticality_tab
     ___BurstModeParameters_iE_Extensions__item__criticality._const_tab_at = ('..', 'id')
     ___BurstModeParameters_iE_Extensions__item__criticality._const_tab_id = 'criticality'
     ___BurstModeParameters_iE_Extensions__item__extensionValue = OPEN(name='extensionValue', mode=MODE_TYPE, tag=(2, TAG_CONTEXT_SPEC, TAG_EXPLICIT), typeref=ASN1RefClassField(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION'), ['Extension']))
     ____BurstModeParameters_iE_Extensions__item__extensionValue_tab = CLASS(name='_tab_PCAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION')))
-    ____BurstModeParameters_iE_Extensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____BurstModeParameters_iE_Extensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___BurstModeParameters_iE_Extensions__item__extensionValue._const_tab = ____BurstModeParameters_iE_Extensions__item__extensionValue_tab
     ___BurstModeParameters_iE_Extensions__item__extensionValue._const_tab_at = ('..', 'id')
     ___BurstModeParameters_iE_Extensions__item__extensionValue._const_tab_id = 'Extension'
@@ -14868,7 +14868,7 @@ class PCAP_IEs:
     ___UE_Positioning_OTDOA_NeighbourCellInfo_iE_Extensions__item__id = INT(name='id', mode=MODE_TYPE, tag=(0, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION'), ['id']))
     ____UE_Positioning_OTDOA_NeighbourCellInfo_iE_Extensions__item__id_tab = CLASS(name='_tab_PCAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION')))
     _____UE_Positioning_OTDOA_NeighbourCellInfo_iE_Extensions__item__id_tab_val_Extension_0 = INT(name='Extension', mode=MODE_TYPE, typeref=ASN1RefType(('PCAP-IEs', 'ExtendedRoundTripTime')))
-    ____UE_Positioning_OTDOA_NeighbourCellInfo_iE_Extensions__item__id_tab._val = ASN1Set(rv=[dict([('id', 56), ('criticality', 'ignore'), ('Extension', _____UE_Positioning_OTDOA_NeighbourCellInfo_iE_Extensions__item__id_tab_val_Extension_0), ('presence', 'optional')])], rr=[], ev=None, er=[])
+    ____UE_Positioning_OTDOA_NeighbourCellInfo_iE_Extensions__item__id_tab._val = ASN1Set(rv=[dict([('id', 56), ('criticality', 'ignore'), ('Extension', _____UE_Positioning_OTDOA_NeighbourCellInfo_iE_Extensions__item__id_tab_val_Extension_0), ('presence', 'optional')])], rr=[], ev=[], er=[])
     ___UE_Positioning_OTDOA_NeighbourCellInfo_iE_Extensions__item__id._const_tab = ____UE_Positioning_OTDOA_NeighbourCellInfo_iE_Extensions__item__id_tab
     ___UE_Positioning_OTDOA_NeighbourCellInfo_iE_Extensions__item__id._const_tab_at = None
     ___UE_Positioning_OTDOA_NeighbourCellInfo_iE_Extensions__item__id._const_tab_id = 'id'
@@ -14916,19 +14916,19 @@ class PCAP_IEs:
     __SFN_SFN_RelTimeDifference1_iE_Extensions__item_ = SEQ(name='_item_', mode=MODE_TYPE, typeref=ASN1RefType(('PCAP-Containers', 'ProtocolExtensionField')))
     ___SFN_SFN_RelTimeDifference1_iE_Extensions__item__id = INT(name='id', mode=MODE_TYPE, tag=(0, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION'), ['id']))
     ____SFN_SFN_RelTimeDifference1_iE_Extensions__item__id_tab = CLASS(name='_tab_PCAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION')))
-    ____SFN_SFN_RelTimeDifference1_iE_Extensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____SFN_SFN_RelTimeDifference1_iE_Extensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___SFN_SFN_RelTimeDifference1_iE_Extensions__item__id._const_tab = ____SFN_SFN_RelTimeDifference1_iE_Extensions__item__id_tab
     ___SFN_SFN_RelTimeDifference1_iE_Extensions__item__id._const_tab_at = None
     ___SFN_SFN_RelTimeDifference1_iE_Extensions__item__id._const_tab_id = 'id'
     ___SFN_SFN_RelTimeDifference1_iE_Extensions__item__criticality = ENUM(name='criticality', mode=MODE_TYPE, tag=(1, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION'), ['criticality']))
     ____SFN_SFN_RelTimeDifference1_iE_Extensions__item__criticality_tab = CLASS(name='_tab_PCAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION')))
-    ____SFN_SFN_RelTimeDifference1_iE_Extensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____SFN_SFN_RelTimeDifference1_iE_Extensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___SFN_SFN_RelTimeDifference1_iE_Extensions__item__criticality._const_tab = ____SFN_SFN_RelTimeDifference1_iE_Extensions__item__criticality_tab
     ___SFN_SFN_RelTimeDifference1_iE_Extensions__item__criticality._const_tab_at = ('..', 'id')
     ___SFN_SFN_RelTimeDifference1_iE_Extensions__item__criticality._const_tab_id = 'criticality'
     ___SFN_SFN_RelTimeDifference1_iE_Extensions__item__extensionValue = OPEN(name='extensionValue', mode=MODE_TYPE, tag=(2, TAG_CONTEXT_SPEC, TAG_EXPLICIT), typeref=ASN1RefClassField(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION'), ['Extension']))
     ____SFN_SFN_RelTimeDifference1_iE_Extensions__item__extensionValue_tab = CLASS(name='_tab_PCAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION')))
-    ____SFN_SFN_RelTimeDifference1_iE_Extensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____SFN_SFN_RelTimeDifference1_iE_Extensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___SFN_SFN_RelTimeDifference1_iE_Extensions__item__extensionValue._const_tab = ____SFN_SFN_RelTimeDifference1_iE_Extensions__item__extensionValue_tab
     ___SFN_SFN_RelTimeDifference1_iE_Extensions__item__extensionValue._const_tab_at = ('..', 'id')
     ___SFN_SFN_RelTimeDifference1_iE_Extensions__item__extensionValue._const_tab_id = 'Extension'
@@ -14983,19 +14983,19 @@ class PCAP_IEs:
     __UTDOA_Group_iE_Extensions__item_ = SEQ(name='_item_', mode=MODE_TYPE, typeref=ASN1RefType(('PCAP-Containers', 'ProtocolExtensionField')))
     ___UTDOA_Group_iE_Extensions__item__id = INT(name='id', mode=MODE_TYPE, tag=(0, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION'), ['id']))
     ____UTDOA_Group_iE_Extensions__item__id_tab = CLASS(name='_tab_PCAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION')))
-    ____UTDOA_Group_iE_Extensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____UTDOA_Group_iE_Extensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___UTDOA_Group_iE_Extensions__item__id._const_tab = ____UTDOA_Group_iE_Extensions__item__id_tab
     ___UTDOA_Group_iE_Extensions__item__id._const_tab_at = None
     ___UTDOA_Group_iE_Extensions__item__id._const_tab_id = 'id'
     ___UTDOA_Group_iE_Extensions__item__criticality = ENUM(name='criticality', mode=MODE_TYPE, tag=(1, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION'), ['criticality']))
     ____UTDOA_Group_iE_Extensions__item__criticality_tab = CLASS(name='_tab_PCAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION')))
-    ____UTDOA_Group_iE_Extensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____UTDOA_Group_iE_Extensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___UTDOA_Group_iE_Extensions__item__criticality._const_tab = ____UTDOA_Group_iE_Extensions__item__criticality_tab
     ___UTDOA_Group_iE_Extensions__item__criticality._const_tab_at = ('..', 'id')
     ___UTDOA_Group_iE_Extensions__item__criticality._const_tab_id = 'criticality'
     ___UTDOA_Group_iE_Extensions__item__extensionValue = OPEN(name='extensionValue', mode=MODE_TYPE, tag=(2, TAG_CONTEXT_SPEC, TAG_EXPLICIT), typeref=ASN1RefClassField(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION'), ['Extension']))
     ____UTDOA_Group_iE_Extensions__item__extensionValue_tab = CLASS(name='_tab_PCAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION')))
-    ____UTDOA_Group_iE_Extensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____UTDOA_Group_iE_Extensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___UTDOA_Group_iE_Extensions__item__extensionValue._const_tab = ____UTDOA_Group_iE_Extensions__item__extensionValue_tab
     ___UTDOA_Group_iE_Extensions__item__extensionValue._const_tab_at = ('..', 'id')
     ___UTDOA_Group_iE_Extensions__item__extensionValue._const_tab_id = 'Extension'
@@ -15033,19 +15033,19 @@ class PCAP_IEs:
     __FrequencyInfo_iE_Extensions__item_ = SEQ(name='_item_', mode=MODE_TYPE, typeref=ASN1RefType(('PCAP-Containers', 'ProtocolExtensionField')))
     ___FrequencyInfo_iE_Extensions__item__id = INT(name='id', mode=MODE_TYPE, tag=(0, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION'), ['id']))
     ____FrequencyInfo_iE_Extensions__item__id_tab = CLASS(name='_tab_PCAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION')))
-    ____FrequencyInfo_iE_Extensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____FrequencyInfo_iE_Extensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___FrequencyInfo_iE_Extensions__item__id._const_tab = ____FrequencyInfo_iE_Extensions__item__id_tab
     ___FrequencyInfo_iE_Extensions__item__id._const_tab_at = None
     ___FrequencyInfo_iE_Extensions__item__id._const_tab_id = 'id'
     ___FrequencyInfo_iE_Extensions__item__criticality = ENUM(name='criticality', mode=MODE_TYPE, tag=(1, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION'), ['criticality']))
     ____FrequencyInfo_iE_Extensions__item__criticality_tab = CLASS(name='_tab_PCAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION')))
-    ____FrequencyInfo_iE_Extensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____FrequencyInfo_iE_Extensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___FrequencyInfo_iE_Extensions__item__criticality._const_tab = ____FrequencyInfo_iE_Extensions__item__criticality_tab
     ___FrequencyInfo_iE_Extensions__item__criticality._const_tab_at = ('..', 'id')
     ___FrequencyInfo_iE_Extensions__item__criticality._const_tab_id = 'criticality'
     ___FrequencyInfo_iE_Extensions__item__extensionValue = OPEN(name='extensionValue', mode=MODE_TYPE, tag=(2, TAG_CONTEXT_SPEC, TAG_EXPLICIT), typeref=ASN1RefClassField(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION'), ['Extension']))
     ____FrequencyInfo_iE_Extensions__item__extensionValue_tab = CLASS(name='_tab_PCAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION')))
-    ____FrequencyInfo_iE_Extensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____FrequencyInfo_iE_Extensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___FrequencyInfo_iE_Extensions__item__extensionValue._const_tab = ____FrequencyInfo_iE_Extensions__item__extensionValue_tab
     ___FrequencyInfo_iE_Extensions__item__extensionValue._const_tab_at = ('..', 'id')
     ___FrequencyInfo_iE_Extensions__item__extensionValue._const_tab_id = 'Extension'
@@ -15075,19 +15075,19 @@ class PCAP_IEs:
     __FrequencyInfoFDD_iE_Extensions__item_ = SEQ(name='_item_', mode=MODE_TYPE, typeref=ASN1RefType(('PCAP-Containers', 'ProtocolExtensionField')))
     ___FrequencyInfoFDD_iE_Extensions__item__id = INT(name='id', mode=MODE_TYPE, tag=(0, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION'), ['id']))
     ____FrequencyInfoFDD_iE_Extensions__item__id_tab = CLASS(name='_tab_PCAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION')))
-    ____FrequencyInfoFDD_iE_Extensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____FrequencyInfoFDD_iE_Extensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___FrequencyInfoFDD_iE_Extensions__item__id._const_tab = ____FrequencyInfoFDD_iE_Extensions__item__id_tab
     ___FrequencyInfoFDD_iE_Extensions__item__id._const_tab_at = None
     ___FrequencyInfoFDD_iE_Extensions__item__id._const_tab_id = 'id'
     ___FrequencyInfoFDD_iE_Extensions__item__criticality = ENUM(name='criticality', mode=MODE_TYPE, tag=(1, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION'), ['criticality']))
     ____FrequencyInfoFDD_iE_Extensions__item__criticality_tab = CLASS(name='_tab_PCAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION')))
-    ____FrequencyInfoFDD_iE_Extensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____FrequencyInfoFDD_iE_Extensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___FrequencyInfoFDD_iE_Extensions__item__criticality._const_tab = ____FrequencyInfoFDD_iE_Extensions__item__criticality_tab
     ___FrequencyInfoFDD_iE_Extensions__item__criticality._const_tab_at = ('..', 'id')
     ___FrequencyInfoFDD_iE_Extensions__item__criticality._const_tab_id = 'criticality'
     ___FrequencyInfoFDD_iE_Extensions__item__extensionValue = OPEN(name='extensionValue', mode=MODE_TYPE, tag=(2, TAG_CONTEXT_SPEC, TAG_EXPLICIT), typeref=ASN1RefClassField(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION'), ['Extension']))
     ____FrequencyInfoFDD_iE_Extensions__item__extensionValue_tab = CLASS(name='_tab_PCAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION')))
-    ____FrequencyInfoFDD_iE_Extensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____FrequencyInfoFDD_iE_Extensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___FrequencyInfoFDD_iE_Extensions__item__extensionValue._const_tab = ____FrequencyInfoFDD_iE_Extensions__item__extensionValue_tab
     ___FrequencyInfoFDD_iE_Extensions__item__extensionValue._const_tab_at = ('..', 'id')
     ___FrequencyInfoFDD_iE_Extensions__item__extensionValue._const_tab_id = 'Extension'
@@ -15117,19 +15117,19 @@ class PCAP_IEs:
     __FrequencyInfoTDD_iE_Extensions__item_ = SEQ(name='_item_', mode=MODE_TYPE, typeref=ASN1RefType(('PCAP-Containers', 'ProtocolExtensionField')))
     ___FrequencyInfoTDD_iE_Extensions__item__id = INT(name='id', mode=MODE_TYPE, tag=(0, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION'), ['id']))
     ____FrequencyInfoTDD_iE_Extensions__item__id_tab = CLASS(name='_tab_PCAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION')))
-    ____FrequencyInfoTDD_iE_Extensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____FrequencyInfoTDD_iE_Extensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___FrequencyInfoTDD_iE_Extensions__item__id._const_tab = ____FrequencyInfoTDD_iE_Extensions__item__id_tab
     ___FrequencyInfoTDD_iE_Extensions__item__id._const_tab_at = None
     ___FrequencyInfoTDD_iE_Extensions__item__id._const_tab_id = 'id'
     ___FrequencyInfoTDD_iE_Extensions__item__criticality = ENUM(name='criticality', mode=MODE_TYPE, tag=(1, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION'), ['criticality']))
     ____FrequencyInfoTDD_iE_Extensions__item__criticality_tab = CLASS(name='_tab_PCAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION')))
-    ____FrequencyInfoTDD_iE_Extensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____FrequencyInfoTDD_iE_Extensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___FrequencyInfoTDD_iE_Extensions__item__criticality._const_tab = ____FrequencyInfoTDD_iE_Extensions__item__criticality_tab
     ___FrequencyInfoTDD_iE_Extensions__item__criticality._const_tab_at = ('..', 'id')
     ___FrequencyInfoTDD_iE_Extensions__item__criticality._const_tab_id = 'criticality'
     ___FrequencyInfoTDD_iE_Extensions__item__extensionValue = OPEN(name='extensionValue', mode=MODE_TYPE, tag=(2, TAG_CONTEXT_SPEC, TAG_EXPLICIT), typeref=ASN1RefClassField(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION'), ['Extension']))
     ____FrequencyInfoTDD_iE_Extensions__item__extensionValue_tab = CLASS(name='_tab_PCAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION')))
-    ____FrequencyInfoTDD_iE_Extensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____FrequencyInfoTDD_iE_Extensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___FrequencyInfoTDD_iE_Extensions__item__extensionValue._const_tab = ____FrequencyInfoTDD_iE_Extensions__item__extensionValue_tab
     ___FrequencyInfoTDD_iE_Extensions__item__extensionValue._const_tab_at = ('..', 'id')
     ___FrequencyInfoTDD_iE_Extensions__item__extensionValue._const_tab_id = 'Extension'
@@ -15171,19 +15171,19 @@ class PCAP_IEs:
     __UTDOA_CELLDCH_iE_Extensions__item_ = SEQ(name='_item_', mode=MODE_TYPE, typeref=ASN1RefType(('PCAP-Containers', 'ProtocolExtensionField')))
     ___UTDOA_CELLDCH_iE_Extensions__item__id = INT(name='id', mode=MODE_TYPE, tag=(0, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION'), ['id']))
     ____UTDOA_CELLDCH_iE_Extensions__item__id_tab = CLASS(name='_tab_PCAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION')))
-    ____UTDOA_CELLDCH_iE_Extensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____UTDOA_CELLDCH_iE_Extensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___UTDOA_CELLDCH_iE_Extensions__item__id._const_tab = ____UTDOA_CELLDCH_iE_Extensions__item__id_tab
     ___UTDOA_CELLDCH_iE_Extensions__item__id._const_tab_at = None
     ___UTDOA_CELLDCH_iE_Extensions__item__id._const_tab_id = 'id'
     ___UTDOA_CELLDCH_iE_Extensions__item__criticality = ENUM(name='criticality', mode=MODE_TYPE, tag=(1, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION'), ['criticality']))
     ____UTDOA_CELLDCH_iE_Extensions__item__criticality_tab = CLASS(name='_tab_PCAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION')))
-    ____UTDOA_CELLDCH_iE_Extensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____UTDOA_CELLDCH_iE_Extensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___UTDOA_CELLDCH_iE_Extensions__item__criticality._const_tab = ____UTDOA_CELLDCH_iE_Extensions__item__criticality_tab
     ___UTDOA_CELLDCH_iE_Extensions__item__criticality._const_tab_at = ('..', 'id')
     ___UTDOA_CELLDCH_iE_Extensions__item__criticality._const_tab_id = 'criticality'
     ___UTDOA_CELLDCH_iE_Extensions__item__extensionValue = OPEN(name='extensionValue', mode=MODE_TYPE, tag=(2, TAG_CONTEXT_SPEC, TAG_EXPLICIT), typeref=ASN1RefClassField(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION'), ['Extension']))
     ____UTDOA_CELLDCH_iE_Extensions__item__extensionValue_tab = CLASS(name='_tab_PCAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION')))
-    ____UTDOA_CELLDCH_iE_Extensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____UTDOA_CELLDCH_iE_Extensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___UTDOA_CELLDCH_iE_Extensions__item__extensionValue._const_tab = ____UTDOA_CELLDCH_iE_Extensions__item__extensionValue_tab
     ___UTDOA_CELLDCH_iE_Extensions__item__extensionValue._const_tab_at = ('..', 'id')
     ___UTDOA_CELLDCH_iE_Extensions__item__extensionValue._const_tab_id = 'Extension'
@@ -15219,19 +15219,19 @@ class PCAP_IEs:
     ___UL_DPCHInfo_fdd_iE_Extensions__item_ = SEQ(name='_item_', mode=MODE_TYPE, typeref=ASN1RefType(('PCAP-Containers', 'ProtocolExtensionField')))
     ____UL_DPCHInfo_fdd_iE_Extensions__item__id = INT(name='id', mode=MODE_TYPE, tag=(0, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION'), ['id']))
     _____UL_DPCHInfo_fdd_iE_Extensions__item__id_tab = CLASS(name='_tab_PCAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION')))
-    _____UL_DPCHInfo_fdd_iE_Extensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    _____UL_DPCHInfo_fdd_iE_Extensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ____UL_DPCHInfo_fdd_iE_Extensions__item__id._const_tab = _____UL_DPCHInfo_fdd_iE_Extensions__item__id_tab
     ____UL_DPCHInfo_fdd_iE_Extensions__item__id._const_tab_at = None
     ____UL_DPCHInfo_fdd_iE_Extensions__item__id._const_tab_id = 'id'
     ____UL_DPCHInfo_fdd_iE_Extensions__item__criticality = ENUM(name='criticality', mode=MODE_TYPE, tag=(1, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION'), ['criticality']))
     _____UL_DPCHInfo_fdd_iE_Extensions__item__criticality_tab = CLASS(name='_tab_PCAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION')))
-    _____UL_DPCHInfo_fdd_iE_Extensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    _____UL_DPCHInfo_fdd_iE_Extensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ____UL_DPCHInfo_fdd_iE_Extensions__item__criticality._const_tab = _____UL_DPCHInfo_fdd_iE_Extensions__item__criticality_tab
     ____UL_DPCHInfo_fdd_iE_Extensions__item__criticality._const_tab_at = ('..', 'id')
     ____UL_DPCHInfo_fdd_iE_Extensions__item__criticality._const_tab_id = 'criticality'
     ____UL_DPCHInfo_fdd_iE_Extensions__item__extensionValue = OPEN(name='extensionValue', mode=MODE_TYPE, tag=(2, TAG_CONTEXT_SPEC, TAG_EXPLICIT), typeref=ASN1RefClassField(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION'), ['Extension']))
     _____UL_DPCHInfo_fdd_iE_Extensions__item__extensionValue_tab = CLASS(name='_tab_PCAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION')))
-    _____UL_DPCHInfo_fdd_iE_Extensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    _____UL_DPCHInfo_fdd_iE_Extensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ____UL_DPCHInfo_fdd_iE_Extensions__item__extensionValue._const_tab = _____UL_DPCHInfo_fdd_iE_Extensions__item__extensionValue_tab
     ____UL_DPCHInfo_fdd_iE_Extensions__item__extensionValue._const_tab_at = ('..', 'id')
     ____UL_DPCHInfo_fdd_iE_Extensions__item__extensionValue._const_tab_id = 'Extension'
@@ -15265,19 +15265,19 @@ class PCAP_IEs:
     ___UL_DPCHInfo_tdd_iE_Extensions__item_ = SEQ(name='_item_', mode=MODE_TYPE, typeref=ASN1RefType(('PCAP-Containers', 'ProtocolExtensionField')))
     ____UL_DPCHInfo_tdd_iE_Extensions__item__id = INT(name='id', mode=MODE_TYPE, tag=(0, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION'), ['id']))
     _____UL_DPCHInfo_tdd_iE_Extensions__item__id_tab = CLASS(name='_tab_PCAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION')))
-    _____UL_DPCHInfo_tdd_iE_Extensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    _____UL_DPCHInfo_tdd_iE_Extensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ____UL_DPCHInfo_tdd_iE_Extensions__item__id._const_tab = _____UL_DPCHInfo_tdd_iE_Extensions__item__id_tab
     ____UL_DPCHInfo_tdd_iE_Extensions__item__id._const_tab_at = None
     ____UL_DPCHInfo_tdd_iE_Extensions__item__id._const_tab_id = 'id'
     ____UL_DPCHInfo_tdd_iE_Extensions__item__criticality = ENUM(name='criticality', mode=MODE_TYPE, tag=(1, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION'), ['criticality']))
     _____UL_DPCHInfo_tdd_iE_Extensions__item__criticality_tab = CLASS(name='_tab_PCAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION')))
-    _____UL_DPCHInfo_tdd_iE_Extensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    _____UL_DPCHInfo_tdd_iE_Extensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ____UL_DPCHInfo_tdd_iE_Extensions__item__criticality._const_tab = _____UL_DPCHInfo_tdd_iE_Extensions__item__criticality_tab
     ____UL_DPCHInfo_tdd_iE_Extensions__item__criticality._const_tab_at = ('..', 'id')
     ____UL_DPCHInfo_tdd_iE_Extensions__item__criticality._const_tab_id = 'criticality'
     ____UL_DPCHInfo_tdd_iE_Extensions__item__extensionValue = OPEN(name='extensionValue', mode=MODE_TYPE, tag=(2, TAG_CONTEXT_SPEC, TAG_EXPLICIT), typeref=ASN1RefClassField(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION'), ['Extension']))
     _____UL_DPCHInfo_tdd_iE_Extensions__item__extensionValue_tab = CLASS(name='_tab_PCAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION')))
-    _____UL_DPCHInfo_tdd_iE_Extensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    _____UL_DPCHInfo_tdd_iE_Extensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ____UL_DPCHInfo_tdd_iE_Extensions__item__extensionValue._const_tab = _____UL_DPCHInfo_tdd_iE_Extensions__item__extensionValue_tab
     ____UL_DPCHInfo_tdd_iE_Extensions__item__extensionValue._const_tab_at = ('..', 'id')
     ____UL_DPCHInfo_tdd_iE_Extensions__item__extensionValue._const_tab_id = 'Extension'
@@ -15324,19 +15324,19 @@ class PCAP_IEs:
     __Compressed_Mode_Assistance_Data_iE_Extensions__item_ = SEQ(name='_item_', mode=MODE_TYPE, typeref=ASN1RefType(('PCAP-Containers', 'ProtocolExtensionField')))
     ___Compressed_Mode_Assistance_Data_iE_Extensions__item__id = INT(name='id', mode=MODE_TYPE, tag=(0, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION'), ['id']))
     ____Compressed_Mode_Assistance_Data_iE_Extensions__item__id_tab = CLASS(name='_tab_PCAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION')))
-    ____Compressed_Mode_Assistance_Data_iE_Extensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____Compressed_Mode_Assistance_Data_iE_Extensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___Compressed_Mode_Assistance_Data_iE_Extensions__item__id._const_tab = ____Compressed_Mode_Assistance_Data_iE_Extensions__item__id_tab
     ___Compressed_Mode_Assistance_Data_iE_Extensions__item__id._const_tab_at = None
     ___Compressed_Mode_Assistance_Data_iE_Extensions__item__id._const_tab_id = 'id'
     ___Compressed_Mode_Assistance_Data_iE_Extensions__item__criticality = ENUM(name='criticality', mode=MODE_TYPE, tag=(1, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION'), ['criticality']))
     ____Compressed_Mode_Assistance_Data_iE_Extensions__item__criticality_tab = CLASS(name='_tab_PCAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION')))
-    ____Compressed_Mode_Assistance_Data_iE_Extensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____Compressed_Mode_Assistance_Data_iE_Extensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___Compressed_Mode_Assistance_Data_iE_Extensions__item__criticality._const_tab = ____Compressed_Mode_Assistance_Data_iE_Extensions__item__criticality_tab
     ___Compressed_Mode_Assistance_Data_iE_Extensions__item__criticality._const_tab_at = ('..', 'id')
     ___Compressed_Mode_Assistance_Data_iE_Extensions__item__criticality._const_tab_id = 'criticality'
     ___Compressed_Mode_Assistance_Data_iE_Extensions__item__extensionValue = OPEN(name='extensionValue', mode=MODE_TYPE, tag=(2, TAG_CONTEXT_SPEC, TAG_EXPLICIT), typeref=ASN1RefClassField(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION'), ['Extension']))
     ____Compressed_Mode_Assistance_Data_iE_Extensions__item__extensionValue_tab = CLASS(name='_tab_PCAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION')))
-    ____Compressed_Mode_Assistance_Data_iE_Extensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____Compressed_Mode_Assistance_Data_iE_Extensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___Compressed_Mode_Assistance_Data_iE_Extensions__item__extensionValue._const_tab = ____Compressed_Mode_Assistance_Data_iE_Extensions__item__extensionValue_tab
     ___Compressed_Mode_Assistance_Data_iE_Extensions__item__extensionValue._const_tab_at = ('..', 'id')
     ___Compressed_Mode_Assistance_Data_iE_Extensions__item__extensionValue._const_tab_id = 'Extension'
@@ -15368,19 +15368,19 @@ class PCAP_IEs:
     __DL_InformationFDD_iE_Extensions__item_ = SEQ(name='_item_', mode=MODE_TYPE, typeref=ASN1RefType(('PCAP-Containers', 'ProtocolExtensionField')))
     ___DL_InformationFDD_iE_Extensions__item__id = INT(name='id', mode=MODE_TYPE, tag=(0, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION'), ['id']))
     ____DL_InformationFDD_iE_Extensions__item__id_tab = CLASS(name='_tab_PCAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION')))
-    ____DL_InformationFDD_iE_Extensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____DL_InformationFDD_iE_Extensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___DL_InformationFDD_iE_Extensions__item__id._const_tab = ____DL_InformationFDD_iE_Extensions__item__id_tab
     ___DL_InformationFDD_iE_Extensions__item__id._const_tab_at = None
     ___DL_InformationFDD_iE_Extensions__item__id._const_tab_id = 'id'
     ___DL_InformationFDD_iE_Extensions__item__criticality = ENUM(name='criticality', mode=MODE_TYPE, tag=(1, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION'), ['criticality']))
     ____DL_InformationFDD_iE_Extensions__item__criticality_tab = CLASS(name='_tab_PCAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION')))
-    ____DL_InformationFDD_iE_Extensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____DL_InformationFDD_iE_Extensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___DL_InformationFDD_iE_Extensions__item__criticality._const_tab = ____DL_InformationFDD_iE_Extensions__item__criticality_tab
     ___DL_InformationFDD_iE_Extensions__item__criticality._const_tab_at = ('..', 'id')
     ___DL_InformationFDD_iE_Extensions__item__criticality._const_tab_id = 'criticality'
     ___DL_InformationFDD_iE_Extensions__item__extensionValue = OPEN(name='extensionValue', mode=MODE_TYPE, tag=(2, TAG_CONTEXT_SPEC, TAG_EXPLICIT), typeref=ASN1RefClassField(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION'), ['Extension']))
     ____DL_InformationFDD_iE_Extensions__item__extensionValue_tab = CLASS(name='_tab_PCAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION')))
-    ____DL_InformationFDD_iE_Extensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____DL_InformationFDD_iE_Extensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___DL_InformationFDD_iE_Extensions__item__extensionValue._const_tab = ____DL_InformationFDD_iE_Extensions__item__extensionValue_tab
     ___DL_InformationFDD_iE_Extensions__item__extensionValue._const_tab_at = ('..', 'id')
     ___DL_InformationFDD_iE_Extensions__item__extensionValue._const_tab_id = 'Extension'
@@ -15413,19 +15413,19 @@ class PCAP_IEs:
     __UL_InformationFDD_iE_Extensions__item_ = SEQ(name='_item_', mode=MODE_TYPE, typeref=ASN1RefType(('PCAP-Containers', 'ProtocolExtensionField')))
     ___UL_InformationFDD_iE_Extensions__item__id = INT(name='id', mode=MODE_TYPE, tag=(0, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION'), ['id']))
     ____UL_InformationFDD_iE_Extensions__item__id_tab = CLASS(name='_tab_PCAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION')))
-    ____UL_InformationFDD_iE_Extensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____UL_InformationFDD_iE_Extensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___UL_InformationFDD_iE_Extensions__item__id._const_tab = ____UL_InformationFDD_iE_Extensions__item__id_tab
     ___UL_InformationFDD_iE_Extensions__item__id._const_tab_at = None
     ___UL_InformationFDD_iE_Extensions__item__id._const_tab_id = 'id'
     ___UL_InformationFDD_iE_Extensions__item__criticality = ENUM(name='criticality', mode=MODE_TYPE, tag=(1, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION'), ['criticality']))
     ____UL_InformationFDD_iE_Extensions__item__criticality_tab = CLASS(name='_tab_PCAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION')))
-    ____UL_InformationFDD_iE_Extensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____UL_InformationFDD_iE_Extensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___UL_InformationFDD_iE_Extensions__item__criticality._const_tab = ____UL_InformationFDD_iE_Extensions__item__criticality_tab
     ___UL_InformationFDD_iE_Extensions__item__criticality._const_tab_at = ('..', 'id')
     ___UL_InformationFDD_iE_Extensions__item__criticality._const_tab_id = 'criticality'
     ___UL_InformationFDD_iE_Extensions__item__extensionValue = OPEN(name='extensionValue', mode=MODE_TYPE, tag=(2, TAG_CONTEXT_SPEC, TAG_EXPLICIT), typeref=ASN1RefClassField(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION'), ['Extension']))
     ____UL_InformationFDD_iE_Extensions__item__extensionValue_tab = CLASS(name='_tab_PCAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION')))
-    ____UL_InformationFDD_iE_Extensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____UL_InformationFDD_iE_Extensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___UL_InformationFDD_iE_Extensions__item__extensionValue._const_tab = ____UL_InformationFDD_iE_Extensions__item__extensionValue_tab
     ___UL_InformationFDD_iE_Extensions__item__extensionValue._const_tab_at = ('..', 'id')
     ___UL_InformationFDD_iE_Extensions__item__extensionValue._const_tab_id = 'Extension'
@@ -15463,19 +15463,19 @@ class PCAP_IEs:
     ___Transmission_Gap_Pattern_Sequence_Information__item__iE_Extensions__item_ = SEQ(name='_item_', mode=MODE_TYPE, typeref=ASN1RefType(('PCAP-Containers', 'ProtocolExtensionField')))
     ____Transmission_Gap_Pattern_Sequence_Information__item__iE_Extensions__item__id = INT(name='id', mode=MODE_TYPE, tag=(0, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION'), ['id']))
     _____Transmission_Gap_Pattern_Sequence_Information__item__iE_Extensions__item__id_tab = CLASS(name='_tab_PCAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION')))
-    _____Transmission_Gap_Pattern_Sequence_Information__item__iE_Extensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    _____Transmission_Gap_Pattern_Sequence_Information__item__iE_Extensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ____Transmission_Gap_Pattern_Sequence_Information__item__iE_Extensions__item__id._const_tab = _____Transmission_Gap_Pattern_Sequence_Information__item__iE_Extensions__item__id_tab
     ____Transmission_Gap_Pattern_Sequence_Information__item__iE_Extensions__item__id._const_tab_at = None
     ____Transmission_Gap_Pattern_Sequence_Information__item__iE_Extensions__item__id._const_tab_id = 'id'
     ____Transmission_Gap_Pattern_Sequence_Information__item__iE_Extensions__item__criticality = ENUM(name='criticality', mode=MODE_TYPE, tag=(1, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION'), ['criticality']))
     _____Transmission_Gap_Pattern_Sequence_Information__item__iE_Extensions__item__criticality_tab = CLASS(name='_tab_PCAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION')))
-    _____Transmission_Gap_Pattern_Sequence_Information__item__iE_Extensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    _____Transmission_Gap_Pattern_Sequence_Information__item__iE_Extensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ____Transmission_Gap_Pattern_Sequence_Information__item__iE_Extensions__item__criticality._const_tab = _____Transmission_Gap_Pattern_Sequence_Information__item__iE_Extensions__item__criticality_tab
     ____Transmission_Gap_Pattern_Sequence_Information__item__iE_Extensions__item__criticality._const_tab_at = ('..', 'id')
     ____Transmission_Gap_Pattern_Sequence_Information__item__iE_Extensions__item__criticality._const_tab_id = 'criticality'
     ____Transmission_Gap_Pattern_Sequence_Information__item__iE_Extensions__item__extensionValue = OPEN(name='extensionValue', mode=MODE_TYPE, tag=(2, TAG_CONTEXT_SPEC, TAG_EXPLICIT), typeref=ASN1RefClassField(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION'), ['Extension']))
     _____Transmission_Gap_Pattern_Sequence_Information__item__iE_Extensions__item__extensionValue_tab = CLASS(name='_tab_PCAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION')))
-    _____Transmission_Gap_Pattern_Sequence_Information__item__iE_Extensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    _____Transmission_Gap_Pattern_Sequence_Information__item__iE_Extensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ____Transmission_Gap_Pattern_Sequence_Information__item__iE_Extensions__item__extensionValue._const_tab = _____Transmission_Gap_Pattern_Sequence_Information__item__iE_Extensions__item__extensionValue_tab
     ____Transmission_Gap_Pattern_Sequence_Information__item__iE_Extensions__item__extensionValue._const_tab_at = ('..', 'id')
     ____Transmission_Gap_Pattern_Sequence_Information__item__iE_Extensions__item__extensionValue._const_tab_id = 'Extension'
@@ -15542,19 +15542,19 @@ class PCAP_IEs:
     __Active_Pattern_Sequence_Information_iE_Extensions__item_ = SEQ(name='_item_', mode=MODE_TYPE, typeref=ASN1RefType(('PCAP-Containers', 'ProtocolExtensionField')))
     ___Active_Pattern_Sequence_Information_iE_Extensions__item__id = INT(name='id', mode=MODE_TYPE, tag=(0, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION'), ['id']))
     ____Active_Pattern_Sequence_Information_iE_Extensions__item__id_tab = CLASS(name='_tab_PCAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION')))
-    ____Active_Pattern_Sequence_Information_iE_Extensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____Active_Pattern_Sequence_Information_iE_Extensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___Active_Pattern_Sequence_Information_iE_Extensions__item__id._const_tab = ____Active_Pattern_Sequence_Information_iE_Extensions__item__id_tab
     ___Active_Pattern_Sequence_Information_iE_Extensions__item__id._const_tab_at = None
     ___Active_Pattern_Sequence_Information_iE_Extensions__item__id._const_tab_id = 'id'
     ___Active_Pattern_Sequence_Information_iE_Extensions__item__criticality = ENUM(name='criticality', mode=MODE_TYPE, tag=(1, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION'), ['criticality']))
     ____Active_Pattern_Sequence_Information_iE_Extensions__item__criticality_tab = CLASS(name='_tab_PCAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION')))
-    ____Active_Pattern_Sequence_Information_iE_Extensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____Active_Pattern_Sequence_Information_iE_Extensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___Active_Pattern_Sequence_Information_iE_Extensions__item__criticality._const_tab = ____Active_Pattern_Sequence_Information_iE_Extensions__item__criticality_tab
     ___Active_Pattern_Sequence_Information_iE_Extensions__item__criticality._const_tab_at = ('..', 'id')
     ___Active_Pattern_Sequence_Information_iE_Extensions__item__criticality._const_tab_id = 'criticality'
     ___Active_Pattern_Sequence_Information_iE_Extensions__item__extensionValue = OPEN(name='extensionValue', mode=MODE_TYPE, tag=(2, TAG_CONTEXT_SPEC, TAG_EXPLICIT), typeref=ASN1RefClassField(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION'), ['Extension']))
     ____Active_Pattern_Sequence_Information_iE_Extensions__item__extensionValue_tab = CLASS(name='_tab_PCAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION')))
-    ____Active_Pattern_Sequence_Information_iE_Extensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____Active_Pattern_Sequence_Information_iE_Extensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___Active_Pattern_Sequence_Information_iE_Extensions__item__extensionValue._const_tab = ____Active_Pattern_Sequence_Information_iE_Extensions__item__extensionValue_tab
     ___Active_Pattern_Sequence_Information_iE_Extensions__item__extensionValue._const_tab_at = ('..', 'id')
     ___Active_Pattern_Sequence_Information_iE_Extensions__item__extensionValue._const_tab_id = 'Extension'
@@ -15587,19 +15587,19 @@ class PCAP_IEs:
     ___Transmission_Gap_Pattern_Sequence_Status_List__item__iE_Extensions__item_ = SEQ(name='_item_', mode=MODE_TYPE, typeref=ASN1RefType(('PCAP-Containers', 'ProtocolExtensionField')))
     ____Transmission_Gap_Pattern_Sequence_Status_List__item__iE_Extensions__item__id = INT(name='id', mode=MODE_TYPE, tag=(0, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION'), ['id']))
     _____Transmission_Gap_Pattern_Sequence_Status_List__item__iE_Extensions__item__id_tab = CLASS(name='_tab_PCAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION')))
-    _____Transmission_Gap_Pattern_Sequence_Status_List__item__iE_Extensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    _____Transmission_Gap_Pattern_Sequence_Status_List__item__iE_Extensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ____Transmission_Gap_Pattern_Sequence_Status_List__item__iE_Extensions__item__id._const_tab = _____Transmission_Gap_Pattern_Sequence_Status_List__item__iE_Extensions__item__id_tab
     ____Transmission_Gap_Pattern_Sequence_Status_List__item__iE_Extensions__item__id._const_tab_at = None
     ____Transmission_Gap_Pattern_Sequence_Status_List__item__iE_Extensions__item__id._const_tab_id = 'id'
     ____Transmission_Gap_Pattern_Sequence_Status_List__item__iE_Extensions__item__criticality = ENUM(name='criticality', mode=MODE_TYPE, tag=(1, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION'), ['criticality']))
     _____Transmission_Gap_Pattern_Sequence_Status_List__item__iE_Extensions__item__criticality_tab = CLASS(name='_tab_PCAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION')))
-    _____Transmission_Gap_Pattern_Sequence_Status_List__item__iE_Extensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    _____Transmission_Gap_Pattern_Sequence_Status_List__item__iE_Extensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ____Transmission_Gap_Pattern_Sequence_Status_List__item__iE_Extensions__item__criticality._const_tab = _____Transmission_Gap_Pattern_Sequence_Status_List__item__iE_Extensions__item__criticality_tab
     ____Transmission_Gap_Pattern_Sequence_Status_List__item__iE_Extensions__item__criticality._const_tab_at = ('..', 'id')
     ____Transmission_Gap_Pattern_Sequence_Status_List__item__iE_Extensions__item__criticality._const_tab_id = 'criticality'
     ____Transmission_Gap_Pattern_Sequence_Status_List__item__iE_Extensions__item__extensionValue = OPEN(name='extensionValue', mode=MODE_TYPE, tag=(2, TAG_CONTEXT_SPEC, TAG_EXPLICIT), typeref=ASN1RefClassField(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION'), ['Extension']))
     _____Transmission_Gap_Pattern_Sequence_Status_List__item__iE_Extensions__item__extensionValue_tab = CLASS(name='_tab_PCAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION')))
-    _____Transmission_Gap_Pattern_Sequence_Status_List__item__iE_Extensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    _____Transmission_Gap_Pattern_Sequence_Status_List__item__iE_Extensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ____Transmission_Gap_Pattern_Sequence_Status_List__item__iE_Extensions__item__extensionValue._const_tab = _____Transmission_Gap_Pattern_Sequence_Status_List__item__iE_Extensions__item__extensionValue_tab
     ____Transmission_Gap_Pattern_Sequence_Status_List__item__iE_Extensions__item__extensionValue._const_tab_at = ('..', 'id')
     ____Transmission_Gap_Pattern_Sequence_Status_List__item__iE_Extensions__item__extensionValue._const_tab_id = 'Extension'
@@ -15633,19 +15633,19 @@ class PCAP_IEs:
     __DCH_Information_iE_Extensions__item_ = SEQ(name='_item_', mode=MODE_TYPE, typeref=ASN1RefType(('PCAP-Containers', 'ProtocolExtensionField')))
     ___DCH_Information_iE_Extensions__item__id = INT(name='id', mode=MODE_TYPE, tag=(0, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION'), ['id']))
     ____DCH_Information_iE_Extensions__item__id_tab = CLASS(name='_tab_PCAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION')))
-    ____DCH_Information_iE_Extensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____DCH_Information_iE_Extensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___DCH_Information_iE_Extensions__item__id._const_tab = ____DCH_Information_iE_Extensions__item__id_tab
     ___DCH_Information_iE_Extensions__item__id._const_tab_at = None
     ___DCH_Information_iE_Extensions__item__id._const_tab_id = 'id'
     ___DCH_Information_iE_Extensions__item__criticality = ENUM(name='criticality', mode=MODE_TYPE, tag=(1, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION'), ['criticality']))
     ____DCH_Information_iE_Extensions__item__criticality_tab = CLASS(name='_tab_PCAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION')))
-    ____DCH_Information_iE_Extensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____DCH_Information_iE_Extensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___DCH_Information_iE_Extensions__item__criticality._const_tab = ____DCH_Information_iE_Extensions__item__criticality_tab
     ___DCH_Information_iE_Extensions__item__criticality._const_tab_at = ('..', 'id')
     ___DCH_Information_iE_Extensions__item__criticality._const_tab_id = 'criticality'
     ___DCH_Information_iE_Extensions__item__extensionValue = OPEN(name='extensionValue', mode=MODE_TYPE, tag=(2, TAG_CONTEXT_SPEC, TAG_EXPLICIT), typeref=ASN1RefClassField(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION'), ['Extension']))
     ____DCH_Information_iE_Extensions__item__extensionValue_tab = CLASS(name='_tab_PCAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION')))
-    ____DCH_Information_iE_Extensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____DCH_Information_iE_Extensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___DCH_Information_iE_Extensions__item__extensionValue._const_tab = ____DCH_Information_iE_Extensions__item__extensionValue_tab
     ___DCH_Information_iE_Extensions__item__extensionValue._const_tab_at = ('..', 'id')
     ___DCH_Information_iE_Extensions__item__extensionValue._const_tab_id = 'Extension'
@@ -15682,19 +15682,19 @@ class PCAP_IEs:
     __UL_TrCHInfo_iE_Extensions__item_ = SEQ(name='_item_', mode=MODE_TYPE, typeref=ASN1RefType(('PCAP-Containers', 'ProtocolExtensionField')))
     ___UL_TrCHInfo_iE_Extensions__item__id = INT(name='id', mode=MODE_TYPE, tag=(0, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION'), ['id']))
     ____UL_TrCHInfo_iE_Extensions__item__id_tab = CLASS(name='_tab_PCAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION')))
-    ____UL_TrCHInfo_iE_Extensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____UL_TrCHInfo_iE_Extensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___UL_TrCHInfo_iE_Extensions__item__id._const_tab = ____UL_TrCHInfo_iE_Extensions__item__id_tab
     ___UL_TrCHInfo_iE_Extensions__item__id._const_tab_at = None
     ___UL_TrCHInfo_iE_Extensions__item__id._const_tab_id = 'id'
     ___UL_TrCHInfo_iE_Extensions__item__criticality = ENUM(name='criticality', mode=MODE_TYPE, tag=(1, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION'), ['criticality']))
     ____UL_TrCHInfo_iE_Extensions__item__criticality_tab = CLASS(name='_tab_PCAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION')))
-    ____UL_TrCHInfo_iE_Extensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____UL_TrCHInfo_iE_Extensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___UL_TrCHInfo_iE_Extensions__item__criticality._const_tab = ____UL_TrCHInfo_iE_Extensions__item__criticality_tab
     ___UL_TrCHInfo_iE_Extensions__item__criticality._const_tab_at = ('..', 'id')
     ___UL_TrCHInfo_iE_Extensions__item__criticality._const_tab_id = 'criticality'
     ___UL_TrCHInfo_iE_Extensions__item__extensionValue = OPEN(name='extensionValue', mode=MODE_TYPE, tag=(2, TAG_CONTEXT_SPEC, TAG_EXPLICIT), typeref=ASN1RefClassField(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION'), ['Extension']))
     ____UL_TrCHInfo_iE_Extensions__item__extensionValue_tab = CLASS(name='_tab_PCAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION')))
-    ____UL_TrCHInfo_iE_Extensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____UL_TrCHInfo_iE_Extensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___UL_TrCHInfo_iE_Extensions__item__extensionValue._const_tab = ____UL_TrCHInfo_iE_Extensions__item__extensionValue_tab
     ___UL_TrCHInfo_iE_Extensions__item__extensionValue._const_tab_at = ('..', 'id')
     ___UL_TrCHInfo_iE_Extensions__item__extensionValue._const_tab_id = 'Extension'
@@ -15733,19 +15733,19 @@ class PCAP_IEs:
     __E_DPCH_Information_iE_Extensions__item_ = SEQ(name='_item_', mode=MODE_TYPE, typeref=ASN1RefType(('PCAP-Containers', 'ProtocolExtensionField')))
     ___E_DPCH_Information_iE_Extensions__item__id = INT(name='id', mode=MODE_TYPE, tag=(0, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION'), ['id']))
     ____E_DPCH_Information_iE_Extensions__item__id_tab = CLASS(name='_tab_PCAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION')))
-    ____E_DPCH_Information_iE_Extensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____E_DPCH_Information_iE_Extensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___E_DPCH_Information_iE_Extensions__item__id._const_tab = ____E_DPCH_Information_iE_Extensions__item__id_tab
     ___E_DPCH_Information_iE_Extensions__item__id._const_tab_at = None
     ___E_DPCH_Information_iE_Extensions__item__id._const_tab_id = 'id'
     ___E_DPCH_Information_iE_Extensions__item__criticality = ENUM(name='criticality', mode=MODE_TYPE, tag=(1, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION'), ['criticality']))
     ____E_DPCH_Information_iE_Extensions__item__criticality_tab = CLASS(name='_tab_PCAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION')))
-    ____E_DPCH_Information_iE_Extensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____E_DPCH_Information_iE_Extensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___E_DPCH_Information_iE_Extensions__item__criticality._const_tab = ____E_DPCH_Information_iE_Extensions__item__criticality_tab
     ___E_DPCH_Information_iE_Extensions__item__criticality._const_tab_at = ('..', 'id')
     ___E_DPCH_Information_iE_Extensions__item__criticality._const_tab_id = 'criticality'
     ___E_DPCH_Information_iE_Extensions__item__extensionValue = OPEN(name='extensionValue', mode=MODE_TYPE, tag=(2, TAG_CONTEXT_SPEC, TAG_EXPLICIT), typeref=ASN1RefClassField(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION'), ['Extension']))
     ____E_DPCH_Information_iE_Extensions__item__extensionValue_tab = CLASS(name='_tab_PCAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION')))
-    ____E_DPCH_Information_iE_Extensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____E_DPCH_Information_iE_Extensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___E_DPCH_Information_iE_Extensions__item__extensionValue._const_tab = ____E_DPCH_Information_iE_Extensions__item__extensionValue_tab
     ___E_DPCH_Information_iE_Extensions__item__extensionValue._const_tab_at = ('..', 'id')
     ___E_DPCH_Information_iE_Extensions__item__extensionValue._const_tab_id = 'Extension'
@@ -15784,19 +15784,19 @@ class PCAP_IEs:
     __E_TFCS_Information_iE_Extensions__item_ = SEQ(name='_item_', mode=MODE_TYPE, typeref=ASN1RefType(('PCAP-Containers', 'ProtocolExtensionField')))
     ___E_TFCS_Information_iE_Extensions__item__id = INT(name='id', mode=MODE_TYPE, tag=(0, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION'), ['id']))
     ____E_TFCS_Information_iE_Extensions__item__id_tab = CLASS(name='_tab_PCAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION')))
-    ____E_TFCS_Information_iE_Extensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____E_TFCS_Information_iE_Extensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___E_TFCS_Information_iE_Extensions__item__id._const_tab = ____E_TFCS_Information_iE_Extensions__item__id_tab
     ___E_TFCS_Information_iE_Extensions__item__id._const_tab_at = None
     ___E_TFCS_Information_iE_Extensions__item__id._const_tab_id = 'id'
     ___E_TFCS_Information_iE_Extensions__item__criticality = ENUM(name='criticality', mode=MODE_TYPE, tag=(1, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION'), ['criticality']))
     ____E_TFCS_Information_iE_Extensions__item__criticality_tab = CLASS(name='_tab_PCAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION')))
-    ____E_TFCS_Information_iE_Extensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____E_TFCS_Information_iE_Extensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___E_TFCS_Information_iE_Extensions__item__criticality._const_tab = ____E_TFCS_Information_iE_Extensions__item__criticality_tab
     ___E_TFCS_Information_iE_Extensions__item__criticality._const_tab_at = ('..', 'id')
     ___E_TFCS_Information_iE_Extensions__item__criticality._const_tab_id = 'criticality'
     ___E_TFCS_Information_iE_Extensions__item__extensionValue = OPEN(name='extensionValue', mode=MODE_TYPE, tag=(2, TAG_CONTEXT_SPEC, TAG_EXPLICIT), typeref=ASN1RefClassField(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION'), ['Extension']))
     ____E_TFCS_Information_iE_Extensions__item__extensionValue_tab = CLASS(name='_tab_PCAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION')))
-    ____E_TFCS_Information_iE_Extensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____E_TFCS_Information_iE_Extensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___E_TFCS_Information_iE_Extensions__item__extensionValue._const_tab = ____E_TFCS_Information_iE_Extensions__item__extensionValue_tab
     ___E_TFCS_Information_iE_Extensions__item__extensionValue._const_tab_at = ('..', 'id')
     ___E_TFCS_Information_iE_Extensions__item__extensionValue._const_tab_id = 'Extension'
@@ -15837,19 +15837,19 @@ class PCAP_IEs:
     __Reference_E_TFCI_Information_Item_iE_Extensions__item_ = SEQ(name='_item_', mode=MODE_TYPE, typeref=ASN1RefType(('PCAP-Containers', 'ProtocolExtensionField')))
     ___Reference_E_TFCI_Information_Item_iE_Extensions__item__id = INT(name='id', mode=MODE_TYPE, tag=(0, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION'), ['id']))
     ____Reference_E_TFCI_Information_Item_iE_Extensions__item__id_tab = CLASS(name='_tab_PCAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION')))
-    ____Reference_E_TFCI_Information_Item_iE_Extensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____Reference_E_TFCI_Information_Item_iE_Extensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___Reference_E_TFCI_Information_Item_iE_Extensions__item__id._const_tab = ____Reference_E_TFCI_Information_Item_iE_Extensions__item__id_tab
     ___Reference_E_TFCI_Information_Item_iE_Extensions__item__id._const_tab_at = None
     ___Reference_E_TFCI_Information_Item_iE_Extensions__item__id._const_tab_id = 'id'
     ___Reference_E_TFCI_Information_Item_iE_Extensions__item__criticality = ENUM(name='criticality', mode=MODE_TYPE, tag=(1, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION'), ['criticality']))
     ____Reference_E_TFCI_Information_Item_iE_Extensions__item__criticality_tab = CLASS(name='_tab_PCAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION')))
-    ____Reference_E_TFCI_Information_Item_iE_Extensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____Reference_E_TFCI_Information_Item_iE_Extensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___Reference_E_TFCI_Information_Item_iE_Extensions__item__criticality._const_tab = ____Reference_E_TFCI_Information_Item_iE_Extensions__item__criticality_tab
     ___Reference_E_TFCI_Information_Item_iE_Extensions__item__criticality._const_tab_at = ('..', 'id')
     ___Reference_E_TFCI_Information_Item_iE_Extensions__item__criticality._const_tab_id = 'criticality'
     ___Reference_E_TFCI_Information_Item_iE_Extensions__item__extensionValue = OPEN(name='extensionValue', mode=MODE_TYPE, tag=(2, TAG_CONTEXT_SPEC, TAG_EXPLICIT), typeref=ASN1RefClassField(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION'), ['Extension']))
     ____Reference_E_TFCI_Information_Item_iE_Extensions__item__extensionValue_tab = CLASS(name='_tab_PCAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION')))
-    ____Reference_E_TFCI_Information_Item_iE_Extensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____Reference_E_TFCI_Information_Item_iE_Extensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___Reference_E_TFCI_Information_Item_iE_Extensions__item__extensionValue._const_tab = ____Reference_E_TFCI_Information_Item_iE_Extensions__item__extensionValue_tab
     ___Reference_E_TFCI_Information_Item_iE_Extensions__item__extensionValue._const_tab_at = ('..', 'id')
     ___Reference_E_TFCI_Information_Item_iE_Extensions__item__extensionValue._const_tab_id = 'Extension'
@@ -15939,19 +15939,19 @@ class PCAP_IEs:
     __UL_Timeslot_InformationItem_iE_Extensions__item_ = SEQ(name='_item_', mode=MODE_TYPE, typeref=ASN1RefType(('PCAP-Containers', 'ProtocolExtensionField')))
     ___UL_Timeslot_InformationItem_iE_Extensions__item__id = INT(name='id', mode=MODE_TYPE, tag=(0, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION'), ['id']))
     ____UL_Timeslot_InformationItem_iE_Extensions__item__id_tab = CLASS(name='_tab_PCAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION')))
-    ____UL_Timeslot_InformationItem_iE_Extensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____UL_Timeslot_InformationItem_iE_Extensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___UL_Timeslot_InformationItem_iE_Extensions__item__id._const_tab = ____UL_Timeslot_InformationItem_iE_Extensions__item__id_tab
     ___UL_Timeslot_InformationItem_iE_Extensions__item__id._const_tab_at = None
     ___UL_Timeslot_InformationItem_iE_Extensions__item__id._const_tab_id = 'id'
     ___UL_Timeslot_InformationItem_iE_Extensions__item__criticality = ENUM(name='criticality', mode=MODE_TYPE, tag=(1, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION'), ['criticality']))
     ____UL_Timeslot_InformationItem_iE_Extensions__item__criticality_tab = CLASS(name='_tab_PCAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION')))
-    ____UL_Timeslot_InformationItem_iE_Extensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____UL_Timeslot_InformationItem_iE_Extensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___UL_Timeslot_InformationItem_iE_Extensions__item__criticality._const_tab = ____UL_Timeslot_InformationItem_iE_Extensions__item__criticality_tab
     ___UL_Timeslot_InformationItem_iE_Extensions__item__criticality._const_tab_at = ('..', 'id')
     ___UL_Timeslot_InformationItem_iE_Extensions__item__criticality._const_tab_id = 'criticality'
     ___UL_Timeslot_InformationItem_iE_Extensions__item__extensionValue = OPEN(name='extensionValue', mode=MODE_TYPE, tag=(2, TAG_CONTEXT_SPEC, TAG_EXPLICIT), typeref=ASN1RefClassField(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION'), ['Extension']))
     ____UL_Timeslot_InformationItem_iE_Extensions__item__extensionValue_tab = CLASS(name='_tab_PCAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION')))
-    ____UL_Timeslot_InformationItem_iE_Extensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____UL_Timeslot_InformationItem_iE_Extensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___UL_Timeslot_InformationItem_iE_Extensions__item__extensionValue._const_tab = ____UL_Timeslot_InformationItem_iE_Extensions__item__extensionValue_tab
     ___UL_Timeslot_InformationItem_iE_Extensions__item__extensionValue._const_tab_at = ('..', 'id')
     ___UL_Timeslot_InformationItem_iE_Extensions__item__extensionValue._const_tab_id = 'Extension'
@@ -16073,19 +16073,19 @@ class PCAP_IEs:
     __TDD_UL_Code_InformationItem_iE_Extensions__item_ = SEQ(name='_item_', mode=MODE_TYPE, typeref=ASN1RefType(('PCAP-Containers', 'ProtocolExtensionField')))
     ___TDD_UL_Code_InformationItem_iE_Extensions__item__id = INT(name='id', mode=MODE_TYPE, tag=(0, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION'), ['id']))
     ____TDD_UL_Code_InformationItem_iE_Extensions__item__id_tab = CLASS(name='_tab_PCAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION')))
-    ____TDD_UL_Code_InformationItem_iE_Extensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____TDD_UL_Code_InformationItem_iE_Extensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___TDD_UL_Code_InformationItem_iE_Extensions__item__id._const_tab = ____TDD_UL_Code_InformationItem_iE_Extensions__item__id_tab
     ___TDD_UL_Code_InformationItem_iE_Extensions__item__id._const_tab_at = None
     ___TDD_UL_Code_InformationItem_iE_Extensions__item__id._const_tab_id = 'id'
     ___TDD_UL_Code_InformationItem_iE_Extensions__item__criticality = ENUM(name='criticality', mode=MODE_TYPE, tag=(1, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION'), ['criticality']))
     ____TDD_UL_Code_InformationItem_iE_Extensions__item__criticality_tab = CLASS(name='_tab_PCAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION')))
-    ____TDD_UL_Code_InformationItem_iE_Extensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____TDD_UL_Code_InformationItem_iE_Extensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___TDD_UL_Code_InformationItem_iE_Extensions__item__criticality._const_tab = ____TDD_UL_Code_InformationItem_iE_Extensions__item__criticality_tab
     ___TDD_UL_Code_InformationItem_iE_Extensions__item__criticality._const_tab_at = ('..', 'id')
     ___TDD_UL_Code_InformationItem_iE_Extensions__item__criticality._const_tab_id = 'criticality'
     ___TDD_UL_Code_InformationItem_iE_Extensions__item__extensionValue = OPEN(name='extensionValue', mode=MODE_TYPE, tag=(2, TAG_CONTEXT_SPEC, TAG_EXPLICIT), typeref=ASN1RefClassField(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION'), ['Extension']))
     ____TDD_UL_Code_InformationItem_iE_Extensions__item__extensionValue_tab = CLASS(name='_tab_PCAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION')))
-    ____TDD_UL_Code_InformationItem_iE_Extensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____TDD_UL_Code_InformationItem_iE_Extensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___TDD_UL_Code_InformationItem_iE_Extensions__item__extensionValue._const_tab = ____TDD_UL_Code_InformationItem_iE_Extensions__item__extensionValue_tab
     ___TDD_UL_Code_InformationItem_iE_Extensions__item__extensionValue._const_tab_at = ('..', 'id')
     ___TDD_UL_Code_InformationItem_iE_Extensions__item__extensionValue._const_tab_id = 'Extension'
@@ -16125,19 +16125,19 @@ class PCAP_IEs:
     __UTDOA_CELLFACH_iE_Extensions__item_ = SEQ(name='_item_', mode=MODE_TYPE, typeref=ASN1RefType(('PCAP-Containers', 'ProtocolExtensionField')))
     ___UTDOA_CELLFACH_iE_Extensions__item__id = INT(name='id', mode=MODE_TYPE, tag=(0, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION'), ['id']))
     ____UTDOA_CELLFACH_iE_Extensions__item__id_tab = CLASS(name='_tab_PCAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION')))
-    ____UTDOA_CELLFACH_iE_Extensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____UTDOA_CELLFACH_iE_Extensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___UTDOA_CELLFACH_iE_Extensions__item__id._const_tab = ____UTDOA_CELLFACH_iE_Extensions__item__id_tab
     ___UTDOA_CELLFACH_iE_Extensions__item__id._const_tab_at = None
     ___UTDOA_CELLFACH_iE_Extensions__item__id._const_tab_id = 'id'
     ___UTDOA_CELLFACH_iE_Extensions__item__criticality = ENUM(name='criticality', mode=MODE_TYPE, tag=(1, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION'), ['criticality']))
     ____UTDOA_CELLFACH_iE_Extensions__item__criticality_tab = CLASS(name='_tab_PCAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION')))
-    ____UTDOA_CELLFACH_iE_Extensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____UTDOA_CELLFACH_iE_Extensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___UTDOA_CELLFACH_iE_Extensions__item__criticality._const_tab = ____UTDOA_CELLFACH_iE_Extensions__item__criticality_tab
     ___UTDOA_CELLFACH_iE_Extensions__item__criticality._const_tab_at = ('..', 'id')
     ___UTDOA_CELLFACH_iE_Extensions__item__criticality._const_tab_id = 'criticality'
     ___UTDOA_CELLFACH_iE_Extensions__item__extensionValue = OPEN(name='extensionValue', mode=MODE_TYPE, tag=(2, TAG_CONTEXT_SPEC, TAG_EXPLICIT), typeref=ASN1RefClassField(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION'), ['Extension']))
     ____UTDOA_CELLFACH_iE_Extensions__item__extensionValue_tab = CLASS(name='_tab_PCAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION')))
-    ____UTDOA_CELLFACH_iE_Extensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____UTDOA_CELLFACH_iE_Extensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___UTDOA_CELLFACH_iE_Extensions__item__extensionValue._const_tab = ____UTDOA_CELLFACH_iE_Extensions__item__extensionValue_tab
     ___UTDOA_CELLFACH_iE_Extensions__item__extensionValue._const_tab_at = ('..', 'id')
     ___UTDOA_CELLFACH_iE_Extensions__item__extensionValue._const_tab_id = 'Extension'
@@ -16176,19 +16176,19 @@ class PCAP_IEs:
     __PRACH_ChannelInfo_iE_Extensions__item_ = SEQ(name='_item_', mode=MODE_TYPE, typeref=ASN1RefType(('PCAP-Containers', 'ProtocolExtensionField')))
     ___PRACH_ChannelInfo_iE_Extensions__item__id = INT(name='id', mode=MODE_TYPE, tag=(0, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION'), ['id']))
     ____PRACH_ChannelInfo_iE_Extensions__item__id_tab = CLASS(name='_tab_PCAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION')))
-    ____PRACH_ChannelInfo_iE_Extensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____PRACH_ChannelInfo_iE_Extensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___PRACH_ChannelInfo_iE_Extensions__item__id._const_tab = ____PRACH_ChannelInfo_iE_Extensions__item__id_tab
     ___PRACH_ChannelInfo_iE_Extensions__item__id._const_tab_at = None
     ___PRACH_ChannelInfo_iE_Extensions__item__id._const_tab_id = 'id'
     ___PRACH_ChannelInfo_iE_Extensions__item__criticality = ENUM(name='criticality', mode=MODE_TYPE, tag=(1, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION'), ['criticality']))
     ____PRACH_ChannelInfo_iE_Extensions__item__criticality_tab = CLASS(name='_tab_PCAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION')))
-    ____PRACH_ChannelInfo_iE_Extensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____PRACH_ChannelInfo_iE_Extensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___PRACH_ChannelInfo_iE_Extensions__item__criticality._const_tab = ____PRACH_ChannelInfo_iE_Extensions__item__criticality_tab
     ___PRACH_ChannelInfo_iE_Extensions__item__criticality._const_tab_at = ('..', 'id')
     ___PRACH_ChannelInfo_iE_Extensions__item__criticality._const_tab_id = 'criticality'
     ___PRACH_ChannelInfo_iE_Extensions__item__extensionValue = OPEN(name='extensionValue', mode=MODE_TYPE, tag=(2, TAG_CONTEXT_SPEC, TAG_EXPLICIT), typeref=ASN1RefClassField(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION'), ['Extension']))
     ____PRACH_ChannelInfo_iE_Extensions__item__extensionValue_tab = CLASS(name='_tab_PCAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION')))
-    ____PRACH_ChannelInfo_iE_Extensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____PRACH_ChannelInfo_iE_Extensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___PRACH_ChannelInfo_iE_Extensions__item__extensionValue._const_tab = ____PRACH_ChannelInfo_iE_Extensions__item__extensionValue_tab
     ___PRACH_ChannelInfo_iE_Extensions__item__extensionValue._const_tab_at = ('..', 'id')
     ___PRACH_ChannelInfo_iE_Extensions__item__extensionValue._const_tab_id = 'Extension'
@@ -16224,19 +16224,19 @@ class PCAP_IEs:
     ___PRACH_Info_fdd_iE_Extensions__item_ = SEQ(name='_item_', mode=MODE_TYPE, typeref=ASN1RefType(('PCAP-Containers', 'ProtocolExtensionField')))
     ____PRACH_Info_fdd_iE_Extensions__item__id = INT(name='id', mode=MODE_TYPE, tag=(0, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION'), ['id']))
     _____PRACH_Info_fdd_iE_Extensions__item__id_tab = CLASS(name='_tab_PCAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION')))
-    _____PRACH_Info_fdd_iE_Extensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    _____PRACH_Info_fdd_iE_Extensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ____PRACH_Info_fdd_iE_Extensions__item__id._const_tab = _____PRACH_Info_fdd_iE_Extensions__item__id_tab
     ____PRACH_Info_fdd_iE_Extensions__item__id._const_tab_at = None
     ____PRACH_Info_fdd_iE_Extensions__item__id._const_tab_id = 'id'
     ____PRACH_Info_fdd_iE_Extensions__item__criticality = ENUM(name='criticality', mode=MODE_TYPE, tag=(1, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION'), ['criticality']))
     _____PRACH_Info_fdd_iE_Extensions__item__criticality_tab = CLASS(name='_tab_PCAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION')))
-    _____PRACH_Info_fdd_iE_Extensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    _____PRACH_Info_fdd_iE_Extensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ____PRACH_Info_fdd_iE_Extensions__item__criticality._const_tab = _____PRACH_Info_fdd_iE_Extensions__item__criticality_tab
     ____PRACH_Info_fdd_iE_Extensions__item__criticality._const_tab_at = ('..', 'id')
     ____PRACH_Info_fdd_iE_Extensions__item__criticality._const_tab_id = 'criticality'
     ____PRACH_Info_fdd_iE_Extensions__item__extensionValue = OPEN(name='extensionValue', mode=MODE_TYPE, tag=(2, TAG_CONTEXT_SPEC, TAG_EXPLICIT), typeref=ASN1RefClassField(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION'), ['Extension']))
     _____PRACH_Info_fdd_iE_Extensions__item__extensionValue_tab = CLASS(name='_tab_PCAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION')))
-    _____PRACH_Info_fdd_iE_Extensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    _____PRACH_Info_fdd_iE_Extensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ____PRACH_Info_fdd_iE_Extensions__item__extensionValue._const_tab = _____PRACH_Info_fdd_iE_Extensions__item__extensionValue_tab
     ____PRACH_Info_fdd_iE_Extensions__item__extensionValue._const_tab_at = ('..', 'id')
     ____PRACH_Info_fdd_iE_Extensions__item__extensionValue._const_tab_id = 'Extension'
@@ -16266,19 +16266,19 @@ class PCAP_IEs:
     ___PRACH_Info_tdd_iE_Extensions__item_ = SEQ(name='_item_', mode=MODE_TYPE, typeref=ASN1RefType(('PCAP-Containers', 'ProtocolExtensionField')))
     ____PRACH_Info_tdd_iE_Extensions__item__id = INT(name='id', mode=MODE_TYPE, tag=(0, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION'), ['id']))
     _____PRACH_Info_tdd_iE_Extensions__item__id_tab = CLASS(name='_tab_PCAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION')))
-    _____PRACH_Info_tdd_iE_Extensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    _____PRACH_Info_tdd_iE_Extensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ____PRACH_Info_tdd_iE_Extensions__item__id._const_tab = _____PRACH_Info_tdd_iE_Extensions__item__id_tab
     ____PRACH_Info_tdd_iE_Extensions__item__id._const_tab_at = None
     ____PRACH_Info_tdd_iE_Extensions__item__id._const_tab_id = 'id'
     ____PRACH_Info_tdd_iE_Extensions__item__criticality = ENUM(name='criticality', mode=MODE_TYPE, tag=(1, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION'), ['criticality']))
     _____PRACH_Info_tdd_iE_Extensions__item__criticality_tab = CLASS(name='_tab_PCAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION')))
-    _____PRACH_Info_tdd_iE_Extensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    _____PRACH_Info_tdd_iE_Extensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ____PRACH_Info_tdd_iE_Extensions__item__criticality._const_tab = _____PRACH_Info_tdd_iE_Extensions__item__criticality_tab
     ____PRACH_Info_tdd_iE_Extensions__item__criticality._const_tab_at = ('..', 'id')
     ____PRACH_Info_tdd_iE_Extensions__item__criticality._const_tab_id = 'criticality'
     ____PRACH_Info_tdd_iE_Extensions__item__extensionValue = OPEN(name='extensionValue', mode=MODE_TYPE, tag=(2, TAG_CONTEXT_SPEC, TAG_EXPLICIT), typeref=ASN1RefClassField(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION'), ['Extension']))
     _____PRACH_Info_tdd_iE_Extensions__item__extensionValue_tab = CLASS(name='_tab_PCAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION')))
-    _____PRACH_Info_tdd_iE_Extensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    _____PRACH_Info_tdd_iE_Extensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ____PRACH_Info_tdd_iE_Extensions__item__extensionValue._const_tab = _____PRACH_Info_tdd_iE_Extensions__item__extensionValue_tab
     ____PRACH_Info_tdd_iE_Extensions__item__extensionValue._const_tab_at = ('..', 'id')
     ____PRACH_Info_tdd_iE_Extensions__item__extensionValue._const_tab_id = 'Extension'
@@ -16356,19 +16356,19 @@ class PCAP_IEs:
     __TransportFormatSet_iE_Extensions__item_ = SEQ(name='_item_', mode=MODE_TYPE, typeref=ASN1RefType(('PCAP-Containers', 'ProtocolExtensionField')))
     ___TransportFormatSet_iE_Extensions__item__id = INT(name='id', mode=MODE_TYPE, tag=(0, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION'), ['id']))
     ____TransportFormatSet_iE_Extensions__item__id_tab = CLASS(name='_tab_PCAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION')))
-    ____TransportFormatSet_iE_Extensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____TransportFormatSet_iE_Extensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___TransportFormatSet_iE_Extensions__item__id._const_tab = ____TransportFormatSet_iE_Extensions__item__id_tab
     ___TransportFormatSet_iE_Extensions__item__id._const_tab_at = None
     ___TransportFormatSet_iE_Extensions__item__id._const_tab_id = 'id'
     ___TransportFormatSet_iE_Extensions__item__criticality = ENUM(name='criticality', mode=MODE_TYPE, tag=(1, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION'), ['criticality']))
     ____TransportFormatSet_iE_Extensions__item__criticality_tab = CLASS(name='_tab_PCAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION')))
-    ____TransportFormatSet_iE_Extensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____TransportFormatSet_iE_Extensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___TransportFormatSet_iE_Extensions__item__criticality._const_tab = ____TransportFormatSet_iE_Extensions__item__criticality_tab
     ___TransportFormatSet_iE_Extensions__item__criticality._const_tab_at = ('..', 'id')
     ___TransportFormatSet_iE_Extensions__item__criticality._const_tab_id = 'criticality'
     ___TransportFormatSet_iE_Extensions__item__extensionValue = OPEN(name='extensionValue', mode=MODE_TYPE, tag=(2, TAG_CONTEXT_SPEC, TAG_EXPLICIT), typeref=ASN1RefClassField(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION'), ['Extension']))
     ____TransportFormatSet_iE_Extensions__item__extensionValue_tab = CLASS(name='_tab_PCAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION')))
-    ____TransportFormatSet_iE_Extensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____TransportFormatSet_iE_Extensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___TransportFormatSet_iE_Extensions__item__extensionValue._const_tab = ____TransportFormatSet_iE_Extensions__item__extensionValue_tab
     ___TransportFormatSet_iE_Extensions__item__extensionValue._const_tab_at = ('..', 'id')
     ___TransportFormatSet_iE_Extensions__item__extensionValue._const_tab_id = 'Extension'
@@ -16403,19 +16403,19 @@ class PCAP_IEs:
     ___TransportFormatSet_DynamicPartList__item__iE_Extensions__item_ = SEQ(name='_item_', mode=MODE_TYPE, typeref=ASN1RefType(('PCAP-Containers', 'ProtocolExtensionField')))
     ____TransportFormatSet_DynamicPartList__item__iE_Extensions__item__id = INT(name='id', mode=MODE_TYPE, tag=(0, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION'), ['id']))
     _____TransportFormatSet_DynamicPartList__item__iE_Extensions__item__id_tab = CLASS(name='_tab_PCAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION')))
-    _____TransportFormatSet_DynamicPartList__item__iE_Extensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    _____TransportFormatSet_DynamicPartList__item__iE_Extensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ____TransportFormatSet_DynamicPartList__item__iE_Extensions__item__id._const_tab = _____TransportFormatSet_DynamicPartList__item__iE_Extensions__item__id_tab
     ____TransportFormatSet_DynamicPartList__item__iE_Extensions__item__id._const_tab_at = None
     ____TransportFormatSet_DynamicPartList__item__iE_Extensions__item__id._const_tab_id = 'id'
     ____TransportFormatSet_DynamicPartList__item__iE_Extensions__item__criticality = ENUM(name='criticality', mode=MODE_TYPE, tag=(1, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION'), ['criticality']))
     _____TransportFormatSet_DynamicPartList__item__iE_Extensions__item__criticality_tab = CLASS(name='_tab_PCAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION')))
-    _____TransportFormatSet_DynamicPartList__item__iE_Extensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    _____TransportFormatSet_DynamicPartList__item__iE_Extensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ____TransportFormatSet_DynamicPartList__item__iE_Extensions__item__criticality._const_tab = _____TransportFormatSet_DynamicPartList__item__iE_Extensions__item__criticality_tab
     ____TransportFormatSet_DynamicPartList__item__iE_Extensions__item__criticality._const_tab_at = ('..', 'id')
     ____TransportFormatSet_DynamicPartList__item__iE_Extensions__item__criticality._const_tab_id = 'criticality'
     ____TransportFormatSet_DynamicPartList__item__iE_Extensions__item__extensionValue = OPEN(name='extensionValue', mode=MODE_TYPE, tag=(2, TAG_CONTEXT_SPEC, TAG_EXPLICIT), typeref=ASN1RefClassField(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION'), ['Extension']))
     _____TransportFormatSet_DynamicPartList__item__iE_Extensions__item__extensionValue_tab = CLASS(name='_tab_PCAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION')))
-    _____TransportFormatSet_DynamicPartList__item__iE_Extensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    _____TransportFormatSet_DynamicPartList__item__iE_Extensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ____TransportFormatSet_DynamicPartList__item__iE_Extensions__item__extensionValue._const_tab = _____TransportFormatSet_DynamicPartList__item__iE_Extensions__item__extensionValue_tab
     ____TransportFormatSet_DynamicPartList__item__iE_Extensions__item__extensionValue._const_tab_at = ('..', 'id')
     ____TransportFormatSet_DynamicPartList__item__iE_Extensions__item__extensionValue._const_tab_id = 'Extension'
@@ -16448,19 +16448,19 @@ class PCAP_IEs:
     __TbsTTIInfo_iE_Extensions__item_ = SEQ(name='_item_', mode=MODE_TYPE, typeref=ASN1RefType(('PCAP-Containers', 'ProtocolExtensionField')))
     ___TbsTTIInfo_iE_Extensions__item__id = INT(name='id', mode=MODE_TYPE, tag=(0, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION'), ['id']))
     ____TbsTTIInfo_iE_Extensions__item__id_tab = CLASS(name='_tab_PCAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION')))
-    ____TbsTTIInfo_iE_Extensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____TbsTTIInfo_iE_Extensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___TbsTTIInfo_iE_Extensions__item__id._const_tab = ____TbsTTIInfo_iE_Extensions__item__id_tab
     ___TbsTTIInfo_iE_Extensions__item__id._const_tab_at = None
     ___TbsTTIInfo_iE_Extensions__item__id._const_tab_id = 'id'
     ___TbsTTIInfo_iE_Extensions__item__criticality = ENUM(name='criticality', mode=MODE_TYPE, tag=(1, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION'), ['criticality']))
     ____TbsTTIInfo_iE_Extensions__item__criticality_tab = CLASS(name='_tab_PCAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION')))
-    ____TbsTTIInfo_iE_Extensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____TbsTTIInfo_iE_Extensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___TbsTTIInfo_iE_Extensions__item__criticality._const_tab = ____TbsTTIInfo_iE_Extensions__item__criticality_tab
     ___TbsTTIInfo_iE_Extensions__item__criticality._const_tab_at = ('..', 'id')
     ___TbsTTIInfo_iE_Extensions__item__criticality._const_tab_id = 'criticality'
     ___TbsTTIInfo_iE_Extensions__item__extensionValue = OPEN(name='extensionValue', mode=MODE_TYPE, tag=(2, TAG_CONTEXT_SPEC, TAG_EXPLICIT), typeref=ASN1RefClassField(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION'), ['Extension']))
     ____TbsTTIInfo_iE_Extensions__item__extensionValue_tab = CLASS(name='_tab_PCAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION')))
-    ____TbsTTIInfo_iE_Extensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____TbsTTIInfo_iE_Extensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___TbsTTIInfo_iE_Extensions__item__extensionValue._const_tab = ____TbsTTIInfo_iE_Extensions__item__extensionValue_tab
     ___TbsTTIInfo_iE_Extensions__item__extensionValue._const_tab_at = ('..', 'id')
     ___TbsTTIInfo_iE_Extensions__item__extensionValue._const_tab_id = 'Extension'
@@ -16502,19 +16502,19 @@ class PCAP_IEs:
     __TransportFormatSet_Semi_staticPart_iE_Extensions__item_ = SEQ(name='_item_', mode=MODE_TYPE, typeref=ASN1RefType(('PCAP-Containers', 'ProtocolExtensionField')))
     ___TransportFormatSet_Semi_staticPart_iE_Extensions__item__id = INT(name='id', mode=MODE_TYPE, tag=(0, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION'), ['id']))
     ____TransportFormatSet_Semi_staticPart_iE_Extensions__item__id_tab = CLASS(name='_tab_PCAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION')))
-    ____TransportFormatSet_Semi_staticPart_iE_Extensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____TransportFormatSet_Semi_staticPart_iE_Extensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___TransportFormatSet_Semi_staticPart_iE_Extensions__item__id._const_tab = ____TransportFormatSet_Semi_staticPart_iE_Extensions__item__id_tab
     ___TransportFormatSet_Semi_staticPart_iE_Extensions__item__id._const_tab_at = None
     ___TransportFormatSet_Semi_staticPart_iE_Extensions__item__id._const_tab_id = 'id'
     ___TransportFormatSet_Semi_staticPart_iE_Extensions__item__criticality = ENUM(name='criticality', mode=MODE_TYPE, tag=(1, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION'), ['criticality']))
     ____TransportFormatSet_Semi_staticPart_iE_Extensions__item__criticality_tab = CLASS(name='_tab_PCAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION')))
-    ____TransportFormatSet_Semi_staticPart_iE_Extensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____TransportFormatSet_Semi_staticPart_iE_Extensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___TransportFormatSet_Semi_staticPart_iE_Extensions__item__criticality._const_tab = ____TransportFormatSet_Semi_staticPart_iE_Extensions__item__criticality_tab
     ___TransportFormatSet_Semi_staticPart_iE_Extensions__item__criticality._const_tab_at = ('..', 'id')
     ___TransportFormatSet_Semi_staticPart_iE_Extensions__item__criticality._const_tab_id = 'criticality'
     ___TransportFormatSet_Semi_staticPart_iE_Extensions__item__extensionValue = OPEN(name='extensionValue', mode=MODE_TYPE, tag=(2, TAG_CONTEXT_SPEC, TAG_EXPLICIT), typeref=ASN1RefClassField(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION'), ['Extension']))
     ____TransportFormatSet_Semi_staticPart_iE_Extensions__item__extensionValue_tab = CLASS(name='_tab_PCAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION')))
-    ____TransportFormatSet_Semi_staticPart_iE_Extensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____TransportFormatSet_Semi_staticPart_iE_Extensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___TransportFormatSet_Semi_staticPart_iE_Extensions__item__extensionValue._const_tab = ____TransportFormatSet_Semi_staticPart_iE_Extensions__item__extensionValue_tab
     ___TransportFormatSet_Semi_staticPart_iE_Extensions__item__extensionValue._const_tab_at = ('..', 'id')
     ___TransportFormatSet_Semi_staticPart_iE_Extensions__item__extensionValue._const_tab_id = 'Extension'
@@ -16661,19 +16661,19 @@ class PCAP_IEs:
     __UschParameters_iE_Extensions__item_ = SEQ(name='_item_', mode=MODE_TYPE, typeref=ASN1RefType(('PCAP-Containers', 'ProtocolExtensionField')))
     ___UschParameters_iE_Extensions__item__id = INT(name='id', mode=MODE_TYPE, tag=(0, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION'), ['id']))
     ____UschParameters_iE_Extensions__item__id_tab = CLASS(name='_tab_PCAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION')))
-    ____UschParameters_iE_Extensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____UschParameters_iE_Extensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___UschParameters_iE_Extensions__item__id._const_tab = ____UschParameters_iE_Extensions__item__id_tab
     ___UschParameters_iE_Extensions__item__id._const_tab_at = None
     ___UschParameters_iE_Extensions__item__id._const_tab_id = 'id'
     ___UschParameters_iE_Extensions__item__criticality = ENUM(name='criticality', mode=MODE_TYPE, tag=(1, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION'), ['criticality']))
     ____UschParameters_iE_Extensions__item__criticality_tab = CLASS(name='_tab_PCAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION')))
-    ____UschParameters_iE_Extensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____UschParameters_iE_Extensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___UschParameters_iE_Extensions__item__criticality._const_tab = ____UschParameters_iE_Extensions__item__criticality_tab
     ___UschParameters_iE_Extensions__item__criticality._const_tab_at = ('..', 'id')
     ___UschParameters_iE_Extensions__item__criticality._const_tab_id = 'criticality'
     ___UschParameters_iE_Extensions__item__extensionValue = OPEN(name='extensionValue', mode=MODE_TYPE, tag=(2, TAG_CONTEXT_SPEC, TAG_EXPLICIT), typeref=ASN1RefClassField(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION'), ['Extension']))
     ____UschParameters_iE_Extensions__item__extensionValue_tab = CLASS(name='_tab_PCAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION')))
-    ____UschParameters_iE_Extensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____UschParameters_iE_Extensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___UschParameters_iE_Extensions__item__extensionValue._const_tab = ____UschParameters_iE_Extensions__item__extensionValue_tab
     ___UschParameters_iE_Extensions__item__extensionValue._const_tab_at = ('..', 'id')
     ___UschParameters_iE_Extensions__item__extensionValue._const_tab_id = 'Extension'
@@ -16752,19 +16752,19 @@ class PCAP_IEs:
     __HorizontalVelocity_iE_Extensions__item_ = SEQ(name='_item_', mode=MODE_TYPE, typeref=ASN1RefType(('PCAP-Containers', 'ProtocolExtensionField')))
     ___HorizontalVelocity_iE_Extensions__item__id = INT(name='id', mode=MODE_TYPE, tag=(0, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION'), ['id']))
     ____HorizontalVelocity_iE_Extensions__item__id_tab = CLASS(name='_tab_PCAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION')))
-    ____HorizontalVelocity_iE_Extensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____HorizontalVelocity_iE_Extensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___HorizontalVelocity_iE_Extensions__item__id._const_tab = ____HorizontalVelocity_iE_Extensions__item__id_tab
     ___HorizontalVelocity_iE_Extensions__item__id._const_tab_at = None
     ___HorizontalVelocity_iE_Extensions__item__id._const_tab_id = 'id'
     ___HorizontalVelocity_iE_Extensions__item__criticality = ENUM(name='criticality', mode=MODE_TYPE, tag=(1, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION'), ['criticality']))
     ____HorizontalVelocity_iE_Extensions__item__criticality_tab = CLASS(name='_tab_PCAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION')))
-    ____HorizontalVelocity_iE_Extensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____HorizontalVelocity_iE_Extensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___HorizontalVelocity_iE_Extensions__item__criticality._const_tab = ____HorizontalVelocity_iE_Extensions__item__criticality_tab
     ___HorizontalVelocity_iE_Extensions__item__criticality._const_tab_at = ('..', 'id')
     ___HorizontalVelocity_iE_Extensions__item__criticality._const_tab_id = 'criticality'
     ___HorizontalVelocity_iE_Extensions__item__extensionValue = OPEN(name='extensionValue', mode=MODE_TYPE, tag=(2, TAG_CONTEXT_SPEC, TAG_EXPLICIT), typeref=ASN1RefClassField(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION'), ['Extension']))
     ____HorizontalVelocity_iE_Extensions__item__extensionValue_tab = CLASS(name='_tab_PCAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION')))
-    ____HorizontalVelocity_iE_Extensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____HorizontalVelocity_iE_Extensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___HorizontalVelocity_iE_Extensions__item__extensionValue._const_tab = ____HorizontalVelocity_iE_Extensions__item__extensionValue_tab
     ___HorizontalVelocity_iE_Extensions__item__extensionValue._const_tab_at = ('..', 'id')
     ___HorizontalVelocity_iE_Extensions__item__extensionValue._const_tab_id = 'Extension'
@@ -16794,19 +16794,19 @@ class PCAP_IEs:
     __HorizontalWithVerticalVelocity_iE_Extensions__item_ = SEQ(name='_item_', mode=MODE_TYPE, typeref=ASN1RefType(('PCAP-Containers', 'ProtocolExtensionField')))
     ___HorizontalWithVerticalVelocity_iE_Extensions__item__id = INT(name='id', mode=MODE_TYPE, tag=(0, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION'), ['id']))
     ____HorizontalWithVerticalVelocity_iE_Extensions__item__id_tab = CLASS(name='_tab_PCAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION')))
-    ____HorizontalWithVerticalVelocity_iE_Extensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____HorizontalWithVerticalVelocity_iE_Extensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___HorizontalWithVerticalVelocity_iE_Extensions__item__id._const_tab = ____HorizontalWithVerticalVelocity_iE_Extensions__item__id_tab
     ___HorizontalWithVerticalVelocity_iE_Extensions__item__id._const_tab_at = None
     ___HorizontalWithVerticalVelocity_iE_Extensions__item__id._const_tab_id = 'id'
     ___HorizontalWithVerticalVelocity_iE_Extensions__item__criticality = ENUM(name='criticality', mode=MODE_TYPE, tag=(1, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION'), ['criticality']))
     ____HorizontalWithVerticalVelocity_iE_Extensions__item__criticality_tab = CLASS(name='_tab_PCAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION')))
-    ____HorizontalWithVerticalVelocity_iE_Extensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____HorizontalWithVerticalVelocity_iE_Extensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___HorizontalWithVerticalVelocity_iE_Extensions__item__criticality._const_tab = ____HorizontalWithVerticalVelocity_iE_Extensions__item__criticality_tab
     ___HorizontalWithVerticalVelocity_iE_Extensions__item__criticality._const_tab_at = ('..', 'id')
     ___HorizontalWithVerticalVelocity_iE_Extensions__item__criticality._const_tab_id = 'criticality'
     ___HorizontalWithVerticalVelocity_iE_Extensions__item__extensionValue = OPEN(name='extensionValue', mode=MODE_TYPE, tag=(2, TAG_CONTEXT_SPEC, TAG_EXPLICIT), typeref=ASN1RefClassField(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION'), ['Extension']))
     ____HorizontalWithVerticalVelocity_iE_Extensions__item__extensionValue_tab = CLASS(name='_tab_PCAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION')))
-    ____HorizontalWithVerticalVelocity_iE_Extensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____HorizontalWithVerticalVelocity_iE_Extensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___HorizontalWithVerticalVelocity_iE_Extensions__item__extensionValue._const_tab = ____HorizontalWithVerticalVelocity_iE_Extensions__item__extensionValue_tab
     ___HorizontalWithVerticalVelocity_iE_Extensions__item__extensionValue._const_tab_at = ('..', 'id')
     ___HorizontalWithVerticalVelocity_iE_Extensions__item__extensionValue._const_tab_id = 'Extension'
@@ -16838,19 +16838,19 @@ class PCAP_IEs:
     __HorizontalVelocityWithUncertainty_iE_Extensions__item_ = SEQ(name='_item_', mode=MODE_TYPE, typeref=ASN1RefType(('PCAP-Containers', 'ProtocolExtensionField')))
     ___HorizontalVelocityWithUncertainty_iE_Extensions__item__id = INT(name='id', mode=MODE_TYPE, tag=(0, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION'), ['id']))
     ____HorizontalVelocityWithUncertainty_iE_Extensions__item__id_tab = CLASS(name='_tab_PCAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION')))
-    ____HorizontalVelocityWithUncertainty_iE_Extensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____HorizontalVelocityWithUncertainty_iE_Extensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___HorizontalVelocityWithUncertainty_iE_Extensions__item__id._const_tab = ____HorizontalVelocityWithUncertainty_iE_Extensions__item__id_tab
     ___HorizontalVelocityWithUncertainty_iE_Extensions__item__id._const_tab_at = None
     ___HorizontalVelocityWithUncertainty_iE_Extensions__item__id._const_tab_id = 'id'
     ___HorizontalVelocityWithUncertainty_iE_Extensions__item__criticality = ENUM(name='criticality', mode=MODE_TYPE, tag=(1, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION'), ['criticality']))
     ____HorizontalVelocityWithUncertainty_iE_Extensions__item__criticality_tab = CLASS(name='_tab_PCAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION')))
-    ____HorizontalVelocityWithUncertainty_iE_Extensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____HorizontalVelocityWithUncertainty_iE_Extensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___HorizontalVelocityWithUncertainty_iE_Extensions__item__criticality._const_tab = ____HorizontalVelocityWithUncertainty_iE_Extensions__item__criticality_tab
     ___HorizontalVelocityWithUncertainty_iE_Extensions__item__criticality._const_tab_at = ('..', 'id')
     ___HorizontalVelocityWithUncertainty_iE_Extensions__item__criticality._const_tab_id = 'criticality'
     ___HorizontalVelocityWithUncertainty_iE_Extensions__item__extensionValue = OPEN(name='extensionValue', mode=MODE_TYPE, tag=(2, TAG_CONTEXT_SPEC, TAG_EXPLICIT), typeref=ASN1RefClassField(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION'), ['Extension']))
     ____HorizontalVelocityWithUncertainty_iE_Extensions__item__extensionValue_tab = CLASS(name='_tab_PCAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION')))
-    ____HorizontalVelocityWithUncertainty_iE_Extensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____HorizontalVelocityWithUncertainty_iE_Extensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___HorizontalVelocityWithUncertainty_iE_Extensions__item__extensionValue._const_tab = ____HorizontalVelocityWithUncertainty_iE_Extensions__item__extensionValue_tab
     ___HorizontalVelocityWithUncertainty_iE_Extensions__item__extensionValue._const_tab_at = ('..', 'id')
     ___HorizontalVelocityWithUncertainty_iE_Extensions__item__extensionValue._const_tab_id = 'Extension'
@@ -16885,19 +16885,19 @@ class PCAP_IEs:
     __HorizontalWithVerticalVelocityAndUncertainty_iE_Extensions__item_ = SEQ(name='_item_', mode=MODE_TYPE, typeref=ASN1RefType(('PCAP-Containers', 'ProtocolExtensionField')))
     ___HorizontalWithVerticalVelocityAndUncertainty_iE_Extensions__item__id = INT(name='id', mode=MODE_TYPE, tag=(0, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION'), ['id']))
     ____HorizontalWithVerticalVelocityAndUncertainty_iE_Extensions__item__id_tab = CLASS(name='_tab_PCAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION')))
-    ____HorizontalWithVerticalVelocityAndUncertainty_iE_Extensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____HorizontalWithVerticalVelocityAndUncertainty_iE_Extensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___HorizontalWithVerticalVelocityAndUncertainty_iE_Extensions__item__id._const_tab = ____HorizontalWithVerticalVelocityAndUncertainty_iE_Extensions__item__id_tab
     ___HorizontalWithVerticalVelocityAndUncertainty_iE_Extensions__item__id._const_tab_at = None
     ___HorizontalWithVerticalVelocityAndUncertainty_iE_Extensions__item__id._const_tab_id = 'id'
     ___HorizontalWithVerticalVelocityAndUncertainty_iE_Extensions__item__criticality = ENUM(name='criticality', mode=MODE_TYPE, tag=(1, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION'), ['criticality']))
     ____HorizontalWithVerticalVelocityAndUncertainty_iE_Extensions__item__criticality_tab = CLASS(name='_tab_PCAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION')))
-    ____HorizontalWithVerticalVelocityAndUncertainty_iE_Extensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____HorizontalWithVerticalVelocityAndUncertainty_iE_Extensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___HorizontalWithVerticalVelocityAndUncertainty_iE_Extensions__item__criticality._const_tab = ____HorizontalWithVerticalVelocityAndUncertainty_iE_Extensions__item__criticality_tab
     ___HorizontalWithVerticalVelocityAndUncertainty_iE_Extensions__item__criticality._const_tab_at = ('..', 'id')
     ___HorizontalWithVerticalVelocityAndUncertainty_iE_Extensions__item__criticality._const_tab_id = 'criticality'
     ___HorizontalWithVerticalVelocityAndUncertainty_iE_Extensions__item__extensionValue = OPEN(name='extensionValue', mode=MODE_TYPE, tag=(2, TAG_CONTEXT_SPEC, TAG_EXPLICIT), typeref=ASN1RefClassField(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION'), ['Extension']))
     ____HorizontalWithVerticalVelocityAndUncertainty_iE_Extensions__item__extensionValue_tab = CLASS(name='_tab_PCAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION')))
-    ____HorizontalWithVerticalVelocityAndUncertainty_iE_Extensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____HorizontalWithVerticalVelocityAndUncertainty_iE_Extensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___HorizontalWithVerticalVelocityAndUncertainty_iE_Extensions__item__extensionValue._const_tab = ____HorizontalWithVerticalVelocityAndUncertainty_iE_Extensions__item__extensionValue_tab
     ___HorizontalWithVerticalVelocityAndUncertainty_iE_Extensions__item__extensionValue._const_tab_at = ('..', 'id')
     ___HorizontalWithVerticalVelocityAndUncertainty_iE_Extensions__item__extensionValue._const_tab_id = 'Extension'
@@ -16961,19 +16961,19 @@ class PCAP_IEs:
     __UTRAN_GPSReferenceTime_iE_Extensions__item_ = SEQ(name='_item_', mode=MODE_TYPE, typeref=ASN1RefType(('PCAP-Containers', 'ProtocolExtensionField')))
     ___UTRAN_GPSReferenceTime_iE_Extensions__item__id = INT(name='id', mode=MODE_TYPE, tag=(0, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION'), ['id']))
     ____UTRAN_GPSReferenceTime_iE_Extensions__item__id_tab = CLASS(name='_tab_PCAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION')))
-    ____UTRAN_GPSReferenceTime_iE_Extensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____UTRAN_GPSReferenceTime_iE_Extensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___UTRAN_GPSReferenceTime_iE_Extensions__item__id._const_tab = ____UTRAN_GPSReferenceTime_iE_Extensions__item__id_tab
     ___UTRAN_GPSReferenceTime_iE_Extensions__item__id._const_tab_at = None
     ___UTRAN_GPSReferenceTime_iE_Extensions__item__id._const_tab_id = 'id'
     ___UTRAN_GPSReferenceTime_iE_Extensions__item__criticality = ENUM(name='criticality', mode=MODE_TYPE, tag=(1, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION'), ['criticality']))
     ____UTRAN_GPSReferenceTime_iE_Extensions__item__criticality_tab = CLASS(name='_tab_PCAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION')))
-    ____UTRAN_GPSReferenceTime_iE_Extensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____UTRAN_GPSReferenceTime_iE_Extensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___UTRAN_GPSReferenceTime_iE_Extensions__item__criticality._const_tab = ____UTRAN_GPSReferenceTime_iE_Extensions__item__criticality_tab
     ___UTRAN_GPSReferenceTime_iE_Extensions__item__criticality._const_tab_at = ('..', 'id')
     ___UTRAN_GPSReferenceTime_iE_Extensions__item__criticality._const_tab_id = 'criticality'
     ___UTRAN_GPSReferenceTime_iE_Extensions__item__extensionValue = OPEN(name='extensionValue', mode=MODE_TYPE, tag=(2, TAG_CONTEXT_SPEC, TAG_EXPLICIT), typeref=ASN1RefClassField(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION'), ['Extension']))
     ____UTRAN_GPSReferenceTime_iE_Extensions__item__extensionValue_tab = CLASS(name='_tab_PCAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION')))
-    ____UTRAN_GPSReferenceTime_iE_Extensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____UTRAN_GPSReferenceTime_iE_Extensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___UTRAN_GPSReferenceTime_iE_Extensions__item__extensionValue._const_tab = ____UTRAN_GPSReferenceTime_iE_Extensions__item__extensionValue_tab
     ___UTRAN_GPSReferenceTime_iE_Extensions__item__extensionValue._const_tab_at = ('..', 'id')
     ___UTRAN_GPSReferenceTime_iE_Extensions__item__extensionValue._const_tab_id = 'Extension'
@@ -17008,19 +17008,19 @@ class PCAP_IEs:
     __UTRAN_GPSReferenceTimeResult_iE_Extensions__item_ = SEQ(name='_item_', mode=MODE_TYPE, typeref=ASN1RefType(('PCAP-Containers', 'ProtocolExtensionField')))
     ___UTRAN_GPSReferenceTimeResult_iE_Extensions__item__id = INT(name='id', mode=MODE_TYPE, tag=(0, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION'), ['id']))
     ____UTRAN_GPSReferenceTimeResult_iE_Extensions__item__id_tab = CLASS(name='_tab_PCAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION')))
-    ____UTRAN_GPSReferenceTimeResult_iE_Extensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____UTRAN_GPSReferenceTimeResult_iE_Extensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___UTRAN_GPSReferenceTimeResult_iE_Extensions__item__id._const_tab = ____UTRAN_GPSReferenceTimeResult_iE_Extensions__item__id_tab
     ___UTRAN_GPSReferenceTimeResult_iE_Extensions__item__id._const_tab_at = None
     ___UTRAN_GPSReferenceTimeResult_iE_Extensions__item__id._const_tab_id = 'id'
     ___UTRAN_GPSReferenceTimeResult_iE_Extensions__item__criticality = ENUM(name='criticality', mode=MODE_TYPE, tag=(1, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION'), ['criticality']))
     ____UTRAN_GPSReferenceTimeResult_iE_Extensions__item__criticality_tab = CLASS(name='_tab_PCAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION')))
-    ____UTRAN_GPSReferenceTimeResult_iE_Extensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____UTRAN_GPSReferenceTimeResult_iE_Extensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___UTRAN_GPSReferenceTimeResult_iE_Extensions__item__criticality._const_tab = ____UTRAN_GPSReferenceTimeResult_iE_Extensions__item__criticality_tab
     ___UTRAN_GPSReferenceTimeResult_iE_Extensions__item__criticality._const_tab_at = ('..', 'id')
     ___UTRAN_GPSReferenceTimeResult_iE_Extensions__item__criticality._const_tab_id = 'criticality'
     ___UTRAN_GPSReferenceTimeResult_iE_Extensions__item__extensionValue = OPEN(name='extensionValue', mode=MODE_TYPE, tag=(2, TAG_CONTEXT_SPEC, TAG_EXPLICIT), typeref=ASN1RefClassField(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION'), ['Extension']))
     ____UTRAN_GPSReferenceTimeResult_iE_Extensions__item__extensionValue_tab = CLASS(name='_tab_PCAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION')))
-    ____UTRAN_GPSReferenceTimeResult_iE_Extensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____UTRAN_GPSReferenceTimeResult_iE_Extensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___UTRAN_GPSReferenceTimeResult_iE_Extensions__item__extensionValue._const_tab = ____UTRAN_GPSReferenceTimeResult_iE_Extensions__item__extensionValue_tab
     ___UTRAN_GPSReferenceTimeResult_iE_Extensions__item__extensionValue._const_tab_at = ('..', 'id')
     ___UTRAN_GPSReferenceTimeResult_iE_Extensions__item__extensionValue._const_tab_id = 'Extension'
@@ -17058,19 +17058,19 @@ class PCAP_IEs:
     __UTRAN_GANSSReferenceTimeResult_iE_Extensions__item_ = SEQ(name='_item_', mode=MODE_TYPE, typeref=ASN1RefType(('PCAP-Containers', 'ProtocolExtensionField')))
     ___UTRAN_GANSSReferenceTimeResult_iE_Extensions__item__id = INT(name='id', mode=MODE_TYPE, tag=(0, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION'), ['id']))
     ____UTRAN_GANSSReferenceTimeResult_iE_Extensions__item__id_tab = CLASS(name='_tab_PCAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION')))
-    ____UTRAN_GANSSReferenceTimeResult_iE_Extensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____UTRAN_GANSSReferenceTimeResult_iE_Extensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___UTRAN_GANSSReferenceTimeResult_iE_Extensions__item__id._const_tab = ____UTRAN_GANSSReferenceTimeResult_iE_Extensions__item__id_tab
     ___UTRAN_GANSSReferenceTimeResult_iE_Extensions__item__id._const_tab_at = None
     ___UTRAN_GANSSReferenceTimeResult_iE_Extensions__item__id._const_tab_id = 'id'
     ___UTRAN_GANSSReferenceTimeResult_iE_Extensions__item__criticality = ENUM(name='criticality', mode=MODE_TYPE, tag=(1, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION'), ['criticality']))
     ____UTRAN_GANSSReferenceTimeResult_iE_Extensions__item__criticality_tab = CLASS(name='_tab_PCAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION')))
-    ____UTRAN_GANSSReferenceTimeResult_iE_Extensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____UTRAN_GANSSReferenceTimeResult_iE_Extensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___UTRAN_GANSSReferenceTimeResult_iE_Extensions__item__criticality._const_tab = ____UTRAN_GANSSReferenceTimeResult_iE_Extensions__item__criticality_tab
     ___UTRAN_GANSSReferenceTimeResult_iE_Extensions__item__criticality._const_tab_at = ('..', 'id')
     ___UTRAN_GANSSReferenceTimeResult_iE_Extensions__item__criticality._const_tab_id = 'criticality'
     ___UTRAN_GANSSReferenceTimeResult_iE_Extensions__item__extensionValue = OPEN(name='extensionValue', mode=MODE_TYPE, tag=(2, TAG_CONTEXT_SPEC, TAG_EXPLICIT), typeref=ASN1RefClassField(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION'), ['Extension']))
     ____UTRAN_GANSSReferenceTimeResult_iE_Extensions__item__extensionValue_tab = CLASS(name='_tab_PCAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION')))
-    ____UTRAN_GANSSReferenceTimeResult_iE_Extensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____UTRAN_GANSSReferenceTimeResult_iE_Extensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___UTRAN_GANSSReferenceTimeResult_iE_Extensions__item__extensionValue._const_tab = ____UTRAN_GANSSReferenceTimeResult_iE_Extensions__item__extensionValue_tab
     ___UTRAN_GANSSReferenceTimeResult_iE_Extensions__item__extensionValue._const_tab_at = ('..', 'id')
     ___UTRAN_GANSSReferenceTimeResult_iE_Extensions__item__extensionValue._const_tab_id = 'Extension'
@@ -21308,7 +21308,7 @@ class PCAP_PDU_Contents:
     ____PositionCalculationRequest_protocolIEs__item__id_tab = CLASS(name='_tab_PCAP-PROTOCOL-IES', mode=MODE_SET, typeref=ASN1RefType(('PCAP-Containers', 'PCAP-PROTOCOL-IES')))
     _____PositionCalculationRequest_protocolIEs__item__id_tab_val_Value_0 = CHOICE(name='Value', mode=MODE_TYPE, typeref=ASN1RefType(('PCAP-IEs', 'UE-PositionEstimate')))
     _____PositionCalculationRequest_protocolIEs__item__id_tab_val_Value_1 = SEQ_OF(name='Value', mode=MODE_TYPE, typeref=ASN1RefType(('PCAP-IEs', 'MeasuredResultsList')))
-    ____PositionCalculationRequest_protocolIEs__item__id_tab._val = ASN1Set(rv=[dict([('id', 18), ('criticality', 'reject'), ('Value', _____PositionCalculationRequest_protocolIEs__item__id_tab_val_Value_0), ('presence', 'optional')]), dict([('id', 10), ('criticality', 'reject'), ('Value', _____PositionCalculationRequest_protocolIEs__item__id_tab_val_Value_1), ('presence', 'optional')])], rr=[], ev=None, er=[])
+    ____PositionCalculationRequest_protocolIEs__item__id_tab._val = ASN1Set(rv=[dict([('id', 18), ('criticality', 'reject'), ('Value', _____PositionCalculationRequest_protocolIEs__item__id_tab_val_Value_0), ('presence', 'optional')]), dict([('id', 10), ('criticality', 'reject'), ('Value', _____PositionCalculationRequest_protocolIEs__item__id_tab_val_Value_1), ('presence', 'optional')])], rr=[], ev=[], er=[])
     ___PositionCalculationRequest_protocolIEs__item__id._const_tab = ____PositionCalculationRequest_protocolIEs__item__id_tab
     ___PositionCalculationRequest_protocolIEs__item__id._const_tab_at = None
     ___PositionCalculationRequest_protocolIEs__item__id._const_tab_id = 'id'
@@ -21344,7 +21344,7 @@ class PCAP_PDU_Contents:
     _____PositionCalculationRequest_protocolExtensions__item__id_tab_val_Extension_9 = SEQ_OF(name='Extension', mode=MODE_TYPE, typeref=ASN1RefType(('PCAP-IEs', 'CellId-IRATMeasuredResultsSets')))
     _____PositionCalculationRequest_protocolExtensions__item__id_tab_val_Extension_10 = OCT_STR(name='Extension', mode=MODE_TYPE, typeref=ASN1RefType(('PCAP-IEs', 'IMSI')))
     _____PositionCalculationRequest_protocolExtensions__item__id_tab_val_Extension_11 = OCT_STR(name='Extension', mode=MODE_TYPE, typeref=ASN1RefType(('PCAP-IEs', 'IMEI')))
-    ____PositionCalculationRequest_protocolExtensions__item__id_tab._val = ASN1Set(rv=[dict([('id', 20), ('criticality', 'reject'), ('Extension', _____PositionCalculationRequest_protocolExtensions__item__id_tab_val_Extension_0), ('presence', 'optional')]), dict([('id', 22), ('criticality', 'reject'), ('Extension', _____PositionCalculationRequest_protocolExtensions__item__id_tab_val_Extension_1), ('presence', 'optional')]), dict([('id', 24), ('criticality', 'ignore'), ('Extension', _____PositionCalculationRequest_protocolExtensions__item__id_tab_val_Extension_2), ('presence', 'optional')]), dict([('id', 25), ('criticality', 'ignore'), ('Extension', _____PositionCalculationRequest_protocolExtensions__item__id_tab_val_Extension_3), ('presence', 'optional')]), dict([('id', 26), ('criticality', 'reject'), ('Extension', _____PositionCalculationRequest_protocolExtensions__item__id_tab_val_Extension_4), ('presence', 'optional')]), dict([('id', 38), ('criticality', 'ignore'), ('Extension', _____PositionCalculationRequest_protocolExtensions__item__id_tab_val_Extension_5), ('presence', 'optional')]), dict([('id', 41), ('criticality', 'ignore'), ('Extension', _____PositionCalculationRequest_protocolExtensions__item__id_tab_val_Extension_6), ('presence', 'optional')]), dict([('id', 57), ('criticality', 'ignore'), ('Extension', _____PositionCalculationRequest_protocolExtensions__item__id_tab_val_Extension_7), ('presence', 'optional')]), dict([('id', 71), ('criticality', 'reject'), ('Extension', _____PositionCalculationRequest_protocolExtensions__item__id_tab_val_Extension_8), ('presence', 'optional')]), dict([('id', 125), ('criticality', 'ignore'), ('Extension', _____PositionCalculationRequest_protocolExtensions__item__id_tab_val_Extension_9), ('presence', 'optional')]), dict([('id', 128), ('criticality', 'ignore'), ('Extension', _____PositionCalculationRequest_protocolExtensions__item__id_tab_val_Extension_10), ('presence', 'optional')]), dict([('id', 129), ('criticality', 'ignore'), ('Extension', _____PositionCalculationRequest_protocolExtensions__item__id_tab_val_Extension_11), ('presence', 'optional')])], rr=[], ev=None, er=[])
+    ____PositionCalculationRequest_protocolExtensions__item__id_tab._val = ASN1Set(rv=[dict([('id', 20), ('criticality', 'reject'), ('Extension', _____PositionCalculationRequest_protocolExtensions__item__id_tab_val_Extension_0), ('presence', 'optional')]), dict([('id', 22), ('criticality', 'reject'), ('Extension', _____PositionCalculationRequest_protocolExtensions__item__id_tab_val_Extension_1), ('presence', 'optional')]), dict([('id', 24), ('criticality', 'ignore'), ('Extension', _____PositionCalculationRequest_protocolExtensions__item__id_tab_val_Extension_2), ('presence', 'optional')]), dict([('id', 25), ('criticality', 'ignore'), ('Extension', _____PositionCalculationRequest_protocolExtensions__item__id_tab_val_Extension_3), ('presence', 'optional')]), dict([('id', 26), ('criticality', 'reject'), ('Extension', _____PositionCalculationRequest_protocolExtensions__item__id_tab_val_Extension_4), ('presence', 'optional')]), dict([('id', 38), ('criticality', 'ignore'), ('Extension', _____PositionCalculationRequest_protocolExtensions__item__id_tab_val_Extension_5), ('presence', 'optional')]), dict([('id', 41), ('criticality', 'ignore'), ('Extension', _____PositionCalculationRequest_protocolExtensions__item__id_tab_val_Extension_6), ('presence', 'optional')]), dict([('id', 57), ('criticality', 'ignore'), ('Extension', _____PositionCalculationRequest_protocolExtensions__item__id_tab_val_Extension_7), ('presence', 'optional')]), dict([('id', 71), ('criticality', 'reject'), ('Extension', _____PositionCalculationRequest_protocolExtensions__item__id_tab_val_Extension_8), ('presence', 'optional')]), dict([('id', 125), ('criticality', 'ignore'), ('Extension', _____PositionCalculationRequest_protocolExtensions__item__id_tab_val_Extension_9), ('presence', 'optional')]), dict([('id', 128), ('criticality', 'ignore'), ('Extension', _____PositionCalculationRequest_protocolExtensions__item__id_tab_val_Extension_10), ('presence', 'optional')]), dict([('id', 129), ('criticality', 'ignore'), ('Extension', _____PositionCalculationRequest_protocolExtensions__item__id_tab_val_Extension_11), ('presence', 'optional')])], rr=[], ev=[], er=[])
     ___PositionCalculationRequest_protocolExtensions__item__id._const_tab = ____PositionCalculationRequest_protocolExtensions__item__id_tab
     ___PositionCalculationRequest_protocolExtensions__item__id._const_tab_at = None
     ___PositionCalculationRequest_protocolExtensions__item__id._const_tab_id = 'id'
@@ -21400,7 +21400,7 @@ class PCAP_PDU_Contents:
     ____PositionCalculationResponse_protocolIEs__item__id_tab = CLASS(name='_tab_PCAP-PROTOCOL-IES', mode=MODE_SET, typeref=ASN1RefType(('PCAP-Containers', 'PCAP-PROTOCOL-IES')))
     _____PositionCalculationResponse_protocolIEs__item__id_tab_val_Value_0 = CHOICE(name='Value', mode=MODE_TYPE, typeref=ASN1RefType(('PCAP-IEs', 'UE-PositionEstimate')))
     _____PositionCalculationResponse_protocolIEs__item__id_tab_val_Value_1 = SEQ(name='Value', mode=MODE_TYPE, typeref=ASN1RefType(('PCAP-IEs', 'CriticalityDiagnostics')))
-    ____PositionCalculationResponse_protocolIEs__item__id_tab._val = ASN1Set(rv=[dict([('id', 18), ('criticality', 'ignore'), ('Value', _____PositionCalculationResponse_protocolIEs__item__id_tab_val_Value_0), ('presence', 'mandatory')]), dict([('id', 2), ('criticality', 'ignore'), ('Value', _____PositionCalculationResponse_protocolIEs__item__id_tab_val_Value_1), ('presence', 'optional')])], rr=[], ev=None, er=[])
+    ____PositionCalculationResponse_protocolIEs__item__id_tab._val = ASN1Set(rv=[dict([('id', 18), ('criticality', 'ignore'), ('Value', _____PositionCalculationResponse_protocolIEs__item__id_tab_val_Value_0), ('presence', 'mandatory')]), dict([('id', 2), ('criticality', 'ignore'), ('Value', _____PositionCalculationResponse_protocolIEs__item__id_tab_val_Value_1), ('presence', 'optional')])], rr=[], ev=[], er=[])
     ___PositionCalculationResponse_protocolIEs__item__id._const_tab = ____PositionCalculationResponse_protocolIEs__item__id_tab
     ___PositionCalculationResponse_protocolIEs__item__id._const_tab_at = None
     ___PositionCalculationResponse_protocolIEs__item__id._const_tab_id = 'id'
@@ -21426,7 +21426,7 @@ class PCAP_PDU_Contents:
     ____PositionCalculationResponse_protocolExtensions__item__id_tab = CLASS(name='_tab_PCAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION')))
     _____PositionCalculationResponse_protocolExtensions__item__id_tab_val_Extension_0 = ENUM(name='Extension', mode=MODE_TYPE, typeref=ASN1RefType(('PCAP-IEs', 'AccuracyFulfilmentIndicator')))
     _____PositionCalculationResponse_protocolExtensions__item__id_tab_val_Extension_1 = CHOICE(name='Extension', mode=MODE_TYPE, typeref=ASN1RefType(('PCAP-IEs', 'VelocityEstimate')))
-    ____PositionCalculationResponse_protocolExtensions__item__id_tab._val = ASN1Set(rv=[dict([('id', 23), ('criticality', 'ignore'), ('Extension', _____PositionCalculationResponse_protocolExtensions__item__id_tab_val_Extension_0), ('presence', 'optional')]), dict([('id', 42), ('criticality', 'ignore'), ('Extension', _____PositionCalculationResponse_protocolExtensions__item__id_tab_val_Extension_1), ('presence', 'optional')])], rr=[], ev=None, er=[])
+    ____PositionCalculationResponse_protocolExtensions__item__id_tab._val = ASN1Set(rv=[dict([('id', 23), ('criticality', 'ignore'), ('Extension', _____PositionCalculationResponse_protocolExtensions__item__id_tab_val_Extension_0), ('presence', 'optional')]), dict([('id', 42), ('criticality', 'ignore'), ('Extension', _____PositionCalculationResponse_protocolExtensions__item__id_tab_val_Extension_1), ('presence', 'optional')])], rr=[], ev=[], er=[])
     ___PositionCalculationResponse_protocolExtensions__item__id._const_tab = ____PositionCalculationResponse_protocolExtensions__item__id_tab
     ___PositionCalculationResponse_protocolExtensions__item__id._const_tab_at = None
     ___PositionCalculationResponse_protocolExtensions__item__id._const_tab_id = 'id'
@@ -21472,7 +21472,7 @@ class PCAP_PDU_Contents:
     ____PositionCalculationFailure_protocolIEs__item__id_tab = CLASS(name='_tab_PCAP-PROTOCOL-IES', mode=MODE_SET, typeref=ASN1RefType(('PCAP-Containers', 'PCAP-PROTOCOL-IES')))
     _____PositionCalculationFailure_protocolIEs__item__id_tab_val_Value_0 = CHOICE(name='Value', mode=MODE_TYPE, typeref=ASN1RefType(('PCAP-IEs', 'Cause')))
     _____PositionCalculationFailure_protocolIEs__item__id_tab_val_Value_1 = SEQ(name='Value', mode=MODE_TYPE, typeref=ASN1RefType(('PCAP-IEs', 'CriticalityDiagnostics')))
-    ____PositionCalculationFailure_protocolIEs__item__id_tab._val = ASN1Set(rv=[dict([('id', 1), ('criticality', 'ignore'), ('Value', _____PositionCalculationFailure_protocolIEs__item__id_tab_val_Value_0), ('presence', 'mandatory')]), dict([('id', 2), ('criticality', 'ignore'), ('Value', _____PositionCalculationFailure_protocolIEs__item__id_tab_val_Value_1), ('presence', 'optional')])], rr=[], ev=None, er=[])
+    ____PositionCalculationFailure_protocolIEs__item__id_tab._val = ASN1Set(rv=[dict([('id', 1), ('criticality', 'ignore'), ('Value', _____PositionCalculationFailure_protocolIEs__item__id_tab_val_Value_0), ('presence', 'mandatory')]), dict([('id', 2), ('criticality', 'ignore'), ('Value', _____PositionCalculationFailure_protocolIEs__item__id_tab_val_Value_1), ('presence', 'optional')])], rr=[], ev=[], er=[])
     ___PositionCalculationFailure_protocolIEs__item__id._const_tab = ____PositionCalculationFailure_protocolIEs__item__id_tab
     ___PositionCalculationFailure_protocolIEs__item__id._const_tab_at = None
     ___PositionCalculationFailure_protocolIEs__item__id._const_tab_id = 'id'
@@ -21496,19 +21496,19 @@ class PCAP_PDU_Contents:
     __PositionCalculationFailure_protocolExtensions__item_ = SEQ(name='_item_', mode=MODE_TYPE, typeref=ASN1RefType(('PCAP-Containers', 'ProtocolExtensionField')))
     ___PositionCalculationFailure_protocolExtensions__item__id = INT(name='id', mode=MODE_TYPE, tag=(0, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION'), ['id']))
     ____PositionCalculationFailure_protocolExtensions__item__id_tab = CLASS(name='_tab_PCAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION')))
-    ____PositionCalculationFailure_protocolExtensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____PositionCalculationFailure_protocolExtensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___PositionCalculationFailure_protocolExtensions__item__id._const_tab = ____PositionCalculationFailure_protocolExtensions__item__id_tab
     ___PositionCalculationFailure_protocolExtensions__item__id._const_tab_at = None
     ___PositionCalculationFailure_protocolExtensions__item__id._const_tab_id = 'id'
     ___PositionCalculationFailure_protocolExtensions__item__criticality = ENUM(name='criticality', mode=MODE_TYPE, tag=(1, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION'), ['criticality']))
     ____PositionCalculationFailure_protocolExtensions__item__criticality_tab = CLASS(name='_tab_PCAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION')))
-    ____PositionCalculationFailure_protocolExtensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____PositionCalculationFailure_protocolExtensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___PositionCalculationFailure_protocolExtensions__item__criticality._const_tab = ____PositionCalculationFailure_protocolExtensions__item__criticality_tab
     ___PositionCalculationFailure_protocolExtensions__item__criticality._const_tab_at = ('..', 'id')
     ___PositionCalculationFailure_protocolExtensions__item__criticality._const_tab_id = 'criticality'
     ___PositionCalculationFailure_protocolExtensions__item__extensionValue = OPEN(name='extensionValue', mode=MODE_TYPE, tag=(2, TAG_CONTEXT_SPEC, TAG_EXPLICIT), typeref=ASN1RefClassField(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION'), ['Extension']))
     ____PositionCalculationFailure_protocolExtensions__item__extensionValue_tab = CLASS(name='_tab_PCAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION')))
-    ____PositionCalculationFailure_protocolExtensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____PositionCalculationFailure_protocolExtensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___PositionCalculationFailure_protocolExtensions__item__extensionValue._const_tab = ____PositionCalculationFailure_protocolExtensions__item__extensionValue_tab
     ___PositionCalculationFailure_protocolExtensions__item__extensionValue._const_tab_at = ('..', 'id')
     ___PositionCalculationFailure_protocolExtensions__item__extensionValue._const_tab_id = 'Extension'
@@ -21547,7 +21547,7 @@ class PCAP_PDU_Contents:
     _____InformationExchangeInitiationRequest_protocolIEs__item__id_tab_val_Value_2 = CHOICE(name='Value', mode=MODE_TYPE, typeref=ASN1RefType(('PCAP-IEs', 'InformationType')))
     _____InformationExchangeInitiationRequest_protocolIEs__item__id_tab_val_Value_3 = SEQ(name='Value', mode=MODE_TYPE, typeref=ASN1RefType(('PCAP-IEs', 'InformationReportCharacteristics')))
     _____InformationExchangeInitiationRequest_protocolIEs__item__id_tab_val_Value_4 = ENUM(name='Value', mode=MODE_TYPE, typeref=ASN1RefType(('PCAP-IEs', 'GPS-UTRAN-TRU')))
-    ____InformationExchangeInitiationRequest_protocolIEs__item__id_tab._val = ASN1Set(rv=[dict([('id', 4), ('criticality', 'reject'), ('Value', _____InformationExchangeInitiationRequest_protocolIEs__item__id_tab_val_Value_0), ('presence', 'mandatory')]), dict([('id', 6), ('criticality', 'reject'), ('Value', _____InformationExchangeInitiationRequest_protocolIEs__item__id_tab_val_Value_1), ('presence', 'mandatory')]), dict([('id', 9), ('criticality', 'reject'), ('Value', _____InformationExchangeInitiationRequest_protocolIEs__item__id_tab_val_Value_2), ('presence', 'mandatory')]), dict([('id', 8), ('criticality', 'reject'), ('Value', _____InformationExchangeInitiationRequest_protocolIEs__item__id_tab_val_Value_3), ('presence', 'mandatory')]), dict([('id', 3), ('criticality', 'reject'), ('Value', _____InformationExchangeInitiationRequest_protocolIEs__item__id_tab_val_Value_4), ('presence', 'conditional')])], rr=[], ev=None, er=[])
+    ____InformationExchangeInitiationRequest_protocolIEs__item__id_tab._val = ASN1Set(rv=[dict([('id', 4), ('criticality', 'reject'), ('Value', _____InformationExchangeInitiationRequest_protocolIEs__item__id_tab_val_Value_0), ('presence', 'mandatory')]), dict([('id', 6), ('criticality', 'reject'), ('Value', _____InformationExchangeInitiationRequest_protocolIEs__item__id_tab_val_Value_1), ('presence', 'mandatory')]), dict([('id', 9), ('criticality', 'reject'), ('Value', _____InformationExchangeInitiationRequest_protocolIEs__item__id_tab_val_Value_2), ('presence', 'mandatory')]), dict([('id', 8), ('criticality', 'reject'), ('Value', _____InformationExchangeInitiationRequest_protocolIEs__item__id_tab_val_Value_3), ('presence', 'mandatory')]), dict([('id', 3), ('criticality', 'reject'), ('Value', _____InformationExchangeInitiationRequest_protocolIEs__item__id_tab_val_Value_4), ('presence', 'conditional')])], rr=[], ev=[], er=[])
     ___InformationExchangeInitiationRequest_protocolIEs__item__id._const_tab = ____InformationExchangeInitiationRequest_protocolIEs__item__id_tab
     ___InformationExchangeInitiationRequest_protocolIEs__item__id._const_tab_at = None
     ___InformationExchangeInitiationRequest_protocolIEs__item__id._const_tab_id = 'id'
@@ -21574,7 +21574,7 @@ class PCAP_PDU_Contents:
     _____InformationExchangeInitiationRequest_protocolExtensions__item__id_tab_val_Extension_0 = SEQ(name='Extension', mode=MODE_TYPE, typeref=ASN1RefType(('PCAP-IEs', 'GANSS-UTRAN-TRU')))
     _____InformationExchangeInitiationRequest_protocolExtensions__item__id_tab_val_Extension_1 = OCT_STR(name='Extension', mode=MODE_TYPE, typeref=ASN1RefType(('PCAP-IEs', 'IMSI')))
     _____InformationExchangeInitiationRequest_protocolExtensions__item__id_tab_val_Extension_2 = OCT_STR(name='Extension', mode=MODE_TYPE, typeref=ASN1RefType(('PCAP-IEs', 'IMEI')))
-    ____InformationExchangeInitiationRequest_protocolExtensions__item__id_tab._val = ASN1Set(rv=[dict([('id', 72), ('criticality', 'reject'), ('Extension', _____InformationExchangeInitiationRequest_protocolExtensions__item__id_tab_val_Extension_0), ('presence', 'conditional')]), dict([('id', 128), ('criticality', 'ignore'), ('Extension', _____InformationExchangeInitiationRequest_protocolExtensions__item__id_tab_val_Extension_1), ('presence', 'optional')]), dict([('id', 129), ('criticality', 'ignore'), ('Extension', _____InformationExchangeInitiationRequest_protocolExtensions__item__id_tab_val_Extension_2), ('presence', 'optional')])], rr=[], ev=None, er=[])
+    ____InformationExchangeInitiationRequest_protocolExtensions__item__id_tab._val = ASN1Set(rv=[dict([('id', 72), ('criticality', 'reject'), ('Extension', _____InformationExchangeInitiationRequest_protocolExtensions__item__id_tab_val_Extension_0), ('presence', 'conditional')]), dict([('id', 128), ('criticality', 'ignore'), ('Extension', _____InformationExchangeInitiationRequest_protocolExtensions__item__id_tab_val_Extension_1), ('presence', 'optional')]), dict([('id', 129), ('criticality', 'ignore'), ('Extension', _____InformationExchangeInitiationRequest_protocolExtensions__item__id_tab_val_Extension_2), ('presence', 'optional')])], rr=[], ev=[], er=[])
     ___InformationExchangeInitiationRequest_protocolExtensions__item__id._const_tab = ____InformationExchangeInitiationRequest_protocolExtensions__item__id_tab
     ___InformationExchangeInitiationRequest_protocolExtensions__item__id._const_tab_at = None
     ___InformationExchangeInitiationRequest_protocolExtensions__item__id._const_tab_id = 'id'
@@ -21633,19 +21633,19 @@ class PCAP_PDU_Contents:
     __RefPosition_InfEx_Rqst_iE_Extensions__item_ = SEQ(name='_item_', mode=MODE_TYPE, typeref=ASN1RefType(('PCAP-Containers', 'ProtocolExtensionField')))
     ___RefPosition_InfEx_Rqst_iE_Extensions__item__id = INT(name='id', mode=MODE_TYPE, tag=(0, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION'), ['id']))
     ____RefPosition_InfEx_Rqst_iE_Extensions__item__id_tab = CLASS(name='_tab_PCAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION')))
-    ____RefPosition_InfEx_Rqst_iE_Extensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____RefPosition_InfEx_Rqst_iE_Extensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___RefPosition_InfEx_Rqst_iE_Extensions__item__id._const_tab = ____RefPosition_InfEx_Rqst_iE_Extensions__item__id_tab
     ___RefPosition_InfEx_Rqst_iE_Extensions__item__id._const_tab_at = None
     ___RefPosition_InfEx_Rqst_iE_Extensions__item__id._const_tab_id = 'id'
     ___RefPosition_InfEx_Rqst_iE_Extensions__item__criticality = ENUM(name='criticality', mode=MODE_TYPE, tag=(1, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION'), ['criticality']))
     ____RefPosition_InfEx_Rqst_iE_Extensions__item__criticality_tab = CLASS(name='_tab_PCAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION')))
-    ____RefPosition_InfEx_Rqst_iE_Extensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____RefPosition_InfEx_Rqst_iE_Extensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___RefPosition_InfEx_Rqst_iE_Extensions__item__criticality._const_tab = ____RefPosition_InfEx_Rqst_iE_Extensions__item__criticality_tab
     ___RefPosition_InfEx_Rqst_iE_Extensions__item__criticality._const_tab_at = ('..', 'id')
     ___RefPosition_InfEx_Rqst_iE_Extensions__item__criticality._const_tab_id = 'criticality'
     ___RefPosition_InfEx_Rqst_iE_Extensions__item__extensionValue = OPEN(name='extensionValue', mode=MODE_TYPE, tag=(2, TAG_CONTEXT_SPEC, TAG_EXPLICIT), typeref=ASN1RefClassField(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION'), ['Extension']))
     ____RefPosition_InfEx_Rqst_iE_Extensions__item__extensionValue_tab = CLASS(name='_tab_PCAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION')))
-    ____RefPosition_InfEx_Rqst_iE_Extensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____RefPosition_InfEx_Rqst_iE_Extensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___RefPosition_InfEx_Rqst_iE_Extensions__item__extensionValue._const_tab = ____RefPosition_InfEx_Rqst_iE_Extensions__item__extensionValue_tab
     ___RefPosition_InfEx_Rqst_iE_Extensions__item__extensionValue._const_tab_at = ('..', 'id')
     ___RefPosition_InfEx_Rqst_iE_Extensions__item__extensionValue._const_tab_id = 'Extension'
@@ -21705,19 +21705,19 @@ class PCAP_PDU_Contents:
     __UC_ID_InfEx_Rqst_iE_Extensions__item_ = SEQ(name='_item_', mode=MODE_TYPE, typeref=ASN1RefType(('PCAP-Containers', 'ProtocolExtensionField')))
     ___UC_ID_InfEx_Rqst_iE_Extensions__item__id = INT(name='id', mode=MODE_TYPE, tag=(0, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION'), ['id']))
     ____UC_ID_InfEx_Rqst_iE_Extensions__item__id_tab = CLASS(name='_tab_PCAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION')))
-    ____UC_ID_InfEx_Rqst_iE_Extensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____UC_ID_InfEx_Rqst_iE_Extensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___UC_ID_InfEx_Rqst_iE_Extensions__item__id._const_tab = ____UC_ID_InfEx_Rqst_iE_Extensions__item__id_tab
     ___UC_ID_InfEx_Rqst_iE_Extensions__item__id._const_tab_at = None
     ___UC_ID_InfEx_Rqst_iE_Extensions__item__id._const_tab_id = 'id'
     ___UC_ID_InfEx_Rqst_iE_Extensions__item__criticality = ENUM(name='criticality', mode=MODE_TYPE, tag=(1, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION'), ['criticality']))
     ____UC_ID_InfEx_Rqst_iE_Extensions__item__criticality_tab = CLASS(name='_tab_PCAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION')))
-    ____UC_ID_InfEx_Rqst_iE_Extensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____UC_ID_InfEx_Rqst_iE_Extensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___UC_ID_InfEx_Rqst_iE_Extensions__item__criticality._const_tab = ____UC_ID_InfEx_Rqst_iE_Extensions__item__criticality_tab
     ___UC_ID_InfEx_Rqst_iE_Extensions__item__criticality._const_tab_at = ('..', 'id')
     ___UC_ID_InfEx_Rqst_iE_Extensions__item__criticality._const_tab_id = 'criticality'
     ___UC_ID_InfEx_Rqst_iE_Extensions__item__extensionValue = OPEN(name='extensionValue', mode=MODE_TYPE, tag=(2, TAG_CONTEXT_SPEC, TAG_EXPLICIT), typeref=ASN1RefClassField(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION'), ['Extension']))
     ____UC_ID_InfEx_Rqst_iE_Extensions__item__extensionValue_tab = CLASS(name='_tab_PCAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION')))
-    ____UC_ID_InfEx_Rqst_iE_Extensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____UC_ID_InfEx_Rqst_iE_Extensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___UC_ID_InfEx_Rqst_iE_Extensions__item__extensionValue._const_tab = ____UC_ID_InfEx_Rqst_iE_Extensions__item__extensionValue_tab
     ___UC_ID_InfEx_Rqst_iE_Extensions__item__extensionValue._const_tab_at = ('..', 'id')
     ___UC_ID_InfEx_Rqst_iE_Extensions__item__extensionValue._const_tab_id = 'Extension'
@@ -21748,7 +21748,7 @@ class PCAP_PDU_Contents:
     _____InformationExchangeInitiationResponse_protocolIEs__item__id_tab_val_Value_0 = INT(name='Value', mode=MODE_TYPE, typeref=ASN1RefType(('PCAP-IEs', 'InformationExchangeID')))
     _____InformationExchangeInitiationResponse_protocolIEs__item__id_tab_val_Value_1 = CHOICE(name='Value', mode=MODE_TYPE, typeref=ASN1RefType(('PCAP-PDU-Contents', 'InformationExchangeObjectType-InfEx-Rsp')))
     _____InformationExchangeInitiationResponse_protocolIEs__item__id_tab_val_Value_2 = SEQ(name='Value', mode=MODE_TYPE, typeref=ASN1RefType(('PCAP-IEs', 'CriticalityDiagnostics')))
-    ____InformationExchangeInitiationResponse_protocolIEs__item__id_tab._val = ASN1Set(rv=[dict([('id', 4), ('criticality', 'ignore'), ('Value', _____InformationExchangeInitiationResponse_protocolIEs__item__id_tab_val_Value_0), ('presence', 'mandatory')]), dict([('id', 7), ('criticality', 'ignore'), ('Value', _____InformationExchangeInitiationResponse_protocolIEs__item__id_tab_val_Value_1), ('presence', 'optional')]), dict([('id', 2), ('criticality', 'ignore'), ('Value', _____InformationExchangeInitiationResponse_protocolIEs__item__id_tab_val_Value_2), ('presence', 'optional')])], rr=[], ev=None, er=[])
+    ____InformationExchangeInitiationResponse_protocolIEs__item__id_tab._val = ASN1Set(rv=[dict([('id', 4), ('criticality', 'ignore'), ('Value', _____InformationExchangeInitiationResponse_protocolIEs__item__id_tab_val_Value_0), ('presence', 'mandatory')]), dict([('id', 7), ('criticality', 'ignore'), ('Value', _____InformationExchangeInitiationResponse_protocolIEs__item__id_tab_val_Value_1), ('presence', 'optional')]), dict([('id', 2), ('criticality', 'ignore'), ('Value', _____InformationExchangeInitiationResponse_protocolIEs__item__id_tab_val_Value_2), ('presence', 'optional')])], rr=[], ev=[], er=[])
     ___InformationExchangeInitiationResponse_protocolIEs__item__id._const_tab = ____InformationExchangeInitiationResponse_protocolIEs__item__id_tab
     ___InformationExchangeInitiationResponse_protocolIEs__item__id._const_tab_at = None
     ___InformationExchangeInitiationResponse_protocolIEs__item__id._const_tab_id = 'id'
@@ -21772,19 +21772,19 @@ class PCAP_PDU_Contents:
     __InformationExchangeInitiationResponse_protocolExtensions__item_ = SEQ(name='_item_', mode=MODE_TYPE, typeref=ASN1RefType(('PCAP-Containers', 'ProtocolExtensionField')))
     ___InformationExchangeInitiationResponse_protocolExtensions__item__id = INT(name='id', mode=MODE_TYPE, tag=(0, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION'), ['id']))
     ____InformationExchangeInitiationResponse_protocolExtensions__item__id_tab = CLASS(name='_tab_PCAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION')))
-    ____InformationExchangeInitiationResponse_protocolExtensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____InformationExchangeInitiationResponse_protocolExtensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___InformationExchangeInitiationResponse_protocolExtensions__item__id._const_tab = ____InformationExchangeInitiationResponse_protocolExtensions__item__id_tab
     ___InformationExchangeInitiationResponse_protocolExtensions__item__id._const_tab_at = None
     ___InformationExchangeInitiationResponse_protocolExtensions__item__id._const_tab_id = 'id'
     ___InformationExchangeInitiationResponse_protocolExtensions__item__criticality = ENUM(name='criticality', mode=MODE_TYPE, tag=(1, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION'), ['criticality']))
     ____InformationExchangeInitiationResponse_protocolExtensions__item__criticality_tab = CLASS(name='_tab_PCAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION')))
-    ____InformationExchangeInitiationResponse_protocolExtensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____InformationExchangeInitiationResponse_protocolExtensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___InformationExchangeInitiationResponse_protocolExtensions__item__criticality._const_tab = ____InformationExchangeInitiationResponse_protocolExtensions__item__criticality_tab
     ___InformationExchangeInitiationResponse_protocolExtensions__item__criticality._const_tab_at = ('..', 'id')
     ___InformationExchangeInitiationResponse_protocolExtensions__item__criticality._const_tab_id = 'criticality'
     ___InformationExchangeInitiationResponse_protocolExtensions__item__extensionValue = OPEN(name='extensionValue', mode=MODE_TYPE, tag=(2, TAG_CONTEXT_SPEC, TAG_EXPLICIT), typeref=ASN1RefClassField(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION'), ['Extension']))
     ____InformationExchangeInitiationResponse_protocolExtensions__item__extensionValue_tab = CLASS(name='_tab_PCAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION')))
-    ____InformationExchangeInitiationResponse_protocolExtensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____InformationExchangeInitiationResponse_protocolExtensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___InformationExchangeInitiationResponse_protocolExtensions__item__extensionValue._const_tab = ____InformationExchangeInitiationResponse_protocolExtensions__item__extensionValue_tab
     ___InformationExchangeInitiationResponse_protocolExtensions__item__extensionValue._const_tab_at = ('..', 'id')
     ___InformationExchangeInitiationResponse_protocolExtensions__item__extensionValue._const_tab_id = 'Extension'
@@ -21828,19 +21828,19 @@ class PCAP_PDU_Contents:
     __RefPosition_InfEx_Rsp_iE_Extensions__item_ = SEQ(name='_item_', mode=MODE_TYPE, typeref=ASN1RefType(('PCAP-Containers', 'ProtocolExtensionField')))
     ___RefPosition_InfEx_Rsp_iE_Extensions__item__id = INT(name='id', mode=MODE_TYPE, tag=(0, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION'), ['id']))
     ____RefPosition_InfEx_Rsp_iE_Extensions__item__id_tab = CLASS(name='_tab_PCAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION')))
-    ____RefPosition_InfEx_Rsp_iE_Extensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____RefPosition_InfEx_Rsp_iE_Extensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___RefPosition_InfEx_Rsp_iE_Extensions__item__id._const_tab = ____RefPosition_InfEx_Rsp_iE_Extensions__item__id_tab
     ___RefPosition_InfEx_Rsp_iE_Extensions__item__id._const_tab_at = None
     ___RefPosition_InfEx_Rsp_iE_Extensions__item__id._const_tab_id = 'id'
     ___RefPosition_InfEx_Rsp_iE_Extensions__item__criticality = ENUM(name='criticality', mode=MODE_TYPE, tag=(1, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION'), ['criticality']))
     ____RefPosition_InfEx_Rsp_iE_Extensions__item__criticality_tab = CLASS(name='_tab_PCAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION')))
-    ____RefPosition_InfEx_Rsp_iE_Extensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____RefPosition_InfEx_Rsp_iE_Extensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___RefPosition_InfEx_Rsp_iE_Extensions__item__criticality._const_tab = ____RefPosition_InfEx_Rsp_iE_Extensions__item__criticality_tab
     ___RefPosition_InfEx_Rsp_iE_Extensions__item__criticality._const_tab_at = ('..', 'id')
     ___RefPosition_InfEx_Rsp_iE_Extensions__item__criticality._const_tab_id = 'criticality'
     ___RefPosition_InfEx_Rsp_iE_Extensions__item__extensionValue = OPEN(name='extensionValue', mode=MODE_TYPE, tag=(2, TAG_CONTEXT_SPEC, TAG_EXPLICIT), typeref=ASN1RefClassField(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION'), ['Extension']))
     ____RefPosition_InfEx_Rsp_iE_Extensions__item__extensionValue_tab = CLASS(name='_tab_PCAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION')))
-    ____RefPosition_InfEx_Rsp_iE_Extensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____RefPosition_InfEx_Rsp_iE_Extensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___RefPosition_InfEx_Rsp_iE_Extensions__item__extensionValue._const_tab = ____RefPosition_InfEx_Rsp_iE_Extensions__item__extensionValue_tab
     ___RefPosition_InfEx_Rsp_iE_Extensions__item__extensionValue._const_tab_at = ('..', 'id')
     ___RefPosition_InfEx_Rsp_iE_Extensions__item__extensionValue._const_tab_id = 'Extension'
@@ -21871,7 +21871,7 @@ class PCAP_PDU_Contents:
     _____InformationExchangeInitiationFailure_protocolIEs__item__id_tab_val_Value_0 = INT(name='Value', mode=MODE_TYPE, typeref=ASN1RefType(('PCAP-IEs', 'InformationExchangeID')))
     _____InformationExchangeInitiationFailure_protocolIEs__item__id_tab_val_Value_1 = CHOICE(name='Value', mode=MODE_TYPE, typeref=ASN1RefType(('PCAP-IEs', 'Cause')))
     _____InformationExchangeInitiationFailure_protocolIEs__item__id_tab_val_Value_2 = SEQ(name='Value', mode=MODE_TYPE, typeref=ASN1RefType(('PCAP-IEs', 'CriticalityDiagnostics')))
-    ____InformationExchangeInitiationFailure_protocolIEs__item__id_tab._val = ASN1Set(rv=[dict([('id', 4), ('criticality', 'ignore'), ('Value', _____InformationExchangeInitiationFailure_protocolIEs__item__id_tab_val_Value_0), ('presence', 'mandatory')]), dict([('id', 1), ('criticality', 'ignore'), ('Value', _____InformationExchangeInitiationFailure_protocolIEs__item__id_tab_val_Value_1), ('presence', 'mandatory')]), dict([('id', 2), ('criticality', 'ignore'), ('Value', _____InformationExchangeInitiationFailure_protocolIEs__item__id_tab_val_Value_2), ('presence', 'optional')])], rr=[], ev=None, er=[])
+    ____InformationExchangeInitiationFailure_protocolIEs__item__id_tab._val = ASN1Set(rv=[dict([('id', 4), ('criticality', 'ignore'), ('Value', _____InformationExchangeInitiationFailure_protocolIEs__item__id_tab_val_Value_0), ('presence', 'mandatory')]), dict([('id', 1), ('criticality', 'ignore'), ('Value', _____InformationExchangeInitiationFailure_protocolIEs__item__id_tab_val_Value_1), ('presence', 'mandatory')]), dict([('id', 2), ('criticality', 'ignore'), ('Value', _____InformationExchangeInitiationFailure_protocolIEs__item__id_tab_val_Value_2), ('presence', 'optional')])], rr=[], ev=[], er=[])
     ___InformationExchangeInitiationFailure_protocolIEs__item__id._const_tab = ____InformationExchangeInitiationFailure_protocolIEs__item__id_tab
     ___InformationExchangeInitiationFailure_protocolIEs__item__id._const_tab_at = None
     ___InformationExchangeInitiationFailure_protocolIEs__item__id._const_tab_id = 'id'
@@ -21895,19 +21895,19 @@ class PCAP_PDU_Contents:
     __InformationExchangeInitiationFailure_protocolExtensions__item_ = SEQ(name='_item_', mode=MODE_TYPE, typeref=ASN1RefType(('PCAP-Containers', 'ProtocolExtensionField')))
     ___InformationExchangeInitiationFailure_protocolExtensions__item__id = INT(name='id', mode=MODE_TYPE, tag=(0, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION'), ['id']))
     ____InformationExchangeInitiationFailure_protocolExtensions__item__id_tab = CLASS(name='_tab_PCAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION')))
-    ____InformationExchangeInitiationFailure_protocolExtensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____InformationExchangeInitiationFailure_protocolExtensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___InformationExchangeInitiationFailure_protocolExtensions__item__id._const_tab = ____InformationExchangeInitiationFailure_protocolExtensions__item__id_tab
     ___InformationExchangeInitiationFailure_protocolExtensions__item__id._const_tab_at = None
     ___InformationExchangeInitiationFailure_protocolExtensions__item__id._const_tab_id = 'id'
     ___InformationExchangeInitiationFailure_protocolExtensions__item__criticality = ENUM(name='criticality', mode=MODE_TYPE, tag=(1, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION'), ['criticality']))
     ____InformationExchangeInitiationFailure_protocolExtensions__item__criticality_tab = CLASS(name='_tab_PCAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION')))
-    ____InformationExchangeInitiationFailure_protocolExtensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____InformationExchangeInitiationFailure_protocolExtensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___InformationExchangeInitiationFailure_protocolExtensions__item__criticality._const_tab = ____InformationExchangeInitiationFailure_protocolExtensions__item__criticality_tab
     ___InformationExchangeInitiationFailure_protocolExtensions__item__criticality._const_tab_at = ('..', 'id')
     ___InformationExchangeInitiationFailure_protocolExtensions__item__criticality._const_tab_id = 'criticality'
     ___InformationExchangeInitiationFailure_protocolExtensions__item__extensionValue = OPEN(name='extensionValue', mode=MODE_TYPE, tag=(2, TAG_CONTEXT_SPEC, TAG_EXPLICIT), typeref=ASN1RefClassField(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION'), ['Extension']))
     ____InformationExchangeInitiationFailure_protocolExtensions__item__extensionValue_tab = CLASS(name='_tab_PCAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION')))
-    ____InformationExchangeInitiationFailure_protocolExtensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____InformationExchangeInitiationFailure_protocolExtensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___InformationExchangeInitiationFailure_protocolExtensions__item__extensionValue._const_tab = ____InformationExchangeInitiationFailure_protocolExtensions__item__extensionValue_tab
     ___InformationExchangeInitiationFailure_protocolExtensions__item__extensionValue._const_tab_at = ('..', 'id')
     ___InformationExchangeInitiationFailure_protocolExtensions__item__extensionValue._const_tab_id = 'Extension'
@@ -21949,7 +21949,7 @@ class PCAP_PDU_Contents:
     _____PositionInitiationRequest_protocolIEs__item__id_tab_val_Value_4 = ENUM(name='Value', mode=MODE_TYPE, typeref=ASN1RefType(('PCAP-IEs', 'ResponseTime')))
     _____PositionInitiationRequest_protocolIEs__item__id_tab_val_Value_5 = ENUM(name='Value', mode=MODE_TYPE, typeref=ASN1RefType(('PCAP-IEs', 'PositioningPriority')))
     _____PositionInitiationRequest_protocolIEs__item__id_tab_val_Value_6 = ENUM(name='Value', mode=MODE_TYPE, typeref=ASN1RefType(('PCAP-IEs', 'ClientType')))
-    ____PositionInitiationRequest_protocolIEs__item__id_tab._val = ASN1Set(rv=[dict([('id', 28), ('criticality', 'reject'), ('Value', _____PositionInitiationRequest_protocolIEs__item__id_tab_val_Value_0), ('presence', 'mandatory')]), dict([('id', 29), ('criticality', 'reject'), ('Value', _____PositionInitiationRequest_protocolIEs__item__id_tab_val_Value_1), ('presence', 'mandatory')]), dict([('id', 30), ('criticality', 'reject'), ('Value', _____PositionInitiationRequest_protocolIEs__item__id_tab_val_Value_2), ('presence', 'mandatory')]), dict([('id', 25), ('criticality', 'ignore'), ('Value', _____PositionInitiationRequest_protocolIEs__item__id_tab_val_Value_3), ('presence', 'optional')]), dict([('id', 31), ('criticality', 'ignore'), ('Value', _____PositionInitiationRequest_protocolIEs__item__id_tab_val_Value_4), ('presence', 'optional')]), dict([('id', 32), ('criticality', 'ignore'), ('Value', _____PositionInitiationRequest_protocolIEs__item__id_tab_val_Value_5), ('presence', 'optional')]), dict([('id', 33), ('criticality', 'ignore'), ('Value', _____PositionInitiationRequest_protocolIEs__item__id_tab_val_Value_6), ('presence', 'optional')])], rr=[], ev=None, er=[])
+    ____PositionInitiationRequest_protocolIEs__item__id_tab._val = ASN1Set(rv=[dict([('id', 28), ('criticality', 'reject'), ('Value', _____PositionInitiationRequest_protocolIEs__item__id_tab_val_Value_0), ('presence', 'mandatory')]), dict([('id', 29), ('criticality', 'reject'), ('Value', _____PositionInitiationRequest_protocolIEs__item__id_tab_val_Value_1), ('presence', 'mandatory')]), dict([('id', 30), ('criticality', 'reject'), ('Value', _____PositionInitiationRequest_protocolIEs__item__id_tab_val_Value_2), ('presence', 'mandatory')]), dict([('id', 25), ('criticality', 'ignore'), ('Value', _____PositionInitiationRequest_protocolIEs__item__id_tab_val_Value_3), ('presence', 'optional')]), dict([('id', 31), ('criticality', 'ignore'), ('Value', _____PositionInitiationRequest_protocolIEs__item__id_tab_val_Value_4), ('presence', 'optional')]), dict([('id', 32), ('criticality', 'ignore'), ('Value', _____PositionInitiationRequest_protocolIEs__item__id_tab_val_Value_5), ('presence', 'optional')]), dict([('id', 33), ('criticality', 'ignore'), ('Value', _____PositionInitiationRequest_protocolIEs__item__id_tab_val_Value_6), ('presence', 'optional')])], rr=[], ev=[], er=[])
     ___PositionInitiationRequest_protocolIEs__item__id._const_tab = ____PositionInitiationRequest_protocolIEs__item__id_tab
     ___PositionInitiationRequest_protocolIEs__item__id._const_tab_at = None
     ___PositionInitiationRequest_protocolIEs__item__id._const_tab_id = 'id'
@@ -21977,7 +21977,7 @@ class PCAP_PDU_Contents:
     _____PositionInitiationRequest_protocolExtensions__item__id_tab_val_Extension_1 = SEQ(name='Extension', mode=MODE_TYPE, typeref=ASN1RefType(('PCAP-IEs', 'PeriodicLocationInfo')))
     _____PositionInitiationRequest_protocolExtensions__item__id_tab_val_Extension_2 = OCT_STR(name='Extension', mode=MODE_TYPE, typeref=ASN1RefType(('PCAP-IEs', 'IMSI')))
     _____PositionInitiationRequest_protocolExtensions__item__id_tab_val_Extension_3 = OCT_STR(name='Extension', mode=MODE_TYPE, typeref=ASN1RefType(('PCAP-IEs', 'IMEI')))
-    ____PositionInitiationRequest_protocolExtensions__item__id_tab._val = ASN1Set(rv=[dict([('id', 41), ('criticality', 'ignore'), ('Extension', _____PositionInitiationRequest_protocolExtensions__item__id_tab_val_Extension_0), ('presence', 'optional')]), dict([('id', 58), ('criticality', 'ignore'), ('Extension', _____PositionInitiationRequest_protocolExtensions__item__id_tab_val_Extension_1), ('presence', 'optional')]), dict([('id', 128), ('criticality', 'ignore'), ('Extension', _____PositionInitiationRequest_protocolExtensions__item__id_tab_val_Extension_2), ('presence', 'optional')]), dict([('id', 129), ('criticality', 'ignore'), ('Extension', _____PositionInitiationRequest_protocolExtensions__item__id_tab_val_Extension_3), ('presence', 'optional')])], rr=[], ev=None, er=[])
+    ____PositionInitiationRequest_protocolExtensions__item__id_tab._val = ASN1Set(rv=[dict([('id', 41), ('criticality', 'ignore'), ('Extension', _____PositionInitiationRequest_protocolExtensions__item__id_tab_val_Extension_0), ('presence', 'optional')]), dict([('id', 58), ('criticality', 'ignore'), ('Extension', _____PositionInitiationRequest_protocolExtensions__item__id_tab_val_Extension_1), ('presence', 'optional')]), dict([('id', 128), ('criticality', 'ignore'), ('Extension', _____PositionInitiationRequest_protocolExtensions__item__id_tab_val_Extension_2), ('presence', 'optional')]), dict([('id', 129), ('criticality', 'ignore'), ('Extension', _____PositionInitiationRequest_protocolExtensions__item__id_tab_val_Extension_3), ('presence', 'optional')])], rr=[], ev=[], er=[])
     ___PositionInitiationRequest_protocolExtensions__item__id._const_tab = ____PositionInitiationRequest_protocolExtensions__item__id_tab
     ___PositionInitiationRequest_protocolExtensions__item__id._const_tab_at = None
     ___PositionInitiationRequest_protocolExtensions__item__id._const_tab_id = 'id'
@@ -22031,7 +22031,7 @@ class PCAP_PDU_Contents:
     _____PositionInitiationResponse_protocolIEs__item__id_tab_val_Value_0 = CHOICE(name='Value', mode=MODE_TYPE, typeref=ASN1RefType(('PCAP-IEs', 'UE-PositionEstimate')))
     _____PositionInitiationResponse_protocolIEs__item__id_tab_val_Value_1 = SEQ(name='Value', mode=MODE_TYPE, typeref=ASN1RefType(('PCAP-IEs', 'PositionData')))
     _____PositionInitiationResponse_protocolIEs__item__id_tab_val_Value_2 = ENUM(name='Value', mode=MODE_TYPE, typeref=ASN1RefType(('PCAP-IEs', 'AccuracyFulfilmentIndicator')))
-    ____PositionInitiationResponse_protocolIEs__item__id_tab._val = ASN1Set(rv=[dict([('id', 18), ('criticality', 'reject'), ('Value', _____PositionInitiationResponse_protocolIEs__item__id_tab_val_Value_0), ('presence', 'mandatory')]), dict([('id', 40), ('criticality', 'ignore'), ('Value', _____PositionInitiationResponse_protocolIEs__item__id_tab_val_Value_1), ('presence', 'mandatory')]), dict([('id', 23), ('criticality', 'ignore'), ('Value', _____PositionInitiationResponse_protocolIEs__item__id_tab_val_Value_2), ('presence', 'optional')])], rr=[], ev=None, er=[])
+    ____PositionInitiationResponse_protocolIEs__item__id_tab._val = ASN1Set(rv=[dict([('id', 18), ('criticality', 'reject'), ('Value', _____PositionInitiationResponse_protocolIEs__item__id_tab_val_Value_0), ('presence', 'mandatory')]), dict([('id', 40), ('criticality', 'ignore'), ('Value', _____PositionInitiationResponse_protocolIEs__item__id_tab_val_Value_1), ('presence', 'mandatory')]), dict([('id', 23), ('criticality', 'ignore'), ('Value', _____PositionInitiationResponse_protocolIEs__item__id_tab_val_Value_2), ('presence', 'optional')])], rr=[], ev=[], er=[])
     ___PositionInitiationResponse_protocolIEs__item__id._const_tab = ____PositionInitiationResponse_protocolIEs__item__id_tab
     ___PositionInitiationResponse_protocolIEs__item__id._const_tab_at = None
     ___PositionInitiationResponse_protocolIEs__item__id._const_tab_id = 'id'
@@ -22056,7 +22056,7 @@ class PCAP_PDU_Contents:
     ___PositionInitiationResponse_protocolExtensions__item__id = INT(name='id', mode=MODE_TYPE, tag=(0, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION'), ['id']))
     ____PositionInitiationResponse_protocolExtensions__item__id_tab = CLASS(name='_tab_PCAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION')))
     _____PositionInitiationResponse_protocolExtensions__item__id_tab_val_Extension_0 = CHOICE(name='Extension', mode=MODE_TYPE, typeref=ASN1RefType(('PCAP-IEs', 'VelocityEstimate')))
-    ____PositionInitiationResponse_protocolExtensions__item__id_tab._val = ASN1Set(rv=[dict([('id', 42), ('criticality', 'ignore'), ('Extension', _____PositionInitiationResponse_protocolExtensions__item__id_tab_val_Extension_0), ('presence', 'optional')])], rr=[], ev=None, er=[])
+    ____PositionInitiationResponse_protocolExtensions__item__id_tab._val = ASN1Set(rv=[dict([('id', 42), ('criticality', 'ignore'), ('Extension', _____PositionInitiationResponse_protocolExtensions__item__id_tab_val_Extension_0), ('presence', 'optional')])], rr=[], ev=[], er=[])
     ___PositionInitiationResponse_protocolExtensions__item__id._const_tab = ____PositionInitiationResponse_protocolExtensions__item__id_tab
     ___PositionInitiationResponse_protocolExtensions__item__id._const_tab_at = None
     ___PositionInitiationResponse_protocolExtensions__item__id._const_tab_id = 'id'
@@ -22102,7 +22102,7 @@ class PCAP_PDU_Contents:
     ____PositionInitiationFailure_protocolIEs__item__id_tab = CLASS(name='_tab_PCAP-PROTOCOL-IES', mode=MODE_SET, typeref=ASN1RefType(('PCAP-Containers', 'PCAP-PROTOCOL-IES')))
     _____PositionInitiationFailure_protocolIEs__item__id_tab_val_Value_0 = CHOICE(name='Value', mode=MODE_TYPE, typeref=ASN1RefType(('PCAP-IEs', 'Cause')))
     _____PositionInitiationFailure_protocolIEs__item__id_tab_val_Value_1 = SEQ(name='Value', mode=MODE_TYPE, typeref=ASN1RefType(('PCAP-IEs', 'CriticalityDiagnostics')))
-    ____PositionInitiationFailure_protocolIEs__item__id_tab._val = ASN1Set(rv=[dict([('id', 1), ('criticality', 'ignore'), ('Value', _____PositionInitiationFailure_protocolIEs__item__id_tab_val_Value_0), ('presence', 'mandatory')]), dict([('id', 2), ('criticality', 'ignore'), ('Value', _____PositionInitiationFailure_protocolIEs__item__id_tab_val_Value_1), ('presence', 'optional')])], rr=[], ev=None, er=[])
+    ____PositionInitiationFailure_protocolIEs__item__id_tab._val = ASN1Set(rv=[dict([('id', 1), ('criticality', 'ignore'), ('Value', _____PositionInitiationFailure_protocolIEs__item__id_tab_val_Value_0), ('presence', 'mandatory')]), dict([('id', 2), ('criticality', 'ignore'), ('Value', _____PositionInitiationFailure_protocolIEs__item__id_tab_val_Value_1), ('presence', 'optional')])], rr=[], ev=[], er=[])
     ___PositionInitiationFailure_protocolIEs__item__id._const_tab = ____PositionInitiationFailure_protocolIEs__item__id_tab
     ___PositionInitiationFailure_protocolIEs__item__id._const_tab_at = None
     ___PositionInitiationFailure_protocolIEs__item__id._const_tab_id = 'id'
@@ -22126,19 +22126,19 @@ class PCAP_PDU_Contents:
     __PositionInitiationFailure_protocolExtensions__item_ = SEQ(name='_item_', mode=MODE_TYPE, typeref=ASN1RefType(('PCAP-Containers', 'ProtocolExtensionField')))
     ___PositionInitiationFailure_protocolExtensions__item__id = INT(name='id', mode=MODE_TYPE, tag=(0, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION'), ['id']))
     ____PositionInitiationFailure_protocolExtensions__item__id_tab = CLASS(name='_tab_PCAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION')))
-    ____PositionInitiationFailure_protocolExtensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____PositionInitiationFailure_protocolExtensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___PositionInitiationFailure_protocolExtensions__item__id._const_tab = ____PositionInitiationFailure_protocolExtensions__item__id_tab
     ___PositionInitiationFailure_protocolExtensions__item__id._const_tab_at = None
     ___PositionInitiationFailure_protocolExtensions__item__id._const_tab_id = 'id'
     ___PositionInitiationFailure_protocolExtensions__item__criticality = ENUM(name='criticality', mode=MODE_TYPE, tag=(1, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION'), ['criticality']))
     ____PositionInitiationFailure_protocolExtensions__item__criticality_tab = CLASS(name='_tab_PCAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION')))
-    ____PositionInitiationFailure_protocolExtensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____PositionInitiationFailure_protocolExtensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___PositionInitiationFailure_protocolExtensions__item__criticality._const_tab = ____PositionInitiationFailure_protocolExtensions__item__criticality_tab
     ___PositionInitiationFailure_protocolExtensions__item__criticality._const_tab_at = ('..', 'id')
     ___PositionInitiationFailure_protocolExtensions__item__criticality._const_tab_id = 'criticality'
     ___PositionInitiationFailure_protocolExtensions__item__extensionValue = OPEN(name='extensionValue', mode=MODE_TYPE, tag=(2, TAG_CONTEXT_SPEC, TAG_EXPLICIT), typeref=ASN1RefClassField(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION'), ['Extension']))
     ____PositionInitiationFailure_protocolExtensions__item__extensionValue_tab = CLASS(name='_tab_PCAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION')))
-    ____PositionInitiationFailure_protocolExtensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____PositionInitiationFailure_protocolExtensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___PositionInitiationFailure_protocolExtensions__item__extensionValue._const_tab = ____PositionInitiationFailure_protocolExtensions__item__extensionValue_tab
     ___PositionInitiationFailure_protocolExtensions__item__extensionValue._const_tab_at = ('..', 'id')
     ___PositionInitiationFailure_protocolExtensions__item__extensionValue._const_tab_id = 'Extension'
@@ -22179,7 +22179,7 @@ class PCAP_PDU_Contents:
     _____PositionActivationRequest_protocolIEs__item__id_tab_val_Value_4 = SEQ(name='Value', mode=MODE_TYPE, typeref=ASN1RefType(('PCAP-IEs', 'UTDOAPositioning')))
     _____PositionActivationRequest_protocolIEs__item__id_tab_val_Value_5 = SEQ(name='Value', mode=MODE_TYPE, typeref=ASN1RefType(('PCAP-IEs', 'GPSPositioning')))
     _____PositionActivationRequest_protocolIEs__item__id_tab_val_Value_6 = SEQ(name='Value', mode=MODE_TYPE, typeref=ASN1RefType(('PCAP-IEs', 'OTDOAAssistanceData')))
-    ____PositionActivationRequest_protocolIEs__item__id_tab._val = ASN1Set(rv=[dict([('id', 34), ('criticality', 'reject'), ('Value', _____PositionActivationRequest_protocolIEs__item__id_tab_val_Value_0), ('presence', 'mandatory')]), dict([('id', 38), ('criticality', 'ignore'), ('Value', _____PositionActivationRequest_protocolIEs__item__id_tab_val_Value_1), ('presence', 'mandatory')]), dict([('id', 32), ('criticality', 'ignore'), ('Value', _____PositionActivationRequest_protocolIEs__item__id_tab_val_Value_2), ('presence', 'optional')]), dict([('id', 39), ('criticality', 'ignore'), ('Value', _____PositionActivationRequest_protocolIEs__item__id_tab_val_Value_3), ('presence', 'optional')]), dict([('id', 35), ('criticality', 'reject'), ('Value', _____PositionActivationRequest_protocolIEs__item__id_tab_val_Value_4), ('presence', 'optional')]), dict([('id', 36), ('criticality', 'reject'), ('Value', _____PositionActivationRequest_protocolIEs__item__id_tab_val_Value_5), ('presence', 'optional')]), dict([('id', 37), ('criticality', 'reject'), ('Value', _____PositionActivationRequest_protocolIEs__item__id_tab_val_Value_6), ('presence', 'optional')])], rr=[], ev=None, er=[])
+    ____PositionActivationRequest_protocolIEs__item__id_tab._val = ASN1Set(rv=[dict([('id', 34), ('criticality', 'reject'), ('Value', _____PositionActivationRequest_protocolIEs__item__id_tab_val_Value_0), ('presence', 'mandatory')]), dict([('id', 38), ('criticality', 'ignore'), ('Value', _____PositionActivationRequest_protocolIEs__item__id_tab_val_Value_1), ('presence', 'mandatory')]), dict([('id', 32), ('criticality', 'ignore'), ('Value', _____PositionActivationRequest_protocolIEs__item__id_tab_val_Value_2), ('presence', 'optional')]), dict([('id', 39), ('criticality', 'ignore'), ('Value', _____PositionActivationRequest_protocolIEs__item__id_tab_val_Value_3), ('presence', 'optional')]), dict([('id', 35), ('criticality', 'reject'), ('Value', _____PositionActivationRequest_protocolIEs__item__id_tab_val_Value_4), ('presence', 'optional')]), dict([('id', 36), ('criticality', 'reject'), ('Value', _____PositionActivationRequest_protocolIEs__item__id_tab_val_Value_5), ('presence', 'optional')]), dict([('id', 37), ('criticality', 'reject'), ('Value', _____PositionActivationRequest_protocolIEs__item__id_tab_val_Value_6), ('presence', 'optional')])], rr=[], ev=[], er=[])
     ___PositionActivationRequest_protocolIEs__item__id._const_tab = ____PositionActivationRequest_protocolIEs__item__id_tab
     ___PositionActivationRequest_protocolIEs__item__id._const_tab_at = None
     ___PositionActivationRequest_protocolIEs__item__id._const_tab_id = 'id'
@@ -22207,7 +22207,7 @@ class PCAP_PDU_Contents:
     _____PositionActivationRequest_protocolExtensions__item__id_tab_val_Extension_1 = ENUM(name='Extension', mode=MODE_TYPE, typeref=ASN1RefType(('PCAP-IEs', 'AmountOfReporting')))
     _____PositionActivationRequest_protocolExtensions__item__id_tab_val_Extension_2 = SEQ(name='Extension', mode=MODE_TYPE, typeref=ASN1RefType(('PCAP-IEs', 'CellIDPositioning')))
     _____PositionActivationRequest_protocolExtensions__item__id_tab_val_Extension_3 = SEQ(name='Extension', mode=MODE_TYPE, typeref=ASN1RefType(('PCAP-IEs', 'GANSSPositioning')))
-    ____PositionActivationRequest_protocolExtensions__item__id_tab._val = ASN1Set(rv=[dict([('id', 41), ('criticality', 'ignore'), ('Extension', _____PositionActivationRequest_protocolExtensions__item__id_tab_val_Extension_0), ('presence', 'optional')]), dict([('id', 59), ('criticality', 'ignore'), ('Extension', _____PositionActivationRequest_protocolExtensions__item__id_tab_val_Extension_1), ('presence', 'optional')]), dict([('id', 66), ('criticality', 'ignore'), ('Extension', _____PositionActivationRequest_protocolExtensions__item__id_tab_val_Extension_2), ('presence', 'optional')]), dict([('id', 73), ('criticality', 'reject'), ('Extension', _____PositionActivationRequest_protocolExtensions__item__id_tab_val_Extension_3), ('presence', 'optional')])], rr=[], ev=None, er=[])
+    ____PositionActivationRequest_protocolExtensions__item__id_tab._val = ASN1Set(rv=[dict([('id', 41), ('criticality', 'ignore'), ('Extension', _____PositionActivationRequest_protocolExtensions__item__id_tab_val_Extension_0), ('presence', 'optional')]), dict([('id', 59), ('criticality', 'ignore'), ('Extension', _____PositionActivationRequest_protocolExtensions__item__id_tab_val_Extension_1), ('presence', 'optional')]), dict([('id', 66), ('criticality', 'ignore'), ('Extension', _____PositionActivationRequest_protocolExtensions__item__id_tab_val_Extension_2), ('presence', 'optional')]), dict([('id', 73), ('criticality', 'reject'), ('Extension', _____PositionActivationRequest_protocolExtensions__item__id_tab_val_Extension_3), ('presence', 'optional')])], rr=[], ev=[], er=[])
     ___PositionActivationRequest_protocolExtensions__item__id._const_tab = ____PositionActivationRequest_protocolExtensions__item__id_tab
     ___PositionActivationRequest_protocolExtensions__item__id._const_tab_at = None
     ___PositionActivationRequest_protocolExtensions__item__id._const_tab_id = 'id'
@@ -22263,7 +22263,7 @@ class PCAP_PDU_Contents:
     _____PositionActivationResponse_protocolIEs__item__id_tab_val_Value_2 = SEQ_OF(name='Value', mode=MODE_TYPE, typeref=ASN1RefType(('PCAP-IEs', 'CellId-MeasuredResultsSets')))
     _____PositionActivationResponse_protocolIEs__item__id_tab_val_Value_3 = SEQ_OF(name='Value', mode=MODE_TYPE, typeref=ASN1RefType(('PCAP-IEs', 'OTDOA-MeasuredResultsSets')))
     _____PositionActivationResponse_protocolIEs__item__id_tab_val_Value_4 = SEQ(name='Value', mode=MODE_TYPE, typeref=ASN1RefType(('PCAP-IEs', 'UTDOA-Group')))
-    ____PositionActivationResponse_protocolIEs__item__id_tab._val = ASN1Set(rv=[dict([('id', 45), ('criticality', 'ignore'), ('Value', _____PositionActivationResponse_protocolIEs__item__id_tab_val_Value_0), ('presence', 'optional')]), dict([('id', 10), ('criticality', 'reject'), ('Value', _____PositionActivationResponse_protocolIEs__item__id_tab_val_Value_1), ('presence', 'optional')]), dict([('id', 20), ('criticality', 'reject'), ('Value', _____PositionActivationResponse_protocolIEs__item__id_tab_val_Value_2), ('presence', 'optional')]), dict([('id', 51), ('criticality', 'reject'), ('Value', _____PositionActivationResponse_protocolIEs__item__id_tab_val_Value_3), ('presence', 'optional')]), dict([('id', 26), ('criticality', 'reject'), ('Value', _____PositionActivationResponse_protocolIEs__item__id_tab_val_Value_4), ('presence', 'optional')])], rr=[], ev=None, er=[])
+    ____PositionActivationResponse_protocolIEs__item__id_tab._val = ASN1Set(rv=[dict([('id', 45), ('criticality', 'ignore'), ('Value', _____PositionActivationResponse_protocolIEs__item__id_tab_val_Value_0), ('presence', 'optional')]), dict([('id', 10), ('criticality', 'reject'), ('Value', _____PositionActivationResponse_protocolIEs__item__id_tab_val_Value_1), ('presence', 'optional')]), dict([('id', 20), ('criticality', 'reject'), ('Value', _____PositionActivationResponse_protocolIEs__item__id_tab_val_Value_2), ('presence', 'optional')]), dict([('id', 51), ('criticality', 'reject'), ('Value', _____PositionActivationResponse_protocolIEs__item__id_tab_val_Value_3), ('presence', 'optional')]), dict([('id', 26), ('criticality', 'reject'), ('Value', _____PositionActivationResponse_protocolIEs__item__id_tab_val_Value_4), ('presence', 'optional')])], rr=[], ev=[], er=[])
     ___PositionActivationResponse_protocolIEs__item__id._const_tab = ____PositionActivationResponse_protocolIEs__item__id_tab
     ___PositionActivationResponse_protocolIEs__item__id._const_tab_at = None
     ___PositionActivationResponse_protocolIEs__item__id._const_tab_id = 'id'
@@ -22295,7 +22295,7 @@ class PCAP_PDU_Contents:
     _____PositionActivationResponse_protocolExtensions__item__id_tab_val_Extension_5 = SEQ(name='Extension', mode=MODE_TYPE, typeref=ASN1RefType(('PCAP-IEs', 'OTDOA-ReferenceCellInfoSAS-centric')))
     _____PositionActivationResponse_protocolExtensions__item__id_tab_val_Extension_6 = SEQ_OF(name='Extension', mode=MODE_TYPE, typeref=ASN1RefType(('PCAP-IEs', 'CellId-IRATMeasuredResultsSets')))
     _____PositionActivationResponse_protocolExtensions__item__id_tab_val_Extension_7 = SEQ_OF(name='Extension', mode=MODE_TYPE, typeref=ASN1RefType(('PCAP-IEs', 'AddPos-MeasuredResults')))
-    ____PositionActivationResponse_protocolExtensions__item__id_tab._val = ASN1Set(rv=[dict([('id', 42), ('criticality', 'ignore'), ('Extension', _____PositionActivationResponse_protocolExtensions__item__id_tab_val_Extension_0), ('presence', 'optional')]), dict([('id', 60), ('criticality', 'ignore'), ('Extension', _____PositionActivationResponse_protocolExtensions__item__id_tab_val_Extension_1), ('presence', 'optional')]), dict([('id', 71), ('criticality', 'reject'), ('Extension', _____PositionActivationResponse_protocolExtensions__item__id_tab_val_Extension_2), ('presence', 'optional')]), dict([('id', 78), ('criticality', 'ignore'), ('Extension', _____PositionActivationResponse_protocolExtensions__item__id_tab_val_Extension_3), ('presence', 'optional')]), dict([('id', 79), ('criticality', 'ignore'), ('Extension', _____PositionActivationResponse_protocolExtensions__item__id_tab_val_Extension_4), ('presence', 'optional')]), dict([('id', 117), ('criticality', 'reject'), ('Extension', _____PositionActivationResponse_protocolExtensions__item__id_tab_val_Extension_5), ('presence', 'optional')]), dict([('id', 125), ('criticality', 'ignore'), ('Extension', _____PositionActivationResponse_protocolExtensions__item__id_tab_val_Extension_6), ('presence', 'optional')]), dict([('id', 141), ('criticality', 'reject'), ('Extension', _____PositionActivationResponse_protocolExtensions__item__id_tab_val_Extension_7), ('presence', 'optional')])], rr=[], ev=None, er=[])
+    ____PositionActivationResponse_protocolExtensions__item__id_tab._val = ASN1Set(rv=[dict([('id', 42), ('criticality', 'ignore'), ('Extension', _____PositionActivationResponse_protocolExtensions__item__id_tab_val_Extension_0), ('presence', 'optional')]), dict([('id', 60), ('criticality', 'ignore'), ('Extension', _____PositionActivationResponse_protocolExtensions__item__id_tab_val_Extension_1), ('presence', 'optional')]), dict([('id', 71), ('criticality', 'reject'), ('Extension', _____PositionActivationResponse_protocolExtensions__item__id_tab_val_Extension_2), ('presence', 'optional')]), dict([('id', 78), ('criticality', 'ignore'), ('Extension', _____PositionActivationResponse_protocolExtensions__item__id_tab_val_Extension_3), ('presence', 'optional')]), dict([('id', 79), ('criticality', 'ignore'), ('Extension', _____PositionActivationResponse_protocolExtensions__item__id_tab_val_Extension_4), ('presence', 'optional')]), dict([('id', 117), ('criticality', 'reject'), ('Extension', _____PositionActivationResponse_protocolExtensions__item__id_tab_val_Extension_5), ('presence', 'optional')]), dict([('id', 125), ('criticality', 'ignore'), ('Extension', _____PositionActivationResponse_protocolExtensions__item__id_tab_val_Extension_6), ('presence', 'optional')]), dict([('id', 141), ('criticality', 'reject'), ('Extension', _____PositionActivationResponse_protocolExtensions__item__id_tab_val_Extension_7), ('presence', 'optional')])], rr=[], ev=[], er=[])
     ___PositionActivationResponse_protocolExtensions__item__id._const_tab = ____PositionActivationResponse_protocolExtensions__item__id_tab
     ___PositionActivationResponse_protocolExtensions__item__id._const_tab_at = None
     ___PositionActivationResponse_protocolExtensions__item__id._const_tab_id = 'id'
@@ -22350,7 +22350,7 @@ class PCAP_PDU_Contents:
     ____PositionActivationFailure_protocolIEs__item__id_tab = CLASS(name='_tab_PCAP-PROTOCOL-IES', mode=MODE_SET, typeref=ASN1RefType(('PCAP-Containers', 'PCAP-PROTOCOL-IES')))
     _____PositionActivationFailure_protocolIEs__item__id_tab_val_Value_0 = CHOICE(name='Value', mode=MODE_TYPE, typeref=ASN1RefType(('PCAP-IEs', 'Cause')))
     _____PositionActivationFailure_protocolIEs__item__id_tab_val_Value_1 = SEQ(name='Value', mode=MODE_TYPE, typeref=ASN1RefType(('PCAP-IEs', 'CriticalityDiagnostics')))
-    ____PositionActivationFailure_protocolIEs__item__id_tab._val = ASN1Set(rv=[dict([('id', 1), ('criticality', 'ignore'), ('Value', _____PositionActivationFailure_protocolIEs__item__id_tab_val_Value_0), ('presence', 'mandatory')]), dict([('id', 2), ('criticality', 'ignore'), ('Value', _____PositionActivationFailure_protocolIEs__item__id_tab_val_Value_1), ('presence', 'optional')])], rr=[], ev=None, er=[])
+    ____PositionActivationFailure_protocolIEs__item__id_tab._val = ASN1Set(rv=[dict([('id', 1), ('criticality', 'ignore'), ('Value', _____PositionActivationFailure_protocolIEs__item__id_tab_val_Value_0), ('presence', 'mandatory')]), dict([('id', 2), ('criticality', 'ignore'), ('Value', _____PositionActivationFailure_protocolIEs__item__id_tab_val_Value_1), ('presence', 'optional')])], rr=[], ev=[], er=[])
     ___PositionActivationFailure_protocolIEs__item__id._const_tab = ____PositionActivationFailure_protocolIEs__item__id_tab
     ___PositionActivationFailure_protocolIEs__item__id._const_tab_at = None
     ___PositionActivationFailure_protocolIEs__item__id._const_tab_id = 'id'
@@ -22374,19 +22374,19 @@ class PCAP_PDU_Contents:
     __PositionActivationFailure_protocolExtensions__item_ = SEQ(name='_item_', mode=MODE_TYPE, typeref=ASN1RefType(('PCAP-Containers', 'ProtocolExtensionField')))
     ___PositionActivationFailure_protocolExtensions__item__id = INT(name='id', mode=MODE_TYPE, tag=(0, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION'), ['id']))
     ____PositionActivationFailure_protocolExtensions__item__id_tab = CLASS(name='_tab_PCAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION')))
-    ____PositionActivationFailure_protocolExtensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____PositionActivationFailure_protocolExtensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___PositionActivationFailure_protocolExtensions__item__id._const_tab = ____PositionActivationFailure_protocolExtensions__item__id_tab
     ___PositionActivationFailure_protocolExtensions__item__id._const_tab_at = None
     ___PositionActivationFailure_protocolExtensions__item__id._const_tab_id = 'id'
     ___PositionActivationFailure_protocolExtensions__item__criticality = ENUM(name='criticality', mode=MODE_TYPE, tag=(1, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION'), ['criticality']))
     ____PositionActivationFailure_protocolExtensions__item__criticality_tab = CLASS(name='_tab_PCAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION')))
-    ____PositionActivationFailure_protocolExtensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____PositionActivationFailure_protocolExtensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___PositionActivationFailure_protocolExtensions__item__criticality._const_tab = ____PositionActivationFailure_protocolExtensions__item__criticality_tab
     ___PositionActivationFailure_protocolExtensions__item__criticality._const_tab_at = ('..', 'id')
     ___PositionActivationFailure_protocolExtensions__item__criticality._const_tab_id = 'criticality'
     ___PositionActivationFailure_protocolExtensions__item__extensionValue = OPEN(name='extensionValue', mode=MODE_TYPE, tag=(2, TAG_CONTEXT_SPEC, TAG_EXPLICIT), typeref=ASN1RefClassField(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION'), ['Extension']))
     ____PositionActivationFailure_protocolExtensions__item__extensionValue_tab = CLASS(name='_tab_PCAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION')))
-    ____PositionActivationFailure_protocolExtensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____PositionActivationFailure_protocolExtensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___PositionActivationFailure_protocolExtensions__item__extensionValue._const_tab = ____PositionActivationFailure_protocolExtensions__item__extensionValue_tab
     ___PositionActivationFailure_protocolExtensions__item__extensionValue._const_tab_at = ('..', 'id')
     ___PositionActivationFailure_protocolExtensions__item__extensionValue._const_tab_id = 'Extension'
@@ -22422,7 +22422,7 @@ class PCAP_PDU_Contents:
     ____InformationReport_protocolIEs__item__id_tab = CLASS(name='_tab_PCAP-PROTOCOL-IES', mode=MODE_SET, typeref=ASN1RefType(('PCAP-Containers', 'PCAP-PROTOCOL-IES')))
     _____InformationReport_protocolIEs__item__id_tab_val_Value_0 = INT(name='Value', mode=MODE_TYPE, typeref=ASN1RefType(('PCAP-IEs', 'InformationExchangeID')))
     _____InformationReport_protocolIEs__item__id_tab_val_Value_1 = CHOICE(name='Value', mode=MODE_TYPE, typeref=ASN1RefType(('PCAP-PDU-Contents', 'InformationExchangeObjectType-InfEx-Rprt')))
-    ____InformationReport_protocolIEs__item__id_tab._val = ASN1Set(rv=[dict([('id', 4), ('criticality', 'ignore'), ('Value', _____InformationReport_protocolIEs__item__id_tab_val_Value_0), ('presence', 'mandatory')]), dict([('id', 5), ('criticality', 'ignore'), ('Value', _____InformationReport_protocolIEs__item__id_tab_val_Value_1), ('presence', 'mandatory')])], rr=[], ev=None, er=[])
+    ____InformationReport_protocolIEs__item__id_tab._val = ASN1Set(rv=[dict([('id', 4), ('criticality', 'ignore'), ('Value', _____InformationReport_protocolIEs__item__id_tab_val_Value_0), ('presence', 'mandatory')]), dict([('id', 5), ('criticality', 'ignore'), ('Value', _____InformationReport_protocolIEs__item__id_tab_val_Value_1), ('presence', 'mandatory')])], rr=[], ev=[], er=[])
     ___InformationReport_protocolIEs__item__id._const_tab = ____InformationReport_protocolIEs__item__id_tab
     ___InformationReport_protocolIEs__item__id._const_tab_at = None
     ___InformationReport_protocolIEs__item__id._const_tab_id = 'id'
@@ -22446,19 +22446,19 @@ class PCAP_PDU_Contents:
     __InformationReport_protocolExtensions__item_ = SEQ(name='_item_', mode=MODE_TYPE, typeref=ASN1RefType(('PCAP-Containers', 'ProtocolExtensionField')))
     ___InformationReport_protocolExtensions__item__id = INT(name='id', mode=MODE_TYPE, tag=(0, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION'), ['id']))
     ____InformationReport_protocolExtensions__item__id_tab = CLASS(name='_tab_PCAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION')))
-    ____InformationReport_protocolExtensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____InformationReport_protocolExtensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___InformationReport_protocolExtensions__item__id._const_tab = ____InformationReport_protocolExtensions__item__id_tab
     ___InformationReport_protocolExtensions__item__id._const_tab_at = None
     ___InformationReport_protocolExtensions__item__id._const_tab_id = 'id'
     ___InformationReport_protocolExtensions__item__criticality = ENUM(name='criticality', mode=MODE_TYPE, tag=(1, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION'), ['criticality']))
     ____InformationReport_protocolExtensions__item__criticality_tab = CLASS(name='_tab_PCAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION')))
-    ____InformationReport_protocolExtensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____InformationReport_protocolExtensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___InformationReport_protocolExtensions__item__criticality._const_tab = ____InformationReport_protocolExtensions__item__criticality_tab
     ___InformationReport_protocolExtensions__item__criticality._const_tab_at = ('..', 'id')
     ___InformationReport_protocolExtensions__item__criticality._const_tab_id = 'criticality'
     ___InformationReport_protocolExtensions__item__extensionValue = OPEN(name='extensionValue', mode=MODE_TYPE, tag=(2, TAG_CONTEXT_SPEC, TAG_EXPLICIT), typeref=ASN1RefClassField(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION'), ['Extension']))
     ____InformationReport_protocolExtensions__item__extensionValue_tab = CLASS(name='_tab_PCAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION')))
-    ____InformationReport_protocolExtensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____InformationReport_protocolExtensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___InformationReport_protocolExtensions__item__extensionValue._const_tab = ____InformationReport_protocolExtensions__item__extensionValue_tab
     ___InformationReport_protocolExtensions__item__extensionValue._const_tab_at = ('..', 'id')
     ___InformationReport_protocolExtensions__item__extensionValue._const_tab_id = 'Extension'
@@ -22501,19 +22501,19 @@ class PCAP_PDU_Contents:
     __RefPosition_InfEx_Rprt_iE_Extensions__item_ = SEQ(name='_item_', mode=MODE_TYPE, typeref=ASN1RefType(('PCAP-Containers', 'ProtocolExtensionField')))
     ___RefPosition_InfEx_Rprt_iE_Extensions__item__id = INT(name='id', mode=MODE_TYPE, tag=(0, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION'), ['id']))
     ____RefPosition_InfEx_Rprt_iE_Extensions__item__id_tab = CLASS(name='_tab_PCAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION')))
-    ____RefPosition_InfEx_Rprt_iE_Extensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____RefPosition_InfEx_Rprt_iE_Extensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___RefPosition_InfEx_Rprt_iE_Extensions__item__id._const_tab = ____RefPosition_InfEx_Rprt_iE_Extensions__item__id_tab
     ___RefPosition_InfEx_Rprt_iE_Extensions__item__id._const_tab_at = None
     ___RefPosition_InfEx_Rprt_iE_Extensions__item__id._const_tab_id = 'id'
     ___RefPosition_InfEx_Rprt_iE_Extensions__item__criticality = ENUM(name='criticality', mode=MODE_TYPE, tag=(1, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION'), ['criticality']))
     ____RefPosition_InfEx_Rprt_iE_Extensions__item__criticality_tab = CLASS(name='_tab_PCAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION')))
-    ____RefPosition_InfEx_Rprt_iE_Extensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____RefPosition_InfEx_Rprt_iE_Extensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___RefPosition_InfEx_Rprt_iE_Extensions__item__criticality._const_tab = ____RefPosition_InfEx_Rprt_iE_Extensions__item__criticality_tab
     ___RefPosition_InfEx_Rprt_iE_Extensions__item__criticality._const_tab_at = ('..', 'id')
     ___RefPosition_InfEx_Rprt_iE_Extensions__item__criticality._const_tab_id = 'criticality'
     ___RefPosition_InfEx_Rprt_iE_Extensions__item__extensionValue = OPEN(name='extensionValue', mode=MODE_TYPE, tag=(2, TAG_CONTEXT_SPEC, TAG_EXPLICIT), typeref=ASN1RefClassField(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION'), ['Extension']))
     ____RefPosition_InfEx_Rprt_iE_Extensions__item__extensionValue_tab = CLASS(name='_tab_PCAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION')))
-    ____RefPosition_InfEx_Rprt_iE_Extensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____RefPosition_InfEx_Rprt_iE_Extensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___RefPosition_InfEx_Rprt_iE_Extensions__item__extensionValue._const_tab = ____RefPosition_InfEx_Rprt_iE_Extensions__item__extensionValue_tab
     ___RefPosition_InfEx_Rprt_iE_Extensions__item__extensionValue._const_tab_at = ('..', 'id')
     ___RefPosition_InfEx_Rprt_iE_Extensions__item__extensionValue._const_tab_id = 'Extension'
@@ -22542,7 +22542,7 @@ class PCAP_PDU_Contents:
     ___InformationExchangeTerminationRequest_protocolIEs__item__id = INT(name='id', mode=MODE_TYPE, tag=(0, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('PCAP-Containers', 'PCAP-PROTOCOL-IES'), ['id']))
     ____InformationExchangeTerminationRequest_protocolIEs__item__id_tab = CLASS(name='_tab_PCAP-PROTOCOL-IES', mode=MODE_SET, typeref=ASN1RefType(('PCAP-Containers', 'PCAP-PROTOCOL-IES')))
     _____InformationExchangeTerminationRequest_protocolIEs__item__id_tab_val_Value_0 = INT(name='Value', mode=MODE_TYPE, typeref=ASN1RefType(('PCAP-IEs', 'InformationExchangeID')))
-    ____InformationExchangeTerminationRequest_protocolIEs__item__id_tab._val = ASN1Set(rv=[dict([('id', 4), ('criticality', 'ignore'), ('Value', _____InformationExchangeTerminationRequest_protocolIEs__item__id_tab_val_Value_0), ('presence', 'mandatory')])], rr=[], ev=None, er=[])
+    ____InformationExchangeTerminationRequest_protocolIEs__item__id_tab._val = ASN1Set(rv=[dict([('id', 4), ('criticality', 'ignore'), ('Value', _____InformationExchangeTerminationRequest_protocolIEs__item__id_tab_val_Value_0), ('presence', 'mandatory')])], rr=[], ev=[], er=[])
     ___InformationExchangeTerminationRequest_protocolIEs__item__id._const_tab = ____InformationExchangeTerminationRequest_protocolIEs__item__id_tab
     ___InformationExchangeTerminationRequest_protocolIEs__item__id._const_tab_at = None
     ___InformationExchangeTerminationRequest_protocolIEs__item__id._const_tab_id = 'id'
@@ -22566,19 +22566,19 @@ class PCAP_PDU_Contents:
     __InformationExchangeTerminationRequest_protocolExtensions__item_ = SEQ(name='_item_', mode=MODE_TYPE, typeref=ASN1RefType(('PCAP-Containers', 'ProtocolExtensionField')))
     ___InformationExchangeTerminationRequest_protocolExtensions__item__id = INT(name='id', mode=MODE_TYPE, tag=(0, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION'), ['id']))
     ____InformationExchangeTerminationRequest_protocolExtensions__item__id_tab = CLASS(name='_tab_PCAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION')))
-    ____InformationExchangeTerminationRequest_protocolExtensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____InformationExchangeTerminationRequest_protocolExtensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___InformationExchangeTerminationRequest_protocolExtensions__item__id._const_tab = ____InformationExchangeTerminationRequest_protocolExtensions__item__id_tab
     ___InformationExchangeTerminationRequest_protocolExtensions__item__id._const_tab_at = None
     ___InformationExchangeTerminationRequest_protocolExtensions__item__id._const_tab_id = 'id'
     ___InformationExchangeTerminationRequest_protocolExtensions__item__criticality = ENUM(name='criticality', mode=MODE_TYPE, tag=(1, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION'), ['criticality']))
     ____InformationExchangeTerminationRequest_protocolExtensions__item__criticality_tab = CLASS(name='_tab_PCAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION')))
-    ____InformationExchangeTerminationRequest_protocolExtensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____InformationExchangeTerminationRequest_protocolExtensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___InformationExchangeTerminationRequest_protocolExtensions__item__criticality._const_tab = ____InformationExchangeTerminationRequest_protocolExtensions__item__criticality_tab
     ___InformationExchangeTerminationRequest_protocolExtensions__item__criticality._const_tab_at = ('..', 'id')
     ___InformationExchangeTerminationRequest_protocolExtensions__item__criticality._const_tab_id = 'criticality'
     ___InformationExchangeTerminationRequest_protocolExtensions__item__extensionValue = OPEN(name='extensionValue', mode=MODE_TYPE, tag=(2, TAG_CONTEXT_SPEC, TAG_EXPLICIT), typeref=ASN1RefClassField(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION'), ['Extension']))
     ____InformationExchangeTerminationRequest_protocolExtensions__item__extensionValue_tab = CLASS(name='_tab_PCAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION')))
-    ____InformationExchangeTerminationRequest_protocolExtensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____InformationExchangeTerminationRequest_protocolExtensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___InformationExchangeTerminationRequest_protocolExtensions__item__extensionValue._const_tab = ____InformationExchangeTerminationRequest_protocolExtensions__item__extensionValue_tab
     ___InformationExchangeTerminationRequest_protocolExtensions__item__extensionValue._const_tab_at = ('..', 'id')
     ___InformationExchangeTerminationRequest_protocolExtensions__item__extensionValue._const_tab_id = 'Extension'
@@ -22613,7 +22613,7 @@ class PCAP_PDU_Contents:
     ____InformationExchangeFailureIndication_protocolIEs__item__id_tab = CLASS(name='_tab_PCAP-PROTOCOL-IES', mode=MODE_SET, typeref=ASN1RefType(('PCAP-Containers', 'PCAP-PROTOCOL-IES')))
     _____InformationExchangeFailureIndication_protocolIEs__item__id_tab_val_Value_0 = INT(name='Value', mode=MODE_TYPE, typeref=ASN1RefType(('PCAP-IEs', 'InformationExchangeID')))
     _____InformationExchangeFailureIndication_protocolIEs__item__id_tab_val_Value_1 = CHOICE(name='Value', mode=MODE_TYPE, typeref=ASN1RefType(('PCAP-IEs', 'Cause')))
-    ____InformationExchangeFailureIndication_protocolIEs__item__id_tab._val = ASN1Set(rv=[dict([('id', 4), ('criticality', 'ignore'), ('Value', _____InformationExchangeFailureIndication_protocolIEs__item__id_tab_val_Value_0), ('presence', 'mandatory')]), dict([('id', 1), ('criticality', 'ignore'), ('Value', _____InformationExchangeFailureIndication_protocolIEs__item__id_tab_val_Value_1), ('presence', 'mandatory')])], rr=[], ev=None, er=[])
+    ____InformationExchangeFailureIndication_protocolIEs__item__id_tab._val = ASN1Set(rv=[dict([('id', 4), ('criticality', 'ignore'), ('Value', _____InformationExchangeFailureIndication_protocolIEs__item__id_tab_val_Value_0), ('presence', 'mandatory')]), dict([('id', 1), ('criticality', 'ignore'), ('Value', _____InformationExchangeFailureIndication_protocolIEs__item__id_tab_val_Value_1), ('presence', 'mandatory')])], rr=[], ev=[], er=[])
     ___InformationExchangeFailureIndication_protocolIEs__item__id._const_tab = ____InformationExchangeFailureIndication_protocolIEs__item__id_tab
     ___InformationExchangeFailureIndication_protocolIEs__item__id._const_tab_at = None
     ___InformationExchangeFailureIndication_protocolIEs__item__id._const_tab_id = 'id'
@@ -22637,19 +22637,19 @@ class PCAP_PDU_Contents:
     __InformationExchangeFailureIndication_protocolExtensions__item_ = SEQ(name='_item_', mode=MODE_TYPE, typeref=ASN1RefType(('PCAP-Containers', 'ProtocolExtensionField')))
     ___InformationExchangeFailureIndication_protocolExtensions__item__id = INT(name='id', mode=MODE_TYPE, tag=(0, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION'), ['id']))
     ____InformationExchangeFailureIndication_protocolExtensions__item__id_tab = CLASS(name='_tab_PCAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION')))
-    ____InformationExchangeFailureIndication_protocolExtensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____InformationExchangeFailureIndication_protocolExtensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___InformationExchangeFailureIndication_protocolExtensions__item__id._const_tab = ____InformationExchangeFailureIndication_protocolExtensions__item__id_tab
     ___InformationExchangeFailureIndication_protocolExtensions__item__id._const_tab_at = None
     ___InformationExchangeFailureIndication_protocolExtensions__item__id._const_tab_id = 'id'
     ___InformationExchangeFailureIndication_protocolExtensions__item__criticality = ENUM(name='criticality', mode=MODE_TYPE, tag=(1, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION'), ['criticality']))
     ____InformationExchangeFailureIndication_protocolExtensions__item__criticality_tab = CLASS(name='_tab_PCAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION')))
-    ____InformationExchangeFailureIndication_protocolExtensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____InformationExchangeFailureIndication_protocolExtensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___InformationExchangeFailureIndication_protocolExtensions__item__criticality._const_tab = ____InformationExchangeFailureIndication_protocolExtensions__item__criticality_tab
     ___InformationExchangeFailureIndication_protocolExtensions__item__criticality._const_tab_at = ('..', 'id')
     ___InformationExchangeFailureIndication_protocolExtensions__item__criticality._const_tab_id = 'criticality'
     ___InformationExchangeFailureIndication_protocolExtensions__item__extensionValue = OPEN(name='extensionValue', mode=MODE_TYPE, tag=(2, TAG_CONTEXT_SPEC, TAG_EXPLICIT), typeref=ASN1RefClassField(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION'), ['Extension']))
     ____InformationExchangeFailureIndication_protocolExtensions__item__extensionValue_tab = CLASS(name='_tab_PCAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION')))
-    ____InformationExchangeFailureIndication_protocolExtensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____InformationExchangeFailureIndication_protocolExtensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___InformationExchangeFailureIndication_protocolExtensions__item__extensionValue._const_tab = ____InformationExchangeFailureIndication_protocolExtensions__item__extensionValue_tab
     ___InformationExchangeFailureIndication_protocolExtensions__item__extensionValue._const_tab_at = ('..', 'id')
     ___InformationExchangeFailureIndication_protocolExtensions__item__extensionValue._const_tab_id = 'Extension'
@@ -22685,7 +22685,7 @@ class PCAP_PDU_Contents:
     ____ErrorIndication_protocolIEs__item__id_tab = CLASS(name='_tab_PCAP-PROTOCOL-IES', mode=MODE_SET, typeref=ASN1RefType(('PCAP-Containers', 'PCAP-PROTOCOL-IES')))
     _____ErrorIndication_protocolIEs__item__id_tab_val_Value_0 = CHOICE(name='Value', mode=MODE_TYPE, typeref=ASN1RefType(('PCAP-IEs', 'Cause')))
     _____ErrorIndication_protocolIEs__item__id_tab_val_Value_1 = SEQ(name='Value', mode=MODE_TYPE, typeref=ASN1RefType(('PCAP-IEs', 'CriticalityDiagnostics')))
-    ____ErrorIndication_protocolIEs__item__id_tab._val = ASN1Set(rv=[dict([('id', 1), ('criticality', 'ignore'), ('Value', _____ErrorIndication_protocolIEs__item__id_tab_val_Value_0), ('presence', 'optional')]), dict([('id', 2), ('criticality', 'ignore'), ('Value', _____ErrorIndication_protocolIEs__item__id_tab_val_Value_1), ('presence', 'optional')])], rr=[], ev=None, er=[])
+    ____ErrorIndication_protocolIEs__item__id_tab._val = ASN1Set(rv=[dict([('id', 1), ('criticality', 'ignore'), ('Value', _____ErrorIndication_protocolIEs__item__id_tab_val_Value_0), ('presence', 'optional')]), dict([('id', 2), ('criticality', 'ignore'), ('Value', _____ErrorIndication_protocolIEs__item__id_tab_val_Value_1), ('presence', 'optional')])], rr=[], ev=[], er=[])
     ___ErrorIndication_protocolIEs__item__id._const_tab = ____ErrorIndication_protocolIEs__item__id_tab
     ___ErrorIndication_protocolIEs__item__id._const_tab_at = None
     ___ErrorIndication_protocolIEs__item__id._const_tab_id = 'id'
@@ -22709,19 +22709,19 @@ class PCAP_PDU_Contents:
     __ErrorIndication_protocolExtensions__item_ = SEQ(name='_item_', mode=MODE_TYPE, typeref=ASN1RefType(('PCAP-Containers', 'ProtocolExtensionField')))
     ___ErrorIndication_protocolExtensions__item__id = INT(name='id', mode=MODE_TYPE, tag=(0, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION'), ['id']))
     ____ErrorIndication_protocolExtensions__item__id_tab = CLASS(name='_tab_PCAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION')))
-    ____ErrorIndication_protocolExtensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____ErrorIndication_protocolExtensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___ErrorIndication_protocolExtensions__item__id._const_tab = ____ErrorIndication_protocolExtensions__item__id_tab
     ___ErrorIndication_protocolExtensions__item__id._const_tab_at = None
     ___ErrorIndication_protocolExtensions__item__id._const_tab_id = 'id'
     ___ErrorIndication_protocolExtensions__item__criticality = ENUM(name='criticality', mode=MODE_TYPE, tag=(1, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION'), ['criticality']))
     ____ErrorIndication_protocolExtensions__item__criticality_tab = CLASS(name='_tab_PCAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION')))
-    ____ErrorIndication_protocolExtensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____ErrorIndication_protocolExtensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___ErrorIndication_protocolExtensions__item__criticality._const_tab = ____ErrorIndication_protocolExtensions__item__criticality_tab
     ___ErrorIndication_protocolExtensions__item__criticality._const_tab_at = ('..', 'id')
     ___ErrorIndication_protocolExtensions__item__criticality._const_tab_id = 'criticality'
     ___ErrorIndication_protocolExtensions__item__extensionValue = OPEN(name='extensionValue', mode=MODE_TYPE, tag=(2, TAG_CONTEXT_SPEC, TAG_EXPLICIT), typeref=ASN1RefClassField(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION'), ['Extension']))
     ____ErrorIndication_protocolExtensions__item__extensionValue_tab = CLASS(name='_tab_PCAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION')))
-    ____ErrorIndication_protocolExtensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____ErrorIndication_protocolExtensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___ErrorIndication_protocolExtensions__item__extensionValue._const_tab = ____ErrorIndication_protocolExtensions__item__extensionValue_tab
     ___ErrorIndication_protocolExtensions__item__extensionValue._const_tab_at = ('..', 'id')
     ___ErrorIndication_protocolExtensions__item__extensionValue._const_tab_id = 'Extension'
@@ -22757,7 +22757,7 @@ class PCAP_PDU_Contents:
     ____PositionParameterModification_protocolIEs__item__id_tab = CLASS(name='_tab_PCAP-PROTOCOL-IES', mode=MODE_SET, typeref=ASN1RefType(('PCAP-Containers', 'PCAP-PROTOCOL-IES')))
     _____PositionParameterModification_protocolIEs__item__id_tab_val_Value_0 = SEQ(name='Value', mode=MODE_TYPE, typeref=ASN1RefType(('PCAP-IEs', 'UC-ID')))
     _____PositionParameterModification_protocolIEs__item__id_tab_val_Value_1 = SEQ(name='Value', mode=MODE_TYPE, typeref=ASN1RefType(('PCAP-IEs', 'UTDOA-Group')))
-    ____PositionParameterModification_protocolIEs__item__id_tab._val = ASN1Set(rv=[dict([('id', 30), ('criticality', 'reject'), ('Value', _____PositionParameterModification_protocolIEs__item__id_tab_val_Value_0), ('presence', 'optional')]), dict([('id', 26), ('criticality', 'reject'), ('Value', _____PositionParameterModification_protocolIEs__item__id_tab_val_Value_1), ('presence', 'optional')])], rr=[], ev=None, er=[])
+    ____PositionParameterModification_protocolIEs__item__id_tab._val = ASN1Set(rv=[dict([('id', 30), ('criticality', 'reject'), ('Value', _____PositionParameterModification_protocolIEs__item__id_tab_val_Value_0), ('presence', 'optional')]), dict([('id', 26), ('criticality', 'reject'), ('Value', _____PositionParameterModification_protocolIEs__item__id_tab_val_Value_1), ('presence', 'optional')])], rr=[], ev=[], er=[])
     ___PositionParameterModification_protocolIEs__item__id._const_tab = ____PositionParameterModification_protocolIEs__item__id_tab
     ___PositionParameterModification_protocolIEs__item__id._const_tab_at = None
     ___PositionParameterModification_protocolIEs__item__id._const_tab_id = 'id'
@@ -22782,7 +22782,7 @@ class PCAP_PDU_Contents:
     ___PositionParameterModification_protocolExtensions__item__id = INT(name='id', mode=MODE_TYPE, tag=(0, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION'), ['id']))
     ____PositionParameterModification_protocolExtensions__item__id_tab = CLASS(name='_tab_PCAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION')))
     _____PositionParameterModification_protocolExtensions__item__id_tab_val_Extension_0 = SEQ(name='Extension', mode=MODE_TYPE, typeref=ASN1RefType(('PCAP-IEs', 'RRCstateChange')))
-    ____PositionParameterModification_protocolExtensions__item__id_tab._val = ASN1Set(rv=[dict([('id', 61), ('criticality', 'ignore'), ('Extension', _____PositionParameterModification_protocolExtensions__item__id_tab_val_Extension_0), ('presence', 'optional')])], rr=[], ev=None, er=[])
+    ____PositionParameterModification_protocolExtensions__item__id_tab._val = ASN1Set(rv=[dict([('id', 61), ('criticality', 'ignore'), ('Extension', _____PositionParameterModification_protocolExtensions__item__id_tab_val_Extension_0), ('presence', 'optional')])], rr=[], ev=[], er=[])
     ___PositionParameterModification_protocolExtensions__item__id._const_tab = ____PositionParameterModification_protocolExtensions__item__id_tab
     ___PositionParameterModification_protocolExtensions__item__id._const_tab_at = None
     ___PositionParameterModification_protocolExtensions__item__id._const_tab_id = 'id'
@@ -22825,19 +22825,19 @@ class PCAP_PDU_Contents:
     __PrivateMessage_privateIEs__item_ = SEQ(name='_item_', mode=MODE_TYPE, typeref=ASN1RefType(('PCAP-Containers', 'PrivateIE-Field')))
     ___PrivateMessage_privateIEs__item__id = CHOICE(name='id', mode=MODE_TYPE, tag=(0, TAG_CONTEXT_SPEC, TAG_EXPLICIT), typeref=ASN1RefClassField(('PCAP-Containers', 'PCAP-PRIVATE-IES'), ['id']))
     ____PrivateMessage_privateIEs__item__id_tab = CLASS(name='_tab_PCAP-PRIVATE-IES', mode=MODE_SET, typeref=ASN1RefType(('PCAP-Containers', 'PCAP-PRIVATE-IES')))
-    ____PrivateMessage_privateIEs__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____PrivateMessage_privateIEs__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___PrivateMessage_privateIEs__item__id._const_tab = ____PrivateMessage_privateIEs__item__id_tab
     ___PrivateMessage_privateIEs__item__id._const_tab_at = None
     ___PrivateMessage_privateIEs__item__id._const_tab_id = 'id'
     ___PrivateMessage_privateIEs__item__criticality = ENUM(name='criticality', mode=MODE_TYPE, tag=(1, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('PCAP-Containers', 'PCAP-PRIVATE-IES'), ['criticality']))
     ____PrivateMessage_privateIEs__item__criticality_tab = CLASS(name='_tab_PCAP-PRIVATE-IES', mode=MODE_SET, typeref=ASN1RefType(('PCAP-Containers', 'PCAP-PRIVATE-IES')))
-    ____PrivateMessage_privateIEs__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____PrivateMessage_privateIEs__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___PrivateMessage_privateIEs__item__criticality._const_tab = ____PrivateMessage_privateIEs__item__criticality_tab
     ___PrivateMessage_privateIEs__item__criticality._const_tab_at = ('..', 'id')
     ___PrivateMessage_privateIEs__item__criticality._const_tab_id = 'criticality'
     ___PrivateMessage_privateIEs__item__value = OPEN(name='value', mode=MODE_TYPE, tag=(2, TAG_CONTEXT_SPEC, TAG_EXPLICIT), typeref=ASN1RefClassField(('PCAP-Containers', 'PCAP-PRIVATE-IES'), ['Value']))
     ____PrivateMessage_privateIEs__item__value_tab = CLASS(name='_tab_PCAP-PRIVATE-IES', mode=MODE_SET, typeref=ASN1RefType(('PCAP-Containers', 'PCAP-PRIVATE-IES')))
-    ____PrivateMessage_privateIEs__item__value_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____PrivateMessage_privateIEs__item__value_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___PrivateMessage_privateIEs__item__value._const_tab = ____PrivateMessage_privateIEs__item__value_tab
     ___PrivateMessage_privateIEs__item__value._const_tab_at = ('..', 'id')
     ___PrivateMessage_privateIEs__item__value._const_tab_id = 'Value'
@@ -22865,7 +22865,7 @@ class PCAP_PDU_Contents:
     ___Abort_protocolIEs__item__id = INT(name='id', mode=MODE_TYPE, tag=(0, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('PCAP-Containers', 'PCAP-PROTOCOL-IES'), ['id']))
     ____Abort_protocolIEs__item__id_tab = CLASS(name='_tab_PCAP-PROTOCOL-IES', mode=MODE_SET, typeref=ASN1RefType(('PCAP-Containers', 'PCAP-PROTOCOL-IES')))
     _____Abort_protocolIEs__item__id_tab_val_Value_0 = CHOICE(name='Value', mode=MODE_TYPE, typeref=ASN1RefType(('PCAP-IEs', 'Cause')))
-    ____Abort_protocolIEs__item__id_tab._val = ASN1Set(rv=[dict([('id', 1), ('criticality', 'ignore'), ('Value', _____Abort_protocolIEs__item__id_tab_val_Value_0), ('presence', 'mandatory')])], rr=[], ev=None, er=[])
+    ____Abort_protocolIEs__item__id_tab._val = ASN1Set(rv=[dict([('id', 1), ('criticality', 'ignore'), ('Value', _____Abort_protocolIEs__item__id_tab_val_Value_0), ('presence', 'mandatory')])], rr=[], ev=[], er=[])
     ___Abort_protocolIEs__item__id._const_tab = ____Abort_protocolIEs__item__id_tab
     ___Abort_protocolIEs__item__id._const_tab_at = None
     ___Abort_protocolIEs__item__id._const_tab_id = 'id'
@@ -22889,19 +22889,19 @@ class PCAP_PDU_Contents:
     __Abort_protocolExtensions__item_ = SEQ(name='_item_', mode=MODE_TYPE, typeref=ASN1RefType(('PCAP-Containers', 'ProtocolExtensionField')))
     ___Abort_protocolExtensions__item__id = INT(name='id', mode=MODE_TYPE, tag=(0, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION'), ['id']))
     ____Abort_protocolExtensions__item__id_tab = CLASS(name='_tab_PCAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION')))
-    ____Abort_protocolExtensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____Abort_protocolExtensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___Abort_protocolExtensions__item__id._const_tab = ____Abort_protocolExtensions__item__id_tab
     ___Abort_protocolExtensions__item__id._const_tab_at = None
     ___Abort_protocolExtensions__item__id._const_tab_id = 'id'
     ___Abort_protocolExtensions__item__criticality = ENUM(name='criticality', mode=MODE_TYPE, tag=(1, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION'), ['criticality']))
     ____Abort_protocolExtensions__item__criticality_tab = CLASS(name='_tab_PCAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION')))
-    ____Abort_protocolExtensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____Abort_protocolExtensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___Abort_protocolExtensions__item__criticality._const_tab = ____Abort_protocolExtensions__item__criticality_tab
     ___Abort_protocolExtensions__item__criticality._const_tab_at = ('..', 'id')
     ___Abort_protocolExtensions__item__criticality._const_tab_id = 'criticality'
     ___Abort_protocolExtensions__item__extensionValue = OPEN(name='extensionValue', mode=MODE_TYPE, tag=(2, TAG_CONTEXT_SPEC, TAG_EXPLICIT), typeref=ASN1RefClassField(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION'), ['Extension']))
     ____Abort_protocolExtensions__item__extensionValue_tab = CLASS(name='_tab_PCAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION')))
-    ____Abort_protocolExtensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____Abort_protocolExtensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___Abort_protocolExtensions__item__extensionValue._const_tab = ____Abort_protocolExtensions__item__extensionValue_tab
     ___Abort_protocolExtensions__item__extensionValue._const_tab_at = ('..', 'id')
     ___Abort_protocolExtensions__item__extensionValue._const_tab_id = 'Extension'
@@ -22940,7 +22940,7 @@ class PCAP_PDU_Contents:
     _____PositionPeriodicReport_protocolIEs__item__id_tab_val_Value_3 = SEQ_OF(name='Value', mode=MODE_TYPE, typeref=ASN1RefType(('PCAP-IEs', 'CellId-MeasuredResultsSets')))
     _____PositionPeriodicReport_protocolIEs__item__id_tab_val_Value_4 = SEQ_OF(name='Value', mode=MODE_TYPE, typeref=ASN1RefType(('PCAP-IEs', 'OTDOA-MeasuredResultsSets')))
     _____PositionPeriodicReport_protocolIEs__item__id_tab_val_Value_5 = CHOICE(name='Value', mode=MODE_TYPE, typeref=ASN1RefType(('PCAP-IEs', 'Cause')))
-    ____PositionPeriodicReport_protocolIEs__item__id_tab._val = ASN1Set(rv=[dict([('id', 45), ('criticality', 'ignore'), ('Value', _____PositionPeriodicReport_protocolIEs__item__id_tab_val_Value_0), ('presence', 'optional')]), dict([('id', 42), ('criticality', 'ignore'), ('Value', _____PositionPeriodicReport_protocolIEs__item__id_tab_val_Value_1), ('presence', 'optional')]), dict([('id', 10), ('criticality', 'ignore'), ('Value', _____PositionPeriodicReport_protocolIEs__item__id_tab_val_Value_2), ('presence', 'optional')]), dict([('id', 20), ('criticality', 'ignore'), ('Value', _____PositionPeriodicReport_protocolIEs__item__id_tab_val_Value_3), ('presence', 'optional')]), dict([('id', 51), ('criticality', 'ignore'), ('Value', _____PositionPeriodicReport_protocolIEs__item__id_tab_val_Value_4), ('presence', 'optional')]), dict([('id', 1), ('criticality', 'ignore'), ('Value', _____PositionPeriodicReport_protocolIEs__item__id_tab_val_Value_5), ('presence', 'optional')])], rr=[], ev=None, er=[])
+    ____PositionPeriodicReport_protocolIEs__item__id_tab._val = ASN1Set(rv=[dict([('id', 45), ('criticality', 'ignore'), ('Value', _____PositionPeriodicReport_protocolIEs__item__id_tab_val_Value_0), ('presence', 'optional')]), dict([('id', 42), ('criticality', 'ignore'), ('Value', _____PositionPeriodicReport_protocolIEs__item__id_tab_val_Value_1), ('presence', 'optional')]), dict([('id', 10), ('criticality', 'ignore'), ('Value', _____PositionPeriodicReport_protocolIEs__item__id_tab_val_Value_2), ('presence', 'optional')]), dict([('id', 20), ('criticality', 'ignore'), ('Value', _____PositionPeriodicReport_protocolIEs__item__id_tab_val_Value_3), ('presence', 'optional')]), dict([('id', 51), ('criticality', 'ignore'), ('Value', _____PositionPeriodicReport_protocolIEs__item__id_tab_val_Value_4), ('presence', 'optional')]), dict([('id', 1), ('criticality', 'ignore'), ('Value', _____PositionPeriodicReport_protocolIEs__item__id_tab_val_Value_5), ('presence', 'optional')])], rr=[], ev=[], er=[])
     ___PositionPeriodicReport_protocolIEs__item__id._const_tab = ____PositionPeriodicReport_protocolIEs__item__id_tab
     ___PositionPeriodicReport_protocolIEs__item__id._const_tab_at = None
     ___PositionPeriodicReport_protocolIEs__item__id._const_tab_id = 'id'
@@ -22970,7 +22970,7 @@ class PCAP_PDU_Contents:
     _____PositionPeriodicReport_protocolExtensions__item__id_tab_val_Extension_3 = SEQ(name='Extension', mode=MODE_TYPE, typeref=ASN1RefType(('PCAP-IEs', 'OTDOA-ReferenceCellInfoSAS-centric')))
     _____PositionPeriodicReport_protocolExtensions__item__id_tab_val_Extension_4 = SEQ_OF(name='Extension', mode=MODE_TYPE, typeref=ASN1RefType(('PCAP-IEs', 'CellId-IRATMeasuredResultsSets')))
     _____PositionPeriodicReport_protocolExtensions__item__id_tab_val_Extension_5 = SEQ_OF(name='Extension', mode=MODE_TYPE, typeref=ASN1RefType(('PCAP-IEs', 'AddPos-MeasuredResults')))
-    ____PositionPeriodicReport_protocolExtensions__item__id_tab._val = ASN1Set(rv=[dict([('id', 71), ('criticality', 'ignore'), ('Extension', _____PositionPeriodicReport_protocolExtensions__item__id_tab_val_Extension_0), ('presence', 'optional')]), dict([('id', 78), ('criticality', 'ignore'), ('Extension', _____PositionPeriodicReport_protocolExtensions__item__id_tab_val_Extension_1), ('presence', 'optional')]), dict([('id', 79), ('criticality', 'ignore'), ('Extension', _____PositionPeriodicReport_protocolExtensions__item__id_tab_val_Extension_2), ('presence', 'optional')]), dict([('id', 117), ('criticality', 'reject'), ('Extension', _____PositionPeriodicReport_protocolExtensions__item__id_tab_val_Extension_3), ('presence', 'optional')]), dict([('id', 125), ('criticality', 'ignore'), ('Extension', _____PositionPeriodicReport_protocolExtensions__item__id_tab_val_Extension_4), ('presence', 'optional')]), dict([('id', 141), ('criticality', 'ignore'), ('Extension', _____PositionPeriodicReport_protocolExtensions__item__id_tab_val_Extension_5), ('presence', 'optional')])], rr=[], ev=None, er=[])
+    ____PositionPeriodicReport_protocolExtensions__item__id_tab._val = ASN1Set(rv=[dict([('id', 71), ('criticality', 'ignore'), ('Extension', _____PositionPeriodicReport_protocolExtensions__item__id_tab_val_Extension_0), ('presence', 'optional')]), dict([('id', 78), ('criticality', 'ignore'), ('Extension', _____PositionPeriodicReport_protocolExtensions__item__id_tab_val_Extension_1), ('presence', 'optional')]), dict([('id', 79), ('criticality', 'ignore'), ('Extension', _____PositionPeriodicReport_protocolExtensions__item__id_tab_val_Extension_2), ('presence', 'optional')]), dict([('id', 117), ('criticality', 'reject'), ('Extension', _____PositionPeriodicReport_protocolExtensions__item__id_tab_val_Extension_3), ('presence', 'optional')]), dict([('id', 125), ('criticality', 'ignore'), ('Extension', _____PositionPeriodicReport_protocolExtensions__item__id_tab_val_Extension_4), ('presence', 'optional')]), dict([('id', 141), ('criticality', 'ignore'), ('Extension', _____PositionPeriodicReport_protocolExtensions__item__id_tab_val_Extension_5), ('presence', 'optional')])], rr=[], ev=[], er=[])
     ___PositionPeriodicReport_protocolExtensions__item__id._const_tab = ____PositionPeriodicReport_protocolExtensions__item__id_tab
     ___PositionPeriodicReport_protocolExtensions__item__id._const_tab_at = None
     ___PositionPeriodicReport_protocolExtensions__item__id._const_tab_id = 'id'
@@ -23027,7 +23027,7 @@ class PCAP_PDU_Contents:
     _____PositionPeriodicResult_protocolIEs__item__id_tab_val_Value_2 = SEQ(name='Value', mode=MODE_TYPE, typeref=ASN1RefType(('PCAP-IEs', 'PositionData')))
     _____PositionPeriodicResult_protocolIEs__item__id_tab_val_Value_3 = ENUM(name='Value', mode=MODE_TYPE, typeref=ASN1RefType(('PCAP-IEs', 'AccuracyFulfilmentIndicator')))
     _____PositionPeriodicResult_protocolIEs__item__id_tab_val_Value_4 = CHOICE(name='Value', mode=MODE_TYPE, typeref=ASN1RefType(('PCAP-IEs', 'Cause')))
-    ____PositionPeriodicResult_protocolIEs__item__id_tab._val = ASN1Set(rv=[dict([('id', 18), ('criticality', 'ignore'), ('Value', _____PositionPeriodicResult_protocolIEs__item__id_tab_val_Value_0), ('presence', 'optional')]), dict([('id', 42), ('criticality', 'ignore'), ('Value', _____PositionPeriodicResult_protocolIEs__item__id_tab_val_Value_1), ('presence', 'optional')]), dict([('id', 40), ('criticality', 'ignore'), ('Value', _____PositionPeriodicResult_protocolIEs__item__id_tab_val_Value_2), ('presence', 'optional')]), dict([('id', 23), ('criticality', 'ignore'), ('Value', _____PositionPeriodicResult_protocolIEs__item__id_tab_val_Value_3), ('presence', 'optional')]), dict([('id', 1), ('criticality', 'ignore'), ('Value', _____PositionPeriodicResult_protocolIEs__item__id_tab_val_Value_4), ('presence', 'optional')])], rr=[], ev=None, er=[])
+    ____PositionPeriodicResult_protocolIEs__item__id_tab._val = ASN1Set(rv=[dict([('id', 18), ('criticality', 'ignore'), ('Value', _____PositionPeriodicResult_protocolIEs__item__id_tab_val_Value_0), ('presence', 'optional')]), dict([('id', 42), ('criticality', 'ignore'), ('Value', _____PositionPeriodicResult_protocolIEs__item__id_tab_val_Value_1), ('presence', 'optional')]), dict([('id', 40), ('criticality', 'ignore'), ('Value', _____PositionPeriodicResult_protocolIEs__item__id_tab_val_Value_2), ('presence', 'optional')]), dict([('id', 23), ('criticality', 'ignore'), ('Value', _____PositionPeriodicResult_protocolIEs__item__id_tab_val_Value_3), ('presence', 'optional')]), dict([('id', 1), ('criticality', 'ignore'), ('Value', _____PositionPeriodicResult_protocolIEs__item__id_tab_val_Value_4), ('presence', 'optional')])], rr=[], ev=[], er=[])
     ___PositionPeriodicResult_protocolIEs__item__id._const_tab = ____PositionPeriodicResult_protocolIEs__item__id_tab
     ___PositionPeriodicResult_protocolIEs__item__id._const_tab_at = None
     ___PositionPeriodicResult_protocolIEs__item__id._const_tab_id = 'id'
@@ -23051,19 +23051,19 @@ class PCAP_PDU_Contents:
     __PositionPeriodicResult_protocolExtensions__item_ = SEQ(name='_item_', mode=MODE_TYPE, typeref=ASN1RefType(('PCAP-Containers', 'ProtocolExtensionField')))
     ___PositionPeriodicResult_protocolExtensions__item__id = INT(name='id', mode=MODE_TYPE, tag=(0, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION'), ['id']))
     ____PositionPeriodicResult_protocolExtensions__item__id_tab = CLASS(name='_tab_PCAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION')))
-    ____PositionPeriodicResult_protocolExtensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____PositionPeriodicResult_protocolExtensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___PositionPeriodicResult_protocolExtensions__item__id._const_tab = ____PositionPeriodicResult_protocolExtensions__item__id_tab
     ___PositionPeriodicResult_protocolExtensions__item__id._const_tab_at = None
     ___PositionPeriodicResult_protocolExtensions__item__id._const_tab_id = 'id'
     ___PositionPeriodicResult_protocolExtensions__item__criticality = ENUM(name='criticality', mode=MODE_TYPE, tag=(1, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION'), ['criticality']))
     ____PositionPeriodicResult_protocolExtensions__item__criticality_tab = CLASS(name='_tab_PCAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION')))
-    ____PositionPeriodicResult_protocolExtensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____PositionPeriodicResult_protocolExtensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___PositionPeriodicResult_protocolExtensions__item__criticality._const_tab = ____PositionPeriodicResult_protocolExtensions__item__criticality_tab
     ___PositionPeriodicResult_protocolExtensions__item__criticality._const_tab_at = ('..', 'id')
     ___PositionPeriodicResult_protocolExtensions__item__criticality._const_tab_id = 'criticality'
     ___PositionPeriodicResult_protocolExtensions__item__extensionValue = OPEN(name='extensionValue', mode=MODE_TYPE, tag=(2, TAG_CONTEXT_SPEC, TAG_EXPLICIT), typeref=ASN1RefClassField(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION'), ['Extension']))
     ____PositionPeriodicResult_protocolExtensions__item__extensionValue_tab = CLASS(name='_tab_PCAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION')))
-    ____PositionPeriodicResult_protocolExtensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____PositionPeriodicResult_protocolExtensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___PositionPeriodicResult_protocolExtensions__item__extensionValue._const_tab = ____PositionPeriodicResult_protocolExtensions__item__extensionValue_tab
     ___PositionPeriodicResult_protocolExtensions__item__extensionValue._const_tab_at = ('..', 'id')
     ___PositionPeriodicResult_protocolExtensions__item__extensionValue._const_tab_id = 'Extension'
@@ -23101,7 +23101,7 @@ class PCAP_PDU_Contents:
     ___PositionPeriodicTermination_protocolIEs__item__id = INT(name='id', mode=MODE_TYPE, tag=(0, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('PCAP-Containers', 'PCAP-PROTOCOL-IES'), ['id']))
     ____PositionPeriodicTermination_protocolIEs__item__id_tab = CLASS(name='_tab_PCAP-PROTOCOL-IES', mode=MODE_SET, typeref=ASN1RefType(('PCAP-Containers', 'PCAP-PROTOCOL-IES')))
     _____PositionPeriodicTermination_protocolIEs__item__id_tab_val_Value_0 = ENUM(name='Value', mode=MODE_TYPE, typeref=ASN1RefType(('PCAP-IEs', 'PeriodicTerminationCause')))
-    ____PositionPeriodicTermination_protocolIEs__item__id_tab._val = ASN1Set(rv=[dict([('id', 62), ('criticality', 'ignore'), ('Value', _____PositionPeriodicTermination_protocolIEs__item__id_tab_val_Value_0), ('presence', 'optional')])], rr=[], ev=None, er=[])
+    ____PositionPeriodicTermination_protocolIEs__item__id_tab._val = ASN1Set(rv=[dict([('id', 62), ('criticality', 'ignore'), ('Value', _____PositionPeriodicTermination_protocolIEs__item__id_tab_val_Value_0), ('presence', 'optional')])], rr=[], ev=[], er=[])
     ___PositionPeriodicTermination_protocolIEs__item__id._const_tab = ____PositionPeriodicTermination_protocolIEs__item__id_tab
     ___PositionPeriodicTermination_protocolIEs__item__id._const_tab_at = None
     ___PositionPeriodicTermination_protocolIEs__item__id._const_tab_id = 'id'
@@ -23125,19 +23125,19 @@ class PCAP_PDU_Contents:
     __PositionPeriodicTermination_protocolExtensions__item_ = SEQ(name='_item_', mode=MODE_TYPE, typeref=ASN1RefType(('PCAP-Containers', 'ProtocolExtensionField')))
     ___PositionPeriodicTermination_protocolExtensions__item__id = INT(name='id', mode=MODE_TYPE, tag=(0, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION'), ['id']))
     ____PositionPeriodicTermination_protocolExtensions__item__id_tab = CLASS(name='_tab_PCAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION')))
-    ____PositionPeriodicTermination_protocolExtensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____PositionPeriodicTermination_protocolExtensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___PositionPeriodicTermination_protocolExtensions__item__id._const_tab = ____PositionPeriodicTermination_protocolExtensions__item__id_tab
     ___PositionPeriodicTermination_protocolExtensions__item__id._const_tab_at = None
     ___PositionPeriodicTermination_protocolExtensions__item__id._const_tab_id = 'id'
     ___PositionPeriodicTermination_protocolExtensions__item__criticality = ENUM(name='criticality', mode=MODE_TYPE, tag=(1, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION'), ['criticality']))
     ____PositionPeriodicTermination_protocolExtensions__item__criticality_tab = CLASS(name='_tab_PCAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION')))
-    ____PositionPeriodicTermination_protocolExtensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____PositionPeriodicTermination_protocolExtensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___PositionPeriodicTermination_protocolExtensions__item__criticality._const_tab = ____PositionPeriodicTermination_protocolExtensions__item__criticality_tab
     ___PositionPeriodicTermination_protocolExtensions__item__criticality._const_tab_at = ('..', 'id')
     ___PositionPeriodicTermination_protocolExtensions__item__criticality._const_tab_id = 'criticality'
     ___PositionPeriodicTermination_protocolExtensions__item__extensionValue = OPEN(name='extensionValue', mode=MODE_TYPE, tag=(2, TAG_CONTEXT_SPEC, TAG_EXPLICIT), typeref=ASN1RefClassField(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION'), ['Extension']))
     ____PositionPeriodicTermination_protocolExtensions__item__extensionValue_tab = CLASS(name='_tab_PCAP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('PCAP-Containers', 'PCAP-PROTOCOL-EXTENSION')))
-    ____PositionPeriodicTermination_protocolExtensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____PositionPeriodicTermination_protocolExtensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___PositionPeriodicTermination_protocolExtensions__item__extensionValue._const_tab = ____PositionPeriodicTermination_protocolExtensions__item__extensionValue_tab
     ___PositionPeriodicTermination_protocolExtensions__item__extensionValue._const_tab_at = ('..', 'id')
     ___PositionPeriodicTermination_protocolExtensions__item__extensionValue._const_tab_id = 'Extension'

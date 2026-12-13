@@ -100,7 +100,7 @@ def get_spec_dir(spec_name):
 def get_spec_files(spec_dir):
     load = []
     try:
-        fd = open('%sload_mod.txt' % spec_dir, 'r')
+        fd = open('%sload_mod.txt' % spec_dir, 'r', encoding='utf-8')
     except Exception as err:
         logger.info('[proc] unable to open load_mod.txt in {0}'.format(spec_dir))
     else:
@@ -138,7 +138,7 @@ def get_spec_files(spec_dir):
 
 def get_spec_objects(spec_dir):
     try:
-        fd = open('%sload_obj.txt' % spec_dir, 'r')
+        fd = open('%sload_obj.txt' % spec_dir, 'r', encoding='utf-8')
     except Exception as err:
         logger.info('[proc] unable to open load_obj.txt in {0}'.format(spec_dir))
         return None
@@ -246,6 +246,9 @@ def compile_text(text=u'', **kwargs):
         else:
             kwargs['filename'] = None
         mod_names.extend( _compile_text_pass(text, with_order, **kwargs) )
+    #
+    # 1bis) verify that imported symbols are exported by their source module
+    verify_imports(mod_names)
     #
     # 2) All objects being initialized as ASN1Obj instances, we compile them
     # resolving their types and values
@@ -367,6 +370,7 @@ def _compile_text_pass(text, with_order, **kwargs):
         imports, cur = module_get_import(asnblock)
         module['_imp_'] = collections.defaultdict(list)
         module['_imports_'] = imports or []
+        module['_imports_clause_'] = cur > 0
         if cur:
             asnblock = asnblock[cur:]
             for imp in imports:
@@ -706,6 +710,167 @@ def module_get_import(text=''):
         return None, 0
 
 
+_RE_CSTRING = re.compile(r'("(?:[^"]|"")*")')
+
+def _norm_text_def(lines):
+    """
+    joins the lines of an assignment definition and collapses spacing,
+    except within cstrings, where only the spacing around ends of line is
+    removed (X.680 12.14.1)
+    """
+    parts = _RE_CSTRING.split('\n'.join(lines))
+    for i in range(len(parts)):
+        if i % 2:
+            parts[i] = re.sub(r'[^\S\n]*\n\s*', '', parts[i])
+        else:
+            parts[i] = re.sub(r'\s{1,}', ' ', parts[i])
+    return ''.join(parts).strip()
+
+
+def _unbalanced_decl(declared):
+    return declared.count('{') < declared.count('}')
+
+
+_RE_ASSIGN_TOK = re.compile(
+    r'("(?:[^"]|"")*"|\'[^\']*\'[BH]?)|(::=)|([{(\[])|([})\]])|(:)|([^\s{}()\[\]:"\']+)')
+_RE_ASSIGN_IDENT = re.compile(r'[a-zA-Z][a-zA-Z0-9\-]*$')
+
+def _tok_assign_line(l):
+    # returns the list of top-level tokens (type, text, offset) of the line,
+    # type being: s(tring), a(ssignment), w(ord), ":", or an opening bracket
+    # for a whole group between brackets
+    toks, depth = [], 0
+    for m in _RE_ASSIGN_TOK.finditer(l):
+        cstr, assign, opn, clo, colon, word = m.groups()
+        if opn:
+            if depth == 0:
+                toks.append( (opn, opn, m.start()) )
+            depth += 1
+        elif clo:
+            if depth:
+                depth -= 1
+            else:
+                toks.append( ('w', clo, m.start()) )
+        elif depth == 0:
+            if cstr:
+                toks.append( ('s', cstr, m.start()) )
+            elif assign:
+                toks.append( ('a', assign, m.start()) )
+            elif colon:
+                toks.append( (':', colon, m.start()) )
+            else:
+                toks.append( ('w', word, m.start()) )
+    return toks
+
+def _skip_assign_type(toks, i):
+    # returns the index of the token following the type starting at index i,
+    # or None
+    tok = lambda j: toks[j][:2] if j < len(toks) else (None, None)
+    if tok(i)[0] == '[':
+        # tag
+        i += 1
+        if tok(i) in (('w', 'IMPLICIT'), ('w', 'EXPLICIT')):
+            i += 1
+    typ, word = tok(i)
+    if typ != 'w':
+        return None
+    nxt = tok(i+1)
+    if word in ('SEQUENCE', 'SET'):
+        i += 1
+        if tok(i) == ('w', 'SIZE'):
+            i += 1
+        if tok(i)[0] == '(':
+            i += 1
+        if tok(i) == ('w', 'OF'):
+            i += 1
+            if tok(i)[0] == 'w' and tok(i)[1][0:1].islower() and tok(i+1)[0] in ('w', '['):
+                # named item
+                i += 1
+            return _skip_assign_type(toks, i)
+        elif tok(i)[0] != '{':
+            return None
+        i += 1
+    elif word in ('CHOICE', 'ENUMERATED', 'CLASS'):
+        if nxt[0] != '{':
+            return None
+        i += 2
+        if word == 'CLASS' and tok(i) == ('w', 'WITH') and tok(i+1) == ('w', 'SYNTAX') \
+        and tok(i+2)[0] == '{':
+            i += 3
+    elif word == 'INSTANCE' and nxt == ('w', 'OF'):
+        return _skip_assign_type(toks, i+2)
+    elif word == 'ANY' and nxt == ('w', 'DEFINED') and tok(i+2) == ('w', 'BY'):
+        i += 4
+    elif nxt == ('w', '<'):
+        # selection type
+        return _skip_assign_type(toks, i+2)
+    else:
+        if (word in ('BIT', 'OCTET', 'CHARACTER') and nxt == ('w', 'STRING')) or \
+        (word, nxt) in (('OBJECT', ('w', 'IDENTIFIER')), ('EMBEDDED', ('w', 'PDV'))):
+            i += 1
+        elif not _RE_ASSIGN_IDENT.match(word.replace('.&', '-').replace('.', '-')):
+            return None
+        i += 1
+        if tok(i)[0] == '{':
+            # named numbers / bits, or actual parameters
+            i += 1
+    while tok(i)[0] == '(':
+        # constraints
+        i += 1
+    return i
+
+def _skip_assign_value(toks, i):
+    # returns the index of the token following the value (or set reference)
+    # starting at index i, or None
+    tok = lambda j: toks[j][:2] if j < len(toks) else (None, None)
+    typ, word = tok(i)
+    if typ in ('{', 's'):
+        return i + 1
+    elif typ != 'w':
+        return None
+    if word[0:1].isupper():
+        # value of an open type, Type : Value
+        j = _skip_assign_type(toks, i)
+        if j is not None and tok(j)[0] == ':':
+            return _skip_assign_value(toks, j+1)
+    i += 1
+    if tok(i)[0] == '{' and _RE_ASSIGN_IDENT.match(word):
+        # actual parameters
+        i += 1
+    if tok(i)[0] == ':':
+        # value of a CHOICE, identifier : Value
+        return _skip_assign_value(toks, i+1)
+    return i
+
+def _split_assign_line(l):
+    # splits a line with several assignments before the left part of each
+    # following assignment: the type or value defined by an assignment is
+    # skipped according to the left part of this assignment
+    toks = _tok_assign_line(l)
+    assigns = [i for i, t in enumerate(toks) if t[0] == 'a']
+    if len(assigns) < 2:
+        return [l]
+    ret, start, decl = [], 0, toks[:assigns[0]]
+    for a, a_next in zip(assigns, assigns[1:]):
+        if not decl or decl[0][0] != 'w' or decl[0][1][0:1].isupper() and \
+        not [t for t in decl[1:] if t[0] != '{']:
+            # type or class assignment, or left part on the previous lines
+            end = _skip_assign_type(toks, a+1)
+            if end is None and (not decl or decl[0][0] != 'w'):
+                end = _skip_assign_value(toks, a+1)
+        else:
+            # value, value set, object or object set assignment
+            end = _skip_assign_value(toks, a+1)
+        if end is None or not a+1 < end < a_next or toks[end][0] != 'w' \
+        or not _RE_ASSIGN_IDENT.match(toks[end][1]):
+            raise(ASN1ProcTextErr('several assignments on a single line, unable to '\
+                  'split them, {0}'.format(l.strip())))
+        ret.append( l[start:toks[end][2]] )
+        start, decl = toks[end][2], toks[end:a_next]
+    ret.append( l[start:] )
+    return ret
+
+
 def module_extract_assign(lines):
     """
     Consumes the lines to find a 1st assignment "::=".
@@ -723,8 +888,14 @@ def module_extract_assign(lines):
     # e.g. in case an "::=" character string is defined somewhere, 
     # it will break this processing
     #
+    # X.680 12.1.4: several assignments can be on a single line,
+    # split them into one line each
+    if any([l.count('::=') > 1 for l in lines]):
+        lines[:] = sum([_split_assign_line(l) for l in lines], [])
+    #
     content, entered, Obj = [], False, None
     line_num = 0
+    pre = []
     #
     for l in lines:
         if l.find('::=') >= 0:
@@ -732,6 +903,10 @@ def module_extract_assign(lines):
                 # we found a 1st assignment, to parse
                 entered = True
                 declared, definition = map(strip, l.split('::='))
+                # the left part (e.g. a list of formal parameters) can span
+                # over previous lines
+                while _unbalanced_decl(declared) and pre:
+                    declared = pre.pop().strip() + ' ' + declared
                 if definition:
                     content.append(definition)
                 # parse left part of the assignment
@@ -739,8 +914,16 @@ def module_extract_assign(lines):
                 Obj._text_decl = declared
             else:
                 # we are on a 2nd new assignments, just returning the 1st object
-                Obj._text_def = re.sub(r'\s{1,}', ' ', ' '.join(content).strip())
-                del lines[:line_num]
+                # the left part of the new assignment can span over previous
+                # lines, which must not be part of the current definition
+                declared, back = l.split('::=')[0], 0
+                while _unbalanced_decl(declared) and back < len(content) - 1:
+                    back += 1
+                    declared = content[-back] + ' ' + declared
+                if back:
+                    del content[-back:]
+                Obj._text_def = _norm_text_def(content)
+                del lines[:line_num-back]
                 asnobj_getname(Obj)
                 asnobj_getparnum(Obj)
                 asnobj_gettype(Obj)
@@ -748,11 +931,13 @@ def module_extract_assign(lines):
         #
         elif entered:
             content.append(l)
+        else:
+            pre.append(l)
         line_num += 1
     #
     # end of lines
     if Obj is not None:
-        Obj._text_def = re.sub(r'\s{1,}', ' ', ' '.join(content).strip())
+        Obj._text_def = _norm_text_def(content)
     #
     del lines[:]
     asnobj_getname(Obj)
@@ -854,6 +1039,10 @@ def asnobj_compile(Obj):
     if Obj._param:
         GLOBAL.COMP['NS']['par'] = Obj._param
         GLOBAL.COMP['NS']['setpar'] = []
+        # X.683 8.10: the right side cannot consist solely of a dummy reference
+        if Obj._mode == MODE_TYPE and Obj._text_def.strip() in Obj._param:
+            raise(ASN1ProcTextErr('{0}: definition consisting solely of a dummy reference'\
+                  .format(Obj.fullname())))
     #
     # 2) parse the rest of the definition of the object
     _path_stack([])
@@ -886,6 +1075,16 @@ def asnobj_compile(Obj):
     elif Obj._mode == MODE_SET:
         # extract values from curlybrackets
         rest, text_set = extract_curlybrack(Obj._text_def)
+        if text_set is None:
+            # X.680 16.7 and X.681 12.3: a set is defined within curly brackets
+            # WNG: a set defined as a single (e.g. parameterized) set reference
+            # without curly brackets is however accepted
+            rest, text_set = '', Obj._text_def
+            if not SYNT_RE_SETREF.match(text_set):
+                raise(ASN1ProcTextErr('{0}: invalid set definition, {1}'\
+                      .format(Obj.fullname(), text_set)))
+            logger.warning('{0}.{1}: set definition without curly brackets'\
+                           .format(GLOBAL.COMP['NS']['mod'], Obj.fullname()))
         Obj.parse_set(text_set)
         assert( Obj._val is not None )
     else:
@@ -905,6 +1104,28 @@ def asnobj_compile(Obj):
         ObjNew = Obj.resolve()
     ObjNew._mod = Obj._mod
     return ObjNew
+
+
+def verify_imports(mod_names):
+    # X.680 13.13 and 13.16: a symbol can only be imported from a module that
+    # exports it (no EXPORTS clause meaning all symbols are exported)
+    for mod_name in mod_names:
+        for imp in GLOBAL.MOD[mod_name]['_imports_']:
+            if imp['name'] not in GLOBAL.MOD:
+                continue
+            exp = GLOBAL.MOD[imp['name']]['_exp_']
+            if exp is None:
+                continue
+            exp = [e.replace('{}', '').strip() for e in exp]
+            if 'ALL' in exp:
+                continue
+            for obj_name in imp['obj']:
+                if obj_name.replace('{}', '').strip() not in exp:
+                    # WNG: some bundled specs (e.g. 3GPP CAP) import symbols
+                    # which are not exported, hence this is only a warning
+                    logger.warning('[proc] module {0}: {1} imported from '\
+                                   'module {2}, which does not export it'.format(
+                                   mod_name, obj_name, imp['name']))
 
 
 def init_ns_mod(mod_name):
@@ -1045,7 +1266,7 @@ def verify_modules(**kwargs):
                 # 1) verify constraints' type against object's type
                 for const in O._const:
                     if const['type'] == CONST_TABLE:
-                        if not isinstance(O._typeref, ASN1RefClassField) and \
+                        if not isinstance(O._typeref, (ASN1RefClassField, ASN1RefInstOf)) and \
                         O.get_typeref().get_classref() is None:
                             # verify O is actually a ref to a Class field
                             raise(ASN1ObjErr('{0}.{1}: internal object {2}, '\
@@ -1128,6 +1349,30 @@ def verify_modules(**kwargs):
                                 warn('{0}.{1}: internal object {2}, value outside of the constraint'\
                                 .format(mod, name, Objs.index(O)), raising)
                 #
+                # 3bis) DEFAULT values and values of fixed-type value fields of
+                # CLASS values must satisfy the constraints of their type
+                # (X.680 25.20, X.681 10.5)
+                if O._mode in (MODE_TYPE, MODE_VALUE) and O._flag and FLAG_DEF in O._flag \
+                and O._flag[FLAG_DEF] is not None:
+                    _verify_value(O._flag[FLAG_DEF], O, consts_glob, mod, name,
+                                  Objs.index(O), raising, 'DEFAULT value')
+                if O.TYPE == TYPE_CLASS and O._mode in (MODE_VALUE, MODE_SET) \
+                and O._val is not None:
+                    if O._mode == MODE_VALUE:
+                        clavals = [O._val]
+                    else:
+                        clavals = O._val['root'] + (O._val['ext'] or [])
+                    clacont = O.get_cont()
+                    for claval in clavals:
+                        if not isinstance(claval, (dict, ASN1Dict)):
+                            continue
+                        for (fname, fval) in claval.items():
+                            if fname in clacont and clacont[fname]._mode == MODE_VALUE:
+                                _verify_value(fval, clacont[fname],
+                                              clacont[fname].get_const(), mod,
+                                              name, Objs.index(O), raising,
+                                              'field %s value' % fname)
+                #
                 # 4) for SEQ / SET, in case it contains an OPEN object with a table constraint
                 # check the unicity of values associated to the key to the table
                 elif O._mode == MODE_TYPE and O.TYPE in (TYPE_SET, TYPE_SEQ) and O._cont:
@@ -1136,6 +1381,33 @@ def verify_modules(**kwargs):
                             for const in comp._const:
                                 if const['type'] == CONST_TABLE:
                                     ret = _verify_seq_const_tab(O, comp._name, const, mod, name, Objs.index(O))
+
+
+def _verify_value(val, O, consts, mod, name, ind, raising, desc):
+    if isinstance(val, ASN1Ref):
+        return
+    if O.TYPE == TYPE_BIT_STR and isinstance(val, (tuple, list)):
+        if O.get_cont():
+            # X.680 22.7, trailing 0 bits can be added or removed
+            sz_val = None
+        else:
+            # (uint, bit length) value
+            sz_val = (0,) * val[1]
+    else:
+        sz_val = val
+    try:
+        ok_sz  = O.TYPE not in TYPE_CONST_SIZE or sz_val is None or \
+                 _verify_const_size(sz_val, consts)
+        ok_val = _verify_const_val(val, consts, mod, name, ind)
+    except Exception:
+        # value type not handled by the set verification
+        return
+    if not ok_sz:
+        warn('{0}.{1}: internal object {2}, {3} outside of the SIZE constraint'\
+             .format(mod, name, ind, desc), raising)
+    if not ok_val:
+        warn('{0}.{1}: internal object {2}, {3} outside of the constraint'\
+             .format(mod, name, ind, desc), raising)
 
 
 def _verify_const_size(val, consts):
@@ -1272,7 +1544,7 @@ def generate_all(dic=ASN_SPECS, destpath=None):
     #
     # create an __init__.py file for python2
     dest = destpath + '__init__.py'
-    fd = open(dest, 'w')
+    fd = open(dest, 'w', encoding='utf-8')
     fd.write('__all__ = [')
     for name in sorted(dic):
         fd.write('\'%s\', ' % name)

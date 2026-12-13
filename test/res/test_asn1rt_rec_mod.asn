@@ -1,0 +1,43 @@
+-- recursive types, for testing pycrate_asn1rt
+
+Test-Asn1rt-Rec DEFINITIONS AUTOMATIC TAGS ::=
+BEGIN
+
+  -- recursion through a SEQUENCE OF within a CHOICE
+  Tree ::= CHOICE {
+    leaf INTEGER (0..255),
+    node SEQUENCE (SIZE (1..8)) OF Tree
+    }
+
+  -- recursion through an optional SEQUENCE component
+  List ::= SEQUENCE {
+    val  INTEGER (0..255),
+    next List OPTIONAL
+    }
+
+  -- recursion with a DEFAULT component
+  DList ::= SEQUENCE {
+    next DList OPTIONAL,
+    d    INTEGER (0..255) DEFAULT 5
+    }
+
+  -- recursion followed by an open type, constrained by a table with the value
+  -- of a component preceding the recursion
+  REC-ATTR ::= CLASS {
+    &id   INTEGER UNIQUE,
+    &Type
+    }
+  WITH SYNTAX { ID &id TYPE &Type }
+
+  RecAttrs REC-ATTR ::= {
+    { ID 1 TYPE INTEGER (0..255) } |
+    { ID 2 TYPE BOOLEAN }
+    }
+
+  TList ::= SEQUENCE {
+    id   REC-ATTR.&id ({RecAttrs}),
+    next TList OPTIONAL,
+    val  REC-ATTR.&Type ({RecAttrs}{@id})
+    }
+
+END

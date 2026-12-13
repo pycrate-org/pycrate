@@ -28,6 +28,7 @@
 #*/
 
 from functools import reduce
+from fractions import Fraction
 
 from .utils  import *
 from .err    import *
@@ -52,7 +53,8 @@ class ASN1Range(object):
     When type is TYPE_INT or TYPE_STR_*, lb_incl and ub_incl shall always be True
     """
     
-    _TYPE_STR = (TYPE_STR_IA5, TYPE_STR_PRINT, TYPE_STR_VIS)
+    _TYPE_STR = (TYPE_STR_IA5, TYPE_STR_PRINT, TYPE_STR_VIS, TYPE_STR_NUM,
+                 TYPE_STR_ISO646, TYPE_STR_BMP, TYPE_STR_UNIV)
     _TYPE     = (TYPE_INT, TYPE_REAL) + _TYPE_STR
     
     # methods for emulating a dictionnary
@@ -353,14 +355,12 @@ PLUS_INF  = ( 1, None, None)
 NAN       = ( 0, None, None)
 
 def real_to_float(realtuple):
-    # TODO: Python float default precision is quite bad
-    # it would be nice to use the Decimal module to set the floating point 
-    # precision as required
-    # or even better, to use a module dedicated to arbitrary precision floating
-    # point operation
-    # TODO: moreover, for very large exponent, it will raises an OverflowError
-    # as the integral exponentiation will fail
-    return float(realtuple[0]*(realtuple[1]**realtuple[2]))
+    # returns an exact rational number for a finite REAL value, to be used for
+    # comparisons (X.680 51.4.2), as Python float lacks precision and range
+    if realtuple[1] is None:
+        # minus zero
+        return Fraction(0)
+    return Fraction(realtuple[0]) * Fraction(realtuple[1])**realtuple[2]
 
 def real_lowest(rt1, rt2):
     if rt1 == MINUS_INF or rt2 == MINUS_INF:
@@ -464,20 +464,26 @@ class ASN1RangeReal(ASN1Range):
     def __contains__(self, item):
         if not isinstance(item, tuple) or len(item) != 3:
             return False
-        elif not all([isinstance(i, integer_types) for i in item]) or \
-        item not in (MINUS_INF, PLUS_INF):
+        elif item in (MINUS_INF, PLUS_INF):
+            if item == MINUS_INF:
+                return self.lb == MINUS_INF and self.lb_incl
+            else:
+                return self.ub == PLUS_INF and self.ub_incl
+        elif item != (0, None, -1) and \
+        not all([isinstance(i, integer_types) for i in item]):
+            # NOT-A-NUMBER or invalid value
             return False
         #
-        if item == MINUS_INF and self.lb == MINUS_INF:
-            return self.lb_incl
-        elif item == PLUS_INF and self.ub == PLUS_INF:
-            return self.ub_incl
-        elif real_lowest(self.lb, item) == item:
-            return False
-        elif real_highest(self.ub, item) == item:
-            return False
-        else:
-            return True
+        val = real_to_float(item)
+        if self.lb != MINUS_INF:
+            lb = real_to_float(self.lb)
+            if val < lb or (val == lb and not self.lb_incl):
+                return False
+        if self.ub != PLUS_INF:
+            ub = real_to_float(self.ub)
+            if val > ub or (val == ub and not self.ub_incl):
+                return False
+        return True
     
     def intersect(self, ra):
         """
@@ -638,6 +644,19 @@ def reduce_rangelist(rl=[]):
     """
     reduces a list of ranges by reuniting intersecting ones
     """
+    rl = [r for r in rl if r is not None]
+    if rl and all([isinstance(r, (ASN1RangeInt, ASN1RangeStr)) for r in rl]):
+        # sort ranges by lower bound and merge them in a single pass
+        rl = sorted(rl, key=lambda r: (0, 0) if r.lb is None else (1, r.lb))
+        red = [rl[0]]
+        for r in rl[1:]:
+            u = red[-1].unite(r)
+            if u is not None:
+                red[-1] = u
+            else:
+                red.append(r)
+        return red
+    #
     # reduced list, to be returned
     red = []
     #

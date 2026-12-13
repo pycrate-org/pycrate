@@ -726,6 +726,24 @@ def test_perf_charpy_long():
     A.to_uint()
     A.to_int()
 
+def test_no_invalid_escape():
+    # issue #239: no invalid escape sequence in string literals
+    import os, warnings
+    root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+    for dn in ('pycrate_asn1c', 'pycrate_csn1', 'pycrate_csn1dir', 'pycrate_diameter',
+               'pycrate_mobile', 'tools'):
+        for dp, _, fns in os.walk(os.path.join(root, dn)):
+            for fn in fns:
+                if fn.endswith('.py'):
+                    path = os.path.join(dp, fn)
+                    with open(path, encoding='utf-8', errors='replace') as fd:
+                        src = fd.read()
+                    with warnings.catch_warnings():
+                        warnings.simplefilter('error', SyntaxWarning)
+                        warnings.simplefilter('error', DeprecationWarning)
+                        compile(src, path, 'exec')
+
+
 def test_perf_core():
     
     print('[+] bytes - uint conversion')

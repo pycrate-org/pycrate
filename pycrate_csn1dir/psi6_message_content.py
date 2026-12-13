@@ -57,6 +57,8 @@ psi6_message_content = CSN1List(name='psi6_message_content', list=[
   CSN1Bit(name='psi6_count', bit=3),
   CSN1List(trunc=True, list=[
     CSN1Ref(name='nongsm_message', obj=non_gsm_message_struct, num=-1),
-    CSN1Ref(obj=spare_bit, num=300000),
+    CSN1List(list=[
+      CSN1Ref(obj=spare_bit, num=3),
+      CSN1Val(name='', val='00000')]),
     CSN1Ref(obj=padding_bits)])])
 

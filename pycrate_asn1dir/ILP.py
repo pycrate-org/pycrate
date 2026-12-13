@@ -357,7 +357,7 @@ class ILP_Components:
     NodeAddress = CHOICE(name='NodeAddress', mode=MODE_TYPE)
     _NodeAddress_iPAddress = CHOICE(name='iPAddress', mode=MODE_TYPE, tag=(0, TAG_CONTEXT_SPEC, TAG_EXPLICIT), typeref=ASN1RefType(('ILP-Components', 'IPAddress')))
     _NodeAddress_fqdn = STR_VIS(name='fqdn', mode=MODE_TYPE, tag=(1, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefType(('ILP-Components', 'FQDN')))
-    _NodeAddress_fqdn._const_alpha = ASN1Set(rv=['.', '-'], rr=[ASN1RangeStr(lb='a', ub='z'), ASN1RangeStr(lb='A', ub='Z'), ASN1RangeStr(lb='0', ub='9')], ev=None, er=[])
+    _NodeAddress_fqdn._const_alpha = ASN1Set(rv=['.', '-'], rr=[ASN1RangeStr(lb='0', ub='9'), ASN1RangeStr(lb='A', ub='Z'), ASN1RangeStr(lb='a', ub='z')], ev=None, er=[])
     NodeAddress._cont = ASN1Dict([
         ('iPAddress', _NodeAddress_iPAddress),
         ('fqdn', _NodeAddress_fqdn),
@@ -367,7 +367,7 @@ class ILP_Components:
     #-----< FQDN >-----#
     FQDN = STR_VIS(name='FQDN', mode=MODE_TYPE)
     FQDN._const_sz = ASN1Set(rv=[], rr=[ASN1RangeInt(lb=1, ub=255)], ev=None, er=[])
-    FQDN._const_alpha = ASN1Set(rv=['.', '-'], rr=[ASN1RangeStr(lb='a', ub='z'), ASN1RangeStr(lb='A', ub='Z'), ASN1RangeStr(lb='0', ub='9')], ev=None, er=[])
+    FQDN._const_alpha = ASN1Set(rv=['.', '-'], rr=[ASN1RangeStr(lb='0', ub='9'), ASN1RangeStr(lb='A', ub='Z'), ASN1RangeStr(lb='a', ub='z')], ev=None, er=[])
     
     #-----< LocationId >-----#
     LocationId = SEQ(name='LocationId', mode=MODE_TYPE)
@@ -1623,7 +1623,7 @@ class ILP_Components:
     _SPCTID_rAND = BIT_STR(name='rAND', mode=MODE_TYPE, tag=(0, TAG_CONTEXT_SPEC, TAG_IMPLICIT))
     _SPCTID_rAND._const_sz = ASN1Set(rv=[128], rr=[], ev=None, er=[])
     _SPCTID_slpFQDN = STR_VIS(name='slpFQDN', mode=MODE_TYPE, tag=(1, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefType(('ILP-Components', 'FQDN')))
-    _SPCTID_slpFQDN._const_alpha = ASN1Set(rv=['.', '-'], rr=[ASN1RangeStr(lb='a', ub='z'), ASN1RangeStr(lb='A', ub='Z'), ASN1RangeStr(lb='0', ub='9')], ev=None, er=[])
+    _SPCTID_slpFQDN._const_alpha = ASN1Set(rv=['.', '-'], rr=[ASN1RangeStr(lb='0', ub='9'), ASN1RangeStr(lb='A', ub='Z'), ASN1RangeStr(lb='a', ub='z')], ev=None, er=[])
     SPCTID._cont = ASN1Dict([
         ('rAND', _SPCTID_rAND),
         ('slpFQDN', _SPCTID_slpFQDN),

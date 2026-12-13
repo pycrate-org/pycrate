@@ -42,71 +42,74 @@ from pycrate_csn1dir.global_tfi_ie import global_tfi_ie
 from pycrate_csn1.csnobj import *
 
 container_repetition_struct = CSN1List(name='container_repetition_struct', trunc=True, list=[
-  CSN1Bit(name='pd', bit=3),
-  CSN1Alt(num=-1, alt={
-    '00001': ('cd_length', [
-    CSN1Bit(name='container_data', bit=8, num=([0], lambda x: x))]),
-    '00010': ('cd_length', [
-    CSN1Bit(name='container_data', bit=8, num=([0], lambda x: x))]),
-    '00011': ('cd_length', [
-    CSN1Bit(name='container_data', bit=8, num=([0], lambda x: x))]),
-    '00100': ('cd_length', [
-    CSN1Bit(name='container_data', bit=8, num=([0], lambda x: x))]),
-    '00101': ('cd_length', [
-    CSN1Bit(name='container_data', bit=8, num=([0], lambda x: x))]),
-    '00110': ('cd_length', [
-    CSN1Bit(name='container_data', bit=8, num=([0], lambda x: x))]),
-    '00111': ('cd_length', [
-    CSN1Bit(name='container_data', bit=8, num=([0], lambda x: x))]),
-    '01000': ('cd_length', [
-    CSN1Bit(name='container_data', bit=8, num=([0], lambda x: x))]),
-    '01001': ('cd_length', [
-    CSN1Bit(name='container_data', bit=8, num=([0], lambda x: x))]),
-    '01010': ('cd_length', [
-    CSN1Bit(name='container_data', bit=8, num=([0], lambda x: x))]),
-    '01011': ('cd_length', [
-    CSN1Bit(name='container_data', bit=8, num=([0], lambda x: x))]),
-    '01100': ('cd_length', [
-    CSN1Bit(name='container_data', bit=8, num=([0], lambda x: x))]),
-    '01101': ('cd_length', [
-    CSN1Bit(name='container_data', bit=8, num=([0], lambda x: x))]),
-    '01110': ('cd_length', [
-    CSN1Bit(name='container_data', bit=8, num=([0], lambda x: x))]),
-    '01111': ('cd_length', [
-    CSN1Bit(name='container_data', bit=8, num=([0], lambda x: x))]),
-    '10000': ('cd_length', [
-    CSN1Bit(name='container_data', bit=8, num=([0], lambda x: x))]),
-    '10001': ('cd_length', [
-    CSN1Bit(name='container_data', bit=8, num=([0], lambda x: x))]),
-    '10010': ('cd_length', [
-    CSN1Bit(name='container_data', bit=8, num=([0], lambda x: x))]),
-    '10011': ('cd_length', [
-    CSN1Bit(name='container_data', bit=8, num=([0], lambda x: x))]),
-    '10100': ('cd_length', [
-    CSN1Bit(name='container_data', bit=8, num=([0], lambda x: x))]),
-    '10101': ('cd_length', [
-    CSN1Bit(name='container_data', bit=8, num=([0], lambda x: x))]),
-    '10110': ('cd_length', [
-    CSN1Bit(name='container_data', bit=8, num=([0], lambda x: x))]),
-    '10111': ('cd_length', [
-    CSN1Bit(name='container_data', bit=8, num=([0], lambda x: x))]),
-    '11000': ('cd_length', [
-    CSN1Bit(name='container_data', bit=8, num=([0], lambda x: x))]),
-    '11001': ('cd_length', [
-    CSN1Bit(name='container_data', bit=8, num=([0], lambda x: x))]),
-    '11010': ('cd_length', [
-    CSN1Bit(name='container_data', bit=8, num=([0], lambda x: x))]),
-    '11011': ('cd_length', [
-    CSN1Bit(name='container_data', bit=8, num=([0], lambda x: x))]),
-    '11100': ('cd_length', [
-    CSN1Bit(name='container_data', bit=8, num=([0], lambda x: x))]),
-    '11101': ('cd_length', [
-    CSN1Bit(name='container_data', bit=8, num=([0], lambda x: x))]),
-    '11110': ('cd_length', [
-    CSN1Bit(name='container_data', bit=8, num=([0], lambda x: x))]),
-    '11111': ('cd_length', [
-    CSN1Bit(name='container_data', bit=8, num=-1)])}),
-  CSN1Val(name='cd_length', val='00000')])
+  CSN1List(num=-1, list=[
+    CSN1Bit(name='pd', bit=3),
+    CSN1Alt(alt={
+      '00001': ('cd_length', [
+      CSN1Bit(name='container_data', bit=8, num=([0], lambda x: x))]),
+      '00010': ('cd_length', [
+      CSN1Bit(name='container_data', bit=8, num=([0], lambda x: x))]),
+      '00011': ('cd_length', [
+      CSN1Bit(name='container_data', bit=8, num=([0], lambda x: x))]),
+      '00100': ('cd_length', [
+      CSN1Bit(name='container_data', bit=8, num=([0], lambda x: x))]),
+      '00101': ('cd_length', [
+      CSN1Bit(name='container_data', bit=8, num=([0], lambda x: x))]),
+      '00110': ('cd_length', [
+      CSN1Bit(name='container_data', bit=8, num=([0], lambda x: x))]),
+      '00111': ('cd_length', [
+      CSN1Bit(name='container_data', bit=8, num=([0], lambda x: x))]),
+      '01000': ('cd_length', [
+      CSN1Bit(name='container_data', bit=8, num=([0], lambda x: x))]),
+      '01001': ('cd_length', [
+      CSN1Bit(name='container_data', bit=8, num=([0], lambda x: x))]),
+      '01010': ('cd_length', [
+      CSN1Bit(name='container_data', bit=8, num=([0], lambda x: x))]),
+      '01011': ('cd_length', [
+      CSN1Bit(name='container_data', bit=8, num=([0], lambda x: x))]),
+      '01100': ('cd_length', [
+      CSN1Bit(name='container_data', bit=8, num=([0], lambda x: x))]),
+      '01101': ('cd_length', [
+      CSN1Bit(name='container_data', bit=8, num=([0], lambda x: x))]),
+      '01110': ('cd_length', [
+      CSN1Bit(name='container_data', bit=8, num=([0], lambda x: x))]),
+      '01111': ('cd_length', [
+      CSN1Bit(name='container_data', bit=8, num=([0], lambda x: x))]),
+      '10000': ('cd_length', [
+      CSN1Bit(name='container_data', bit=8, num=([0], lambda x: x))]),
+      '10001': ('cd_length', [
+      CSN1Bit(name='container_data', bit=8, num=([0], lambda x: x))]),
+      '10010': ('cd_length', [
+      CSN1Bit(name='container_data', bit=8, num=([0], lambda x: x))]),
+      '10011': ('cd_length', [
+      CSN1Bit(name='container_data', bit=8, num=([0], lambda x: x))]),
+      '10100': ('cd_length', [
+      CSN1Bit(name='container_data', bit=8, num=([0], lambda x: x))]),
+      '10101': ('cd_length', [
+      CSN1Bit(name='container_data', bit=8, num=([0], lambda x: x))]),
+      '10110': ('cd_length', [
+      CSN1Bit(name='container_data', bit=8, num=([0], lambda x: x))]),
+      '10111': ('cd_length', [
+      CSN1Bit(name='container_data', bit=8, num=([0], lambda x: x))]),
+      '11000': ('cd_length', [
+      CSN1Bit(name='container_data', bit=8, num=([0], lambda x: x))]),
+      '11001': ('cd_length', [
+      CSN1Bit(name='container_data', bit=8, num=([0], lambda x: x))]),
+      '11010': ('cd_length', [
+      CSN1Bit(name='container_data', bit=8, num=([0], lambda x: x))]),
+      '11011': ('cd_length', [
+      CSN1Bit(name='container_data', bit=8, num=([0], lambda x: x))]),
+      '11100': ('cd_length', [
+      CSN1Bit(name='container_data', bit=8, num=([0], lambda x: x))]),
+      '11101': ('cd_length', [
+      CSN1Bit(name='container_data', bit=8, num=([0], lambda x: x))]),
+      '11110': ('cd_length', [
+      CSN1Bit(name='container_data', bit=8, num=([0], lambda x: x))]),
+      '11111': ('cd_length', [
+      CSN1Bit(name='container_data', bit=8, num=-1)])})]),
+  CSN1List(list=[
+    CSN1Bit(name='spare', bit=3),
+    CSN1Val(name='cd_length', val='00000')])])
 
 packet_neighbour_cell_data_message_content = CSN1List(name='packet_neighbour_cell_data_message_content', list=[
   CSN1Bit(name='page_mode', bit=2),

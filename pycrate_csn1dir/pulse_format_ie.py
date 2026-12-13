@@ -45,7 +45,10 @@ pulse_format_coding_2_struct = CSN1Alt(name='pulse_format_coding_2_struct', alt=
   CSN1Bit(name='pulse_format_bitmap_length', bit=7),
   CSN1Bit(name='pulse_format_bitmap', bit=([1], lambda x: x + 1))]),
   '1': ('', [
-  CSN1Val(name='non_hopping_carrier_pulse_format', val='00')])})
+  CSN1Alt(name='non_hopping_carrier_pulse_format', alt={
+    '00': ('', []),
+    '01': ('', []),
+    '1': ('', [])})])})
 
 dlmc_indirect_encoding_struct = CSN1List(name='dlmc_indirect_encoding_struct', list=[
   CSN1Bit(name='ma_number', bit=4),

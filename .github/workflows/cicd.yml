@@ -1,7 +1,12 @@
 name: "CI/CD"
 on:
-  - push
-  - pull_request
+  push:
+  pull_request:
+  workflow_dispatch:
+    inputs:
+      base:
+        description: 'branch or commit of the pycrate repository to compare the performance with'
+        default: 'master'
 env:
   DEFAULT_PYTHON: 3.13
 jobs:
@@ -23,9 +28,9 @@ jobs:
     runs-on: ${{ matrix.os }}
     steps:
       - name: checkout
-        uses: actions/checkout@v3
+        uses: actions/checkout@v7
       - name: setup python ${{ matrix.python-version }}
-        uses: actions/setup-python@v4
+        uses: actions/setup-python@v7
         with:
           python-version: ${{ matrix.python-version }}
       - name: update build tools
@@ -36,6 +41,23 @@ jobs:
         run: tox
         env:
           TOX_OS: ${{ matrix.os }}
+  asn1-erlang-crosscheck:
+    runs-on: ubuntu-latest
+    steps:
+      - name: checkout
+        uses: actions/checkout@v7
+      - name: setup python ${{ env.DEFAULT_PYTHON }}
+        uses: actions/setup-python@v7
+        with:
+          python-version: ${{ env.DEFAULT_PYTHON }}
+      - name: setup Erlang/OTP
+        uses: erlef/setup-beam@v1
+        with:
+          otp-version: '29'
+      - name: cross-check the ASN.1 runtime against Erlang/OTP asn1
+        run: python tools/asn1_erlang_crosscheck.py -n 20 -s 0
+      - name: check the known Erlang/OTP deviations
+        run: python tools/asn1_erlang_crosscheck.py --self-test
   build:
     runs-on: ubuntu-latest
     strategy:
@@ -45,9 +67,9 @@ jobs:
           - wheel
     steps:
       - name: checkout
-        uses: actions/checkout@v3
+        uses: actions/checkout@v7
       - name: setup python ${{ env.DEFAULT_PYTHON }}
-        uses: actions/setup-python@v4
+        uses: actions/setup-python@v7
         with:
           python-version: ${{ env.DEFAULT_PYTHON }}
       - name: install build tool
@@ -57,26 +79,139 @@ jobs:
         env:
           DIST: ${{ matrix.distribution }}
       - name: upload ${{ matrix.distribution }} artifact
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: ${{ matrix.distribution }}
           path: dist/
+  perf:
+    # compare the speed of the ASN.1 runtime encoders and decoders with a base,
+    # using test/bench_asn1rt.py: the target branch of a pull request, else the
+    # master branch of pycrate (or the branch or commit given to a manual run)
+    # a push to the master branch of pycrate would be compared with itself
+    if: ${{ github.event_name != 'push' || github.repository != 'pycrate-org/pycrate' || github.ref != 'refs/heads/master' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    env:
+      # base of the runs which are not pull requests
+      UPSTREAM: 'https://github.com/pycrate-org/pycrate.git'
+      # the benchmarks run only when these differ from the base
+      PERF_PATHS: 'pycrate_asn1rt pycrate_core test/bench_asn1rt.py'
+      # rounds of base and head runs, in alternate order so that neither side
+      # always runs after the other (an even number keeps it balanced); the
+      # fastest of each case is kept
+      ROUNDS: 2
+      # measurements per case and duration of each, in seconds, long enough for
+      # the shared runners, the job taking about 15 to 20 minutes
+      REPEAT: 5
+      TIME: '0.02'
+      # the job fails when the geometric mean of the speedups of the head against
+      # the base (base time / head time) is below these, overall or for a single
+      # codec: 0.91x is about 10% slower, 0.87x about 15% slower
+      MIN_OVERALL: '0.91'
+      MIN_CODEC: '0.87'
+    steps:
+      # on a pull request, HEAD is the merge of the pull request into its
+      # target branch, so that only the changes of the pull request are compared
+      - name: checkout
+        uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+      - name: checkout the base
+        env:
+          BASE_REF: ${{ github.base_ref }}
+          INPUT_BASE: ${{ inputs.base }}
+        run: |
+          if [ -n "$BASE_REF" ]; then
+            # pull request: its target branch
+            REPO=origin BASE="$BASE_REF"
+          else
+            # push or manual run: the pycrate repository
+            REPO="$UPSTREAM" BASE="${INPUT_BASE:-master}"
+          fi
+          git fetch --no-tags "$REPO" "$BASE"
+          git worktree add --detach "$RUNNER_TEMP/base" FETCH_HEAD
+          echo "head: $(git log -1 --format='%h %s' HEAD)"
+          echo "base: $(git -C "$RUNNER_TEMP/base" log -1 --format='%h %s' HEAD) ($REPO $BASE)"
+      - name: check for changes of the ASN.1 runtime
+        id: changes
+        env:
+          EVENT: ${{ github.event_name }}
+        run: |
+          BASE_SHA=$(git -C "$RUNNER_TEMP/base" rev-parse HEAD)
+          if [ "$EVENT" != workflow_dispatch ] && git diff --quiet "$BASE_SHA" HEAD -- $PERF_PATHS; then
+            echo "::notice::no change of $PERF_PATHS from the base, benchmarks skipped"
+            echo "run=false" >> "$GITHUB_OUTPUT"
+          else
+            git diff --stat "$BASE_SHA" HEAD -- $PERF_PATHS | tail -1
+            echo "run=true" >> "$GITHUB_OUTPUT"
+          fi
+      - name: setup python ${{ env.DEFAULT_PYTHON }}
+        if: ${{ steps.changes.outputs.run == 'true' }}
+        uses: actions/setup-python@v7
+        with:
+          python-version: ${{ env.DEFAULT_PYTHON }}
+      - name: run the benchmarks
+        if: ${{ steps.changes.outputs.run == 'true' }}
+        run: |
+          mkdir -p bench
+          for i in $(seq "$ROUNDS"); do
+            # base first in odd rounds, head first in even ones
+            if [ $((i % 2)) -eq 1 ]; then ORDER='base head'; else ORDER='head base'; fi
+            for side in $ORDER; do
+              if [ "$side" = base ]; then ROOT="$RUNNER_TEMP/base"; else ROOT=.; fi
+              echo "round $i: $side"
+              python test/bench_asn1rt.py --root "$ROOT" --time "$TIME" --repeat "$REPEAT" \
+                -o "bench/$side-$i.json" > "bench/$side-$i.log"
+            done
+          done
+      - name: compare
+        if: ${{ steps.changes.outputs.run == 'true' }}
+        run: |
+          python test/bench_asn1rt.py -q --threshold 0.10 \
+            --compare $(ls bench/base-*.json | paste -sd,) $(ls bench/head-*.json | paste -sd,) \
+            --min-overall "$MIN_OVERALL" --min-codec "$MIN_CODEC" | tee bench/compare.txt
+      - name: summary
+        if: ${{ always() && steps.changes.outputs.run == 'true' }}
+        run: |
+          [ -f bench/compare.txt ] || exit 0
+          {
+            echo '### ASN.1 runtime speedup of the head against the base (above 1.00x is faster)'
+            echo '```'
+            sed -n '/^# geometric mean/,$p' bench/compare.txt
+            echo '```'
+            echo '<details><summary>all cases</summary>'
+            echo
+            echo '```'
+            sed '/^# geometric mean/,$d' bench/compare.txt
+            echo '```'
+            echo '</details>'
+          } >> "$GITHUB_STEP_SUMMARY"
+      - name: upload results
+        if: ${{ always() && steps.changes.outputs.run == 'true' }}
+        uses: actions/upload-artifact@v7
+        with:
+          name: bench-asn1rt
+          path: bench/
   publish:
     runs-on: ubuntu-latest
-    if: ${{ github.event_name == 'push' }}
+    # only from the master branch and the tags of pycrate, not from forks or
+    # other branches
+    if: ${{ github.event_name == 'push' && github.repository == 'pycrate-org/pycrate' && (github.ref == 'refs/heads/master' || startsWith(github.ref, 'refs/tags/')) }}
     needs:
       - test
       - build
     steps:
       - name: setup python ${{ env.DEFAULT_PYTHON }}
-        uses: actions/setup-python@v4
+        uses: actions/setup-python@v7
+        with:
+          python-version: ${{ env.DEFAULT_PYTHON }}
       - name: download sdist artifact
-        uses: actions/download-artifact@v4
+        uses: actions/download-artifact@v8
         with:
           name: sdist
           path: dist/
       - name: download wheel artifact
-        uses: actions/download-artifact@v4
+        uses: actions/download-artifact@v8
         with:
           name: wheel
           path: dist/

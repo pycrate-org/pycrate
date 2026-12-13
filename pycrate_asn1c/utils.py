@@ -310,6 +310,8 @@ SYNT_RE_TYPE = re.compile(
     r'(?:^|\s{1})(%s)(?:$|[^0-9^a-z^A-Z^\-]{1,})' % _RE_NATIVE_TYPES)
 SYNT_RE_TYPEREF = re.compile(
     r'(?:^|\s{1})(%s)' % _RE_TYPEREF)
+SYNT_RE_SETREF = re.compile(
+    r'(?:%s\s*\.\s*)?%s\s*(?:\{.*\})?$' % (_RE_TYPEREF, _RE_TYPEREF), re.DOTALL)
 SYNT_RE_CLASSREF = re.compile(
     r'(?:^|\s{1})(%s)' % _RE_CLASSREF)
 SYNT_RE_CLASSFIELDIDENT = re.compile(
@@ -317,7 +319,7 @@ SYNT_RE_CLASSFIELDIDENT = re.compile(
 SYNT_RE_CLASSFIELDREF = re.compile(
     r'(?:^|\s{1})((%s)\s{0,1}\.\&([a-zA-Z0-9\-]{1,}))' % _RE_CLASSREF)
 SYNT_RE_CLASSFIELDREFINT = re.compile(
-    r'(?:^|\s{1})\&(%s)' % _RE_TYPEREF)
+    r'(?:^|\s{1})\&(%s|%s(?=\s{0,1}\.\&))' % (_RE_TYPEREF, _RE_IDENT))
 SYNT_RE_CLASSVALREF = re.compile(
     r'(?:^|\s{1})((%s)\s{0,1}\.\&([a-zA-Z0-9\-]{1,}))' % _RE_IDENT)
 SYNT_RE_CLASSINSTFIELDREF = re.compile(
@@ -506,6 +508,61 @@ def scan_for_comments_cstyle(text=''):
     return ret
 
 
+_RE_COMMENT_BANNER = re.compile(r'-{3,}(?:[^-]|-(?!-))*[^-\s](?:[^-]|-(?!-))*-{2,}\s*$')
+
+def scan_for_comments_all(text=''):
+    """
+    returns a list of 2-tuple (start offset, end offset) for each ASN.1 comment
+    found in text, either "--" (X.680 12.6.3) or C-style (X.680 12.6.4, nested)
+    and not within a cstring
+    """
+    ret = []
+    cur, ln = 0, len(text)
+    while cur < ln:
+        c = text[cur]
+        if c == '"':
+            # skip the cstring
+            end = text.find('"', cur+1)
+            while end >= 0 and text[end+1:end+2] == '"':
+                end = text.find('"', end+2)
+            cur = ln if end < 0 else end + 1
+        elif text[cur:cur+2] == '--':
+            start = cur
+            eol = text.find('\n', cur)
+            if eol < 0:
+                eol = ln
+            if not text[cur:eol].strip().strip('-'):
+                # line full of ----------------
+                cur = eol
+            elif _RE_COMMENT_BANNER.match(text[cur:eol]):
+                # banner line, e.g. ---- section ----
+                # WNG: as per X.680 12.6.3, this is an empty comment, followed
+                # by lexical items and another empty comment ; such lines are
+                # however common in hand-written modules, and are handled as
+                # a single comment when hyphens are closing the line
+                cur = eol
+            else:
+                end = text.find('--', cur+2, eol)
+                cur = eol if end < 0 else end + 2
+            ret.append((start, cur))
+        elif text[cur:cur+2] == '/*':
+            start, depth = cur, 1
+            cur += 2
+            while depth and cur < ln:
+                if text[cur:cur+2] == '/*':
+                    depth += 1
+                    cur += 2
+                elif text[cur:cur+2] == '*/':
+                    depth -= 1
+                    cur += 2
+                else:
+                    cur += 1
+            ret.append((start, cur))
+        else:
+            cur += 1
+    return ret
+
+
 def clean_text(text=''):
     """
     processes text to: 
@@ -516,20 +573,8 @@ def clean_text(text=''):
     # WARNING: this routine for text cleanup, as it is applied early in the text
     # processing, may mess up ASN.1 string values
     #
-    # remove comments
-    comments = scan_for_comments(text)
-    if comments:
-        # get the complementary text to comments, to get the text containing
-        # the actual definitions
-        start, defins = 0, []
-        for (so, eo) in comments:
-            defins.append( text[start:so] )
-            start = eo
-        defins.append( text[start:len(text)] )
-        text = ''.join(defins)
-    #
-    # remove C-style comments
-    comments = scan_for_comments_cstyle(text)
+    # remove comments (both -- and C-style, in a single pass)
+    comments = scan_for_comments_all(text)
     if comments:
         start, defins = 0, []
         for (so, eo) in comments:
@@ -542,10 +587,12 @@ def clean_text(text=''):
     text = text.replace('\t', ' ')
     # remove duplicated CR
     text = re.sub('\n{2,}', '\n', text)
-    # remove duplicated spaces
-    text = re.sub(' {2,}', ' ', text)
+    # remove duplicated spaces, except within cstrings
+    parts = re.split(r'("(?:[^"]|"")*")', text)
+    for i in range(0, len(parts), 2):
+        parts[i] = re.sub(' {2,}', ' ', parts[i])
     #
-    return text
+    return ''.join(parts)
 
 
 def search_top_lvl_sep(text='', sep=','):
@@ -557,7 +604,13 @@ def search_top_lvl_sep(text='', sep=','):
     count = {'(': 0, ')': 0, '{': 0, '}': 0, '[': 0, ']': 0}
     _is_top_level = lambda c: c['('] == c[')'] and c['{'] == c['}'] and c['['] == c[']']
     #
+    in_str = False
     for cur in range(len(text)):
+        if text[cur] == '"':
+            # skip the content of cstrings
+            in_str = not in_str
+        elif in_str:
+            continue
         if text[cur] in count:
             count[text[cur]] += 1
         if text[cur] == sep and _is_top_level(count):
@@ -577,8 +630,14 @@ def search_top_lvl_off(text=''):
     _is_top_level = lambda c: c['('] == c[')'] and c['{'] == c['}'] and c['['] == c[']']
     #
     top_level = True
+    in_str = False
     for cur in range(len(text)):
         char = text[cur]
+        if char == '"':
+            # skip the content of cstrings
+            in_str = not in_str
+        elif in_str:
+            continue
         if char in count:
             count[char] += 1
         if top_level and not _is_top_level(count):
@@ -606,9 +665,6 @@ def search_between(text='', ins='{', outs='}'):
     returns a list of 2-tuple for each top level part of the text in-between 
     `ins' and `outs' expression
     """
-    # TODO: look for character string, defined between double-quotes ",
-    # and do not evaluate matching character inside them
-    #
     if len(ins) != len(outs):
         raise(ASN1Err('requires identical length for ins and outs'))
     lens = len(ins)
@@ -617,8 +673,15 @@ def search_between(text='', ins='{', outs='}'):
     #
     count = {ins: 0, outs: 0}
     entered = False
+    in_str = False
     #
     for cur in range(len(text)):
+        if text[cur] == '"' and '"' not in (ins, outs):
+            # do not evaluate matching chars within cstrings
+            in_str = not in_str
+            continue
+        elif in_str:
+            continue
         if not entered and text[cur:cur + lens] == ins:
             # passing initial ins char
             entered = True
@@ -718,7 +781,7 @@ def extract_charstr(text=''):
                 # no end-of-charstr found
                 return text, None
             else:
-                return '', re.subn(r'\s{0,}\n\s{0,}', '', text[1:-1])[0]
+                return '', re.subn(r'\s{0,}\n\s{0,}', '', text[1:-1])[0].replace('""', '"')
         
         # 2) finding a double-quote
         if text[cur:1+cur] == '"':
@@ -735,7 +798,7 @@ def extract_charstr(text=''):
                     else:
                         # end of charstr
                         return text[1+cur:].strip(), \
-                               re.subn(r'\s{0,}\n\s{0,}', '', text[1:cur])[0]
+                               re.subn(r'\s{0,}\n\s{0,}', '', text[1:cur])[0].replace('""', '"')
             else:
                 # 2.2) escape cursor not set
                 if text[1+cur:2+cur] == '"':
@@ -744,7 +807,7 @@ def extract_charstr(text=''):
                 else:
                     # end of charstr
                     return text[1+cur:].strip(), \
-                           re.subn(r'\s{0,}\n\s{0,}', '', text[1:cur])[0]
+                           re.subn(r'\s{0,}\n\s{0,}', '', text[1:cur])[0].replace('""', '"')
 
 
 def extract_multi(text=''):
@@ -762,6 +825,52 @@ def extract_multi(text=''):
         return rest, list(map(strip,
                               [text[coma_offsets[i] + 1:coma_offsets[i + 1]] \
                                for i in range(len(coma_offsets) - 1)]))
+
+
+_RE_SET_OPS = re.compile(r'([a-zA-Z0-9\-]*)(UNION|INTERSECTION|EXCEPT)(?![a-zA-Z0-9\-])')
+
+def norm_set_ops(text=''):
+    """
+    replaces the UNION and INTERSECTION keywords with their "|" and "^"
+    symbols (X.680 50.1), and separates the EXCEPT keyword from a preceding
+    number, outside of character strings
+    """
+    def repl(m):
+        if m.group(1) and not m.group(1).isdigit():
+            # part of a longer word
+            return m.group()
+        if m.group(2) == 'UNION':
+            return m.group(1) + '|'
+        elif m.group(2) == 'INTERSECTION':
+            return m.group(1) + '^'
+        elif m.group(1):
+            return m.group(1) + ' EXCEPT'
+        else:
+            return m.group()
+    if 'UNION' not in text and 'INTERSECTION' not in text and 'EXCEPT' not in text:
+        return text
+    # process the text outside of character strings only
+    parts = text.split('"')
+    for i in range(0, len(parts), 2):
+        parts[i] = _RE_SET_OPS.sub(repl, parts[i])
+    return '"'.join(parts)
+
+
+_RE_SET_OP_NEXT = re.compile(r'\^|(?<![a-zA-Z0-9\-])EXCEPT(?![a-zA-Z0-9\-])')
+
+def find_set_op(text=''):
+    """
+    returns the offset of the 1st intersection mark or EXCEPT keyword in text,
+    outside of character strings, or the length of text if there is none
+    """
+    off = 0
+    for i, part in enumerate(text.split('"')):
+        if i % 2 == 0:
+            m = _RE_SET_OP_NEXT.search(part)
+            if m:
+                return off + m.start()
+        off += len(part) + 1
+    return len(text)
 
 
 def extract_set(text=''):
@@ -796,6 +905,10 @@ def extract_set(text=''):
     # between { and } or not
     innerset = 0
     #
+    # state that says if we are inside a parenthesized set of elements,
+    # between ( and ) or not (X.680 50.5)
+    parenth = 0
+    #
     # go char by char
     for char in text:
         value.append(char)
@@ -813,7 +926,11 @@ def extract_set(text=''):
                     if innerset < 0:
                         raise(ASN1Err('extract_set, invalid number of closing curlybrackets'\
                               .format(text)))
-                if innerset == 0:
+                if char == '(':
+                    parenth += 1
+                elif char == ')' and parenth:
+                    parenth -= 1
+                if innerset == 0 and parenth == 0:
                     if char == '|':
                         valgrp.append( ''.join(value[:-1]).strip() )
                         value = []

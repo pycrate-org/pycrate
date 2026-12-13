@@ -85,7 +85,7 @@ class EtsiTs103097ExtensionModule:
     __EtsiOriginatingHeaderInfoExtension_id_tab = CLASS(name='_tab_EXT-TYPE', mode=MODE_SET, typeref=ASN1RefType(('EtsiTs103097ExtensionModule', 'EXT-TYPE')))
     ___EtsiOriginatingHeaderInfoExtension_id_tab_val_ExtContent_0 = SEQ(name='ExtContent', mode=MODE_TYPE, typeref=ASN1RefType(('EtsiTs103097ExtensionModule', 'EtsiTs102941CrlRequest')))
     ___EtsiOriginatingHeaderInfoExtension_id_tab_val_ExtContent_1 = SEQ(name='ExtContent', mode=MODE_TYPE, typeref=ASN1RefType(('EtsiTs103097ExtensionModule', 'EtsiTs102941DeltaCtlRequest')))
-    __EtsiOriginatingHeaderInfoExtension_id_tab._val = ASN1Set(rv=[dict([('ExtContent', ___EtsiOriginatingHeaderInfoExtension_id_tab_val_ExtContent_0), ('extId', 1)]), dict([('ExtContent', ___EtsiOriginatingHeaderInfoExtension_id_tab_val_ExtContent_1), ('extId', 2)])], rr=[], ev=None, er=[])
+    __EtsiOriginatingHeaderInfoExtension_id_tab._val = ASN1Set(rv=[dict([('ExtContent', ___EtsiOriginatingHeaderInfoExtension_id_tab_val_ExtContent_0), ('extId', 1)]), dict([('ExtContent', ___EtsiOriginatingHeaderInfoExtension_id_tab_val_ExtContent_1), ('extId', 2)])], rr=[], ev=[], er=[])
     _EtsiOriginatingHeaderInfoExtension_id._const_tab = __EtsiOriginatingHeaderInfoExtension_id_tab
     _EtsiOriginatingHeaderInfoExtension_id._const_tab_at = None
     _EtsiOriginatingHeaderInfoExtension_id._const_tab_id = 'extId'
@@ -408,7 +408,7 @@ class Ieee1609Dot2:
     _ContributedExtensionBlock_contributorId = INT(name='contributorId', mode=MODE_TYPE, tag=(0, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('Ieee1609Dot2', 'IEEE1609DOT2-HEADERINFO-CONTRIBUTED-EXTENSION'), ['id']))
     __ContributedExtensionBlock_contributorId_tab = CLASS(name='_tab_IEEE1609DOT2-HEADERINFO-CONTRIBUTED-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('Ieee1609Dot2', 'IEEE1609DOT2-HEADERINFO-CONTRIBUTED-EXTENSION')))
     ___ContributedExtensionBlock_contributorId_tab_val_Extn_0 = SEQ(name='Extn', mode=MODE_TYPE, typeref=ASN1RefType(('EtsiTs103097ExtensionModule', 'EtsiOriginatingHeaderInfoExtension')))
-    __ContributedExtensionBlock_contributorId_tab._val = ASN1Set(rv=[dict([('Extn', ___ContributedExtensionBlock_contributorId_tab_val_Extn_0), ('id', 2)])], rr=[], ev=None, er=[])
+    __ContributedExtensionBlock_contributorId_tab._val = ASN1Set(rv=[dict([('Extn', ___ContributedExtensionBlock_contributorId_tab_val_Extn_0), ('id', 2)])], rr=[], ev=[], er=[])
     _ContributedExtensionBlock_contributorId._const_tab = __ContributedExtensionBlock_contributorId_tab
     _ContributedExtensionBlock_contributorId._const_tab_at = None
     _ContributedExtensionBlock_contributorId._const_tab_id = 'id'
@@ -654,6 +654,7 @@ class Ieee1609Dot2:
     #-----< EndEntityType >-----#
     EndEntityType = BIT_STR(name='EndEntityType', mode=MODE_TYPE)
     EndEntityType._cont = ASN1Dict([('app', 0), ('enroll', 1)])
+    EndEntityType._const_val_excl = ASN1Set(rv=[(0, 8)], rr=[], ev=None, er=[])
     EndEntityType._const_sz = ASN1Set(rv=[8], rr=[], ev=None, er=[])
     
     #-----< PsidGroupPermissions >-----#

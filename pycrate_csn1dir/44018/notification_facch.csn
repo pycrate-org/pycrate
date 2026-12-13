@@ -48,7 +48,7 @@
 	};
 
 <NAS Type4 LV> ::= 
- <Length: bit (8)>
+ <Length: bit (8) exclude 00000000>
  <Value: bit (val(Length) * 8)> ;
 
 <Paging Information>	::=

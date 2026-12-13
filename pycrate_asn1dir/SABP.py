@@ -570,19 +570,19 @@ class SABP_IEs:
     __Criticality_Diagnostics_iE_Extensions__item_ = SEQ(name='_item_', mode=MODE_TYPE, typeref=ASN1RefType(('SABP-Containers', 'ProtocolExtensionField')))
     ___Criticality_Diagnostics_iE_Extensions__item__id = INT(name='id', mode=MODE_TYPE, tag=(0, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('SABP-Containers', 'SABP-PROTOCOL-EXTENSION'), ['id']))
     ____Criticality_Diagnostics_iE_Extensions__item__id_tab = CLASS(name='_tab_SABP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('SABP-Containers', 'SABP-PROTOCOL-EXTENSION')))
-    ____Criticality_Diagnostics_iE_Extensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____Criticality_Diagnostics_iE_Extensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___Criticality_Diagnostics_iE_Extensions__item__id._const_tab = ____Criticality_Diagnostics_iE_Extensions__item__id_tab
     ___Criticality_Diagnostics_iE_Extensions__item__id._const_tab_at = None
     ___Criticality_Diagnostics_iE_Extensions__item__id._const_tab_id = 'id'
     ___Criticality_Diagnostics_iE_Extensions__item__criticality = ENUM(name='criticality', mode=MODE_TYPE, tag=(1, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('SABP-Containers', 'SABP-PROTOCOL-EXTENSION'), ['criticality']))
     ____Criticality_Diagnostics_iE_Extensions__item__criticality_tab = CLASS(name='_tab_SABP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('SABP-Containers', 'SABP-PROTOCOL-EXTENSION')))
-    ____Criticality_Diagnostics_iE_Extensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____Criticality_Diagnostics_iE_Extensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___Criticality_Diagnostics_iE_Extensions__item__criticality._const_tab = ____Criticality_Diagnostics_iE_Extensions__item__criticality_tab
     ___Criticality_Diagnostics_iE_Extensions__item__criticality._const_tab_at = ('..', 'id')
     ___Criticality_Diagnostics_iE_Extensions__item__criticality._const_tab_id = 'criticality'
     ___Criticality_Diagnostics_iE_Extensions__item__extensionValue = OPEN(name='extensionValue', mode=MODE_TYPE, tag=(2, TAG_CONTEXT_SPEC, TAG_EXPLICIT), typeref=ASN1RefClassField(('SABP-Containers', 'SABP-PROTOCOL-EXTENSION'), ['Extension']))
     ____Criticality_Diagnostics_iE_Extensions__item__extensionValue_tab = CLASS(name='_tab_SABP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('SABP-Containers', 'SABP-PROTOCOL-EXTENSION')))
-    ____Criticality_Diagnostics_iE_Extensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____Criticality_Diagnostics_iE_Extensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___Criticality_Diagnostics_iE_Extensions__item__extensionValue._const_tab = ____Criticality_Diagnostics_iE_Extensions__item__extensionValue_tab
     ___Criticality_Diagnostics_iE_Extensions__item__extensionValue._const_tab_at = ('..', 'id')
     ___Criticality_Diagnostics_iE_Extensions__item__extensionValue._const_tab_id = 'Extension'
@@ -619,7 +619,7 @@ class SABP_IEs:
     _____CriticalityDiagnostics_IE_List__item__iE_Extensions__item__id_tab = CLASS(name='_tab_SABP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('SABP-Containers', 'SABP-PROTOCOL-EXTENSION')))
     ______CriticalityDiagnostics_IE_List__item__iE_Extensions__item__id_tab_val_Extension_0 = SEQ_OF(name='Extension', mode=MODE_TYPE, typeref=ASN1RefType(('SABP-IEs', 'MessageStructure')))
     ______CriticalityDiagnostics_IE_List__item__iE_Extensions__item__id_tab_val_Extension_1 = ENUM(name='Extension', mode=MODE_TYPE, typeref=ASN1RefType(('SABP-IEs', 'TypeOfError')))
-    _____CriticalityDiagnostics_IE_List__item__iE_Extensions__item__id_tab._val = ASN1Set(rv=[dict([('id', 16), ('criticality', 'ignore'), ('Extension', ______CriticalityDiagnostics_IE_List__item__iE_Extensions__item__id_tab_val_Extension_0), ('presence', 'optional')]), dict([('id', 17), ('criticality', 'ignore'), ('Extension', ______CriticalityDiagnostics_IE_List__item__iE_Extensions__item__id_tab_val_Extension_1), ('presence', 'mandatory')])], rr=[], ev=None, er=[])
+    _____CriticalityDiagnostics_IE_List__item__iE_Extensions__item__id_tab._val = ASN1Set(rv=[dict([('id', 16), ('criticality', 'ignore'), ('Extension', ______CriticalityDiagnostics_IE_List__item__iE_Extensions__item__id_tab_val_Extension_0), ('presence', 'optional')]), dict([('id', 17), ('criticality', 'ignore'), ('Extension', ______CriticalityDiagnostics_IE_List__item__iE_Extensions__item__id_tab_val_Extension_1), ('presence', 'mandatory')])], rr=[], ev=[], er=[])
     ____CriticalityDiagnostics_IE_List__item__iE_Extensions__item__id._const_tab = _____CriticalityDiagnostics_IE_List__item__iE_Extensions__item__id_tab
     ____CriticalityDiagnostics_IE_List__item__iE_Extensions__item__id._const_tab_at = None
     ____CriticalityDiagnostics_IE_List__item__iE_Extensions__item__id._const_tab_id = 'id'
@@ -664,19 +664,19 @@ class SABP_IEs:
     ___MessageStructure__item__iE_Extensions__item_ = SEQ(name='_item_', mode=MODE_TYPE, typeref=ASN1RefType(('SABP-Containers', 'ProtocolExtensionField')))
     ____MessageStructure__item__iE_Extensions__item__id = INT(name='id', mode=MODE_TYPE, tag=(0, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('SABP-Containers', 'SABP-PROTOCOL-EXTENSION'), ['id']))
     _____MessageStructure__item__iE_Extensions__item__id_tab = CLASS(name='_tab_SABP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('SABP-Containers', 'SABP-PROTOCOL-EXTENSION')))
-    _____MessageStructure__item__iE_Extensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    _____MessageStructure__item__iE_Extensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ____MessageStructure__item__iE_Extensions__item__id._const_tab = _____MessageStructure__item__iE_Extensions__item__id_tab
     ____MessageStructure__item__iE_Extensions__item__id._const_tab_at = None
     ____MessageStructure__item__iE_Extensions__item__id._const_tab_id = 'id'
     ____MessageStructure__item__iE_Extensions__item__criticality = ENUM(name='criticality', mode=MODE_TYPE, tag=(1, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('SABP-Containers', 'SABP-PROTOCOL-EXTENSION'), ['criticality']))
     _____MessageStructure__item__iE_Extensions__item__criticality_tab = CLASS(name='_tab_SABP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('SABP-Containers', 'SABP-PROTOCOL-EXTENSION')))
-    _____MessageStructure__item__iE_Extensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    _____MessageStructure__item__iE_Extensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ____MessageStructure__item__iE_Extensions__item__criticality._const_tab = _____MessageStructure__item__iE_Extensions__item__criticality_tab
     ____MessageStructure__item__iE_Extensions__item__criticality._const_tab_at = ('..', 'id')
     ____MessageStructure__item__iE_Extensions__item__criticality._const_tab_id = 'criticality'
     ____MessageStructure__item__iE_Extensions__item__extensionValue = OPEN(name='extensionValue', mode=MODE_TYPE, tag=(2, TAG_CONTEXT_SPEC, TAG_EXPLICIT), typeref=ASN1RefClassField(('SABP-Containers', 'SABP-PROTOCOL-EXTENSION'), ['Extension']))
     _____MessageStructure__item__iE_Extensions__item__extensionValue_tab = CLASS(name='_tab_SABP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('SABP-Containers', 'SABP-PROTOCOL-EXTENSION')))
-    _____MessageStructure__item__iE_Extensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    _____MessageStructure__item__iE_Extensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ____MessageStructure__item__iE_Extensions__item__extensionValue._const_tab = _____MessageStructure__item__iE_Extensions__item__extensionValue_tab
     ____MessageStructure__item__iE_Extensions__item__extensionValue._const_tab_at = ('..', 'id')
     ____MessageStructure__item__iE_Extensions__item__extensionValue._const_tab_id = 'Extension'
@@ -719,19 +719,19 @@ class SABP_IEs:
     __Failure_List_Item_iE_Extensions__item_ = SEQ(name='_item_', mode=MODE_TYPE, typeref=ASN1RefType(('SABP-Containers', 'ProtocolExtensionField')))
     ___Failure_List_Item_iE_Extensions__item__id = INT(name='id', mode=MODE_TYPE, tag=(0, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('SABP-Containers', 'SABP-PROTOCOL-EXTENSION'), ['id']))
     ____Failure_List_Item_iE_Extensions__item__id_tab = CLASS(name='_tab_SABP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('SABP-Containers', 'SABP-PROTOCOL-EXTENSION')))
-    ____Failure_List_Item_iE_Extensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____Failure_List_Item_iE_Extensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___Failure_List_Item_iE_Extensions__item__id._const_tab = ____Failure_List_Item_iE_Extensions__item__id_tab
     ___Failure_List_Item_iE_Extensions__item__id._const_tab_at = None
     ___Failure_List_Item_iE_Extensions__item__id._const_tab_id = 'id'
     ___Failure_List_Item_iE_Extensions__item__criticality = ENUM(name='criticality', mode=MODE_TYPE, tag=(1, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('SABP-Containers', 'SABP-PROTOCOL-EXTENSION'), ['criticality']))
     ____Failure_List_Item_iE_Extensions__item__criticality_tab = CLASS(name='_tab_SABP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('SABP-Containers', 'SABP-PROTOCOL-EXTENSION')))
-    ____Failure_List_Item_iE_Extensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____Failure_List_Item_iE_Extensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___Failure_List_Item_iE_Extensions__item__criticality._const_tab = ____Failure_List_Item_iE_Extensions__item__criticality_tab
     ___Failure_List_Item_iE_Extensions__item__criticality._const_tab_at = ('..', 'id')
     ___Failure_List_Item_iE_Extensions__item__criticality._const_tab_id = 'criticality'
     ___Failure_List_Item_iE_Extensions__item__extensionValue = OPEN(name='extensionValue', mode=MODE_TYPE, tag=(2, TAG_CONTEXT_SPEC, TAG_EXPLICIT), typeref=ASN1RefClassField(('SABP-Containers', 'SABP-PROTOCOL-EXTENSION'), ['Extension']))
     ____Failure_List_Item_iE_Extensions__item__extensionValue_tab = CLASS(name='_tab_SABP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('SABP-Containers', 'SABP-PROTOCOL-EXTENSION')))
-    ____Failure_List_Item_iE_Extensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____Failure_List_Item_iE_Extensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___Failure_List_Item_iE_Extensions__item__extensionValue._const_tab = ____Failure_List_Item_iE_Extensions__item__extensionValue_tab
     ___Failure_List_Item_iE_Extensions__item__extensionValue._const_tab_at = ('..', 'id')
     ___Failure_List_Item_iE_Extensions__item__extensionValue._const_tab_id = 'Extension'
@@ -777,19 +777,19 @@ class SABP_IEs:
     __Number_of_Broadcasts_Completed_List_Item_iE_Extensions__item_ = SEQ(name='_item_', mode=MODE_TYPE, typeref=ASN1RefType(('SABP-Containers', 'ProtocolExtensionField')))
     ___Number_of_Broadcasts_Completed_List_Item_iE_Extensions__item__id = INT(name='id', mode=MODE_TYPE, tag=(0, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('SABP-Containers', 'SABP-PROTOCOL-EXTENSION'), ['id']))
     ____Number_of_Broadcasts_Completed_List_Item_iE_Extensions__item__id_tab = CLASS(name='_tab_SABP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('SABP-Containers', 'SABP-PROTOCOL-EXTENSION')))
-    ____Number_of_Broadcasts_Completed_List_Item_iE_Extensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____Number_of_Broadcasts_Completed_List_Item_iE_Extensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___Number_of_Broadcasts_Completed_List_Item_iE_Extensions__item__id._const_tab = ____Number_of_Broadcasts_Completed_List_Item_iE_Extensions__item__id_tab
     ___Number_of_Broadcasts_Completed_List_Item_iE_Extensions__item__id._const_tab_at = None
     ___Number_of_Broadcasts_Completed_List_Item_iE_Extensions__item__id._const_tab_id = 'id'
     ___Number_of_Broadcasts_Completed_List_Item_iE_Extensions__item__criticality = ENUM(name='criticality', mode=MODE_TYPE, tag=(1, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('SABP-Containers', 'SABP-PROTOCOL-EXTENSION'), ['criticality']))
     ____Number_of_Broadcasts_Completed_List_Item_iE_Extensions__item__criticality_tab = CLASS(name='_tab_SABP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('SABP-Containers', 'SABP-PROTOCOL-EXTENSION')))
-    ____Number_of_Broadcasts_Completed_List_Item_iE_Extensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____Number_of_Broadcasts_Completed_List_Item_iE_Extensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___Number_of_Broadcasts_Completed_List_Item_iE_Extensions__item__criticality._const_tab = ____Number_of_Broadcasts_Completed_List_Item_iE_Extensions__item__criticality_tab
     ___Number_of_Broadcasts_Completed_List_Item_iE_Extensions__item__criticality._const_tab_at = ('..', 'id')
     ___Number_of_Broadcasts_Completed_List_Item_iE_Extensions__item__criticality._const_tab_id = 'criticality'
     ___Number_of_Broadcasts_Completed_List_Item_iE_Extensions__item__extensionValue = OPEN(name='extensionValue', mode=MODE_TYPE, tag=(2, TAG_CONTEXT_SPEC, TAG_EXPLICIT), typeref=ASN1RefClassField(('SABP-Containers', 'SABP-PROTOCOL-EXTENSION'), ['Extension']))
     ____Number_of_Broadcasts_Completed_List_Item_iE_Extensions__item__extensionValue_tab = CLASS(name='_tab_SABP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('SABP-Containers', 'SABP-PROTOCOL-EXTENSION')))
-    ____Number_of_Broadcasts_Completed_List_Item_iE_Extensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____Number_of_Broadcasts_Completed_List_Item_iE_Extensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___Number_of_Broadcasts_Completed_List_Item_iE_Extensions__item__extensionValue._const_tab = ____Number_of_Broadcasts_Completed_List_Item_iE_Extensions__item__extensionValue_tab
     ___Number_of_Broadcasts_Completed_List_Item_iE_Extensions__item__extensionValue._const_tab_at = ('..', 'id')
     ___Number_of_Broadcasts_Completed_List_Item_iE_Extensions__item__extensionValue._const_tab_id = 'Extension'
@@ -845,19 +845,19 @@ class SABP_IEs:
     __Radio_Resource_Loading_List_Item_iE_Extensions__item_ = SEQ(name='_item_', mode=MODE_TYPE, typeref=ASN1RefType(('SABP-Containers', 'ProtocolExtensionField')))
     ___Radio_Resource_Loading_List_Item_iE_Extensions__item__id = INT(name='id', mode=MODE_TYPE, tag=(0, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('SABP-Containers', 'SABP-PROTOCOL-EXTENSION'), ['id']))
     ____Radio_Resource_Loading_List_Item_iE_Extensions__item__id_tab = CLASS(name='_tab_SABP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('SABP-Containers', 'SABP-PROTOCOL-EXTENSION')))
-    ____Radio_Resource_Loading_List_Item_iE_Extensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____Radio_Resource_Loading_List_Item_iE_Extensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___Radio_Resource_Loading_List_Item_iE_Extensions__item__id._const_tab = ____Radio_Resource_Loading_List_Item_iE_Extensions__item__id_tab
     ___Radio_Resource_Loading_List_Item_iE_Extensions__item__id._const_tab_at = None
     ___Radio_Resource_Loading_List_Item_iE_Extensions__item__id._const_tab_id = 'id'
     ___Radio_Resource_Loading_List_Item_iE_Extensions__item__criticality = ENUM(name='criticality', mode=MODE_TYPE, tag=(1, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('SABP-Containers', 'SABP-PROTOCOL-EXTENSION'), ['criticality']))
     ____Radio_Resource_Loading_List_Item_iE_Extensions__item__criticality_tab = CLASS(name='_tab_SABP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('SABP-Containers', 'SABP-PROTOCOL-EXTENSION')))
-    ____Radio_Resource_Loading_List_Item_iE_Extensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____Radio_Resource_Loading_List_Item_iE_Extensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___Radio_Resource_Loading_List_Item_iE_Extensions__item__criticality._const_tab = ____Radio_Resource_Loading_List_Item_iE_Extensions__item__criticality_tab
     ___Radio_Resource_Loading_List_Item_iE_Extensions__item__criticality._const_tab_at = ('..', 'id')
     ___Radio_Resource_Loading_List_Item_iE_Extensions__item__criticality._const_tab_id = 'criticality'
     ___Radio_Resource_Loading_List_Item_iE_Extensions__item__extensionValue = OPEN(name='extensionValue', mode=MODE_TYPE, tag=(2, TAG_CONTEXT_SPEC, TAG_EXPLICIT), typeref=ASN1RefClassField(('SABP-Containers', 'SABP-PROTOCOL-EXTENSION'), ['Extension']))
     ____Radio_Resource_Loading_List_Item_iE_Extensions__item__extensionValue_tab = CLASS(name='_tab_SABP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('SABP-Containers', 'SABP-PROTOCOL-EXTENSION')))
-    ____Radio_Resource_Loading_List_Item_iE_Extensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____Radio_Resource_Loading_List_Item_iE_Extensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___Radio_Resource_Loading_List_Item_iE_Extensions__item__extensionValue._const_tab = ____Radio_Resource_Loading_List_Item_iE_Extensions__item__extensionValue_tab
     ___Radio_Resource_Loading_List_Item_iE_Extensions__item__extensionValue._const_tab_at = ('..', 'id')
     ___Radio_Resource_Loading_List_Item_iE_Extensions__item__extensionValue._const_tab_id = 'Extension'
@@ -1227,7 +1227,7 @@ class SABP_PDU_Contents:
     _____Write_Replace_protocolIEs__item__id_tab_val_Value_6 = INT(name='Value', mode=MODE_TYPE, typeref=ASN1RefType(('SABP-IEs', 'Number-of-Broadcasts-Requested')))
     _____Write_Replace_protocolIEs__item__id_tab_val_Value_7 = BIT_STR(name='Value', mode=MODE_TYPE, typeref=ASN1RefType(('SABP-IEs', 'Data-Coding-Scheme')))
     _____Write_Replace_protocolIEs__item__id_tab_val_Value_8 = BIT_STR(name='Value', mode=MODE_TYPE, typeref=ASN1RefType(('SABP-IEs', 'Broadcast-Message-Content')))
-    ____Write_Replace_protocolIEs__item__id_tab._val = ASN1Set(rv=[dict([('id', 6), ('criticality', 'reject'), ('Value', _____Write_Replace_protocolIEs__item__id_tab_val_Value_0), ('presence', 'mandatory')]), dict([('id', 7), ('criticality', 'reject'), ('Value', _____Write_Replace_protocolIEs__item__id_tab_val_Value_1), ('presence', 'mandatory')]), dict([('id', 10), ('criticality', 'ignore'), ('Value', _____Write_Replace_protocolIEs__item__id_tab_val_Value_2), ('presence', 'optional')]), dict([('id', 15), ('criticality', 'reject'), ('Value', _____Write_Replace_protocolIEs__item__id_tab_val_Value_3), ('presence', 'mandatory')]), dict([('id', 1), ('criticality', 'ignore'), ('Value', _____Write_Replace_protocolIEs__item__id_tab_val_Value_4), ('presence', 'optional')]), dict([('id', 13), ('criticality', 'reject'), ('Value', _____Write_Replace_protocolIEs__item__id_tab_val_Value_5), ('presence', 'mandatory')]), dict([('id', 9), ('criticality', 'reject'), ('Value', _____Write_Replace_protocolIEs__item__id_tab_val_Value_6), ('presence', 'mandatory')]), dict([('id', 4), ('criticality', 'reject'), ('Value', _____Write_Replace_protocolIEs__item__id_tab_val_Value_7), ('presence', 'mandatory')]), dict([('id', 0), ('criticality', 'reject'), ('Value', _____Write_Replace_protocolIEs__item__id_tab_val_Value_8), ('presence', 'mandatory')])], rr=[], ev=None, er=[])
+    ____Write_Replace_protocolIEs__item__id_tab._val = ASN1Set(rv=[dict([('id', 6), ('criticality', 'reject'), ('Value', _____Write_Replace_protocolIEs__item__id_tab_val_Value_0), ('presence', 'mandatory')]), dict([('id', 7), ('criticality', 'reject'), ('Value', _____Write_Replace_protocolIEs__item__id_tab_val_Value_1), ('presence', 'mandatory')]), dict([('id', 10), ('criticality', 'ignore'), ('Value', _____Write_Replace_protocolIEs__item__id_tab_val_Value_2), ('presence', 'optional')]), dict([('id', 15), ('criticality', 'reject'), ('Value', _____Write_Replace_protocolIEs__item__id_tab_val_Value_3), ('presence', 'mandatory')]), dict([('id', 1), ('criticality', 'ignore'), ('Value', _____Write_Replace_protocolIEs__item__id_tab_val_Value_4), ('presence', 'optional')]), dict([('id', 13), ('criticality', 'reject'), ('Value', _____Write_Replace_protocolIEs__item__id_tab_val_Value_5), ('presence', 'mandatory')]), dict([('id', 9), ('criticality', 'reject'), ('Value', _____Write_Replace_protocolIEs__item__id_tab_val_Value_6), ('presence', 'mandatory')]), dict([('id', 4), ('criticality', 'reject'), ('Value', _____Write_Replace_protocolIEs__item__id_tab_val_Value_7), ('presence', 'mandatory')]), dict([('id', 0), ('criticality', 'reject'), ('Value', _____Write_Replace_protocolIEs__item__id_tab_val_Value_8), ('presence', 'mandatory')])], rr=[], ev=[], er=[])
     ___Write_Replace_protocolIEs__item__id._const_tab = ____Write_Replace_protocolIEs__item__id_tab
     ___Write_Replace_protocolIEs__item__id._const_tab_at = None
     ___Write_Replace_protocolIEs__item__id._const_tab_id = 'id'
@@ -1255,7 +1255,7 @@ class SABP_PDU_Contents:
     _____Write_Replace_protocolExtensions__item__id_tab_val_Extension_1 = ENUM(name='Extension', mode=MODE_TYPE, typeref=ASN1RefType(('SABP-IEs', 'Paging-ETWS-Indicator')))
     _____Write_Replace_protocolExtensions__item__id_tab_val_Extension_2 = OCT_STR(name='Extension', mode=MODE_TYPE, typeref=ASN1RefType(('SABP-IEs', 'Warning-Type')))
     _____Write_Replace_protocolExtensions__item__id_tab_val_Extension_3 = ENUM(name='Extension', mode=MODE_TYPE, typeref=ASN1RefType(('SABP-IEs', 'Broadcast-Message-Content-Validity-Indicator')))
-    ____Write_Replace_protocolExtensions__item__id_tab._val = ASN1Set(rv=[dict([('id', 20), ('criticality', 'ignore'), ('Extension', _____Write_Replace_protocolExtensions__item__id_tab_val_Extension_0), ('presence', 'optional')]), dict([('id', 18), ('criticality', 'ignore'), ('Extension', _____Write_Replace_protocolExtensions__item__id_tab_val_Extension_1), ('presence', 'optional')]), dict([('id', 19), ('criticality', 'ignore'), ('Extension', _____Write_Replace_protocolExtensions__item__id_tab_val_Extension_2), ('presence', 'optional')]), dict([('id', 21), ('criticality', 'ignore'), ('Extension', _____Write_Replace_protocolExtensions__item__id_tab_val_Extension_3), ('presence', 'optional')])], rr=[], ev=None, er=[])
+    ____Write_Replace_protocolExtensions__item__id_tab._val = ASN1Set(rv=[dict([('id', 20), ('criticality', 'ignore'), ('Extension', _____Write_Replace_protocolExtensions__item__id_tab_val_Extension_0), ('presence', 'optional')]), dict([('id', 18), ('criticality', 'ignore'), ('Extension', _____Write_Replace_protocolExtensions__item__id_tab_val_Extension_1), ('presence', 'optional')]), dict([('id', 19), ('criticality', 'ignore'), ('Extension', _____Write_Replace_protocolExtensions__item__id_tab_val_Extension_2), ('presence', 'optional')]), dict([('id', 21), ('criticality', 'ignore'), ('Extension', _____Write_Replace_protocolExtensions__item__id_tab_val_Extension_3), ('presence', 'optional')])], rr=[], ev=[], er=[])
     ___Write_Replace_protocolExtensions__item__id._const_tab = ____Write_Replace_protocolExtensions__item__id_tab
     ___Write_Replace_protocolExtensions__item__id._const_tab_at = None
     ___Write_Replace_protocolExtensions__item__id._const_tab_id = 'id'
@@ -1312,7 +1312,7 @@ class SABP_PDU_Contents:
     _____Write_Replace_Complete_protocolIEs__item__id_tab_val_Value_1 = BIT_STR(name='Value', mode=MODE_TYPE, typeref=ASN1RefType(('SABP-IEs', 'New-Serial-Number')))
     _____Write_Replace_Complete_protocolIEs__item__id_tab_val_Value_2 = SEQ_OF(name='Value', mode=MODE_TYPE, typeref=ASN1RefType(('SABP-IEs', 'Number-of-Broadcasts-Completed-List')))
     _____Write_Replace_Complete_protocolIEs__item__id_tab_val_Value_3 = SEQ(name='Value', mode=MODE_TYPE, typeref=ASN1RefType(('SABP-IEs', 'Criticality-Diagnostics')))
-    ____Write_Replace_Complete_protocolIEs__item__id_tab._val = ASN1Set(rv=[dict([('id', 6), ('criticality', 'reject'), ('Value', _____Write_Replace_Complete_protocolIEs__item__id_tab_val_Value_0), ('presence', 'mandatory')]), dict([('id', 7), ('criticality', 'reject'), ('Value', _____Write_Replace_Complete_protocolIEs__item__id_tab_val_Value_1), ('presence', 'mandatory')]), dict([('id', 8), ('criticality', 'reject'), ('Value', _____Write_Replace_Complete_protocolIEs__item__id_tab_val_Value_2), ('presence', 'mandatory')]), dict([('id', 3), ('criticality', 'ignore'), ('Value', _____Write_Replace_Complete_protocolIEs__item__id_tab_val_Value_3), ('presence', 'optional')])], rr=[], ev=None, er=[])
+    ____Write_Replace_Complete_protocolIEs__item__id_tab._val = ASN1Set(rv=[dict([('id', 6), ('criticality', 'reject'), ('Value', _____Write_Replace_Complete_protocolIEs__item__id_tab_val_Value_0), ('presence', 'mandatory')]), dict([('id', 7), ('criticality', 'reject'), ('Value', _____Write_Replace_Complete_protocolIEs__item__id_tab_val_Value_1), ('presence', 'mandatory')]), dict([('id', 8), ('criticality', 'reject'), ('Value', _____Write_Replace_Complete_protocolIEs__item__id_tab_val_Value_2), ('presence', 'mandatory')]), dict([('id', 3), ('criticality', 'ignore'), ('Value', _____Write_Replace_Complete_protocolIEs__item__id_tab_val_Value_3), ('presence', 'optional')])], rr=[], ev=[], er=[])
     ___Write_Replace_Complete_protocolIEs__item__id._const_tab = ____Write_Replace_Complete_protocolIEs__item__id_tab
     ___Write_Replace_Complete_protocolIEs__item__id._const_tab_at = None
     ___Write_Replace_Complete_protocolIEs__item__id._const_tab_id = 'id'
@@ -1336,19 +1336,19 @@ class SABP_PDU_Contents:
     __Write_Replace_Complete_protocolExtensions__item_ = SEQ(name='_item_', mode=MODE_TYPE, typeref=ASN1RefType(('SABP-Containers', 'ProtocolExtensionField')))
     ___Write_Replace_Complete_protocolExtensions__item__id = INT(name='id', mode=MODE_TYPE, tag=(0, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('SABP-Containers', 'SABP-PROTOCOL-EXTENSION'), ['id']))
     ____Write_Replace_Complete_protocolExtensions__item__id_tab = CLASS(name='_tab_SABP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('SABP-Containers', 'SABP-PROTOCOL-EXTENSION')))
-    ____Write_Replace_Complete_protocolExtensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____Write_Replace_Complete_protocolExtensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___Write_Replace_Complete_protocolExtensions__item__id._const_tab = ____Write_Replace_Complete_protocolExtensions__item__id_tab
     ___Write_Replace_Complete_protocolExtensions__item__id._const_tab_at = None
     ___Write_Replace_Complete_protocolExtensions__item__id._const_tab_id = 'id'
     ___Write_Replace_Complete_protocolExtensions__item__criticality = ENUM(name='criticality', mode=MODE_TYPE, tag=(1, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('SABP-Containers', 'SABP-PROTOCOL-EXTENSION'), ['criticality']))
     ____Write_Replace_Complete_protocolExtensions__item__criticality_tab = CLASS(name='_tab_SABP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('SABP-Containers', 'SABP-PROTOCOL-EXTENSION')))
-    ____Write_Replace_Complete_protocolExtensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____Write_Replace_Complete_protocolExtensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___Write_Replace_Complete_protocolExtensions__item__criticality._const_tab = ____Write_Replace_Complete_protocolExtensions__item__criticality_tab
     ___Write_Replace_Complete_protocolExtensions__item__criticality._const_tab_at = ('..', 'id')
     ___Write_Replace_Complete_protocolExtensions__item__criticality._const_tab_id = 'criticality'
     ___Write_Replace_Complete_protocolExtensions__item__extensionValue = OPEN(name='extensionValue', mode=MODE_TYPE, tag=(2, TAG_CONTEXT_SPEC, TAG_EXPLICIT), typeref=ASN1RefClassField(('SABP-Containers', 'SABP-PROTOCOL-EXTENSION'), ['Extension']))
     ____Write_Replace_Complete_protocolExtensions__item__extensionValue_tab = CLASS(name='_tab_SABP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('SABP-Containers', 'SABP-PROTOCOL-EXTENSION')))
-    ____Write_Replace_Complete_protocolExtensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____Write_Replace_Complete_protocolExtensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___Write_Replace_Complete_protocolExtensions__item__extensionValue._const_tab = ____Write_Replace_Complete_protocolExtensions__item__extensionValue_tab
     ___Write_Replace_Complete_protocolExtensions__item__extensionValue._const_tab_at = ('..', 'id')
     ___Write_Replace_Complete_protocolExtensions__item__extensionValue._const_tab_id = 'Extension'
@@ -1389,7 +1389,7 @@ class SABP_PDU_Contents:
     _____Write_Replace_Failure_protocolIEs__item__id_tab_val_Value_2 = SEQ_OF(name='Value', mode=MODE_TYPE, typeref=ASN1RefType(('SABP-IEs', 'Failure-List')))
     _____Write_Replace_Failure_protocolIEs__item__id_tab_val_Value_3 = SEQ_OF(name='Value', mode=MODE_TYPE, typeref=ASN1RefType(('SABP-IEs', 'Number-of-Broadcasts-Completed-List')))
     _____Write_Replace_Failure_protocolIEs__item__id_tab_val_Value_4 = SEQ(name='Value', mode=MODE_TYPE, typeref=ASN1RefType(('SABP-IEs', 'Criticality-Diagnostics')))
-    ____Write_Replace_Failure_protocolIEs__item__id_tab._val = ASN1Set(rv=[dict([('id', 6), ('criticality', 'reject'), ('Value', _____Write_Replace_Failure_protocolIEs__item__id_tab_val_Value_0), ('presence', 'mandatory')]), dict([('id', 7), ('criticality', 'reject'), ('Value', _____Write_Replace_Failure_protocolIEs__item__id_tab_val_Value_1), ('presence', 'mandatory')]), dict([('id', 5), ('criticality', 'reject'), ('Value', _____Write_Replace_Failure_protocolIEs__item__id_tab_val_Value_2), ('presence', 'mandatory')]), dict([('id', 8), ('criticality', 'ignore'), ('Value', _____Write_Replace_Failure_protocolIEs__item__id_tab_val_Value_3), ('presence', 'optional')]), dict([('id', 3), ('criticality', 'ignore'), ('Value', _____Write_Replace_Failure_protocolIEs__item__id_tab_val_Value_4), ('presence', 'optional')])], rr=[], ev=None, er=[])
+    ____Write_Replace_Failure_protocolIEs__item__id_tab._val = ASN1Set(rv=[dict([('id', 6), ('criticality', 'reject'), ('Value', _____Write_Replace_Failure_protocolIEs__item__id_tab_val_Value_0), ('presence', 'mandatory')]), dict([('id', 7), ('criticality', 'reject'), ('Value', _____Write_Replace_Failure_protocolIEs__item__id_tab_val_Value_1), ('presence', 'mandatory')]), dict([('id', 5), ('criticality', 'reject'), ('Value', _____Write_Replace_Failure_protocolIEs__item__id_tab_val_Value_2), ('presence', 'mandatory')]), dict([('id', 8), ('criticality', 'ignore'), ('Value', _____Write_Replace_Failure_protocolIEs__item__id_tab_val_Value_3), ('presence', 'optional')]), dict([('id', 3), ('criticality', 'ignore'), ('Value', _____Write_Replace_Failure_protocolIEs__item__id_tab_val_Value_4), ('presence', 'optional')])], rr=[], ev=[], er=[])
     ___Write_Replace_Failure_protocolIEs__item__id._const_tab = ____Write_Replace_Failure_protocolIEs__item__id_tab
     ___Write_Replace_Failure_protocolIEs__item__id._const_tab_at = None
     ___Write_Replace_Failure_protocolIEs__item__id._const_tab_id = 'id'
@@ -1413,19 +1413,19 @@ class SABP_PDU_Contents:
     __Write_Replace_Failure_protocolExtensions__item_ = SEQ(name='_item_', mode=MODE_TYPE, typeref=ASN1RefType(('SABP-Containers', 'ProtocolExtensionField')))
     ___Write_Replace_Failure_protocolExtensions__item__id = INT(name='id', mode=MODE_TYPE, tag=(0, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('SABP-Containers', 'SABP-PROTOCOL-EXTENSION'), ['id']))
     ____Write_Replace_Failure_protocolExtensions__item__id_tab = CLASS(name='_tab_SABP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('SABP-Containers', 'SABP-PROTOCOL-EXTENSION')))
-    ____Write_Replace_Failure_protocolExtensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____Write_Replace_Failure_protocolExtensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___Write_Replace_Failure_protocolExtensions__item__id._const_tab = ____Write_Replace_Failure_protocolExtensions__item__id_tab
     ___Write_Replace_Failure_protocolExtensions__item__id._const_tab_at = None
     ___Write_Replace_Failure_protocolExtensions__item__id._const_tab_id = 'id'
     ___Write_Replace_Failure_protocolExtensions__item__criticality = ENUM(name='criticality', mode=MODE_TYPE, tag=(1, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('SABP-Containers', 'SABP-PROTOCOL-EXTENSION'), ['criticality']))
     ____Write_Replace_Failure_protocolExtensions__item__criticality_tab = CLASS(name='_tab_SABP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('SABP-Containers', 'SABP-PROTOCOL-EXTENSION')))
-    ____Write_Replace_Failure_protocolExtensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____Write_Replace_Failure_protocolExtensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___Write_Replace_Failure_protocolExtensions__item__criticality._const_tab = ____Write_Replace_Failure_protocolExtensions__item__criticality_tab
     ___Write_Replace_Failure_protocolExtensions__item__criticality._const_tab_at = ('..', 'id')
     ___Write_Replace_Failure_protocolExtensions__item__criticality._const_tab_id = 'criticality'
     ___Write_Replace_Failure_protocolExtensions__item__extensionValue = OPEN(name='extensionValue', mode=MODE_TYPE, tag=(2, TAG_CONTEXT_SPEC, TAG_EXPLICIT), typeref=ASN1RefClassField(('SABP-Containers', 'SABP-PROTOCOL-EXTENSION'), ['Extension']))
     ____Write_Replace_Failure_protocolExtensions__item__extensionValue_tab = CLASS(name='_tab_SABP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('SABP-Containers', 'SABP-PROTOCOL-EXTENSION')))
-    ____Write_Replace_Failure_protocolExtensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____Write_Replace_Failure_protocolExtensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___Write_Replace_Failure_protocolExtensions__item__extensionValue._const_tab = ____Write_Replace_Failure_protocolExtensions__item__extensionValue_tab
     ___Write_Replace_Failure_protocolExtensions__item__extensionValue._const_tab_at = ('..', 'id')
     ___Write_Replace_Failure_protocolExtensions__item__extensionValue._const_tab_id = 'Extension'
@@ -1465,7 +1465,7 @@ class SABP_PDU_Contents:
     _____Kill_protocolIEs__item__id_tab_val_Value_0 = BIT_STR(name='Value', mode=MODE_TYPE, typeref=ASN1RefType(('SABP-IEs', 'Message-Identifier')))
     _____Kill_protocolIEs__item__id_tab_val_Value_1 = BIT_STR(name='Value', mode=MODE_TYPE, typeref=ASN1RefType(('SABP-IEs', 'Old-Serial-Number')))
     _____Kill_protocolIEs__item__id_tab_val_Value_2 = SEQ_OF(name='Value', mode=MODE_TYPE, typeref=ASN1RefType(('SABP-IEs', 'Service-Areas-List')))
-    ____Kill_protocolIEs__item__id_tab._val = ASN1Set(rv=[dict([('id', 6), ('criticality', 'reject'), ('Value', _____Kill_protocolIEs__item__id_tab_val_Value_0), ('presence', 'mandatory')]), dict([('id', 10), ('criticality', 'reject'), ('Value', _____Kill_protocolIEs__item__id_tab_val_Value_1), ('presence', 'mandatory')]), dict([('id', 15), ('criticality', 'reject'), ('Value', _____Kill_protocolIEs__item__id_tab_val_Value_2), ('presence', 'mandatory')])], rr=[], ev=None, er=[])
+    ____Kill_protocolIEs__item__id_tab._val = ASN1Set(rv=[dict([('id', 6), ('criticality', 'reject'), ('Value', _____Kill_protocolIEs__item__id_tab_val_Value_0), ('presence', 'mandatory')]), dict([('id', 10), ('criticality', 'reject'), ('Value', _____Kill_protocolIEs__item__id_tab_val_Value_1), ('presence', 'mandatory')]), dict([('id', 15), ('criticality', 'reject'), ('Value', _____Kill_protocolIEs__item__id_tab_val_Value_2), ('presence', 'mandatory')])], rr=[], ev=[], er=[])
     ___Kill_protocolIEs__item__id._const_tab = ____Kill_protocolIEs__item__id_tab
     ___Kill_protocolIEs__item__id._const_tab_at = None
     ___Kill_protocolIEs__item__id._const_tab_id = 'id'
@@ -1489,19 +1489,19 @@ class SABP_PDU_Contents:
     __Kill_protocolExtensions__item_ = SEQ(name='_item_', mode=MODE_TYPE, typeref=ASN1RefType(('SABP-Containers', 'ProtocolExtensionField')))
     ___Kill_protocolExtensions__item__id = INT(name='id', mode=MODE_TYPE, tag=(0, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('SABP-Containers', 'SABP-PROTOCOL-EXTENSION'), ['id']))
     ____Kill_protocolExtensions__item__id_tab = CLASS(name='_tab_SABP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('SABP-Containers', 'SABP-PROTOCOL-EXTENSION')))
-    ____Kill_protocolExtensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____Kill_protocolExtensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___Kill_protocolExtensions__item__id._const_tab = ____Kill_protocolExtensions__item__id_tab
     ___Kill_protocolExtensions__item__id._const_tab_at = None
     ___Kill_protocolExtensions__item__id._const_tab_id = 'id'
     ___Kill_protocolExtensions__item__criticality = ENUM(name='criticality', mode=MODE_TYPE, tag=(1, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('SABP-Containers', 'SABP-PROTOCOL-EXTENSION'), ['criticality']))
     ____Kill_protocolExtensions__item__criticality_tab = CLASS(name='_tab_SABP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('SABP-Containers', 'SABP-PROTOCOL-EXTENSION')))
-    ____Kill_protocolExtensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____Kill_protocolExtensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___Kill_protocolExtensions__item__criticality._const_tab = ____Kill_protocolExtensions__item__criticality_tab
     ___Kill_protocolExtensions__item__criticality._const_tab_at = ('..', 'id')
     ___Kill_protocolExtensions__item__criticality._const_tab_id = 'criticality'
     ___Kill_protocolExtensions__item__extensionValue = OPEN(name='extensionValue', mode=MODE_TYPE, tag=(2, TAG_CONTEXT_SPEC, TAG_EXPLICIT), typeref=ASN1RefClassField(('SABP-Containers', 'SABP-PROTOCOL-EXTENSION'), ['Extension']))
     ____Kill_protocolExtensions__item__extensionValue_tab = CLASS(name='_tab_SABP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('SABP-Containers', 'SABP-PROTOCOL-EXTENSION')))
-    ____Kill_protocolExtensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____Kill_protocolExtensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___Kill_protocolExtensions__item__extensionValue._const_tab = ____Kill_protocolExtensions__item__extensionValue_tab
     ___Kill_protocolExtensions__item__extensionValue._const_tab_at = ('..', 'id')
     ___Kill_protocolExtensions__item__extensionValue._const_tab_id = 'Extension'
@@ -1540,7 +1540,7 @@ class SABP_PDU_Contents:
     _____Kill_Complete_protocolIEs__item__id_tab_val_Value_1 = BIT_STR(name='Value', mode=MODE_TYPE, typeref=ASN1RefType(('SABP-IEs', 'Old-Serial-Number')))
     _____Kill_Complete_protocolIEs__item__id_tab_val_Value_2 = SEQ_OF(name='Value', mode=MODE_TYPE, typeref=ASN1RefType(('SABP-IEs', 'Number-of-Broadcasts-Completed-List')))
     _____Kill_Complete_protocolIEs__item__id_tab_val_Value_3 = SEQ(name='Value', mode=MODE_TYPE, typeref=ASN1RefType(('SABP-IEs', 'Criticality-Diagnostics')))
-    ____Kill_Complete_protocolIEs__item__id_tab._val = ASN1Set(rv=[dict([('id', 6), ('criticality', 'reject'), ('Value', _____Kill_Complete_protocolIEs__item__id_tab_val_Value_0), ('presence', 'mandatory')]), dict([('id', 10), ('criticality', 'reject'), ('Value', _____Kill_Complete_protocolIEs__item__id_tab_val_Value_1), ('presence', 'mandatory')]), dict([('id', 8), ('criticality', 'reject'), ('Value', _____Kill_Complete_protocolIEs__item__id_tab_val_Value_2), ('presence', 'mandatory')]), dict([('id', 3), ('criticality', 'ignore'), ('Value', _____Kill_Complete_protocolIEs__item__id_tab_val_Value_3), ('presence', 'optional')])], rr=[], ev=None, er=[])
+    ____Kill_Complete_protocolIEs__item__id_tab._val = ASN1Set(rv=[dict([('id', 6), ('criticality', 'reject'), ('Value', _____Kill_Complete_protocolIEs__item__id_tab_val_Value_0), ('presence', 'mandatory')]), dict([('id', 10), ('criticality', 'reject'), ('Value', _____Kill_Complete_protocolIEs__item__id_tab_val_Value_1), ('presence', 'mandatory')]), dict([('id', 8), ('criticality', 'reject'), ('Value', _____Kill_Complete_protocolIEs__item__id_tab_val_Value_2), ('presence', 'mandatory')]), dict([('id', 3), ('criticality', 'ignore'), ('Value', _____Kill_Complete_protocolIEs__item__id_tab_val_Value_3), ('presence', 'optional')])], rr=[], ev=[], er=[])
     ___Kill_Complete_protocolIEs__item__id._const_tab = ____Kill_Complete_protocolIEs__item__id_tab
     ___Kill_Complete_protocolIEs__item__id._const_tab_at = None
     ___Kill_Complete_protocolIEs__item__id._const_tab_id = 'id'
@@ -1564,19 +1564,19 @@ class SABP_PDU_Contents:
     __Kill_Complete_protocolExtensions__item_ = SEQ(name='_item_', mode=MODE_TYPE, typeref=ASN1RefType(('SABP-Containers', 'ProtocolExtensionField')))
     ___Kill_Complete_protocolExtensions__item__id = INT(name='id', mode=MODE_TYPE, tag=(0, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('SABP-Containers', 'SABP-PROTOCOL-EXTENSION'), ['id']))
     ____Kill_Complete_protocolExtensions__item__id_tab = CLASS(name='_tab_SABP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('SABP-Containers', 'SABP-PROTOCOL-EXTENSION')))
-    ____Kill_Complete_protocolExtensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____Kill_Complete_protocolExtensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___Kill_Complete_protocolExtensions__item__id._const_tab = ____Kill_Complete_protocolExtensions__item__id_tab
     ___Kill_Complete_protocolExtensions__item__id._const_tab_at = None
     ___Kill_Complete_protocolExtensions__item__id._const_tab_id = 'id'
     ___Kill_Complete_protocolExtensions__item__criticality = ENUM(name='criticality', mode=MODE_TYPE, tag=(1, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('SABP-Containers', 'SABP-PROTOCOL-EXTENSION'), ['criticality']))
     ____Kill_Complete_protocolExtensions__item__criticality_tab = CLASS(name='_tab_SABP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('SABP-Containers', 'SABP-PROTOCOL-EXTENSION')))
-    ____Kill_Complete_protocolExtensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____Kill_Complete_protocolExtensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___Kill_Complete_protocolExtensions__item__criticality._const_tab = ____Kill_Complete_protocolExtensions__item__criticality_tab
     ___Kill_Complete_protocolExtensions__item__criticality._const_tab_at = ('..', 'id')
     ___Kill_Complete_protocolExtensions__item__criticality._const_tab_id = 'criticality'
     ___Kill_Complete_protocolExtensions__item__extensionValue = OPEN(name='extensionValue', mode=MODE_TYPE, tag=(2, TAG_CONTEXT_SPEC, TAG_EXPLICIT), typeref=ASN1RefClassField(('SABP-Containers', 'SABP-PROTOCOL-EXTENSION'), ['Extension']))
     ____Kill_Complete_protocolExtensions__item__extensionValue_tab = CLASS(name='_tab_SABP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('SABP-Containers', 'SABP-PROTOCOL-EXTENSION')))
-    ____Kill_Complete_protocolExtensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____Kill_Complete_protocolExtensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___Kill_Complete_protocolExtensions__item__extensionValue._const_tab = ____Kill_Complete_protocolExtensions__item__extensionValue_tab
     ___Kill_Complete_protocolExtensions__item__extensionValue._const_tab_at = ('..', 'id')
     ___Kill_Complete_protocolExtensions__item__extensionValue._const_tab_id = 'Extension'
@@ -1617,7 +1617,7 @@ class SABP_PDU_Contents:
     _____Kill_Failure_protocolIEs__item__id_tab_val_Value_2 = SEQ_OF(name='Value', mode=MODE_TYPE, typeref=ASN1RefType(('SABP-IEs', 'Failure-List')))
     _____Kill_Failure_protocolIEs__item__id_tab_val_Value_3 = SEQ_OF(name='Value', mode=MODE_TYPE, typeref=ASN1RefType(('SABP-IEs', 'Number-of-Broadcasts-Completed-List')))
     _____Kill_Failure_protocolIEs__item__id_tab_val_Value_4 = SEQ(name='Value', mode=MODE_TYPE, typeref=ASN1RefType(('SABP-IEs', 'Criticality-Diagnostics')))
-    ____Kill_Failure_protocolIEs__item__id_tab._val = ASN1Set(rv=[dict([('id', 6), ('criticality', 'reject'), ('Value', _____Kill_Failure_protocolIEs__item__id_tab_val_Value_0), ('presence', 'mandatory')]), dict([('id', 10), ('criticality', 'reject'), ('Value', _____Kill_Failure_protocolIEs__item__id_tab_val_Value_1), ('presence', 'mandatory')]), dict([('id', 5), ('criticality', 'reject'), ('Value', _____Kill_Failure_protocolIEs__item__id_tab_val_Value_2), ('presence', 'mandatory')]), dict([('id', 8), ('criticality', 'ignore'), ('Value', _____Kill_Failure_protocolIEs__item__id_tab_val_Value_3), ('presence', 'optional')]), dict([('id', 3), ('criticality', 'ignore'), ('Value', _____Kill_Failure_protocolIEs__item__id_tab_val_Value_4), ('presence', 'optional')])], rr=[], ev=None, er=[])
+    ____Kill_Failure_protocolIEs__item__id_tab._val = ASN1Set(rv=[dict([('id', 6), ('criticality', 'reject'), ('Value', _____Kill_Failure_protocolIEs__item__id_tab_val_Value_0), ('presence', 'mandatory')]), dict([('id', 10), ('criticality', 'reject'), ('Value', _____Kill_Failure_protocolIEs__item__id_tab_val_Value_1), ('presence', 'mandatory')]), dict([('id', 5), ('criticality', 'reject'), ('Value', _____Kill_Failure_protocolIEs__item__id_tab_val_Value_2), ('presence', 'mandatory')]), dict([('id', 8), ('criticality', 'ignore'), ('Value', _____Kill_Failure_protocolIEs__item__id_tab_val_Value_3), ('presence', 'optional')]), dict([('id', 3), ('criticality', 'ignore'), ('Value', _____Kill_Failure_protocolIEs__item__id_tab_val_Value_4), ('presence', 'optional')])], rr=[], ev=[], er=[])
     ___Kill_Failure_protocolIEs__item__id._const_tab = ____Kill_Failure_protocolIEs__item__id_tab
     ___Kill_Failure_protocolIEs__item__id._const_tab_at = None
     ___Kill_Failure_protocolIEs__item__id._const_tab_id = 'id'
@@ -1641,19 +1641,19 @@ class SABP_PDU_Contents:
     __Kill_Failure_protocolExtensions__item_ = SEQ(name='_item_', mode=MODE_TYPE, typeref=ASN1RefType(('SABP-Containers', 'ProtocolExtensionField')))
     ___Kill_Failure_protocolExtensions__item__id = INT(name='id', mode=MODE_TYPE, tag=(0, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('SABP-Containers', 'SABP-PROTOCOL-EXTENSION'), ['id']))
     ____Kill_Failure_protocolExtensions__item__id_tab = CLASS(name='_tab_SABP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('SABP-Containers', 'SABP-PROTOCOL-EXTENSION')))
-    ____Kill_Failure_protocolExtensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____Kill_Failure_protocolExtensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___Kill_Failure_protocolExtensions__item__id._const_tab = ____Kill_Failure_protocolExtensions__item__id_tab
     ___Kill_Failure_protocolExtensions__item__id._const_tab_at = None
     ___Kill_Failure_protocolExtensions__item__id._const_tab_id = 'id'
     ___Kill_Failure_protocolExtensions__item__criticality = ENUM(name='criticality', mode=MODE_TYPE, tag=(1, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('SABP-Containers', 'SABP-PROTOCOL-EXTENSION'), ['criticality']))
     ____Kill_Failure_protocolExtensions__item__criticality_tab = CLASS(name='_tab_SABP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('SABP-Containers', 'SABP-PROTOCOL-EXTENSION')))
-    ____Kill_Failure_protocolExtensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____Kill_Failure_protocolExtensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___Kill_Failure_protocolExtensions__item__criticality._const_tab = ____Kill_Failure_protocolExtensions__item__criticality_tab
     ___Kill_Failure_protocolExtensions__item__criticality._const_tab_at = ('..', 'id')
     ___Kill_Failure_protocolExtensions__item__criticality._const_tab_id = 'criticality'
     ___Kill_Failure_protocolExtensions__item__extensionValue = OPEN(name='extensionValue', mode=MODE_TYPE, tag=(2, TAG_CONTEXT_SPEC, TAG_EXPLICIT), typeref=ASN1RefClassField(('SABP-Containers', 'SABP-PROTOCOL-EXTENSION'), ['Extension']))
     ____Kill_Failure_protocolExtensions__item__extensionValue_tab = CLASS(name='_tab_SABP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('SABP-Containers', 'SABP-PROTOCOL-EXTENSION')))
-    ____Kill_Failure_protocolExtensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____Kill_Failure_protocolExtensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___Kill_Failure_protocolExtensions__item__extensionValue._const_tab = ____Kill_Failure_protocolExtensions__item__extensionValue_tab
     ___Kill_Failure_protocolExtensions__item__extensionValue._const_tab_at = ('..', 'id')
     ___Kill_Failure_protocolExtensions__item__extensionValue._const_tab_id = 'Extension'
@@ -1691,7 +1691,7 @@ class SABP_PDU_Contents:
     ___Load_Query_protocolIEs__item__id = INT(name='id', mode=MODE_TYPE, tag=(0, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('SABP-Containers', 'SABP-PROTOCOL-IES'), ['id']))
     ____Load_Query_protocolIEs__item__id_tab = CLASS(name='_tab_SABP-PROTOCOL-IES', mode=MODE_SET, typeref=ASN1RefType(('SABP-Containers', 'SABP-PROTOCOL-IES')))
     _____Load_Query_protocolIEs__item__id_tab_val_Value_0 = SEQ_OF(name='Value', mode=MODE_TYPE, typeref=ASN1RefType(('SABP-IEs', 'Service-Areas-List')))
-    ____Load_Query_protocolIEs__item__id_tab._val = ASN1Set(rv=[dict([('id', 15), ('criticality', 'reject'), ('Value', _____Load_Query_protocolIEs__item__id_tab_val_Value_0), ('presence', 'mandatory')])], rr=[], ev=None, er=[])
+    ____Load_Query_protocolIEs__item__id_tab._val = ASN1Set(rv=[dict([('id', 15), ('criticality', 'reject'), ('Value', _____Load_Query_protocolIEs__item__id_tab_val_Value_0), ('presence', 'mandatory')])], rr=[], ev=[], er=[])
     ___Load_Query_protocolIEs__item__id._const_tab = ____Load_Query_protocolIEs__item__id_tab
     ___Load_Query_protocolIEs__item__id._const_tab_at = None
     ___Load_Query_protocolIEs__item__id._const_tab_id = 'id'
@@ -1715,19 +1715,19 @@ class SABP_PDU_Contents:
     __Load_Query_protocolExtensions__item_ = SEQ(name='_item_', mode=MODE_TYPE, typeref=ASN1RefType(('SABP-Containers', 'ProtocolExtensionField')))
     ___Load_Query_protocolExtensions__item__id = INT(name='id', mode=MODE_TYPE, tag=(0, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('SABP-Containers', 'SABP-PROTOCOL-EXTENSION'), ['id']))
     ____Load_Query_protocolExtensions__item__id_tab = CLASS(name='_tab_SABP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('SABP-Containers', 'SABP-PROTOCOL-EXTENSION')))
-    ____Load_Query_protocolExtensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____Load_Query_protocolExtensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___Load_Query_protocolExtensions__item__id._const_tab = ____Load_Query_protocolExtensions__item__id_tab
     ___Load_Query_protocolExtensions__item__id._const_tab_at = None
     ___Load_Query_protocolExtensions__item__id._const_tab_id = 'id'
     ___Load_Query_protocolExtensions__item__criticality = ENUM(name='criticality', mode=MODE_TYPE, tag=(1, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('SABP-Containers', 'SABP-PROTOCOL-EXTENSION'), ['criticality']))
     ____Load_Query_protocolExtensions__item__criticality_tab = CLASS(name='_tab_SABP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('SABP-Containers', 'SABP-PROTOCOL-EXTENSION')))
-    ____Load_Query_protocolExtensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____Load_Query_protocolExtensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___Load_Query_protocolExtensions__item__criticality._const_tab = ____Load_Query_protocolExtensions__item__criticality_tab
     ___Load_Query_protocolExtensions__item__criticality._const_tab_at = ('..', 'id')
     ___Load_Query_protocolExtensions__item__criticality._const_tab_id = 'criticality'
     ___Load_Query_protocolExtensions__item__extensionValue = OPEN(name='extensionValue', mode=MODE_TYPE, tag=(2, TAG_CONTEXT_SPEC, TAG_EXPLICIT), typeref=ASN1RefClassField(('SABP-Containers', 'SABP-PROTOCOL-EXTENSION'), ['Extension']))
     ____Load_Query_protocolExtensions__item__extensionValue_tab = CLASS(name='_tab_SABP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('SABP-Containers', 'SABP-PROTOCOL-EXTENSION')))
-    ____Load_Query_protocolExtensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____Load_Query_protocolExtensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___Load_Query_protocolExtensions__item__extensionValue._const_tab = ____Load_Query_protocolExtensions__item__extensionValue_tab
     ___Load_Query_protocolExtensions__item__extensionValue._const_tab_at = ('..', 'id')
     ___Load_Query_protocolExtensions__item__extensionValue._const_tab_id = 'Extension'
@@ -1762,7 +1762,7 @@ class SABP_PDU_Contents:
     ____Load_Query_Complete_protocolIEs__item__id_tab = CLASS(name='_tab_SABP-PROTOCOL-IES', mode=MODE_SET, typeref=ASN1RefType(('SABP-Containers', 'SABP-PROTOCOL-IES')))
     _____Load_Query_Complete_protocolIEs__item__id_tab_val_Value_0 = SEQ_OF(name='Value', mode=MODE_TYPE, typeref=ASN1RefType(('SABP-IEs', 'Radio-Resource-Loading-List')))
     _____Load_Query_Complete_protocolIEs__item__id_tab_val_Value_1 = SEQ(name='Value', mode=MODE_TYPE, typeref=ASN1RefType(('SABP-IEs', 'Criticality-Diagnostics')))
-    ____Load_Query_Complete_protocolIEs__item__id_tab._val = ASN1Set(rv=[dict([('id', 11), ('criticality', 'reject'), ('Value', _____Load_Query_Complete_protocolIEs__item__id_tab_val_Value_0), ('presence', 'mandatory')]), dict([('id', 3), ('criticality', 'ignore'), ('Value', _____Load_Query_Complete_protocolIEs__item__id_tab_val_Value_1), ('presence', 'optional')])], rr=[], ev=None, er=[])
+    ____Load_Query_Complete_protocolIEs__item__id_tab._val = ASN1Set(rv=[dict([('id', 11), ('criticality', 'reject'), ('Value', _____Load_Query_Complete_protocolIEs__item__id_tab_val_Value_0), ('presence', 'mandatory')]), dict([('id', 3), ('criticality', 'ignore'), ('Value', _____Load_Query_Complete_protocolIEs__item__id_tab_val_Value_1), ('presence', 'optional')])], rr=[], ev=[], er=[])
     ___Load_Query_Complete_protocolIEs__item__id._const_tab = ____Load_Query_Complete_protocolIEs__item__id_tab
     ___Load_Query_Complete_protocolIEs__item__id._const_tab_at = None
     ___Load_Query_Complete_protocolIEs__item__id._const_tab_id = 'id'
@@ -1786,19 +1786,19 @@ class SABP_PDU_Contents:
     __Load_Query_Complete_protocolExtensions__item_ = SEQ(name='_item_', mode=MODE_TYPE, typeref=ASN1RefType(('SABP-Containers', 'ProtocolExtensionField')))
     ___Load_Query_Complete_protocolExtensions__item__id = INT(name='id', mode=MODE_TYPE, tag=(0, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('SABP-Containers', 'SABP-PROTOCOL-EXTENSION'), ['id']))
     ____Load_Query_Complete_protocolExtensions__item__id_tab = CLASS(name='_tab_SABP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('SABP-Containers', 'SABP-PROTOCOL-EXTENSION')))
-    ____Load_Query_Complete_protocolExtensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____Load_Query_Complete_protocolExtensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___Load_Query_Complete_protocolExtensions__item__id._const_tab = ____Load_Query_Complete_protocolExtensions__item__id_tab
     ___Load_Query_Complete_protocolExtensions__item__id._const_tab_at = None
     ___Load_Query_Complete_protocolExtensions__item__id._const_tab_id = 'id'
     ___Load_Query_Complete_protocolExtensions__item__criticality = ENUM(name='criticality', mode=MODE_TYPE, tag=(1, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('SABP-Containers', 'SABP-PROTOCOL-EXTENSION'), ['criticality']))
     ____Load_Query_Complete_protocolExtensions__item__criticality_tab = CLASS(name='_tab_SABP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('SABP-Containers', 'SABP-PROTOCOL-EXTENSION')))
-    ____Load_Query_Complete_protocolExtensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____Load_Query_Complete_protocolExtensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___Load_Query_Complete_protocolExtensions__item__criticality._const_tab = ____Load_Query_Complete_protocolExtensions__item__criticality_tab
     ___Load_Query_Complete_protocolExtensions__item__criticality._const_tab_at = ('..', 'id')
     ___Load_Query_Complete_protocolExtensions__item__criticality._const_tab_id = 'criticality'
     ___Load_Query_Complete_protocolExtensions__item__extensionValue = OPEN(name='extensionValue', mode=MODE_TYPE, tag=(2, TAG_CONTEXT_SPEC, TAG_EXPLICIT), typeref=ASN1RefClassField(('SABP-Containers', 'SABP-PROTOCOL-EXTENSION'), ['Extension']))
     ____Load_Query_Complete_protocolExtensions__item__extensionValue_tab = CLASS(name='_tab_SABP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('SABP-Containers', 'SABP-PROTOCOL-EXTENSION')))
-    ____Load_Query_Complete_protocolExtensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____Load_Query_Complete_protocolExtensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___Load_Query_Complete_protocolExtensions__item__extensionValue._const_tab = ____Load_Query_Complete_protocolExtensions__item__extensionValue_tab
     ___Load_Query_Complete_protocolExtensions__item__extensionValue._const_tab_at = ('..', 'id')
     ___Load_Query_Complete_protocolExtensions__item__extensionValue._const_tab_id = 'Extension'
@@ -1835,7 +1835,7 @@ class SABP_PDU_Contents:
     _____Load_Query_Failure_protocolIEs__item__id_tab_val_Value_0 = SEQ_OF(name='Value', mode=MODE_TYPE, typeref=ASN1RefType(('SABP-IEs', 'Failure-List')))
     _____Load_Query_Failure_protocolIEs__item__id_tab_val_Value_1 = SEQ_OF(name='Value', mode=MODE_TYPE, typeref=ASN1RefType(('SABP-IEs', 'Radio-Resource-Loading-List')))
     _____Load_Query_Failure_protocolIEs__item__id_tab_val_Value_2 = SEQ(name='Value', mode=MODE_TYPE, typeref=ASN1RefType(('SABP-IEs', 'Criticality-Diagnostics')))
-    ____Load_Query_Failure_protocolIEs__item__id_tab._val = ASN1Set(rv=[dict([('id', 5), ('criticality', 'reject'), ('Value', _____Load_Query_Failure_protocolIEs__item__id_tab_val_Value_0), ('presence', 'mandatory')]), dict([('id', 11), ('criticality', 'ignore'), ('Value', _____Load_Query_Failure_protocolIEs__item__id_tab_val_Value_1), ('presence', 'optional')]), dict([('id', 3), ('criticality', 'ignore'), ('Value', _____Load_Query_Failure_protocolIEs__item__id_tab_val_Value_2), ('presence', 'optional')])], rr=[], ev=None, er=[])
+    ____Load_Query_Failure_protocolIEs__item__id_tab._val = ASN1Set(rv=[dict([('id', 5), ('criticality', 'reject'), ('Value', _____Load_Query_Failure_protocolIEs__item__id_tab_val_Value_0), ('presence', 'mandatory')]), dict([('id', 11), ('criticality', 'ignore'), ('Value', _____Load_Query_Failure_protocolIEs__item__id_tab_val_Value_1), ('presence', 'optional')]), dict([('id', 3), ('criticality', 'ignore'), ('Value', _____Load_Query_Failure_protocolIEs__item__id_tab_val_Value_2), ('presence', 'optional')])], rr=[], ev=[], er=[])
     ___Load_Query_Failure_protocolIEs__item__id._const_tab = ____Load_Query_Failure_protocolIEs__item__id_tab
     ___Load_Query_Failure_protocolIEs__item__id._const_tab_at = None
     ___Load_Query_Failure_protocolIEs__item__id._const_tab_id = 'id'
@@ -1859,19 +1859,19 @@ class SABP_PDU_Contents:
     __Load_Query_Failure_protocolExtensions__item_ = SEQ(name='_item_', mode=MODE_TYPE, typeref=ASN1RefType(('SABP-Containers', 'ProtocolExtensionField')))
     ___Load_Query_Failure_protocolExtensions__item__id = INT(name='id', mode=MODE_TYPE, tag=(0, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('SABP-Containers', 'SABP-PROTOCOL-EXTENSION'), ['id']))
     ____Load_Query_Failure_protocolExtensions__item__id_tab = CLASS(name='_tab_SABP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('SABP-Containers', 'SABP-PROTOCOL-EXTENSION')))
-    ____Load_Query_Failure_protocolExtensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____Load_Query_Failure_protocolExtensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___Load_Query_Failure_protocolExtensions__item__id._const_tab = ____Load_Query_Failure_protocolExtensions__item__id_tab
     ___Load_Query_Failure_protocolExtensions__item__id._const_tab_at = None
     ___Load_Query_Failure_protocolExtensions__item__id._const_tab_id = 'id'
     ___Load_Query_Failure_protocolExtensions__item__criticality = ENUM(name='criticality', mode=MODE_TYPE, tag=(1, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('SABP-Containers', 'SABP-PROTOCOL-EXTENSION'), ['criticality']))
     ____Load_Query_Failure_protocolExtensions__item__criticality_tab = CLASS(name='_tab_SABP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('SABP-Containers', 'SABP-PROTOCOL-EXTENSION')))
-    ____Load_Query_Failure_protocolExtensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____Load_Query_Failure_protocolExtensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___Load_Query_Failure_protocolExtensions__item__criticality._const_tab = ____Load_Query_Failure_protocolExtensions__item__criticality_tab
     ___Load_Query_Failure_protocolExtensions__item__criticality._const_tab_at = ('..', 'id')
     ___Load_Query_Failure_protocolExtensions__item__criticality._const_tab_id = 'criticality'
     ___Load_Query_Failure_protocolExtensions__item__extensionValue = OPEN(name='extensionValue', mode=MODE_TYPE, tag=(2, TAG_CONTEXT_SPEC, TAG_EXPLICIT), typeref=ASN1RefClassField(('SABP-Containers', 'SABP-PROTOCOL-EXTENSION'), ['Extension']))
     ____Load_Query_Failure_protocolExtensions__item__extensionValue_tab = CLASS(name='_tab_SABP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('SABP-Containers', 'SABP-PROTOCOL-EXTENSION')))
-    ____Load_Query_Failure_protocolExtensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____Load_Query_Failure_protocolExtensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___Load_Query_Failure_protocolExtensions__item__extensionValue._const_tab = ____Load_Query_Failure_protocolExtensions__item__extensionValue_tab
     ___Load_Query_Failure_protocolExtensions__item__extensionValue._const_tab_at = ('..', 'id')
     ___Load_Query_Failure_protocolExtensions__item__extensionValue._const_tab_id = 'Extension'
@@ -1909,7 +1909,7 @@ class SABP_PDU_Contents:
     _____Message_Status_Query_protocolIEs__item__id_tab_val_Value_0 = BIT_STR(name='Value', mode=MODE_TYPE, typeref=ASN1RefType(('SABP-IEs', 'Message-Identifier')))
     _____Message_Status_Query_protocolIEs__item__id_tab_val_Value_1 = BIT_STR(name='Value', mode=MODE_TYPE, typeref=ASN1RefType(('SABP-IEs', 'Old-Serial-Number')))
     _____Message_Status_Query_protocolIEs__item__id_tab_val_Value_2 = SEQ_OF(name='Value', mode=MODE_TYPE, typeref=ASN1RefType(('SABP-IEs', 'Service-Areas-List')))
-    ____Message_Status_Query_protocolIEs__item__id_tab._val = ASN1Set(rv=[dict([('id', 6), ('criticality', 'reject'), ('Value', _____Message_Status_Query_protocolIEs__item__id_tab_val_Value_0), ('presence', 'mandatory')]), dict([('id', 10), ('criticality', 'reject'), ('Value', _____Message_Status_Query_protocolIEs__item__id_tab_val_Value_1), ('presence', 'mandatory')]), dict([('id', 15), ('criticality', 'reject'), ('Value', _____Message_Status_Query_protocolIEs__item__id_tab_val_Value_2), ('presence', 'mandatory')])], rr=[], ev=None, er=[])
+    ____Message_Status_Query_protocolIEs__item__id_tab._val = ASN1Set(rv=[dict([('id', 6), ('criticality', 'reject'), ('Value', _____Message_Status_Query_protocolIEs__item__id_tab_val_Value_0), ('presence', 'mandatory')]), dict([('id', 10), ('criticality', 'reject'), ('Value', _____Message_Status_Query_protocolIEs__item__id_tab_val_Value_1), ('presence', 'mandatory')]), dict([('id', 15), ('criticality', 'reject'), ('Value', _____Message_Status_Query_protocolIEs__item__id_tab_val_Value_2), ('presence', 'mandatory')])], rr=[], ev=[], er=[])
     ___Message_Status_Query_protocolIEs__item__id._const_tab = ____Message_Status_Query_protocolIEs__item__id_tab
     ___Message_Status_Query_protocolIEs__item__id._const_tab_at = None
     ___Message_Status_Query_protocolIEs__item__id._const_tab_id = 'id'
@@ -1933,19 +1933,19 @@ class SABP_PDU_Contents:
     __Message_Status_Query_protocolExtensions__item_ = SEQ(name='_item_', mode=MODE_TYPE, typeref=ASN1RefType(('SABP-Containers', 'ProtocolExtensionField')))
     ___Message_Status_Query_protocolExtensions__item__id = INT(name='id', mode=MODE_TYPE, tag=(0, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('SABP-Containers', 'SABP-PROTOCOL-EXTENSION'), ['id']))
     ____Message_Status_Query_protocolExtensions__item__id_tab = CLASS(name='_tab_SABP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('SABP-Containers', 'SABP-PROTOCOL-EXTENSION')))
-    ____Message_Status_Query_protocolExtensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____Message_Status_Query_protocolExtensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___Message_Status_Query_protocolExtensions__item__id._const_tab = ____Message_Status_Query_protocolExtensions__item__id_tab
     ___Message_Status_Query_protocolExtensions__item__id._const_tab_at = None
     ___Message_Status_Query_protocolExtensions__item__id._const_tab_id = 'id'
     ___Message_Status_Query_protocolExtensions__item__criticality = ENUM(name='criticality', mode=MODE_TYPE, tag=(1, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('SABP-Containers', 'SABP-PROTOCOL-EXTENSION'), ['criticality']))
     ____Message_Status_Query_protocolExtensions__item__criticality_tab = CLASS(name='_tab_SABP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('SABP-Containers', 'SABP-PROTOCOL-EXTENSION')))
-    ____Message_Status_Query_protocolExtensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____Message_Status_Query_protocolExtensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___Message_Status_Query_protocolExtensions__item__criticality._const_tab = ____Message_Status_Query_protocolExtensions__item__criticality_tab
     ___Message_Status_Query_protocolExtensions__item__criticality._const_tab_at = ('..', 'id')
     ___Message_Status_Query_protocolExtensions__item__criticality._const_tab_id = 'criticality'
     ___Message_Status_Query_protocolExtensions__item__extensionValue = OPEN(name='extensionValue', mode=MODE_TYPE, tag=(2, TAG_CONTEXT_SPEC, TAG_EXPLICIT), typeref=ASN1RefClassField(('SABP-Containers', 'SABP-PROTOCOL-EXTENSION'), ['Extension']))
     ____Message_Status_Query_protocolExtensions__item__extensionValue_tab = CLASS(name='_tab_SABP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('SABP-Containers', 'SABP-PROTOCOL-EXTENSION')))
-    ____Message_Status_Query_protocolExtensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____Message_Status_Query_protocolExtensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___Message_Status_Query_protocolExtensions__item__extensionValue._const_tab = ____Message_Status_Query_protocolExtensions__item__extensionValue_tab
     ___Message_Status_Query_protocolExtensions__item__extensionValue._const_tab_at = ('..', 'id')
     ___Message_Status_Query_protocolExtensions__item__extensionValue._const_tab_id = 'Extension'
@@ -1984,7 +1984,7 @@ class SABP_PDU_Contents:
     _____Message_Status_Query_Complete_protocolIEs__item__id_tab_val_Value_1 = BIT_STR(name='Value', mode=MODE_TYPE, typeref=ASN1RefType(('SABP-IEs', 'Old-Serial-Number')))
     _____Message_Status_Query_Complete_protocolIEs__item__id_tab_val_Value_2 = SEQ_OF(name='Value', mode=MODE_TYPE, typeref=ASN1RefType(('SABP-IEs', 'Number-of-Broadcasts-Completed-List')))
     _____Message_Status_Query_Complete_protocolIEs__item__id_tab_val_Value_3 = SEQ(name='Value', mode=MODE_TYPE, typeref=ASN1RefType(('SABP-IEs', 'Criticality-Diagnostics')))
-    ____Message_Status_Query_Complete_protocolIEs__item__id_tab._val = ASN1Set(rv=[dict([('id', 6), ('criticality', 'reject'), ('Value', _____Message_Status_Query_Complete_protocolIEs__item__id_tab_val_Value_0), ('presence', 'mandatory')]), dict([('id', 10), ('criticality', 'reject'), ('Value', _____Message_Status_Query_Complete_protocolIEs__item__id_tab_val_Value_1), ('presence', 'mandatory')]), dict([('id', 8), ('criticality', 'reject'), ('Value', _____Message_Status_Query_Complete_protocolIEs__item__id_tab_val_Value_2), ('presence', 'mandatory')]), dict([('id', 3), ('criticality', 'ignore'), ('Value', _____Message_Status_Query_Complete_protocolIEs__item__id_tab_val_Value_3), ('presence', 'optional')])], rr=[], ev=None, er=[])
+    ____Message_Status_Query_Complete_protocolIEs__item__id_tab._val = ASN1Set(rv=[dict([('id', 6), ('criticality', 'reject'), ('Value', _____Message_Status_Query_Complete_protocolIEs__item__id_tab_val_Value_0), ('presence', 'mandatory')]), dict([('id', 10), ('criticality', 'reject'), ('Value', _____Message_Status_Query_Complete_protocolIEs__item__id_tab_val_Value_1), ('presence', 'mandatory')]), dict([('id', 8), ('criticality', 'reject'), ('Value', _____Message_Status_Query_Complete_protocolIEs__item__id_tab_val_Value_2), ('presence', 'mandatory')]), dict([('id', 3), ('criticality', 'ignore'), ('Value', _____Message_Status_Query_Complete_protocolIEs__item__id_tab_val_Value_3), ('presence', 'optional')])], rr=[], ev=[], er=[])
     ___Message_Status_Query_Complete_protocolIEs__item__id._const_tab = ____Message_Status_Query_Complete_protocolIEs__item__id_tab
     ___Message_Status_Query_Complete_protocolIEs__item__id._const_tab_at = None
     ___Message_Status_Query_Complete_protocolIEs__item__id._const_tab_id = 'id'
@@ -2008,19 +2008,19 @@ class SABP_PDU_Contents:
     __Message_Status_Query_Complete_protocolExtensions__item_ = SEQ(name='_item_', mode=MODE_TYPE, typeref=ASN1RefType(('SABP-Containers', 'ProtocolExtensionField')))
     ___Message_Status_Query_Complete_protocolExtensions__item__id = INT(name='id', mode=MODE_TYPE, tag=(0, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('SABP-Containers', 'SABP-PROTOCOL-EXTENSION'), ['id']))
     ____Message_Status_Query_Complete_protocolExtensions__item__id_tab = CLASS(name='_tab_SABP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('SABP-Containers', 'SABP-PROTOCOL-EXTENSION')))
-    ____Message_Status_Query_Complete_protocolExtensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____Message_Status_Query_Complete_protocolExtensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___Message_Status_Query_Complete_protocolExtensions__item__id._const_tab = ____Message_Status_Query_Complete_protocolExtensions__item__id_tab
     ___Message_Status_Query_Complete_protocolExtensions__item__id._const_tab_at = None
     ___Message_Status_Query_Complete_protocolExtensions__item__id._const_tab_id = 'id'
     ___Message_Status_Query_Complete_protocolExtensions__item__criticality = ENUM(name='criticality', mode=MODE_TYPE, tag=(1, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('SABP-Containers', 'SABP-PROTOCOL-EXTENSION'), ['criticality']))
     ____Message_Status_Query_Complete_protocolExtensions__item__criticality_tab = CLASS(name='_tab_SABP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('SABP-Containers', 'SABP-PROTOCOL-EXTENSION')))
-    ____Message_Status_Query_Complete_protocolExtensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____Message_Status_Query_Complete_protocolExtensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___Message_Status_Query_Complete_protocolExtensions__item__criticality._const_tab = ____Message_Status_Query_Complete_protocolExtensions__item__criticality_tab
     ___Message_Status_Query_Complete_protocolExtensions__item__criticality._const_tab_at = ('..', 'id')
     ___Message_Status_Query_Complete_protocolExtensions__item__criticality._const_tab_id = 'criticality'
     ___Message_Status_Query_Complete_protocolExtensions__item__extensionValue = OPEN(name='extensionValue', mode=MODE_TYPE, tag=(2, TAG_CONTEXT_SPEC, TAG_EXPLICIT), typeref=ASN1RefClassField(('SABP-Containers', 'SABP-PROTOCOL-EXTENSION'), ['Extension']))
     ____Message_Status_Query_Complete_protocolExtensions__item__extensionValue_tab = CLASS(name='_tab_SABP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('SABP-Containers', 'SABP-PROTOCOL-EXTENSION')))
-    ____Message_Status_Query_Complete_protocolExtensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____Message_Status_Query_Complete_protocolExtensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___Message_Status_Query_Complete_protocolExtensions__item__extensionValue._const_tab = ____Message_Status_Query_Complete_protocolExtensions__item__extensionValue_tab
     ___Message_Status_Query_Complete_protocolExtensions__item__extensionValue._const_tab_at = ('..', 'id')
     ___Message_Status_Query_Complete_protocolExtensions__item__extensionValue._const_tab_id = 'Extension'
@@ -2061,7 +2061,7 @@ class SABP_PDU_Contents:
     _____Message_Status_Query_Failure_protocolIEs__item__id_tab_val_Value_2 = BIT_STR(name='Value', mode=MODE_TYPE, typeref=ASN1RefType(('SABP-IEs', 'Old-Serial-Number')))
     _____Message_Status_Query_Failure_protocolIEs__item__id_tab_val_Value_3 = SEQ_OF(name='Value', mode=MODE_TYPE, typeref=ASN1RefType(('SABP-IEs', 'Number-of-Broadcasts-Completed-List')))
     _____Message_Status_Query_Failure_protocolIEs__item__id_tab_val_Value_4 = SEQ(name='Value', mode=MODE_TYPE, typeref=ASN1RefType(('SABP-IEs', 'Criticality-Diagnostics')))
-    ____Message_Status_Query_Failure_protocolIEs__item__id_tab._val = ASN1Set(rv=[dict([('id', 6), ('criticality', 'reject'), ('Value', _____Message_Status_Query_Failure_protocolIEs__item__id_tab_val_Value_0), ('presence', 'mandatory')]), dict([('id', 5), ('criticality', 'reject'), ('Value', _____Message_Status_Query_Failure_protocolIEs__item__id_tab_val_Value_1), ('presence', 'mandatory')]), dict([('id', 10), ('criticality', 'reject'), ('Value', _____Message_Status_Query_Failure_protocolIEs__item__id_tab_val_Value_2), ('presence', 'mandatory')]), dict([('id', 8), ('criticality', 'ignore'), ('Value', _____Message_Status_Query_Failure_protocolIEs__item__id_tab_val_Value_3), ('presence', 'optional')]), dict([('id', 3), ('criticality', 'ignore'), ('Value', _____Message_Status_Query_Failure_protocolIEs__item__id_tab_val_Value_4), ('presence', 'optional')])], rr=[], ev=None, er=[])
+    ____Message_Status_Query_Failure_protocolIEs__item__id_tab._val = ASN1Set(rv=[dict([('id', 6), ('criticality', 'reject'), ('Value', _____Message_Status_Query_Failure_protocolIEs__item__id_tab_val_Value_0), ('presence', 'mandatory')]), dict([('id', 5), ('criticality', 'reject'), ('Value', _____Message_Status_Query_Failure_protocolIEs__item__id_tab_val_Value_1), ('presence', 'mandatory')]), dict([('id', 10), ('criticality', 'reject'), ('Value', _____Message_Status_Query_Failure_protocolIEs__item__id_tab_val_Value_2), ('presence', 'mandatory')]), dict([('id', 8), ('criticality', 'ignore'), ('Value', _____Message_Status_Query_Failure_protocolIEs__item__id_tab_val_Value_3), ('presence', 'optional')]), dict([('id', 3), ('criticality', 'ignore'), ('Value', _____Message_Status_Query_Failure_protocolIEs__item__id_tab_val_Value_4), ('presence', 'optional')])], rr=[], ev=[], er=[])
     ___Message_Status_Query_Failure_protocolIEs__item__id._const_tab = ____Message_Status_Query_Failure_protocolIEs__item__id_tab
     ___Message_Status_Query_Failure_protocolIEs__item__id._const_tab_at = None
     ___Message_Status_Query_Failure_protocolIEs__item__id._const_tab_id = 'id'
@@ -2085,19 +2085,19 @@ class SABP_PDU_Contents:
     __Message_Status_Query_Failure_protocolExtensions__item_ = SEQ(name='_item_', mode=MODE_TYPE, typeref=ASN1RefType(('SABP-Containers', 'ProtocolExtensionField')))
     ___Message_Status_Query_Failure_protocolExtensions__item__id = INT(name='id', mode=MODE_TYPE, tag=(0, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('SABP-Containers', 'SABP-PROTOCOL-EXTENSION'), ['id']))
     ____Message_Status_Query_Failure_protocolExtensions__item__id_tab = CLASS(name='_tab_SABP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('SABP-Containers', 'SABP-PROTOCOL-EXTENSION')))
-    ____Message_Status_Query_Failure_protocolExtensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____Message_Status_Query_Failure_protocolExtensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___Message_Status_Query_Failure_protocolExtensions__item__id._const_tab = ____Message_Status_Query_Failure_protocolExtensions__item__id_tab
     ___Message_Status_Query_Failure_protocolExtensions__item__id._const_tab_at = None
     ___Message_Status_Query_Failure_protocolExtensions__item__id._const_tab_id = 'id'
     ___Message_Status_Query_Failure_protocolExtensions__item__criticality = ENUM(name='criticality', mode=MODE_TYPE, tag=(1, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('SABP-Containers', 'SABP-PROTOCOL-EXTENSION'), ['criticality']))
     ____Message_Status_Query_Failure_protocolExtensions__item__criticality_tab = CLASS(name='_tab_SABP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('SABP-Containers', 'SABP-PROTOCOL-EXTENSION')))
-    ____Message_Status_Query_Failure_protocolExtensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____Message_Status_Query_Failure_protocolExtensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___Message_Status_Query_Failure_protocolExtensions__item__criticality._const_tab = ____Message_Status_Query_Failure_protocolExtensions__item__criticality_tab
     ___Message_Status_Query_Failure_protocolExtensions__item__criticality._const_tab_at = ('..', 'id')
     ___Message_Status_Query_Failure_protocolExtensions__item__criticality._const_tab_id = 'criticality'
     ___Message_Status_Query_Failure_protocolExtensions__item__extensionValue = OPEN(name='extensionValue', mode=MODE_TYPE, tag=(2, TAG_CONTEXT_SPEC, TAG_EXPLICIT), typeref=ASN1RefClassField(('SABP-Containers', 'SABP-PROTOCOL-EXTENSION'), ['Extension']))
     ____Message_Status_Query_Failure_protocolExtensions__item__extensionValue_tab = CLASS(name='_tab_SABP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('SABP-Containers', 'SABP-PROTOCOL-EXTENSION')))
-    ____Message_Status_Query_Failure_protocolExtensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____Message_Status_Query_Failure_protocolExtensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___Message_Status_Query_Failure_protocolExtensions__item__extensionValue._const_tab = ____Message_Status_Query_Failure_protocolExtensions__item__extensionValue_tab
     ___Message_Status_Query_Failure_protocolExtensions__item__extensionValue._const_tab_at = ('..', 'id')
     ___Message_Status_Query_Failure_protocolExtensions__item__extensionValue._const_tab_id = 'Extension'
@@ -2135,7 +2135,7 @@ class SABP_PDU_Contents:
     ___Reset_protocolIEs__item__id = INT(name='id', mode=MODE_TYPE, tag=(0, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('SABP-Containers', 'SABP-PROTOCOL-IES'), ['id']))
     ____Reset_protocolIEs__item__id_tab = CLASS(name='_tab_SABP-PROTOCOL-IES', mode=MODE_SET, typeref=ASN1RefType(('SABP-Containers', 'SABP-PROTOCOL-IES')))
     _____Reset_protocolIEs__item__id_tab_val_Value_0 = SEQ_OF(name='Value', mode=MODE_TYPE, typeref=ASN1RefType(('SABP-IEs', 'Service-Areas-List')))
-    ____Reset_protocolIEs__item__id_tab._val = ASN1Set(rv=[dict([('id', 15), ('criticality', 'reject'), ('Value', _____Reset_protocolIEs__item__id_tab_val_Value_0), ('presence', 'mandatory')])], rr=[], ev=None, er=[])
+    ____Reset_protocolIEs__item__id_tab._val = ASN1Set(rv=[dict([('id', 15), ('criticality', 'reject'), ('Value', _____Reset_protocolIEs__item__id_tab_val_Value_0), ('presence', 'mandatory')])], rr=[], ev=[], er=[])
     ___Reset_protocolIEs__item__id._const_tab = ____Reset_protocolIEs__item__id_tab
     ___Reset_protocolIEs__item__id._const_tab_at = None
     ___Reset_protocolIEs__item__id._const_tab_id = 'id'
@@ -2159,19 +2159,19 @@ class SABP_PDU_Contents:
     __Reset_protocolExtensions__item_ = SEQ(name='_item_', mode=MODE_TYPE, typeref=ASN1RefType(('SABP-Containers', 'ProtocolExtensionField')))
     ___Reset_protocolExtensions__item__id = INT(name='id', mode=MODE_TYPE, tag=(0, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('SABP-Containers', 'SABP-PROTOCOL-EXTENSION'), ['id']))
     ____Reset_protocolExtensions__item__id_tab = CLASS(name='_tab_SABP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('SABP-Containers', 'SABP-PROTOCOL-EXTENSION')))
-    ____Reset_protocolExtensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____Reset_protocolExtensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___Reset_protocolExtensions__item__id._const_tab = ____Reset_protocolExtensions__item__id_tab
     ___Reset_protocolExtensions__item__id._const_tab_at = None
     ___Reset_protocolExtensions__item__id._const_tab_id = 'id'
     ___Reset_protocolExtensions__item__criticality = ENUM(name='criticality', mode=MODE_TYPE, tag=(1, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('SABP-Containers', 'SABP-PROTOCOL-EXTENSION'), ['criticality']))
     ____Reset_protocolExtensions__item__criticality_tab = CLASS(name='_tab_SABP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('SABP-Containers', 'SABP-PROTOCOL-EXTENSION')))
-    ____Reset_protocolExtensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____Reset_protocolExtensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___Reset_protocolExtensions__item__criticality._const_tab = ____Reset_protocolExtensions__item__criticality_tab
     ___Reset_protocolExtensions__item__criticality._const_tab_at = ('..', 'id')
     ___Reset_protocolExtensions__item__criticality._const_tab_id = 'criticality'
     ___Reset_protocolExtensions__item__extensionValue = OPEN(name='extensionValue', mode=MODE_TYPE, tag=(2, TAG_CONTEXT_SPEC, TAG_EXPLICIT), typeref=ASN1RefClassField(('SABP-Containers', 'SABP-PROTOCOL-EXTENSION'), ['Extension']))
     ____Reset_protocolExtensions__item__extensionValue_tab = CLASS(name='_tab_SABP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('SABP-Containers', 'SABP-PROTOCOL-EXTENSION')))
-    ____Reset_protocolExtensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____Reset_protocolExtensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___Reset_protocolExtensions__item__extensionValue._const_tab = ____Reset_protocolExtensions__item__extensionValue_tab
     ___Reset_protocolExtensions__item__extensionValue._const_tab_at = ('..', 'id')
     ___Reset_protocolExtensions__item__extensionValue._const_tab_id = 'Extension'
@@ -2206,7 +2206,7 @@ class SABP_PDU_Contents:
     ____Reset_Complete_protocolIEs__item__id_tab = CLASS(name='_tab_SABP-PROTOCOL-IES', mode=MODE_SET, typeref=ASN1RefType(('SABP-Containers', 'SABP-PROTOCOL-IES')))
     _____Reset_Complete_protocolIEs__item__id_tab_val_Value_0 = SEQ_OF(name='Value', mode=MODE_TYPE, typeref=ASN1RefType(('SABP-IEs', 'Service-Areas-List')))
     _____Reset_Complete_protocolIEs__item__id_tab_val_Value_1 = SEQ(name='Value', mode=MODE_TYPE, typeref=ASN1RefType(('SABP-IEs', 'Criticality-Diagnostics')))
-    ____Reset_Complete_protocolIEs__item__id_tab._val = ASN1Set(rv=[dict([('id', 15), ('criticality', 'reject'), ('Value', _____Reset_Complete_protocolIEs__item__id_tab_val_Value_0), ('presence', 'mandatory')]), dict([('id', 3), ('criticality', 'ignore'), ('Value', _____Reset_Complete_protocolIEs__item__id_tab_val_Value_1), ('presence', 'optional')])], rr=[], ev=None, er=[])
+    ____Reset_Complete_protocolIEs__item__id_tab._val = ASN1Set(rv=[dict([('id', 15), ('criticality', 'reject'), ('Value', _____Reset_Complete_protocolIEs__item__id_tab_val_Value_0), ('presence', 'mandatory')]), dict([('id', 3), ('criticality', 'ignore'), ('Value', _____Reset_Complete_protocolIEs__item__id_tab_val_Value_1), ('presence', 'optional')])], rr=[], ev=[], er=[])
     ___Reset_Complete_protocolIEs__item__id._const_tab = ____Reset_Complete_protocolIEs__item__id_tab
     ___Reset_Complete_protocolIEs__item__id._const_tab_at = None
     ___Reset_Complete_protocolIEs__item__id._const_tab_id = 'id'
@@ -2230,19 +2230,19 @@ class SABP_PDU_Contents:
     __Reset_Complete_protocolExtensions__item_ = SEQ(name='_item_', mode=MODE_TYPE, typeref=ASN1RefType(('SABP-Containers', 'ProtocolExtensionField')))
     ___Reset_Complete_protocolExtensions__item__id = INT(name='id', mode=MODE_TYPE, tag=(0, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('SABP-Containers', 'SABP-PROTOCOL-EXTENSION'), ['id']))
     ____Reset_Complete_protocolExtensions__item__id_tab = CLASS(name='_tab_SABP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('SABP-Containers', 'SABP-PROTOCOL-EXTENSION')))
-    ____Reset_Complete_protocolExtensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____Reset_Complete_protocolExtensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___Reset_Complete_protocolExtensions__item__id._const_tab = ____Reset_Complete_protocolExtensions__item__id_tab
     ___Reset_Complete_protocolExtensions__item__id._const_tab_at = None
     ___Reset_Complete_protocolExtensions__item__id._const_tab_id = 'id'
     ___Reset_Complete_protocolExtensions__item__criticality = ENUM(name='criticality', mode=MODE_TYPE, tag=(1, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('SABP-Containers', 'SABP-PROTOCOL-EXTENSION'), ['criticality']))
     ____Reset_Complete_protocolExtensions__item__criticality_tab = CLASS(name='_tab_SABP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('SABP-Containers', 'SABP-PROTOCOL-EXTENSION')))
-    ____Reset_Complete_protocolExtensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____Reset_Complete_protocolExtensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___Reset_Complete_protocolExtensions__item__criticality._const_tab = ____Reset_Complete_protocolExtensions__item__criticality_tab
     ___Reset_Complete_protocolExtensions__item__criticality._const_tab_at = ('..', 'id')
     ___Reset_Complete_protocolExtensions__item__criticality._const_tab_id = 'criticality'
     ___Reset_Complete_protocolExtensions__item__extensionValue = OPEN(name='extensionValue', mode=MODE_TYPE, tag=(2, TAG_CONTEXT_SPEC, TAG_EXPLICIT), typeref=ASN1RefClassField(('SABP-Containers', 'SABP-PROTOCOL-EXTENSION'), ['Extension']))
     ____Reset_Complete_protocolExtensions__item__extensionValue_tab = CLASS(name='_tab_SABP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('SABP-Containers', 'SABP-PROTOCOL-EXTENSION')))
-    ____Reset_Complete_protocolExtensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____Reset_Complete_protocolExtensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___Reset_Complete_protocolExtensions__item__extensionValue._const_tab = ____Reset_Complete_protocolExtensions__item__extensionValue_tab
     ___Reset_Complete_protocolExtensions__item__extensionValue._const_tab_at = ('..', 'id')
     ___Reset_Complete_protocolExtensions__item__extensionValue._const_tab_id = 'Extension'
@@ -2279,7 +2279,7 @@ class SABP_PDU_Contents:
     _____Reset_Failure_protocolIEs__item__id_tab_val_Value_0 = SEQ_OF(name='Value', mode=MODE_TYPE, typeref=ASN1RefType(('SABP-IEs', 'Failure-List')))
     _____Reset_Failure_protocolIEs__item__id_tab_val_Value_1 = SEQ_OF(name='Value', mode=MODE_TYPE, typeref=ASN1RefType(('SABP-IEs', 'Service-Areas-List')))
     _____Reset_Failure_protocolIEs__item__id_tab_val_Value_2 = SEQ(name='Value', mode=MODE_TYPE, typeref=ASN1RefType(('SABP-IEs', 'Criticality-Diagnostics')))
-    ____Reset_Failure_protocolIEs__item__id_tab._val = ASN1Set(rv=[dict([('id', 5), ('criticality', 'reject'), ('Value', _____Reset_Failure_protocolIEs__item__id_tab_val_Value_0), ('presence', 'mandatory')]), dict([('id', 15), ('criticality', 'reject'), ('Value', _____Reset_Failure_protocolIEs__item__id_tab_val_Value_1), ('presence', 'optional')]), dict([('id', 3), ('criticality', 'ignore'), ('Value', _____Reset_Failure_protocolIEs__item__id_tab_val_Value_2), ('presence', 'optional')])], rr=[], ev=None, er=[])
+    ____Reset_Failure_protocolIEs__item__id_tab._val = ASN1Set(rv=[dict([('id', 5), ('criticality', 'reject'), ('Value', _____Reset_Failure_protocolIEs__item__id_tab_val_Value_0), ('presence', 'mandatory')]), dict([('id', 15), ('criticality', 'reject'), ('Value', _____Reset_Failure_protocolIEs__item__id_tab_val_Value_1), ('presence', 'optional')]), dict([('id', 3), ('criticality', 'ignore'), ('Value', _____Reset_Failure_protocolIEs__item__id_tab_val_Value_2), ('presence', 'optional')])], rr=[], ev=[], er=[])
     ___Reset_Failure_protocolIEs__item__id._const_tab = ____Reset_Failure_protocolIEs__item__id_tab
     ___Reset_Failure_protocolIEs__item__id._const_tab_at = None
     ___Reset_Failure_protocolIEs__item__id._const_tab_id = 'id'
@@ -2303,19 +2303,19 @@ class SABP_PDU_Contents:
     __Reset_Failure_protocolExtensions__item_ = SEQ(name='_item_', mode=MODE_TYPE, typeref=ASN1RefType(('SABP-Containers', 'ProtocolExtensionField')))
     ___Reset_Failure_protocolExtensions__item__id = INT(name='id', mode=MODE_TYPE, tag=(0, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('SABP-Containers', 'SABP-PROTOCOL-EXTENSION'), ['id']))
     ____Reset_Failure_protocolExtensions__item__id_tab = CLASS(name='_tab_SABP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('SABP-Containers', 'SABP-PROTOCOL-EXTENSION')))
-    ____Reset_Failure_protocolExtensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____Reset_Failure_protocolExtensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___Reset_Failure_protocolExtensions__item__id._const_tab = ____Reset_Failure_protocolExtensions__item__id_tab
     ___Reset_Failure_protocolExtensions__item__id._const_tab_at = None
     ___Reset_Failure_protocolExtensions__item__id._const_tab_id = 'id'
     ___Reset_Failure_protocolExtensions__item__criticality = ENUM(name='criticality', mode=MODE_TYPE, tag=(1, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('SABP-Containers', 'SABP-PROTOCOL-EXTENSION'), ['criticality']))
     ____Reset_Failure_protocolExtensions__item__criticality_tab = CLASS(name='_tab_SABP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('SABP-Containers', 'SABP-PROTOCOL-EXTENSION')))
-    ____Reset_Failure_protocolExtensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____Reset_Failure_protocolExtensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___Reset_Failure_protocolExtensions__item__criticality._const_tab = ____Reset_Failure_protocolExtensions__item__criticality_tab
     ___Reset_Failure_protocolExtensions__item__criticality._const_tab_at = ('..', 'id')
     ___Reset_Failure_protocolExtensions__item__criticality._const_tab_id = 'criticality'
     ___Reset_Failure_protocolExtensions__item__extensionValue = OPEN(name='extensionValue', mode=MODE_TYPE, tag=(2, TAG_CONTEXT_SPEC, TAG_EXPLICIT), typeref=ASN1RefClassField(('SABP-Containers', 'SABP-PROTOCOL-EXTENSION'), ['Extension']))
     ____Reset_Failure_protocolExtensions__item__extensionValue_tab = CLASS(name='_tab_SABP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('SABP-Containers', 'SABP-PROTOCOL-EXTENSION')))
-    ____Reset_Failure_protocolExtensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____Reset_Failure_protocolExtensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___Reset_Failure_protocolExtensions__item__extensionValue._const_tab = ____Reset_Failure_protocolExtensions__item__extensionValue_tab
     ___Reset_Failure_protocolExtensions__item__extensionValue._const_tab_at = ('..', 'id')
     ___Reset_Failure_protocolExtensions__item__extensionValue._const_tab_id = 'Extension'
@@ -2352,7 +2352,7 @@ class SABP_PDU_Contents:
     ____Restart_protocolIEs__item__id_tab = CLASS(name='_tab_SABP-PROTOCOL-IES', mode=MODE_SET, typeref=ASN1RefType(('SABP-Containers', 'SABP-PROTOCOL-IES')))
     _____Restart_protocolIEs__item__id_tab_val_Value_0 = SEQ_OF(name='Value', mode=MODE_TYPE, typeref=ASN1RefType(('SABP-IEs', 'Service-Areas-List')))
     _____Restart_protocolIEs__item__id_tab_val_Value_1 = ENUM(name='Value', mode=MODE_TYPE, typeref=ASN1RefType(('SABP-IEs', 'Recovery-Indication')))
-    ____Restart_protocolIEs__item__id_tab._val = ASN1Set(rv=[dict([('id', 15), ('criticality', 'ignore'), ('Value', _____Restart_protocolIEs__item__id_tab_val_Value_0), ('presence', 'mandatory')]), dict([('id', 12), ('criticality', 'ignore'), ('Value', _____Restart_protocolIEs__item__id_tab_val_Value_1), ('presence', 'optional')])], rr=[], ev=None, er=[])
+    ____Restart_protocolIEs__item__id_tab._val = ASN1Set(rv=[dict([('id', 15), ('criticality', 'ignore'), ('Value', _____Restart_protocolIEs__item__id_tab_val_Value_0), ('presence', 'mandatory')]), dict([('id', 12), ('criticality', 'ignore'), ('Value', _____Restart_protocolIEs__item__id_tab_val_Value_1), ('presence', 'optional')])], rr=[], ev=[], er=[])
     ___Restart_protocolIEs__item__id._const_tab = ____Restart_protocolIEs__item__id_tab
     ___Restart_protocolIEs__item__id._const_tab_at = None
     ___Restart_protocolIEs__item__id._const_tab_id = 'id'
@@ -2376,19 +2376,19 @@ class SABP_PDU_Contents:
     __Restart_protocolExtensions__item_ = SEQ(name='_item_', mode=MODE_TYPE, typeref=ASN1RefType(('SABP-Containers', 'ProtocolExtensionField')))
     ___Restart_protocolExtensions__item__id = INT(name='id', mode=MODE_TYPE, tag=(0, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('SABP-Containers', 'SABP-PROTOCOL-EXTENSION'), ['id']))
     ____Restart_protocolExtensions__item__id_tab = CLASS(name='_tab_SABP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('SABP-Containers', 'SABP-PROTOCOL-EXTENSION')))
-    ____Restart_protocolExtensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____Restart_protocolExtensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___Restart_protocolExtensions__item__id._const_tab = ____Restart_protocolExtensions__item__id_tab
     ___Restart_protocolExtensions__item__id._const_tab_at = None
     ___Restart_protocolExtensions__item__id._const_tab_id = 'id'
     ___Restart_protocolExtensions__item__criticality = ENUM(name='criticality', mode=MODE_TYPE, tag=(1, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('SABP-Containers', 'SABP-PROTOCOL-EXTENSION'), ['criticality']))
     ____Restart_protocolExtensions__item__criticality_tab = CLASS(name='_tab_SABP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('SABP-Containers', 'SABP-PROTOCOL-EXTENSION')))
-    ____Restart_protocolExtensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____Restart_protocolExtensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___Restart_protocolExtensions__item__criticality._const_tab = ____Restart_protocolExtensions__item__criticality_tab
     ___Restart_protocolExtensions__item__criticality._const_tab_at = ('..', 'id')
     ___Restart_protocolExtensions__item__criticality._const_tab_id = 'criticality'
     ___Restart_protocolExtensions__item__extensionValue = OPEN(name='extensionValue', mode=MODE_TYPE, tag=(2, TAG_CONTEXT_SPEC, TAG_EXPLICIT), typeref=ASN1RefClassField(('SABP-Containers', 'SABP-PROTOCOL-EXTENSION'), ['Extension']))
     ____Restart_protocolExtensions__item__extensionValue_tab = CLASS(name='_tab_SABP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('SABP-Containers', 'SABP-PROTOCOL-EXTENSION')))
-    ____Restart_protocolExtensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____Restart_protocolExtensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___Restart_protocolExtensions__item__extensionValue._const_tab = ____Restart_protocolExtensions__item__extensionValue_tab
     ___Restart_protocolExtensions__item__extensionValue._const_tab_at = ('..', 'id')
     ___Restart_protocolExtensions__item__extensionValue._const_tab_id = 'Extension'
@@ -2423,7 +2423,7 @@ class SABP_PDU_Contents:
     ___Failure_protocolIEs__item__id = INT(name='id', mode=MODE_TYPE, tag=(0, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('SABP-Containers', 'SABP-PROTOCOL-IES'), ['id']))
     ____Failure_protocolIEs__item__id_tab = CLASS(name='_tab_SABP-PROTOCOL-IES', mode=MODE_SET, typeref=ASN1RefType(('SABP-Containers', 'SABP-PROTOCOL-IES')))
     _____Failure_protocolIEs__item__id_tab_val_Value_0 = SEQ_OF(name='Value', mode=MODE_TYPE, typeref=ASN1RefType(('SABP-IEs', 'Service-Areas-List')))
-    ____Failure_protocolIEs__item__id_tab._val = ASN1Set(rv=[dict([('id', 15), ('criticality', 'ignore'), ('Value', _____Failure_protocolIEs__item__id_tab_val_Value_0), ('presence', 'mandatory')])], rr=[], ev=None, er=[])
+    ____Failure_protocolIEs__item__id_tab._val = ASN1Set(rv=[dict([('id', 15), ('criticality', 'ignore'), ('Value', _____Failure_protocolIEs__item__id_tab_val_Value_0), ('presence', 'mandatory')])], rr=[], ev=[], er=[])
     ___Failure_protocolIEs__item__id._const_tab = ____Failure_protocolIEs__item__id_tab
     ___Failure_protocolIEs__item__id._const_tab_at = None
     ___Failure_protocolIEs__item__id._const_tab_id = 'id'
@@ -2447,19 +2447,19 @@ class SABP_PDU_Contents:
     __Failure_protocolExtensions__item_ = SEQ(name='_item_', mode=MODE_TYPE, typeref=ASN1RefType(('SABP-Containers', 'ProtocolExtensionField')))
     ___Failure_protocolExtensions__item__id = INT(name='id', mode=MODE_TYPE, tag=(0, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('SABP-Containers', 'SABP-PROTOCOL-EXTENSION'), ['id']))
     ____Failure_protocolExtensions__item__id_tab = CLASS(name='_tab_SABP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('SABP-Containers', 'SABP-PROTOCOL-EXTENSION')))
-    ____Failure_protocolExtensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____Failure_protocolExtensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___Failure_protocolExtensions__item__id._const_tab = ____Failure_protocolExtensions__item__id_tab
     ___Failure_protocolExtensions__item__id._const_tab_at = None
     ___Failure_protocolExtensions__item__id._const_tab_id = 'id'
     ___Failure_protocolExtensions__item__criticality = ENUM(name='criticality', mode=MODE_TYPE, tag=(1, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('SABP-Containers', 'SABP-PROTOCOL-EXTENSION'), ['criticality']))
     ____Failure_protocolExtensions__item__criticality_tab = CLASS(name='_tab_SABP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('SABP-Containers', 'SABP-PROTOCOL-EXTENSION')))
-    ____Failure_protocolExtensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____Failure_protocolExtensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___Failure_protocolExtensions__item__criticality._const_tab = ____Failure_protocolExtensions__item__criticality_tab
     ___Failure_protocolExtensions__item__criticality._const_tab_at = ('..', 'id')
     ___Failure_protocolExtensions__item__criticality._const_tab_id = 'criticality'
     ___Failure_protocolExtensions__item__extensionValue = OPEN(name='extensionValue', mode=MODE_TYPE, tag=(2, TAG_CONTEXT_SPEC, TAG_EXPLICIT), typeref=ASN1RefClassField(('SABP-Containers', 'SABP-PROTOCOL-EXTENSION'), ['Extension']))
     ____Failure_protocolExtensions__item__extensionValue_tab = CLASS(name='_tab_SABP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('SABP-Containers', 'SABP-PROTOCOL-EXTENSION')))
-    ____Failure_protocolExtensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____Failure_protocolExtensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___Failure_protocolExtensions__item__extensionValue._const_tab = ____Failure_protocolExtensions__item__extensionValue_tab
     ___Failure_protocolExtensions__item__extensionValue._const_tab_at = ('..', 'id')
     ___Failure_protocolExtensions__item__extensionValue._const_tab_id = 'Extension'
@@ -2496,7 +2496,7 @@ class SABP_PDU_Contents:
     _____Error_Indication_protocolIEs__item__id_tab_val_Value_1 = BIT_STR(name='Value', mode=MODE_TYPE, typeref=ASN1RefType(('SABP-IEs', 'Serial-Number')))
     _____Error_Indication_protocolIEs__item__id_tab_val_Value_2 = INT(name='Value', mode=MODE_TYPE, typeref=ASN1RefType(('SABP-IEs', 'Cause')))
     _____Error_Indication_protocolIEs__item__id_tab_val_Value_3 = SEQ(name='Value', mode=MODE_TYPE, typeref=ASN1RefType(('SABP-IEs', 'Criticality-Diagnostics')))
-    ____Error_Indication_protocolIEs__item__id_tab._val = ASN1Set(rv=[dict([('id', 6), ('criticality', 'ignore'), ('Value', _____Error_Indication_protocolIEs__item__id_tab_val_Value_0), ('presence', 'optional')]), dict([('id', 14), ('criticality', 'ignore'), ('Value', _____Error_Indication_protocolIEs__item__id_tab_val_Value_1), ('presence', 'optional')]), dict([('id', 2), ('criticality', 'ignore'), ('Value', _____Error_Indication_protocolIEs__item__id_tab_val_Value_2), ('presence', 'optional')]), dict([('id', 3), ('criticality', 'ignore'), ('Value', _____Error_Indication_protocolIEs__item__id_tab_val_Value_3), ('presence', 'optional')])], rr=[], ev=None, er=[])
+    ____Error_Indication_protocolIEs__item__id_tab._val = ASN1Set(rv=[dict([('id', 6), ('criticality', 'ignore'), ('Value', _____Error_Indication_protocolIEs__item__id_tab_val_Value_0), ('presence', 'optional')]), dict([('id', 14), ('criticality', 'ignore'), ('Value', _____Error_Indication_protocolIEs__item__id_tab_val_Value_1), ('presence', 'optional')]), dict([('id', 2), ('criticality', 'ignore'), ('Value', _____Error_Indication_protocolIEs__item__id_tab_val_Value_2), ('presence', 'optional')]), dict([('id', 3), ('criticality', 'ignore'), ('Value', _____Error_Indication_protocolIEs__item__id_tab_val_Value_3), ('presence', 'optional')])], rr=[], ev=[], er=[])
     ___Error_Indication_protocolIEs__item__id._const_tab = ____Error_Indication_protocolIEs__item__id_tab
     ___Error_Indication_protocolIEs__item__id._const_tab_at = None
     ___Error_Indication_protocolIEs__item__id._const_tab_id = 'id'
@@ -2520,19 +2520,19 @@ class SABP_PDU_Contents:
     __Error_Indication_protocolExtensions__item_ = SEQ(name='_item_', mode=MODE_TYPE, typeref=ASN1RefType(('SABP-Containers', 'ProtocolExtensionField')))
     ___Error_Indication_protocolExtensions__item__id = INT(name='id', mode=MODE_TYPE, tag=(0, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('SABP-Containers', 'SABP-PROTOCOL-EXTENSION'), ['id']))
     ____Error_Indication_protocolExtensions__item__id_tab = CLASS(name='_tab_SABP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('SABP-Containers', 'SABP-PROTOCOL-EXTENSION')))
-    ____Error_Indication_protocolExtensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____Error_Indication_protocolExtensions__item__id_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___Error_Indication_protocolExtensions__item__id._const_tab = ____Error_Indication_protocolExtensions__item__id_tab
     ___Error_Indication_protocolExtensions__item__id._const_tab_at = None
     ___Error_Indication_protocolExtensions__item__id._const_tab_id = 'id'
     ___Error_Indication_protocolExtensions__item__criticality = ENUM(name='criticality', mode=MODE_TYPE, tag=(1, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefClassField(('SABP-Containers', 'SABP-PROTOCOL-EXTENSION'), ['criticality']))
     ____Error_Indication_protocolExtensions__item__criticality_tab = CLASS(name='_tab_SABP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('SABP-Containers', 'SABP-PROTOCOL-EXTENSION')))
-    ____Error_Indication_protocolExtensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____Error_Indication_protocolExtensions__item__criticality_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___Error_Indication_protocolExtensions__item__criticality._const_tab = ____Error_Indication_protocolExtensions__item__criticality_tab
     ___Error_Indication_protocolExtensions__item__criticality._const_tab_at = ('..', 'id')
     ___Error_Indication_protocolExtensions__item__criticality._const_tab_id = 'criticality'
     ___Error_Indication_protocolExtensions__item__extensionValue = OPEN(name='extensionValue', mode=MODE_TYPE, tag=(2, TAG_CONTEXT_SPEC, TAG_EXPLICIT), typeref=ASN1RefClassField(('SABP-Containers', 'SABP-PROTOCOL-EXTENSION'), ['Extension']))
     ____Error_Indication_protocolExtensions__item__extensionValue_tab = CLASS(name='_tab_SABP-PROTOCOL-EXTENSION', mode=MODE_SET, typeref=ASN1RefType(('SABP-Containers', 'SABP-PROTOCOL-EXTENSION')))
-    ____Error_Indication_protocolExtensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    ____Error_Indication_protocolExtensions__item__extensionValue_tab._val = ASN1Set(rv=[], rr=[], ev=[], er=[])
     ___Error_Indication_protocolExtensions__item__extensionValue._const_tab = ____Error_Indication_protocolExtensions__item__extensionValue_tab
     ___Error_Indication_protocolExtensions__item__extensionValue._const_tab_at = ('..', 'id')
     ___Error_Indication_protocolExtensions__item__extensionValue._const_tab_id = 'Extension'
@@ -3110,7 +3110,7 @@ class SABP_PDU_Descriptions:
     ___InitiatingMessage_procedureCode_tab_val_InitiatingMessage_5 = SEQ(name='InitiatingMessage', mode=MODE_TYPE, typeref=ASN1RefType(('SABP-PDU-Contents', 'Restart')))
     ___InitiatingMessage_procedureCode_tab_val_InitiatingMessage_6 = SEQ(name='InitiatingMessage', mode=MODE_TYPE, typeref=ASN1RefType(('SABP-PDU-Contents', 'Failure')))
     ___InitiatingMessage_procedureCode_tab_val_InitiatingMessage_7 = SEQ(name='InitiatingMessage', mode=MODE_TYPE, typeref=ASN1RefType(('SABP-PDU-Contents', 'Error-Indication')))
-    __InitiatingMessage_procedureCode_tab._val = ASN1Set(rv=[dict([('InitiatingMessage', ___InitiatingMessage_procedureCode_tab_val_InitiatingMessage_0), ('SuccessfulOutcome', ___InitiatingMessage_procedureCode_tab_val_SuccessfulOutcome_0), ('UnsuccessfulOutcome', ___InitiatingMessage_procedureCode_tab_val_UnsuccessfulOutcome_0), ('procedureCode', 0), ('criticality', 'reject')]), dict([('InitiatingMessage', ___InitiatingMessage_procedureCode_tab_val_InitiatingMessage_1), ('SuccessfulOutcome', ___InitiatingMessage_procedureCode_tab_val_SuccessfulOutcome_1), ('UnsuccessfulOutcome', ___InitiatingMessage_procedureCode_tab_val_UnsuccessfulOutcome_1), ('procedureCode', 1), ('criticality', 'reject')]), dict([('InitiatingMessage', ___InitiatingMessage_procedureCode_tab_val_InitiatingMessage_2), ('SuccessfulOutcome', ___InitiatingMessage_procedureCode_tab_val_SuccessfulOutcome_2), ('UnsuccessfulOutcome', ___InitiatingMessage_procedureCode_tab_val_UnsuccessfulOutcome_2), ('procedureCode', 2), ('criticality', 'reject')]), dict([('InitiatingMessage', ___InitiatingMessage_procedureCode_tab_val_InitiatingMessage_3), ('SuccessfulOutcome', ___InitiatingMessage_procedureCode_tab_val_SuccessfulOutcome_3), ('UnsuccessfulOutcome', ___InitiatingMessage_procedureCode_tab_val_UnsuccessfulOutcome_3), ('procedureCode', 3), ('criticality', 'reject')]), dict([('InitiatingMessage', ___InitiatingMessage_procedureCode_tab_val_InitiatingMessage_4), ('SuccessfulOutcome', ___InitiatingMessage_procedureCode_tab_val_SuccessfulOutcome_4), ('UnsuccessfulOutcome', ___InitiatingMessage_procedureCode_tab_val_UnsuccessfulOutcome_4), ('procedureCode', 5), ('criticality', 'reject')]), dict([('InitiatingMessage', ___InitiatingMessage_procedureCode_tab_val_InitiatingMessage_5), ('procedureCode', 4), ('criticality', 'ignore')]), dict([('InitiatingMessage', ___InitiatingMessage_procedureCode_tab_val_InitiatingMessage_6), ('procedureCode', 6), ('criticality', 'ignore')]), dict([('InitiatingMessage', ___InitiatingMessage_procedureCode_tab_val_InitiatingMessage_7), ('procedureCode', 7), ('criticality', 'ignore')])], rr=[], ev=None, er=[])
+    __InitiatingMessage_procedureCode_tab._val = ASN1Set(rv=[dict([('InitiatingMessage', ___InitiatingMessage_procedureCode_tab_val_InitiatingMessage_0), ('SuccessfulOutcome', ___InitiatingMessage_procedureCode_tab_val_SuccessfulOutcome_0), ('UnsuccessfulOutcome', ___InitiatingMessage_procedureCode_tab_val_UnsuccessfulOutcome_0), ('procedureCode', 0), ('criticality', 'reject')]), dict([('InitiatingMessage', ___InitiatingMessage_procedureCode_tab_val_InitiatingMessage_1), ('SuccessfulOutcome', ___InitiatingMessage_procedureCode_tab_val_SuccessfulOutcome_1), ('UnsuccessfulOutcome', ___InitiatingMessage_procedureCode_tab_val_UnsuccessfulOutcome_1), ('procedureCode', 1), ('criticality', 'reject')]), dict([('InitiatingMessage', ___InitiatingMessage_procedureCode_tab_val_InitiatingMessage_2), ('SuccessfulOutcome', ___InitiatingMessage_procedureCode_tab_val_SuccessfulOutcome_2), ('UnsuccessfulOutcome', ___InitiatingMessage_procedureCode_tab_val_UnsuccessfulOutcome_2), ('procedureCode', 2), ('criticality', 'reject')]), dict([('InitiatingMessage', ___InitiatingMessage_procedureCode_tab_val_InitiatingMessage_3), ('SuccessfulOutcome', ___InitiatingMessage_procedureCode_tab_val_SuccessfulOutcome_3), ('UnsuccessfulOutcome', ___InitiatingMessage_procedureCode_tab_val_UnsuccessfulOutcome_3), ('procedureCode', 3), ('criticality', 'reject')]), dict([('InitiatingMessage', ___InitiatingMessage_procedureCode_tab_val_InitiatingMessage_4), ('SuccessfulOutcome', ___InitiatingMessage_procedureCode_tab_val_SuccessfulOutcome_4), ('UnsuccessfulOutcome', ___InitiatingMessage_procedureCode_tab_val_UnsuccessfulOutcome_4), ('procedureCode', 5), ('criticality', 'reject')]), dict([('InitiatingMessage', ___InitiatingMessage_procedureCode_tab_val_InitiatingMessage_5), ('procedureCode', 4), ('criticality', 'ignore')]), dict([('InitiatingMessage', ___InitiatingMessage_procedureCode_tab_val_InitiatingMessage_6), ('procedureCode', 6), ('criticality', 'ignore')]), dict([('InitiatingMessage', ___InitiatingMessage_procedureCode_tab_val_InitiatingMessage_7), ('procedureCode', 7), ('criticality', 'ignore')])], rr=[], ev=[], er=[])
     _InitiatingMessage_procedureCode._const_tab = __InitiatingMessage_procedureCode_tab
     _InitiatingMessage_procedureCode._const_tab_at = None
     _InitiatingMessage_procedureCode._const_tab_id = 'procedureCode'
@@ -3151,7 +3151,7 @@ class SABP_PDU_Descriptions:
     ___SuccessfulOutcome_procedureCode_tab_val_InitiatingMessage_5 = SEQ(name='InitiatingMessage', mode=MODE_TYPE, typeref=ASN1RefType(('SABP-PDU-Contents', 'Restart')))
     ___SuccessfulOutcome_procedureCode_tab_val_InitiatingMessage_6 = SEQ(name='InitiatingMessage', mode=MODE_TYPE, typeref=ASN1RefType(('SABP-PDU-Contents', 'Failure')))
     ___SuccessfulOutcome_procedureCode_tab_val_InitiatingMessage_7 = SEQ(name='InitiatingMessage', mode=MODE_TYPE, typeref=ASN1RefType(('SABP-PDU-Contents', 'Error-Indication')))
-    __SuccessfulOutcome_procedureCode_tab._val = ASN1Set(rv=[dict([('InitiatingMessage', ___SuccessfulOutcome_procedureCode_tab_val_InitiatingMessage_0), ('SuccessfulOutcome', ___SuccessfulOutcome_procedureCode_tab_val_SuccessfulOutcome_0), ('UnsuccessfulOutcome', ___SuccessfulOutcome_procedureCode_tab_val_UnsuccessfulOutcome_0), ('procedureCode', 0), ('criticality', 'reject')]), dict([('InitiatingMessage', ___SuccessfulOutcome_procedureCode_tab_val_InitiatingMessage_1), ('SuccessfulOutcome', ___SuccessfulOutcome_procedureCode_tab_val_SuccessfulOutcome_1), ('UnsuccessfulOutcome', ___SuccessfulOutcome_procedureCode_tab_val_UnsuccessfulOutcome_1), ('procedureCode', 1), ('criticality', 'reject')]), dict([('InitiatingMessage', ___SuccessfulOutcome_procedureCode_tab_val_InitiatingMessage_2), ('SuccessfulOutcome', ___SuccessfulOutcome_procedureCode_tab_val_SuccessfulOutcome_2), ('UnsuccessfulOutcome', ___SuccessfulOutcome_procedureCode_tab_val_UnsuccessfulOutcome_2), ('procedureCode', 2), ('criticality', 'reject')]), dict([('InitiatingMessage', ___SuccessfulOutcome_procedureCode_tab_val_InitiatingMessage_3), ('SuccessfulOutcome', ___SuccessfulOutcome_procedureCode_tab_val_SuccessfulOutcome_3), ('UnsuccessfulOutcome', ___SuccessfulOutcome_procedureCode_tab_val_UnsuccessfulOutcome_3), ('procedureCode', 3), ('criticality', 'reject')]), dict([('InitiatingMessage', ___SuccessfulOutcome_procedureCode_tab_val_InitiatingMessage_4), ('SuccessfulOutcome', ___SuccessfulOutcome_procedureCode_tab_val_SuccessfulOutcome_4), ('UnsuccessfulOutcome', ___SuccessfulOutcome_procedureCode_tab_val_UnsuccessfulOutcome_4), ('procedureCode', 5), ('criticality', 'reject')]), dict([('InitiatingMessage', ___SuccessfulOutcome_procedureCode_tab_val_InitiatingMessage_5), ('procedureCode', 4), ('criticality', 'ignore')]), dict([('InitiatingMessage', ___SuccessfulOutcome_procedureCode_tab_val_InitiatingMessage_6), ('procedureCode', 6), ('criticality', 'ignore')]), dict([('InitiatingMessage', ___SuccessfulOutcome_procedureCode_tab_val_InitiatingMessage_7), ('procedureCode', 7), ('criticality', 'ignore')])], rr=[], ev=None, er=[])
+    __SuccessfulOutcome_procedureCode_tab._val = ASN1Set(rv=[dict([('InitiatingMessage', ___SuccessfulOutcome_procedureCode_tab_val_InitiatingMessage_0), ('SuccessfulOutcome', ___SuccessfulOutcome_procedureCode_tab_val_SuccessfulOutcome_0), ('UnsuccessfulOutcome', ___SuccessfulOutcome_procedureCode_tab_val_UnsuccessfulOutcome_0), ('procedureCode', 0), ('criticality', 'reject')]), dict([('InitiatingMessage', ___SuccessfulOutcome_procedureCode_tab_val_InitiatingMessage_1), ('SuccessfulOutcome', ___SuccessfulOutcome_procedureCode_tab_val_SuccessfulOutcome_1), ('UnsuccessfulOutcome', ___SuccessfulOutcome_procedureCode_tab_val_UnsuccessfulOutcome_1), ('procedureCode', 1), ('criticality', 'reject')]), dict([('InitiatingMessage', ___SuccessfulOutcome_procedureCode_tab_val_InitiatingMessage_2), ('SuccessfulOutcome', ___SuccessfulOutcome_procedureCode_tab_val_SuccessfulOutcome_2), ('UnsuccessfulOutcome', ___SuccessfulOutcome_procedureCode_tab_val_UnsuccessfulOutcome_2), ('procedureCode', 2), ('criticality', 'reject')]), dict([('InitiatingMessage', ___SuccessfulOutcome_procedureCode_tab_val_InitiatingMessage_3), ('SuccessfulOutcome', ___SuccessfulOutcome_procedureCode_tab_val_SuccessfulOutcome_3), ('UnsuccessfulOutcome', ___SuccessfulOutcome_procedureCode_tab_val_UnsuccessfulOutcome_3), ('procedureCode', 3), ('criticality', 'reject')]), dict([('InitiatingMessage', ___SuccessfulOutcome_procedureCode_tab_val_InitiatingMessage_4), ('SuccessfulOutcome', ___SuccessfulOutcome_procedureCode_tab_val_SuccessfulOutcome_4), ('UnsuccessfulOutcome', ___SuccessfulOutcome_procedureCode_tab_val_UnsuccessfulOutcome_4), ('procedureCode', 5), ('criticality', 'reject')]), dict([('InitiatingMessage', ___SuccessfulOutcome_procedureCode_tab_val_InitiatingMessage_5), ('procedureCode', 4), ('criticality', 'ignore')]), dict([('InitiatingMessage', ___SuccessfulOutcome_procedureCode_tab_val_InitiatingMessage_6), ('procedureCode', 6), ('criticality', 'ignore')]), dict([('InitiatingMessage', ___SuccessfulOutcome_procedureCode_tab_val_InitiatingMessage_7), ('procedureCode', 7), ('criticality', 'ignore')])], rr=[], ev=[], er=[])
     _SuccessfulOutcome_procedureCode._const_tab = __SuccessfulOutcome_procedureCode_tab
     _SuccessfulOutcome_procedureCode._const_tab_at = None
     _SuccessfulOutcome_procedureCode._const_tab_id = 'procedureCode'
@@ -3192,7 +3192,7 @@ class SABP_PDU_Descriptions:
     ___UnsuccessfulOutcome_procedureCode_tab_val_InitiatingMessage_5 = SEQ(name='InitiatingMessage', mode=MODE_TYPE, typeref=ASN1RefType(('SABP-PDU-Contents', 'Restart')))
     ___UnsuccessfulOutcome_procedureCode_tab_val_InitiatingMessage_6 = SEQ(name='InitiatingMessage', mode=MODE_TYPE, typeref=ASN1RefType(('SABP-PDU-Contents', 'Failure')))
     ___UnsuccessfulOutcome_procedureCode_tab_val_InitiatingMessage_7 = SEQ(name='InitiatingMessage', mode=MODE_TYPE, typeref=ASN1RefType(('SABP-PDU-Contents', 'Error-Indication')))
-    __UnsuccessfulOutcome_procedureCode_tab._val = ASN1Set(rv=[dict([('InitiatingMessage', ___UnsuccessfulOutcome_procedureCode_tab_val_InitiatingMessage_0), ('SuccessfulOutcome', ___UnsuccessfulOutcome_procedureCode_tab_val_SuccessfulOutcome_0), ('UnsuccessfulOutcome', ___UnsuccessfulOutcome_procedureCode_tab_val_UnsuccessfulOutcome_0), ('procedureCode', 0), ('criticality', 'reject')]), dict([('InitiatingMessage', ___UnsuccessfulOutcome_procedureCode_tab_val_InitiatingMessage_1), ('SuccessfulOutcome', ___UnsuccessfulOutcome_procedureCode_tab_val_SuccessfulOutcome_1), ('UnsuccessfulOutcome', ___UnsuccessfulOutcome_procedureCode_tab_val_UnsuccessfulOutcome_1), ('procedureCode', 1), ('criticality', 'reject')]), dict([('InitiatingMessage', ___UnsuccessfulOutcome_procedureCode_tab_val_InitiatingMessage_2), ('SuccessfulOutcome', ___UnsuccessfulOutcome_procedureCode_tab_val_SuccessfulOutcome_2), ('UnsuccessfulOutcome', ___UnsuccessfulOutcome_procedureCode_tab_val_UnsuccessfulOutcome_2), ('procedureCode', 2), ('criticality', 'reject')]), dict([('InitiatingMessage', ___UnsuccessfulOutcome_procedureCode_tab_val_InitiatingMessage_3), ('SuccessfulOutcome', ___UnsuccessfulOutcome_procedureCode_tab_val_SuccessfulOutcome_3), ('UnsuccessfulOutcome', ___UnsuccessfulOutcome_procedureCode_tab_val_UnsuccessfulOutcome_3), ('procedureCode', 3), ('criticality', 'reject')]), dict([('InitiatingMessage', ___UnsuccessfulOutcome_procedureCode_tab_val_InitiatingMessage_4), ('SuccessfulOutcome', ___UnsuccessfulOutcome_procedureCode_tab_val_SuccessfulOutcome_4), ('UnsuccessfulOutcome', ___UnsuccessfulOutcome_procedureCode_tab_val_UnsuccessfulOutcome_4), ('procedureCode', 5), ('criticality', 'reject')]), dict([('InitiatingMessage', ___UnsuccessfulOutcome_procedureCode_tab_val_InitiatingMessage_5), ('procedureCode', 4), ('criticality', 'ignore')]), dict([('InitiatingMessage', ___UnsuccessfulOutcome_procedureCode_tab_val_InitiatingMessage_6), ('procedureCode', 6), ('criticality', 'ignore')]), dict([('InitiatingMessage', ___UnsuccessfulOutcome_procedureCode_tab_val_InitiatingMessage_7), ('procedureCode', 7), ('criticality', 'ignore')])], rr=[], ev=None, er=[])
+    __UnsuccessfulOutcome_procedureCode_tab._val = ASN1Set(rv=[dict([('InitiatingMessage', ___UnsuccessfulOutcome_procedureCode_tab_val_InitiatingMessage_0), ('SuccessfulOutcome', ___UnsuccessfulOutcome_procedureCode_tab_val_SuccessfulOutcome_0), ('UnsuccessfulOutcome', ___UnsuccessfulOutcome_procedureCode_tab_val_UnsuccessfulOutcome_0), ('procedureCode', 0), ('criticality', 'reject')]), dict([('InitiatingMessage', ___UnsuccessfulOutcome_procedureCode_tab_val_InitiatingMessage_1), ('SuccessfulOutcome', ___UnsuccessfulOutcome_procedureCode_tab_val_SuccessfulOutcome_1), ('UnsuccessfulOutcome', ___UnsuccessfulOutcome_procedureCode_tab_val_UnsuccessfulOutcome_1), ('procedureCode', 1), ('criticality', 'reject')]), dict([('InitiatingMessage', ___UnsuccessfulOutcome_procedureCode_tab_val_InitiatingMessage_2), ('SuccessfulOutcome', ___UnsuccessfulOutcome_procedureCode_tab_val_SuccessfulOutcome_2), ('UnsuccessfulOutcome', ___UnsuccessfulOutcome_procedureCode_tab_val_UnsuccessfulOutcome_2), ('procedureCode', 2), ('criticality', 'reject')]), dict([('InitiatingMessage', ___UnsuccessfulOutcome_procedureCode_tab_val_InitiatingMessage_3), ('SuccessfulOutcome', ___UnsuccessfulOutcome_procedureCode_tab_val_SuccessfulOutcome_3), ('UnsuccessfulOutcome', ___UnsuccessfulOutcome_procedureCode_tab_val_UnsuccessfulOutcome_3), ('procedureCode', 3), ('criticality', 'reject')]), dict([('InitiatingMessage', ___UnsuccessfulOutcome_procedureCode_tab_val_InitiatingMessage_4), ('SuccessfulOutcome', ___UnsuccessfulOutcome_procedureCode_tab_val_SuccessfulOutcome_4), ('UnsuccessfulOutcome', ___UnsuccessfulOutcome_procedureCode_tab_val_UnsuccessfulOutcome_4), ('procedureCode', 5), ('criticality', 'reject')]), dict([('InitiatingMessage', ___UnsuccessfulOutcome_procedureCode_tab_val_InitiatingMessage_5), ('procedureCode', 4), ('criticality', 'ignore')]), dict([('InitiatingMessage', ___UnsuccessfulOutcome_procedureCode_tab_val_InitiatingMessage_6), ('procedureCode', 6), ('criticality', 'ignore')]), dict([('InitiatingMessage', ___UnsuccessfulOutcome_procedureCode_tab_val_InitiatingMessage_7), ('procedureCode', 7), ('criticality', 'ignore')])], rr=[], ev=[], er=[])
     _UnsuccessfulOutcome_procedureCode._const_tab = __UnsuccessfulOutcome_procedureCode_tab
     _UnsuccessfulOutcome_procedureCode._const_tab_at = None
     _UnsuccessfulOutcome_procedureCode._const_tab_id = 'procedureCode'

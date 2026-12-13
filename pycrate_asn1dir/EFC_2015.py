@@ -37381,6 +37381,23 @@ class EfcAutonomousCharging:
     #-----< MacMessageAuthenticator >-----#
     MacMessageAuthenticator = SEQ(name='MacMessageAuthenticator', mode=MODE_TYPE)
     _MacMessageAuthenticator_algorithmIdentifier = SEQ(name='algorithmIdentifier', mode=MODE_TYPE, tag=(0, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefType(('AuthenticationFramework', 'AlgorithmIdentifier')))
+    __MacMessageAuthenticator_algorithmIdentifier_algorithm = OID(name='algorithm', mode=MODE_TYPE, typeref=ASN1RefClassField(('AuthenticationFramework', 'ALGORITHM'), ['id']))
+    ___MacMessageAuthenticator_algorithmIdentifier_algorithm_tab = CLASS(name='_tab_ALGORITHM', mode=MODE_SET, typeref=ASN1RefType(('AuthenticationFramework', 'ALGORITHM')))
+    ___MacMessageAuthenticator_algorithmIdentifier_algorithm_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    __MacMessageAuthenticator_algorithmIdentifier_algorithm._const_tab = ___MacMessageAuthenticator_algorithmIdentifier_algorithm_tab
+    __MacMessageAuthenticator_algorithmIdentifier_algorithm._const_tab_at = None
+    __MacMessageAuthenticator_algorithmIdentifier_algorithm._const_tab_id = 'id'
+    __MacMessageAuthenticator_algorithmIdentifier_parameters = OPEN(name='parameters', mode=MODE_TYPE, typeref=ASN1RefClassField(('AuthenticationFramework', 'ALGORITHM'), ['Type']), opt=True)
+    ___MacMessageAuthenticator_algorithmIdentifier_parameters_tab = CLASS(name='_tab_ALGORITHM', mode=MODE_SET, typeref=ASN1RefType(('AuthenticationFramework', 'ALGORITHM')))
+    ___MacMessageAuthenticator_algorithmIdentifier_parameters_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    __MacMessageAuthenticator_algorithmIdentifier_parameters._const_tab = ___MacMessageAuthenticator_algorithmIdentifier_parameters_tab
+    __MacMessageAuthenticator_algorithmIdentifier_parameters._const_tab_at = ('..', 'algorithm')
+    __MacMessageAuthenticator_algorithmIdentifier_parameters._const_tab_id = 'Type'
+    _MacMessageAuthenticator_algorithmIdentifier._cont = ASN1Dict([
+        ('algorithm', __MacMessageAuthenticator_algorithmIdentifier_algorithm),
+        ('parameters', __MacMessageAuthenticator_algorithmIdentifier_parameters),
+        ])
+    _MacMessageAuthenticator_algorithmIdentifier._ext = []
     _MacMessageAuthenticator_masterKeyRef = INT(name='masterKeyRef', mode=MODE_TYPE, tag=(1, TAG_CONTEXT_SPEC, TAG_IMPLICIT))
     _MacMessageAuthenticator_keyDerivationID = OCT_STR(name='keyDerivationID', mode=MODE_TYPE, tag=(2, TAG_CONTEXT_SPEC, TAG_IMPLICIT))
     _MacMessageAuthenticator_authenticator = BIT_STR(name='authenticator', mode=MODE_TYPE, tag=(3, TAG_CONTEXT_SPEC, TAG_IMPLICIT))
@@ -37420,6 +37437,23 @@ class EfcAutonomousCharging:
     MessageAuthenticatorEfc = SEQ(name='MessageAuthenticatorEfc', mode=MODE_TYPE)
     _MessageAuthenticatorEfc_tbsMessageAuthenticatorEfc = SEQ(name='tbsMessageAuthenticatorEfc', mode=MODE_TYPE, tag=(0, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefType(('EfcAutonomousCharging', 'TbsMessageAuthenticatorEfc')))
     _MessageAuthenticatorEfc_signatureAlgorithm = SEQ(name='signatureAlgorithm', mode=MODE_TYPE, tag=(1, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefType(('AuthenticationFramework', 'AlgorithmIdentifier')))
+    __MessageAuthenticatorEfc_signatureAlgorithm_algorithm = OID(name='algorithm', mode=MODE_TYPE, typeref=ASN1RefClassField(('AuthenticationFramework', 'ALGORITHM'), ['id']))
+    ___MessageAuthenticatorEfc_signatureAlgorithm_algorithm_tab = CLASS(name='_tab_ALGORITHM', mode=MODE_SET, typeref=ASN1RefType(('AuthenticationFramework', 'ALGORITHM')))
+    ___MessageAuthenticatorEfc_signatureAlgorithm_algorithm_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    __MessageAuthenticatorEfc_signatureAlgorithm_algorithm._const_tab = ___MessageAuthenticatorEfc_signatureAlgorithm_algorithm_tab
+    __MessageAuthenticatorEfc_signatureAlgorithm_algorithm._const_tab_at = None
+    __MessageAuthenticatorEfc_signatureAlgorithm_algorithm._const_tab_id = 'id'
+    __MessageAuthenticatorEfc_signatureAlgorithm_parameters = OPEN(name='parameters', mode=MODE_TYPE, typeref=ASN1RefClassField(('AuthenticationFramework', 'ALGORITHM'), ['Type']), opt=True)
+    ___MessageAuthenticatorEfc_signatureAlgorithm_parameters_tab = CLASS(name='_tab_ALGORITHM', mode=MODE_SET, typeref=ASN1RefType(('AuthenticationFramework', 'ALGORITHM')))
+    ___MessageAuthenticatorEfc_signatureAlgorithm_parameters_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    __MessageAuthenticatorEfc_signatureAlgorithm_parameters._const_tab = ___MessageAuthenticatorEfc_signatureAlgorithm_parameters_tab
+    __MessageAuthenticatorEfc_signatureAlgorithm_parameters._const_tab_at = ('..', 'algorithm')
+    __MessageAuthenticatorEfc_signatureAlgorithm_parameters._const_tab_id = 'Type'
+    _MessageAuthenticatorEfc_signatureAlgorithm._cont = ASN1Dict([
+        ('algorithm', __MessageAuthenticatorEfc_signatureAlgorithm_algorithm),
+        ('parameters', __MessageAuthenticatorEfc_signatureAlgorithm_parameters),
+        ])
+    _MessageAuthenticatorEfc_signatureAlgorithm._ext = []
     _MessageAuthenticatorEfc_signatureValue = BIT_STR(name='signatureValue', mode=MODE_TYPE, tag=(2, TAG_CONTEXT_SPEC, TAG_IMPLICIT))
     MessageAuthenticatorEfc._cont = ASN1Dict([
         ('tbsMessageAuthenticatorEfc', _MessageAuthenticatorEfc_tbsMessageAuthenticatorEfc),
@@ -37431,6 +37465,23 @@ class EfcAutonomousCharging:
     #-----< MessageContentDigest >-----#
     MessageContentDigest = SEQ(name='MessageContentDigest', mode=MODE_TYPE)
     _MessageContentDigest_hashAlgorithm = SEQ(name='hashAlgorithm', mode=MODE_TYPE, tag=(0, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefType(('AuthenticationFramework', 'AlgorithmIdentifier')))
+    __MessageContentDigest_hashAlgorithm_algorithm = OID(name='algorithm', mode=MODE_TYPE, typeref=ASN1RefClassField(('AuthenticationFramework', 'ALGORITHM'), ['id']))
+    ___MessageContentDigest_hashAlgorithm_algorithm_tab = CLASS(name='_tab_ALGORITHM', mode=MODE_SET, typeref=ASN1RefType(('AuthenticationFramework', 'ALGORITHM')))
+    ___MessageContentDigest_hashAlgorithm_algorithm_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    __MessageContentDigest_hashAlgorithm_algorithm._const_tab = ___MessageContentDigest_hashAlgorithm_algorithm_tab
+    __MessageContentDigest_hashAlgorithm_algorithm._const_tab_at = None
+    __MessageContentDigest_hashAlgorithm_algorithm._const_tab_id = 'id'
+    __MessageContentDigest_hashAlgorithm_parameters = OPEN(name='parameters', mode=MODE_TYPE, typeref=ASN1RefClassField(('AuthenticationFramework', 'ALGORITHM'), ['Type']), opt=True)
+    ___MessageContentDigest_hashAlgorithm_parameters_tab = CLASS(name='_tab_ALGORITHM', mode=MODE_SET, typeref=ASN1RefType(('AuthenticationFramework', 'ALGORITHM')))
+    ___MessageContentDigest_hashAlgorithm_parameters_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    __MessageContentDigest_hashAlgorithm_parameters._const_tab = ___MessageContentDigest_hashAlgorithm_parameters_tab
+    __MessageContentDigest_hashAlgorithm_parameters._const_tab_at = ('..', 'algorithm')
+    __MessageContentDigest_hashAlgorithm_parameters._const_tab_id = 'Type'
+    _MessageContentDigest_hashAlgorithm._cont = ASN1Dict([
+        ('algorithm', __MessageContentDigest_hashAlgorithm_algorithm),
+        ('parameters', __MessageContentDigest_hashAlgorithm_parameters),
+        ])
+    _MessageContentDigest_hashAlgorithm._ext = []
     _MessageContentDigest_hashedMessageContent = OCT_STR(name='hashedMessageContent', mode=MODE_TYPE, tag=(1, TAG_CONTEXT_SPEC, TAG_IMPLICIT))
     MessageContentDigest._cont = ASN1Dict([
         ('hashAlgorithm', _MessageContentDigest_hashAlgorithm),
@@ -37570,6 +37621,23 @@ class EfcAutonomousCharging:
     TbsMessageAuthenticatorEfc = SEQ(name='TbsMessageAuthenticatorEfc', mode=MODE_TYPE)
     _TbsMessageAuthenticatorEfc_version = INT(name='version', mode=MODE_TYPE, tag=(0, TAG_CONTEXT_SPEC, TAG_IMPLICIT), default=1)
     _TbsMessageAuthenticatorEfc_signatureAlgorithm = SEQ(name='signatureAlgorithm', mode=MODE_TYPE, tag=(1, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefType(('AuthenticationFramework', 'AlgorithmIdentifier')))
+    __TbsMessageAuthenticatorEfc_signatureAlgorithm_algorithm = OID(name='algorithm', mode=MODE_TYPE, typeref=ASN1RefClassField(('AuthenticationFramework', 'ALGORITHM'), ['id']))
+    ___TbsMessageAuthenticatorEfc_signatureAlgorithm_algorithm_tab = CLASS(name='_tab_ALGORITHM', mode=MODE_SET, typeref=ASN1RefType(('AuthenticationFramework', 'ALGORITHM')))
+    ___TbsMessageAuthenticatorEfc_signatureAlgorithm_algorithm_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    __TbsMessageAuthenticatorEfc_signatureAlgorithm_algorithm._const_tab = ___TbsMessageAuthenticatorEfc_signatureAlgorithm_algorithm_tab
+    __TbsMessageAuthenticatorEfc_signatureAlgorithm_algorithm._const_tab_at = None
+    __TbsMessageAuthenticatorEfc_signatureAlgorithm_algorithm._const_tab_id = 'id'
+    __TbsMessageAuthenticatorEfc_signatureAlgorithm_parameters = OPEN(name='parameters', mode=MODE_TYPE, typeref=ASN1RefClassField(('AuthenticationFramework', 'ALGORITHM'), ['Type']), opt=True)
+    ___TbsMessageAuthenticatorEfc_signatureAlgorithm_parameters_tab = CLASS(name='_tab_ALGORITHM', mode=MODE_SET, typeref=ASN1RefType(('AuthenticationFramework', 'ALGORITHM')))
+    ___TbsMessageAuthenticatorEfc_signatureAlgorithm_parameters_tab._val = ASN1Set(rv=[], rr=[], ev=None, er=[])
+    __TbsMessageAuthenticatorEfc_signatureAlgorithm_parameters._const_tab = ___TbsMessageAuthenticatorEfc_signatureAlgorithm_parameters_tab
+    __TbsMessageAuthenticatorEfc_signatureAlgorithm_parameters._const_tab_at = ('..', 'algorithm')
+    __TbsMessageAuthenticatorEfc_signatureAlgorithm_parameters._const_tab_id = 'Type'
+    _TbsMessageAuthenticatorEfc_signatureAlgorithm._cont = ASN1Dict([
+        ('algorithm', __TbsMessageAuthenticatorEfc_signatureAlgorithm_algorithm),
+        ('parameters', __TbsMessageAuthenticatorEfc_signatureAlgorithm_parameters),
+        ])
+    _TbsMessageAuthenticatorEfc_signatureAlgorithm._ext = []
     _TbsMessageAuthenticatorEfc_issuer = CHOICE(name='issuer', mode=MODE_TYPE, tag=(2, TAG_CONTEXT_SPEC, TAG_EXPLICIT), typeref=ASN1RefType(('InformationFramework', 'Name')))
     _TbsMessageAuthenticatorEfc_serialNumber = INT(name='serialNumber', mode=MODE_TYPE, tag=(3, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefType(('AuthenticationFramework', 'CertificateSerialNumber')))
     _TbsMessageAuthenticatorEfc_messageContentDigest = SEQ(name='messageContentDigest', mode=MODE_TYPE, tag=(4, TAG_CONTEXT_SPEC, TAG_IMPLICIT), typeref=ASN1RefType(('EfcAutonomousCharging', 'MessageContentDigest')))
@@ -37792,6 +37860,10 @@ class EfcAutonomousCharging:
         _ListOfRawUsageData_currentTariffClass,
         _ListOfRawUsageData_vehicleDescription,
         ListOfRawUsageData,
+        ___MacMessageAuthenticator_algorithmIdentifier_algorithm_tab,
+        __MacMessageAuthenticator_algorithmIdentifier_algorithm,
+        ___MacMessageAuthenticator_algorithmIdentifier_parameters_tab,
+        __MacMessageAuthenticator_algorithmIdentifier_parameters,
         _MacMessageAuthenticator_algorithmIdentifier,
         _MacMessageAuthenticator_masterKeyRef,
         _MacMessageAuthenticator_keyDerivationID,
@@ -37806,9 +37878,17 @@ class EfcAutonomousCharging:
         _MessageAuthenticator_signature,
         MessageAuthenticator,
         _MessageAuthenticatorEfc_tbsMessageAuthenticatorEfc,
+        ___MessageAuthenticatorEfc_signatureAlgorithm_algorithm_tab,
+        __MessageAuthenticatorEfc_signatureAlgorithm_algorithm,
+        ___MessageAuthenticatorEfc_signatureAlgorithm_parameters_tab,
+        __MessageAuthenticatorEfc_signatureAlgorithm_parameters,
         _MessageAuthenticatorEfc_signatureAlgorithm,
         _MessageAuthenticatorEfc_signatureValue,
         MessageAuthenticatorEfc,
+        ___MessageContentDigest_hashAlgorithm_algorithm_tab,
+        __MessageContentDigest_hashAlgorithm_algorithm,
+        ___MessageContentDigest_hashAlgorithm_parameters_tab,
+        __MessageContentDigest_hashAlgorithm_parameters,
         _MessageContentDigest_hashAlgorithm,
         _MessageContentDigest_hashedMessageContent,
         MessageContentDigest,
@@ -37855,6 +37935,10 @@ class EfcAutonomousCharging:
         _TariffClassDescription_userClass,
         TariffClassDescription,
         _TbsMessageAuthenticatorEfc_version,
+        ___TbsMessageAuthenticatorEfc_signatureAlgorithm_algorithm_tab,
+        __TbsMessageAuthenticatorEfc_signatureAlgorithm_algorithm,
+        ___TbsMessageAuthenticatorEfc_signatureAlgorithm_parameters_tab,
+        __TbsMessageAuthenticatorEfc_signatureAlgorithm_parameters,
         _TbsMessageAuthenticatorEfc_signatureAlgorithm,
         _TbsMessageAuthenticatorEfc_issuer,
         _TbsMessageAuthenticatorEfc_serialNumber,

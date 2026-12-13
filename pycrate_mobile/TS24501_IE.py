@@ -30,7 +30,7 @@
 
 import re
 from enum       import IntEnum
-from binascii   import unhexlify
+from binascii   import hexlify, unhexlify
 
 #------------------------------------------------------------------------------#
 # 3GPP TS 24.501: NAS protocol for 5G
@@ -58,6 +58,7 @@ from pycrate_mobile.TS24301_IE      import (
     _DDX_dict as RelAssist_DDXDict,
     )
 from pycrate_mobile.TS31115         import PacketCmdSMSPP
+from pycrate_mobile.MCC_MNC         import MNC_dict
 from pycrate_mobile.TS29244_PFCP    import FQDN
 
 _str_reserved = 'reserved'
@@ -635,7 +636,44 @@ _NAI_ECC  = re.compile(r'hnkey([0-9]{1,3})\.ecckey([0-9a-fA-F]{64,66})\.cip([0-9
 _NAI_PROP = re.compile(r'hnkey([0-9]{1,3})\.out([0-9a-fA-F]{0,})@')
 # genric realm and 3GPP-specific one
 _NAI_REA  = re.compile(r'(.*)$')
+# TS 29.503, annex C: the SBA representation "is prefixed by the string "suci-",
+# when the SUCI is sent in the "SupiOrSuci" data type" of TS 29.571
+_SBA_PREF = 'suci-'
+
+def _sba_strip(val):
+    return val[len(_SBA_PREF):] if val.startswith(_SBA_PREF) else val
+
 _NAI_REA_3GPP = re.compile(r'5gc\.mnc([0-9]{2,3})\.mcc([0-9]{3})\.3gppnetwork.org$')
+
+# MCC for which all MNC listed in MNC_dict have 3 digits
+_MCC_MNC3 = {plmn[:3] for plmn in MNC_dict if len(plmn) == 6} \
+          - {plmn[:3] for plmn in MNC_dict if len(plmn) == 5}
+
+
+def _nai_realm_mnc(mcc, mnc, mnc_len=None):
+    """returns the MNC digits corresponding to the `mnc' digits of an NAI realm
+    
+    TS 23.003, 28.2: the realm always has 3 MNC digits, a 2-digit MNC being 
+    written with a 0 inserted at the left side. This padding only exists in the
+    realm: in the PLMN identity of TS 24.008, 10.5.1.3, a 2-digit MNC keeps its
+    0xF filler. An MNC starting with 0 in the realm is hence ambiguous ("mnc015"
+    stands for MNC 15 as well as for MNC 015), it is resolved with:
+    - `mnc_len' (2 or 3), when set
+    - otherwise MNC_dict: a listed 3-digit MNC, then a listed 2-digit MNC, then
+      an MCC with 3-digit MNC only, are looked up, 2 digits being the default
+    """
+    if len(mnc) != 3 or mnc[0] != '0' or mnc_len == 3:
+        return mnc
+    elif mnc_len == 2:
+        return mnc[1:]
+    elif mnc_len is not None:
+        raise(PycrateErr('Invalid MNC length: %r' % (mnc_len, )))
+    elif mcc + mnc in MNC_dict:
+        return mnc
+    elif mcc + mnc[1:] in MNC_dict or mcc not in _MCC_MNC3:
+        return mnc[1:]
+    else:
+        return mnc
 
 
 class FGSIDTYPE(IntEnum):
@@ -746,19 +784,25 @@ class _SUCI_IMSI(Envelope):
             sel=lambda self: self.get_env()[3].get_val()) 
         )
     
+    def _set_rind(self, rind):
+        # TS 24.501, 9.11.3.4: unused routing indicator digits are set to 0xF
+        self[1].encode(rind)
+        rind = self[1].get_val()
+        self[1].set_val(rind + (2-len(rind))*b'\xff')
+    
     # TS 29.503, annex C, SBA representation
     def from_sba(self, val):
         try:
-            fmt, mcc, mnc, rind, scid, hnkid, outp = val.split('-')
+            fmt, mcc, mnc, rind, scid, hnkid, outp = _sba_strip(val).split('-')
         except ValueError as err:
             raise(PycrateErr('Invalid SUCI-IMSI SBA value: %s' % val))
-        if fmt != 0:
+        if int(fmt) != 0:
             raise(PycrateErr('Invalid SUCI-IMSI SBA format value: %s' % fmt))
         self[0].encode(mcc+mnc)
-        self[1].encode(rind)
+        self._set_rind(rind)
         self[3].set_val(int(scid, 16))
         self[4].set_val(int(hnkid))
-        if self.get_env()[3].get_val() == 0:
+        if self[3].get_val() == 0:
             # clear-text MSIN
             self[5].get_alt().encode(outp)
         else:
@@ -767,13 +811,13 @@ class _SUCI_IMSI(Envelope):
     def to_sba(self):
         plmn = self[0].decode()
         rind = self[1].decode()
-        if self.get_env()[3].get_val() == 0:
+        if self[3].get_val() == 0:
             # null-scheme
             outp = self[5].get_alt().decode()
         else:
             # encrypted scheme
             outp = self[5].get_alt().hex()
-        return '0-%s-%s-%s-%s-%s-%s' % (
+        return _SBA_PREF + '0-%s-%s-%s-%s-%s-%s' % (
                plmn[:3],            # MCC
                plmn[3:],            # MNC
                rind,                # RoutingInd
@@ -783,14 +827,15 @@ class _SUCI_IMSI(Envelope):
                )
     
     # TS 23.003, 28.7.3, NAI representation
-    def from_nai(self, val):
+    def from_nai(self, val, mnc_len=None):
+        # mnc_len: see _nai_realm_mnc()
         try:
             m = _NAI_PREF.match(val)
             if int(m.group(1)) != 0:
                 # Invalid format (must be 0 for IMSI)
                 raise(PycrateErr('Invalid SUCI-IMSI NAI format value: %i' % int(m.group(1)))) 
             schid = int(m.group(3))
-            self[1].set_val(m.group(2))
+            self._set_rind(m.group(2))
             self[3].set_val(schid)
             valr = val[m.end():]
             if schid == 0:
@@ -798,18 +843,18 @@ class _SUCI_IMSI(Envelope):
                 self['Output'].get_alt().set_val(m.group(1))
             elif schid in {1, 2}:
                 m = _NAI_ECC.match(valr)
-                self[4].set_val(m.group(1))
+                self[4].set_val(int(m.group(1)))
                 ecies = self['Output'].get_alt()
                 ecies[0].set_val(unhexlify(m.group(2)))
                 ecies[1].set_val(unhexlify(m.group(3)))
                 ecies[2].set_val(unhexlify(m.group(4)))
             else:
                 m = _NAI_PROP.match(valr)
-                self[4].set_val(m.group(1))
+                self[4].set_val(int(m.group(1)))
                 self['Output'].get_alt().set_val(unhexlify(m.group(2)))
             valr = valr[m.end():]
             m = _NAI_REA_3GPP.match(valr)
-            self[0].set_val(m.group(2) + m.group(1))
+            self[0].encode(m.group(2) + _nai_realm_mnc(m.group(2), m.group(1), mnc_len))
         except Exception as err:
             raise(PycrateErr('Invalid SUCI-IMSI NAI value: %s (%r)' % (val, err)))
     
@@ -841,7 +886,7 @@ class _SUCI_IMSI(Envelope):
                 self[5].get_alt().hex()
                 )
         plmn  = self[0].decode()
-        return '%s@5gc.mnc%s.mcc%s.3gppnetwork.org' % (username, plmn[3:], plmn[:3])
+        return '%s@5gc.mnc%s.mcc%s.3gppnetwork.org' % (username, plmn[3:].zfill(3), plmn[:3])
 
 
 class _SUCI_NAI(UTF8String):
@@ -875,9 +920,9 @@ class _SUCI_NAI(UTF8String):
             self._cont['rid']   = val.get('RoutingInd', '')
             self._cont['schid'] = val.get('ProtSchemeID', 0)
             self._cont['hnkey'] = val.get('HNPKID', 0)
-            if self._cont['hnkey'] == 0:
+            if self._cont['schid'] == 0:
                 self._cont['userid'] = val.get('UserID', '')
-            elif self._cont['hnkey'] in {1, 2}:
+            elif self._cont['schid'] in {1, 2}:
                 self._cont['ecckey'] = val.get('ECCEphemPK', b'')
                 self._cont['cip']    = val.get('CipherText', b'')
                 self._cont['mac']    = val.get('MAC', b'')
@@ -924,18 +969,19 @@ class _SUCI_NAI(UTF8String):
         raise(PycrateErr('NotImplemented'))
     
     def to_sba(self):
-        ret = '%i-%s-%s-%i-%i-' % (
+        ret = _SBA_PREF + '%i-%s-%s-%x-%i-' % (
             self.get_env()['Fmt'].get_val(), # Type
             self._cont['realm'],
-            self._cont['rind'],
+            self._cont['rid'],
             self._cont['schid'],
             self._cont['hnkey'])
-        if self._schid == 0:
+        if self._cont['schid'] == 0:
             ret += self._cont['userid']
         elif self._cont['schid'] in {1, 2}:
-            ret += hexlify(self._cont['ecckey'] + self._cont['cip'] + self._cont['mac'])
+            ret += hexlify(self._cont['ecckey'] + self._cont['cip'] + self._cont['mac']).decode()
         else:
-            ret += hexlify(self._cont['out'])
+            ret += hexlify(self._cont['out']).decode()
+        return ret
     
     # TS 23.003, 28.7.3, NAI representation
     def from_nai(self, val):
@@ -1004,40 +1050,51 @@ class FGSIDSUPI(Envelope):
     
     # see TS 29.503, annex C, for the human-readable encoding
     def from_sba(self, val):
-        """encode a str `val', as defined in TS 29.503, annex C
+        """encode a str `val', as defined in TS 29.503, annex C, with or without
+        the "suci-" prefix
         """
         try:
-            self['Fmt'].set_val( int(val.split('-')[0]) )
+            fmt = int(_sba_strip(val).split('-')[0])
+            self['Fmt'].set_val(fmt)
         except Exception as err:
             raise(PycrateErr('Invalid 5GSID format value: %s' % val))
         if fmt in {0, 1, 2, 3}:
             self['Value'].get_alt().from_sba(val)
         else:
-            raise(PyrateErr('Undefined 5GSID format value: %i' % self['Fmt'].get_val()))
+            raise(PycrateErr('Undefined 5GSID format value: %i' % self['Fmt'].get_val()))
     
     def to_sba(self):
-        """decode the value set to a str, as defined in TS 29.503, annex C
+        """decode the value set to a str, as defined in TS 29.503, annex C, with
+        the "suci-" prefix of the SupiOrSuci data type of TS 29.571
         """
         try:
             return self['Value'].get_alt().to_sba()
         except Exception as err:
             raise(PycrateErr('Unknown 5GSID format value: %i (%r)' % (self['Fmt'].get_val(), err)))
     
-    def from_nai(self, val):
+    def from_nai(self, val, mnc_len=None):
         """encode a str `val', as defined in TS 23.003, 28.7.3
+        
+        For an IMSI SUCI, the realm always has 3 MNC digits (TS 23.003, 28.2):
+        `mnc_len' can be set to 2 or 3 to tell the length of an MNC starting 
+        with 0, otherwise it is looked up in MNC_dict and defaults to 2 digits
         """
         try:
             fmt = int(val[4:5])
             self['Fmt'].set_val(fmt)
         except Exception as err:
             raise(PycrateErr('Invalid 5GSID format value: %s' % val))
-        if fmt in {0, 1, 2, 3}:
+        if fmt == 0:
+            self['Value'].get_alt().from_nai(val, mnc_len)
+        elif fmt in {1, 2, 3}:
             self['Value'].get_alt().from_nai(val)
         else:
             raise(PycrateErr('Undefined 5GSID format value: %i' % self['Fmt'].get_val()))
     
     def to_nai(self):
         """decode the value set to a str, as defined in TS 23.003, 28.7.3
+        
+        For an IMSI SUCI, a 2-digit MNC is written with 3 digits in the realm
         """
         try:
             return self['Value'].get_alt().to_nai()
@@ -1607,17 +1664,22 @@ class CAGInfo(Envelope):
     _GEN = (
         Uint8('Len'),
         PLMN(),
+        Uint('spare', bl=7, rep=REPR_HEX),
+        Uint('CAGOnly', val=0, bl=1, dic={
+            0 : 'UE allowed to access 5GS via non-CAG cells',
+            1 : 'UE not allowed to access 5GS via non-CAG cells'}),
         Array('CAGIDList', GEN=Uint32('CAGID', rep=REPR_HEX))
         )
     
     def __init__(self, *args, **kwargs):
         Envelope.__init__(self, *args, **kwargs)
-        self[0].set_valauto(lambda: 3 + self[2].get_len())
-        self[2].set_blauto(lambda: (self[0].get_val()-3)<<3)
+        self[0].set_valauto(lambda: 4 + self[4].get_len())
+        self[4].set_blauto(lambda: (self[0].get_val()-4)<<3)
     
     def decode(self):
         return {
             'PLMN'      : self['PLMN'].decode(),
+            'CAGOnly'   : self['CAGOnly'].get_val(),
             'CAGIDList' : self['CAGIDList'].get_val()
             }
 
@@ -2755,19 +2817,47 @@ class RegistrationWaitRange(Envelope):
 
 class ExtCAGInfo(Envelope):
     _GEN = (
-        Uint8('Len'),
+        Uint16('Len'),
         PLMN(),
-        Uint('spare', bl=7, rep=REPR_HEX),
+        Uint('spare', bl=4, rep=REPR_HEX),
+        Uint('CAILI', bl=1, dic={
+            0 : 'CAG-ID with additional information list absent',
+            1 : 'CAG-ID with additional information list present'}),
+        Uint('LCI', bl=1, dic={
+            0 : 'Length of CAG-ID without additional information list absent',
+            1 : 'Length of CAG-ID without additional information list present'}),
+        Uint('spare', bl=1),
         Uint('CAGOnly', val=0, bl=1, dic={
             0 : 'UE allowed to access 5GS via non-CAG cells',
             1 : 'UE not allowed to access 5GS via non-CAG cells'}),
-        Array('CAGIDList', GEN=Uint32('CAGID', rep=REPR_HEX))
+        Uint16('CAGIDListLen'),
+        Array('CAGIDList', GEN=Uint32('CAGID', rep=REPR_HEX)),
+        # CAG-ID with additional information list, including its length
+        Buf('CAGIDAddInfoList', val=b'', rep=REPR_HEX),
+        # superfluous octets at the end of the entry contents, to be ignored
+        # (kept within CAGIDAddInfoList when this one is present)
+        Buf('ext', val=b'', rep=REPR_HEX)
         )
     
     def __init__(self, *args, **kwargs):
         Envelope.__init__(self, *args, **kwargs)
-        self[0].set_valauto(lambda: 4 + self[4].get_len())
-        self[4].set_blauto(lambda: (self[0].get_val()-4)<<3)
+        self[0].set_valauto(lambda: 4 + self[7].get_len() + self[8].get_len() + self[9].get_len() + self[10].get_len())
+        self[7].set_transauto(lambda: False if self[4].get_val() else True)
+        self[7].set_valauto(lambda: self[8].get_len())
+        self[8].set_blauto(self._get_cagidlist_bl)
+        self[9].set_transauto(lambda: False if self[3].get_val() else True)
+        self[9].set_blauto(lambda: (self[0].get_val() - 4 - self[7].get_len() - self[8].get_len())<<3)
+        self[10].set_transauto(lambda: True if self[3].get_val() else False)
+        self[10].set_blauto(lambda: (self[0].get_val() - 4 - self[7].get_len() - self[8].get_len())<<3)
+    
+    def _get_cagidlist_bl(self):
+        if self[4].get_val():
+            return self[7].get_val()<<3
+        elif self[3].get_val():
+            # CAG-IDs without additional information are then not provided
+            return 0
+        else:
+            return (self[0].get_val()-4)<<3
     
     def decode(self):
         return {

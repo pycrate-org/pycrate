@@ -40,10 +40,14 @@ class _Generator(object):
     
     def __init__(self, dest='/tmp/dst.txt'):
         self.dest = dest
-        self.fd = open(self.dest, 'w')
+        # generated modules may contain non-ASCII values (e.g. BMPString
+        # or UTF8String), so they are always written in UTF-8
+        self.fd = open(self.dest, 'w', encoding='utf-8')
         self.indent = 0
-        self.gen()
-        self.fd.close()
+        try:
+            self.gen()
+        finally:
+            self.fd.close()
     
     def wrl(self, s):
         self.fd.write('{0}{1}\n'.format(self.indent * ' ', s))
@@ -193,7 +197,9 @@ def value_to_defin(v, Obj=None, Gen=None, ind=None):
                     # get the typeref object defined in v, and use it to define the ObjVal value
                     ObjValTr = v[ObjVal._typeref.ced_path[0]]
                     for p in ObjVal._typeref.ced_path[1:]:
-                        ObjValTr = ObjValTr.get_cont()[p]
+                        # X.681 9.8: chain of object fields (object values)
+                        ObjValTr = ObjValTr[p] if isinstance(ObjValTr, (dict, ASN1Dict)) \
+                                   else ObjValTr.get_cont()[p]
                     r.append('({0}, {1})'.format(repr(name), value_to_defin(value, ObjValTr, Gen)))
                 else:
                     r.append('({0}, {1})'.format(repr(name), value_to_defin(value, ObjVal, Gen)))
@@ -202,8 +208,10 @@ def value_to_defin(v, Obj=None, Gen=None, ind=None):
                     # get the typeref object defined in v, and use it to define the ObjVal value
                     ObjValTr = v[ObjVal._typeref.ced_path[0]]
                     for p in ObjVal._typeref.ced_path[1:]:
-                        ObjValTr = ObjValTr.get_cont()[p]
-                    r.append('({0}, {1})'.format(repr(name), set_to_defin(value, ObjValTr, Gen)))
+                        # X.681 9.8: chain of object fields (object values)
+                        ObjValTr = ObjValTr[p] if isinstance(ObjValTr, (dict, ASN1Dict)) \
+                                   else ObjValTr.get_cont()[p]
+                    r.append('({0}, {1})'.format(repr(name), set_to_defin(ASN1Set(value), ObjValTr, Gen)))
                 else:
                     r.append('({0}, {1})'.format(repr(name), set_to_defin(ASN1Set(value), ObjVal, Gen)))
             else:
@@ -317,6 +325,10 @@ def typeref_to_defin(Obj):
             assert()
 
 
+# general constraints (X.682 8.1), which are not subtype constraints
+_CONST_GENERAL = (CONST_TABLE, CONST_CONTAINING, CONST_ENCODE_BY, CONST_CONSTRAIN_BY)
+
+
 class PycrateGenerator(_Generator):
     """
     PycrateGenerator generates Python source code to be loaded into the pycrate
@@ -368,6 +380,9 @@ class PycrateGenerator(_Generator):
             #
             self._all_ = []
             self._allobj_ = {}
+            # Python names of the module's assignments, which may shadow
+            # runtime constructors within the class body
+            self._mod_pynames = set([name_to_defin(n) for n in Mod['_obj_']])
             self.gen_mod(GLOBAL.MOD[mod_name])
             self.wrl('_all_ = [')
             for pyobjname in self._all_:
@@ -467,9 +482,16 @@ class PycrateGenerator(_Generator):
             InstSeq = Obj.get_typeref()
             if hasattr(Obj, '_pyname'):
                 InstSeq._pyname = Obj._pyname
-            self.gen_type(InstSeq)
-            if Obj._const:
+            # the tag, which replaces or precedes the UNIVERSAL 8 one, and the
+            # flags of a component (e.g. OPTIONAL) are those of Obj
+            InstSeq._tag   = Obj._tag
+            InstSeq._flag  = Obj._flag
+            InstSeq._group = Obj._group
+            self.gen_type(InstSeq, compts)
+            if [c for c in Obj._const if c['type'] != CONST_TABLE]:
                 # TODO
+                # the simple table constraint is applied to the components
+                # of InstSeq
                 assert()
             self.wrl('{0}.TAG = 8'.format(InstSeq._pyname))
             self._all_.append(InstSeq._pyname)
@@ -483,8 +505,12 @@ class PycrateGenerator(_Generator):
             Obj._param = None
         #
         # 4) initialize the object Python instance
+        ctor = Obj.__class__.__name__
+        if ctor in getattr(self, '_mod_pynames', ()):
+            # the constructor is shadowed by an assignment of the module
+            ctor = 'globals()[{0!r}]'.format(ctor)
         self.wrl('{0} = {1}({2})'.format(Obj._pyname,
-                                         Obj.__class__.__name__,
+                                         ctor,
                                          self._gen_type_init_attr(Obj, compts)))
         #
         # 5) check if the _IMPL_ module is required
@@ -650,6 +676,17 @@ class PycrateGenerator(_Generator):
         # alphabet constraint
         Consts_alpha = [C for C in Obj.get_const() if C['type'] == CONST_ALPHABET]
         if Consts_alpha:
+            # as for the size, a constraint serially applied after an extensible
+            # permitted alphabet makes it not extensible (X.691 B.3, A17)
+            Consts_sub = [C for C in Obj.get_const() if C['type'] not in _CONST_GENERAL]
+            i = len(Consts_sub) - 1
+            while i > 0 and Consts_sub[i].get('inter'):
+                i -= 1
+            for C in Consts_sub[:i]:
+                if C['type'] == CONST_ALPHABET and C['ext'] is not None:
+                    Cne = dict(C)
+                    Cne['ext'] = None
+                    Consts_alpha[[id(Ca) for Ca in Consts_alpha].index(id(C))] = Cne
             Salpha = reduce_setdicts(Consts_alpha)
             self.wrl('{0}._const_alpha = {1}'.format(Obj._pyname, set_to_defin(Salpha, Obj, self)))
     
@@ -794,15 +831,47 @@ class PycrateGenerator(_Generator):
     #--------------------------------------------------------------------------#
     
     def gen_const_sz(self, Obj):
-        # if no local size constraint, just return
-        if not [C for C in Obj._const if C['type'] == CONST_SIZE]:
+        # if no local size constraint, and no local constraint changing the
+        # extensibility of an inherited size constraint, just return
+        if not Obj._const:
             return
+        if not [C for C in Obj._const if C['type'] == CONST_SIZE]:
+            try:
+                Consts_size = [C for C in Obj.get_const() if C['type'] == CONST_SIZE]
+            except Exception:
+                return
+            if not [C for C in Consts_size if C['ext'] is not None]:
+                return
+        else:
+            Consts_size = [C for C in Obj.get_const() if C['type'] == CONST_SIZE]
+        # the extensibility of a constrained type depends solely on the last
+        # constraint serially applied (X.680 50.11, X.691 10.3.20)
+        # (operands of an intersection being parts of a single constraint)
+        # WNG: X.691 10.3.20 NOTE 1 states that a final constraint which is not
+        # PER-visible makes the type not extensible, whereas the NOTE of X.680
+        # 50.11, which it refers to, states that a general constraint (X.682:
+        # user-defined, table and contents constraints) does not affect the
+        # extensibility of the parent type: the latter is applied here
+        Consts_loc = [C for C in Obj._const if C['type'] not in _CONST_GENERAL]
+        if not Consts_loc:
+            return
+        i = len(Consts_loc) - 1
+        while i > 0 and Consts_loc[i].get('inter'):
+            i -= 1
+        last = [C for C in Consts_loc[i:] if C['type'] == CONST_SIZE and \
+                                             C['ext'] is not None]
+        for i, C in enumerate(Consts_size):
+            if C['ext'] is not None:
+                C = dict(C)
+                C['ext'] = None
+                Consts_size[i] = C
         # size constraint: reducing all size constraint to a single one
-        Consts_size = [C for C in Obj.get_const() if C['type'] == CONST_SIZE]
         if Consts_size:
             # size is a set of INTEGER values
             SzProxy = INT()
             Ssz = reduce_setdicts(Consts_size)
+            if last:
+                Ssz = ASN1Set({'root': Ssz.root, 'ext': last[-1]['ext']})
             # SIZE has always an lb of 0 for range, even if they are defined as (MIN..XYZ)
             for rr in Ssz._rr:
                 if rr.lb is None:
@@ -823,10 +892,16 @@ class PycrateGenerator(_Generator):
                            and ('excl' in C and C['excl'] == True)]
         if Consts_val:
             Sval = reduce_setdicts(Consts_val)
-            if Consts_val_excl:
-                # TODO: support removing excluded values
-                pass
             self.wrl('{0}._const_val = {1}'.format(Obj._pyname, set_to_defin(Sval, Obj, self)))
+        # excluded values (ALL EXCEPT, or EXCEPT within an element), not PER-visible
+        excl = []
+        for C in Consts_val_excl:
+            excl.extend(C['root'])
+        for C in Consts_val:
+            excl.extend(C.get('except', []))
+        if excl:
+            Sexcl = ASN1Set({'root': excl, 'ext': None})
+            self.wrl('{0}._const_val_excl = {1}'.format(Obj._pyname, set_to_defin(Sexcl, Obj, self)))
     
     def gen_const_table(self, Obj):
         # table constraint: processing only a local and single constraint
@@ -866,7 +941,12 @@ class PycrateGenerator(_Generator):
                 self.wrl('{0}._const_tab_at = {1!r}'.format(Obj._pyname, tuple(Const['at'])))
             # define the table object identifier
             try:
-                self.wrl('{0}._const_tab_id = {1}'.format(Obj._pyname, repr(Obj._typeref.ced_path[-1])))
+                if len(Obj._typeref.ced_path) > 1:
+                    # field selected through link fields, e.g. C.&obj.&Type
+                    tab_id = tuple(Obj._typeref.ced_path)
+                else:
+                    tab_id = Obj._typeref.ced_path[-1]
+                self.wrl('{0}._const_tab_id = {1}'.format(Obj._pyname, repr(tab_id)))
             except:
                 logger.warning('{0}.{1}: unavailable table constraint ident, not compiling it'.format(self._mod_name, Obj._name))
                 self.wrl('{0}._const_tab_id = None')
