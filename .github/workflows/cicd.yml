@@ -1,7 +1,12 @@
 name: "CI/CD"
 on:
-  - push
-  - pull_request
+  push:
+  pull_request:
+  workflow_dispatch:
+    inputs:
+      base:
+        description: 'branch or commit of the pycrate repository to compare the performance with'
+        default: 'master'
 env:
   DEFAULT_PYTHON: 3.13
 jobs:
@@ -61,6 +66,109 @@ jobs:
         with:
           name: ${{ matrix.distribution }}
           path: dist/
+  perf:
+    # compare the speed of the ASN.1 runtime encoders and decoders with a base,
+    # using test/bench_asn1rt.py: the target branch of a pull request, else the
+    # master branch of pycrate (or the branch or commit given to a manual run)
+    # a push to the master branch of pycrate would be compared with itself
+    if: ${{ github.event_name != 'push' || github.repository != 'pycrate-org/pycrate' || github.ref != 'refs/heads/master' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      # base of the runs which are not pull requests
+      UPSTREAM: 'https://github.com/pycrate-org/pycrate.git'
+      # the benchmarks run only when these differ from the base
+      PERF_PATHS: 'pycrate_asn1rt pycrate_core test/bench_asn1rt.py'
+      # rounds of interleaved base / head runs, the fastest of each case is kept
+      ROUNDS: 3
+      # measurements per case and duration of each, in seconds: short ones keep
+      # the job within about 10 minutes, the per codec means staying within 2%
+      # between runs of the same code
+      REPEAT: 3
+      TIME: '0.01'
+      # the job fails when the geometric mean of the head / base time ratios is
+      # above these, overall or for a single codec
+      MAX_OVERALL: '1.10'
+      MAX_CODEC: '1.15'
+    steps:
+      # on a pull request, HEAD is the merge of the pull request into its
+      # target branch, so that only the changes of the pull request are compared
+      - name: checkout
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: checkout the base
+        env:
+          BASE_REF: ${{ github.base_ref }}
+          INPUT_BASE: ${{ inputs.base }}
+        run: |
+          if [ -n "$BASE_REF" ]; then
+            # pull request: its target branch
+            REPO=origin BASE="$BASE_REF"
+          else
+            # push or manual run: the pycrate repository
+            REPO="$UPSTREAM" BASE="${INPUT_BASE:-master}"
+          fi
+          git fetch --no-tags "$REPO" "$BASE"
+          git worktree add --detach "$RUNNER_TEMP/base" FETCH_HEAD
+          echo "head: $(git log -1 --format='%h %s' HEAD)"
+          echo "base: $(git -C "$RUNNER_TEMP/base" log -1 --format='%h %s' HEAD) ($REPO $BASE)"
+      - name: check for changes of the ASN.1 runtime
+        id: changes
+        env:
+          EVENT: ${{ github.event_name }}
+        run: |
+          BASE_SHA=$(git -C "$RUNNER_TEMP/base" rev-parse HEAD)
+          if [ "$EVENT" != workflow_dispatch ] && git diff --quiet "$BASE_SHA" HEAD -- $PERF_PATHS; then
+            echo "::notice::no change of $PERF_PATHS from the base, benchmarks skipped"
+            echo "run=false" >> "$GITHUB_OUTPUT"
+          else
+            git diff --stat "$BASE_SHA" HEAD -- $PERF_PATHS | tail -1
+            echo "run=true" >> "$GITHUB_OUTPUT"
+          fi
+      - name: setup python ${{ env.DEFAULT_PYTHON }}
+        if: ${{ steps.changes.outputs.run == 'true' }}
+        uses: actions/setup-python@v5
+        with:
+          python-version: ${{ env.DEFAULT_PYTHON }}
+      - name: run the benchmarks
+        if: ${{ steps.changes.outputs.run == 'true' }}
+        run: |
+          mkdir -p bench
+          for i in $(seq "$ROUNDS"); do
+            python test/bench_asn1rt.py --root "$RUNNER_TEMP/base" --time "$TIME" --repeat "$REPEAT" \
+              -o "bench/base-$i.json" > "bench/base-$i.log"
+            python test/bench_asn1rt.py --root . --time "$TIME" --repeat "$REPEAT" \
+              -o "bench/head-$i.json" > "bench/head-$i.log"
+          done
+      - name: compare
+        if: ${{ steps.changes.outputs.run == 'true' }}
+        run: |
+          python test/bench_asn1rt.py -q --threshold 0.10 \
+            --compare $(ls bench/base-*.json | paste -sd,) $(ls bench/head-*.json | paste -sd,) \
+            --max-overall "$MAX_OVERALL" --max-codec "$MAX_CODEC" | tee bench/compare.txt
+      - name: summary
+        if: ${{ always() && steps.changes.outputs.run == 'true' }}
+        run: |
+          [ -f bench/compare.txt ] || exit 0
+          {
+            echo '### ASN.1 runtime performance, head / base'
+            echo '```'
+            sed -n '/^# geometric mean/,$p' bench/compare.txt
+            echo '```'
+            echo '<details><summary>all cases</summary>'
+            echo
+            echo '```'
+            sed '/^# geometric mean/,$d' bench/compare.txt
+            echo '```'
+            echo '</details>'
+          } >> "$GITHUB_STEP_SUMMARY"
+      - name: upload results
+        if: ${{ always() && steps.changes.outputs.run == 'true' }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: bench-asn1rt
+          path: bench/
   publish:
     runs-on: ubuntu-latest
     if: ${{ github.event_name == 'push' }}
