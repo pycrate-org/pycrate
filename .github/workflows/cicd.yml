@@ -28,9 +28,9 @@ jobs:
     runs-on: ${{ matrix.os }}
     steps:
       - name: checkout
-        uses: actions/checkout@v3
+        uses: actions/checkout@v7
       - name: setup python ${{ matrix.python-version }}
-        uses: actions/setup-python@v4
+        uses: actions/setup-python@v7
         with:
           python-version: ${{ matrix.python-version }}
       - name: update build tools
@@ -50,9 +50,9 @@ jobs:
           - wheel
     steps:
       - name: checkout
-        uses: actions/checkout@v3
+        uses: actions/checkout@v7
       - name: setup python ${{ env.DEFAULT_PYTHON }}
-        uses: actions/setup-python@v4
+        uses: actions/setup-python@v7
         with:
           python-version: ${{ env.DEFAULT_PYTHON }}
       - name: install build tool
@@ -62,7 +62,7 @@ jobs:
         env:
           DIST: ${{ matrix.distribution }}
       - name: upload ${{ matrix.distribution }} artifact
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: ${{ matrix.distribution }}
           path: dist/
@@ -94,7 +94,7 @@ jobs:
       # on a pull request, HEAD is the merge of the pull request into its
       # target branch, so that only the changes of the pull request are compared
       - name: checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
         with:
           fetch-depth: 0
       - name: checkout the base
@@ -128,7 +128,7 @@ jobs:
           fi
       - name: setup python ${{ env.DEFAULT_PYTHON }}
         if: ${{ steps.changes.outputs.run == 'true' }}
-        uses: actions/setup-python@v5
+        uses: actions/setup-python@v7
         with:
           python-version: ${{ env.DEFAULT_PYTHON }}
       - name: run the benchmarks
@@ -165,7 +165,7 @@ jobs:
           } >> "$GITHUB_STEP_SUMMARY"
       - name: upload results
         if: ${{ always() && steps.changes.outputs.run == 'true' }}
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: bench-asn1rt
           path: bench/
@@ -179,14 +179,16 @@ jobs:
       - build
     steps:
       - name: setup python ${{ env.DEFAULT_PYTHON }}
-        uses: actions/setup-python@v4
+        uses: actions/setup-python@v7
+        with:
+          python-version: ${{ env.DEFAULT_PYTHON }}
       - name: download sdist artifact
-        uses: actions/download-artifact@v4
+        uses: actions/download-artifact@v8
         with:
           name: sdist
           path: dist/
       - name: download wheel artifact
-        uses: actions/download-artifact@v4
+        uses: actions/download-artifact@v8
         with:
           name: wheel
           path: dist/
