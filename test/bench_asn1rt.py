@@ -474,9 +474,10 @@ def compare(args):
           base['meta']['runs']))
     print('# new:  {0} ({1}), {2} run(s)'.format(new['meta']['root'], new['meta']['rev'],
           new['meta']['runs']))
-    print('# min time per value, ratio new / base; ! marks a round-trip that differs')
-    print('{0:40} {1:>10} {2:>10} {3:>7}'.format('case', 'base us', 'new us', 'ratio'))
-    ratios, by_codec, by_corpus = [], {}, {}
+    print('# min time per value, and speedup of new against base (base time / new time):')
+    print('# above 1.00x new is faster, below it is slower; ! marks a round-trip that differs')
+    print('{0:40} {1:>10} {2:>10} {3:>8}'.format('case', 'base us', 'new us', 'speedup'))
+    speedups, by_codec, by_corpus = [], {}, {}
     for name in sorted(set(base['cases']) | set(new['cases'])):
         if filt and not filt.search(name):
             continue
@@ -487,38 +488,38 @@ def compare(args):
         if b and not b.get('valid', True) or n and not n.get('valid', True):
             mark = ' !'
         if bus and nus:
-            r = nus / bus
+            s = bus / nus
             if not mark:
-                ratios.append(r)
+                speedups.append(s)
                 corpus, codec, _ = name.split('/')
-                by_codec.setdefault(codec, []).append(r)
-                by_corpus.setdefault(corpus, []).append(r)
-            flag = '  <<' if r >= 1 + args.threshold else '  >>' if r <= 1 - args.threshold else ''
-            print('{0:40} {1:10.2f} {2:10.2f} {3:7.3f}{4}{5}'.format(name, bus, nus, r, mark, flag))
+                by_codec.setdefault(codec, []).append(s)
+                by_corpus.setdefault(corpus, []).append(s)
+            flag = '  slower' if s <= 1 - args.threshold else '  faster' if s >= 1 + args.threshold else ''
+            print('{0:40} {1:10.2f} {2:10.2f} {3:7.2f}x{4}{5}'.format(name, bus, nus, s, mark, flag))
         elif not args.quiet:
             print('{0:40} {1:>10} {2:>10}{3}'.format(name,
                   '{0:.2f}'.format(bus) if bus else 'n/a',
                   '{0:.2f}'.format(nus) if nus else 'n/a', mark))
     print()
-    print('# geometric mean of ratios, per codec (round-trip valid cases)')
+    print('# geometric mean of speedups of new against base, per codec (round-trip valid cases)')
     for codec in sorted(by_codec):
-        print('{0:20} {1:7.3f}  ({2} cases)'.format(codec, _geomean(by_codec[codec]), len(by_codec[codec])))
+        print('{0:20} {1:6.2f}x  ({2} cases)'.format(codec, _geomean(by_codec[codec]), len(by_codec[codec])))
     print()
-    print('# geometric mean of ratios, per corpus (round-trip valid cases)')
+    print('# geometric mean of speedups of new against base, per corpus (round-trip valid cases)')
     for corpus in sorted(by_corpus):
-        print('{0:20} {1:7.3f}  ({2} cases)'.format(corpus, _geomean(by_corpus[corpus]), len(by_corpus[corpus])))
+        print('{0:20} {1:6.2f}x  ({2} cases)'.format(corpus, _geomean(by_corpus[corpus]), len(by_corpus[corpus])))
     print()
-    overall = _geomean(ratios)
-    print('# overall: {0:.3f}  ({1} cases)'.format(overall, len(ratios)))
+    overall = _geomean(speedups)
+    print('# overall speedup of new against base: {0:.2f}x  ({1} cases)'.format(overall, len(speedups)))
     # regression check, as used in CI
     fail = []
-    if args.max_overall and overall > args.max_overall:
-        fail.append('overall ratio {0:.3f} above {1}'.format(overall, args.max_overall))
-    if args.max_codec:
+    if args.min_overall and overall < args.min_overall:
+        fail.append('overall speedup {0:.2f}x below {1:.2f}x'.format(overall, args.min_overall))
+    if args.min_codec:
         for codec in sorted(by_codec):
-            r = _geomean(by_codec[codec])
-            if r > args.max_codec:
-                fail.append('{0} ratio {1:.3f} above {2}'.format(codec, r, args.max_codec))
+            s = _geomean(by_codec[codec])
+            if s < args.min_codec:
+                fail.append('{0} speedup {1:.2f}x below {2:.2f}x'.format(codec, s, args.min_codec))
     if fail:
         print()
         for f in fail:
@@ -543,12 +544,12 @@ def main():
     ap.add_argument('--compare', nargs=2, metavar=('BASE', 'NEW'),
                     help='compare JSON results, each argument being a file or '
                          'comma-separated files of runs on the same tree')
-    ap.add_argument('--max-overall', type=float, metavar='RATIO',
-                    help='with --compare, fail when the overall geometric mean of '
-                         'the new / base ratios is above RATIO')
-    ap.add_argument('--max-codec', type=float, metavar='RATIO',
-                    help='with --compare, fail when the geometric mean of the new / '
-                         'base ratios of a codec is above RATIO')
+    ap.add_argument('--min-overall', type=float, metavar='SPEEDUP',
+                    help='with --compare, fail when the overall geometric mean of the '
+                         'speedups of new against base is below SPEEDUP (e.g. 0.91)')
+    ap.add_argument('--min-codec', type=float, metavar='SPEEDUP',
+                    help='with --compare, fail when the geometric mean of the speedups '
+                         'of new against base of a codec is below SPEEDUP (e.g. 0.87)')
     ap.add_argument('--threshold', type=float, default=0.05,
                     help='relative difference flagged by --compare (default: 0.05)')
     ap.add_argument('-q', '--quiet', action='store_true',

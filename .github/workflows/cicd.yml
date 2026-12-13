@@ -86,10 +86,11 @@ jobs:
       # between runs of the same code
       REPEAT: 3
       TIME: '0.01'
-      # the job fails when the geometric mean of the head / base time ratios is
-      # above these, overall or for a single codec
-      MAX_OVERALL: '1.10'
-      MAX_CODEC: '1.15'
+      # the job fails when the geometric mean of the speedups of the head against
+      # the base (base time / head time) is below these, overall or for a single
+      # codec: 0.91x is about 10% slower, 0.87x about 15% slower
+      MIN_OVERALL: '0.91'
+      MIN_CODEC: '0.87'
     steps:
       # on a pull request, HEAD is the merge of the pull request into its
       # target branch, so that only the changes of the pull request are compared
@@ -146,13 +147,13 @@ jobs:
         run: |
           python test/bench_asn1rt.py -q --threshold 0.10 \
             --compare $(ls bench/base-*.json | paste -sd,) $(ls bench/head-*.json | paste -sd,) \
-            --max-overall "$MAX_OVERALL" --max-codec "$MAX_CODEC" | tee bench/compare.txt
+            --min-overall "$MIN_OVERALL" --min-codec "$MIN_CODEC" | tee bench/compare.txt
       - name: summary
         if: ${{ always() && steps.changes.outputs.run == 'true' }}
         run: |
           [ -f bench/compare.txt ] || exit 0
           {
-            echo '### ASN.1 runtime performance, head / base'
+            echo '### ASN.1 runtime speedup of the head against the base (above 1.00x is faster)'
             echo '```'
             sed -n '/^# geometric mean/,$p' bench/compare.txt
             echo '```'
