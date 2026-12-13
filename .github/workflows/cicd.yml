@@ -171,7 +171,9 @@ jobs:
           path: bench/
   publish:
     runs-on: ubuntu-latest
-    if: ${{ github.event_name == 'push' }}
+    # only from the master branch and the tags of pycrate, not from forks or
+    # other branches
+    if: ${{ github.event_name == 'push' && github.repository == 'pycrate-org/pycrate' && (github.ref == 'refs/heads/master' || startsWith(github.ref, 'refs/tags/')) }}
     needs:
       - test
       - build
