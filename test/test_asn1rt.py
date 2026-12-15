@@ -2701,6 +2701,103 @@ def test_X509():
     _test_X509()
 
 
+# SNMPv2c messages built with scapy 2.8.0, and checked with Wireshark 5.0:
+# get-request, get-bulk-request, response, set-request, snmpV2-trap, inform-request
+pkts_snmpv2c = tuple(map(unhexlify, (
+    '302602010104067075626c6963a019020101020100020100300e300c06082b060102010101000500',
+    '303402010104067075626c6963a52702010202010102010a301c300b06072b0601020101030500300d06092b06010201020201020500',
+    '3081e802010104067075626c6963a281da0201030201000201003081ce301d06082b0601020101010004114c696e757820726f7574657220352e3130301606082b06010201010200060a2b06010401bf0803020a300f06082b06010201010300430301e240300d06082b060102010107000201b83016060e2b060102010414010181400002014004c00002013013060a2b060102010202010a01410500ffffffff3012060a2b06010201020201050142043b9aca003018060b2b060102011f0101010601460900ffffffffffffffff300e060a2b0601020101090102638100300a06062b06010201638200',
+    '3036020101040770726976617465a328020104020100020100301d301b06082b06010201010400040f6e6f63406578616d706c652e636f6d',
+    '305302010104067075626c6963a746020105020100020100303b300f06082b0601020101030043030f12063017060a2b06010603010104010006092b0601060301010503300f060a2b060102010202010102020102',
+    '304002010104067075626c6963a6330201060201000201003028300d06082b060102010103004301643017060a2b06010603010104010006092b0601060301010501',
+    )))
+
+# https://gitlab.com/wireshark/wireshark/-/wikis/uploads/__moin_import__/attachments/SampleCaptures/snmp_usm.pcap
+# frames 1, 2, 21, 22 and 3: get-request, report, get-request, response, encryptedPDU
+pkts_snmpv3 = tuple(map(unhexlify, (
+    '304b0201033011020430f6f3d4020300ffe30401040201030410300e04000201000201000400040004003021040d80001f888059dc486145a263220400a00e02047d0e082e0201000201003000',
+    '306a0201033011020430f6f3d4020300ffe3040100020103041e301c040d80001f888059dc486145a2632202010802020ab90400040004003032040d80001f888059dc486145a263220400a81f02047d0e082e0201000201003011300f060a2b060106030f01010400410111',
+    '3081a202010330110204009e5d1a020300ffe3040105020103042f302d040d80001f888059dc486145a2632202010802020ab90405706970706f040ceb092e1f0fe5e69ed1c6f41e04003059040d80001f888059dc486145a263220400a04602042c180dbc0201000201003038300c06082b060102010101000500300c06082b060102010103000500300c06082b060102010403000500300c06082b06010201040a000500',
+    '3082013802010330110204009e5d1a020300ffe3040101020103042f302d040d80001f888059dc486145a2632202010802020ab90405706970706f040c9fa0795c5587c2b88c90897204003081ee040d80001f888059dc486145a263220400a281da02042c180dbc0201000201003081cb30819506082b0601020101010004818844617277696e2069642d6573742e6c6f63616c20382e382e302044617277696e204b65726e656c2056657273696f6e20382e382e303a20467269205365702020382031373a31383a35372050445420323030363b20726f6f743a786e752d3739322e31322e362e6f626a7e312f52454c454153455f50504320506f776572204d6163696e746f7368300f06082b0601020101030043030430d3300f06082b060102010403004103029945300f06082b06010201040a004103020d8b',
+    '3081b10201033011020430f6f3d5020300ffe304010702010304373035040d80001f888059dc486145a2632202010802020ab90405706970706f040c19395e67894fda182414849f04080000000103d5321a0460826ecf6443956d4c364bfc6f6ffc8ee0df000ffd0955af12d2c0f3c60fadea417d2bb80c0b2c1fa7a46ce44f9f16e15ee830a49881f60ecfa757d2f04000eb39a94058121d88ca20eeef4e6bf06784c67c15f144915d9bc2c6a0461da92a4abe',
+    )))
+
+def _load_snmp():
+    #try:
+    #    GLOBAL.clear()
+    #except:
+    #    pass
+    from pycrate_asn1dir import SNMP
+
+def _test_snmp_ber(M, p, jer=True):
+    M.from_ber(p)
+    val = M()
+    M.reset_val()
+    M.set_val(val)
+    ret = M.to_ber()
+    assert( ret == p )
+    M.from_ber_ws(p)
+    val_ws = M()
+    struct = M._struct()
+    ret = M.to_ber_ws()
+    assert( ret == p )
+    assert( val == val_ws )
+    assert( M._struct() == struct )
+    txt = M.to_asn1()
+    M.from_asn1(txt)
+    assert( M() == val )
+    # jer
+    if jer and _with_json:
+        txt = M.to_jer()
+        M.from_jer(txt)
+        assert( M() == val )
+    M.from_ber(p)
+    return val
+
+def _test_snmp():
+    # JER does not keep the tag of the PDU held in an ANY (Message.data and
+    # ScopedPDU.data), hence JER is tested on the PDU itself, and only on the
+    # messages without such a PDU
+    Msg   = GLOBAL.MOD['COMMUNITY-BASED-SNMPv2']['Message']
+    PDUs  = GLOBAL.MOD['SNMPv2-PDU']['PDUs']
+    MsgV3 = GLOBAL.MOD['SNMPv3MessageSyntax']['SNMPv3Message']
+    USM   = GLOBAL.MOD['USMSecurityParametersSyntax']['UsmSecurityParameters']
+    #
+    pdus = []
+    for p in pkts_snmpv2c:
+        val = _test_snmp_ber(Msg, p, jer=False)
+        assert( val['version'] == 1 )
+        pdu = _test_snmp_ber(PDUs, Msg.get_at(['data']).to_ber())
+        pdus.append(pdu)
+    assert( [pdu[0] for pdu in pdus] == ['get-request', 'get-bulk-request', 'response',
+                                         'set-request', 'snmpV2-trap', 'inform-request'] )
+    assert( pdus[1][1]['max-repetitions'] == 10 )
+    varbinds = pdus[2][1]['variable-bindings']
+    assert( [vb['valueType'][0] for vb in varbinds] == 8*['value'] + ['noSuchInstance', 'endOfMibView'] )
+    assert( varbinds[7]['valueType'][1] == ('application-wide', ('big-counter-value', 18446744073709551615)) )
+    #
+    data = []
+    for p in pkts_snmpv3:
+        MsgV3.from_ber(p)
+        val = _test_snmp_ber(MsgV3, p, jer=(MsgV3()['msgData'][0] == 'encryptedPDU'))
+        assert( val['msgVersion'] == 3 )
+        usm = _test_snmp_ber(USM, val['msgSecurityParameters'])
+        if val['msgData'][0] == 'plaintext':
+            pdu = _test_snmp_ber(PDUs, MsgV3.get_at(['msgData', 'plaintext', 'data']).to_ber())
+            data.append((val['msgGlobalData']['msgFlags'], usm['msgUserName'], pdu[0]))
+        else:
+            data.append((val['msgGlobalData']['msgFlags'], usm['msgUserName'], val['msgData'][0]))
+    assert( data == [(b'\x04', b'', 'get-request'),
+                     (b'\x00', b'', 'report'),
+                     (b'\x05', b'pippo', 'get-request'),
+                     (b'\x01', b'pippo', 'response'),
+                     (b'\x07', b'pippo', 'encryptedPDU')] )
+
+def test_snmp():
+    _load_snmp()
+    _test_snmp()
+
+
 def test_perf_asn1rt():
     
     _load_rt_base()
@@ -2738,7 +2835,12 @@ def test_perf_asn1rt():
     Tg = timeit(_test_X509, number=10)
     print('test_x509: {0:.4f}'.format(Tg))
     
-    print('[+] test_asn1rt total time: {0:.4f}'.format(Ta+Tb+Tc+Td+Te+Tf+Tg))
+    _load_snmp()
+    print('[+] SNMPv2c and SNMPv3 encoding / decoding (BER)')
+    Th = timeit(_test_snmp, number=10)
+    print('test_snmp: {0:.4f}'.format(Th))
+    
+    print('[+] test_asn1rt total time: {0:.4f}'.format(Ta+Tb+Tc+Td+Te+Tf+Tg+Th))
 
 if __name__ == '__main__':
     test_perf_asn1rt()
