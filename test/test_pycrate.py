@@ -246,6 +246,7 @@ class TestPycrate(unittest.TestCase):
         test_tcap_map()
         test_tcap_cap()
         test_X509()
+        test_snmp()
         GLOBAL.clear()
     
     # csn1
