@@ -534,8 +534,7 @@ class ID(Envelope):
             if not ident.isdigit():
                 raise(PycrateErr('{0}: invalid ID to encode, {1!r}'.format(self._name, ident)))
             self[2]._val = typ
-            if len(ident) % 2:
-                self[1]._val = 1
+            self[1]._val = len(ident) % 2
             # encode digits the BCD way
             self[0]._val = int(ident[0])
             self[3]._val = encode_bcd(ident[1:])
