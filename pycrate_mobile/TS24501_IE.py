@@ -1086,8 +1086,7 @@ class FGSIDDigit(Envelope):
         """encode a digit-string provided in `val' 
         """
         self[0].set_val(int(val[0:1]))
-        if len(val) % 2:
-            self[1].set_val(1)
+        self[1].set_val(len(val) % 2)
         self[3].encode(val[1:])
     
     def decode(self):

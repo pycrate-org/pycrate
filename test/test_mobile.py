@@ -57,6 +57,13 @@ from pycrate_mobile.TS24501_IE      import (
     FGSIDTYPE,
     FGSIDFMT,
     )
+from pycrate_mobile.TS24301_IE      import EPSID, RemoteUEID
+from pycrate_mobile.TS24008_IE      import (
+    ID,
+    IDTYPE_IMSI,
+    IDTYPE_IMEI,
+    IDTYPE_IMEISV,
+    )
 #
 from pycrate_core.elt               import _with_json
 
@@ -354,11 +361,13 @@ fgsid_vals = (
     {'Type': FGSIDTYPE.IMEI, 'Digits': '012345678901234'},
     {'Type': FGSIDTYPE.STMSI, 'AMFSetID': 0x200, 'AMFPtr': 0x1f, '5GTMSI': 0x11223344},
     {'Type': FGSIDTYPE.IMEISV, 'Digits': '01234567890123401'},
+    {'Type': FGSIDTYPE.IMEISV, 'Digits': '0123456789012345'},
     {'Type': FGSIDTYPE.MAC, 'MAURI': 0, 'MAC': b'\x0a\x00\x27\x00\x00\x00'},
     {'Type': FGSIDTYPE.EUI64, 'EUI64': 8*b'\xaa'}
     )
 
 def test_5gsid(vals=fgsid_vals):
+    reused = FGSID()
     for val in vals:
         ident = FGSID(val=val)
         buf = ident.to_bytes()
@@ -370,8 +379,37 @@ def test_5gsid(vals=fgsid_vals):
         ident = FGSID()
         ident.encode(typ, dec)
         assert(ident.to_bytes() == buf)
+        reused.encode(typ, dec)
+        assert(reused.to_bytes() == buf)
         ident = FGSID(val=val)
         assert(ident.to_bytes() == buf)
+
+
+mobid_vals = (
+    (EPSID, IDTYPE_IMSI, '310410123456789'),
+    (EPSID, IDTYPE_IMSI, '31041012345678'),
+    (EPSID, IDTYPE_IMEISV, '4901542032375101'),
+    (ID, IDTYPE_IMSI, '310410123456789'),
+    (ID, IDTYPE_IMSI, '31041012345678'),
+    (ID, IDTYPE_IMEI, '490154203237510'),
+    (ID, IDTYPE_IMEISV, '4901542032375101'),
+    (RemoteUEID, 2, '310410123456789'),
+    (RemoteUEID, 2, '31041012345678'),
+    )
+
+def test_mobid(vals=mobid_vals):
+    reused = None
+    for Cls, typ, dig in vals:
+        ident = Cls()
+        ident.encode(typ, dig)
+        buf = ident.to_bytes()
+        ident = Cls()
+        ident.from_bytes(buf)
+        assert(ident.decode() == (typ, dig))
+        if not isinstance(reused, Cls):
+            reused = Cls()
+        reused.encode(typ, dig)
+        assert(reused.to_bytes() == buf)
 
 
 def test_sigtran(sigtran_pdu=sigtran_pdu + m3ua_pdu):
