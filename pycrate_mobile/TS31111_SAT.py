@@ -307,8 +307,9 @@ class BERLen(Envelope):
     def get_val(self):
         # follow the value resolution order:
         # 1) raw value
-        if self['Val']._val is not None:
-            return self['Val']._val
+        # self['Val'] would return the Len field in the long format
+        if self[-1]._val is not None:
+            return self[-1]._val
         
         # 2) value automation
         elif self._valauto is not None:

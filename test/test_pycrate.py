@@ -288,6 +288,8 @@ class TestPycrate(unittest.TestCase):
     def test_sms(self):
         print('[<>] testing SMS TP-UDH in pycrate_mobile')
         test_tpudh()
+        print('[<>] testing TS 102 225 packets in pycrate_mobile')
+        test_ts102225()
     
     # GMR-1 RR protocol
     def test_gmr(self):
