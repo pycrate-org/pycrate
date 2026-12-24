@@ -31,6 +31,7 @@ from binascii   import unhexlify
 from timeit     import timeit
 
 from pycrate_mobile.TS23040_SMS import *
+from pycrate_mobile.TS102225    import PacketCmd, PacketResp
 
 # SMS 7 bit character together with UDH requires complex alignment and padding
 # Here is a harness test to ensure everything gets encoded / decoded properly
@@ -51,6 +52,27 @@ def test_tpudh(I=28, J=8):
             dec = SMS_SUBMIT()
             dec.from_bytes(buf)
             assert( dec['TP_UD']['UD'].decode() in (txt, txt+'\r') )
+
+
+# TS 102 225 packets, with an 8 bytes integrity check
+# The 200 bytes of data require a 2 bytes packet length
+
+def test_ts102225():
+    chk = unhexlify('1122334455667788')
+    for dat, cmdlen, resplen in (
+        (unhexlify('aabbccdd'), '1b', '18'),
+        (200*b'\xaa', '81df', '81dc'),
+        ):
+        for Packet, hdr in (
+            (PacketCmd,  '01' + cmdlen + '0015' + '16191212' + 'b00010' + '0000000001' + '00'),
+            (PacketResp, '02' + resplen + '0012' + 'b00010' + '0000000001' + '0000'),
+            ):
+            buf = unhexlify(hdr) + chk + dat
+            pkt = Packet()
+            pkt.from_bytes(buf)
+            assert( pkt['IntegrityCheck'].get_val() == chk )
+            assert( pkt['Data'].get_val() == dat )
+            assert( pkt.to_bytes() == buf )
 
 
 # For more real-cases testing, here are some wireshark filters to collect such kind of SMS
